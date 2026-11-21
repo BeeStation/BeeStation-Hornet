@@ -29,7 +29,7 @@
 	drain.fired_from = living_owner
 	drain.original = target_atom
 	drain.def_zone = ran_zone(living_owner.get_combat_bodyzone())
-	drain.preparePixelProjectile(target_atom, living_owner)
+	drain.aim_projectile(target_atom, living_owner)
 	INVOKE_ASYNC(drain, TYPE_PROC_REF(/obj/projectile, fire))
 
 	playsound(living_owner, 'sound/magic/wandodeath.ogg', 60, TRUE)

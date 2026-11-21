@@ -922,9 +922,9 @@
  * - deviation: (Optional) How the trajectory should deviate from the target in degrees.
  *   - //Spread is FORCED!
  */
-/obj/projectile/proc/preparePixelProjectile(atom/target, atom/source, list/modifiers = null, deviation = 0)
+/obj/projectile/proc/aim_projectile(atom/target, atom/source, list/modifiers = null, deviation = 0)
 	if(!(isnull(modifiers) || islist(modifiers)))
-		stack_trace("WARNING: Projectile [type] fired with non-list modifiers, likely was passed click params.")
+		stack_trace("WARNING: Projectile [type] fired with non-list modifiers, likely was passed click params. Modifiers were the following: [modifiers]")
 		modifiers = null
 
 	var/turf/source_loc = get_turf(source)
@@ -943,14 +943,37 @@
 	trajectory_ignore_forcemove = TRUE
 	forceMove(source_loc)
 	trajectory_ignore_forcemove = FALSE
-
 	starting = source_loc
-	pixel_x = source.pixel_x
-	pixel_y = source.pixel_y
+	pixel_x = source.pixel_x - source.base_pixel_x
+	pixel_y = source.pixel_y - source.base_pixel_y
 	original = target
+
+	// Trim off excess pixel_x/y by converting them into turf offset
+	if (abs(pixel_x) > ICON_SIZE_X / 2)
+		for (var/i in 1 to floor(abs(pixel_x) + ICON_SIZE_X / 2) / ICON_SIZE_X)
+			var/turf/new_loc = get_step(source_loc, pixel_x > 0 ? EAST : WEST)
+			if (!istype(new_loc))
+				break
+			source_loc = new_loc
+		pixel_x = pixel_x % (ICON_SIZE_X / 2)
+
+	if (abs(pixel_y) > ICON_SIZE_Y / 2)
+		for (var/i in 1 to floor(abs(pixel_y) + ICON_SIZE_Y / 2) / ICON_SIZE_Y)
+			var/turf/new_loc = get_step(source_loc, pixel_y > 0 ? NORTH : SOUTH)
+			if (!istype(new_loc))
+				break
+			source_loc = new_loc
+		pixel_y = pixel_y % (ICON_SIZE_X / 2)
+
+	// We've got moved by turf offsets
+	if (starting != source_loc)
+		starting = source_loc
+		trajectory_ignore_forcemove = TRUE
+		forceMove(source_loc)
+		trajectory_ignore_forcemove = FALSE
+
 	if(length(modifiers))
 		var/list/calculated = calculate_projectile_angle_and_pixel_offsets(source, target_loc && target, modifiers)
-
 		p_x = calculated[2]
 		p_y = calculated[3]
 		set_angle(calculated[1] + deviation)
@@ -1088,7 +1111,7 @@
 	bullet.yo = target.y - startloc.y
 	bullet.xo = target.x - startloc.x
 	bullet.original = target
-	bullet.preparePixelProjectile(target, src)
+	bullet.aim_projectile(target, src)
 	bullet.fire()
 	return bullet
 

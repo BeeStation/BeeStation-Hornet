@@ -16,26 +16,25 @@
 	name = "bullet"
 	icon = 'icons/obj/ammo.dmi'
 	icon_state = "s-casing"
+	embed_type = null
+
+/obj/item/shrapnel/bullet/shotgun/glass // Improvised glasspack shell
+	name = "glass shard"
 	item_flags = NONE
-	//Percent chance for bullets that embed to have the DROPDEL flag set on Initialize. There's an insane ammount of clutter otherwise.
-	var/vanish_chance = 45 //Lower = More likely to remain after falling out/failing to embed
+	/// Percent chance for the shard to vanish after falling out or failing to embed. There's an insane amount of clutter otherwise
+	var/vanish_chance = 75
 
-/obj/item/shrapnel/bullet/Initialize(mapload)
+/obj/item/shrapnel/bullet/shotgun/glass/Initialize(mapload)
 	. = ..()
-
-	if(prob(vanish_chance)) //See if a bullet will remain after falling out/failing to embed
+	if(prob(vanish_chance))
 		item_flags = DROPDEL
 		return
 	RegisterSignals(src, list(COMSIG_ITEM_FAILED_EMBED, COMSIG_ITEM_UNEMBEDDED), PROC_REF(on_embed_ended))
 
-/// Leftover bullets shouldn't be thrown into people. The embedding datum is still mid-proc here, so drop it next tick
-/obj/item/shrapnel/bullet/proc/on_embed_ended(datum/source)
+/// Leftover shards shouldn't be thrown into people. The embedding datum is still mid-proc here, so drop it next tick
+/obj/item/shrapnel/bullet/shotgun/glass/proc/on_embed_ended(datum/source)
 	SIGNAL_HANDLER
 	addtimer(CALLBACK(src, PROC_REF(set_embed), null), 1)
-
-/obj/item/shrapnel/bullet/shotgun/glass // Improvised glasspack shell
-	name = "glass shard"
-	vanish_chance = 75
 
 /obj/projectile/bullet/shrapnel
 	name = "flying shrapnel shard"
@@ -79,6 +78,7 @@
 	ricochet_auto_aim_angle = 10
 	ricochet_auto_aim_range = 2
 	ricochet_incidence_leeway = 0
+	damage_falloff_tile = -0.25
 	embed_falloff_tile = -2
 	shrapnel_type = /obj/item/shrapnel/stingball
 	embed_type = /datum/embedding/stingball

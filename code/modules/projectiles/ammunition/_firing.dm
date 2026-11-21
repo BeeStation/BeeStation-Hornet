@@ -49,7 +49,7 @@
 	if(target && current_location.Adjacent(targloc, target=targloc, mover=src)) //if the target is right on our location or adjacent (including diagonally if reachable) we'll skip the travelling code in the proj's fire()
 		direct_target = target
 	if(!direct_target)
-		loaded_projectile.preparePixelProjectile(target, user, modifiers, spread)
+		loaded_projectile.aim_projectile(target, user, modifiers, spread)
 	var/obj/projectile/loaded_projectile_cache = loaded_projectile
 	loaded_projectile = null
 	loaded_projectile_cache.fire(null, direct_target)

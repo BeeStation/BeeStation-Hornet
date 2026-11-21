@@ -20,6 +20,18 @@
 	ricochet_chance = 50
 	ricochet_auto_aim_angle = 10
 	ricochet_auto_aim_range = 3
+	embed_type = /datum/embedding/bullet/c38
+	embed_falloff_tile = -4
+
+/datum/embedding/bullet/c38
+	embed_chance = 25
+	fall_chance = 2
+	jostle_chance = 2
+	ignore_throwspeed_threshold = TRUE
+	pain_stam_pct = 0.4
+	pain_mult = 3
+	jostle_pain_mult = 5
+	rip_time = 1 SECONDS
 
 /obj/projectile/bullet/c38/match
 	name = ".38 Match bullet"
@@ -32,6 +44,8 @@
 	ricochet_decay_damage = 1
 
 /obj/projectile/bullet/c38/match/bouncy
+	shrapnel_type = null
+	embed_type = null
 	name = ".38 Bouncy Rubber bullet"
 	damage = 7
 	disorient_length = 1 SECONDS
@@ -47,9 +61,8 @@
 /obj/projectile/bullet/c38/dumdum
 	name = ".38 DumDum bullet"
 	damage = 15
-	armour_penetration = -30
+	weak_against_armour = TRUE
 	ricochets_max = 0
-	shrapnel_type = /obj/item/shrapnel/bullet
 	embed_type = /datum/embedding/bullet/c38/dumdum
 	wound_falloff_tile = -5
 	embed_falloff_tile = -15
@@ -105,6 +118,7 @@
 		M.adjust_bodytemperature(((100-blocked)/100)*(temperature - M.bodytemperature))
 
 /obj/projectile/bullet/c38/mime
+	embed_type = null
 	name = "invisible .38 bullet"
 	icon_state = null
 	damage = 0

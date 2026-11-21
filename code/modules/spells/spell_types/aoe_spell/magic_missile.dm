@@ -31,7 +31,7 @@
 
 /datum/action/spell/aoe/magic_missile/proc/fire_projectile(atom/victim, mob/caster)
 	var/obj/projectile/to_fire = new projectile_type()
-	to_fire.preparePixelProjectile(victim, caster)
+	to_fire.aim_projectile(victim, caster)
 	to_fire.fire()
 
 /datum/action/spell/aoe/magic_missile/lesser

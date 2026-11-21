@@ -1,4 +1,5 @@
 /obj/projectile/bullet/neurotoxin
+	embed_type = null
 	name = "neurotoxin spit"
 	icon_state = "neurotoxin"
 	damage = 5

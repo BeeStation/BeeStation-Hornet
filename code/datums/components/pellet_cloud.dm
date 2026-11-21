@@ -262,7 +262,7 @@
 	pellet.impacted = list()
 	pellet.impacted[parent] = TRUE // don't hit the target we hit already with the flak
 	pellet.suppressed = SUPPRESSED_VERY // set the projectiles to make no message so we can do our own aggregate message
-	pellet.preparePixelProjectile(target, parent)
+	pellet.aim_projectile(target, parent)
 	RegisterSignal(pellet, COMSIG_PROJECTILE_SELF_ON_HIT, PROC_REF(pellet_hit))
 	RegisterSignals(pellet, list(COMSIG_PROJECTILE_RANGE_OUT, COMSIG_QDELETING), PROC_REF(pellet_range))
 	pellets += pellet

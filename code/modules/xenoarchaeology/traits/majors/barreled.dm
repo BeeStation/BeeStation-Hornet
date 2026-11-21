@@ -28,7 +28,7 @@
 		if(get_turf(component_parent.parent) == T)
 			T = get_edge_target_turf(component_parent.parent, pick(NORTH, EAST, SOUTH, WEST))
 		var/obj/projectile/P = new choosen_projectile()
-		P.preparePixelProjectile(T, component_parent.parent)
+		P.aim_projectile(T, component_parent.parent)
 		P.fire()
 		playsound(get_turf(component_parent.parent), 'sound/mecha/mech_shield_deflect.ogg', 50, TRUE)
 	dump_targets()

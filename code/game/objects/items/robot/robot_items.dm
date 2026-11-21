@@ -537,6 +537,7 @@
 	A.loaded_projectile.damage = hitdamage
 	if(hitdamage)
 		A.loaded_projectile.nodamage = FALSE
+		A.loaded_projectile.set_embed(/datum/embedding/lollipop)
 	A.loaded_projectile.speed = 0.5
 	playsound(src.loc, 'sound/machines/click.ogg', 50, 1)
 	A.fire_casing(target, user, modifiers, fired_from = src)
@@ -632,9 +633,20 @@
 	desc = "Oh noes! A fast-moving lollipop!"
 	icon_state = "lollipop_1"
 	ammo_type = /obj/item/food/lollipop/cyborg
+	shrapnel_type = /obj/item/food/lollipop/cyborg
+	embed_falloff_tile = 0
 	var/color2 = rgb(0, 0, 0)
 	nodamage = TRUE
 	bleed_force = 0
+
+/datum/embedding/lollipop
+	embed_chance = 35
+	fall_chance = 2
+	jostle_chance = 0
+	ignore_throwspeed_threshold = TRUE
+	pain_stam_pct = 0.5
+	pain_mult = 3
+	rip_time = 1 SECONDS
 
 /obj/projectile/bullet/reusable/lollipop/Initialize(mapload)
 	. = ..()
@@ -650,6 +662,10 @@
 		var/obj/item/food/lollipop/S = new ammo_type(T)
 		S.change_head_color(color2)
 		dropped = TRUE
+
+/obj/projectile/bullet/reusable/lollipop/on_spawn_embedded(datum/source, obj/item/food/lollipop/payload)
+	. = ..()
+	payload.change_head_color(color2)
 
 #define PKBORG_DAMPEN_CYCLE_DELAY 2 SECONDS
 

@@ -448,7 +448,7 @@
 		if(AIStatus != AI_ON)//Don't want mindless mobs to have their movement screwed up firing in space
 			newtonian_move(get_dir(targeted_atom, target_from))
 		P.original = targeted_atom
-		P.preparePixelProjectile(targeted_atom, src)
+		P.aim_projectile(targeted_atom, src)
 		P.fire()
 		return P
 

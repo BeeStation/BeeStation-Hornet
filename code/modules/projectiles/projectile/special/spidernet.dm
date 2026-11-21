@@ -1,4 +1,5 @@
 /obj/projectile/bullet/spidernet
+	embed_type = null
 	name = "sticky webbing"
 	icon_state = "spidernet"
 	damage = 0

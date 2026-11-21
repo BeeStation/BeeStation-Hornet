@@ -17,6 +17,7 @@
 	armour_penetration = -15
 
 /obj/projectile/bullet/shotgun_honk
+	embed_type = null
 	name = "honk shotgun slug"
 	icon_state = "banana"
 	damage = 1 // 1 damage because comedy.
@@ -25,6 +26,7 @@
 	bleed_force = 0
 
 /obj/projectile/bullet/shotgun_beanbag
+	embed_type = null
 	name = "beanbag slug"
 	damage = 5
 	disorient_length = 2 SECONDS
@@ -43,6 +45,7 @@
 	damage = 4
 
 /obj/projectile/bullet/shotgun_stunslug
+	embed_type = null
 	name = "stunslug"
 	damage = 5
 	paralyze = 25
@@ -54,34 +57,36 @@
 	color = COLOR_YELLOW
 
 /obj/projectile/bullet/pellet
-	var/tile_dropoff = 0.75
-	var/tile_dropoff_s = 0.5
+	damage_falloff_tile = -0.75
 	ricochets_max = 1
 	ricochet_chance = 50
 	ricochet_decay_chance = 0.9
 	bleed_force = BLEED_SCRATCH
 
 /obj/projectile/bullet/pellet/shotgun_buckshot/armour_piercing
+	embed_type = null
 	name = "armour-piercing buckshot pellet"
 	damage = 6
-	tile_dropoff = 0.5
+	damage_falloff_tile = -0.5
 	armour_penetration = 60
 
 /obj/projectile/bullet/pellet/shotgun_buckshot // Seperated to AP and normal buckshot
 	name = "buckshot pellet"
 	damage = 8
-	tile_dropoff = 0.5
+	damage_falloff_tile = -0.5
 	armour_penetration = 20
+
+// Disorient pellets keep flying once their damage is gone, so they can't use damage_falloff_tile
 
 /obj/projectile/bullet/pellet/shotgun_rubbershot
 	name = "rubbershot pellet"
 	damage = 3
+	damage_falloff_tile = 0
+	embed_type = null
 	disorient_length = 0.5 SECONDS
 	disorient_damage = 12
 	disorient_status_length = 4 SECONDS
 	disorient_stack_status = FALSE
-	tile_dropoff = 0.5
-	tile_dropoff_s = 0
 	ricochets_max = 2
 	ricochet_chance = 80
 	ricochet_incidence_leeway = 60
@@ -90,40 +95,38 @@
 	bleed_force = BLEED_TINY
 
 /obj/projectile/bullet/pellet/shotgun_rubbershot/Range()
-	if(damage <= 0 && tile_dropoff_s == 0)
-		damage = 0
-		tile_dropoff = 0
-		tile_dropoff_s = 0.5
 	..()
+	// The damage wears off first, then the disorient
+	if(damage > 0)
+		damage = max(damage - 0.5, 0)
+	else if(disorient_damage > 0)
+		disorient_damage -= 0.5
 
 /obj/projectile/bullet/pellet/shotgun_incapacitate
 	name = "incapacitating pellet"
 	damage = 4
+	damage_falloff_tile = 0
+	embed_type = null
 	disorient_length = 0.5 SECONDS
 	disorient_damage = 15
 	disorient_status_length = 4 SECONDS
 	disorient_stack_status = FALSE
 
-/obj/projectile/bullet/pellet/Range()
+/obj/projectile/bullet/pellet/shotgun_incapacitate/Range()
 	..()
 	if(damage > 0)
-		damage -= tile_dropoff
-	if(stamina > 0)
-		stamina -= tile_dropoff_s
+		damage = max(damage - 0.75, 0)
 	if(disorient_damage > 0)
-		disorient_damage -= tile_dropoff_s
-	if(damage < 0 && stamina < 0)
-		qdel(src)
+		disorient_damage -= 0.5
 
 /obj/projectile/bullet/pellet/shotgun_metal
-	tile_dropoff = 0.75
 	damage = 8
 	range = 6
 	ricochets_max = 0
 	shrapnel_type = /obj/item/shrapnel/bullet/shotgun
 
 /obj/projectile/bullet/pellet/shotgun_glass
-	tile_dropoff = 0.5
+	damage_falloff_tile = -0.5
 	damage = 6
 	range = 8
 	ricochets_max = 0

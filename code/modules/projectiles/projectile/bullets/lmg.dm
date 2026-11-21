@@ -29,6 +29,8 @@
 	armour_penetration = 5
 
 /obj/projectile/bullet/mm712x82_ap
+	shrapnel_type = null
+	embed_type = null
 	name = "7.12x82mm armor-piercing bullet"
 	damage = 40
 	armour_penetration = 75

@@ -521,7 +521,7 @@
 	playsound(spawn_turf, 'sound/effects/curse2.ogg', 80, 1, -1)
 	var/turf/ownerloc = get_turf(owner)
 	var/obj/projectile/curse_hand/C = new (spawn_turf)
-	C.preparePixelProjectile(ownerloc, spawn_turf)
+	C.aim_projectile(ownerloc, spawn_turf)
 	C.fire()
 
 /obj/effect/temp_visual/curse

@@ -7,6 +7,7 @@
 	icon_state = "foamdart"
 	custom_materials = list(/datum/material/iron = 11.25)
 	harmful = FALSE
+	embed_type = /datum/embedding/foam_dart
 	var/modified = FALSE
 
 /obj/item/ammo_casing/caseless/foam_dart/update_icon_state()
@@ -64,4 +65,5 @@
 	desc = "Whose smart idea was it to use toys as crowd control? Ages 18 and up."
 	projectile_type = /obj/projectile/bullet/reusable/foam_dart/riot
 	icon_state = "foamdart_riot"
+	embed_type = /datum/embedding/foam_dart/riot
 	custom_materials = list(/datum/material/iron = 1125)

@@ -526,7 +526,7 @@
 
 	LE.firer = src
 	LE.def_zone = ran_zone(get_combat_bodyzone(A))
-	LE.preparePixelProjectile(A, src, params)
+	LE.aim_projectile(A, src, params)
 	LE.fire()
 
 /// Simple helper to face what you clicked on, in case it should be needed in more than one place

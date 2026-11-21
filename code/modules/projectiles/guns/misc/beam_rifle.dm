@@ -197,7 +197,7 @@
 			return
 		targloc = get_turf_in_angle(lastangle, current_location, 10)
 	var/mouse_modifiers = params2list(aiming_params)
-	P.preparePixelProjectile(targloc, current_user, mouse_modifiers, 0)
+	P.aim_projectile(targloc, current_user, mouse_modifiers, 0)
 	P.fire(lastangle)
 
 /obj/item/gun/energy/beam_rifle/process()
@@ -388,7 +388,7 @@
 		firing_dir = loaded_projectile.firer.dir
 	if(!loaded_projectile.suppressed && firing_effect_type)
 		new firing_effect_type(get_turf(src), firing_dir)
-	loaded_projectile.preparePixelProjectile(target, user, modifiers, spread)
+	loaded_projectile.aim_projectile(target, user, modifiers, spread)
 	loaded_projectile.fire(gun? gun.lastangle : null, null)
 	loaded_projectile = null
 	return TRUE
