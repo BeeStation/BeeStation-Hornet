@@ -5,7 +5,7 @@
 	firing_effect_type = null
 
 /obj/item/ammo_casing/syringegun/ready_proj(atom/target, mob/living/user, quiet, zone_override = "")
-	if(!BB)
+	if(!loaded_projectile)
 		return
 	if(istype(loc, /obj/item/gun/syringe))
 		var/obj/item/gun/syringe/SG = loc
@@ -13,16 +13,16 @@
 			return
 
 		var/obj/item/reagent_containers/syringe/S = SG.syringes[1]
-		BB.name = S.name
-		var/obj/projectile/bullet/dart/D = BB
+		loaded_projectile.name = S.name
+		var/obj/projectile/bullet/dart/D = loaded_projectile
 		D.piercing = S.proj_piercing
 		SG.syringes.Remove(S)
-		S.forceMove(BB)
+		S.forceMove(loaded_projectile)
 		D.syringe = S
 	else if(istype(loc, /obj/item/mecha_parts/mecha_equipment/medical/syringe_gun))
 		var/obj/item/mecha_parts/mecha_equipment/medical/syringe_gun/syringe_gun = loc
 		var/obj/item/reagent_containers/syringe/loaded_syringe = syringe_gun.syringes[1]
-		var/obj/projectile/bullet/dart/shot_dart = BB
+		var/obj/projectile/bullet/dart/shot_dart = loaded_projectile
 		syringe_gun.reagents.trans_to(shot_dart, min(loaded_syringe.volume, syringe_gun.reagents.total_volume), transfered_by = user)
 		shot_dart.name = loaded_syringe.name
 		shot_dart.piercing = loaded_syringe.proj_piercing
@@ -37,14 +37,14 @@
 	firing_effect_type = null
 
 /obj/item/ammo_casing/chemgun/ready_proj(atom/target, mob/living/user, quiet, zone_override = "")
-	if(!BB)
+	if(!loaded_projectile)
 		return
 	if(istype(loc, /obj/item/gun/chem))
 		var/obj/item/gun/chem/CG = loc
 		if(CG.syringes_left <= 0)
 			return
-		CG.reagents.trans_to(BB, 15, transfered_by = user)
-		BB.name = "chemical dart"
+		CG.reagents.trans_to(loaded_projectile, 15, transfered_by = user)
+		loaded_projectile.name = "chemical dart"
 		CG.syringes_left--
 	return ..()
 
@@ -55,14 +55,14 @@
 	firing_effect_type = null
 
 /obj/item/ammo_casing/bee/ready_proj(atom/target, mob/living/user, quiet, zone_override = "")
-	if(!BB)
+	if(!loaded_projectile)
 		return
 	if(istype(loc, /obj/item/gun/chem))
 		var/obj/item/gun/chem/CG = loc
 		if(CG.syringes_left <= 0)
 			return
-		CG.reagents.trans_to(BB, 5, transfered_by = user)
-		BB.name = "bee"
+		CG.reagents.trans_to(loaded_projectile, 5, transfered_by = user)
+		loaded_projectile.name = "bee"
 		CG.syringes_left--
 	return ..()
 
@@ -73,7 +73,7 @@
 	firing_effect_type = null
 
 /obj/item/ammo_casing/dnainjector/ready_proj(atom/target, mob/living/user, quiet, zone_override = "")
-	if(!BB)
+	if(!loaded_projectile)
 		return
 	if(istype(loc, /obj/item/gun/syringe/dna))
 		var/obj/item/gun/syringe/dna/SG = loc
@@ -81,7 +81,7 @@
 			return
 
 		var/obj/item/dnainjector/S = popleft(SG.syringes)
-		var/obj/projectile/bullet/dnainjector/D = BB
+		var/obj/projectile/bullet/dnainjector/D = loaded_projectile
 		S.forceMove(D)
 		D.injector = S
 	return ..()

@@ -5,7 +5,7 @@
 		if(!throw_proj(target, targloc, user, modifiers, (spread + variance) * (rand() - 0.5)))
 			return FALSE
 	else
-		if(isnull(BB))
+		if(isnull(loaded_projectile))
 			return FALSE
 		AddComponent(/datum/component/pellet_cloud, projectile_type, pellets)
 		SEND_SIGNAL(src, COMSIG_PELLET_CLOUD_INIT, target, user, fired_from, !even_distribution, spread + variance, zone_override, modifiers)
@@ -19,39 +19,39 @@
 	return TRUE
 
 /obj/item/ammo_casing/proc/ready_proj(atom/target, mob/living/user, quiet, zone_override = "", atom/fired_from)
-	if (!BB)
+	if (!loaded_projectile)
 		return
-	BB.original = target
-	BB.firer = user
-	BB.fired_from = fired_from
+	loaded_projectile.original = target
+	loaded_projectile.firer = user
+	loaded_projectile.fired_from = fired_from
 	if (zone_override)
-		BB.def_zone = zone_override
+		loaded_projectile.def_zone = zone_override
 	else
-		BB.def_zone = user.get_combat_bodyzone(target)
-	BB.suppressed = quiet
+		loaded_projectile.def_zone = user.get_combat_bodyzone(target)
+	loaded_projectile.suppressed = quiet
 
-	if(reagents && BB.reagents)
-		reagents.trans_to(BB, reagents.total_volume, transfered_by = user) //For chemical darts/bullets
+	if(reagents && loaded_projectile.reagents)
+		reagents.trans_to(loaded_projectile, reagents.total_volume, transfered_by = user) //For chemical darts/bullets
 		qdel(reagents)
 
 /obj/item/ammo_casing/proc/throw_proj(atom/target, turf/targloc, mob/living/user, list/modifiers, spread)
 	var/turf/current_location = get_turf(user)
-	if (!istype(targloc) || !istype(current_location) || !BB)
+	if (!istype(targloc) || !istype(current_location) || !loaded_projectile)
 		return FALSE
 
 	var/firing_dir
-	if(BB.firer)
-		firing_dir = BB.firer.dir
-	if(!BB.suppressed && firing_effect_type)
+	if(loaded_projectile.firer)
+		firing_dir = loaded_projectile.firer.dir
+	if(!loaded_projectile.suppressed && firing_effect_type)
 		new firing_effect_type(get_turf(src), firing_dir)
 
 	var/direct_target
 	if(target && current_location.Adjacent(targloc, target=targloc, mover=src)) //if the target is right on our location or adjacent (including diagonally if reachable) we'll skip the travelling code in the proj's fire()
 		direct_target = target
 	if(!direct_target)
-		BB.preparePixelProjectile(target, user, modifiers, spread)
-	var/obj/projectile/loaded_projectile_cache = BB
-	BB = null
+		loaded_projectile.preparePixelProjectile(target, user, modifiers, spread)
+	var/obj/projectile/loaded_projectile_cache = loaded_projectile
+	loaded_projectile = null
 	loaded_projectile_cache.fire(null, direct_target)
 	return TRUE
 

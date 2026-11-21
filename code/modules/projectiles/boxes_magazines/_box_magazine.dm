@@ -184,7 +184,7 @@
 /obj/item/ammo_box/magazine/proc/ammo_count(countempties = TRUE)
 	var/boolets = 0
 	for(var/obj/item/ammo_casing/bullet in stored_ammo)
-		if(bullet && (bullet.BB || countempties))
+		if(bullet && (bullet.loaded_projectile || countempties))
 			boolets++
 	return boolets
 

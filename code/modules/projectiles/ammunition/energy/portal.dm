@@ -19,6 +19,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/ammo_casing/energy/wormhole)
 
 /obj/item/ammo_casing/energy/wormhole/throw_proj(atom/target, turf/targloc, mob/living/user, list/modifiers, spread)
 	. = ..()
-	if(istype(BB, /obj/projectile/beam/wormhole))
-		var/obj/projectile/beam/wormhole/WH = BB
+	if(istype(loaded_projectile, /obj/projectile/beam/wormhole))
+		var/obj/projectile/beam/wormhole/WH = loaded_projectile
 		WH.gun = gun

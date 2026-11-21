@@ -1108,10 +1108,10 @@
 
 /obj/item/toy/cards/singlecard/apply_card_vars(obj/item/toy/cards/singlecard/newobj,obj/item/toy/cards/sourceobj)
 	..()
-	newobj.embedding = sourceobj.embedding
+	newobj.embed_type = sourceobj.embed_type
+	newobj.set_embed(newobj.embed_type)
 	newobj.card_sharpness = sourceobj.card_sharpness
 	newobj.sharpness = sourceobj.card_sharpness
-	newobj.updateEmbedding()
 
 /obj/item/toy/cards/singlecard/examine(mob/user)
 	. = ..()
@@ -1200,6 +1200,11 @@
 /*
 || Syndicate playing cards, for pretending you're Gambit and playing poker for the nuke disk. ||
 */
+/datum/embedding/syndicate_card //less painful than throwing stars
+	pain_mult = 1
+	embed_chance = 80
+	fall_chance = 0
+
 /obj/item/toy/cards/deck/syndicate
 	name = "suspicious looking deck of cards"
 	desc = "A deck of space-grade playing cards. They seem unusually rigid."
@@ -1209,7 +1214,7 @@
 	card_force = 5
 	card_throwforce = 12
 	card_throw_speed = 6
-	embedding = list("pain_mult" = 1, "embed_chance" = 80, "max_damage_mult" = 8, "fall_chance" = 0, "embed_chance_turf_mod" = 15, "armour_block" = 60) //less painful than throwing stars
+	embed_type = /datum/embedding/syndicate_card
 	card_sharpness = SHARP
 	bleed_force = BLEED_SURFACE
 	card_throw_range = 7

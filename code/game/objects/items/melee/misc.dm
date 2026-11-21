@@ -588,14 +588,16 @@
 	force = 6
 	throwforce = 10
 	max_integrity = 30
-	embedding = list(
-		"embed_chance" = 100,
-		"fall_chance" = 0,
-		"rip_time" = 2.5 SECONDS, // this is actually 5 seconds because it gets multiplied by the w_class
-	)
+	embed_type = /datum/embedding/stake
 
 	///Time it takes to embed the stake into someone's chest.
 	var/staketime = 4 SECONDS
+
+/datum/embedding/stake
+	embed_chance = 100
+	fall_chance = 0
+	impact_pain_mult = 0
+	rip_time = 2.5 SECONDS // this is actually 5 seconds because it gets multiplied by the w_class
 
 /obj/item/stake/attack(mob/living/target, mob/living/user, list/modifiers)
 	. = ..()
@@ -639,7 +641,7 @@
 	REMOVE_TRAIT(target, TRAIT_BEINGSTAKED, TRAIT_VAMPIRE)
 
 	// Actually embed the stake and apply damage
-	if(!tryEmbed(target.get_bodypart(BODY_ZONE_CHEST), TRUE, TRUE))
+	if(!force_embed(target, BODY_ZONE_CHEST))
 		return
 
 	target.apply_damage(force * 2, BRUTE, BODY_ZONE_CHEST)

@@ -98,25 +98,21 @@
 	throw_range = 7
 	attack_verb_continuous = list("slashes", "stabs", "slices", "tears", "lacerates", "rips", "cuts")
 	attack_verb_simple = list("slash", "stab", "slice", "tear", "lacerate", "rip", "cut")
-	embedding = list("pain_mult" = 4, "embed_chance" = 65, "fall_chance" = 10, "ignore_throwspeed_threshold" = TRUE, "armour_block" = 60)
+	embed_type = /datum/embedding/combat_knife/venom
 	var/amount_per_transfer_from_this = 10
 	var/list/possible_transfer_amounts
 	desc = "An infamous knife of syndicate design, it has a tiny hole going through the blade to the handle which stores toxins."
 	custom_materials = null
 
-/obj/item/knife/venom/embedded(atom/target)
-	. = ..()
-	if(!reagents.total_volume)
+/datum/embedding/combat_knife/venom
+
+/datum/embedding/combat_knife/venom/on_successful_embed(mob/living/carbon/victim, obj/item/bodypart/target_limb)
+	if(!parent.reagents?.total_volume || !victim.reagents)
 		return
 
-	if(isliving(target))
-		var/mob/living/M = target
-		if(!M.reagents)
-			return
-
-		//If they were willing to throw the knife on a base 65% embed chance, give their target the entire payload
-		reagents.expose(M, INJECT, reagents.total_volume)
-		reagents.trans_to(M, reagents.total_volume)
+	//If they were willing to throw the knife, give their target the entire payload
+	parent.reagents.expose(victim, INJECT, parent.reagents.total_volume)
+	parent.reagents.trans_to(victim, parent.reagents.total_volume)
 
 /obj/item/knife/venom/attack(mob/living/M, mob/user)
 	. = ..()
@@ -160,7 +156,7 @@
 	icon_state = "buckknife"
 	icon = 'icons/obj/knives.dmi'
 	desc = "A military combat utility survival knife."
-	embedding = list("pain_mult" = 4, "embed_chance" = 65, "fall_chance" = 10, "ignore_throwspeed_threshold" = TRUE, "armour_block" = 60)
+	embed_type = /datum/embedding/combat_knife
 	force = 20
 	throwforce = 20
 	attack_verb_continuous = list("slashes", "stabs", "slices", "tears", "lacerates", "rips", "cuts")
@@ -168,11 +164,20 @@
 	bayonet = TRUE
 	custom_price = 100
 
+/datum/embedding/combat_knife
+	pain_mult = 4
+	embed_chance = 85
+	fall_chance = 10
+	ignore_throwspeed_threshold = TRUE
+
+/datum/embedding/combat_knife/weak
+	pain_mult = 1.5
+
 /obj/item/knife/combat/survival
 	name = "survival knife"
 	icon = 'icons/obj/knives.dmi'
 	icon_state = "survivalknife"
-	embedding = list("pain_mult" = 4, "embed_chance" = 35, "fall_chance" = 10, "armour_block" = 40)
+	embed_type = /datum/embedding/combat_knife/weak
 	desc = "A hunting grade survival knife."
 	force = 15
 	throwforce = 15
@@ -186,7 +191,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/swords_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/swords_righthand.dmi'
 	desc = "A sharpened bone. The bare minimum in survival."
-	embedding = list("pain_mult" = 4, "embed_chance" = 35, "fall_chance" = 10, "armour_block" = 40)
+	embed_type = /datum/embedding/combat_knife/weak
 	obj_flags = parent_type::obj_flags & ~CONDUCTS_ELECTRICITY
 	force = 15
 	armour_penetration = 50
@@ -198,6 +203,7 @@
 	icon = 'icons/obj/items_cyborg.dmi'
 	icon_state = "knife_cyborg"
 	desc = "A cyborg-mounted plasteel knife. Extremely sharp and durable."
+	embed_type = null
 
 /obj/item/knife/shiv
 	name = "glass shiv"
@@ -212,7 +218,7 @@
 	throwforce = 8
 	throw_speed = 5 //yeets
 	armour_penetration = 10 //spear has 10 armour pen, I think its fitting another glass tipped item should have it too
-	embedding = list("embedded_pain_multiplier" = 6, "embed_chance" = 40, "embedded_fall_chance" = 5, "armour_block" = 30) // Incentive to disengage/stop chasing when stuck
+	embed_type = /datum/embedding/combat_knife/weak
 	attack_verb_continuous = list("sticks", "shanks")
 	attack_verb_simple = list("stuck", "shank")
 	custom_materials = list(/datum/material/glass=400)

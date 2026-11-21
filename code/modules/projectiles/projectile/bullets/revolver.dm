@@ -49,7 +49,20 @@
 	damage = 15
 	armour_penetration = -30
 	ricochets_max = 0
-	shrapnel_type = /obj/item/shrapnel/bullet/c38/dumdum
+	shrapnel_type = /obj/item/shrapnel/bullet
+	embed_type = /datum/embedding/bullet/c38/dumdum
+	wound_falloff_tile = -5
+	embed_falloff_tile = -15
+
+/datum/embedding/bullet/c38/dumdum
+	embed_chance = 75
+	fall_chance = 3
+	jostle_chance = 4
+	ignore_throwspeed_threshold = TRUE
+	pain_stam_pct = 0.4
+	pain_mult = 5
+	jostle_pain_mult = 6
+	rip_time = 1 SECONDS
 
 /obj/projectile/bullet/c38/trac
 	name = ".38 TRAC bullet"

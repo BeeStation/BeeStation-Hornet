@@ -12,8 +12,15 @@
 	max_amount = 5
 	merge_type = /obj/item/stack/sticky_tape
 
-	var/list/conferred_embed = EMBED_HARMLESS
+	/// Embed applied to the target when wrapped with this tape.
+	var/conferred_embed = /datum/embedding/sticky_tape
 	var/overwrite_existing = FALSE
+
+/datum/embedding/sticky_tape
+	pain_mult = 0
+	jostle_pain_mult = 0
+	ignore_throwspeed_threshold = TRUE
+	immune_traits = null
 
 /obj/item/stack/sticky_tape/afterattack(obj/item/I, mob/living/user, proximity_flag)
 	if (proximity_flag != 1)
@@ -22,7 +29,7 @@
 	if(!istype(I))
 		return
 
-	if(I.embedding == conferred_embed)
+	if(I.get_embed()?.type == conferred_embed)
 		to_chat(user, span_warning("[I] is already coated in [src]!"))
 		return
 
@@ -40,8 +47,7 @@
 			user.put_in_hands(O)
 			return
 
-		I.embedding = conferred_embed
-		I.updateEmbedding()
+		I.set_embed(conferred_embed)
 		to_chat(user, span_notice("You finish wrapping [I] with [src]."))
 		use(1)
 		I.name = "[prefix] [I.name]"
@@ -56,8 +62,12 @@
 	desc = "Quite possibly the most mischevious substance in the galaxy. Use with extreme lack of caution."
 	icon_state = "tape_y"
 	prefix = "super sticky"
-	conferred_embed = EMBED_HARMLESS_SUPERIOR
+	conferred_embed = /datum/embedding/sticky_tape/super
 	merge_type = /obj/item/stack/sticky_tape
+
+/datum/embedding/sticky_tape/super
+	embed_chance = 100
+	fall_chance = 0.1
 
 /obj/item/stack/sticky_tape/pointy
 	name = "pointy tape"
@@ -65,8 +75,11 @@
 	desc = "Used for sticking to things for sticking said things inside people."
 	icon_state = "tape_evil"
 	prefix = "pointy"
-	conferred_embed = EMBED_POINTY
+	conferred_embed = /datum/embedding/pointy_tape
 	merge_type = /obj/item/stack/sticky_tape/pointy
+
+/datum/embedding/pointy_tape
+	ignore_throwspeed_threshold = TRUE
 
 /obj/item/stack/sticky_tape/pointy/super
 	name = "super pointy tape"
@@ -74,19 +87,25 @@
 	desc = "You didn't know tape could look so sinister. Welcome to Space Station 13."
 	icon_state = "tape_spikes"
 	prefix = "super pointy"
-	conferred_embed = EMBED_POINTY_SUPERIOR
+	conferred_embed = /datum/embedding/pointy_tape/super
 	merge_type = /obj/item/stack/sticky_tape/pointy/super
+
+/datum/embedding/pointy_tape/super
+	embed_chance = 100
 
 /obj/item/stack/sticky_tape/duct
 	name = "duct tape"
 	singular_name = "duct tape"
 	desc = "Tape designed for sealing punctures, holes and breakages in objects. Engineers swear by this stuff for practically all kinds of repairs. Maybe a little TOO much..."
 	prefix = "duct taped"
-	conferred_embed = EMBED_IMPOSSIBLE
+	conferred_embed = /datum/embedding/sticky_tape/duct
 	merge_type = /obj/item/stack/sticky_tape/duct
 	var/object_repair_value = 30
 	amount = 10
 	max_amount = 10
+
+/datum/embedding/sticky_tape/duct
+	embed_chance = 0 //Wrapping something in duct tape is basically ensuring it never embeds.
 
 /obj/item/stack/sticky_tape/duct/afterattack_secondary(atom/interacting_with, mob/living/user, proximity_flag)
 	. = SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN

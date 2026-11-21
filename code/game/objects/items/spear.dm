@@ -14,7 +14,7 @@
 
 	throwforce = 20
 	throw_speed = 4
-	embedding = list("armour_block" = 60, "max_damage_mult" = 0.5)
+	embed_type = /datum/embedding/spear
 	armour_penetration = 10
 	custom_materials = list(/datum/material/iron=1150, /datum/material/glass=2075)
 	hitsound = 'sound/weapons/bladeslice.ogg'
@@ -34,6 +34,11 @@
 /datum/armor/item_spear
 	fire = 50
 	acid = 30
+
+/datum/embedding/spear
+	impact_pain_mult = 2
+	remove_pain_mult = 4
+	jostle_chance = 2.5
 
 /obj/item/spear/Initialize(mapload)
 	. = ..()
@@ -223,7 +228,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/spear/explosive)
 	slot_flags = ITEM_SLOT_BACK
 	throwforce = 22
 	throw_speed = 4
-	embedding = list("armour_block" = 30, "max_damage_mult" = 0.5)
 	armour_penetration = 10
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	attack_verb_continuous = list("attacks", "pokes", "jabs", "tears", "lacerates", "gores")

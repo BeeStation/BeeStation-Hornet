@@ -437,7 +437,7 @@
 					span_notice("[src] examines [p_them()]self."),
 					span_notice("You check yourself for shrapnel.")
 				)
-			var/harmless = weapon.isEmbedHarmless()
+			var/harmless = weapon.get_embed().is_harmless()
 			var/stuck_wordage = harmless ? "stuck to" : "embedded in"
 			var/embed_class = harmless ? "notice italics" : "boldwarning"
 			to_chat(src, "\t<a class='[embed_class]' href='byond://?src=[REF(src)];embedded_object=[REF(weapon)];embedded_limb=[REF(limb)]'>There is [icon2html(weapon, src)] \a [weapon] [stuck_wordage] your [limb.plaintext_zone]!</a>")

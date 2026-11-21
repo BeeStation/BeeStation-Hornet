@@ -475,7 +475,7 @@
 
 /obj/item/gun/proc/fire_shot_at(mob/living/user, atom/target, message = TRUE, list/modifiers, zone_override = "", aimed = FALSE)
 	// If we have nothing chambered, fire an empty shot
-	if(!chambered || !chambered.BB)
+	if(!chambered || !chambered.loaded_projectile)
 		shoot_with_empty_chamber(user)
 		firing_burst = FALSE
 		return FALSE
@@ -655,12 +655,12 @@
 
 	target.visible_message(span_warning("[user] pulls the trigger!"), span_userdanger("[(user == target) ? "You pull" : "[user] pulls"] the trigger!"))
 
-	if(chambered?.BB)
-		chambered.BB.damage *= 5
+	if(chambered?.loaded_projectile)
+		chambered.loaded_projectile.damage *= 5
 
 	var/fired = process_fire(target, user, TRUE, modifiers, BODY_ZONE_HEAD)
-	if(!fired && chambered?.BB)
-		chambered.BB.damage /= 5
+	if(!fired && chambered?.loaded_projectile)
+		chambered.loaded_projectile.damage /= 5
 
 /obj/item/gun/proc/unlock() //used in summon guns and as a convience for admins
 	if(pin)
@@ -669,14 +669,14 @@
 
 //Happens before the actual projectile creation
 /obj/item/gun/proc/before_firing(atom/target, mob/user, aimed)
-	if(aimed == GUN_AIMED && chambered?.BB)
+	if(aimed == GUN_AIMED && chambered?.loaded_projectile)
 		// Faster bullets to account for the fact you've given the target a big warning they're about to be shot
-		chambered.BB.speed = initial(chambered.BB.speed) * 0.5
-		chambered.BB.damage = initial(chambered.BB.damage) * 2
+		chambered.loaded_projectile.speed = initial(chambered.loaded_projectile.speed) * 0.5
+		chambered.loaded_projectile.damage = initial(chambered.loaded_projectile.damage) * 2
 	if(aimed == GUN_AIMED_POINTBLANK)
 		// Execution kill
-		chambered.BB.speed = initial(chambered.BB.speed) * 0.25
-		chambered.BB.damage = initial(chambered.BB.damage) * 6
+		chambered.loaded_projectile.speed = initial(chambered.loaded_projectile.speed) * 0.25
+		chambered.loaded_projectile.damage = initial(chambered.loaded_projectile.damage) * 6
 	return SEND_SIGNAL(user, COMSIG_MOB_BEFORE_FIRE_GUN, src, target, aimed)
 
 /obj/item/gun/atom_break(damage_flag)

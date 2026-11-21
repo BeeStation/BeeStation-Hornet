@@ -1,7 +1,3 @@
-GLOBAL_VAR_INIT(stickpocalypse, FALSE) // if true, all non-embeddable items will be able to harmlessly stick to people when thrown
-
-GLOBAL_VAR_INIT(embedpocalypse, FALSE) // if true, all items will be able to embed in people, takes precedence over stickpocalypse
-
 GLOBAL_DATUM_INIT(welding_sparks, /mutable_appearance, mutable_appearance('icons/effects/welding_effect.dmi', "welding_sparks", GASFIRE_LAYER, ABOVE_LIGHTING_PLANE))
 
 GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
@@ -130,6 +126,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/slowdown = 0
 	/// Percentage of armour effectiveness to remove
 	var/armour_penetration = 0
+	///Whether or not our object doubles the value of affecting armour
+	var/weak_against_armour = FALSE
 	/// The click cooldown given after attacking. Lower numbers means faster attacks
 	var/attack_speed = CLICK_CD_MELEE
 	/// The click cooldown on secondary attacks. Lower numbers mean faster attacks. Will use attack_speed if undefined.
@@ -157,8 +155,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 	mouse_drag_pointer = MOUSE_ACTIVE_POINTER //the icon to indicate this object is being dragged
 
-	/// Used for when things get stuck in you and need to be surgically removed. See [/datum/embedding_behavior]
-	var/list/embedding = NONE
+	/// Does it embed and if yes, what kind of embed
+	var/embed_type
+	/// Stores embedding data
+	VAR_PROTECTED/datum/embedding/embed_data
 
 	/// For flags such as GLASSESCOVERSEYES to show which slots this item can cover. See _DEFINES/inventory.dm
 	var/flags_cover = 0
@@ -288,18 +288,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 	add_weapon_description()
 
-	// this code is stupid, i know, i don't care, this is what it was equivalent to before i touched it
-	if(!LAZYLEN(embedding))
-		if(GLOB.embedpocalypse)
-			embedding = EMBED_POINTY
-			name = "pointy [name]"
-		else if(GLOB.stickpocalypse)
-			embedding = EMBED_HARMLESS
-			name = "sticky [name]"
-	updateEmbedding()
-
 	if(sharpness) //give sharp objects butchering functionality, for consistency
 		AddComponent(/datum/component/butchering, 80 * get_toolspeed())
+
+	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_NEW_ITEM, src)
 
 /obj/item/Destroy(force)
 	master = null
@@ -429,6 +421,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	forceMove(T)
 
 /obj/item/examine_tags(mob/user)
+	get_embed() // The embedding datum adds its own tag, so it has to exist before we collect them
 	var/list/parent_tags = ..()
 	parent_tags.Insert(1, weight_class_to_text(w_class)) // To make size display first, otherwise it looks goofy
 	. = parent_tags
@@ -1017,6 +1010,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	do_drop_animation(location)
 
 /obj/item/pre_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
+	get_embed() // Ensure that embedding is lazyloaded before we impact the target, if we can have it
 	var/impact_flags = ..()
 	if(w_class < WEIGHT_CLASS_NORMAL)
 		impact_flags |= COMPONENT_MOVABLE_IMPACT_FLIP_HITPUSH
@@ -1418,13 +1412,6 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	// This should remove the IN_INVENTORY flag. Otherwise we'll end up having a loop
 	return owner.transferItemToLoc(src, destination, force = TRUE, silent = TRUE, animated = FALSE)
 
-/obj/item/proc/embedded(atom/embedded_target)
-
-/obj/item/proc/unembedded()
-	if(item_flags & DROPDEL && !QDELETED(src))
-		QDEL_NULL(src)
-		return TRUE
-
 /obj/item/proc/canStrip(mob/stripper, mob/owner)
 	SHOULD_BE_PURE(TRUE)
 	return !HAS_TRAIT(src, TRAIT_NODROP)
@@ -1450,19 +1437,6 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		if(3)
 			take_damage(20, BRUTE, BOMB, 0)
 
-///Does the current embedding var meet the criteria for being harmless? Namely, does it have a pain multiplier and jostle pain mult of 0? If so, return true.
-/obj/item/proc/isEmbedHarmless()
-	if(embedding)
-		return (!embedding["pain_mult"] && !embedding["jostle_pain_mult"])
-
-///In case we want to do something special (like self delete) upon failing to embed in something, return true
-/obj/item/proc/failedEmbed()
-	if(item_flags & DROPDEL && !QDELETED(src))
-		QDEL_NULL(src)
-		return TRUE
-	if(istype(src, /obj/item/shrapnel))
-		src.disableEmbedding()
-
 ///Called by the carbon throw_item() proc. Returns null if the item negates the throw, or a reference to the thing to suffer the throw else.
 /obj/item/proc/on_thrown(mob/living/carbon/user, atom/target)
 	if((item_flags & ABSTRACT) || HAS_TRAIT(src, TRAIT_NODROP))
@@ -1472,52 +1446,6 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		to_chat(user, span_notice("You set [src] down gently on the ground."))
 		return
 	return src
-
-/**
-  * tryEmbed() is for when you want to try embedding something without dealing with the damage + hit messages of calling hitby() on the item while targeting the target.
-  *
-  * Really, this is used mostly with projectiles with shrapnel payloads, from [/datum/element/embed/proc/checkEmbedProjectile], and called on said shrapnel. Mostly acts as an intermediate between different embed elements.
-  *
-  * Arguments:
-  * * target- Either a body part or a carbon. What are we hitting?
-  * * forced- Do we want this to go through 100%?
-  */
-/obj/item/proc/tryEmbed(atom/target, forced=FALSE, silent=FALSE)
-	if(!isbodypart(target) && !iscarbon(target))
-		return
-	if(!forced && !LAZYLEN(embedding))
-		return
-
-	if(SEND_SIGNAL(src, COMSIG_EMBED_TRY_FORCE, target, forced, silent))
-		return TRUE
-	failedEmbed()
-
-///For when you want to disable an item's embedding capabilities (like transforming weapons and such), this proc will detach any active embed elements from it.
-/obj/item/proc/disableEmbedding()
-	SEND_SIGNAL(src, COMSIG_ITEM_DISABLE_EMBED)
-	return
-
-///For when you want to add/update the embedding on an item. Uses the vars in [/obj/item/embedding], and defaults to config values for values that aren't set. Will automatically detach previous embed elements on this item.
-/obj/item/proc/updateEmbedding()
-	SHOULD_CALL_PARENT(TRUE)
-
-	if(!islist(embedding) || !LAZYLEN(embedding))
-		return
-
-	AddElement(/datum/element/embed,\
-		embed_chance = (!isnull(embedding["embed_chance"]) ? embedding["embed_chance"] : EMBED_CHANCE),\
-		fall_chance = (!isnull(embedding["fall_chance"]) ? embedding["fall_chance"] : EMBEDDED_ITEM_FALLOUT),\
-		pain_chance = (!isnull(embedding["pain_chance"]) ? embedding["pain_chance"] : EMBEDDED_PAIN_CHANCE),\
-		pain_mult = (!isnull(embedding["pain_mult"]) ? embedding["pain_mult"] : EMBEDDED_PAIN_MULTIPLIER),\
-		max_damage_mult = (!isnull(embedding["max_damage_mult"]) ? embedding["max_damage_mult"] : EMBEDDED_MAX_DAMAGE_MULTIPLIER),\
-		remove_pain_mult = (!isnull(embedding["remove_pain_mult"]) ? embedding["remove_pain_mult"] : EMBEDDED_UNSAFE_REMOVAL_PAIN_MULTIPLIER),\
-		rip_time = (!isnull(embedding["rip_time"]) ? embedding["rip_time"] : EMBEDDED_UNSAFE_REMOVAL_TIME),\
-		ignore_throwspeed_threshold = (!isnull(embedding["ignore_throwspeed_threshold"]) ? embedding["ignore_throwspeed_threshold"] : FALSE),\
-		jostle_chance = (!isnull(embedding["jostle_chance"]) ? embedding["jostle_chance"] : EMBEDDED_JOSTLE_CHANCE),\
-		jostle_pain_mult = (!isnull(embedding["jostle_pain_mult"]) ? embedding["jostle_pain_mult"] : EMBEDDED_JOSTLE_PAIN_MULTIPLIER),\
-		pain_stam_pct = (!isnull(embedding["pain_stam_pct"]) ? embedding["pain_stam_pct"] : EMBEDDED_PAIN_STAM_PCT),\
-		armour_block = (!isnull(embedding["armour_block"]) ? embedding["armour_block"] : EMBEDDED_ARMOUR_BLOCK))
-	return TRUE
 
 /// How many different types of mats will be counted in a bite?
 #define MAX_MATS_PER_BITE 2
@@ -1547,7 +1475,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 		victim.apply_damage(max(15, force), BRUTE, BODY_ZONE_HEAD)
 		victim.losebreath += 2
-		if(tryEmbed(victim.get_bodypart(BODY_ZONE_CHEST), forced = TRUE)) //and if it embeds successfully in their chest, cause a lot of pain
+		if(force_embed(victim, BODY_ZONE_CHEST)) //and if it embeds successfully in their chest, cause a lot of pain
 			victim.apply_damage(max(25, force*1.5), BRUTE, BODY_ZONE_CHEST)
 			victim.losebreath += 6
 			discover_after = FALSE
@@ -1775,3 +1703,40 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	RETURN_TYPE(/obj/item)
 
 	return src
+
+/// Fetches, or lazyloads, our embedding datum
+/obj/item/proc/get_embed()
+	RETURN_TYPE(/datum/embedding)
+	// Something may call this during qdeleting, which would cause a harddel
+	if (QDELETED(src))
+		return null
+	if (embed_data)
+		return embed_data
+	if (embed_type)
+		embed_data = new embed_type(src)
+	return embed_data
+
+/// Sets our embedding datum to a different one. Can also take types
+/obj/item/proc/set_embed(datum/embedding/new_embed)
+	if (new_embed == embed_data)
+		return
+
+	// Needs to be QDELETED as embed data uses this to clean itself up from its parent (us)
+	if (!QDELETED(embed_data))
+		qdel(embed_data)
+
+	if (ispath(new_embed))
+		new_embed = new new_embed(src)
+
+	embed_data = new_embed
+	SEND_SIGNAL(src, COMSIG_ITEM_EMBEDDING_UPDATE)
+
+/// Embed ourselves into an object if we possess embedding data
+/obj/item/proc/force_embed(mob/living/carbon/victim, obj/item/bodypart/target_limb)
+	if (!istype(victim))
+		return FALSE
+
+	if (!istype(target_limb))
+		target_limb = victim.get_bodypart(target_limb) || victim.get_bodypart()
+
+	return get_embed()?.embed_into(victim, target_limb)

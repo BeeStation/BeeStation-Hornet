@@ -354,24 +354,24 @@
 		. = ""
 	else
 		var/obj/item/ammo_casing/energy/E = ammo_type[select]
-		var/obj/projectile/energy/BB = E.BB
-		if(!BB)
+		var/obj/projectile/energy/loaded_projectile = E.loaded_projectile
+		if(!loaded_projectile)
 			. = ""
-		else if(BB.nodamage || !BB.damage || BB.damage_type == STAMINA)
+		else if(loaded_projectile.nodamage || !loaded_projectile.damage || loaded_projectile.damage_type == STAMINA)
 			user.visible_message(span_danger("[user] tries to light [A.loc == user ? "[user.p_their()] [A.name]" : A] with [src], but it doesn't do anything. Dumbass."))
 			playsound(user, E.fire_sound, 50, 1)
-			playsound(user, BB.hitsound, 50, 1)
+			playsound(user, loaded_projectile.hitsound, 50, 1)
 			cell.use(E.e_cost)
 			. = ""
-		else if(BB.damage_type != BURN)
+		else if(loaded_projectile.damage_type != BURN)
 			user.visible_message(span_danger("[user] tries to light [A.loc == user ? "[user.p_their()] [A.name]" : A] with [src], but only succeeds in utterly destroying it. Dumbass."))
 			playsound(user, E.fire_sound, 50, 1)
-			playsound(user, BB.hitsound, 50, 1)
+			playsound(user, loaded_projectile.hitsound, 50, 1)
 			cell.use(E.e_cost)
 			qdel(A)
 			. = ""
 		else
 			playsound(user, E.fire_sound, 50, 1)
-			playsound(user, BB.hitsound, 50, 1)
+			playsound(user, loaded_projectile.hitsound, 50, 1)
 			cell.use(E.e_cost)
 			. = span_danger("[user] casually lights [A.loc == user ? "[user.p_their()] [A.name]" : A] with [src]. Damn.")

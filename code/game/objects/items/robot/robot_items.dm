@@ -534,10 +534,10 @@
 		return FALSE
 	candy--
 	var/obj/item/ammo_casing/caseless/lollipop/A = new /obj/item/ammo_casing/caseless/lollipop(src)
-	A.BB.damage = hitdamage
+	A.loaded_projectile.damage = hitdamage
 	if(hitdamage)
-		A.BB.nodamage = FALSE
-	A.BB.speed = 0.5
+		A.loaded_projectile.nodamage = FALSE
+	A.loaded_projectile.speed = 0.5
 	playsound(src.loc, 'sound/machines/click.ogg', 50, 1)
 	A.fire_casing(target, user, modifiers, fired_from = src)
 	user.visible_message(span_warning("[user] blasts a flying lollipop at [target]!"))
@@ -549,11 +549,11 @@
 		return FALSE
 	candy--
 	var/obj/item/ammo_casing/caseless/gumball/A = new /obj/item/ammo_casing/caseless/gumball(src)
-	A.BB.damage = hitdamage
+	A.loaded_projectile.damage = hitdamage
 	if(hitdamage)
-		A.BB.nodamage = FALSE
-	A.BB.speed = 0.5
-	A.BB.color = rgb(rand(0, 255), rand(0, 255), rand(0, 255))
+		A.loaded_projectile.nodamage = FALSE
+	A.loaded_projectile.speed = 0.5
+	A.loaded_projectile.color = rgb(rand(0, 255), rand(0, 255), rand(0, 255))
 	playsound(src.loc, 'sound/weapons/bulletflyby3.ogg', 50, 1)
 	A.fire_casing(target, user, modifiers, fired_from = src)
 	user.visible_message(span_warning("[user] shoots a high-velocity gumball at [target]!"))

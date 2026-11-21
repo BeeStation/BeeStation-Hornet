@@ -140,8 +140,10 @@
 	return disabled
 
 ///Remove a specific embedded item from the carbon mob
-/mob/living/carbon/proc/remove_embedded_object(obj/item/I)
-	SEND_SIGNAL(src, COMSIG_CARBON_EMBED_REMOVAL, I)
+/mob/living/carbon/proc/remove_embedded_object(obj/item/embedded)
+	if (embedded.get_embed()?.owner != src)
+		return
+	embedded.get_embed().remove_embedding()
 
 ///Remove all embedded objects from all limbs on the carbon mob
 /mob/living/carbon/proc/remove_all_embedded_objects()
@@ -152,7 +154,7 @@
 /mob/living/carbon/proc/has_embedded_objects(include_harmless=FALSE)
 	for(var/obj/item/bodypart/bodypart as anything in get_bodyparts())
 		for(var/obj/item/embedded as anything in bodypart.embedded_objects)
-			if(!include_harmless && embedded.isEmbedHarmless())
+			if(!include_harmless && embedded.get_embed().is_harmless(consider_stamina = TRUE))
 				continue
 			return TRUE
 

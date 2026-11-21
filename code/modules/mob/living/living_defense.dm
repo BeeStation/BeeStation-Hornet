@@ -2,11 +2,13 @@
 /// 0 represents 0% protection, while 100 represents 100% protection.
 /// The return value for this proc can be negative, indicating that the damage values should be increased.
 /// A message will be thrown to the user if their armour protects them, unless the silent flag is set.
-/mob/living/proc/run_armor_check(def_zone = null, attack_flag = MELEE, absorb_text = null, soften_text = null, armour_penetration, penetrated_text, silent=FALSE)
+/mob/living/proc/run_armor_check(def_zone = null, attack_flag = MELEE, absorb_text = null, soften_text = null, armour_penetration, penetrated_text, silent=FALSE, weak_against_armour = FALSE)
 	var/armor = getarmor(def_zone, attack_flag, penetration = armour_penetration)
 
 	if(armor <= 0)
 		return armor
+	if(weak_against_armour)
+		armor *= ARMOR_WEAKENED_MULTIPLIER
 
 	// This equation will reach a max value of 75
 	armor = STANDARDISE_ARMOUR(armor)
@@ -89,9 +91,19 @@
 		return BULLET_ACT_BLOCK
 	else if(bullet_signal & COMSIG_ATOM_BULLET_ACT_HIT)
 		return BULLET_ACT_HIT
-	var/armor = run_armor_check(def_zone, P.armor_flag, "","",P.armour_penetration)
+	var/armor = run_armor_check(def_zone, P.armor_flag, "","",P.armour_penetration, weak_against_armour = P.weak_against_armour)
 	if(!P.nodamage)
-		apply_damage(P.damage, P.damage_type, def_zone, armor)
+		apply_damage(
+			damage = P.damage,
+			damagetype = P.damage_type,
+			def_zone = def_zone,
+			blocked = armor,
+			wound_bonus = P.wound_bonus,
+			exposed_wound_bonus = P.exposed_wound_bonus,
+			sharpness = P.sharpness,
+			attack_direction = get_dir(P.starting, src),
+			attacking_item = P,
+		)
 		if(P.disorient_length && takes_stamina_damage())
 			Disorient(P.disorient_length, P.disorient_damage, paralyze = P.disorient_status_length, stack_status = P.disorient_stack_status, protection = armor)
 		if(P.dismemberment)
@@ -132,7 +144,7 @@
 		var/obj/item/I = AM
 		var/zone = ran_zone(BODY_ZONE_CHEST, 65)//Hits a random part of the body, geared towards the chest
 		var/dtype = BRUTE
-		var/nosell_hit = SEND_SIGNAL(I, COMSIG_MOVABLE_IMPACT_ZONE, src, zone, blocked, throwingdatum) // TODO: find a better way to handle hitpush and skipcatch for humans
+		var/nosell_hit = (SEND_SIGNAL(I, COMSIG_MOVABLE_IMPACT_ZONE, src, zone, blocked, throwingdatum) & MOVABLE_IMPACT_ZONE_OVERRIDE) // TODO: find a better way to handle hitpush and skipcatch for humans
 		if(nosell_hit)
 			skipcatch = TRUE
 			hitpush = FALSE
@@ -140,11 +152,18 @@
 		if(blocked)
 			return TRUE
 
+		// The embedding already dealt the impact damage
+		if(nosell_hit)
+			var/mob/thrown_by = throwingdatum?.get_thrower()
+			if(thrown_by)
+				log_combat(thrown_by, src, "threw and hit", I, important = I.force)
+			return ..(AM, skipcatch, hitpush, blocked, throwingdatum)
+
 		if(!blocked)
 			visible_message(span_danger("[src] is hit by [I]!"), \
 							span_userdanger("You're hit by [I]!"))
-			var/armor = run_armor_check(zone, MELEE, "Your armor has protected your [parse_zone(zone)].", "Your armor has softened hit to your [parse_zone(zone)].",I.armour_penetration)
-			apply_damage(I.throwforce, dtype, zone, armor)
+			var/armor = run_armor_check(zone, MELEE, "Your armor has protected your [parse_zone(zone)].", "Your armor has softened hit to your [parse_zone(zone)].",I.armour_penetration, weak_against_armour = I.weak_against_armour)
+			apply_damage(I.throwforce, dtype, zone, armor, sharpness = I.get_sharpness(), attacking_item = I)
 
 			var/mob/thrown_by = throwingdatum?.get_thrower()
 			if(thrown_by)

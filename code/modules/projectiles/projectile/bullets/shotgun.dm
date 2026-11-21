@@ -128,12 +128,23 @@
 	range = 8
 	ricochets_max = 0
 	shrapnel_type = /obj/item/shrapnel/bullet/shotgun/glass
+	embed_type = /datum/embedding/glass_shrapnel
+
+/datum/embedding/glass_shrapnel
+	embed_chance = 60
+	fall_chance = 2
+	jostle_chance = 10
+	ignore_throwspeed_threshold = TRUE
+	pain_stam_pct = 0.3
+	pain_mult = 2
+	jostle_pain_mult = 3
+	rip_time = 0.8 SECONDS
 
 /obj/projectile/bullet/pellet/shotgun_glass/Initialize(mapload)
 	. = ..()
 
 	if(prob(20)) //Each 'pellet' has a 20 percent chance to not shrapnel/attempt embedding
-		shrapnel_type = null
+		set_embed(null)
 
 // Mech Scattershot
 

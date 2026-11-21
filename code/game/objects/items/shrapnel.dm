@@ -1,8 +1,7 @@
 /obj/item/shrapnel // frag grenades
 	name = "shrapnel shard"
-	embedding = list(embed_chance=70, ignore_throwspeed_threshold=TRUE, fall_chance=4)
 	custom_materials = list(/datum/material/iron=50)
-	armour_penetration = -20
+	weak_against_armour = TRUE
 	icon = 'icons/obj/shards.dmi'
 	icon_state = "large"
 	w_class = WEIGHT_CLASS_TINY
@@ -10,8 +9,8 @@
 
 /obj/item/shrapnel/stingball // stingbang grenades
 	name = "stingball"
-	embedding = list(embed_chance=90, fall_chance=3, jostle_chance=7, ignore_throwspeed_threshold=TRUE, pain_stam_pct=0.7, pain_mult=5, jostle_pain_mult=6, rip_time=15)
 	icon_state = "tiny"
+	sharpness = NONE
 
 /obj/item/shrapnel/bullet // bullets
 	name = "bullet"
@@ -26,39 +25,46 @@
 
 	if(prob(vanish_chance)) //See if a bullet will remain after falling out/failing to embed
 		item_flags = DROPDEL
+		return
+	RegisterSignals(src, list(COMSIG_ITEM_FAILED_EMBED, COMSIG_ITEM_UNEMBEDDED), PROC_REF(on_embed_ended))
 
-/obj/item/shrapnel/bullet/c38 // .38 round
-	name = "\improper .38 bullet"
-
-/obj/item/shrapnel/bullet/c38/dumdum // .38 DumDum round
-	name = "\improper .38 DumDum bullet"
-	embedding = list(embed_chance=70, fall_chance=7, jostle_chance=7, ignore_throwspeed_threshold=TRUE, pain_stam_pct=0.4, pain_mult=5, jostle_pain_mult=6, rip_time=10)
-	vanish_chance = 60
+/// Leftover bullets shouldn't be thrown into people. The embedding datum is still mid-proc here, so drop it next tick
+/obj/item/shrapnel/bullet/proc/on_embed_ended(datum/source)
+	SIGNAL_HANDLER
+	addtimer(CALLBACK(src, PROC_REF(set_embed), null), 1)
 
 /obj/item/shrapnel/bullet/shotgun/glass // Improvised glasspack shell
 	name = "glass shard"
-	embedding = list(embed_chance=60, fall_chance=2, jostle_chance=10, ignore_throwspeed_threshold=TRUE, pain_stam_pct=0.3, pain_mult=2, jostle_pain_mult=3, rip_time=8)
 	vanish_chance = 75
 
 /obj/projectile/bullet/shrapnel
 	name = "flying shrapnel shard"
-	damage = 9
-	range = 10
-	armour_penetration = -30
+	damage = 14
+	range = 20
+	weak_against_armour = TRUE
 	dismemberment = 5
 	ricochets_max = 2
-	ricochet_chance = 40
+	ricochet_chance = 70
 	shrapnel_type = /obj/item/shrapnel
 	ricochet_incidence_leeway = 60
 	hit_stunned_targets = TRUE
 	bleed_force = BLEED_SURFACE
+	//wound_bonus = 30
+	embed_type = /datum/embedding/shrapnel
+
+/datum/embedding/shrapnel
+	embed_chance = 70
+	ignore_throwspeed_threshold = TRUE
+	fall_chance = 1
+	stealthy_embed = TRUE
 
 /obj/projectile/bullet/shrapnel/mega
 	name = "flying shrapnel hunk"
-	range = 25
-	dismemberment = 10
-	ricochets_max = 4
-	ricochet_chance = 90
+	range = 45
+	dismemberment = 15
+	ricochets_max = 6
+	ricochet_chance = 130
+	ricochet_incidence_leeway = 0
 	ricochet_decay_chance = 0.9
 	bleed_force = BLEED_CUT
 
@@ -73,7 +79,19 @@
 	ricochet_auto_aim_angle = 10
 	ricochet_auto_aim_range = 2
 	ricochet_incidence_leeway = 0
+	embed_falloff_tile = -2
 	shrapnel_type = /obj/item/shrapnel/stingball
+	embed_type = /datum/embedding/stingball
+
+/datum/embedding/stingball
+	embed_chance = 55
+	fall_chance = 2
+	jostle_chance = 7
+	ignore_throwspeed_threshold = TRUE
+	pain_stam_pct = 0.7
+	pain_mult = 3
+	jostle_pain_mult = 3
+	rip_time = 1.5 SECONDS
 
 /obj/projectile/bullet/pellet/stingball/mega
 	name = "megastingball pellet"

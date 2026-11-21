@@ -258,7 +258,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/gun/magic/tentacle)
 	to_chat(user, span_warning("The [name] is not ready yet."))
 
 /obj/item/gun/magic/tentacle/fire_shot_at(mob/living/user, atom/target, message, list/modifiers, zone_override, aimed)
-	var/obj/projectile/tentacle/tentacle_shot = chambered.BB //Gets the actual projectile we will fire
+	var/obj/projectile/tentacle/tentacle_shot = chambered.loaded_projectile //Gets the actual projectile we will fire
 	tentacle_shot.fire_modifiers = modifiers
 	. = ..()
 	if(charges == 0)

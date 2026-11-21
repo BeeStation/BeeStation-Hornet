@@ -102,7 +102,7 @@
 	desc = "A razor-sharp spear made of brass. It thrums with barely-contained energy."
 	clockwork_desc = span_brass("A razor-sharp spear made of a magnetic brass allow. It accelerates towards targets while on Reebe dealing increased damage.")
 	icon_state = "ratvarian_spear"
-	embedding = list("max_damage_mult" = 7.5, "armour_block" = 80)
+	embed_type = /datum/embedding
 	throwforce = 36
 	force = 25
 	armour_penetration = 24

@@ -10,7 +10,7 @@
 	anchored = TRUE
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	movement_type = FLYING
-	//wound_bonus = CANT_WOUND // can't wound by default
+	wound_bonus = CANT_WOUND // can't wound by default
 	generic_canpass = FALSE
 	trade_flags = TRADE_NOT_SELLABLE | TRADE_DELETE_UNSOLD
 	//The sound this plays on impact.
@@ -134,6 +134,8 @@
 	var/armor_flag = BULLET //Defines what armor to use when it hits things.  Must be set to bullet, laser, energy,or bomb
 	///How much armor this projectile pierces.
 	var/armour_penetration = 0
+	///Whether or not our projectile doubles the value of affecting armour
+	var/weak_against_armour = FALSE
 	var/projectile_type = /obj/projectile
 	var/range = 50 //This will de-increment every step. When 0, it will deletze the projectile.
 	var/decayedRange //stores original range
@@ -174,8 +176,22 @@
 	var/log_override = FALSE //is this type spammed enough to not log? (KAs)
 	var/martial_arts_no_deflect = FALSE
 
-	///If defined, gets passed to checkEmbedProjectile() via signalling & adds embed element to projectile
+	/// If defined, on hit we create an item of this type then try to embed it into the hit target, mainly used for embedding items (bullets) in targets
 	var/shrapnel_type
+	/// If we have a shrapnel_type defined, these embedding stats will be passed to the spawned shrapnel type, which will roll for embedding on the target
+	var/embed_type
+	/// Saves embedding data
+	VAR_PROTECTED/datum/embedding/embed_data
+	/// For what kind of brute wounds we're rolling for, if we're doing such a thing. Lasers obviously don't care since they do burn instead.
+	var/sharpness = NONE
+	/// How much we want to drop damage per tile as it travels through the air
+	var/damage_falloff_tile
+	/// How much we want to drop stamina damage (defined by the stamina variable) per tile as it travels through the air
+	var/stamina_falloff_tile
+	/// How much we want to drop both wound_bonus and exposed_wound_bonus (to a minimum of 0 for the latter) per tile, for falloff purposes
+	var/wound_falloff_tile
+	/// How much we want to drop the embed_chance value, if we can embed, per tile, for falloff purposes
+	var/embed_falloff_tile
 	///If TRUE, hit mobs even if they're on the floor and not our target
 	var/hit_stunned_targets = FALSE
 	/// If we are zone accurate, we always hit the zone we were targeting
@@ -189,12 +205,24 @@
 		COMSIG_ATOM_ENTERED = PROC_REF(on_entered),
 	)
 	AddElement(/datum/element/connect_loc, loc_connections)
-	if(shrapnel_type) //Only add embed element if the project HAS STUFF to try to embed
-		AddElement(/datum/element/embed) //Allows Embed to read signal from COMSIG_PROJECTILE_SELF_ON_HIT, actually embedding handled by shrapnel_type
+	if(embed_type)
+		set_embed(embed_type)
 
 /obj/projectile/proc/Range()
 	range--
+	if(wound_falloff_tile && wound_bonus != CANT_WOUND)
+		wound_bonus += wound_falloff_tile
+		exposed_wound_bonus = max(0, exposed_wound_bonus + wound_falloff_tile)
+	if(embed_falloff_tile && get_embed())
+		embed_data.embed_chance += embed_falloff_tile
+	if(damage_falloff_tile && damage >= 0)
+		damage += damage_falloff_tile
+	if(stamina_falloff_tile && stamina >= 0)
+		stamina += stamina_falloff_tile
 	if(range <= 0 && loc)
+		on_range()
+		return
+	if(damage_falloff_tile && damage <= 0 || stamina_falloff_tile && stamina <= 0)
 		on_range()
 
 /obj/projectile/proc/on_range() //if we want there to be effects when they reach the end of their range
@@ -298,6 +326,8 @@
 			L.visible_message(span_danger("[L] is hit by \a [src][organ_hit_text]!"), \
 					span_userdanger("You're hit by \a [src][organ_hit_text]!"), null, COMBAT_MESSAGE_RANGE)
 		L.on_hit(src)
+
+	get_embed()?.try_embed_projectile(src, target, def_zone, blocked, pierce_hit)
 
 	var/reagent_note
 	if(length(reagents?.reagent_list) > 0)
@@ -996,6 +1026,7 @@
 	cleanup_beam_segments()
 	if(trajectory)
 		QDEL_NULL(trajectory)
+	QDEL_NULL(embed_data)
 	return ..()
 
 /obj/projectile/proc/cleanup_beam_segments()
@@ -1063,3 +1094,29 @@
 
 #undef MOVES_HITSCAN
 #undef MUZZLE_EFFECT_PIXEL_INCREMENT
+
+///Checks if the projectile can embed into someone
+/obj/projectile/proc/can_embed_into(atom/hit)
+	return shrapnel_type && get_embed()?.can_embed(src, hit)
+
+/// Fetches, or lazyloads, our embedding datum
+/obj/projectile/proc/get_embed()
+	RETURN_TYPE(/datum/embedding)
+	if (embed_data)
+		return embed_data
+	if (embed_type)
+		embed_data = new embed_type()
+	return embed_data
+
+/// Sets our embedding datum to a different one. Can also take types
+/obj/projectile/proc/set_embed(datum/embedding/new_embed, dont_delete = FALSE)
+	if (new_embed == embed_data)
+		return
+
+	if (!isnull(embed_data) && !dont_delete)
+		qdel(embed_data)
+
+	if (ispath(new_embed))
+		new_embed = new new_embed()
+
+	embed_data = new_embed

@@ -13,12 +13,12 @@
 	. = ..()
 	if (modified)
 		icon_state = "foamdart_empty"
-		if(BB)
-			BB.icon_state = "foamdart_empty"
+		if(loaded_projectile)
+			loaded_projectile.icon_state = "foamdart_empty"
 	else
 		icon_state = initial(icon_state)
-		if(BB)
-			BB.icon_state = initial(BB.icon_state)
+		if(loaded_projectile)
+			loaded_projectile.icon_state = initial(loaded_projectile.icon_state)
 
 /obj/item/ammo_casing/caseless/foam_dart/update_desc(updates)
 	. = ..() //the parent rebuilds desc from initial(), so ours has to be applied afterwards
@@ -26,7 +26,7 @@
 
 
 /obj/item/ammo_casing/caseless/foam_dart/attackby(obj/item/A, mob/user, list/modifiers)
-	var/obj/projectile/bullet/reusable/foam_dart/FD = BB
+	var/obj/projectile/bullet/reusable/foam_dart/FD = loaded_projectile
 	if (A.tool_behaviour == TOOL_SCREWDRIVER && !modified)
 		modified = TRUE
 		FD.modified = TRUE
@@ -51,7 +51,7 @@
 		return ..()
 
 /obj/item/ammo_casing/caseless/foam_dart/attack_self(mob/living/user)
-	var/obj/projectile/bullet/reusable/foam_dart/FD = BB
+	var/obj/projectile/bullet/reusable/foam_dart/FD = loaded_projectile
 	if(FD.pen)
 		FD.damage = initial(FD.damage)
 		FD.nodamage = initial(FD.nodamage)

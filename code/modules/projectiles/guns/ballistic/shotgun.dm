@@ -270,7 +270,7 @@
 	var/barrel_stress = 0
 
 /obj/item/gun/ballistic/shotgun/doublebarrel/improvised/fire_shot_at(mob/living/user, atom/target, message, list/modifiers, zone_override, aimed)
-	if(chambered.BB && !reinforced)
+	if(chambered.loaded_projectile && !reinforced)
 		var/obj/item/ammo_casing/shotgun/S = chambered
 		if (S.high_power)
 			barrel_stress += 2.5
