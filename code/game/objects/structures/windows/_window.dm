@@ -42,8 +42,10 @@
 	var/glass_type = /obj/item/stack/sheet/glass
 	/// How much material is yielded when deconstructed?
 	var/glass_amount = 1
-	/// Overlay for damaged states, only apply to fulltiles *currently*
+	/// Overlay for damaged states, only apply to fulltiles	AND only one variant *currently*
 	var/mutable_appearance/crack_overlay
+	/// Which damage variant it should have, fulltiles *currently*
+	var/damagevariant = null
 	/// Overlay for trims, only apply to fulltiles *currently*
 	var/mutable_appearance/trim_overlay
 	var/trim_enabled = FALSE
@@ -73,7 +75,7 @@
 		ratio = ceil(ratio*4) * 25
 		cut_overlay(crack_overlay)
 		if(ratio <= 75)
-			crack_overlay = mutable_appearance('icons/obj/structures/windows.dmi', "damage_[ratio]_[rand(0,2)]", -(layer+0.1), alpha = rand(200,254) )
+			crack_overlay = mutable_appearance('icons/obj/structures/window_damage.dmi', "damage_[damagevariant]_[ratio])", -(layer+0.1), alpha = rand(200,254) )
 			crack_overlay.color = rgb(rand(225,255), rand(225,255), rand(225,255))
 			add_overlay(crack_overlay)
 		if(trim_enabled)
@@ -141,6 +143,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window)
 		setDir()
 		obj_flags &= ~BLOCKS_CONSTRUCTION_DIR
 		obj_flags &= ~IGNORE_DENSITY
+		damagevariant = rand(0,6)
 		if(trim_enabled)
 			windowSmoothLite() //update_icon just won't do it... don't ask
 	else
