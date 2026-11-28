@@ -210,7 +210,7 @@
 					phrase_sound = "dredd"
 
 		usr.audible_message("[usr]'s Compli-o-Nator: <font color='red' size='4'><b>[phrase_text]</b></font>")
-		playsound(src.loc, "sound/voice/complionator/[phrase_sound].ogg", 100, 0, 4)
+		playsound(src.loc, "sound/voice/complionator/[phrase_sound].ogg", 100, FALSE, 4)
 		cooldown = world.time
 		cooldown_special = world.time
 
@@ -233,7 +233,7 @@
 
 	COOLDOWN_START(src, horn_cooldown, 10 SECONDS)
 	playsound(src, 'sound/items/party_horn.ogg', 75, FALSE)
-	flick("party_horn_animated", src)
+	z_flick("party_horn_animated", src)
 
 /datum/action/item_action/toot
 	name = "TOOT!"

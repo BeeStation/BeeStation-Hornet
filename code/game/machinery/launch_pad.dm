@@ -124,7 +124,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/launchpad)
 	var/turf/target = locate(target_x, target_y, z)
 	var/area/A = get_area(target)
 
-	flick(icon_teleport, src)
+	z_flick(icon_teleport, src)
 
 	//Change the indicator's icon to show that we're teleporting
 	if(sending)
@@ -251,25 +251,24 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/launchpad/briefcase)
 
 /obj/machinery/launchpad/briefcase/attack_hand(mob/living/user)
 	. = ..()
-	if(!briefcase || !usr.can_hold_items())
+	if(!briefcase || !user.can_hold_items())
 		return
-	if(!usr.canUseTopic(src, BE_CLOSE, ismonkey(usr)))
+	if(!user.can_perform_action(src))
 		return
-	usr.visible_message(span_notice("[usr] starts closing [src]..."), span_notice("You start closing [src]..."))
-	if(do_after(usr, 30, target = usr))
-		usr.put_in_hands(briefcase)
+	user.visible_message(span_notice("[user] starts closing [src]..."), span_notice("You start closing [src]..."))
+	if(do_after(user, 30, target = user))
+		user.put_in_hands(briefcase)
 		moveToNullspace() //hides it from suitcase contents
 		closed = TRUE
 		update_indicator()
 
-/obj/machinery/launchpad/briefcase/MouseDrop(over_object, src_location, over_location)
-	. = ..()
-	if(over_object == usr)
-		if(!briefcase || !usr.canUseTopic(src, BE_CLOSE, NO_DEXTERITY, FALSE, TRUE))
+/obj/machinery/launchpad/briefcase/mouse_drop_dragged(atom/over_object, mob/user, src_location, over_location, params)
+	if(over_object == user)
+		if(!briefcase)
 			return
-		usr.visible_message(span_notice("[usr] starts closing [src]..."), span_notice("You start closing [src]..."))
-		if(do_after(usr, 30, target = usr))
-			usr.put_in_hands(briefcase)
+		user.visible_message(span_notice("[user] starts closing [src]..."), span_notice("You start closing [src]..."))
+		if(do_after(user, 30, target = user))
+			user.put_in_hands(briefcase)
 			moveToNullspace() //hides it from suitcase contents
 			closed = TRUE
 			update_indicator()
@@ -318,15 +317,15 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/launchpad/briefcase)
 		user.transferItemToLoc(src, pad, TRUE)
 		atom_storage.close_all()
 
-/obj/item/storage/briefcase/launchpad/attackby(obj/item/I, mob/user, list/modifiers)
-	if(istype(I, /obj/item/launchpad_remote))
-		var/obj/item/launchpad_remote/L = I
-		if(L.pad == WEAKREF(src.pad)) //do not attempt to link when already linked
-			return ..()
-		L.pad = WEAKREF(src.pad)
-		to_chat(user, span_notice("You link [pad] to [L]."))
-	else
+/obj/item/storage/briefcase/launchpad/tool_act(mob/living/user, obj/item/tool, list/modifiers)
+	if(!istype(tool, /obj/item/launchpad_remote))
 		return ..()
+	var/obj/item/launchpad_remote/remote = tool
+	if(remote.pad == WEAKREF(src.pad))
+		return ..()
+	remote.pad = WEAKREF(src.pad)
+	to_chat(user, span_notice("You link [pad] to [remote]."))
+	return ITEM_INTERACT_BLOCKING
 
 /obj/item/launchpad_remote
 	name = "folder"

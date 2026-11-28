@@ -204,13 +204,13 @@
 		if((speech_cooldown + SPEECH_INTERVAL) < world.time)
 			if(ishuman(target_fire))
 				speak("Stop, drop and roll!")
-				playsound(src, "sound/voice/firebot/stopdropnroll.ogg", 50, 0)
+				playsound(src, 'sound/voice/firebot/stopdropnroll.ogg', 50, 0)
 			else
 				speak("Extinguishing!")
-				playsound(src, "sound/voice/firebot/extinguishing.ogg", 50, 0)
+				playsound(src, 'sound/voice/firebot/extinguishing.ogg', 50, 0)
 			speech_cooldown = world.time
 
-			flick("firebot1_use", src)
+			z_flick("firebot1_use", src)
 			spray_water(target_fire, src)
 
 		soft_reset()
@@ -260,7 +260,7 @@
 	if(is_burning(scan_target))
 		if((detected_cooldown + DETECTED_VOICE_INTERVAL) < world.time)
 			speak("Fire detected!")
-			playsound(src, "sound/voice/firebot/detected.ogg", 50, 0)
+			playsound(src, 'sound/voice/firebot/detected.ogg', 50, 0)
 			detected_cooldown = world.time
 		result = scan_target
 
@@ -276,9 +276,9 @@
 
 /mob/living/simple_animal/bot/firebot/proc/spray_water(atom/target, mob/user)
 	if(stationary_mode)
-		flick("firebots_use", user)
+		z_flick("firebots_use", user)
 	else
-		flick("firebot1_use", user)
+		z_flick("firebot1_use", user)
 	internal_ext.afterattack(target, user, null)
 
 /mob/living/simple_animal/bot/firebot/update_icon()
