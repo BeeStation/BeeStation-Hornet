@@ -18,7 +18,7 @@
 	var/exercise_amount = 0
 
 /datum/status_effect/exercised/on_creation(mob/living/new_owner, exercise_amount)
-	src.exercise_amount = min(exercise_amount * EXERCISE_INCREMENT, EXERCISE_LIMIT)
+	src.exercise_amount = exercise_amount * EXERCISE_INCREMENT
 	return ..()
 
 /datum/status_effect/exercised/merge(exercise_amount)
@@ -33,7 +33,6 @@
 	if (ishuman(owner))
 		var/mob/living/carbon/human/human_owner = owner
 		human_owner.physiology.stun_add += applied_amount
-		human_owner.physiology.stamina_mod /= (1 - applied_amount)
 		applied_amount = 0
 
 /datum/status_effect/exercised/tick(seconds_between_ticks)
@@ -49,7 +48,7 @@
 		var/delta = exercise_amount - applied_amount
 		var/mob/living/carbon/human/human_owner = owner
 		human_owner.physiology.stun_add -= delta
-		human_owner.physiology.stamina_mod *= (1 - exercise_amount) / (1 - applied_amount)
+		human_owner.physiology.stamina_mod -= delta
 		applied_amount = exercise_amount
 
 /datum/status_effect/exercised/get_examine_text()

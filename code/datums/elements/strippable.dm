@@ -45,14 +45,6 @@
 		return
 	if(over != user)
 		return
-	if(!user.can_perform_action(source, FORBID_TELEKINESIS_REACH | ALLOW_RESTING))
-		return
-
-	// We're dragging a pet, dont open the menu to strip them
-	if(ishuman(user) && isliving(source))
-		var/mob/living/pet = source
-		if(pet.can_be_held && user.pulling == pet)
-			return
 
 	// Cyborgs buckle people by dragging them onto them, unless in combat mode.
 	if(iscyborg(user))
@@ -278,17 +270,13 @@
 	mob_source.equip_to_slot(equipping, item_slot)
 
 /datum/strippable_item/mob_item_slot/get_obscuring(atom/source)
-	if (!iscarbon(source))
-		return STRIPPABLE_OBSCURING_NONE
+	if(iscarbon(source))
+		var/mob/living/carbon/carbon_source = source
+		return(carbon_source.check_obscured_slots() & item_slot) \
+			? STRIPPABLE_OBSCURING_COMPLETELY \
+			: STRIPPABLE_OBSCURING_NONE
 
-	var/mob/living/carbon/carbon_source = source
-	if (hidden_slots_to_inventory_slots(carbon_source.obscured_slots) & item_slot)
-		return STRIPPABLE_OBSCURING_COMPLETELY
-
-	if (hidden_slots_to_inventory_slots(carbon_source.covered_slots) & item_slot)
-		return STRIPPABLE_OBSCURING_INACCESSIBLE
-
-	return STRIPPABLE_OBSCURING_NONE
+	return FALSE
 
 /datum/strippable_item/mob_item_slot/start_unequip(atom/source, mob/user)
 	. = ..()
@@ -388,8 +376,8 @@
 			LAZYSET(result, "interacting", TRUE)
 
 		var/obscuring = item_data.get_obscuring(owner)
-		LAZYSET(result, "obscured", obscuring)
-		if (obscuring != STRIPPABLE_OBSCURING_NONE && obscuring != STRIPPABLE_OBSCURING_INACCESSIBLE)
+		if(obscuring != STRIPPABLE_OBSCURING_NONE)
+			LAZYSET(result, "obscured", obscuring)
 			items[strippable_key] = result
 			continue
 
@@ -467,8 +455,7 @@
 			if(!strippable_item.should_show(owner, user))
 				return
 
-			var/obscured = strippable_item.get_obscuring(owner)
-			if (obscured == STRIPPABLE_OBSCURING_COMPLETELY || obscured == STRIPPABLE_OBSCURING_INACCESSIBLE)
+			if(strippable_item.get_obscuring(owner) == STRIPPABLE_OBSCURING_COMPLETELY)
 				return
 
 			var/item = strippable_item.get_item(owner)
@@ -535,8 +522,7 @@
 			if(!strippable_item.should_show(owner, user))
 				return
 
-			var/obscured = strippable_item.get_obscuring(owner)
-			if (obscured == STRIPPABLE_OBSCURING_COMPLETELY || obscured == STRIPPABLE_OBSCURING_INACCESSIBLE)
+			if(strippable_item.get_obscuring(owner) == STRIPPABLE_OBSCURING_COMPLETELY)
 				return
 
 			var/item = strippable_item.get_item(owner)

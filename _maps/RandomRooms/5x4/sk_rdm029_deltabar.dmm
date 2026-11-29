@@ -51,8 +51,9 @@
 "g" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/vomit/old,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "h" = (
 /turf/open/floor/plating,
@@ -65,8 +66,9 @@
 "j" = (
 /obj/structure/table/wood/poker,
 /obj/effect/spawner/random/maintenance,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "k" = (
 /obj/structure/table/wood/poker,
@@ -88,8 +90,9 @@
 /area/template_noop)
 "n" = (
 /obj/structure/chair/stool/bar,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "o" = (
 /obj/structure/chair/stool/bar,

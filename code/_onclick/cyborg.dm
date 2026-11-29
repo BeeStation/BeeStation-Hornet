@@ -14,7 +14,7 @@
 	if(check_click_intercept(params,A))
 		return
 
-	if(IS_UNCONSCIOUS_OR_CRIT(src) || (lockcharge) || IsParalyzed() || IsStun())
+	if(stat || lockcharge || IsParalyzed() || IsStun())
 		return
 
 	var/list/modifiers = params2list(params)
@@ -31,14 +31,17 @@
 		MiddleClickOn(A, params)
 		return
 	if(LAZYACCESS(modifiers, ALT_CLICK)) // alt and alt-gr (rightalt)
-		if(LAZYACCESS(modifiers, RIGHT_CLICK))
-			AltClickSecondaryOn(A)
-		else
-			A.borg_click_alt(src)
+		AltClickOn(A)
 		return
 	if(LAZYACCESS(modifiers, CTRL_CLICK))
 		CtrlClickOn(A)
 		return
+	if(LAZYACCESS(modifiers, RIGHT_CLICK) && !module_active)
+		var/secondary_result = A.attack_robot_secondary(src, modifiers)
+		if(secondary_result == SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN || secondary_result == SECONDARY_ATTACK_CONTINUE_CHAIN)
+			return
+		else if (secondary_result != SECONDARY_ATTACK_CALL_NORMAL)
+			CRASH("attack_robot_secondary did not return a SECONDARY_ATTACK_* define.")
 
 	if(next_move >= world.time)
 		return
@@ -52,16 +55,8 @@
 
 	var/obj/item/W = get_active_held_item()
 
-	//wireless interaction with an atom
-	if(!W && get_dist(src, A) <= interaction_range)
-		if(LAZYACCESS(modifiers, RIGHT_CLICK) && !module_active)
-			var/secondary_result = A.attack_robot_secondary(src, modifiers)
-			if(secondary_result == SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN || secondary_result == SECONDARY_ATTACK_CONTINUE_CHAIN)
-				return
-			if (secondary_result != SECONDARY_ATTACK_CALL_NORMAL)
-				CRASH("attack_robot_secondary did not return a SECONDARY_ATTACK_* define.")
-
-		A.attack_robot(src, modifiers)
+	if(!W && get_dist(src,A) <= interaction_range)
+		A.attack_robot(src)
 		return
 
 	if(W)
@@ -120,83 +115,63 @@
 /mob/living/silicon/robot/CtrlClickOn(atom/A)
 	A.BorgCtrlClick(src)
 
+/mob/living/silicon/robot/AltClickOn(atom/A)
+	A.BorgAltClick(src)
+
 /atom/proc/BorgCtrlShiftClick(mob/living/silicon/robot/user) //forward to human click if not overridden
-	user.base_click_ctrl_shift(src)
+	CtrlShiftClick(user)
 
 /obj/machinery/door/airlock/BorgCtrlShiftClick(mob/living/silicon/robot/user) // Sets/Unsets Emergency Access Override Forwards to AI code.
-	if(get_dist(src, user) <= user.interaction_range)
+	if(get_dist(src,user) <= user.interaction_range)
 		AICtrlShiftClick(user)
 	else
 		..()
+
 
 /atom/proc/BorgShiftClick(mob/living/silicon/robot/user) //forward to human click if not overridden
 	ShiftClick(user)
 
 /obj/machinery/door/airlock/BorgShiftClick(mob/living/silicon/robot/user)  // Opens and closes doors! Forwards to AI code.
-	if(get_dist(src, user) <= user.interaction_range)
+	if(get_dist(src,user) <= user.interaction_range)
 		AIShiftClick(user)
 	else
 		..()
 
 
 /atom/proc/BorgCtrlClick(mob/living/silicon/robot/user) //forward to human click if not overridden
-	user.base_click_ctrl(src)
+	CtrlClick(user)
 
 /obj/machinery/door/airlock/BorgCtrlClick(mob/living/silicon/robot/user) // Bolts doors. Forwards to AI code.
-	if(get_dist(src, user) <= user.interaction_range)
+	if(get_dist(src,user) <= user.interaction_range)
 		AICtrlClick(user)
 	else
 		..()
 
 /obj/machinery/power/apc/BorgCtrlClick(mob/living/silicon/robot/user) // turns off/on APCs. Forwards to AI code.
-	if(get_dist(src, user) <= user.interaction_range)
+	if(get_dist(src,user) <= user.interaction_range)
 		AICtrlClick(user)
 	else
 		..()
-
-/obj/machinery/power/apc/BorgCtrlShiftClick(mob/living/silicon/robot/user)
-	if(get_dist(src, user) <= user.interaction_range)
-		AICtrlShiftClick(user)
-	else
-		..()
-
-/obj/machinery/power/apc/BorgShiftClick(mob/living/silicon/robot/user)
-	if(get_dist(src, user) <= user.interaction_range)
-		AIShiftClick(user)
-	else
-		..()
-
-/obj/machinery/power/apc/borg_click_alt(mob/living/silicon/robot/user)
-	if(get_dist(src, user) <= user.interaction_range)
-		ai_click_alt(user)
-	else
-		..()
-
-
-/obj/machinery/power/apc/attack_robot_secondary(mob/living/silicon/user, list/modifiers)
-	if(get_dist(src, user) <= user.interaction_range)
-		return attack_ai_secondary(user, modifiers)
-	return ..()
 
 /obj/machinery/turretid/BorgCtrlClick(mob/living/silicon/robot/user) //turret control on/off. Forwards to AI code.
-	if(get_dist(src, user) <= user.interaction_range)
+	if(get_dist(src,user) <= user.interaction_range)
 		AICtrlClick(user)
 	else
 		..()
 
-/atom/proc/borg_click_alt(mob/living/silicon/robot/user)
-	user.base_click_alt(src)
+/atom/proc/BorgAltClick(mob/living/silicon/robot/user)
+	AltClick(user)
 	return
 
-/obj/machinery/door/airlock/borg_click_alt(mob/living/silicon/robot/user) // Electrifies doors. Forwards to AI code.
-	if(get_dist(src, user) <= user.interaction_range)
-		ai_click_alt(user)
+/obj/machinery/door/airlock/BorgAltClick(mob/living/silicon/robot/user) // Electrifies doors. Forwards to AI code.
+	if(get_dist(src,user) <= user.interaction_range)
+		AIAltClick(user)
 	else
 		..()
 
-/obj/machinery/turretid/borg_click_alt(mob/living/silicon/robot/user) //turret lethal on/off. Forwards to AI code.
-	if(get_dist(src, user) <= user.interaction_range)
-		ai_click_alt(user)
+/obj/machinery/turretid/BorgAltClick(mob/living/silicon/robot/user) //turret lethal on/off. Forwards to AI code.
+	if(get_dist(src,user) <= user.interaction_range)
+		AIAltClick(user)
 	else
 		..()
 
@@ -211,21 +186,13 @@
 /mob/living/silicon/robot/UnarmedAttack(atom/A, proximity_flag, modifiers)
 	if(HAS_TRAIT(src, TRAIT_HANDS_BLOCKED))
 		return
+	A.attack_robot(src)
 
-	if(LAZYACCESS(modifiers, RIGHT_CLICK))
-		return A.attack_robot_secondary(src, modifiers)
+/mob/living/silicon/robot/RangedAttack(atom/A)
+	A.attack_robot(src)
 
-	return A.attack_robot(src, modifiers)
-
-/**
- * What happens when the cyborg holds left-click on an item.
- *
- * Arguments:
- * * user The mob holding the right click
- * * modifiers The list of the custom click modifiers
- */
-/atom/proc/attack_robot(mob/user, modifiers)
-	if (SEND_SIGNAL(src, COMSIG_ATOM_ATTACK_ROBOT, user, modifiers) & COMPONENT_CANCEL_ATTACK_CHAIN)
+/atom/proc/attack_robot(mob/user)
+	if(SEND_SIGNAL(src, COMSIG_ATOM_ATTACK_ROBOT, user) & COMPONENT_CANCEL_ATTACK_CHAIN)
 		return TRUE
 	if(attack_silicon(user))
 		return TRUE
@@ -239,7 +206,4 @@
  * * modifiers The list of the custom click modifiers
  */
 /atom/proc/attack_robot_secondary(mob/user, list/modifiers)
-	if (SEND_SIGNAL(src, COMSIG_ATOM_ATTACK_ROBOT_SECONDARY, user, modifiers) & COMPONENT_CANCEL_ATTACK_CHAIN)
-		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
-
 	return attack_ai_secondary(user, modifiers)

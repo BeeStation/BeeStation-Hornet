@@ -2,7 +2,6 @@
 #define IV_INJECTING 1
 
 /obj/machinery/iv_drip
-	interaction_flags_mouse_drop = NEED_HANDS
 	name = "\improper IV drip"
 	desc = "An IV drip with an advanced infusion pump that can both drain blood into and inject liquids from attached containers. Blood packs are processed at an accelerated rate."
 	icon = 'icons/obj/iv_drip.dmi'
@@ -86,12 +85,11 @@
 			filling_overlay.color = list("#0000", "#0000", "#0000", "#000f", mix_color_from_reagents(beaker.reagents.reagent_list))
 			add_overlay(filling_overlay)
 
-/obj/machinery/iv_drip/mouse_drop_dragged(mob/living/target, mob/user)
-	if(!isliving(user))
-		to_chat(user, span_warning("You can't do that!"))
+/obj/machinery/iv_drip/MouseDrop(mob/living/target)
+	. = ..()
+	if(!ishuman(usr) || !usr.canUseTopic(src, BE_CLOSE) || !isliving(target))
 		return
-	if(!isliving(target))
-		return
+
 	if(attached)
 		visible_message(span_warning("[attached] is detached from [src]."))
 		attached = null
@@ -99,19 +97,19 @@
 		return
 
 	if(!target.has_dna())
-		to_chat(user, span_danger("The drip beeps: Warning, incompatible creature!"))
+		to_chat(usr, span_danger("The drip beeps: Warning, incompatible creature!"))
 		return
 
-	if(Adjacent(target) && user.Adjacent(target))
+	if(Adjacent(target) && usr.Adjacent(target))
 		if(beaker)
-			user.visible_message(span_warning("[user] attaches [src] to [target]."), span_notice("You attach [src] to [target]."))
-			log_combat(user, target, "attached", src, "containing: [beaker.name] - ([beaker.reagents.log_list()])", important = FALSE)
-			add_fingerprint(user)
+			usr.visible_message(span_warning("[usr] attaches [src] to [target]."), span_notice("You attach [src] to [target]."))
+			log_combat(usr, target, "attached", src, "containing: [beaker.name] - ([beaker.reagents.log_list()])", important = FALSE)
+			add_fingerprint(usr)
 			attached = target
 			START_PROCESSING(SSmachines, src)
 			update_icon()
 		else
-			to_chat(user, span_warning("There's nothing attached to the IV drip!"))
+			to_chat(usr, span_warning("There's nothing attached to the IV drip!"))
 
 
 /obj/machinery/iv_drip/attackby(obj/item/W, mob/user, list/modifiers)
@@ -206,7 +204,7 @@
 	if(!isliving(usr))
 		to_chat(usr, span_warning("You can't do that!"))
 		return
-	if(!usr.can_perform_action(src))
+	if (!usr.canUseTopic())
 		return
 	if(usr.incapacitated)
 		return
@@ -223,7 +221,7 @@
 	if(!isliving(usr))
 		to_chat(usr, span_warning("You can't do that!"))
 		return
-	if(!usr.can_perform_action(src))
+	if (!usr.canUseTopic())
 		return
 	if(usr.incapacitated)
 		return

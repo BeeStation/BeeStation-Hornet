@@ -15,8 +15,9 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "i" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "l" = (
 /obj/effect/turf_decal/tile/blue/half/contrasted,
@@ -89,8 +90,9 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "G" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "J" = (
 /obj/structure/table,

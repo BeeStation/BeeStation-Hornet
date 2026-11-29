@@ -251,7 +251,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/effect/rend)
 	if(!istype(M))
 		return ..()
 
-	if(!istype(user) || !user.can_perform_action(M))
+	if(!istype(user) || !user.canUseTopic(M, BE_CLOSE))
 		return
 
 	if(M.stat != DEAD)

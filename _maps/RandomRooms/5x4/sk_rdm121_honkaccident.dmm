@@ -1,31 +1,36 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "b" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "c" = (
 /obj/item/grown/bananapeel,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "d" = (
 /obj/structure/mecha_wreckage/honker,
 /obj/effect/trap/nexus/darkness,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "e" = (
 /obj/effect/decal/cleanable/ash,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "g" = (
 /obj/item/grown/bananapeel,
 /obj/machinery/light/broken{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "h" = (
 /obj/item/mecha_parts/mecha_equipment/weapon/honker,
@@ -42,8 +47,9 @@
 /area/template_noop)
 "l" = (
 /obj/effect/spawner/random/unsorted/trap/clowntrap,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "B" = (
 /obj/effect/decal/cleanable/dirt,
@@ -71,8 +77,9 @@
 /area/template_noop)
 "O" = (
 /obj/effect/spawner/random/unsorted/trap,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "Y" = (
 /obj/effect/decal/cleanable/dirt,

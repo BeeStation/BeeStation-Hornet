@@ -1,8 +1,9 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "e" = (
 /obj/structure/chair/stool/bar,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "f" = (
 /obj/effect/decal/cleanable/blood/gibs/old,

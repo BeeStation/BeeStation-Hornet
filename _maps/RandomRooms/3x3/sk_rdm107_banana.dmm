@@ -18,8 +18,9 @@
 /obj/item/stack/ore/bananium,
 /obj/effect/spawner/random/unsorted/trap/clowntrap,
 /obj/effect/spawner/random/unsorted/trap,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 
 (1,1,1) = {"

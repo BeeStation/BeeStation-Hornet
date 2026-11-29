@@ -44,7 +44,7 @@ SUBSYSTEM_DEF(overlays)
 // If the overlay has a planeset (e.g., emissive), mark for ZM mangle. This won't catch overlays on overlays, but the flag can just manually be set in that case.
 #define ZM_AUTOMANGLE(target) if ((target):plane != FLOAT_PLANE) { SSoverlays.context_needs_automangle = TRUE; }
 
-/atom/proc/build_appearance_list(list/build_overlays)
+/atom/proc/build_appearance_list(build_overlays)
 	if (!islist(build_overlays))
 		build_overlays = list(build_overlays)
 	for (var/overlay in build_overlays)
@@ -52,15 +52,15 @@ SUBSYSTEM_DEF(overlays)
 			build_overlays -= overlay
 			continue
 		if (istext(overlay))
-			var/index = build_overlays.Find(overlay)
-			build_overlays[index] = iconstate2appearance(icon, overlay)
+			build_overlays -= overlay
+			build_overlays += iconstate2appearance(icon, overlay)
 		else if(isicon(overlay))
-			var/index = build_overlays.Find(overlay)
-			build_overlays[index] = icon2appearance(overlay)
+			build_overlays -= overlay
+			build_overlays += icon2appearance(overlay)
 	return build_overlays
 
 // The same as the above, but with ZM_AUTOMANGLE.
-/atom/movable/build_appearance_list(list/build_overlays)
+/atom/movable/build_appearance_list(build_overlays)
 	if (!islist(build_overlays))
 		build_overlays = list(build_overlays)
 	for (var/overlay in build_overlays)
@@ -68,13 +68,13 @@ SUBSYSTEM_DEF(overlays)
 			build_overlays -= overlay
 			continue
 		if (istext(overlay))
-			var/index = build_overlays.Find(overlay)
+			build_overlays -= overlay
 			overlay = iconstate2appearance(icon, overlay)
-			build_overlays[index] = overlay
+			build_overlays += overlay
 		else if(isicon(overlay))
-			var/index = build_overlays.Find(overlay)
+			build_overlays -= overlay
 			overlay = icon2appearance(overlay)
-			build_overlays[index] = overlay
+			build_overlays += overlay
 		ZM_AUTOMANGLE(overlay)
 	return build_overlays
 
@@ -89,7 +89,6 @@ SUBSYSTEM_DEF(overlays)
 /atom/movable/cut_overlays()
 	..()
 	zmm_flags &= ~ZMM_AUTOMANGLE
-	UPDATE_OO_IF_PRESENT
 
 /atom/proc/cut_overlay(list/remove_overlays)
 	if(!overlays)
@@ -103,7 +102,6 @@ SUBSYSTEM_DEF(overlays)
 
 /atom/movable/cut_overlay(list/remove_overlays)
 	..()
-	UPDATE_OO_IF_PRESENT
 	// If we removed an automangle-eligible overlay and have automangle enabled, reevaluate automangling.
 	if (!SSoverlays.context_needs_automangle || !(zmm_flags & ZMM_AUTOMANGLE))
 		return
@@ -136,11 +134,9 @@ SUBSYSTEM_DEF(overlays)
 	STAT_START_STOPWATCH
 	overlays += build_appearance_list(add_overlays)
 	VALIDATE_OVERLAY_LIMIT(src)
-	if (is_movable)
-		if (SSoverlays.context_needs_automangle)
-			// This is a movable flag.
-			src:zmm_flags |= ZMM_AUTOMANGLE
-		UPDATE_OO_IF_PRESENT
+	if (SSoverlays.context_needs_automangle && is_movable)
+		// This is a movable flag.
+		src:zmm_flags |= ZMM_AUTOMANGLE
 
 	POST_OVERLAY_CHANGE(src)
 	STAT_STOP_STOPWATCH
@@ -175,8 +171,6 @@ SUBSYSTEM_DEF(overlays)
 		POST_OVERLAY_CHANGE(src)
 		STAT_STOP_STOPWATCH
 		STAT_LOG_ENTRY(SSoverlays.stats, type)
-	if(ismovable(src))
-		UPDATE_OO_IF_PRESENT
 
 //TODO: Better solution for these?
 /image/proc/add_overlay(x)

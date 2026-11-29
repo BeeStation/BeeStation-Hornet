@@ -3,8 +3,9 @@
 /obj/structure/closet,
 /obj/item/storage/box/lights/mixed,
 /obj/effect/spawner/random/maintenance/two,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "c" = (
 /obj/structure/rack,
@@ -20,8 +21,9 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "f" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "g" = (
 /obj/structure/closet/crate/hydroponics,
@@ -29,8 +31,9 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "h" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "i" = (
 /obj/structure/closet,

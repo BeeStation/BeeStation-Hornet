@@ -1,5 +1,4 @@
 /obj/machinery/atmospherics/components/trinary/mixer
-	interaction_flags_click = ALLOW_SILICON_REACH
 	icon_state = "mixer_off-0"
 	density = FALSE
 
@@ -20,26 +19,20 @@
 
 	//node 3 is the outlet, nodes 1 & 2 are intakes
 
-/obj/machinery/atmospherics/components/trinary/mixer/click_ctrl(mob/user)
-	if(is_operational)
+/obj/machinery/atmospherics/components/trinary/mixer/CtrlClick(mob/user)
+	if(can_interact(user))
 		on = !on
-		balloon_alert(user, "turned [on ? "on" : "off"]")
-		investigate_log("was turned [on ? "on" : "off"] by [key_name(user)]", INVESTIGATE_ATMOS)
 		update_icon()
 		ui_update()
-		return CLICK_ACTION_SUCCESS
-	return CLICK_ACTION_BLOCKING
+	return ..()
 
-/obj/machinery/atmospherics/components/trinary/mixer/click_alt(mob/user)
-	if(target_pressure == MAX_OUTPUT_PRESSURE)
-		return CLICK_ACTION_BLOCKING
-
-	target_pressure = MAX_OUTPUT_PRESSURE
-	balloon_alert(user, "pressure output set to [target_pressure] kPa")
-	investigate_log("was set to [target_pressure] kPa by [key_name(user)]", INVESTIGATE_ATMOS)
-	update_icon()
-	ui_update()
-	return CLICK_ACTION_SUCCESS
+/obj/machinery/atmospherics/components/trinary/mixer/AltClick(mob/user)
+	if(can_interact(user))
+		target_pressure = MAX_OUTPUT_PRESSURE
+		balloon_alert(user, "You set the target pressure to [target_pressure] kPa.")
+		update_icon()
+		ui_update()
+	return
 
 /obj/machinery/atmospherics/components/trinary/mixer/update_overlays()
 	. = ..()

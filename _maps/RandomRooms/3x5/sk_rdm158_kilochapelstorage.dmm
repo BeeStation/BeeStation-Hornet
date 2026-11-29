@@ -47,8 +47,9 @@
 	pixel_x = 28;
 	pixel_y = 22
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "y" = (
 /turf/closed/wall,
@@ -89,8 +90,9 @@
 "J" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/decal/cleanable/blood/old,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "R" = (
 /turf/open/floor/wood,

@@ -47,8 +47,9 @@
 /obj/item/paper_bin,
 /obj/item/pen,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "t" = (
 /obj/structure/bookcase,
@@ -110,8 +111,9 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "P" = (
 /obj/effect/decal/cleanable/dirt,

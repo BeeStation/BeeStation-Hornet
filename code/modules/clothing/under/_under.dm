@@ -6,13 +6,9 @@
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
 	slot_flags = ITEM_SLOT_ICLOTHING
 	armor_type = /datum/armor/clothing_under
-	supports_variations_flags = CLOTHING_DIGITIGRADE_MASK
-	bodyshapes_with_variations = BODYSHAPE_DIGITIGRADE
-	equip_sound = 'sound/items/equip/jumpsuit_equip.ogg'
-	drop_sound = 'sound/items/handling/cloth/cloth_drop.ogg'
-	pickup_sound =  'sound/items/handling/cloth/cloth_pickup.ogg'
+	drop_sound = 'sound/items/handling/cloth_drop.ogg'
+	pickup_sound =  'sound/items/handling/cloth_pickup.ogg'
 	dying_key = DYE_REGISTRY_UNDER
-	interaction_flags_click = ALLOW_RESTING
 
 	/// Has this undersuit been freshly laundered and, as such, imparts a mood bonus for wearing
 	var/freshly_laundered = FALSE
@@ -74,9 +70,7 @@
 		set_has_sensor(HAS_SENSORS)
 		to_chat(user, span_notice("You repair the suit sensors on [src] with [cable]."))
 		return ITEM_INTERACT_SUCCESS
-	if(istype(tool, /obj/item/clothing/accessory))
-		return attach_accessory(tool, user)
-	return ..()
+	return attach_accessory(tool, user)
 
 /obj/item/clothing/under/attack_hand_secondary(mob/user, list/modifiers)
 	. = ..()
@@ -167,10 +161,6 @@
 			accessory_appearance.pixel_y -= 8 - 8 * current_pixel_y
 			current_pixel_y ++
 		. += accessory_appearance
-
-/obj/item/clothing/under/generate_digitigrade_icons(icon/base_icon, greyscale_colors)
-	var/icon/legs = icon(SSgreyscale.GetColoredIconByType(/datum/greyscale_config/digitigrade, greyscale_colors), "jumpsuit_worn")
-	return replace_icon_legs(base_icon, legs)
 
 /obj/item/clothing/under/equipped(mob/user, slot)
 	. = ..()
@@ -407,13 +397,13 @@
 			return
 	return ..()
 
-/obj/item/clothing/under/click_alt(mob/user)
+/obj/item/clothing/under/AltClick(mob/user)
+	if(!user.canUseTopic(src, BE_CLOSE, NO_DEXTERITY, FALSE, !iscyborg(user)))
+		return
 	if(length(attached_accessories))
 		remove_accessory(user)
-		return CLICK_ACTION_SUCCESS
 	else
 		rolldown()
-		return CLICK_ACTION_SUCCESS
 
 /obj/item/clothing/under/verb/jumpsuit_adjust()
 	set name = "Adjust Jumpsuit Style"

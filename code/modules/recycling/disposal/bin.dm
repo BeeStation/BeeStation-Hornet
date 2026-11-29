@@ -117,7 +117,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/disposal)
 	user.visible_message(span_notice("[user.name] places \the [I] into \the [src]."), span_notice("You place \the [I] into \the [src]."))
 
 //mouse drop another mob or self
-/obj/machinery/disposal/mouse_drop_receive(mob/living/target, mob/living/user, params)
+/obj/machinery/disposal/MouseDrop_T(mob/living/target, mob/living/user)
+	if(..())
+		return
 	if(istype(target))
 		stuff_mob_in(target, user)
 
@@ -212,7 +214,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/disposal)
 		return
 
 /obj/machinery/disposal/proc/flushAnimation()
-	z_flick("[icon_state]-flush", src)
+	flick("[icon_state]-flush", src)
 
 // called when holder is expelled from a disposal
 /obj/machinery/disposal/proc/expel(obj/structure/disposalholder/H)

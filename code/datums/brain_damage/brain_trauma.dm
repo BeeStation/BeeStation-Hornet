@@ -47,7 +47,7 @@
 
 //Called when removed from a mob
 /datum/brain_trauma/proc/on_lose(silent)
-	if(!silent && lose_text)
+	if(!silent)
 		to_chat(owner, lose_text)
 	UnregisterSignal(owner, COMSIG_MOB_SAY)
 	UnregisterSignal(owner, COMSIG_MOVABLE_HEAR)

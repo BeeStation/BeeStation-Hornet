@@ -28,7 +28,7 @@
 /obj/item/areaeditor/Topic(href, href_list)
 	if(..())
 		return TRUE
-	if(!usr.can_perform_action(src))
+	if(!usr.canUseTopic(src))
 		usr << browse(null, "window=blueprints")
 		return TRUE
 	if(href_list["create_area"])

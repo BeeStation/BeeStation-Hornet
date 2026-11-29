@@ -1,17 +1,19 @@
 /**
- * Causes the passed movable to appear floating,
+ * Causes the passed atom / image to appear floating,
  * playing a simple animation where they move up and down by 2 pixels (looping)
  *
  * In most cases you should NOT call this manually, instead use [/datum/element/movetype_handler]!
+ * This is just so you can apply the animation to things which can be animated but are not movables (like images)
  */
 #define DO_FLOATING_ANIM(target) \
-	z_animate(target, pixel_y = 2, time = 1 SECONDS, loop = -1, flags = ANIMATION_RELATIVE); \
-	z_animate(target, pixel_y = -2, time = 1 SECONDS, flags = ANIMATION_RELATIVE|ANIMATION_CONTINUE)
+	animate(target, pixel_y = 2, time = 1 SECONDS, loop = -1, flags = ANIMATION_RELATIVE); \
+	animate(pixel_y = -2, time = 1 SECONDS, flags = ANIMATION_RELATIVE)
 
 /**
- * Stops the passed movable from appearing floating
+ * Stops the passed atom / image from appearing floating
  *
  * In most cases you should NOT call this manually, instead use [/datum/element/movetype_handler]!
+ * This is just so you can apply the animation to things which can be animated but are not movables (like images)
  */
 #define STOP_FLOATING_ANIM(target) \
 	var/__final_pixel_y = 0; \
@@ -23,7 +25,7 @@
 		var/mob/living/__living_target = target; \
 		__final_pixel_y += __living_target.has_offset(pixel = PIXEL_Y_OFFSET); \
 	}; \
-	z_animate(target, pixel_y = __final_pixel_y, time = 1 SECONDS)
+	animate(target, pixel_y = __final_pixel_y, time = 1 SECONDS)
 
 /// The duration of the animate call in mob/living/update_transform
 #define UPDATE_TRANSFORM_ANIMATION_TIME (0.2 SECONDS)

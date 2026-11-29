@@ -53,6 +53,10 @@
 	},
 /turf/open/floor/oldshuttle,
 /area/ruin/powered/shuttle/medium_4)
+"r" = (
+/obj/machinery/power/generator,
+/turf/open/floor/oldshuttle,
+/area/ruin/powered/shuttle/medium_4)
 "s" = (
 /obj/machinery/power/smes,
 /turf/open/floor/oldshuttle,
@@ -239,7 +243,7 @@ g
 g
 g
 c
-g
+r
 g
 g
 d

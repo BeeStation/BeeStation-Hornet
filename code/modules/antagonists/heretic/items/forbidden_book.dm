@@ -47,7 +47,7 @@
  */
 /obj/item/codex_cicatrix/proc/open_animation()
 	icon_state = "[inhand_icon_state]_open"
-	z_flick("[inhand_icon_state]_opening", src)
+	flick("[inhand_icon_state]_opening", src)
 
 	addtimer(CALLBACK(src, PROC_REF(close_animation)), 5 SECONDS)
 
@@ -56,4 +56,4 @@
  */
 /obj/item/codex_cicatrix/proc/close_animation()
 	icon_state = inhand_icon_state
-	z_flick("[inhand_icon_state]_closing", src)
+	flick("[inhand_icon_state]_closing", src)

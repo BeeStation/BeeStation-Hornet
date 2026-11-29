@@ -25,11 +25,9 @@
 	foodtypes = FRUIT
 	juice_typepath = /datum/reagent/consumable/pumpkinjuice
 	wine_power = 20
-	pickup_sound = "cucumba_pickup"
-	drop_sound = "cucumba_drop"
 
 /obj/item/food/grown/pumpkin/attackby(obj/item/W as obj, mob/user as mob, list/modifiers)
-	if(W.sharpness >= SHARP)
+	if(W.get_sharpness())
 		user.show_message(span_notice("You carve a face into [src]!"), MSG_VISUAL)
 		new /obj/item/clothing/head/utility/hardhat/pumpkinhead(user.loc)
 		qdel(src)

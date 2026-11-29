@@ -11,17 +11,11 @@
 	obj_flags = CONDUCTS_ELECTRICITY
 	flags_1 = IS_PLAYER_COLORABLE_1
 	slot_flags = ITEM_SLOT_BELT
-	w_class = WEIGHT_CLASS_TINY
-
 	force = 5
+	w_class = WEIGHT_CLASS_TINY
 	throwforce = 5
 	throw_speed = 3
 	throw_range = 5
-	stamina_cost = 5
-	stamina_damage = 10
-	stamina_critical_chance = 30
-
-
 	custom_materials = list(/datum/material/iron=75)
 	attack_verb_continuous = list("stabs")
 	attack_verb_simple = list("stab")
@@ -34,8 +28,8 @@
 	greyscale_config_inhand_right = /datum/greyscale_config/screwdriver_inhand_right
 	greyscale_config_belt = /datum/greyscale_config/screwdriver_belt
 	armor_type = /datum/armor/item_screwdriver
-	drop_sound = 'sound/items/handling/tools/screwdriver_drop.ogg'
-	pickup_sound =  'sound/items/handling/tools/screwdriver_pickup.ogg'
+	drop_sound = 'sound/items/handling/screwdriver_drop.ogg'
+	pickup_sound =  'sound/items/handling/screwdriver_pickup.ogg'
 	/// If the item should be assigned a random color
 	var/random_color = TRUE
 	/// List of possible random colors

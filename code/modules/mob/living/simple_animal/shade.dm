@@ -29,6 +29,7 @@
 	status_flags = 0
 	faction = list(FACTION_CULT)
 	status_flags = CANPUSH
+	is_flying_animal = TRUE
 	loot = list(/obj/item/ectoplasm)
 	del_on_death = TRUE
 	initial_language_holder = /datum/language_holder/construct
@@ -38,8 +39,7 @@
 
 /mob/living/simple_animal/shade/Initialize(mapload)
 	. = ..()
-	add_traits(list(TRAIT_HEALS_FROM_CULT_PYLONS, TRAIT_SPACEWALK, TRAIT_VENTCRAWLER_ALWAYS), INNATE_TRAIT)
-	AddElement(/datum/element/simple_flying)
+	ADD_TRAIT(src, TRAIT_SPACEWALK, INNATE_TRAIT)
 
 /mob/living/simple_animal/shade/death()
 	death_message = "lets out a contented sigh as [p_their()] form unwinds."

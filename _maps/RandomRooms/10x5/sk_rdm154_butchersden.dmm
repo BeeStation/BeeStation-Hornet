@@ -36,8 +36,9 @@
 /turf/closed/wall,
 /area/template_noop)
 "w" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "x" = (
 /obj/machinery/gibber,
@@ -114,8 +115,9 @@
 /area/template_noop)
 "Q" = (
 /obj/effect/spawner/random/trash/grille_or_waste,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "R" = (
 /obj/effect/landmark/event_spawn,
@@ -127,8 +129,9 @@
 /area/template_noop)
 "W" = (
 /obj/effect/decal/cleanable/blood/old,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "X" = (
 /obj/effect/decal/cleanable/blood/old,

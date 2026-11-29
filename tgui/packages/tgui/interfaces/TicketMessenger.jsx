@@ -149,7 +149,7 @@ export const TicketChatWindow = (_) => {
           selfClear
           scrollbar
           height="100%"
-          placeholder="Message... "
+          placeholder="Message... (Shift+Enter for a new line)"
           onEnter={(e, value) => act('sendpm', { text: value })}
         />
       </Stack.Item>

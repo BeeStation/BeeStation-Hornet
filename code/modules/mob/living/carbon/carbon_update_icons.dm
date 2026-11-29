@@ -1,3 +1,7 @@
+/mob/living/carbon/update_obscured_slots(obscured_flags)
+	..()
+	update_body()
+
 /mob/living/carbon
 	var/list/overlays_standing[TOTAL_LAYERS]
 
@@ -52,7 +56,7 @@
 		if(get_held_index_of_item(I) % 2 == 0)
 			icon_file = I.righthand_file
 
-		hands += I.build_worn_icon(src, default_layer = HANDS_LAYER, default_icon_file = icon_file, isinhands = TRUE, bodyshape = bodyshape)
+		hands += I.build_worn_icon(src, default_layer = HANDS_LAYER, default_icon_file = icon_file, isinhands = TRUE)
 
 	overlays_standing[HANDS_LAYER] = hands
 	apply_overlay(HANDS_LAYER)
@@ -96,7 +100,7 @@
 	apply_overlay(DAMAGE_LAYER)
 
 
-/mob/living/carbon/update_worn_mask()
+/mob/living/carbon/update_worn_mask(update_obscured = TRUE)
 	remove_overlay(FACEMASK_LAYER)
 
 	if(!get_bodypart(BODY_ZONE_HEAD)) //Decapitated
@@ -107,13 +111,15 @@
 		inv.update_icon()
 
 	if(wear_mask)
-		if(!(obscured_slots & HIDEMASK))
-			overlays_standing[FACEMASK_LAYER] = wear_mask.build_worn_icon(src, default_layer = FACEMASK_LAYER, default_icon_file = 'icons/mob/clothing/mask.dmi', bodyshape = bodyshape)
+		if(update_obscured)
+			update_obscured_slots(wear_mask.flags_inv)
+		if(!(check_obscured_slots() & ITEM_SLOT_MASK))
+			overlays_standing[FACEMASK_LAYER] = wear_mask.build_worn_icon(src, default_layer = FACEMASK_LAYER, default_icon_file = 'icons/mob/clothing/mask.dmi')
 		update_hud_wear_mask(wear_mask)
 
 	apply_overlay(FACEMASK_LAYER)
 
-/mob/living/carbon/update_worn_neck()
+/mob/living/carbon/update_worn_neck(update_obscured = TRUE)
 	remove_overlay(NECK_LAYER)
 
 	if(client && hud_used && hud_used.inv_slots[TOBITSHIFT(ITEM_SLOT_NECK) + 1])
@@ -121,13 +127,15 @@
 		inv.update_icon()
 
 	if(wear_neck)
-		if(!(obscured_slots & HIDENECK))
-			overlays_standing[NECK_LAYER] = wear_neck.build_worn_icon(src, default_layer = NECK_LAYER, default_icon_file = 'icons/mob/clothing/neck.dmi', bodyshape = bodyshape)
+		if(update_obscured)
+			update_obscured_slots(wear_neck.flags_inv)
+		if(!(check_obscured_slots() & ITEM_SLOT_NECK))
+			overlays_standing[NECK_LAYER] = wear_neck.build_worn_icon(src, default_layer = NECK_LAYER, default_icon_file = 'icons/mob/clothing/neck.dmi')
 		update_hud_neck(wear_neck)
 
 	apply_overlay(NECK_LAYER)
 
-/mob/living/carbon/update_worn_back()
+/mob/living/carbon/update_worn_back(update_obscured = TRUE)
 	remove_overlay(BACK_LAYER)
 
 	if(client && hud_used && hud_used.inv_slots[TOBITSHIFT(ITEM_SLOT_BACK) + 1])
@@ -135,12 +143,14 @@
 		inv.update_icon()
 
 	if(back)
-		overlays_standing[BACK_LAYER] = back.build_worn_icon(src, default_layer = BACK_LAYER, default_icon_file = 'icons/mob/clothing/back.dmi', bodyshape = bodyshape)
+		if(update_obscured)
+			update_obscured_slots(back.flags_inv)
+		overlays_standing[BACK_LAYER] = back.build_worn_icon(src, default_layer = BACK_LAYER, default_icon_file = 'icons/mob/clothing/back.dmi')
 		update_hud_back(back)
 
 	apply_overlay(BACK_LAYER)
 
-/mob/living/carbon/update_worn_head()
+/mob/living/carbon/update_worn_head(update_obscured = TRUE)
 	remove_overlay(HEAD_LAYER)
 
 	if(!get_bodypart(BODY_ZONE_HEAD)) //Decapitated
@@ -151,15 +161,19 @@
 		inv.update_icon()
 
 	if(head)
-		if(!(obscured_slots & HIDEHEADGEAR))
-			overlays_standing[HEAD_LAYER] = head.build_worn_icon(src, default_layer = HEAD_LAYER, default_icon_file = 'icons/mob/clothing/head/default.dmi', bodyshape = bodyshape)
+		if(update_obscured)
+			update_obscured_slots(head.flags_inv)
+		if(!(check_obscured_slots() & ITEM_SLOT_HEAD))
+			overlays_standing[HEAD_LAYER] = head.build_worn_icon(default_layer = HEAD_LAYER, default_icon_file = 'icons/mob/clothing/head/default.dmi')
 		update_hud_head(head)
 
 	apply_overlay(HEAD_LAYER)
 
-/mob/living/carbon/update_worn_handcuffs()
+/mob/living/carbon/update_worn_handcuffs(update_obscured = TRUE)
 	remove_overlay(HANDCUFF_LAYER)
 	if(handcuffed)
+		if(update_obscured)
+			update_obscured_slots(handcuffed.flags_inv)
 		overlays_standing[HANDCUFF_LAYER] = mutable_appearance('icons/mob/mob.dmi', "handcuff1", CALCULATE_MOB_OVERLAY_LAYER(HANDCUFF_LAYER))
 		apply_overlay(HANDCUFF_LAYER)
 
@@ -196,15 +210,18 @@
 //eg: ammo counters, primed grenade flashing, etc.
 //"icon_file" is used automatically for inhands etc. to make sure it gets the right inhand file
 //Clothing layer is the layer that clothing would usually appear on
-/obj/item/proc/worn_overlays(mutable_appearance/standing, isinhands = FALSE, icon_file, item_layer, atom/origin, bodyshape = NONE)
+/obj/item/proc/worn_overlays(mutable_appearance/standing, isinhands = FALSE, icon_file, item_layer, atom/origin)
 	SHOULD_CALL_PARENT(TRUE)
 	RETURN_TYPE(/list)
 
 	. = list()
-	SEND_SIGNAL(src, COMSIG_ITEM_GET_WORN_OVERLAYS, ., standing, isinhands, icon_file, bodyshape)
+	if(blocks_emissive != EMISSIVE_BLOCK_NONE)
+		. += emissive_blocker(standing.icon, standing.icon_state, src)
+	SEND_SIGNAL(src, COMSIG_ITEM_GET_WORN_OVERLAYS, ., standing, isinhands, icon_file)
 
 /mob/living/carbon/update_body(is_creating = FALSE)
 	if(!ismonkey(src))
+		dna.species.handle_body(src)
 		dna.update_body_size()
 	update_body_parts(is_creating)
 
@@ -213,13 +230,10 @@
 /mob/living/carbon/proc/update_body_parts(update_limb_data)
 	update_damage_overlays()
 	var/limb_count_update = 0
-	var/head_update = FALSE
 	var/list/new_limbs = list()
 	for(var/body_zone, limb_untyped in get_bodyparts_by_zones())
 		var/obj/item/bodypart/limb = limb_untyped
 		if(isnull(limb))
-			if(body_zone == BODY_ZONE_HEAD)
-				head_update = TRUE
 			if(icon_render_keys[body_zone])
 				icon_render_keys -= body_zone
 				limb_count_update += 1
@@ -235,8 +249,6 @@
 			new_limbs += limb_icon_cache[new_key]
 
 		else
-			if(body_zone == BODY_ZONE_HEAD)
-				head_update = TRUE
 			limb_icon_cache[new_key] ||= limb.get_limb_icon(dropped = FALSE)
 			new_limbs += limb_icon_cache[new_key]
 			icon_render_keys[limb.body_zone] = new_key
@@ -252,14 +264,6 @@
 		overlays_standing[BODYPARTS_LAYER] = new_limbs
 
 	apply_overlay(BODYPARTS_LAYER)
-	// for legacy support, head changes triggers an eye/hair update
-	// also run hair/eyes update on mob creation and other forced data updates to apply any custom changes made
-	if(head_update || update_limb_data)
-		update_eyes()
-		update_hair()
-
-/mob/living/carbon/proc/update_face_offset()
-	return
 
 /////////////////////////
 // Limb Icon Cache 2.0 //
@@ -291,19 +295,16 @@
 	. += body_zone
 	if(should_draw_greyscale && draw_color)
 		. += draw_color
+	/*
 	for(var/datum/bodypart_overlay/overlay as anything in bodypart_overlays)
-		if(overlay.can_draw_on_bodypart(src, owner))
-			. += overlay.icon_render_key(src)
-	for(var/datum/bodypart_texture/texture as anything in bodypart_textures)
-		if(texture.can_texture_bodypart(src))
-			. += texture.icon_render_key()
+		if(!overlay.can_draw_on_bodypart(src, owner))
+			continue
+		. += "-[jointext(overlay.generate_icon_cache(), "-")]"
+	if(ishuman(owner))
+		var/mob/living/carbon/human/human_owner = owner
+		. += "-[human_owner.mob_height]"
+	*/
 	return .
-
-/obj/item/bodypart/head/generate_icon_key()
-	. = ..()
-	if(lip_style && !(owner?.obscured_slots & HIDEFACIALHAIR))
-		. += lip_color
-		. += lip_style
 
 ///Generates a cache key specifically for husks
 /obj/item/bodypart/proc/generate_husk_key()
@@ -315,61 +316,41 @@
 	. += husk_type
 	. += "husk"
 	. += body_zone
-	for(var/datum/bodypart_overlay/overlay as anything in bodypart_overlays)
-		if(overlay.can_draw_on_bodypart(src, owner))
-			. += overlay.icon_render_key(src)
 	. += get_husk_blood_color()
 	return .
 
-GLOBAL_LIST_EMPTY(masked_leg_icons_cache)
+/obj/item/bodypart/head/generate_icon_key()
+	. = ..()
+	if(lip_style)
+		. += "-[lip_style]"
+		. += "-[lip_color]"
 
-/**
- * This proc serves as a way to ensure that legs layer properly on a mob.
- * To do this, two separate images are created - A low layer one, and a normal layer one.
- * Each of the image will appropriately crop out dirs that are not used on that given layer.
+	if(facial_hair_hidden)
+		. += "-FACIAL_HAIR_HIDDEN"
+	else
+		. += "-[facial_hairstyle]"
+		. += "-[override_hair_color || fixed_hair_color || facial_hair_color]"
+		. += "-[facial_hair_alpha]"
+		if(gradient_styles?[GRADIENT_FACIAL_HAIR_KEY])
+			. += "-[gradient_styles[GRADIENT_FACIAL_HAIR_KEY]]"
+			. += "-[gradient_colors[GRADIENT_FACIAL_HAIR_KEY]]"
 
- *
- * Arguments:
- * * limb_overlay - The limb image being masked, not necessarily the original limb image as it could be an overlay on top of it
- *
- * Returns the list of masked images, or `null` if the limb_overlay didn't exist
- */
-/obj/item/bodypart/proc/handle_masking(image/limb_overlay)
-	PROTECTED_PROC(TRUE)
-	return
+	if(show_eyeless)
+		. += "-SHOW_EYELESS"
+	if(show_debrained)
+		. += "-SHOW_DEBRAINED"
+		return .
 
-/obj/item/bodypart/leg/handle_masking(image/limb_overlay)
-	RETURN_TYPE(/list)
-	if(!limb_overlay)
-		return
-	. = list()
+	if(hair_hidden)
+		. += "-HAIR_HIDDEN"
+	else
+		. += "-[hair_style]"
+		. += "-[override_hair_color || fixed_hair_color || hair_color]"
+		. += "-[hair_alpha]"
+		if(gradient_styles?[GRADIENT_HAIR_KEY])
+			. += "-[gradient_styles[GRADIENT_HAIR_KEY]]"
+			. += "-[gradient_colors[GRADIENT_HAIR_KEY]]"
+		if(LAZYLEN(hair_masks))
+			. += "-[jointext(hair_masks, "-")]"
 
-	var/icon_cache_key = "[limb_overlay.icon]-[limb_overlay.icon_state]-[body_zone]"
-	var/icon/new_leg_icon
-	var/icon/new_leg_icon_lower
-
-	//in case we do not have a cached version of the two cropped icons for this key, we have to create it
-	if(!GLOB.masked_leg_icons_cache[icon_cache_key])
-		var/icon/leg_crop_mask = (body_zone == BODY_ZONE_R_LEG ? icon('icons/mob/leg_masks.dmi', "right_leg") : icon('icons/mob/leg_masks.dmi', "left_leg"))
-		var/icon/leg_crop_mask_lower = (body_zone == BODY_ZONE_R_LEG ? icon('icons/mob/leg_masks.dmi', "right_leg_lower") : icon('icons/mob/leg_masks.dmi', "left_leg_lower"))
-
-		new_leg_icon = icon(limb_overlay.icon, limb_overlay.icon_state)
-		new_leg_icon.Blend(leg_crop_mask, ICON_MULTIPLY)
-
-		new_leg_icon_lower = icon(limb_overlay.icon, limb_overlay.icon_state)
-		new_leg_icon_lower.Blend(leg_crop_mask_lower, ICON_MULTIPLY)
-
-		GLOB.masked_leg_icons_cache[icon_cache_key] = list(new_leg_icon, new_leg_icon_lower)
-	new_leg_icon = GLOB.masked_leg_icons_cache[icon_cache_key][1]
-	new_leg_icon_lower = GLOB.masked_leg_icons_cache[icon_cache_key][2]
-
-	//this could break layering in oddjob cases, but i'm sure it will work fine most of the time... right?
-	var/mutable_appearance/new_leg_appearance = new(limb_overlay)
-	new_leg_appearance.icon = new_leg_icon
-	new_leg_appearance.layer = CALCULATE_MOB_OVERLAY_LAYER(BODYPARTS_LAYER)
-	. += new_leg_appearance
-	var/mutable_appearance/new_leg_appearance_lower = new(limb_overlay)
-	new_leg_appearance_lower.icon = new_leg_icon_lower
-	new_leg_appearance_lower.layer = CALCULATE_MOB_OVERLAY_LAYER(BODYPARTS_LOW_LAYER)
-	. += new_leg_appearance_lower
 	return .

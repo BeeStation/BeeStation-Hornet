@@ -9,12 +9,10 @@
 	bolt_type = BOLT_TYPE_TWO_STEP
 	semi_auto = FALSE
 	internal_magazine = TRUE
-	fire_sound = 'sound/weapons/gun/rifle/shot.ogg'
-	fire_sound_volume = 90
-	rack_sound = 'sound/weapons/gun/rifle/bolt_out.ogg'
-	bolt_drop_sound = 'sound/weapons/gun/rifle/bolt_in.ogg'
-	drop_sound = 'sound/items/handling/gun/ballistics/rifle/rifle_drop1.ogg'
-	pickup_sound = 'sound/items/handling/gun/ballistics/rifle/rifle_pickup1.ogg'
+	fire_sound = "sound/weapons/rifleshot.ogg"
+	fire_sound_volume = 80
+	rack_sound = "sound/weapons/mosinboltout.ogg"
+	bolt_drop_sound = "sound/weapons/mosinboltin.ogg"
 	tac_reloads = FALSE
 	weapon_weight = WEAPON_MEDIUM
 
@@ -123,10 +121,10 @@
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
 	slot_flags = ITEM_SLOT_BACK
-	rack_sound = 'sound/weapons/leveractionrack.ogg'
-	half_rack_sound = 'sound/weapons/leveractionrack_open.ogg'
-	bolt_drop_sound = 'sound/weapons/leveractionrack_close.ogg'
-	fire_sound = 'sound/weapons/leveractionshot.ogg'
+	rack_sound = "sound/weapons/leveractionrack.ogg"
+	half_rack_sound = "sound/weapons/leveractionrack_open.ogg"
+	bolt_drop_sound = "sound/weapons/leveractionrack_close.ogg"
+	fire_sound = "sound/weapons/leveractionshot.ogg"
 	mag_type = /obj/item/ammo_box/magazine/internal/leveraction
 	w_class = WEIGHT_CLASS_BULKY
 	no_pin_required = TRUE //Nothing stops frontier justice
@@ -161,7 +159,6 @@
 	w_class = WEIGHT_CLASS_BULKY
 	force = 8
 	recoil = 0.8
-	max_integrity = 250
 	var/slung = FALSE
 
 /obj/item/gun/ballistic/rifle/pipe/examine(mob/user)

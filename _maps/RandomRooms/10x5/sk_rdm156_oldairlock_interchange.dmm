@@ -12,8 +12,9 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "f" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "i" = (
 /turf/closed/wall,
@@ -42,8 +43,9 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "B" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "M" = (
 /obj/item/trash/boritos,

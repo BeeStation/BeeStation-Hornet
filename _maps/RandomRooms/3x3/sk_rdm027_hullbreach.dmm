@@ -4,8 +4,9 @@
 /area/template_noop)
 "c" = (
 /obj/item/paper/crumpled,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/iron/airless,
+/turf/open/floor/iron/airless{
+	broken = 1
+	},
 /area/template_noop)
 "d" = (
 /obj/item/airlock_painter,
@@ -14,8 +15,9 @@
 /turf/open/space,
 /area/template_noop)
 "e" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/iron/airless,
+/turf/open/floor/iron/airless{
+	broken = 1
+	},
 /area/template_noop)
 "f" = (
 /obj/structure/lattice,

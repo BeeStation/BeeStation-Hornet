@@ -293,9 +293,8 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			return TRUE
 		if ("rotate")
 			var/direction = !!params["direction"]
-			var/new_dir = turn(character_preview_view.dir, (direction ? 1 : -1) * 90)
-			character_preview_view.setDir(new_dir)
-			character_preview_view.body.dir = new_dir
+			if(isatom(character_preview_view.body))
+				character_preview_view.body.dir = turn(character_preview_view.body.dir, (direction ? 1 : -1) * 90)
 
 			return TRUE
 		if ("set_preference")

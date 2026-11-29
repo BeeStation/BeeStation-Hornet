@@ -68,9 +68,7 @@
 	if(!ISADVANCEDTOOLUSER(src))
 		return ..()
 
-	. = attack_target.attack_hand(src, modifiers)
-	if(.)
-		animate_interact(attack_target, INTERACT_GENERIC)
+	return attack_target.attack_hand(src, modifiers)
 
 /mob/living/carbon/human/resolve_right_click_attack(atom/target, list/modifiers)
 	return target.attack_hand_secondary(src, modifiers)

@@ -78,7 +78,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/button)
 			update_appearance()
 		else
 			to_chat(user, span_danger("Maintenance Access Denied."))
-			z_flick("[base_icon_state]-denied", src)
+			flick("[base_icon_state]-denied", src)
 		return
 
 	if(panel_open)
@@ -147,7 +147,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/button)
 		setup_device()
 	add_fingerprint(user)
 	play_click_sound("button")
-	user.animate_interact(src)
 	if(panel_open)
 		if(device || board)
 			if(device)
@@ -177,7 +176,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/button)
 
 	if(!allowed(user) && !istype(user, /mob/living/simple_animal/eminence))
 		to_chat(user, span_danger("Access Denied."))
-		z_flick("[base_icon_state]-denied", src)
+		flick("[base_icon_state]-denied", src)
 		return
 
 	use_power(5)

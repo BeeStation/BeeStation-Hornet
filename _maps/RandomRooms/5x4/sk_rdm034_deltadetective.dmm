@@ -59,8 +59,9 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "n" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "o" = (
 /obj/structure/rack,

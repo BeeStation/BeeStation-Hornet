@@ -127,6 +127,8 @@
 		helmet.suit = null
 		qdel(helmet)
 		helmet = null
+	if (isatom(jetpack))
+		QDEL_NULL(jetpack)
 	return ..()
 
 /obj/item/clothing/head/helmet/space/hardsuit/Destroy()

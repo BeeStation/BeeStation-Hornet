@@ -4,7 +4,6 @@
 		"arcanis.vscode-zipfs",
 		"github.vscode-pull-request-github",
 		"EditorConfig.EditorConfig",
-		"esbenp.prettier-vscode",
-		"sohpea.auxtools"
+		"esbenp.prettier-vscode"
 	]
 }

@@ -160,7 +160,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "K" = (
-/mob/living/basic/snake,
+/mob/living/simple_animal/hostile/retaliate/poison/snake,
 /turf/open/floor/plating,
 /area/template_noop)
 "L" = (
@@ -219,8 +219,9 @@
 /obj/machinery/light/small{
 	dir = 1
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 
 (1,1,1) = {"

@@ -20,8 +20,9 @@
 /obj/structure/sign/poster/contraband/random{
 	pixel_y = 32
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "i" = (
 /obj/effect/spawner/structure/window/reinforced,
@@ -33,12 +34,14 @@
 /area/template_noop)
 "l" = (
 /obj/effect/spawner/random/trash/grille_or_waste,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "m" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "n" = (
 /obj/item/stack/cable_coil,
@@ -125,8 +128,9 @@
 /obj/machinery/light/small{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "E" = (
 /obj/item/radio/intercom{
@@ -158,8 +162,9 @@
 /turf/open/floor/carpet/royalblue,
 /area/template_noop)
 "O" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "Q" = (
 /obj/machinery/light/small{
@@ -203,8 +208,9 @@
 /turf/open/floor/carpet/royalblue,
 /area/template_noop)
 "X" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "Z" = (
 /obj/structure/table/wood,

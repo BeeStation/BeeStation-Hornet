@@ -33,7 +33,9 @@
 		string = new()
 		string.cake = src
 
-/obj/structure/popout_cake/mouse_drop_receive(mob/living/target, mob/user, params)
+/obj/structure/popout_cake/MouseDrop_T(mob/living/target, mob/user)
+	if(..())
+		return
 	if(!istype(target) || user.incapacitated || !target.Adjacent(user) || !Adjacent(user) || !ismob(target) || (!ishuman(user) && !iscyborg(user)) || !istype(user.loc, /turf) || target.buckled)
 		return
 

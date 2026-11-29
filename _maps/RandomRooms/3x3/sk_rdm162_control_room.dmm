@@ -34,8 +34,9 @@
 /obj/structure/sign/warning/secure_area{
 	pixel_x = -32
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "i" = (
 /obj/effect/decal/cleanable/dirt,
@@ -54,8 +55,9 @@
 /obj/item/radio/intercom{
 	pixel_y = -25
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "y" = (
 /obj/effect/decal/cleanable/dirt,
@@ -100,8 +102,9 @@
 /obj/structure/sign/warning/secure_area{
 	pixel_x = 32
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 
 (1,1,1) = {"

@@ -9,12 +9,8 @@
 	lefthand_file = 'icons/mob/inhands/misc/devices_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/misc/devices_righthand.dmi'
 
-	interaction_flags_click = NEED_DEXTERITY|ALLOW_RESTING
-	/// Cooldown for usage
-	var/cooldown = 30 SECONDS
-	/// Next available time
+	var/cooldown = 300
 	var/next_use = 0
-	/// Swapper linked to this obj
 	var/obj/item/swapper/linked_swapper
 
 /obj/item/swapper/Destroy()
@@ -70,14 +66,15 @@
 	else
 		. += span_notice("<b>Not Linked.</b> Use on another quantum spin inverter to establish a quantum link.")
 
-/obj/item/swapper/click_alt(mob/living/user)
+/obj/item/swapper/AltClick(mob/living/user)
+	if(!user.canUseTopic(src, BE_CLOSE, NO_DEXTERITY, FALSE, !iscyborg(user)))
+		return
 	to_chat(user, span_notice("You break the current quantum link."))
 	if(!QDELETED(linked_swapper))
 		linked_swapper.linked_swapper = null
 		linked_swapper.update_appearance()
 		linked_swapper = null
 	update_appearance()
-	return CLICK_ACTION_SUCCESS
 
 //Gets the topmost teleportable container
 /obj/item/swapper/proc/get_teleportable_container()

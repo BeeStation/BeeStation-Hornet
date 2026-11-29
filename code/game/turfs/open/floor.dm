@@ -139,8 +139,8 @@
 
 /turf/open/floor/proc/remove_tile(mob/user, silent = FALSE, make_tile = TRUE)
 	if(broken || burnt)
-		broken = FALSE
-		burnt = FALSE
+		broken = 0
+		burnt = 0
 		if(user && !silent)
 			to_chat(user, span_notice("You remove the broken plating."))
 	else

@@ -104,16 +104,17 @@
 	else
 		to_chat(user, span_warning("The safety hatch has been disabled!"))
 
-/obj/machinery/fat_sucker/click_alt(mob/living/user)
+/obj/machinery/fat_sucker/AltClick(mob/living/user)
+	if(!user.canUseTopic(src, BE_CLOSE))
+		return
 	if(user == occupant)
 		to_chat(user, span_warning("You can't reach the controls from inside!"))
-		return CLICK_ACTION_BLOCKING
+		return
 	if(!(obj_flags & EMAGGED) && !allowed(user))
 		to_chat(user, span_warning("You lack the required access."))
-		return CLICK_ACTION_BLOCKING
+		return
 	free_exit = !free_exit
 	to_chat(user, span_notice("Safety hatch [free_exit ? "unlocked" : "locked"]."))
-	return CLICK_ACTION_SUCCESS
 
 /obj/machinery/fat_sucker/update_icon()
 	overlays.Cut()

@@ -7,7 +7,6 @@
 	density = TRUE
 	active_power_usage = BASE_MACHINE_ACTIVE_CONSUMPTION * 0.5
 	layer = BELOW_OBJ_LAYER
-	interaction_flags_atom = parent_type::interaction_flags_atom | INTERACT_ATOM_MOUSEDROP_IGNORE_CHECKS
 
 	/// If we are currently running through the design queue or not
 	var/operating = FALSE
@@ -141,28 +140,32 @@
 		else
 			. += span_notice("<b>Drag</b> it towards a direction, while next to it, to change where they drop.")
 
-/obj/machinery/modular_fabricator/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
-	if(!can_interact(user) || (!issilicon(user) && !IsAdminGhost(user)) && !Adjacent(user))
+/obj/machinery/modular_fabricator/MouseDrop(atom/over, src_location, over_location, src_control, over_control, params)
+	. = ..()
+	if(isobserver(usr))
+		if(!IsAdminGhost(usr))
+			return
+	else if(!issilicon(usr) && !Adjacent(usr))
 		return
 	if(operating)
-		balloon_alert(user, "busy printing!")
+		balloon_alert(usr, "busy printing!")
 		return
 	var/direction = get_dir(src, over_location)
 	if(!direction || direction == output_direction)
 		return
 	output_direction = direction
-	balloon_alert(user, "dropping [dir2text(output_direction)]")
+	balloon_alert(usr, "dropping [dir2text(output_direction)]")
 
-/obj/machinery/modular_fabricator/click_alt(mob/user)
+/obj/machinery/modular_fabricator/AltClick(mob/user)
+	. = ..()
 	if(!output_direction || !can_interact(user))
-		return NONE
+		return
 	if(operating)
 		balloon_alert(user, "busy printing!")
-		return CLICK_ACTION_BLOCKING
+		return
 	balloon_alert(user, "drop direction reset")
 	output_direction = 0
 	ui_update()
-	return CLICK_ACTION_SUCCESS
 
 /obj/machinery/modular_fabricator/attackby(obj/item/attacking_item, mob/living/user, list/modifiers)
 	if(can_be_hacked_or_unlocked && (ACCESS_SECURITY in attacking_item.GetAccess()) && !(obj_flags & EMAGGED))
@@ -403,11 +406,8 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 			if (!security_interface_locked)
 				security_interface_locked = TRUE
 			else
-				var/obj/item/id_slot
-				if(isliving(usr))
-					var/mob/living/living_user = usr
-					id_slot = living_user.get_idcard(TRUE)
-				if((ACCESS_SECURITY in id_slot?.GetAccess()) && !(obj_flags & EMAGGED))
+				var/obj/item/id_slot = usr.get_idcard(TRUE)
+				if((ACCESS_SECURITY in id_slot.GetAccess()) && !(obj_flags & EMAGGED))
 					security_interface_locked = FALSE
 					to_chat(usr, span_warning("You unlock the security controls of [src]."))
 			return TRUE
@@ -770,9 +770,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 	// Actually make the item
 	var/turf/release_turf = get_release_turf()
 	if(is_stack)
-		var/obj/item/stack/new_stack = new being_built.build_path(loc)
-		new_stack.add(new_stack.amount * (items_to_build - 1))
-		new_stack.check_max_amount()
+		var/obj/item/stack/new_stack = new being_built.build_path(loc, items_to_build)
 		new_stack.forceMove(release_turf) //Forcemove to the release turf to trigger ZFall
 	else
 		for(var/i = 1 to items_to_build)

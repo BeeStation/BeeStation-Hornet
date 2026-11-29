@@ -110,7 +110,6 @@
 ///Handles climbing onto the atom when you click-drag
 /datum/element/climbable/proc/mousedrop_receive(atom/climbed_thing, atom/movable/dropped_atom, mob/user, params)
 	SIGNAL_HANDLER
-
 	if(user != dropped_atom || !isliving(dropped_atom))
 		return
 

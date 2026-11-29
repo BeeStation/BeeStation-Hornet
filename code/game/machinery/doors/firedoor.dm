@@ -591,9 +591,9 @@
 /obj/machinery/door/firedoor/do_animate(animation)
 	switch(animation)
 		if("opening")
-			z_flick("door_opening", src)
+			flick("door_opening", src)
 		if("closing")
-			z_flick("door_closing", src)
+			flick("door_closing", src)
 
 /obj/machinery/door/firedoor/update_icon_state()
 	. = ..()

@@ -15,7 +15,7 @@
 	else
 		icon_state = "ai_dead"
 	if(icon_exists(icon, "[old_icon]_death_transition"))
-		z_flick("[old_icon]_death_transition", src)
+		flick("[old_icon]_death_transition", src)
 
 	if(ai_tracking_target)
 		ai_stop_tracking()
@@ -46,7 +46,7 @@
 
 /mob/living/silicon/ai/proc/ShutOffDoomsdayDevice()
 	if(nuking)
-		stop_soundtrack_music(stop_playing = TRUE)
+		stop_soundtrack_music()
 		SSsecurity_level.set_level(SEC_LEVEL_RED)
 		nuking = FALSE
 		for(var/obj/item/pinpointer/nuke/P in GLOB.pinpointer_list)

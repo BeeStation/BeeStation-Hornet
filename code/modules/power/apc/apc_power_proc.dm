@@ -67,7 +67,7 @@
 		if(AUTOSET_FORCE_OFF)
 			// Force OFF overrides everything, but manual-ON should become AUTO OFF so it can resume
 			if(val == APC_CHANNEL_ON || val == APC_CHANNEL_AUTO_ON)
-				playsound(src, 'sound/machines/apc/PowerSwitch_Place.ogg', 20, TRUE)
+				playsound(src, "sound/machines/apc/PowerSwitch_Place.ogg", 20, TRUE)
 				do_sparks(2, cardinal_only = FALSE, source = src)
 				return APC_CHANNEL_AUTO_OFF
 			// Manual OFF or AUTO OFF - stay the same
@@ -75,13 +75,13 @@
 
 		if(AUTOSET_ON)	// APC turning the channel on automatically
 			if(val == APC_CHANNEL_AUTO_OFF)
-				playsound(src, 'sound/machines/apc/PowerUp_001.ogg', 20, TRUE)
+				playsound(src, "sound/machines/apc/PowerUp_001.ogg", 20, TRUE)
 				return APC_CHANNEL_AUTO_ON
 			return val
 
 		if(AUTOSET_OFF)	// APC turning the channel off automatically
 			if(val == APC_CHANNEL_AUTO_ON)
-				playsound(src, 'sound/machines/apc/PowerSwitch_Place.ogg', 20, TRUE)
+				playsound(src, "sound/machines/apc/PowerSwitch_Place.ogg", 20, TRUE)
 				do_sparks(2, cardinal_only = FALSE, source = src)
 				return APC_CHANNEL_AUTO_OFF
 			return val
@@ -150,22 +150,22 @@
 
 /obj/machinery/power/apc/proc/togglelock(mob/living/user)
 	if(obj_flags & EMAGGED)
-		balloon_alert(user, "interface is broken!")
+		to_chat(user, span_warning("The interface is broken!"))
 	else if(opened)
-		balloon_alert(user, "close the cover first!")
+		to_chat(user, span_warning("You must close the cover to swipe an ID card!"))
 	else if(panel_open)
-		balloon_alert(user, "close the panel first!")
+		to_chat(user, span_warning("You must close the panel!"))
 	else if(machine_stat & (BROKEN|MAINT))
-		balloon_alert(user, "nothing happens!")
+		to_chat(user, span_warning("Nothing happens!"))
 	else
 		if(allowed(usr) && !wires.is_cut(WIRE_IDSCAN) && !malfhack)
 			locked = !locked
 			wires.ui_update()
-			balloon_alert(user, locked ? "locked" : "unlocked")
+			to_chat(user, span_notice("You [ locked ? "lock" : "unlock"] the APC interface."))
 			update_appearance()
 			updateUsrDialog()
 		else
-			balloon_alert(user, "access denied!")
+			to_chat(user, span_warning("Access denied."))
 
 /obj/machinery/power/apc/proc/toggle_nightshift_lights(mob/living/user)
 	if(last_nightshift_switch > world.time - 100) //~10 seconds between each toggle to prevent spamming

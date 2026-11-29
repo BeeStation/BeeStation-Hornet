@@ -44,14 +44,13 @@
 	to_chat(user, span_notice("You put [I] into [src]."))
 	return
 
-/obj/structure/janitorialcart/click_alt(mob/user)
+/obj/structure/janitorialcart/AltClick(mob/user)
 	if(!mymop)
-		return NONE
+		return
 	balloon_alert(user, "Removed [mymop]")
 	user.put_in_hands(mymop)
 	mymop = null
 	update_icon()
-	return CLICK_ACTION_SUCCESS
 
 /obj/structure/janitorialcart/attackby(obj/item/I, mob/user, list/modifiers)
 
@@ -103,7 +102,7 @@
 			balloon_alert(user, "The sign rack is full!")
 			to_chat(user, span_notice("The [src] can't hold any more signs!"))
 	else if(mybag)
-		mybag.atom_storage.attempt_insert(I, user)
+		mybag.attackby(I, user)
 	else if(I.tool_behaviour == TOOL_CROWBAR)
 		user.balloon_alert_to_viewers("Starts dumping [src]...", "Started dumping [src]...")
 		user.visible_message("[user] begins to dump the contents of [src].", span_notice("You begin to dump the contents of [src]..."))

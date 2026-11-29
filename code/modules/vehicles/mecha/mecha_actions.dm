@@ -85,15 +85,22 @@
 
 	chassis.toggle_strafe()
 
+/obj/vehicle/sealed/mecha/AltClick(mob/living/user)
+	if(!(user in occupants) || !user.canUseTopic(src))
+		return
+	if(!(user in return_controllers_with_flag(VEHICLE_CONTROL_DRIVE)))
+		to_chat(user, "<span class='warning'>You're in the wrong seat to control movement.</span>")
+		return
+
+	toggle_strafe()
+
 /obj/vehicle/sealed/mecha/proc/toggle_strafe()
 	if(!(mecha_flags & CAN_STRAFE))
 		to_chat(occupants, "[icon2html(src, occupants)][span_notice("This mecha does not support strafing.")]")
 		return
 	strafe = !strafe
 
-	for(var/mob/occupant in occupants)
-		to_chat(occupant, "[icon2html(src, occupant)][span_notice("Toggled strafing mode [strafe?"on":"off"].")]")
-		occupant.playsound_local(src, 'sound/machines/terminal_eject.ogg', 50, TRUE)
+	to_chat(occupants, "[icon2html(src, occupants)][span_notice("Toggled strafing mode [strafe?"on":"off"].")]")
 	log_message("Toggled strafing mode [strafe?"on":"off"].", LOG_MECHA)
 
 	for(var/occupant in occupants)

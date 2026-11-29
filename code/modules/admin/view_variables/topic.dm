@@ -130,8 +130,8 @@
 					L.adjustCloneLoss(amount)
 					newamt = L.getCloneLoss()
 				if("stamina")
-					L.stamina.adjust(-amount)
-					newamt = L.stamina.current
+					L.adjustStaminaLoss(amount)
+					newamt = L.getStaminaLoss()
 				else
 					to_chat(usr, "You caused an error. DEBUG: Text:[Text] Mob:[L]")
 					return

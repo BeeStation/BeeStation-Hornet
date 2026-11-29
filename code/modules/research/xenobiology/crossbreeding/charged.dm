@@ -168,14 +168,11 @@ Charged extracts:
 	if(!istype(H))
 		to_chat(user, span_warning("You must be a humanoid to use this!"))
 		return
-	var/list/choice_list = list()
-	for(var/datum/species/species_type as anything in subtypesof(/datum/species/oozeling))
-		choice_list[initial(species_type.name)] = species_type
-	var/racechoice = tgui_input_list(H, "Choose your slime subspecies", "Slime Selection", sort_list(choice_list))
-	if(isnull(racechoice))
+	var/racechoice = input(H, "Choose your slime subspecies.", "Slime Selection") as null|anything in sort_list(subtypesof(/datum/species/oozeling), GLOBAL_PROC_REF(cmp_typepaths_asc))
+	if(!racechoice)
 		to_chat(user, span_notice("You decide not to become a slime for now."))
 		return
-	if(!user.can_perform_action(src))
+	if(!user.canUseTopic(src, BE_CLOSE))
 		return
 	H.set_species(racechoice, icon_update=1)
 	H.visible_message(span_warning("[H] suddenly shifts form as [src] dissolves into [H.p_their()] skin!"))

@@ -1,7 +1,7 @@
 /mob/living/simple_animal/hostile/retaliate/dolphin
 	name = "space dolphin"
 	desc = "A dolphin in space."
-	icon = 'icons/mob/simple/animal.dmi'
+	icon = 'icons/mob/animal.dmi'
 	icon_state = "dolphin"
 	icon_living = "dolphin"
 	icon_dead = "dolphin_dead"
@@ -40,8 +40,11 @@
 	. = ..()
 	ADD_TRAIT(src, TRAIT_SPACEWALK, INNATE_TRAIT)
 
+/mob/living/simple_animal/hostile/retaliate/dolphin/Process_Spacemove(movement_dir = 0)
+	return TRUE
+
 /mob/living/simple_animal/hostile/retaliate/dolphin/AttackingTarget()
 	..()
 	if(ishuman(target))
 		var/mob/living/carbon/human/H = target
-		H.stamina.adjust(-8)
+		H.adjustStaminaLoss(8)

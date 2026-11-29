@@ -67,7 +67,7 @@
 	for(var/i in authorized)
 		var/obj/item/card/id/ID = i
 		var/name = ID.registered_name
-		var/job = ID.get_assignment()
+		var/job = ID.assignment
 
 		if(obj_flags & EMAGGED)
 			name = Gibberish(name, 0)
@@ -87,10 +87,7 @@
 	if(!IS_DOCKED) // shuttle computer only has uses when onstation
 		return
 
-	if(!isliving(usr))
-		return
-
-	var/mob/living/user = usr
+	var/mob/user = usr
 	. = FALSE
 
 	var/obj/item/card/id/ID = user.get_idcard(TRUE)
@@ -98,7 +95,7 @@
 	if(!ID)
 		to_chat(user, span_warning("You don't have an ID."))
 		return
-	if(!(ACCESS_HEADS in ID.GetAccess()))
+	if(!(ACCESS_HEADS in ID.access))
 		to_chat(user, span_warning("The access level of your card is not high enough."))
 		return
 
@@ -139,7 +136,7 @@
 			log_game("Early launch authorization revoked, [remaining] authorizations needed.")
 	acted_recently += user
 
-/obj/machinery/computer/emergency_shuttle/proc/authorize(mob/living/user, source)
+/obj/machinery/computer/emergency_shuttle/proc/authorize(mob/user, source)
 	var/obj/item/card/id/ID = user.get_idcard(TRUE)
 
 	if(ID in authorized)
@@ -197,11 +194,9 @@
 			shuttle.setTimer(shuttle.timeLeft(1) + hijack_flight_time_increase)		//give the guy more time to hijack if it's already in flight.
 	return shuttle.hijack_status
 
-/obj/machinery/computer/emergency_shuttle/click_alt(mob/living/user)
-	if(!isliving(user))
-		return NONE
-	attempt_hijack_stage(user)
-	return CLICK_ACTION_SUCCESS
+/obj/machinery/computer/emergency_shuttle/AltClick(user)
+	if(isliving(user))
+		attempt_hijack_stage(user)
 
 /obj/machinery/computer/emergency_shuttle/proc/attempt_hijack_stage(mob/living/user)
 	if(!IsReachableBy(user))
@@ -757,13 +752,22 @@
 	new /obj/item/survivalcapsule(src)
 	new /obj/item/storage/toolbox/emergency(src)
 
+/obj/item/storage/pod/attackby(obj/item/W, mob/user, list/modifiers)
+	if (can_interact(user))
+		return ..()
+
 /obj/item/storage/pod/attack_hand(mob/user, list/modifiers)
 	if (can_interact(user))
 		atom_storage?.show_contents(user)
 	return TRUE
 
-/obj/item/storage/pod/click_alt(mob/user)
-	return CLICK_ACTION_SUCCESS
+/obj/item/storage/pod/MouseDrop(over_object, src_location, over_location)
+	if(can_interact(usr))
+		return ..()
+
+/obj/item/storage/pod/AltClick(mob/user)
+	if(!can_interact(user))
+		return
 
 /obj/item/storage/pod/emp_act(severity)
 	. = ..()

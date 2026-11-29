@@ -3,8 +3,8 @@
 	desc = "Unknown Hardware."
 	icon = 'icons/obj/module.dmi'
 	icon_state = "std_mod"
-	pickup_sound = 'sound/items/handling/tape_recorder/tape_pickup.ogg'
-	drop_sound = 'sound/items/handling/tape_recorder/tape_drop.ogg'
+	pickup_sound = 'sound/items/handling/tape_pickup.ogg'
+	drop_sound = 'sound/items/handling/tape_drop.ogg'
 	//Two small paychecks as default, with higher level components going up.
 	custom_price = PAYCHECK_EASY * 2
 
@@ -120,7 +120,7 @@
 		to_chat(user, "You must unscrew the service panel in order to fiddle with the [src]'s internals.")
 		return TRUE
 	if(hacked)
-		balloon_alert(user, "<font color='#d10282'>WARNING :: OPERATING BEYOND RATED PARAMETERS :: CONSUMPTION INALTERABLE</font>", show_in_chat = FALSE)
+		balloon_alert(user, "<font color='#d10282'>WARNING :: OPERATING BEYOND RATED PARAMETERS :: CONSUMPTION INALTERABLE</font>")
 		to_chat(user, "<span class='cfc_magenta'>WARNING :: OPERATING BEYOND RATED PARAMETERS :: CONSUMPTION INALTERABLE</span>")
 		new /obj/effect/particle_effect/sparks(get_turf(src))
 		playsound(src, "sparks", 20)
@@ -131,14 +131,14 @@
 	if(input == null || input == "")
 		return TRUE
 	if(input <= ((initial(power_usage) / 2) - 1)) // If SOMEHOW this happens, lets not let it happen.
-		balloon_alert(user, "Input value too low for current hardware", show_in_chat = FALSE)
+		balloon_alert(user, "Input value too low for current hardware")
 		to_chat(user, "Input value too low for current hardware")
 		new /obj/effect/particle_effect/sparks(get_turf(src))
 		playsound(src, "sparks", 20)
 		return TRUE
 	power_usage = input
 	new /obj/effect/particle_effect/sparks(get_turf(src))
-	playsound(src, 'sound/items/handling/tape_recorder/tape_drop.ogg', 50, TRUE)
+	playsound(src, 'sound/items/handling/tape_drop.ogg', 50, TRUE)
 	return TRUE
 
 /obj/item/computer_hardware/multitool_act(mob/living/user, obj/item/I)
@@ -163,19 +163,19 @@
 	if(!can_hack)
 		to_chat(user, "\The [src] cannot be overclocked.")
 		return TRUE
-	balloon_alert(user, "<font color='#12e21d'>Authorization Required. Keygen in progress...</font>", show_in_chat = FALSE)
+	balloon_alert(user, "<font color='#12e21d'>Authorization Required. Keygen in progress...</font>")
 	to_chat(user, "<span class='cfc_lime'>Authorization Required. Keygen in progress...</span>")
 	playsound(src, 'sound/machines/defib_saftyOff.ogg', 50, TRUE)
 
 	if(!do_after(user, time_to_hack, src))
-		balloon_alert(user, "<font color='#d80000'>ERROR:</font> Unauthorized access detected!", show_in_chat = FALSE)
+		balloon_alert(user, "<font color='#d80000'>ERROR:</font> Unauthorized access detected!")
 		to_chat(user, "<span class='cfc_red'>ERROR:</span> Unauthorized access detected!")
 		new /obj/effect/particle_effect/sparks(get_turf(src))
 		playsound(src, "sparks", 40)
 		user.electrocute_act(25, src, 1)
 		return TRUE
 	if(prob(fail_chance))
-		balloon_alert(user, "<font color='#d80000'>Error:</font> Serial Key provided is invalid.", show_in_chat = FALSE)
+		balloon_alert(user, "<font color='#d80000'>Error:</font> Serial Key provided is invalid.")
 		to_chat(user, "<span class='cfc_red'>Error:</span> Serial Key provided is invalid.")
 		new /obj/effect/particle_effect/sparks(get_turf(src))
 		playsound(src, "sparks", 40)
@@ -201,7 +201,7 @@
 	else
 		hacked = TRUE
 		power_usage = (power_usage * 5)
-		balloon_alert(user, "<font color='#00bb10'>Access Authorized.</font> System overclocking initiated.", show_in_chat = FALSE)
+		balloon_alert(user, "<font color='#00bb10'>Access Authorized.</font> System overclocking initiated.")
 		to_chat(user, "<span class='cfc_green'>Access Authorized.</span> System overclocking initiated.")
 	new /obj/effect/particle_effect/sparks/blue(get_turf(src))
 	playsound(src, "sparks", 50)
@@ -209,10 +209,16 @@
 	update_overclocking(user, tool)
 
 /obj/item/computer_hardware/wirecutter_act(mob/living/user, obj/item/tool)
-	enabled = !enabled
-	to_chat(user, span_notice("[src] has been [enabled ? "disabled" : "disabled"]."))
-	playsound(src, 'sound/items/handling/tools/wirecutter_pickup.ogg', 50, TRUE)
-	return ITEM_INTERACT_SUCCESS
+	if(enabled)
+		enabled = FALSE
+		to_chat(user, "The [src] has been disabled.")
+		playsound(src, 'sound/items/handling/wirecutter_pickup.ogg', 50, TRUE)
+		return TRUE
+	else
+		enabled = TRUE
+		to_chat(user, "The [src] has been enabled.")
+		playsound(src, 'sound/items/handling/wirecutter_pickup.ogg', 50, TRUE)
+		return TRUE
 
 /obj/item/computer_hardware/proc/update_overclocking(mob/living/user, obj/item/tool)
 	return // Nothing happens here yet
@@ -230,6 +236,7 @@
 		. += "INFO :: Component requires Expansion Bay slot."
 	if(hacked)
 		. += "<span class='cfc_magenta'>WARNING :: OPERATING BEYOND RATED PARAMETERS</span>"
+	return
 
 /obj/item/computer_hardware/proc/component_qdel()	// Handles deleting a component professionally
 	if(holder)
@@ -263,7 +270,7 @@
 /obj/item/computer_hardware/proc/can_install(obj/item/modular_computer/install_into, mob/living/user = null)
 	if(open)
 		to_chat(user, span_notice("The component doesn't fit! Try closing the maintenance panel with a screwdriver!"))
-		playsound(src, 'sound/items/handling/tape_recorder/tape_drop.ogg', 50, TRUE)
+		playsound(src, 'sound/items/handling/tape_drop.ogg', 50, TRUE)
 		return FALSE
 	return can_install
 

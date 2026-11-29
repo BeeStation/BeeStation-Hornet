@@ -180,8 +180,9 @@
 /turf/closed/wall,
 /area/ruin/space/has_grav/powered/ancient_shuttle)
 "aU" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating/airless,
+/turf/open/floor/plating/airless{
+	broken = 1
+	},
 /area/misc/space/nearstation)
 "aV" = (
 /turf/closed/wall/r_wall/rust,

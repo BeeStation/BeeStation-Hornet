@@ -66,7 +66,7 @@
 	owner.setOxyLoss(0, FALSE)
 	// get back on your feet
 	owner.resting = FALSE
-	owner.stamina.adjust(INFINITY)
+	owner.setStaminaLoss(0)
 	owner.SetSleeping(0)
 	owner.SetUnconscious(0)
 	owner.SetAllImmobility(0, TRUE)

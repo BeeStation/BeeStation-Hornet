@@ -125,9 +125,9 @@
 	set category = "Object"
 	set name = "empty gibber"
 	set src in oview(1)
-	if (usr.stat != CONSCIOUS || HAS_TRAIT(usr, TRAIT_HANDS_BLOCKED))
+	if(usr.incapacitated)
 		return
-	if(!usr.can_perform_action(src))
+	if(!usr.canUseTopic())
 		return
 	src.go_out()
 	add_fingerprint(usr)

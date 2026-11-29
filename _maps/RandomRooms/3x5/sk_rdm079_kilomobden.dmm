@@ -11,8 +11,9 @@
 	pixel_y = 4
 	},
 /obj/item/newspaper,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/template_noop)
 "f" = (
 /obj/effect/spawner/random/unsorted/trap,

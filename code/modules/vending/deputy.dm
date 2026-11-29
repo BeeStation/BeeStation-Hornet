@@ -79,7 +79,7 @@
 		return TRUE
 
 	say("ERROR: Security staff is present. Gear dispensary inactive.")
-	z_flick(icon_deny, src)
+	flick(icon_deny, src)
 	return FALSE
 
 /obj/machinery/vending/deputy/vend(list/params, list/greyscale_colors)
@@ -113,9 +113,7 @@
 		return ..()
 	if(item_category == "Kit")
 		var/obj/item/card/id/card
-		if(isliving(user_mob))
-			var/mob/living/living_user = user_mob
-			card = living_user.get_idcard(TRUE)
+		card = user_mob.get_idcard(TRUE)
 		var/buyer = card?.registered_account?.account_holder
 
 		vend_reply = "APS thanks you for enlisting in our volunteer program!"
@@ -129,7 +127,7 @@
 
 	playsound(src, 'sound/machines/buzz-sigh.ogg', 50, FALSE)
 	say("ERROR: Security staff is present. Gear dispensary inactive.")
-	z_flick(icon_deny, src)
+	flick(icon_deny, src)
 	return FALSE
 
 /obj/machinery/vending/deputy/Destroy()

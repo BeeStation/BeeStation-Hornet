@@ -115,10 +115,10 @@
 				to_chat(user, span_notice("You empty \the [I] into \the [src]."))
 				update_appearance()
 			else if(istype(I, /obj/item/pen))
-				if(!user.can_perform_action(src) || !user.can_write(I))
+				if(!user.canUseTopic(src, BE_CLOSE) || !user.can_write(I))
 					return
 				var/newname = stripped_input(user, "What would you like to title this bookshelf?")
-				if(!user.can_perform_action(src) || !user.can_write(I))
+				if(!user.canUseTopic(src, BE_CLOSE) || !user.can_write(I))
 					return
 				if(!newname)
 					return
@@ -222,8 +222,8 @@
 	throw_range = 5
 	w_class = WEIGHT_CLASS_NORMAL		 //upped to three because books are, y'know, pretty big. (and you could hide them inside eachother recursively forever)
 	item_flags = ISWEAPON
-	drop_sound = 'sound/items/handling/book/book_drop.ogg'
-	pickup_sound =  'sound/items/handling/book/book_pickup.ogg'
+	drop_sound = 'sound/items/handling/book_drop.ogg'
+	pickup_sound =  'sound/items/handling/book_pickup.ogg'
 	attack_verb_continuous = list("bashes", "whacks", "educates")
 	attack_verb_simple = list("bash", "whack", "educate")
 	resistance_flags = FLAMMABLE
@@ -265,16 +265,17 @@
 		if(unique)
 			to_chat(user, span_warning("These pages don't seem to take the ink well! Looks like you can't modify it."))
 			return
-		if(!user.is_literate())
+		var/literate = user.is_literate()
+		if(!literate)
 			to_chat(user, span_notice("You scribble illegibly on the cover of [src]!"))
 			return
 		var/choice = input("What would you like to change?") in list("Title", "Contents", "Author", "Cancel")
-		if(!user.can_perform_action(src))
+		if(!user.canUseTopic(src, BE_CLOSE, literate))
 			return
 		switch(choice)
 			if("Title")
 				var/newtitle = reject_bad_text(stripped_input(user, "Write a new title:"))
-				if(!user.can_perform_action(src))
+				if(!user.canUseTopic(src, BE_CLOSE, literate))
 					return
 				if (length(newtitle) > 50)
 					to_chat(user, "That title won't fit on the cover!")
@@ -287,7 +288,7 @@
 					title = newtitle
 			if("Contents")
 				var/content = stripped_input(user, "Write your book's contents (HTML NOT allowed):","","",8192)
-				if(!user.can_perform_action(src))
+				if(!user.canUseTopic(src, BE_CLOSE, literate))
 					return
 				if(!content)
 					to_chat(user, "The content is invalid.")
@@ -296,7 +297,7 @@
 					dat += content
 			if("Author")
 				var/newauthor = stripped_input(user, "Write the author's name:")
-				if(!user.can_perform_action(src))
+				if(!user.canUseTopic(src, BE_CLOSE, literate))
 					return
 				if(!newauthor)
 					to_chat(user, "The name is invalid.")
@@ -307,7 +308,6 @@
 					author = newauthor
 			else
 				return
-		playsound(src, "writing_pen", 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls = FALSE)
 
 	else if(istype(I, /obj/item/barcodescanner))
 		var/obj/item/barcodescanner/scanner = I

@@ -29,8 +29,9 @@
 /area/template_noop)
 "c" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "d" = (
 /obj/effect/turf_decal/bot,
@@ -63,8 +64,9 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/spawner/random/unsorted/trap,
 /obj/effect/trap/nexus/trickyspawner/shitsec,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "h" = (
 /obj/structure/table,
@@ -77,8 +79,9 @@
 "i" = (
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "j" = (
 /obj/effect/turf_decal/bot,

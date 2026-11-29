@@ -60,8 +60,9 @@
 
 /////////////////////// ZMIMIC
 
-///Enables multi-z speech
-#define ZMIMIC_MULTIZ_SPEECH
+///Enables Multi-Z lighting
+/// Doesn't work and causes artifacts when lights are deleted
+//#define ZMIMIC_LIGHT_BLEED
 
 /// If this is uncommented, will profile mapload atom initializations
 //#define PROFILE_MAPLOAD_INIT_ATOM

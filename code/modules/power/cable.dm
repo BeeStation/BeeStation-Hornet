@@ -81,9 +81,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/cable)
 
 	// If our tile is open space, we're a multiz cable
 	if(mapload && isopenspace(loc))
-		src.multiz = TRUE
+		multiz = TRUE
 
-	if(src.multiz)
+	if(multiz)
 		sound_loop = new(src, start_immediately = TRUE)
 
 	// Our pixel offsets are modified for mapping icons, let's reset them here
@@ -170,8 +170,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/cable)
 	connected.Cut()
 
 	update_power_node()
-	linked_dirs = NONE
-	omni_dirs = NONE
 
 	down?.set_up(null)
 	up?.set_down(null)

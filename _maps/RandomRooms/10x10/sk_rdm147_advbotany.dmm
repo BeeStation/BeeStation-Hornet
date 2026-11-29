@@ -172,8 +172,9 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "T" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "U" = (
 /obj/structure/table/wood,

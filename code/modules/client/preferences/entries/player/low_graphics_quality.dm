@@ -9,4 +9,4 @@
 	if (!client)
 		return
 	for (var/atom/movable/screen/plane_master/pm in client.screen)
-		pm.update_effects(client.mob)
+		pm.backdrop(client.mob)

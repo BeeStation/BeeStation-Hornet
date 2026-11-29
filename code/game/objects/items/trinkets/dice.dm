@@ -188,7 +188,7 @@
 	diceroll(user)
 
 /obj/item/dice/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
-	var/mob/thrown_by = throwingdatum?.get_thrower()
+	var/mob/thrown_by = thrownby?.resolve()
 	if(thrown_by)
 		diceroll(thrown_by)
 	return ..()

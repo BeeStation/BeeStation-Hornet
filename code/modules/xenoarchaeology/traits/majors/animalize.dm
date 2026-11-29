@@ -41,9 +41,8 @@
 	//Restore every swap holder
 	for(var/mob/living/target in focus)
 		var/mob/living/form = target.loc
-		if(isliving(form))
-			form.forceMove(get_turf(form))
-			form.do_unshapeshift()
+		form.forceMove(get_turf(form))
+		form?.do_unshapeshift()
 		target.Knockdown(2 SECONDS)
 	return ..()
 

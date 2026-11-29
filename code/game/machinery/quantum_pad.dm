@@ -62,9 +62,6 @@
 		wires.interact(user)
 		return TRUE
 
-	if(default_deconstruction_crowbar(I))
-		return
-
 	if(panel_open)
 		return
 
@@ -78,6 +75,9 @@
 			if(do_after(user, 40, target = src))
 				to_chat(user, span_notice("You complete the link between [K] and [src]."))
 				K.qpad = src
+
+	if(default_deconstruction_crowbar(I))
+		return
 
 	return ..()
 
@@ -165,9 +165,9 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/quantumpad)
 			sparks()
 			target_pad.sparks()
 
-			z_flick("qpad-beam", src)
+			flick("qpad-beam", src)
 			playsound(get_turf(src), 'sound/weapons/emitter2.ogg', 25, 1, extrarange = 3, falloff_exponent = 5)
-			z_flick("qpad-beam", target_pad)
+			flick("qpad-beam", target_pad)
 			playsound(get_turf(target_pad), 'sound/weapons/emitter2.ogg', 25, 1, extrarange = 3, falloff_exponent = 5)
 			for(var/atom/movable/ROI in get_turf(src))
 				if(QDELETED(ROI))

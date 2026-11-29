@@ -17,8 +17,9 @@
 "g" = (
 /obj/structure/window/reinforced/spawner/directional/west,
 /obj/structure/closet/firecloset,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "i" = (
 /obj/structure/window/reinforced/spawner/directional/east,
@@ -38,8 +39,9 @@
 /area/misc/space)
 "m" = (
 /obj/structure/window/reinforced/spawner/directional/north,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "n" = (
 /obj/machinery/light{
@@ -66,8 +68,9 @@
 /area/misc/space)
 "z" = (
 /obj/structure/window/reinforced/spawner/directional/south,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "B" = (
 /obj/structure/window/reinforced/spawner/directional/south,
@@ -90,8 +93,9 @@
 /obj/structure/window/reinforced/spawner/directional/east,
 /obj/structure/closet/crate,
 /obj/effect/spawner/random/maintenance/five,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "H" = (
 /obj/structure/window/reinforced/spawner/directional/north,
@@ -122,8 +126,9 @@
 /obj/item/radio/intercom{
 	pixel_y = 26
 	},
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "Z" = (
 /obj/structure/window/reinforced/spawner/directional/east,

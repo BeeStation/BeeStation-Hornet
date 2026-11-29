@@ -86,8 +86,8 @@
 	.["stock"] = list()
 
 	if(isliving(user))
-		var/mob/living/living_user = user
-		var/obj/item/card/id/id_card = living_user.get_idcard(TRUE)
+		var/mob/living/carbon/human/H = user
+		var/obj/item/card/id/id_card = H?.get_idcard(TRUE)
 		if(!target_account)
 			target_account = id_card?.registered_account
 		if(target_account)
@@ -104,8 +104,8 @@
 				R = find_record(id_card.registered_account.account_holder, GLOB.manifest.general)
 			if(R)
 				.["user"]["job"] = R.rank
-			else if(id_card.get_assignment())
-				.["user"]["job"] = id_card.get_assignment()
+			else if(id_card.assignment)
+				.["user"]["job"] = id_card.assignment
 			else if(id_card.registered_account?.account_job)
 				.["user"]["job"] = id_card.registered_account.account_job.title
 
@@ -137,31 +137,28 @@
 		if("vend") // Changed from "purchase" to "vend" for compatibility
 			var/datum/bank_account/target_account = bound_bank_account
 			if(!target_account) // if bound_bank_account is null, it means you need to get a new account
-				var/obj/item/card/id/I
-				if(isliving(M))
-					var/mob/living/living_user = M
-					I = living_user.get_idcard(TRUE)
+				var/obj/item/card/id/I = M.get_idcard(TRUE)
 				if(!istype(I))
 					to_chat(usr, span_alert("Error: An ID is required!"))
-					z_flick(icon_deny, src)
+					flick(icon_deny, src)
 					return
 				if(!I.registered_account)
 					to_chat(usr, span_alert("Error: Bank account is required on your card!"))
-					z_flick(icon_deny, src)
+					flick(icon_deny, src)
 					return
 				target_account = I.registered_account
 			if(!target_account)
 				to_chat(usr, span_alert("Error: Something's bugged. Tell a coder!"))
-				z_flick(icon_deny, src)
+				flick(icon_deny, src)
 				CRASH("the mining vendor failed to find a target account for purchase.")
 			var/datum/data/requisition_equipment/prize = locate(params["ref"]) in prize_list
 			if(!prize || !(prize in prize_list))
 				to_chat(usr, span_alert("Error: Invalid choice!"))
-				z_flick(icon_deny, src)
+				flick(icon_deny, src)
 				return
 			if(!target_account.adjust_currency(currency_type, -prize.cost)) // this checks if you can buy it first. if you have points, you buy it. if not, this error message comes.
 				to_chat(usr, span_alert("Error: Insufficient points for [prize.equipment_name] on [target_account.account_holder]'s bank account!"))
-				z_flick(icon_deny, src)
+				flick(icon_deny, src)
 				return
 			to_chat(usr, span_notice("[src] clanks to life briefly before vending [prize.equipment_name]!"))
 			var/obj/created = new prize.equipment_path(loc)

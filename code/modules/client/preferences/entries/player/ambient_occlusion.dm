@@ -5,7 +5,8 @@
 	preference_type = PREFERENCE_PLAYER
 
 /datum/preference/toggle/ambient_occlusion/apply_to_client(client/client, value)
-	if (!client)
+	var/atom/movable/screen/plane_master/game_world/plane_master = locate() in client?.screen
+	if (!plane_master)
 		return
-	for (var/atom/movable/screen/plane_master/pm in client.screen)
-		pm.update_effects(client.mob)
+
+	plane_master.backdrop(client.mob)

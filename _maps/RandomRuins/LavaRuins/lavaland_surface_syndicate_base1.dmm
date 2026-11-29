@@ -1649,7 +1649,7 @@
 	},
 /area/ruin/syndicate_lava_base/science)
 "pC" = (
-/mob/living/basic/rabbit{
+/mob/living/simple_animal/rabbit{
 	faction = list("Syndicate");
 	desc = "Just a mildly evil rabbit."
 	},
@@ -2485,8 +2485,9 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 9
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/ruin/syndicate_lava_base/bar)
 "zA" = (
 /obj/effect/turf_decal/tile/red/half/contrasted{
@@ -2740,8 +2741,9 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/ruin/syndicate_lava_base/bar)
 "BC" = (
 /obj/effect/turf_decal/tile/red/half/contrasted{
@@ -2864,8 +2866,9 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/ruin/syndicate_lava_base/bar)
 "CP" = (
 /obj/effect/turf_decal/tile/brown/half/contrasted,
@@ -3404,8 +3407,9 @@
 /turf/open/floor/engine/n2,
 /area/ruin/syndicate_lava_base/engineering)
 "Jz" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/ruin/syndicate_lava_base/bar)
 "JA" = (
 /obj/effect/decal/cleanable/dirt,
@@ -4859,8 +4863,9 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/ruin/syndicate_lava_base/bar)
 "YO" = (
 /obj/structure/extinguisher_cabinet{

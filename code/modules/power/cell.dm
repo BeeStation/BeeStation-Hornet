@@ -259,6 +259,10 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/stock_parts/cell)
 /obj/item/stock_parts/cell/get_part_rating()
 	return rating * maxcharge
 
+/obj/item/stock_parts/cell/attackby_storage_insert(datum/component/storage, atom/storage_holder, mob/user)
+	var/obj/item/mod/control/mod = storage_holder
+	return !(istype(mod) && mod.open)
+
 /* Cell variants*/
 /obj/item/stock_parts/cell/empty/Initialize(mapload)
 	. = ..()
@@ -379,8 +383,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/stock_parts/cell)
 	maxcharge = 3 KILOWATT
 	custom_materials = null
 	grown_battery = TRUE //it has the overlays for wires
-	pickup_sound = "cucumba_pickup"
-	drop_sound = "cucumba_drop"
 
 /obj/item/stock_parts/cell/high/slime
 	name = "charged slime core"

@@ -8,7 +8,7 @@
 		ShiftClickOn(A)
 		return
 	if(LAZYACCESS(modifiers, ALT_CLICK))
-		list_turf_contents(A)
+		AltClickNoInteract(src, A)
 		return
 
 	if(LAZYACCESS(modifiers, CTRL_CLICK))
@@ -283,7 +283,7 @@
 		addtimer(CALLBACK(src, PROC_REF(overload_shock), light, caster), 20)
 
 /datum/action/spell/aoe/revenant/overload/proc/overload_shock(obj/machinery/light/to_shock, mob/living/simple_animal/revenant/caster)
-	z_flick("[to_shock.base_state]2", to_shock)
+	flick("[to_shock.base_state]2", to_shock)
 	for(var/mob/living/carbon/human/human_mob in view(shock_range, to_shock))
 		if(human_mob == caster)
 			continue
@@ -316,8 +316,8 @@
 		var/turf/open/floor/floor = victim
 		if(floor.overfloor_placed && floor.floor_tile)
 			new floor.floor_tile(floor)
-		floor.broken = FALSE
-		floor.burnt = FALSE
+		floor.broken = 0
+		floor.burnt = 0
 		floor.make_plating(TRUE)
 
 	if(victim.type == /turf/closed/wall && prob(15) && !HAS_TRAIT(victim, TRAIT_RUSTY))

@@ -355,8 +355,9 @@
 /area/ruin/powered/clownplanet)
 "bj" = (
 /obj/structure/mineral_door/wood,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
+/turf/open/floor/wood{
+	broken = 1
+	},
 /area/ruin/powered/clownplanet)
 "bk" = (
 /obj/effect/spawner/random/vending/snackvend,

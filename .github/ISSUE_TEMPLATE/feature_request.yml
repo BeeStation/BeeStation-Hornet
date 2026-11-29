@@ -1,8 +1,7 @@
 name: Feature request
 description: Suggest an idea for this project
 title: "[New Feature]: "
-labels: ["Feature Request"]
-type: feature
+labels: ["Feature-Request"]
 body:
   - type: markdown
     attributes:

@@ -6,8 +6,9 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "d" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	burnt = 1
+	},
 /area/template_noop)
 "i" = (
 /obj/machinery/conveyor_switch/oneway{
@@ -24,8 +25,9 @@
 /obj/structure/punji_sticks,
 /obj/item/restraints/handcuffs/cable,
 /obj/effect/decal/cleanable/blood/old,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "r" = (
 /obj/item/wirerod,
@@ -72,8 +74,9 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "M" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/plating{
+	broken = 1
+	},
 /area/template_noop)
 "P" = (
 /obj/item/trash/sosjerky{

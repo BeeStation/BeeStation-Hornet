@@ -242,8 +242,9 @@
 /obj/effect/turf_decal/box/white/corners{
 	dir = 1
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/iron/airless,
+/turf/open/floor/iron/airless{
+	broken = 1
+	},
 /area/shuttle/caravan/freighter1)
 "lC" = (
 /obj/machinery/power/smes,
@@ -304,8 +305,9 @@
 /obj/machinery/airalarm/directional/east,
 /obj/effect/mapping_helpers/airalarm/all_access,
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating/airless,
+/turf/open/floor/plating/airless{
+	broken = 1
+	},
 /area/shuttle/caravan/freighter1)
 "qA" = (
 /obj/structure/table,
@@ -434,8 +436,9 @@
 /obj/effect/turf_decal/box/white/corners{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/iron/airless,
+/turf/open/floor/iron/airless{
+	broken = 1
+	},
 /area/shuttle/caravan/freighter1)
 "yf" = (
 /obj/effect/decal/cleanable/dirt,
@@ -466,16 +469,18 @@
 /area/shuttle/caravan/freighter1)
 "Ax" = (
 /obj/item/stack/sheet/iron/fifty,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/iron/airless,
+/turf/open/floor/iron/airless{
+	burnt = 1
+	},
 /area/shuttle/caravan/freighter1)
 "Bu" = (
 /obj/item/stack/sheet/mineral/titanium,
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/iron/airless,
+/turf/open/floor/iron/airless{
+	broken = 1
+	},
 /area/shuttle/caravan/freighter1)
 "BB" = (
 /obj/machinery/door/poddoor{
@@ -483,8 +488,9 @@
 	name = "Cargo Blast Door"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating/airless,
+/turf/open/floor/plating/airless{
+	broken = 1
+	},
 /area/shuttle/caravan/freighter1)
 "BN" = (
 /obj/machinery/door/firedoor,
@@ -500,8 +506,9 @@
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/iron/airless,
+/turf/open/floor/iron/airless{
+	burnt = 1
+	},
 /area/shuttle/caravan/freighter1)
 "El" = (
 /turf/closed/wall/mineral/titanium/nodiagonal,
@@ -662,8 +669,9 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating/airless,
+/turf/open/floor/plating/airless{
+	broken = 1
+	},
 /area/shuttle/caravan/freighter1)
 "Jc" = (
 /obj/structure/table/reinforced,
@@ -680,8 +688,9 @@
 /area/shuttle/caravan/freighter1)
 "Jp" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating/airless,
+/turf/open/floor/plating/airless{
+	broken = 1
+	},
 /area/shuttle/caravan/freighter1)
 "Jv" = (
 /turf/template_noop,
@@ -868,8 +877,9 @@
 /area/shuttle/caravan/freighter1)
 "Su" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/iron/airless,
+/turf/open/floor/iron/airless{
+	broken = 1
+	},
 /area/shuttle/caravan/freighter1)
 "Td" = (
 /obj/structure/lattice,
@@ -890,8 +900,9 @@
 /area/shuttle/caravan/freighter1)
 "Ua" = (
 /obj/structure/girder,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating/airless,
+/turf/open/floor/plating/airless{
+	broken = 1
+	},
 /area/shuttle/caravan/freighter1)
 "Ur" = (
 /obj/effect/decal/cleanable/dirt,
@@ -962,8 +973,9 @@
 /obj/structure/closet/crate,
 /obj/item/stack/sheet/plasteel/twenty,
 /obj/item/stack/sheet/plasteel/twenty,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/iron/airless,
+/turf/open/floor/iron/airless{
+	broken = 1
+	},
 /area/shuttle/caravan/freighter1)
 "WZ" = (
 /obj/machinery/power/terminal{

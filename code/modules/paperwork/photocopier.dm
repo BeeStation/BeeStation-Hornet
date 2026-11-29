@@ -26,8 +26,6 @@
 	power_channel = AREA_USAGE_EQUIP
 	max_integrity = 300
 	integrity_failure = 0.33
-	interaction_flags_mouse_drop = NEED_DEXTERITY | ALLOW_RESTING
-
 	/// A reference to an `/obj/item/paper` inside the copier, if one is inserted. Otherwise null.
 	var/obj/item/paper/paper_copy
 	/// A reference to an `/obj/item/photo` inside the copier, if one is inserted. Otherwise null.
@@ -344,7 +342,7 @@
 		temp_img = icon('icons/ass/assalien.png')
 	else if(ishuman(ass)) //Suit checks are in check_ass
 		var/mob/living/carbon/human/temporary = ass
-		temp_img = icon((temporary.physique == FEMALE) ? 'icons/ass/assfemale.png' : 'icons/ass/assmale.png')
+		temp_img = icon(temporary.dna.features["body_model"] == FEMALE ? 'icons/ass/assfemale.png' : 'icons/ass/assmale.png')
 	else if(isdrone(ass)) //Drones are hot
 		temp_img = icon('icons/ass/assdrone.png')
 
@@ -366,7 +364,7 @@
 /obj/machinery/photocopier/proc/do_insertion(obj/item/object, mob/user)
 	object.forceMove(src)
 	to_chat(user, span_notice("You insert [object] into [src]."))
-	z_flick("photocopier1", src)
+	flick("photocopier1", src)
 
 /**
  * Called when someone hits the "remove item" button on the copier UI.
@@ -438,9 +436,11 @@
 		new /obj/effect/decal/cleanable/oil(get_turf(src))
 		toner_cartridge.charges = 0
 
-/obj/machinery/photocopier/mouse_drop_receive(mob/target, mob/user, params)
+/obj/machinery/photocopier/MouseDrop_T(mob/target, mob/user)
+	if(..())
+		return
 	check_ass() //Just to make sure that you can re-drag somebody onto it after they moved off.
-	if(!istype(target) || target.anchored || target.buckled || target == ass || copier_blocked())
+	if(!istype(target) || target.anchored || target.buckled || !Adjacent(target) || !user.canUseTopic(src, BE_CLOSE) || target == ass || copier_blocked())
 		return
 	add_fingerprint(user)
 	if(target == user)
@@ -493,7 +493,7 @@
 	return TRUE
 
 /**
- * Checks if the copier is deleted, or has something dense at its location. Called in `mouse_drop_receive()`
+ * Checks if the copier is deleted, or has something dense at its location. Called in `MouseDrop_T()`
  */
 /obj/machinery/photocopier/proc/copier_blocked()
 	if(QDELETED(src))

@@ -9,7 +9,6 @@
 	throw_speed = 3
 	throw_range = 5
 	w_class = WEIGHT_CLASS_SMALL
-	interaction_flags_click = FORBID_TELEKINESIS_REACH
 	var/obj/item/implantcase/case = null
 
 /obj/item/implantpad/update_icon_state()
@@ -33,10 +32,12 @@
 	updateSelfDialog()
 	. = ..()
 
-/obj/item/implantpad/click_alt(mob/user)
+/obj/item/implantpad/AltClick(mob/user)
+	if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
+		return
 	if(!case)
 		to_chat(user, span_warning("There's no implant to remove from [src]."))
-		return CLICK_ACTION_BLOCKING
+		return
 
 	user.put_in_hands(case)
 
@@ -46,7 +47,6 @@
 
 	updateSelfDialog()
 	update_icon()
-	return CLICK_ACTION_SUCCESS
 
 /obj/item/implantpad/attackby(obj/item/implantcase/C, mob/user, list/modifiers)
 	if(istype(C, /obj/item/implantcase) && !case)
@@ -59,7 +59,7 @@
 		return ..()
 
 /obj/item/implantpad/ui_interact(mob/user)
-	if(!user.can_perform_action(src, FORBID_TELEKINESIS_REACH))
+	if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
 		user.unset_machine(src)
 		user << browse(null, "window=implantpad")
 		return

@@ -5,6 +5,9 @@
 	mob_type_allowed_typecache = /mob/living
 	mob_type_blacklist_typecache = list(/mob/living/brain)
 
+/// The time it takes for the blush visual to be removed
+#define BLUSH_DURATION 5.2 SECONDS
+
 /datum/emote/living/blush
 	key = "blush"
 	key_third_person = "blushes"
@@ -13,10 +16,23 @@
 
 /datum/emote/living/blush/run_emote(mob/user, params, type_override, intentional)
 	. = ..()
-	if(!ishuman(user))
-		return
-	var/mob/living/carbon/human/human_user = user
-	human_user.show_emote_overlay(/datum/bodypart_overlay/simple/emote/blush, 5.2 SECONDS)
+	if(ishuman(user)) // Give them a visual blush effect if they're human
+		var/mob/living/carbon/human/human_user = user
+		ADD_TRAIT(human_user, TRAIT_BLUSHING, "[type]")
+		human_user.update_body_parts()
+
+		// Use a timer to remove the blush effect after the BLUSH_DURATION has passed
+		var/list/key_emotes = GLOB.emote_list["blush"]
+		for(var/datum/emote/living/blush/living_emote in key_emotes)
+			// The existing timer restarts if it is already running
+			addtimer(CALLBACK(living_emote, PROC_REF(end_blush), human_user), BLUSH_DURATION, TIMER_UNIQUE | TIMER_OVERRIDE)
+
+/datum/emote/living/blush/proc/end_blush(mob/living/carbon/human/human_user)
+	if(!QDELETED(human_user))
+		REMOVE_TRAIT(human_user, TRAIT_BLUSHING, "[type]")
+		human_user.update_body_parts()
+
+#undef BLUSH_DURATION
 
 /datum/emote/living/bow
 	key = "bow"
@@ -130,22 +146,16 @@
 	. = ..()
 	if(!ishuman(user))
 		return
+
 	var/mob/living/carbon/human/human_user = user
-	var/obj/item/organ/wings/wings = human_user.get_organ_slot(ORGAN_SLOT_EXTERNAL_WINGS)
-
-	// play a flapping noise if the wing has this implemented
-	if(!istype(wings))
+	if(!human_user.Togglewings(silent = TRUE))
 		return
-	wings.make_flap_sound(human_user)
+	addtimer(CALLBACK(human_user, TYPE_PROC_REF(/mob/living/carbon/human, Togglewings), TRUE), wing_time)
 
-	if(!wings.can_open())
-		return
-	var/open = wings.wings_open
-	if(open)
-		wings.close_wings()
-	else
-		wings.open_wings()
-	addtimer(CALLBACK(wings, open ? TYPE_PROC_REF(/obj/item/organ/wings, open_wings) : TYPE_PROC_REF(/obj/item/organ/wings, close_wings)), wing_time)
+	// play flutter noise
+	var/obj/item/organ/wings/wings = human_user.get_organ_slot(ORGAN_SLOT_WINGS)
+	if(wings.flapsound)
+		playsound(human_user, wings.flapsound, 50, TRUE)
 
 /datum/emote/living/flap/aflap
 	key = "aflap"
@@ -705,7 +715,7 @@
 		return FALSE
 	if(islizard(user))
 		var/mob/living/carbon/human/H = user
-		return istype(H?.get_organ_slot(ORGAN_SLOT_EXTERNAL_TAIL), /obj/item/organ/tail)
+		return istype(H?.get_organ_slot(ORGAN_SLOT_TAIL), /obj/item/organ/tail)
 
 /// Breathing required + audible emotes
 
@@ -744,38 +754,12 @@
 	key_third_person = "gasps"
 	message = "gasps"
 	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE // You can see a person gasping.
-	stat_allowed = SOFT_CRIT
 
 /datum/emote/living/must_breathe/gasp/get_sound(mob/living/user)
 	if(!ishuman(user))
 		return
 	var/mob/living/carbon/human/H = user
-	. = H.dna?.species?.get_gasp_sound(H)
-	if(!.)
-		return
-	//Dying gasps
-	if(H.undergoing_cardiac_arrest())
-		if(H.gender == FEMALE)
-			return pick(
-				'goon/sounds/voice/gasp/female_gasp_1.ogg',
-				'goon/sounds/voice/gasp/female_gasp_2.ogg',
-				'goon/sounds/voice/gasp/female_gasp_3.ogg',
-			)
-		return pick(
-			'goon/sounds/voice/gasp/male_gasp_1.ogg',
-			'goon/sounds/voice/gasp/male_gasp_2.ogg',
-			'goon/sounds/voice/gasp/male_gasp_3.ogg',
-		)
-	if(H.health <= H.crit_threshold)
-		if(H.gender == FEMALE)
-			return pick(
-				'goon/sounds/voice/gasp/female_gasp_4.ogg',
-				'goon/sounds/voice/gasp/female_gasp_5.ogg',
-			)
-		return pick(
-			'goon/sounds/voice/gasp/male_gasp_4.ogg',
-			'goon/sounds/voice/gasp/male_gasp_5.ogg',
-		)
+	return H?.dna?.species?.get_gasp_sound(H)
 
 /datum/emote/living/must_breathe/huff
 	key = "huff"

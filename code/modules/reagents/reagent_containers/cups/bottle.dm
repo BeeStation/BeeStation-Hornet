@@ -13,8 +13,6 @@
 	isGlass = TRUE
 	throwforce = 10
 	custom_price = 20
-	pickup_sound = 'sound/items/handling/beaker/beaker_pickup.ogg'
-	drop_sound = 'sound/items/handling/beaker/beaker_place.ogg'
 
 /obj/item/reagent_containers/cup/bottle/Initialize(mapload)
 	. = ..()
@@ -22,17 +20,15 @@
 		icon_state = "bottle"
 	update_appearance()
 
-/obj/item/reagent_containers/cup/bottle/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
+/obj/item/reagent_containers/cup/bottle/throw_impact(mob/living/target, mob/thrower)
 	. = ..()
-	if(. || QDELETED(src))
-		return
 	if(isGlass)
 		var/obj/item/shard/shard = new(loc)
-		hit_atom.Bumped(shard)
+		target.Bumped(shard)
 		playsound(loc, "shatter", 100, TRUE)
 		qdel(src)
 	else
-		hit_atom.Bumped(src)
+		target.Bumped(src)
 
 /obj/item/reagent_containers/cup/bottle/vial
 	name = "vial"

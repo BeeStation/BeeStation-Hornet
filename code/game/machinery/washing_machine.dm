@@ -238,13 +238,6 @@ GLOBAL_LIST_INIT(dye_registry, list(
 		M.Translate(rand(-3, 3), rand(-1, 3))
 		animate(src, transform=M, time=2)
 
-/obj/machinery/washing_machine/wash(clean_types)
-	. = ..()
-	if(!busy && bloody_mess && (clean_types & CLEAN_TYPE_BLOOD))
-		bloody_mess = FALSE
-		update_appearance()
-		. |= COMPONENT_CLEANED
-
 /obj/machinery/washing_machine/proc/wash_cycle()
 	for(var/X in contents)
 		var/atom/movable/AM = X
@@ -312,9 +305,13 @@ GLOBAL_LIST_INIT(dye_registry, list(
 	held_mob.machine_wash(WM)
 	qdel(src)
 
+/mob/living/simple_animal/pet/machine_wash(obj/machinery/washing_machine/WM)
+	WM.bloody_mess = TRUE
+	investigate_log("has been gibbed by a washing machine.", INVESTIGATE_DEATHS)
+	gib()
+
 /mob/living/basic/pet/machine_wash(obj/machinery/washing_machine/washer)
 	washer.bloody_mess = TRUE
-	investigate_log("has been gibbed by a washing machine.", INVESTIGATE_DEATHS)
 	gib()
 
 /obj/item/machine_wash(obj/machinery/washing_machine/WM)
@@ -401,6 +398,30 @@ GLOBAL_LIST_INIT(dye_registry, list(
 		if (!state_open)
 			to_chat(user, span_warning("Open the door first!"))
 			return TRUE
+		else if(bloody_mess)
+			if(istype(W, /obj/item/reagent_containers/spray))
+				var/obj/item/reagent_containers/spray/clean_spray = W
+				if(clean_spray.reagents.has_reagent(/datum/reagent/space_cleaner, clean_spray.amount_per_transfer_from_this))
+					clean_spray.reagents.remove_reagent(/datum/reagent/space_cleaner, clean_spray.amount_per_transfer_from_this,1)
+					playsound(loc, 'sound/effects/spray3.ogg', 50, 1, -6)
+					user.visible_message("[user] has cleaned \the [src].", span_notice("You clean \the [src]."))
+					bloody_mess = 0
+					update_icon()
+				else
+					to_chat(user, span_warning("You need more space cleaner!"))
+				return TRUE
+
+			else if(istype(W, /obj/item/soap) || istype(W, /obj/item/rag))
+				var/cleanspeed = 50
+				if(istype(W, /obj/item/soap))
+					var/obj/item/soap/used_soap = W
+					cleanspeed = used_soap.cleanspeed
+				user.visible_message("[user] starts to clean \the [src].", span_notice("You start to clean \the [src]..."))
+				if(do_after(user, cleanspeed, target = src))
+					user.visible_message("[user] has cleaned \the [src].", span_notice("You clean \the [src]."))
+					bloody_mess = 0
+					update_icon()
+				return TRUE
 
 		if(bloody_mess)
 			to_chat(user, span_warning("[src] must be cleaned up first."))
@@ -433,9 +454,10 @@ GLOBAL_LIST_INIT(dye_registry, list(
 		var/mob/living/L = user.pulling
 		if(L.buckled || L.has_buckled_mobs())
 			return
-		if(state_open && istype(L, /mob/living/basic/pet))
-			L.forceMove(src)
-			update_appearance()
+		if(state_open)
+			if(istype(L, /mob/living/simple_animal/pet) || istype(L, /mob/living/basic/pet))
+				L.forceMove(src)
+				update_appearance()
 		return
 
 	if(!state_open)
@@ -451,17 +473,18 @@ GLOBAL_LIST_INIT(dye_registry, list(
 	if(. == SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN)
 		return
 
-	if(!user.can_perform_action(src, ALLOW_SILICON_REACH))
+	if(!user.canUseTopic(src, !issilicon(user)))
 		return SECONDARY_ATTACK_CONTINUE_CHAIN
 	if(busy)
-		to_chat(user, span_warning("[src] is busy!"))
+		to_chat(user, "<span class='warning'>[src] is busy!</span>")
 		return SECONDARY_ATTACK_CONTINUE_CHAIN
 	if(state_open)
-		to_chat(user, span_warning("Close the door first!"))
+		to_chat(user, "<span class='warning'>Close the door first!</span>")
 		return SECONDARY_ATTACK_CONTINUE_CHAIN
 	if(bloody_mess)
-		to_chat(user, span_warning("[src] must be cleaned up first!"))
+		to_chat(user, "<span class='warning'>[src] must be cleaned up first!</span>")
 		return SECONDARY_ATTACK_CONTINUE_CHAIN
+	//state_open = FALSE //close the door
 	busy = TRUE
 	update_appearance()
 	bloody_mess = FALSE

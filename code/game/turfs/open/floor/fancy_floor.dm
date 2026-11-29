@@ -44,6 +44,10 @@
 /turf/open/floor/wood/broken_states()
 	return GLOB.wood_turf_damage
 
+/turf/open/floor/wood/broken
+	broken = TRUE
+	variant_states = 0
+
 /turf/open/floor/wood/big
 	icon_state = "wood_big"
 	variant_probability = 80
@@ -80,8 +84,8 @@
 
 /turf/open/floor/wood/remove_tile(mob/user, silent = FALSE, make_tile = TRUE)
 	if(broken || burnt)
-		broken = FALSE
-		burnt = FALSE
+		broken = 0
+		burnt = 0
 		if(user && !silent)
 			to_chat(user, span_notice("You remove the broken planks."))
 	else

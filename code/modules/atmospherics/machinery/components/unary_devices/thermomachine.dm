@@ -1,7 +1,6 @@
 #define THERMOMACHINE_POWER_CONVERSION 0.01
 
 /obj/machinery/atmospherics/components/unary/thermomachine
-	interaction_flags_click = ALLOW_SILICON_REACH
 	icon = 'icons/obj/atmospherics/components/thermomachine.dmi'
 	icon_state = "thermo_base"
 
@@ -141,10 +140,12 @@
 		. += span_notice("Heat capacity at <b>[heat_capacity] Joules per Kelvin</b>.")
 		. += span_notice("Temperature range <b>[min_temperature]K - [max_temperature]K ([(T0C-min_temperature)*-1]C - [(T0C-max_temperature)*-1]C)</b>.")
 
-/obj/machinery/atmospherics/components/unary/thermomachine/click_alt(mob/user)
+/obj/machinery/atmospherics/components/unary/thermomachine/AltClick(mob/living/user)
+	if(!can_interact(user))
+		return FALSE
 	if(panel_open)
 		balloon_alert(user, "close panel!")
-		return CLICK_ACTION_BLOCKING
+		return TRUE
 
 	if(target_temperature == T20C)
 		target_temperature = min_temperature
@@ -156,7 +157,7 @@
 	investigate_log("was set to [target_temperature] K by [key_name(user)]", INVESTIGATE_ATMOS)
 	balloon_alert(user, "temperature reset to [target_temperature] K")
 	update_appearance()
-	return CLICK_ACTION_SUCCESS
+	return TRUE
 
 /// Performs heat calculation for the freezer.
 /// We just equalize the gasmix with an object at temp = var/target_temperature and heat cap = var/heat_capacity
@@ -313,21 +314,24 @@
 				investigate_log("was set to [target_temperature] K by [key_name(usr)]", INVESTIGATE_ATMOS)
 	update_appearance()
 
-/obj/machinery/atmospherics/components/unary/thermomachine/click_ctrl(mob/user)
+/obj/machinery/atmospherics/components/unary/thermomachine/CtrlClick(mob/user)
 	if(!anchored)
-		return NONE
+		return ..()
 	if(panel_open)
 		balloon_alert(user, "close panel!")
-		return CLICK_ACTION_BLOCKING
+		return TRUE
+	if(!can_interact(user))
+		return FALSE
 	if(!is_operational)
-		return CLICK_ACTION_BLOCKING
+		return TRUE
+
 
 	wanted_on = !wanted_on
 	on = wanted_on && powered()
 	balloon_alert(user, "turned [on ? "on" : "off"]")
 	investigate_log("was turned [on ? "on" : "off"] by [key_name(user)]", INVESTIGATE_ATMOS)
 	update_appearance()
-	return CLICK_ACTION_SUCCESS
+	return TRUE
 
 /obj/machinery/atmospherics/components/unary/thermomachine/update_layer()
 	return

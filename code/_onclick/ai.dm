@@ -64,7 +64,7 @@
 		ShiftClickOn(A)
 		return
 	if(LAZYACCESS(modifiers, ALT_CLICK)) // alt and alt-gr (rightalt)
-		ai_base_click_alt(A)
+		AltClickOn(A)
 		return
 	if(LAZYACCESS(modifiers, CTRL_CLICK))
 		CtrlClickOn(A)
@@ -130,29 +130,12 @@
 
 /mob/living/silicon/ai/CtrlShiftClickOn(atom/A)
 	A.AICtrlShiftClick(src)
-
 /mob/living/silicon/ai/ShiftClickOn(atom/A)
 	A.AIShiftClick(src)
-
 /mob/living/silicon/ai/CtrlClickOn(atom/A)
 	A.AICtrlClick(src)
-
-/// Reimplementation of base_click_alt for AI
-/mob/living/silicon/ai/proc/ai_base_click_alt(atom/target)
-	// If for some reason we can't alt click
-	if(SEND_SIGNAL(src, COMSIG_MOB_ALTCLICKON, target) & COMSIG_MOB_CANCEL_CLICKON)
-		return
-
-	if(!isturf(target) && can_perform_action(target, (target.interaction_flags_click | SILENT_ADJACENCY)))
-		// Signal intercept
-		if(SEND_SIGNAL(target, COMSIG_CLICK_ALT, src) & CLICK_ACTION_ANY)
-			return
-
-		// AI alt click interaction succeeds
-		if(target.ai_click_alt(src) & CLICK_ACTION_ANY)
-			return
-
-	list_turf_contents(target)
+/mob/living/silicon/ai/AltClickOn(atom/A)
+	A.AIAltClick(src)
 
 /*
 	The following criminally helpful code is just the previous code cleaned up;
@@ -163,14 +146,11 @@
 /* Atom Procs */
 /atom/proc/AICtrlClick(mob/living/silicon/ai/user)
 	return
-
-/atom/proc/ai_click_alt(mob/living/silicon/ai/user)
-	SHOULD_CALL_PARENT(FALSE)
-	return click_alt(user)
-
+/atom/proc/AIAltClick(mob/living/silicon/ai/user)
+	AltClick(user)
+	return
 /atom/proc/AIShiftClick(mob/living/silicon/ai/user)
 	return
-
 /atom/proc/AICtrlShiftClick(mob/living/silicon/ai/user)
 	return
 
@@ -182,21 +162,20 @@
 	if(!allowed(user))
 		return
 
-	toggle_bolt(user)
-	add_hiddenprint(user)
+	toggle_bolt(usr)
+	add_hiddenprint(usr)
 
-/obj/machinery/door/airlock/ai_click_alt(mob/living/silicon/ai/user)
+/obj/machinery/door/airlock/AIAltClick(mob/living/silicon/ai/user) // Electrifies doors.
 	if(obj_flags & EMAGGED)
-		return NONE
+		return
 
 	if(!allowed(user))
-		return NONE
+		return
 
 	if(!secondsElectrified)
-		shock_perm(user)
+		shock_perm(usr)
 	else
-		shock_restore(user)
-	return CLICK_ACTION_SUCCESS
+		shock_restore(usr)
 
 /obj/machinery/door/airlock/AIShiftClick(mob/living/silicon/ai/user)  // Opens and closes doors!
 	if(obj_flags & EMAGGED)
@@ -205,8 +184,8 @@
 	if(!allowed(user))
 		return
 
-	user_toggle_open(user)
-	add_hiddenprint(user)
+	user_toggle_open(usr)
+	add_hiddenprint(usr)
 
 /obj/machinery/door/airlock/AICtrlShiftClick(mob/living/silicon/ai/user)  // Sets/Unsets Emergency Access Override
 	if(obj_flags & EMAGGED)
@@ -215,105 +194,47 @@
 	if(!allowed(user))
 		return
 
-	toggle_emergency(user)
-	add_hiddenprint(user)
+	toggle_emergency(usr)
+	add_hiddenprint(usr)
 
-/////////////
-/*   APC   */
-/////////////
-
-/// Toggle APC power settings
-/obj/machinery/power/apc/AICtrlClick(mob/living/silicon/ai/user)
-	if(!can_use(user, loud = TRUE))
+/* APC */
+/obj/machinery/power/apc/AICtrlClick(mob/living/silicon/ai/user) // turns off/on APCs.
+	if(!allowed(user))
 		return
-
-	toggle_breaker(user)
-
-/// Toggle APC environment settings (atmos)
-/obj/machinery/power/apc/AICtrlShiftClick(mob/living/silicon/ai/user)
-	if(!can_use(user, loud = TRUE))
-		return
-
-	if(!is_operational || failure_timer)
-		return
-
-	environ = environ ? APC_CHANNEL_OFF : APC_CHANNEL_ON
-	if (user)
-		add_hiddenprint(user)
-		user.log_message("turned [environ ? "on" : "off"] the [src] environment settings", LOG_GAME)
-	update_appearance()
-	update()
-
-/// Toggle APC lighting settings
-/obj/machinery/power/apc/AIShiftClick(mob/living/silicon/ai/user)
-	if(!can_use(user, loud = TRUE))
-		return
-
-	if(!is_operational || failure_timer)
-		return
-
-	lighting = lighting ? APC_CHANNEL_OFF : APC_CHANNEL_ON
-	if (user)
-		add_hiddenprint(user)
-		user.log_message("turned [lighting ? "on" : "off"] the [src] lighting settings", LOG_GAME)
-	update_appearance()
-	update()
-
-/// Toggle APC equipment settings
-/obj/machinery/power/apc/ai_click_alt(mob/living/silicon/ai/user)
-	if(!can_use(user, loud = TRUE))
-		return NONE
-
-	if(!is_operational || failure_timer)
-		return CLICK_ACTION_BLOCKING
-
-	equipment = equipment ? APC_CHANNEL_OFF : APC_CHANNEL_ON
-	if (user)
-		add_hiddenprint(user)
-		user.log_message("turned [equipment ? "on" : "off"] the [src] equipment settings", LOG_GAME)
-	update_appearance()
-	update()
-	return CLICK_ACTION_SUCCESS
-
-/obj/machinery/power/apc/attack_ai_secondary(mob/living/silicon/user, list/modifiers)
-	if(can_use(user, loud = TRUE))
-		togglelock(user)
-	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
-
+	if(can_use(usr, 1))
+		toggle_breaker(usr)
 
 /* AI Turrets */
-/obj/machinery/turretid/ai_click_alt(mob/living/silicon/ai/user) //toggles lethal on turrets
+/obj/machinery/turretid/AIAltClick(mob/living/silicon/ai/user) //toggles lethal on turrets
 	if(!allowed(user))
-		return CLICK_ACTION_BLOCKING
+		return
 	if(ailock)
 		return
-	toggle_lethal(user)
-	return CLICK_ACTION_SUCCESS
+	toggle_lethal(usr)
 
 /obj/machinery/turretid/AICtrlClick(mob/living/silicon/ai/user) //turns off/on Turrets
 	if(!allowed(user))
 		return
 	if(ailock)
 		return
-	toggle_on(user)
+	toggle_on(usr)
 
 /* Holopads */
-/obj/machinery/holopad/ai_click_alt(mob/living/silicon/ai/user)
+/obj/machinery/holopad/AIAltClick(mob/living/silicon/ai/user)
 	if(!allowed(user))
 		return
-	add_hiddenprint(user)
 	hangup_all_calls()
-	return CLICK_ACTION_SUCCESS
+	add_hiddenprint(usr)
 
 /* Atmos machines */
 /obj/machinery/atmospherics/components/AICtrlClick(mob/living/silicon/ai/user)
 	if(!allowed(user))
 		return
-	click_ctrl(user)
+	CtrlClick(user)
 
 //
 // Override TurfAdjacent for AltClicking
 //
 
-/mob/living/silicon/ai/TurfAdjacent(turf/target_turf)
-	return (GLOB.cameranet && GLOB.cameranet.checkTurfVis(target_turf))
+/mob/living/silicon/ai/TurfAdjacent(turf/T)
+	return (GLOB.cameranet && GLOB.cameranet.checkTurfVis(T))
