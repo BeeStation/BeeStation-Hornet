@@ -24,8 +24,8 @@
 	throwforce = 0
 	throw_range = 7
 	throw_speed = 3
-	drop_sound = 'sound/items/handling/multitool_drop.ogg'
-	pickup_sound =  'sound/items/handling/multitool_pickup.ogg'
+	drop_sound = 'sound/items/handling/tools/multitool_drop.ogg'
+	pickup_sound =  'sound/items/handling/tools/multitool_pickup.ogg'
 	custom_materials = list(/datum/material/iron=50, /datum/material/glass=20)
 	toolspeed = 1
 	usesound = 'sound/weapons/empty.ogg'
@@ -97,7 +97,7 @@
 		remove_hud(user)
 
 /obj/item/multitool/ai_detect/proc/show_hud(mob/user)
-	var/atom/movable/screen/plane_master/camera_static/plane_master = user.hud_used.plane_masters["[CAMERA_STATIC_PLANE]"]
+	var/atom/movable/screen/plane_master/camera_static/plane_master = user.hud_used.get_plane_master(CAMERA_STATIC_PLANE)
 	plane_master.alpha = 64
 
 	var/datum/atom_hud/hud = GLOB.huds[DATA_HUD_AI_DETECT]
@@ -107,7 +107,7 @@
 	eye.setLoc(get_turf(src))
 
 /obj/item/multitool/ai_detect/proc/remove_hud(mob/user)
-	var/atom/movable/screen/plane_master/camera_static/plane_master = user.hud_used.plane_masters["[CAMERA_STATIC_PLANE]"]
+	var/atom/movable/screen/plane_master/camera_static/plane_master = user.hud_used.get_plane_master(CAMERA_STATIC_PLANE)
 	plane_master.alpha = 255
 
 	var/datum/atom_hud/hud = GLOB.huds[DATA_HUD_AI_DETECT]

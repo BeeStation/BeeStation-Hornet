@@ -118,9 +118,9 @@
 	var/multiplier = REGSKATER_MULTIPLIER
 	if(HAS_TRAIT(rider, TRAIT_PROSKATER))
 		multiplier = PROSKATER_MULTIPLIER
-	rider.adjustStaminaLoss(multiplier * instability * 6)
+	rider.stamina.adjust(-multiplier * instability * 6)
 	playsound(src, 'sound/effects/bang.ogg', 40, TRUE)
-	if(force || !iscarbon(rider) || rider.getStaminaLoss() >= 100 || grinding || world.time < next_crash)
+	if(force || !iscarbon(rider) || HAS_TRAIT(rider, TRAIT_EXHAUSTED) || grinding || world.time < next_crash)
 		var/atom/throw_target = get_edge_target_turf(rider, pick(GLOB.cardinals))
 		unbuckle_mob(rider)
 		rider.throw_at(throw_target, 3, 2)
@@ -149,8 +149,8 @@
 	var/multiplier = REGSKATER_MULTIPLIER
 	if(HAS_TRAIT(L, TRAIT_PROSKATER))
 		multiplier = PROSKATER_MULTIPLIER
-	L.adjustStaminaLoss(multiplier * instability * 0.5)
-	if (L.getStaminaLoss() >= 100)
+	L.stamina.adjust(-multiplier * instability * 0.5)
+	if(HAS_TRAIT(L, TRAIT_EXHAUSTED))
 		playsound(src, 'sound/effects/bang.ogg', 20, TRUE)
 		unbuckle_mob(L)
 		var/atom/throw_target = get_edge_target_turf(src, pick(GLOB.cardinals))
@@ -417,7 +417,7 @@
 	rider.spin(4, 1)
 	if(!perfect)
 		var/multiplier = HAS_TRAIT(rider, TRAIT_PROSKATER) ? PROSKATER_MULTIPLIER : REGSKATER_MULTIPLIER
-		rider.adjustStaminaLoss(multiplier * board.instability * 2)
+		rider.stamina.adjust(-multiplier * board.instability * 2)
 		board.balloon_alert(rider, "too early!") //Too early means no crash, but the bounce costs stamina and ends the chain
 		board.visible_message(span_notice("[rider] bounces off the wall, a little early."))
 		qdel(src)
@@ -427,7 +427,7 @@
 	tilt_board(BOUNCE_WHEELIE_ANGLE + 5 * capped_streak, 2)
 	board.balloon_alert(rider, streak > 1 ? "perfect! [streak_text()]" : "perfect!", show_in_chat = FALSE)
 	if(streak % 3 == 0) // Every # of streaks, restore stamina loss
-		rider.setStaminaLoss(0)
+		rider.stamina.adjust(0)
 		to_chat(rider, span_notice("You catch your breath, your stamina is restored!"))
 	var/mob/living/victim = obstacle?.resolve()
 	if(istype(victim)) // Handles Victims End Of Being Hit By Bounce
@@ -494,9 +494,8 @@
 		return
 	crashed_board.crash(victim, hit, force = TRUE)
 
-/obj/vehicle/ridden/scooter/skateboard/MouseDrop(atom/over_object)
-	. = ..()
-	var/mob/living/carbon/skater = usr
+/obj/vehicle/ridden/scooter/skateboard/mouse_drop_dragged(atom/over_object, mob/user)
+	var/mob/living/carbon/skater = user
 	if(!istype(skater))
 		return
 	if (over_object == skater)

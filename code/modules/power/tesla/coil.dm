@@ -94,7 +94,7 @@
 
 	ADD_TRAIT(src, TRAIT_BEING_SHOCKED, WAS_SHOCKED)
 	addtimer(TRAIT_CALLBACK_REMOVE(src, TRAIT_BEING_SHOCKED, WAS_SHOCKED), 1 SECONDS)
-	flick("coilhit", src)
+	z_flick("coilhit", src)
 
 	if(!(zap_flags & ZAP_GENERATES_POWER)) //Prevent infinite recursive power
 		return 0
@@ -158,7 +158,7 @@
 
 	ADD_TRAIT(src, TRAIT_BEING_SHOCKED, WAS_SHOCKED)
 	addtimer(TRAIT_CALLBACK_REMOVE(src, TRAIT_BEING_SHOCKED, WAS_SHOCKED), 1 SECONDS)
-	flick("rpcoilhit", src)
+	z_flick("rpcoilhit", src)
 
 	zap_buckle_check(power)
 
@@ -169,9 +169,10 @@
 	var/datum/bank_account/engineering_bank = SSeconomy.get_budget_account(ACCOUNT_ENG_ID)//x4 coils give ~ 768 credits per minute
 	engineering_bank?.adjust_money(min(power_removed, 3)*2)
 
-	if(linked_techweb)
-		linked_techweb.add_point_type(TECHWEB_POINT_TYPE_GENERIC, min(power_removed, 3) / 4)
-		linked_techweb.add_point_type(TECHWEB_POINT_TYPE_DISCOVERY, min(power_removed, 3) / 4)
+	linked_techweb?.adjust_multiple_points(list(
+		TECHWEB_POINT_TYPE_GENERIC = min(power_removed, 3) / 4,
+		TECHWEB_POINT_TYPE_DISCOVERY = min(power_removed, 3) / 4,
+	))
 
 	return max(power - power_removed, 0)
 
@@ -236,7 +237,7 @@
 
 /obj/machinery/power/energy_accumulator/grounding_rod/zap_act(energy, zap_flags)
 	if(anchored && !panel_open)
-		flick("grounding_rodhit", src)
+		z_flick("grounding_rodhit", src)
 		zap_buckle_check(energy)
 		stored_energy += energy
 		return 0
