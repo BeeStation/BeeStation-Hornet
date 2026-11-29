@@ -437,7 +437,7 @@
 	new /obj/effect/temp_visual/bleed/explode(T)
 	for(var/d in GLOB.alldirs)
 		new /obj/effect/temp_visual/dir_setting/bloodsplatter(T, d)
-	playsound(T, "desceration", 200, 1, -1)
+	playsound(T, /datum/sound_effect/desecration, 200, TRUE, -1)
 
 /datum/status_effect/neck_slice
 	id = "neck_slice"

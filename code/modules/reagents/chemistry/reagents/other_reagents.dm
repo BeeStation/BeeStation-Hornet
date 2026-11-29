@@ -2154,7 +2154,7 @@
 /datum/reagent/consumable/ratlight/on_mob_life(mob/living/carbon/affected_mob, delta_time, times_fired)
 	. = ..()
 	if(DT_PROB(5, delta_time))
-		playsound(affected_mob, "scripture_tier_up", 50, 1)
+		playsound(affected_mob, 'sound/magic/clockwork/scripture_tier_up.ogg', 50, TRUE)
 
 /datum/reagent/consumable/ratlight/on_mob_metabolize(mob/living/carbon/affected_mob)
 	. = ..()

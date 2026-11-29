@@ -281,10 +281,9 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 
 /datum/sound_effect/lever_switch
 	file_paths = list(
-		'sound/machines/button/button1.ogg',
-		'sound/machines/button/button2.ogg',
-		'sound/machines/button/button3.ogg',
-		'sound/machines/button/button4.ogg',
+		'sound/machines/switch/switch1.ogg',
+		'sound/machines/switch/switch2.ogg',
+		'sound/machines/switch/switch3.ogg',
 	)
 
 /datum/sound_effect/portal_created

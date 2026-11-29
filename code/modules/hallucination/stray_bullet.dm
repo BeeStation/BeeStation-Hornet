@@ -194,7 +194,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/projectile/hallucination)
 /obj/projectile/hallucination/bullet
 	name = "bullet"
 	hal_icon_state = "bullet"
-	hal_fire_sound = "gunshot"
+	hal_fire_sound = 'sound/weapons/gun/revolver/shot.ogg'
 	hal_hitsound = 'sound/weapons/pierce.ogg'
 	hal_hitsound_wall = /datum/sound_effect/ricochet
 	hal_impact_effect = "impact_bullet"

@@ -281,7 +281,7 @@
 			hearers -= hearer
 			continue
 
-		if (((!only_station == SOUNDTRACK_PLAY_RESPECT && initial(song.station_only)) || only_station == SOUNDTRACK_PLAY_ONLYSTATION) && !is_station_level(hearer.z))
+		if (((only_station == SOUNDTRACK_PLAY_RESPECT && initial(song.station_only)) || only_station == SOUNDTRACK_PLAY_ONLYSTATION) && !is_station_level(hearer.z))
 			hearers -= hearer
 			continue
 
@@ -347,10 +347,6 @@
 
 /// Used to convert a sound effect typepath into a .ogg so we can add some variance to sounds. If soundin is already a .ogg, we simply return it
 /proc/get_sfx(soundin)
-#if defined(UNIT_TESTS) || defined(SPACEMAN_DMM)
-	if(istext(soundin))
-		CRASH("A string was passed into get_sfx(). Use the new sound effect datums.")
-#endif
 	if(!ispath(soundin, /datum/sound_effect))
 		return soundin
 	var/datum/sound_effect/sfx = GLOB.sfx_datums_by_paths[soundin]

@@ -26,7 +26,7 @@ PROCESSING_SUBSYSTEM_DEF(fading_sounds)
 	else if(!islist(listeners))
 		CRASH("sound_fade() was called without a valid listeners list")
 	else if(!length(listeners))
-		CRASH("sound_fade() was called with an empty listeners list")
+		return
 
 	new /datum/fading_sound(sound_instance, listeners, time, start_volume, end_volume, volume_preference)
 
@@ -50,7 +50,7 @@ PROCESSING_SUBSYSTEM_DEF(fading_sounds)
 
 /datum/fading_sound/New(sound/sound, list/listeners, time, start_volume, end_volume, volume_preference)
 	src.sound = sound
-	src.listeners = listeners
+	src.listeners = listeners.Copy()
 	src.volume_preference = volume_preference
 	src.start_volume = start_volume
 	src.end_volume = end_volume
@@ -58,9 +58,14 @@ PROCESSING_SUBSYSTEM_DEF(fading_sounds)
 	start_tick = world.time
 	end_tick = world.time + time
 
-	// Ensure we have a valid channel
 	sound.channel ||= SSsounds.random_available_channel()
 	has_custom_channel = HAS_UNIQUE_SOUND_CHANNEL(sound)
+	if(time <= 0)
+		sound.volume = end_volume
+		send_sound()
+		qdel(src)
+		return
+	sound.volume = start_volume
 
 	// Manage our refs. I'm trusting you to not have non-mobs in this list
 	for(var/mob/listener as anything in listeners)
@@ -69,14 +74,22 @@ PROCESSING_SUBSYSTEM_DEF(fading_sounds)
 	START_PROCESSING(SSfading_sounds, src)
 	send_sound()
 
-/datum/fading_sound/process()
-	if(world.time > end_tick)
-		return PROCESS_KILL
+/datum/fading_sound/Destroy(force)
+	STOP_PROCESSING(SSfading_sounds, src)
+	for(var/mob/listener as anything in listeners)
+		UnregisterSignal(listener, COMSIG_QDELETING)
+	listeners = null
+	sound = null
+	return ..()
 
+/datum/fading_sound/process()
 	var/time_multiplier = clamp((world.time - start_tick) / (end_tick - start_tick), 0, 1)
 	sound.status = SOUND_UPDATE
 	sound.volume = (time_multiplier * end_volume) + ((1 - time_multiplier) * start_volume)
 	send_sound()
+
+	if(world.time >= end_tick)
+		qdel(src)
 
 /datum/fading_sound/proc/send_sound()
 	PRIVATE_PROC(TRUE)
@@ -97,4 +110,4 @@ PROCESSING_SUBSYSTEM_DEF(fading_sounds)
 	SIGNAL_HANDLER
 	listeners -= source
 	if(!length(listeners))
-		STOP_PROCESSING(SSfading_sounds, src)
+		qdel(src)

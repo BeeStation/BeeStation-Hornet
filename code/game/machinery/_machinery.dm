@@ -685,10 +685,13 @@
 /obj/machinery/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	SHOULD_CALL_PARENT(TRUE)
 	. = ..()
-	add_fingerprint(ui.user)
-	if(!issilicon(ui.user) && in_range(src, usr))
+	if(.)
+		return
+
+	var/mob/user = ui?.user || usr
+	add_fingerprint(user)
+	if(!issilicon(user) && in_range(src, user))
 		play_click_sound()
-	return ..()
 
 /obj/machinery/Topic(href, href_list)
 	..()
