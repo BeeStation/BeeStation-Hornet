@@ -237,11 +237,11 @@
 	//Food items
 	for(var/obj/item/food/grown/I in mulchables)
 		S += 5
-		if(I.reagents.get_reagent_amount(/datum/reagent/consumable/nutriment) < 0.1)
+		if(I.reagents?.get_reagent_amount(/datum/reagent/consumable/nutriment) < 0.1)
 			points += 1 * productivity
 			ui_update()
 		else
-			points += I.reagents.get_reagent_amount(/datum/reagent/consumable/nutriment) * 10 * productivity
+			points += I.reagents?.get_reagent_amount(/datum/reagent/consumable/nutriment) * 10 * productivity
 			ui_update()
 		mulchables -= I
 		qdel(I)

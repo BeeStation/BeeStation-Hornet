@@ -97,11 +97,15 @@
 		var/datum/component/plant/plant
 		for(var/ref as anything in tray.harvestable_components)
 			plant = locate(ref)
+			if(!istype(plant))
+				continue
 			scan_dialogue += "<span class='plant_sub'>[plant.plant_item]([get_species_name(plant.plant_features)])\n\nReady For Harvest</span>"
 			buffer += "[plant.plant_item]([get_species_name(plant.plant_features)]) Ready For Harvest]"
 		//Report problems
 		for(var/ref as anything in tray.problem_features)
 			feature = locate(ref)
+			if(!istype(feature))
+				continue
 			var/big_excerpt = ""
 			for(var/exceprt in feature.get_scan_dialogue())
 				big_excerpt += exceprt
@@ -110,6 +114,8 @@
 		//Report needs
 		for(var/ref as anything in tray.needy_features)
 			feature = locate(ref)
+			if(!istype(feature))
+				continue
 			var/big_excerpt = ""
 			for(var/exceprt in feature.get_need_dialogue(FALSE))
 				big_excerpt += "[exceprt]\n" //This needs special formatting to NOT fuck up
