@@ -1,7 +1,0 @@
-author: mrmanlikesbt
-delete-after: true
-changes:
-  - refactor: Cables no longer manage a list of cables that they're connected to.
-      Instead, the connected cables list is only computed when needed. This should
-      use a lot less memory compared to before considering there are thousands of
-      cables in the world (we love BYOND's 4GB memory ceiling)
