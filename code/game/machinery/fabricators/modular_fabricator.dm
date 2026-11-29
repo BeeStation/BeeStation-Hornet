@@ -127,8 +127,10 @@
 /obj/machinery/modular_fabricator/on_deconstruction(disassembled)
 	if(inserted_disk)
 		inserted_disk.forceMove(drop_location())
-	var/datum/component/material_container/materials = get_material_container()
-	materials.retrieve_all()
+	var/datum/component/remote_materials/remote = GetComponent(/datum/component/remote_materials)
+	if(!remote || !remote.silo)
+		var/datum/component/material_container/materials = get_material_container()
+		materials?.retrieve_all()
 
 /obj/machinery/modular_fabricator/examine(mob/user)
 	. += ..()
@@ -384,6 +386,10 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 	. = ..()
 	if(.)
 		return
+	if(action in list("queue_item", "build", "build_queue", "begin_process", "remove_mat"))
+		var/datum/component/remote_materials/remote = GetComponent(/datum/component/remote_materials)
+		if(remote?.silo && !remote.silo.can_user_access(usr))
+			return TRUE
 
 	switch(action)
 		// Safeties
@@ -540,7 +546,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 				var/count = materials.retrieve_sheets(amount, material_to_eject, get_release_turf())
 				if(count)
 					var/datum/component/remote_materials/remote = GetComponent(/datum/component/remote_materials)
-					remote?.silo_log(src, "ejected", -count, "sheets", list((material_to_eject) = MINERAL_MATERIAL_AMOUNT))
+					remote?.silo_log(src, "ejected", -count, "sheets", list((material_to_eject) = MINERAL_MATERIAL_AMOUNT), usr)
 				return TRUE
 
 		// Go button
@@ -591,10 +597,15 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 				if(!used_material)
 					return //Didn't pick any material, so you can't build shit either.
 
+	var/datum/component/remote_materials/remote = GetComponent(/datum/component/remote_materials)
+	var/list/user_data
+	if(remote?.silo)
+		user_data = remote.silo.silo_user_data(usr)
 	design_queue["[design_id]"] = list(
 		"amount" = amount,
 		"repeating" = FALSE, // by default we aren't repeating
 		"build_mat" = used_material,
+		"user_data" = user_data,
 	)
 
 /obj/machinery/modular_fabricator/proc/get_release_turf()
@@ -752,6 +763,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 		return
 
 	var/datum/component/material_container/materials = get_material_container()
+	var/datum/component/remote_materials/remote = GetComponent(/datum/component/remote_materials)
 	if(!materials.has_materials(materials_used))
 		operating = FALSE
 		update_use_power(IDLE_POWER_USE)
@@ -766,6 +778,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 	// Consume power & materials
 	use_power(power)
 	materials.use_materials(materials_used)
+	remote?.silo_log(src, "built", -items_to_build, "[being_built.name]", materials_used, null, queue_data["user_data"])
 
 	// Actually make the item
 	var/turf/release_turf = get_release_turf()

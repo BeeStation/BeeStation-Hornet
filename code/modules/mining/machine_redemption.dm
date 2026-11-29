@@ -269,6 +269,8 @@
 		if("Release")
 			if(!mat_container)
 				return
+			if(materials.silo && !materials.silo.can_user_access(usr))
+				return TRUE
 
 			if(materials.on_hold())
 				to_chat(usr, span_warning("Mineral access is on hold, please contact the quartermaster."))
@@ -292,12 +294,14 @@
 				var/count = mat_container.retrieve_sheets(sheets_to_remove, mat, get_step(src, output_dir))
 				var/list/mats = list()
 				mats[mat] = MINERAL_MATERIAL_AMOUNT
-				materials.silo_log(src, "released", -count, "sheets", mats)
+				materials.silo_log(src, "released", -count, "sheets", mats, usr)
 				//Logging deleted for quick coding
 				. = TRUE
 		if("Smelt")
 			if(!mat_container)
 				return
+			if(materials.silo && !materials.silo.can_user_access(usr))
+				return TRUE
 			if(materials.on_hold())
 				to_chat(usr, span_warning("Mineral access is on hold, please contact the quartermaster."))
 				return
@@ -310,7 +314,7 @@
 				if(amount < 1) //no negative mats
 					return
 				mat_container.use_materials(alloy.materials, amount)
-				materials.silo_log(src, "released", -amount, "sheets", alloy.materials)
+				materials.silo_log(src, "released", -amount, "sheets", alloy.materials, usr)
 				var/output
 				if(ispath(alloy.build_path, /obj/item/stack/sheet))
 					output = new alloy.build_path(src, amount)
