@@ -58,7 +58,7 @@
 	///Whether the board is currently grinding
 	var/grinding = FALSE
 	///Stores the time of the last crash plus a short cooldown, affects availability and outcome of certain actions
-	var/next_crash
+	COOLDOWN_DECLARE(next_crash)
 	///Stores the default icon state
 	var/board_icon = "skateboard"
 	///The handheld item counterpart for the board
@@ -87,7 +87,7 @@
 /obj/vehicle/ridden/scooter/skateboard/relaymove(mob/living/user, direction)
 	if(bounce?.handle_press(direction)) // Let Bounce Handle Input When Triggered
 		return FALSE
-	if (grinding || world.time < next_crash)
+	if (grinding || COOLDOWN_TIMELEFT(src, next_crash))
 		return FALSE
 	return ..()
 
@@ -120,7 +120,7 @@
 		multiplier = PROSKATER_MULTIPLIER
 	rider.stamina.adjust(-multiplier * instability * 6)
 	playsound(src, 'sound/effects/bang.ogg', 40, TRUE)
-	if(force || !iscarbon(rider) || HAS_TRAIT(rider, TRAIT_EXHAUSTED) || grinding || world.time < next_crash)
+	if(force || !iscarbon(rider) || HAS_TRAIT(rider, TRAIT_EXHAUSTED) || grinding || COOLDOWN_TIMELEFT(src, next_crash))
 		var/atom/throw_target = get_edge_target_turf(rider, pick(GLOB.cardinals))
 		unbuckle_mob(rider)
 		rider.throw_at(throw_target, 3, 2)
@@ -135,7 +135,7 @@
 		var/backdir = turn(dir, 180)
 		step(src, backdir)
 		rider.spin(4, 1)
-	next_crash = world.time + 10
+	COOLDOWN_START(src, next_crash, 10)
 
 ///Moves the vehicle forward and if it lands on a table, repeats
 /obj/vehicle/ridden/scooter/skateboard/proc/grind()
@@ -178,7 +178,7 @@
 	var/list/board_base // Saved pixel offset and location for the board
 	var/list/rider_base // Saved pixel info for the rider
 	var/window_start = 0
-	var/immune_until = 0
+	COOLDOWN_DECLARE(immune_until)
 	var/streak = 0 //Tracks How Many Bounces Have Been Landed In A Row!
 	var/window_time = BOUNCE_WINDOW_TIME //Acceptable Hit Window For A Bounce
 	var/perfect_time = 8 //Timing For A Perfect Bounce
@@ -189,7 +189,7 @@
 	var/double = FALSE // Some Bounces Need Double Input
 	var/double_gap = 0
 	var/first_press_done = FALSE
-	var/press_ignore_until = 0
+	COOLDOWN_DECLARE(press_ignore_until)
 	var/image/first_ring
 	var/trail_timer
 	var/turf/last_trail_turf
@@ -258,7 +258,7 @@
 	pending = FALSE
 	clear_cues(flash_color)
 	release_shift()
-	immune_until = world.time + 5
+	COOLDOWN_START(src, immune_until, 5)
 
 /datum/skate_bounce/proc/cancel_window() //Invalid Targets Should Cause A Gentle Cancel
 	end_window()
@@ -274,7 +274,7 @@
 		cancel_window()
 		return FALSE
 	if(direction == REVERSE_DIR(bounce_dir))
-		if(world.time < press_ignore_until)
+		if(COOLDOWN_TIMELEFT(src, press_ignore_until))
 			return TRUE
 		var/elapsed = world.time - window_start
 		if(double && !first_press_done)
@@ -282,7 +282,7 @@
 				resolve(FALSE)
 				return TRUE
 			first_press_done = TRUE
-			press_ignore_until = world.time + 2 // Gives Window To Let Go Of Held Key Without Triggering Bounce Input
+			COOLDOWN_START(src, press_ignore_until, 2) // Gives Window To Let Go Of Held Key Without Triggering Bounce Input
 			animate(first_ring, color = bounce_tint(BOUNCE_GREEN), alpha = 0, time = 3, flags = ANIMATION_PARALLEL)
 			board.balloon_alert(rider, "One More!", show_in_chat = FALSE)
 			return TRUE
@@ -295,12 +295,14 @@
 /datum/skate_bounce/proc/on_bump(atom/obstacle_hit)
 	if(board.grinding)
 		return FALSE
-	if(pending || world.time < immune_until)
+	if(pending || COOLDOWN_TIMELEFT(src, immune_until))
 		return TRUE
 	var/hit_dir = get_dir(board, obstacle_hit)
 	if(!(hit_dir in GLOB.cardinals))
 		hit_dir = board.dir
 	obstacle = WEAKREF(obstacle_hit)
+	if(!obstacle_valid())
+		return FALSE
 	var/hardest = BOUNCE_FLOOR_TOP
 	if(streak >= 40)
 		hardest = BOUNCE_FLOOR_BOT
@@ -317,7 +319,7 @@
 	double = streak > 9 && prob(min(10 + 2 * streak, 40)) // Double Rings Start Appearing After The 9th Bounce
 	double_gap = double ? rand(4, 8) : 0 //Second Ring Appears 4-8 Ticks After First
 	first_press_done = FALSE
-	press_ignore_until = 0
+	COOLDOWN_RESET(src, press_ignore_until)
 	pending = TRUE
 	bounce_dir = hit_dir
 	playsound(board, 'sound/effects/bang.ogg', 25, TRUE) //Play a sound on bounce
