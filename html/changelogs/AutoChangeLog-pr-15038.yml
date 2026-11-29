@@ -1,0 +1,4 @@
+author: SmArtKar
+delete-after: true
+changes:
+  - code_imp: Gas mixture archiving should be ~42% faster
