@@ -718,7 +718,7 @@ GLOBAL_LIST_INIT(malf_modules, subtypesof(/datum/ai_module/malf))
 
 /datum/action/innate/ai/break_air_alarms/on_activate(mob/user, atom/target)
 	. = ..()
-	for(var/obj/machinery/airalarm/AA in GLOB.air_alarms)
+	for(var/obj/machinery/airalarm/AA as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/airalarm))
 		if(!is_station_level(AA.z))
 			continue
 		AA.obj_flags |= EMAGGED

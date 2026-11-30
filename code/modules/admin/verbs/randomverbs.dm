@@ -1245,10 +1245,7 @@ Traitors and the like can also be revived with the previous role mostly intact.
 
 	if(!check_rights(R_ADMIN))
 		return
-	var/obj/machinery/telecomms/message_server/server
-	for(var/obj/machinery/telecomms/message_server/S in GLOB.telecomms_list)
-		server = S
-		break
+	var/obj/machinery/telecomms/message_server/server = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/message_server)
 	tgui_send_admin_pda(usr, null, server, theme = "admin", allow_send_all = TRUE)
 
 /// "Turns" people into objects. Really, we just add them to the contents of the item.

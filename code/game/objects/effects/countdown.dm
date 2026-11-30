@@ -44,8 +44,10 @@
 	return
 
 /obj/effect/countdown/process()
-	if(!attached_to || QDELETED(attached_to))
+	if(QDELETED(attached_to))
 		qdel(src)
+		return
+
 	forceMove(get_turf(attached_to))
 	var/new_val = get_value()
 	if(new_val == displayed_text)
