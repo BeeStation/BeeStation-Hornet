@@ -291,7 +291,7 @@
 	process_aim()
 	if(aiming_time_left <= aiming_time_fire_threshold && check_user())
 		sync_ammo()
-		pull_trigger(object, M, params, passthrough = TRUE)
+		pull_trigger(object, M, params2list(params), passthrough = TRUE)
 	stop_aiming()
 	QDEL_LIST(current_tracers)
 	return ..()
