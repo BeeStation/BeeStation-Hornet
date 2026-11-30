@@ -39,7 +39,7 @@
 	icon_state = "reinforced_du_window-0"
 	base_icon_state = "reinforced_du_window"
 	glass_type = /obj/item/stack/sheet/glass //TODO implement DU glass!
-	max_integrity = 500
+	max_integrity = 1000
 	rad_insulation = RAD_FULL_INSULATION
 
 /obj/structure/window/fulltile/depleteduranium/unanchored

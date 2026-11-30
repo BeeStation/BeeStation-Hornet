@@ -75,8 +75,8 @@
 		ratio = ceil(ratio*4) * 25
 		cut_overlay(crack_overlay)
 		if(ratio <= 75)
-			crack_overlay = mutable_appearance('icons/obj/structures/window_damage.dmi', "damage_[damagevariant]_[ratio])", -(layer+0.1), alpha = rand(200,254) )
-			crack_overlay.color = rgb(rand(225,255), rand(225,255), rand(225,255))
+			crack_overlay = mutable_appearance('icons/obj/structures/window_damage.dmi', "damage_[damagevariant]_[ratio]", -(layer+0.1), alpha = rand(200,254) )
+			crack_overlay.color = rgb(rand(245,255), rand(245,255), rand(225,255))
 			add_overlay(crack_overlay)
 		if(trim_enabled)
 			windowSmoothLite()
