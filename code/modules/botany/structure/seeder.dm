@@ -194,7 +194,6 @@
 /datum/design/board/seeder
 	name = "Industrial Seeder"
 	desc = "This machine turns fruits & plants into seeds."
-	id = "seeder"
 	build_path = /obj/item/circuitboard/machine/seeder
 	category = list ("initial", "Misc. Machinery")
 	departmental_flags = DEPARTMENTAL_FLAG_SERVICE

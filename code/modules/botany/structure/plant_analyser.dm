@@ -307,7 +307,6 @@
 
 /datum/design/board/plant_analyser
 	name = "Plant Analyser Board"
-	id = "plant_analyser_board"
 	departmental_flags = DEPARTMENTAL_FLAG_SERVICE
 	build_path = /obj/item/circuitboard/machine/plant_analyser
 	category = list ("initial", "Misc. Machinery")

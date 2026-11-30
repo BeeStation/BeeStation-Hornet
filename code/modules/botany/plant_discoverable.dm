@@ -23,7 +23,7 @@
 	if(atom_parent.flags_1 & HOLOGRAM_1)
 		return
 	scanned = TRUE
-	linked_techweb.add_point_type(TECHWEB_POINT_TYPE_DISCOVERY, point_reward)
+	linked_techweb.adjust_points(TECHWEB_POINT_TYPE_DISCOVERY, point_reward)
 	linked_techweb.scanned_atoms[discover_id] = TRUE
 	SSbotany.discovered_species |= discover_id
 	playsound(user, 'sound/machines/terminal_success.ogg', 60)

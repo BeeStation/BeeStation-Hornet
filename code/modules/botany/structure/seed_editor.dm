@@ -269,7 +269,6 @@
 
 /datum/design/board/seed_editor
 	name = "Seed Editor Board"
-	id = "seed_editor_board"
 	departmental_flags = DEPARTMENTAL_FLAG_SERVICE
 	build_path = /obj/item/circuitboard/machine/seed_editor
 	category = list ("initial", "Misc. Machinery")

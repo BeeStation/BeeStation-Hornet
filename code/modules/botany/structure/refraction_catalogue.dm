@@ -151,7 +151,6 @@
 
 /datum/design/board/refraction_catalogue
 	name = "Refraction Matrix Board"
-	id = "refraction_catalogue_board"
 	departmental_flags = DEPARTMENTAL_FLAG_SERVICE
 	build_path = /obj/item/circuitboard/machine/refraction_catalogue
 	category = list ("initial", "Misc. Machinery")

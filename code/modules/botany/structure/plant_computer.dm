@@ -229,7 +229,6 @@
 /datum/design/board/plant_machine_controller
 	name = "Computer Design (Hydroponics Machine Terminal)"
 	desc = "The circuit board for a hydroponics machine terminal, used to control Yamato machines in hydroponics."
-	id = "plant_machine_controller_console"
 	build_path = /obj/item/circuitboard/computer/plant_machine_controller
 	category = list ("Hydroponics Machinery")
 	departmental_flags = DEPARTMENTAL_FLAG_SERVICE
