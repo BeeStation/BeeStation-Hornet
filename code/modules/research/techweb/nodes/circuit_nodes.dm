@@ -121,7 +121,7 @@
 		/datum/design/assembly_shell,
 		/datum/design/bot_shell,
 		/datum/design/ipc_control,
-		///datum/design/component/mod_action,
+		/datum/design/component/equipment_action,
 		/datum/design/controller_shell,
 		/datum/design/airlock_shell,
 		///datum/design/mod_module_shell,
@@ -140,7 +140,6 @@
 	unlocked_designs = list(
 		/datum/design/board/bci_implanter,
 		/datum/design/bci_shell,
-		/datum/design/component/bci/bci_action,
 		/datum/design/component/bci/bar_overlay,
 		/datum/design/component/bci/counter_overlay,
 		/datum/design/component/bci/object_overlay,

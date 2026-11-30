@@ -348,18 +348,14 @@
 	build_path = /obj/item/circuit_component/noop
 	category = list(RND_CATEGORY_CIRCUITRY + RND_SUBCATEGORY_CIRCUITRY_COMPONENTS)
 
-
 /datum/design/component/list_literal
 	name = "List Literal Component"
 	build_path = /obj/item/circuit_component/list_literal
 	category = list(RND_CATEGORY_LIST_COMPONENTS)
 
-/datum/design/component/bci
-	category = list(RND_CATEGORY_BCI_COMPONENTS)
-
-/datum/design/component/bci/bci_action
-	name = "BCI Action Component"
-	build_path = /obj/item/circuit_component/equipment_action/bci
+/datum/design/component/equipment_action
+	name = "Equipment Action Component"
+	build_path = /obj/item/circuit_component/equipment_action
 
 /datum/design/component/gate/toggle
 	name = "Toggle Gate (T Flip-Flop)"
@@ -374,11 +370,6 @@
 	name = "Set/Reset Component (RS Latch)"
 	build_path = /obj/item/circuit_component/gate/set_reset
 	category = list(RND_CATEGORY_GATE_COMPONENTS)
-/*
-/datum/design/component/mod_action
-	name = "MOD Action Component"
-	build_path = /obj/item/circuit_component/equipment_action/mod
-*/
 
 /datum/design/component/bci/object_overlay
 	name = "Object Overlay Component"
