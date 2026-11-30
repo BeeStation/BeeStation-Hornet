@@ -128,7 +128,7 @@
 		. += span_notice("Current clone cycle is [round(get_completion())]% complete.")
 
 	if(in_range(user, src) || isobserver(user))
-		. += span_notice("The status display reads: Cloning speed at <b>[speed_coeff*50]%</b>.Predicted amount of cellular damage: <b>[100-heal_level]%</b>")
+		. += span_notice("The status display reads: Cloning speed at <b>[speed_coeff*50]%</b>. Predicted amount of cellular damage: <b>[100-heal_level]%</b>")
 		. += span_notice("Storing up to <b>[reagents.maximum_volume]cm<sup>3</sup></b> of synthflesh.")
 		. += span_notice("Synthflesh consumption at <b>[round(fleshamnt * 90)]cm<sup>3</sup></b> per clone.")
 		. += span_notice("The reagent display reads: [round(reagents.total_volume, 1)] / [reagents.maximum_volume] cm<sup>3</sup>")
