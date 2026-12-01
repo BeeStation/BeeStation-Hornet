@@ -73161,7 +73161,7 @@
 /area/station/engineering/atmos)
 "rhW" = (
 /obj/machinery/door/airlock/security{
-	name = "evidence storage"
+	name = "Evidence Storage"
 	},
 /obj/effect/mapping_helpers/airlock/access/any/security/general,
 /obj/effect/mapping_helpers/airlock/access/any/security/detective,
