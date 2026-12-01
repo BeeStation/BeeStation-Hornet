@@ -661,7 +661,7 @@ bleedsuppress has been replaced for is_bandaged(). Note that is_bleeding() retur
 	blood_data["real_name"] = real_name
 	if (dna)
 		blood_data["blood_DNA"] = dna.unique_enzymes
-		blood_data["features"] = dna.features
+		blood_data["features"] = dna.features.Copy()
 
 	return blood_data
 

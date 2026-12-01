@@ -43,22 +43,20 @@
 	var/can_hold_viruses = TRUE
 	if(istype(blood_or_dna, /datum/blood_type))
 		var/datum/blood_type/default_type = blood_or_dna
+		add_blood_DNA(list(default_type.dna_string = default_type))
 		can_hold_viruses = default_type.blood_flags & BLOOD_TRANSFER_VIRAL_DATA
 	else if (islist(blood_or_dna))
+		add_blood_DNA(blood_or_dna)
 		can_hold_viruses = FALSE
 		for (var/blood_key in blood_or_dna)
 			var/datum/blood_type/blood_type = blood_or_dna[blood_key]
 			if (blood_type.blood_flags & BLOOD_TRANSFER_VIRAL_DATA)
 				can_hold_viruses = TRUE
 				break
+	//can merge with other blood pools during parent call, which renders all work below it nil, so... be aware
 	. = ..(mapload, can_hold_viruses ? diseases : null)
 	if(. == INITIALIZE_HINT_QDEL)
 		return
-	if(islist(blood_or_dna))
-		add_blood_DNA(blood_or_dna)
-	else if(istype(blood_or_dna, /datum/blood_type))
-		var/datum/blood_type/default_type = blood_or_dna
-		add_blood_DNA(list(default_type.dna_string = default_type))
 
 	if(dried)
 		dry()
@@ -148,7 +146,7 @@
 	if(dried || !can_dry)
 		return PROCESS_KILL
 
-	if(decay_bloodiness)
+	if(decay_bloodiness && drying_time > 0)
 		adjust_bloodiness(-bloodiness / drying_time * seconds_per_tick * 1 SECONDS, ignore_timer = TRUE)
 
 	drying_time -= seconds_per_tick * 1 SECONDS
@@ -158,6 +156,8 @@
 /// Slows down the drying time by a given amount,
 /// then updates the effect, meaning the animation will slow down
 /obj/effect/decal/cleanable/blood/proc/slow_dry(by_amount)
+	if(!total_dry_time) // Never even began to dry
+		return
 	drying_time += by_amount
 	total_dry_time += by_amount
 	update_atom_colour()
@@ -183,7 +183,7 @@
 	bloodiness = clamp((bloodiness + by_amount), 0, BLOOD_POOL_MAX)
 	if (bloodiness == 0)
 		dry()
-	else if (ignore_timer)
+	else if (!ignore_timer)
 		slow_dry(5 SECONDS * by_amount * BLOOD_TO_UNITS_MULTIPLIER)
 	return TRUE
 
@@ -476,6 +476,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/effect/decal/cleanable/blood/old)
 	name = "blood trail"
 	desc = "A trail of blood."
 	icon_state = "ltrails_1"
+	base_icon_state = "ltrails_1"
 	random_icon_states = list("ltrails_1", "ltrails_2")
 	vis_flags = VIS_INHERIT_LAYER | VIS_INHERIT_PLANE | VIS_INHERIT_ID
 	appearance_flags = parent_type::appearance_flags | RESET_COLOR | KEEP_APART

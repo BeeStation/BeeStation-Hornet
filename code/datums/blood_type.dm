@@ -233,12 +233,13 @@
 		/datum/blood_type/human/o_plus,
 	)
 
+/// Accepts all, accepted by none :P
 /datum/blood_type/human/universal
 	name = BLOOD_TYPE_UNIVERSAL
 
 /datum/blood_type/human/universal/New()
 	. = ..()
-	compatible_types = subtypesof(/datum/blood_type)
+	compatible_types = valid_subtypesof(/datum/blood_type)
 
 /datum/blood_type/animal
 	name = BLOOD_TYPE_ANIMAL
@@ -266,7 +267,7 @@
 /datum/blood_type/ethereal/set_up_blood(obj/effect/decal/cleanable/blood/blood, new_splat = FALSE)
 	. = ..()
 	blood.emissive_alpha = max(blood.emissive_alpha, new_splat ? 125 : 63)
-	if (new_splat)
+	if (!new_splat)
 		return
 	blood.can_dry = FALSE
 
