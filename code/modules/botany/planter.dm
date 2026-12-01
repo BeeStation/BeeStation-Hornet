@@ -86,7 +86,7 @@
 		to_chat(attacker, span_warning("You can't clear [parent]'s substrate while it still contains plants!"))
 		//special code selecting specific plants to uproot, helps when visiblity is sucky
 		INVOKE_ASYNC(src, PROC_REF(async_spade_options), attacker, I)
-		return ITEM_INTERACT_BLOCKING
+		return // Don't ITEM_INTERACT_BLOCKING, otherwise we get cucked and can't re-plant stuff
 //Ported legacy code from old trays
 	var/obj/obj_parent = parent
 	var/obj/item/reagent_containers/reagent_source = I
