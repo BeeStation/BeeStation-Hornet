@@ -110,8 +110,7 @@
 			continue
 		if(closet.opened && !closet.close())
 			continue
-		closet.locked = TRUE
-		closet.update_appearance()
+		closet.lock()
 	return 1
 
 /**
@@ -150,7 +149,7 @@
 			continue
 		if(closet.opened)
 			continue
-		closet.locked = FALSE
+		closet.unlock()
 		closet.update_appearance()
 
 	return 1

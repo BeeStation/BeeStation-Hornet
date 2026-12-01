@@ -1447,7 +1447,7 @@
 /area/station/service/hydroponics/garden)
 "arF" = (
 /obj/structure/closet{
-	name = "Evidence Closet 2"
+	name = "evidence closet 2"
 	},
 /obj/effect/turf_decal/delivery/white,
 /obj/effect/turf_decal/siding/dark,
@@ -15350,7 +15350,7 @@
 /area/station/engineering/atmos)
 "dIg" = (
 /obj/structure/closet{
-	name = "Evidence Closet 1"
+	name = "evidence closet 1"
 	},
 /obj/effect/turf_decal/delivery/white,
 /obj/effect/turf_decal/siding/dark{
@@ -64210,7 +64210,7 @@
 /area/station/maintenance/department/engine)
 "paI" = (
 /obj/structure/closet{
-	name = "Evidence Closet 3"
+	name = "evidence closet 3"
 	},
 /obj/effect/turf_decal/delivery/white,
 /obj/effect/turf_decal/siding/dark,
@@ -73161,7 +73161,7 @@
 /area/station/engineering/atmos)
 "rhW" = (
 /obj/machinery/door/airlock/security{
-	name = "Evidence Storage"
+	name = "evidence storage"
 	},
 /obj/effect/mapping_helpers/airlock/access/any/security/general,
 /obj/effect/mapping_helpers/airlock/access/any/security/detective,

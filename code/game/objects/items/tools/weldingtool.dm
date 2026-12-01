@@ -265,12 +265,10 @@
 	if(!isOn() || !check_fuel())
 		balloon_alert(user, "You need to turn [src] on to do that.")
 		return FALSE
-
-	if(get_fuel() >= amount)
-		return TRUE
-	else
+	if(get_fuel() < amount)
 		balloon_alert(user, "The [src] doesn't have enough fuel to complete this task.")
 		return FALSE
+	return TRUE
 
 
 /obj/item/weldingtool/proc/flamethrower_screwdriver(obj/item/I, mob/user)

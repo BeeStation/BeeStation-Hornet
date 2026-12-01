@@ -6551,7 +6551,7 @@
 /area/station/engineering/transit_tube)
 "cHL" = (
 /obj/machinery/door/airlock/security{
-	name = "Evidence Storage"
+	name = "evidence storage"
 	},
 /obj/effect/mapping_helpers/airlock/access/any/security/general,
 /obj/effect/mapping_helpers/airlock/access/any/security/detective,
@@ -7941,7 +7941,7 @@
 /area/station/engineering/main)
 "diT" = (
 /obj/structure/closet{
-	name = "Evidence Closet 1"
+	name = "evidence closet 1"
 	},
 /obj/machinery/firealarm{
 	dir = 4;
@@ -37090,7 +37090,7 @@
 /area/station/hallway/primary/central)
 "nbV" = (
 /obj/structure/closet{
-	name = "Evidence Closet 4"
+	name = "evidence closet 4"
 	},
 /obj/machinery/light,
 /turf/open/floor/iron/smooth_edge,
@@ -41548,7 +41548,7 @@
 /area/station/medical/virology)
 "oxF" = (
 /obj/structure/closet{
-	name = "Evidence Closet 3"
+	name = "evidence closet 3"
 	},
 /turf/open/floor/iron/smooth_corner{
 	dir = 4
@@ -55758,7 +55758,7 @@
 /area/station/maintenance/starboard/fore)
 "toi" = (
 /obj/structure/closet{
-	name = "Evidence Closet 2"
+	name = "evidence closet 2"
 	},
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/smooth_edge{
