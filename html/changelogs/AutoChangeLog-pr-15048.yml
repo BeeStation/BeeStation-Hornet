@@ -1,0 +1,9 @@
+author: mrmanlikesbt
+delete-after: true
+changes:
+  - bugfix: Fixed the syndicate lavaland base turret controller not being linked to
+      the base's turrets.
+  - bugfix: Fixed both variants of the syndicate lavaland base being able to spawn
+      alongside each other.
+  - admin: Removed the occasional "NO PARSED BOUNDS!" message sent on game initialization.
+      Nothing was wrong when this happened.
