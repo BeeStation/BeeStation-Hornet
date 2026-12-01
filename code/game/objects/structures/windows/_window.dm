@@ -143,7 +143,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window)
 		setDir()
 		obj_flags &= ~BLOCKS_CONSTRUCTION_DIR
 		obj_flags &= ~IGNORE_DENSITY
-		damagevariant = rand(0,6)
+		damagevariant = rand(1,8)
 		if(trim_enabled)
 			windowSmoothLite() //update_icon just won't do it... don't ask
 	else
