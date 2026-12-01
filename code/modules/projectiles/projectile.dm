@@ -894,7 +894,7 @@
  *   - //Spread is FORCED!
  */
 /obj/projectile/proc/preparePixelProjectile(atom/target, atom/source, list/modifiers = null, deviation = 0)
-	if(!(isnull(modifiers) || islist(modifiers)))
+	if(!isnull(modifiers) && !islist(modifiers))
 		stack_trace("WARNING: Projectile [type] fired with non-list modifiers, likely was passed click params.")
 		modifiers = null
 
