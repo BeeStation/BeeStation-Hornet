@@ -112,16 +112,16 @@ SUBSYSTEM_DEF(pai)
 		return FALSE
 	switch(action)
 		if("submit")
-			candidate.comments = reject_bad_name(params["comments"], allow_numbers = TRUE, max_length = MAX_BROADCAST_LEN, strict = TRUE, cap_after_symbols = FALSE) || "Unknown"
-			candidate.description = reject_bad_name(params["description"], allow_numbers = TRUE, max_length = MAX_BROADCAST_LEN, strict = TRUE, cap_after_symbols = FALSE) || "Unknown"
-			candidate.name = reject_bad_name(params["name"], allow_numbers = TRUE, max_length = MAX_NAME_LEN, strict = TRUE, cap_after_symbols = FALSE) || "Unknown"
+			candidate.comments = trim(params["candidate"]["comments"], MAX_BROADCAST_LEN)
+			candidate.description = trim(params["candidate"]["description"], MAX_BROADCAST_LEN)
+			candidate.name = reject_bad_name(params["candidate"]["name"], allow_numbers = TRUE, cap_after_symbols = FALSE)
 			candidate.ready = TRUE
 			ui.close()
 			submit_alert()
 		if("save")
-			candidate.comments = reject_bad_name(params["comments"], allow_numbers = TRUE, max_length = MAX_BROADCAST_LEN, strict = TRUE, cap_after_symbols = FALSE) || "Unknown"
-			candidate.description = reject_bad_name(params["description"], allow_numbers = TRUE, max_length = MAX_BROADCAST_LEN, strict = TRUE, cap_after_symbols = FALSE) || "Unknown"
-			candidate.name = reject_bad_name(params["name"], allow_numbers = TRUE, max_length = MAX_NAME_LEN, strict = TRUE, cap_after_symbols = FALSE) || "Unknown"
+			candidate.comments = trim(params["candidate"]["comments"], MAX_BROADCAST_LEN)
+			candidate.description = trim(params["candidate"]["description"], MAX_BROADCAST_LEN)
+			candidate.name = reject_bad_name(params["candidate"]["name"], allow_numbers = TRUE, cap_after_symbols = FALSE)
 			candidate.save(usr)
 		if("delete")
 			if(!candidate.ready)
