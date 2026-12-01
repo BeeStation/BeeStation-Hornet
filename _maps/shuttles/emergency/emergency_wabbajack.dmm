@@ -285,7 +285,7 @@
 /area/shuttle/escape)
 "ft" = (
 /obj/structure/grille,
-/obj/structure/window/shuttle,
+/obj/structure/window/fulltile/reinforced/shuttle,
 /turf/open/floor/plating,
 /area/shuttle/escape)
 "ji" = (

@@ -102,7 +102,7 @@ DEFINE_BITFIELD(smoothing_flags, list(
 #define SMOOTH_GROUP_WINDOW_FULLTILE S_OBJ(21)			///turf/closed/indestructible/fakeglass, /obj/structure/window/fulltile, /obj/structure/window/fulltile/reinforced, /obj/structure/window/fulltile/reinforced/tinted, /obj/structure/window/fulltile/plasma, /obj/structure/window/fulltile/reinforced/plasma
 #define SMOOTH_GROUP_WINDOW_FULLTILE_BRONZE S_OBJ(22)	///obj/structure/window/fulltile/bronze
 #define SMOOTH_GROUP_WINDOW_FULLTILE_PLASTITANIUM S_OBJ(23)	///turf/closed/indestructible/opsglass, /obj/structure/window/fulltile/reinforced/shuttle/plastitanium
-#define SMOOTH_GROUP_WINDOW_FULLTILE_SHUTTLE S_OBJ(24)	///obj/structure/window/shuttle
+#define SMOOTH_GROUP_WINDOW_FULLTILE_SHUTTLE S_OBJ(24)	///obj/structure/window/fulltile/reinforced/shuttle
 
 #define SMOOTH_GROUP_LATTICE S_OBJ(30)					///obj/structure/lattice
 #define SMOOTH_GROUP_GIRDER	S_OBJ(31)					///obj/structure/girder
