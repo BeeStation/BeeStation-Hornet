@@ -69,7 +69,6 @@
 		var/obj/structure/closet/crate = new spawaning_obj_type(turf_to_spawn)
 		crate.opened = TRUE
 		crate.unlock()
-		crate.update_icon()
 	pop_out_stuff()
 	. = ..()
 

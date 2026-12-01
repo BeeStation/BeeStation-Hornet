@@ -47,7 +47,6 @@
 			if(istype(O, /obj/structure/closet/secure_closet))
 				var/obj/structure/closet/secure_closet/temp = O
 				temp.unlock()
-				temp.update_appearance()
 			else if(istype(O, /obj/machinery/door/airlock))
 				var/obj/machinery/door/airlock/temp = O
 				if(temp.critical_machine) //Skip doors in critical positions, such as the SM chamber.
