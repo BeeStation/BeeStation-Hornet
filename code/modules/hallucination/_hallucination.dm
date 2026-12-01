@@ -48,10 +48,13 @@
 /// Returns a random turf in a ring around the hallucinator mob.
 /// Useful for sound hallucinations.
 /datum/hallucination/proc/random_far_turf()
-	var/list/turf/valid_turfs = list()
+	var/list/valid_turfs = list()
 
-	var/used_view = hallucinator.client?.view || world.view
-	var/list/valid_range = range(getexpandedview(used_view, extra_x = 2, extra_y = 2), hallucinator) - range(used_view, hallucinator)
+	var/list/used_view = getviewsize(hallucinator.client?.view || world.view)
+	used_view[1] = floor(used_view[1] / 2)
+	used_view[2] = floor(used_view[2] / 2)
+	var/turf/center_turf = get_turf(hallucinator)
+	var/list/valid_range = RECT_TURFS(used_view[1] + 2, used_view[2] + 2, center_turf) - RECT_TURFS(used_view[1], used_view[2], center_turf)
 
 	for(var/turf/out_of_view in valid_range)
 		if(!isspaceturf(out_of_view)) // Sound based hallucinations won't do anything in space
