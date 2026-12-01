@@ -94,6 +94,8 @@ GLOBAL_LIST_EMPTY(tgui_panels)
  * Callback for handling incoming tgui messages.
  */
 /datum/tgui_panel/proc/on_message(type, payload)
+	if(!client.holder)
+		payload = scrub_angle_brackets(payload)
 	if(type == "ready")
 		broken = FALSE
 		window.send_message("update", list(
@@ -110,7 +112,9 @@ GLOBAL_LIST_EMPTY(tgui_panels)
 		))
 		return TRUE
 	if(type == "audio/setAdminMusicVolume")
-		client.admin_music_volume = payload["volume"]
+		var/volume = payload["volume"]
+		if(IS_FINITE(volume))
+			client.admin_music_volume = clamp(volume, 0, 1)
 		return TRUE
 	if(type == "telemetry")
 		analyze_telemetry(payload)
