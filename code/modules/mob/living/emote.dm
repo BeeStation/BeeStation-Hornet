@@ -651,7 +651,7 @@
 
 /datum/emote/living/hiss/get_sound(mob/living/user)
 	if(islizard(user))
-		return pick('sound/voice/hiss1.ogg', 'sound/voice/hiss2.ogg', 'sound/voice/hiss3.ogg', 'sound/voice/hiss4.ogg', 'sound/voice/hiss5.ogg', 'sound/voice/hiss6.ogg')
+		return /datum/sound_effect/hiss
 	if(HAS_TRAIT(user, TRAIT_CAT_EMOTES_ALLOWED))
 		return 'sound/mobs/non-humanoids/cat/cat_hiss.ogg'
 
@@ -840,7 +840,7 @@
 	message = "meows!"
 	message_mime = "meows silently."
 	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE
-	sound = "cat_meow"
+	sound = /datum/sound_effect/assoc/cat_meow
 	vary = TRUE
 
 /datum/emote/living/cat/purr
@@ -848,5 +848,5 @@
 	key_third_person = "purrs"
 	message = "purrs."
 	emote_type = EMOTE_AUDIBLE
-	sound = "cat_purr"
+	sound = /datum/sound_effect/cat_purr
 	vary = TRUE
