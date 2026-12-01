@@ -313,6 +313,14 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 		'sound/effects/liquid_pour/liquid_pour3.ogg',
 	)
 
+/datum/sound_effect/cat_purr
+	file_paths = list(
+		'sound/mobs/non-humanoids/cat/cat_purr1.ogg',
+		'sound/mobs/non-humanoids/cat/cat_purr2.ogg',
+		'sound/mobs/non-humanoids/cat/cat_purr3.ogg',
+		'sound/mobs/non-humanoids/cat/cat_purr4.ogg',
+	)
+
 /datum/sound_effect/default_liquid_slosh
 	file_paths = list(
 		'sound/items/handling/reagent_containers/default/default_liquid_slosh1.ogg',
