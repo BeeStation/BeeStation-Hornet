@@ -137,7 +137,8 @@
 		context.add_left_click_action("[opened ? "Close" : "Open"]")
 
 	if(opened)
-		context.add_right_click_tool_action("Deconstruct", cutting_tool)
+		if(cutting_tool)
+			context.add_right_click_tool_action("Deconstruct", cutting_tool)
 		if(anchorable)
 			context.add_right_click_tool_action("[anchored ? "Unanchor" : "Anchor"]", TOOL_WRENCH)
 	else
@@ -400,7 +401,7 @@
 		return NONE
 
 	// snowflaked deconstruction logic
-	if(tool.tool_behaviour != cutting_tool || !opened)
+	if(!cutting_tool || tool.tool_behaviour != cutting_tool || !opened)
 		return ..()
 
 	if(!can_disassemble(user))

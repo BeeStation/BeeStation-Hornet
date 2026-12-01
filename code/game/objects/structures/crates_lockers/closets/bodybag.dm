@@ -15,6 +15,7 @@
 	delivery_icon = null //unwrappable
 	anchorable = FALSE
 	can_weld_shut = FALSE
+	cutting_tool = null
 	mouse_drag_pointer = MOUSE_ACTIVE_POINTER
 	drag_slowdown = 0
 	door_anim_time = 0 // no animation
@@ -48,9 +49,6 @@
 	else
 		name = initial(name)
 	return ITEM_INTERACT_SUCCESS
-
-/obj/structure/closet/body_bag/welder_act_secondary(mob/living/user, obj/item/tool)
-	return NONE
 
 /obj/structure/closet/body_bag/wirecutter_act(mob/living/user, obj/item/tool)
 	if(opened)
