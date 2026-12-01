@@ -168,17 +168,17 @@
 			for(var/datum/plant_trait/local_trait as anything in current_feature.plant_traits)
 				//Don't allow trait duplication
 				if(!local_trait.allow_multiple && local_trait.get_id() == trait.get_id())
-					playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+					playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 					say("ERROR: Seed composition cannot support multiple of selected trait!")
 					return
 				//Is this trait blacklisted from another feature
 				if(is_type_in_typecache(local_trait, trait.blacklist) || is_type_in_typecache(trait, local_trait.blacklist))
-					playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+					playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 					say("ERROR: Incompatible traits!")
 					return
 				//If a trait has a whitelist, are we in it?
 				if(length(trait.whitelist) && !is_type_in_typecache(local_trait, trait.whitelist) || length(local_trait.whitelist) && !is_type_in_typecache(trait, local_trait.whitelist))
-					playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+					playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 					say("ERROR: Trait missing supporting composition!")
 					return
 			//Add the trait
@@ -186,7 +186,7 @@
 			if(!QDELING(new_trait))
 				current_feature.plant_traits += new_trait
 			else
-				playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+				playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 				say("ERROR: Seed composition not compatible with selected trait!")
 				return
 			//Reset the species ID
@@ -203,17 +203,17 @@
 			for(var/datum/plant_feature/current_feature as anything in seeds.plant_features)
 				//Does this plant already have this kind of feature>
 				if(current_feature.feature_catagories & feature.feature_catagories) //If you want to have multiple features of the same type on one plant, this is one of the things stopping you
-					playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+					playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 					say("ERROR: Seed composition cannot fit selected feature!")
 					return
 				//Is this feature blacklisted from another feature
 				if(is_type_in_typecache(feature, current_feature.blacklist_features) || is_type_in_typecache(current_feature, feature.blacklist_features))
-					playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+					playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 					say("ERROR: Seed composition not compatible with selected feature![feature?.family == current_feature.family ? "" : " Incompatible families!"]")
 					return
 				//If a feature has a whitelist, are we in it?
 				if(length(current_feature.whitelist_features) && !is_type_in_typecache(feature, current_feature.whitelist_features) || length(feature.whitelist_features) && !is_type_in_typecache(current_feature, feature.whitelist_features))
-					playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+					playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 					say("ERROR: Seed composition not compatible with selected feature![feature?.family == current_feature.family ? "" : " Incompatible families!"]")
 					return
 		//Special compatibility checking
@@ -222,11 +222,11 @@
 			var/datum/plant_feature/body/body_feature = locate(/datum/plant_feature/body) in seeds.plant_features //Might create overhead if they spam it and we later add 5 million unique features
 			//These are arranged to be a little more readable, dont sweat efficiency
 			if(istype(fruit_feature) && !body_feature)
-				playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+				playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 				say("ERROR: Seed composition does not contain a supporting body for this feature!")
 				return
 			if((istype(fruit_feature) && body_feature) && fruit_feature.fruit_size > body_feature.upper_fruit_size)
-				playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+				playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 				say("ERROR: Seed composition's body feature doesn't support this feature!")
 				return
 		//Good to go, slap that bad boy on

@@ -26,6 +26,6 @@
 	linked_techweb.adjust_points(TECHWEB_POINT_TYPE_DISCOVERY, point_reward)
 	linked_techweb.scanned_atoms[discover_id] = TRUE
 	SSbotany.discovered_species |= discover_id
-	playsound(user, 'sound/machines/terminal_success.ogg', 60)
+	playsound(user, 'sound/machines/terminal/terminal_success.ogg', 60)
 	to_chat(user, span_notice("New datapoint scanned, [point_reward] discovery points gained."))
 	pulse_effect(get_turf(atom_parent), 4)

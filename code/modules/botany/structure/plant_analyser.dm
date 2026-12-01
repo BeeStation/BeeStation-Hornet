@@ -114,7 +114,7 @@
 	//Don't let immature plants through
 	var/datum/plant_feature/body/body_feature = locate(/datum/plant_feature/body) in plant.plant_features
 	if(body_feature?.current_stage < body_feature?.growth_stages)
-		playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+		playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 		say("ERROR: Plant specimen is not fully mature!")
 		return
 	to_chat(user, span_notice("You begin inserting [plant_item] into [src]."))
@@ -197,7 +197,7 @@
 			ui_update()
 		if("save_trait")
 			if(!disk)
-				playsound(src, 'sound/machines/terminal_error.ogg', 60)
+				playsound(src, 'sound/machines/terminal/terminal_error.ogg', 60)
 				say("ERROR: No disk inserted!")
 				return
 			if(disk.saved)
@@ -212,7 +212,7 @@
 		if("save_feature")
 			//Disk flight checks
 			if(!disk)
-				playsound(src, 'sound/machines/terminal_error.ogg', 60)
+				playsound(src, 'sound/machines/terminal/terminal_error.ogg', 60)
 				say("ERROR: No disk inserted!")
 				return
 			if(disk.saved)
@@ -220,7 +220,7 @@
 			//Feature flight checks
 			var/datum/plant_feature/feature = locate(params["key"])
 			if(!feature.can_copy)
-				playsound(src, 'sound/machines/terminal_error.ogg', 60)
+				playsound(src, 'sound/machines/terminal/terminal_error.ogg', 60)
 				say("ERROR: Feature composition too complex to copy!")
 				saving_feature = FALSE
 				screen.flash()

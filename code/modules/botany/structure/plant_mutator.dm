@@ -212,14 +212,14 @@
 			last_command = "per kiln heat -f -k -m [encrypt_ref(params["key"])]"
 			confirm_radiation = FALSE
 			if(!catalyst?.air_contents?.has_gas(/datum/gas/plasma, 1))
-				playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+				playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 				say("ERROR: Tank lacks adequate moles!")
 				return TRUE
 			var/datum/plant_feature/feature = locate(current_feature_ref)
 			if(!feature || !istype(feature))
 				return TRUE
 			if(!length(feature.mutations))
-				playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+				playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 				say("ERROR: Feature lacks genetic avenues!")
 				return TRUE
 			//Check compatibility
@@ -227,7 +227,7 @@
 			//Tax plasma
 			var/tax = (feature.mutations[new_feature] || 1)*reduction_coef
 			if(!catalyst?.air_contents?.has_gas(/datum/gas/plasma, tax))
-				playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+				playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 				say("ERROR: Tank lacks adequate moles, operation requires [tax] moles!")
 				return TRUE
 			catalyst?.air_contents.remove_specific(/datum/gas/plasma, tax)
@@ -236,13 +236,13 @@
 			for(var/datum/plant_feature/current_feature as anything in plant_component.plant_features-feature)
 				//Is this feature blacklisted from another feature
 				if(is_type_in_typecache(new_feature, current_feature.blacklist_features) || is_type_in_typecache(current_feature, new_feature.blacklist_features))
-					playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+					playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 					say("ERROR: Seed composition not compatible with selected feature!")
 					qdel(new_feature)
 					return TRUE
 				//If a feature has a whitelist, are we in it?
 				if(length(current_feature.whitelist_features) && !is_type_in_typecache(new_feature, current_feature.whitelist_features) || length(new_feature.whitelist_features) && !is_type_in_typecache(current_feature, new_feature.whitelist_features))
-					playsound(controller, 'sound/machines/terminal_error.ogg', 60)
+					playsound(controller, 'sound/machines/terminal/terminal_error.ogg', 60)
 					say("ERROR: Seed composition not compatible with selected feature!")
 					qdel(new_feature)
 					return TRUE

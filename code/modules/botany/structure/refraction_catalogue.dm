@@ -85,10 +85,10 @@
 			length_check += 1
 		if(!length_check)
 			say("ERROR: Unable to sequence sample. Refraction index not present.")
-			playsound(src, 'sound/machines/terminal_error.ogg', 60)
+			playsound(src, 'sound/machines/terminal/terminal_error.ogg', 60)
 			return
 		to_chat(user, span_notice("You sample reagents from [container]."))
-		playsound(src, 'sound/machines/terminal_processing.ogg', 15, TRUE)
+		playsound(src, 'sound/machines/terminal/terminal_processing.ogg', 15, TRUE)
 		ui_update()
 		return
 	return ..()
@@ -130,7 +130,7 @@
 			last_command = "sector select --safe -x [grid_x] -y [grid_y]"
 		if("upload_coords")
 			if(!disk)
-				playsound(src, 'sound/machines/terminal_error.ogg', 60)
+				playsound(src, 'sound/machines/terminal/terminal_error.ogg', 60)
 				say("ERROR: No disk inserted!")
 				return
 			if(disk.saved)
