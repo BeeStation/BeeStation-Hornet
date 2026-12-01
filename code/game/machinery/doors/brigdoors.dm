@@ -150,7 +150,6 @@
 		if(closet.opened)
 			continue
 		closet.unlock()
-		closet.update_appearance()
 
 	return 1
 
