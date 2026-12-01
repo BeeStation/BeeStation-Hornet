@@ -1,0 +1,18 @@
+2026-12-01:
+  Isaac, grungussuss, ValuedEmployee, Ghommie, KathyRyals, Betacentari:
+  - sound: Added randomized meow and purr sounds for felinids & cats
+  - sound: Felinids & Cats now have their own hiss sound
+  - rscadd: Felinid emotes have a 3 second cooldown, no spamming emotes!
+  - rscadd: Adds a brain size modifier, felinids have smaller brains on average
+  - rscadd: Incapacitated status effect, mainly used to stop active do_afters
+  - balance: Spraying a felinid with water now stops do_afters they might've already
+      started, spray your cat while it's jumping onto a table
+  mrmanlikesbt:
+  - qol: Your view range has been increased from 17x15 to 19x15. Enjoy the two extra
+      rows of tiles on the sides of your screen.
+  - bugfix: Fixed the syndicate lavaland base turret controller not being linked to
+      the base's turrets.
+  - bugfix: Fixed both variants of the syndicate lavaland base being able to spawn
+      alongside each other.
+  - admin: Removed the occasional "NO PARSED BOUNDS!" message sent on game initialization.
+      Nothing was wrong when this happened.
