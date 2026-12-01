@@ -111,7 +111,8 @@
 		if(char_count > max_length)
 			return
 		switch(text2ascii(char))
-			if(62, 60, 92, 47) // <, >, \, /
+			// BYOND checks ranges before single values, so no range here can include 60 or 62
+			if(60, 62) // <, >
 				return
 			if(0 to 31)
 				return
@@ -121,7 +122,7 @@
 				else
 					non_whitespace = TRUE
 					continue
-			if(58 to 64)
+			if(58, 59, 61, 63, 64)
 				if(alphanumeric_only)
 					return
 				else
