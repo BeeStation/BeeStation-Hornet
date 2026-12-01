@@ -104,7 +104,7 @@
 
 	diskette = tool
 	to_chat(user, span_notice("You insert [tool]."))
-	playsound(src, 'sound/machines/terminal_insert_disc.ogg', 50, FALSE)
+	playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, FALSE)
 	return ITEM_INTERACT_SUCCESS
 
 REGISTER_BUFFER_HANDLER(/obj/machinery/computer/cloning)
@@ -138,7 +138,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 		idcard_for_auth = living_user.get_idcard(hand_first = TRUE)
 	if(!istype(idcard_for_auth) || !check_access(idcard_for_auth))
 		scantemp = "Cannot delete: Access Denied."
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
 		return
 
 	var/datum/record/cloning/found_record
@@ -147,23 +147,23 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 			found_record = each_record
 			break
 	if(!found_record)
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
 		scantemp = "Cannot delete: Data Corrupted."
 		return
 
 	scantemp = "[found_record.name] => Record deleted."
 	records.Remove(found_record)
-	playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, 0)
+	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, 0)
 	qdel(found_record)
 
 /obj/machinery/computer/cloning/proc/save_to_disk(mob/user, target_record)
 	if(!diskette)
 		scantemp = "Failed saving to disk: No disk."
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		return
 	if(diskette.read_only)
 		scantemp = "Failed saving to disk: Disk refuses override attempt."
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		return
 
 	var/datum/record/cloning/found_record
@@ -172,7 +172,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 			found_record = each_record
 			break
 	if(!found_record)
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		scantemp = "Failed saving to disk: Data Corrupted"
 		return
 
@@ -182,18 +182,18 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 
 	diskette.name = "data disk - '[diskette.data.name]'"
 	scantemp = "Saved to disk successfully."
-	playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, FALSE)
+	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, FALSE)
 
 /obj/machinery/computer/cloning/proc/load_from_disk(mob/user)
 	if(!diskette?.data?.name)
 		scantemp = "Failed loading: Load error."
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		return
 
 	for(var/datum/record/cloning/each_record in records)
 		if(each_record.id == diskette.data.id)
 			scantemp = "Failed loading: Data already exists!"
-			playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 			return
 
 	var/datum/record/cloning/new_record = new(RECORD_STRICT_ARGS_NONE)
@@ -201,7 +201,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 
 	records += new_record
 	scantemp = "Loaded into internal storage successfully."
-	playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, FALSE)
+	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, FALSE)
 
 /obj/machinery/computer/cloning/proc/eject_disk(mob/user)
 	if(!diskette)
@@ -210,7 +210,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 	diskette.forceMove(drop_location())
 	user.put_in_active_hand(diskette)
 	diskette = null
-	playsound(src, 'sound/machines/terminal_insert_disc.ogg', 50, FALSE)
+	playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, FALSE)
 
 /obj/machinery/computer/cloning/proc/toggle_lock(mob/user)
 	if(!connected_scanner.is_operational)
@@ -218,7 +218,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 	if(!connected_scanner.locked && !connected_scanner.occupant) //I figured out that if you're fast enough, you can lock an open pod
 		return
 	connected_scanner.locked = !connected_scanner.locked
-	playsound(src, connected_scanner.locked ? 'sound/machines/terminal_prompt_deny.ogg' : 'sound/machines/terminal_prompt_confirm.ogg', 50, 0)
+	playsound(src, connected_scanner.locked ? 'sound/machines/terminal/terminal_prompt_deny.ogg' : 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, 0)
 
 // --------------------------------------
 // Actual clone codes / 1.scan procs / 2.clone proc
@@ -226,12 +226,12 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 	if(isnull(connected_scanner) || !connected_scanner.is_operational || !connected_scanner.occupant)
 		return
 	if(busy)
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
 		scantemp = "Error: Too busy for scanning."
 		return
 	scantemp = "[scantemp_name] => Scanning..."
 	busy = TRUE
-	playsound(src, 'sound/machines/terminal_prompt.ogg', 50, 0)
+	playsound(src, 'sound/machines/terminal/terminal_prompt.ogg', 50, 0)
 	say("Initiating scan...")
 	var/previous_lock_status = connected_scanner.locked
 	connected_scanner.locked = TRUE
@@ -245,7 +245,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 
 	busy = FALSE
 	connected_scanner.locked = previous_lock_status
-	playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, 0)
+	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, 0)
 	SStgui.update_uis(src) // Immediate since it's not spammable
 
 /obj/machinery/computer/cloning/proc/scan_occupant(atom/atom_occupant, mob/user, body_only)
@@ -370,40 +370,40 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 		log_cloning("[key_name(user)] added the record[body_only ? "(body-only)" : ""] of [key_name(human_mob)](DNA-name:[dna.real_name]) to [src] at [AREACOORD(src)].")
 	else
 		log_cloning("[key_name(user)] added the record(experimental) of [key_name(human_mob)](DNA-name:[dna.real_name]) to [src] at [AREACOORD(src)].")
-	playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50)
+	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50)
 	ui_update()
 
 /obj/machinery/computer/cloning/proc/can_scan(datum/dna/dna, mob/living/scanner_occupant, datum/bank_account/account, body_only)
 	if(!istype(dna))
 		scantemp = "Unable to locate valid genetic data."
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		return FALSE
 	if(!isliving(scanner_occupant))
 		return TRUE
 	if(HAS_TRAIT(scanner_occupant, TRAIT_NO_DNA_COPY))
 		scantemp = "The DNA of this lifeform could not be read due to an unknown error!"
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		return FALSE
 	if(HAS_TRAIT(scanner_occupant, TRAIT_HUSK) && connected_scanner.scan_level < 2)
 		scantemp = "Subject's body is too damaged to scan properly."
-		playsound(src, 'sound/machines/terminal_alert.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_alert.ogg', 50, FALSE)
 		return FALSE
 	if(HAS_TRAIT(scanner_occupant, TRAIT_BADDNA))
 		scantemp = "Subject's DNA is damaged beyond any hope of recovery."
-		playsound(src, 'sound/machines/terminal_alert.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_alert.ogg', 50, FALSE)
 		return FALSE
 	if(!experimental && !body_only)
 		if(scanner_occupant.suiciding)
 			scantemp = "Subject's brain is not responding to scanning stimuli."
-			playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 			return FALSE
 		if(isnull(scanner_occupant.mind))
 			scantemp = "Mental interface failure."
-			playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 			return FALSE
 		if(SSeconomy.full_ancap && !account)
 			scantemp = "Subject is either missing an ID card with a bank account on it, or does not have an account to begin with. Please ensure the ID card is on the body before attempting to scan."
-			playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 			return FALSE
 	return TRUE
 
@@ -415,26 +415,26 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 			break
 	if(!found_record)
 		temp = "Failed to clone: No Data corrupted."
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
 		return
 
 	var/obj/machinery/clonepod/pod = get_available_clonepod()
 	//Can't clone without someone to clone.  Or a pod.  Or if the pod is busy. Or full of gibs.
 	if(!LAZYLEN(connected_pods))
 		temp = "Error: No Clonepods detected."
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
 		return
 	if(!pod)
 		temp = "Error: No Clonepods available."
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
 		return
 	if((!found_record.body_only || !experimental) && !CONFIG_GET(flag/revival_cloning))
 		temp = "Error: Unable to initiate cloning cycle."
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
 		return
 	if(pod.occupant)
 		temp = "Warning: Cloning cycle already in progress."
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		return
 
 	var/cloning_attempt_result = pod.growclone(CLONING_STRICT_ARGS(
@@ -457,12 +457,12 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 
 	if(cloning_attempt_result == CLONING_SUCCESS)
 		temp = "Notice: [found_record.name] => Cloning cycle in progress..."
-		playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, FALSE)
 		if(!found_record.body_only)
 			records.Remove(found_record)
 	else if(cloning_attempt_result == CLONING_SUCCESS_EXPERIMENTAL)
 		temp = "Notice: [found_record.name] => Experimental cloning cycle in progress..."
-		playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, FALSE)
 	else
 		switch(cloning_attempt_result)
 			if(ERROR_NO_SYNTHFLESH)
@@ -494,7 +494,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 			else
 				temp = "Error unknown => Initialisation failure."
 
-		playsound(src, 'sound/machines/terminal_prompt_deny.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 
 // --------------------------------------
 // TGUI parts
