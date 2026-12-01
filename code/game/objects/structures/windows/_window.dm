@@ -51,10 +51,10 @@
 	var/trim_enabled = FALSE
 	/// Ignore this, just use explosion_block
 	var/real_explosion_block
-	var/breaksound = "shatter"
-	var/knocksound = 'sound/effects/glassknock.ogg'
-	var/bashsound = 'sound/effects/glassbash.ogg'
-	var/hitsound = 'sound/effects/glasshit.ogg'
+	var/breaksound = /datum/sound_effect/shatter
+	var/knocksound = 'sound/effects/glass/glassknock.ogg'
+	var/bashsound = 'sound/effects/glass/glassbash.ogg'
+	var/hitsound = 'sound/effects/glass/glasshit.ogg'
 
 	flags_ricochet = RICOCHET_HARD
 	ricochet_chance_mod = 0.4

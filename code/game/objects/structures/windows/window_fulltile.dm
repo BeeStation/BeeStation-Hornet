@@ -67,7 +67,7 @@
 	resistance_flags = FLAMMABLE
 	trim_enabled = FALSE
 	armor_type = /datum/armor/none
-	knocksound = "pageturn"
+	knocksound = /datum/sound_effect/page_turn
 	bashsound = 'sound/weapons/slashmiss.ogg'
 	breaksound = 'sound/items/poster_ripped.ogg'
 	hitsound = 'sound/weapons/slashmiss.ogg'
