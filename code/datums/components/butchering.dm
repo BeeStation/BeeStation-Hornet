@@ -28,6 +28,7 @@
 	if(isitem(parent))
 		RegisterSignal(parent, COMSIG_ITEM_ATTACK, PROC_REF(onItemAttack))
 		RegisterSignal(parent, COMSIG_ITEM_INTERACTING_WITH_ATOM, PROC_REF(on_item_interaction))
+		RegisterSignal(parent, COMSIG_ITEM_ADD_CONTEXT_INTERACTION, PROC_REF(add_item_context))
 
 /datum/component/butchering/proc/onItemAttack(obj/item/source, mob/living/M, mob/living/user, list/modifiers)
 	SIGNAL_HANDLER
@@ -69,11 +70,28 @@
 	INVOKE_ASYNC(src, PROC_REF(butcher_limb), source, target, user)
 	return ITEM_INTERACT_BLOCKING
 
-/datum/component/butchering/proc/butcher_human(obj/item/source, mob/living/carbon/human/victim, mob/living/user)
-	if(DOING_INTERACTION_WITH_TARGET(user, victim))
-		to_chat(user, span_warning("You're already interacting with [victim]!"))
+/datum/component/butchering/proc/add_item_context(obj/item/source, datum/screentip_context/context, mob/user, atom/target)
+	SIGNAL_HANDLER
+
+	. = ITEM_HAS_CONTEXT
+	if(!butchering_enabled || (!source.get_sharpness() && !can_be_blunt))
 		return
 
+	if(isbodypart(target))
+		var/blocker = get_limb_blocker(target)
+		context.add_left_click_action("(Combat Mode) Butcher limb", blocker, !blocker)
+		return
+
+	if(!isliving(target))
+		return
+
+	var/mob/living/victim = target
+	if(victim.stat == DEAD && (victim.butcher_results || victim.guaranteed_butcher_results))
+		context.add_left_click_action("(Combat Mode) Butcher")
+	if(ishuman(victim) && source.force && has_butcher_spot(victim))
+		context.add_right_click_action("(Combat Mode) Butcher")
+
+/datum/component/butchering/proc/has_butcher_spot(mob/living/victim)
 	var/static/list/butcher_spots = typecacheof(list(
 		/obj/structure/table,
 		/obj/structure/bed,
@@ -81,13 +99,26 @@
 		/obj/structure/kitchenspike,
 	))
 
-	var/found_spot = FALSE
 	for(var/obj/thing in victim.loc)
 		if(is_type_in_typecache(thing, butcher_spots))
-			found_spot = TRUE
-			break
+			return TRUE
+	return FALSE
 
-	if(!found_spot)
+/// Returns why the limb can't be butchered yet, or null if it can
+/datum/component/butchering/proc/get_limb_blocker(obj/item/bodypart/limb)
+	if(LIMB_HAS_SKIN(limb) && !HAS_ANY_SURGERY_STATE(limb.surgery_state, SURGERY_SKIN_CUT | SURGERY_SKIN_OPEN))
+		return "skin is still intact"
+	// We need to gut the limb before turning it into meat, otherwise just cut around the bone
+	if(LIMB_HAS_BONES(limb) && !HAS_ANY_SURGERY_STATE(limb.surgery_state, SURGERY_BONE_DRILLED | SURGERY_BONE_SAWED) && length(limb.contents))
+		return "bones are still intact"
+	return null
+
+/datum/component/butchering/proc/butcher_human(obj/item/source, mob/living/carbon/human/victim, mob/living/user)
+	if(DOING_INTERACTION_WITH_TARGET(user, victim))
+		to_chat(user, span_warning("You're already interacting with [victim]!"))
+		return
+
+	if(!has_butcher_spot(victim))
 		to_chat(user, span_warning("You need a better spot to butcher [victim]!"))
 		return
 
@@ -100,13 +131,9 @@
 
 /datum/component/butchering/proc/butcher_limb(obj/item/source, obj/item/bodypart/target, mob/living/user)
 	target.add_fingerprint(user)
-	if(LIMB_HAS_SKIN(target) && !HAS_ANY_SURGERY_STATE(target.surgery_state, SURGERY_SKIN_CUT | SURGERY_SKIN_OPEN))
-		to_chat(user, span_warning("[target]'s skin is still intact!"))
-		return
-
-	// We need to gut the limb before turning it into meat, otherwise just cut around the bone
-	if(LIMB_HAS_BONES(target) && !HAS_ANY_SURGERY_STATE(target.surgery_state, SURGERY_BONE_DRILLED | SURGERY_BONE_SAWED) && length(target.contents))
-		to_chat(user, span_warning("[target]'s bones are still intact!"))
+	var/blocker = get_limb_blocker(target)
+	if(blocker)
+		to_chat(user, span_warning("[target]'s [blocker]!"))
 		return
 
 	var/speed_modifier = 1
