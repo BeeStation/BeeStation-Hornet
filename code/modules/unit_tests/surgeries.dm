@@ -186,6 +186,60 @@
 			found_insert = TRUE
 	TEST_ASSERT(found_insert, "Organ insertion not available with a removed stomach")
 
+/// Tests surgeries which just modify basic surgical states
+/datum/unit_test/state_surgeries
+
+/datum/unit_test/state_surgeries/Run()
+	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human/consistent)
+	var/mob/living/carbon/human/surgeon = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/scalpel/scalpel = allocate(/obj/item/scalpel)
+	var/obj/item/retractor/retractor = allocate(/obj/item/retractor)
+	var/obj/item/circular_saw/saw = allocate(/obj/item/circular_saw)
+	var/obj/item/hemostat/hemostat = allocate(/obj/item/hemostat)
+	var/obj/item/cautery/cautery = allocate(/obj/item/cautery)
+	var/obj/item/bodypart/chest/chest = patient.get_bodypart(BODY_ZONE_CHEST)
+
+	var/datum/surgery_operation/limb/incise_skin/isurgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	UNLINT(isurgery.success(chest, surgeon, scalpel, list()))
+
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_SKIN_CUT), "Incision did not cut skin")
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_VESSELS_UNCLAMPED), "Incision did not unclamp vessels")
+	TEST_ASSERT(patient.is_bleeding(), "Incision did not cause bleeding")
+
+	var/datum/surgery_operation/limb/retract_skin/rsurgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	UNLINT(rsurgery.success(chest, surgeon, retractor, list()))
+
+	TEST_ASSERT(!LIMB_HAS_SURGERY_STATE(chest, SURGERY_SKIN_CUT), "Retracting left skin cut")
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_SKIN_OPEN), "Retracting did not open skin")
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_VESSELS_UNCLAMPED), "Retracting removed unclamped vessels")
+
+	var/datum/surgery_operation/limb/clamp_bleeders/csurgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	UNLINT(csurgery.success(chest, surgeon, hemostat, list()))
+
+	TEST_ASSERT(!LIMB_HAS_SURGERY_STATE(chest, SURGERY_VESSELS_UNCLAMPED), "Clamping left vessels unclamped")
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_VESSELS_CLAMPED), "Clamping did not clamp vessels")
+	TEST_ASSERT(!patient.is_bleeding(), "Clamping did not stop bleeding")
+
+	var/datum/surgery_operation/limb/saw_bones/ssurgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	UNLINT(ssurgery.success(chest, surgeon, saw, list()))
+
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_BONE_SAWED), "Sawing did not saw bone")
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_VESSELS_CLAMPED), "Sawing removed clamped vessels")
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_SKIN_OPEN), "Sawing removed open skin")
+
+	var/datum/surgery_operation/limb/incise_organs/osurgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	UNLINT(osurgery.success(chest, surgeon, scalpel, list()))
+
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_ORGANS_CUT), "Organ incision did not cut organs")
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_BONE_SAWED), "Organ incision removed sawed bone")
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_VESSELS_CLAMPED), "Organ incision removed clamped vessels")
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(chest, SURGERY_SKIN_OPEN), "Organ incision removed open skin")
+
+	var/datum/surgery_operation/limb/close_skin/msurgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	UNLINT(msurgery.success(chest, surgeon, cautery, list()))
+
+	TEST_ASSERT(!LIMB_HAS_ANY_SURGERY_STATE(chest, ALL), "Closing left surgical states")
+
 /// Makes sure surgery returns the correct implement
 /datum/unit_test/surgery_implement
 
