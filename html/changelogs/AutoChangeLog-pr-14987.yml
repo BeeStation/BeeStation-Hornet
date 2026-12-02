@@ -1,0 +1,31 @@
+author: Ryll/Shaps, Crystalwarrior of Hippiestation, vinylspiders, SmArtKar, MrMelbert,
+  RikuTheKiller, 13spacemen, comma (Baystation12), Kapu1178
+delete-after: true
+changes:
+  - rscadd: Getting shot can now send blood splatters flying from your body that can
+      land on walls/floors/windows/whatever in the environment. Juicy!
+  - rscadd: Flying blood splatters leave a trail of blood.
+  - rscadd: Bullets that hit a mob leave a directional blood splatter behind it, sized
+      by the bullet's damage.
+  - rscadd: Shotgun pellets add up into one bigger blood splatter, and a strong enough
+      blast sprays blood out behind the target. Armor reduces it.
+  - rscadd: Some bloodtypes now have unique behavior, such as liquid electricity blood
+      glowing in the dark and oil not transferring viruses.
+  - rscadd: Non-blood blood now contains DNA, meaning that, for example, Ethereal
+      blood works just fine for making a vaccine in a PANDEMIC machine.
+  - rscadd: Cyborgs and bots can now leave bloody (or oily) tracks if their wheels
+      get stained.
+  - balance: Iron only restores iron-based blood. Stable plasma can now be used to
+      restore oozeling blood. IPCs, Psyphoza, and Dionae require blood transfusion.
+  - balance: blood reagent needs to be injected to refill a mobs blood supply
+  - rscadd: health analyzers recommend the correct transfusion for low blood supply
+  - balance: Blood trails scale directly on your bleed rate now, alongside the old
+      brute damage scaling.
+  - tweak: Execution and gunpoint shots now apply their bonuses to each pellet fired
+      rather than just one
+  - bugfix: fixes a lot of instances of gibs, bodyparts/organs, and blood decals not
+      getting the right forensics data attached to them
+  - bugfix: Blood trails can no longer be used to duplicate blood.
+  - refactor: Refactored all blood decals and a lot of mob blood handling code, report
+      if anything is broken!
+  - refactor: Bloody item overlays no longer use icon procs to generate the overlay

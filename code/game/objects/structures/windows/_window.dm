@@ -387,6 +387,11 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window)
 		if(BURN)
 			playsound(src, 'sound/items/Welder.ogg', 100, 1)
 
+/obj/structure/window/wash(clean_types)
+	. = ..()
+	for(var/obj/effect/decal/cleanable/splatter in src)
+		if(splatter.wash(clean_types))
+			. |= COMPONENT_CLEANED
 
 /obj/structure/window/deconstruct(disassembled = TRUE)
 	if(QDELETED(src))
