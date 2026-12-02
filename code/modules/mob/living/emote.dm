@@ -651,7 +651,9 @@
 
 /datum/emote/living/hiss/get_sound(mob/living/user)
 	if(islizard(user))
-		return pick('sound/voice/hiss1.ogg', 'sound/voice/hiss2.ogg', 'sound/voice/hiss3.ogg', 'sound/voice/hiss4.ogg', 'sound/voice/hiss5.ogg', 'sound/voice/hiss6.ogg')
+		return /datum/sound_effect/hiss
+	if(HAS_TRAIT(user, TRAIT_CAT_EMOTES_ALLOWED))
+		return 'sound/mobs/non-humanoids/cat/cat_hiss.ogg'
 
 /datum/emote/living/thumbs_up
 	key = "thumbsup"
@@ -744,12 +746,38 @@
 	key_third_person = "gasps"
 	message = "gasps"
 	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE // You can see a person gasping.
+	stat_allowed = SOFT_CRIT
 
 /datum/emote/living/must_breathe/gasp/get_sound(mob/living/user)
 	if(!ishuman(user))
 		return
 	var/mob/living/carbon/human/H = user
-	return H?.dna?.species?.get_gasp_sound(H)
+	. = H.dna?.species?.get_gasp_sound(H)
+	if(!.)
+		return
+	//Dying gasps
+	if(H.undergoing_cardiac_arrest())
+		if(H.gender == FEMALE)
+			return pick(
+				'goon/sounds/voice/gasp/female_gasp_1.ogg',
+				'goon/sounds/voice/gasp/female_gasp_2.ogg',
+				'goon/sounds/voice/gasp/female_gasp_3.ogg',
+			)
+		return pick(
+			'goon/sounds/voice/gasp/male_gasp_1.ogg',
+			'goon/sounds/voice/gasp/male_gasp_2.ogg',
+			'goon/sounds/voice/gasp/male_gasp_3.ogg',
+		)
+	if(H.health <= H.crit_threshold)
+		if(H.gender == FEMALE)
+			return pick(
+				'goon/sounds/voice/gasp/female_gasp_4.ogg',
+				'goon/sounds/voice/gasp/female_gasp_5.ogg',
+			)
+		return pick(
+			'goon/sounds/voice/gasp/male_gasp_4.ogg',
+			'goon/sounds/voice/gasp/male_gasp_5.ogg',
+		)
 
 /datum/emote/living/must_breathe/huff
 	key = "huff"
@@ -795,3 +823,30 @@
 		return
 	var/mob/living/carbon/human/H = user
 	return H?.dna?.species?.get_sniff_sound(H)
+
+/// Emotes shared by felinids and real cats
+/datum/emote/living/cat
+	abstract_type = /datum/emote/living/cat
+	cooldown = 3 SECONDS
+
+/datum/emote/living/cat/can_run_emote(mob/user, status_check = TRUE, intentional = FALSE, params)
+	if(!..())
+		return FALSE
+	return HAS_TRAIT(user, TRAIT_CAT_EMOTES_ALLOWED)
+
+/datum/emote/living/cat/meow
+	key = "meow"
+	key_third_person = "meows"
+	message = "meows!"
+	message_mime = "meows silently."
+	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE
+	sound = /datum/sound_effect/assoc/cat_meow
+	vary = TRUE
+
+/datum/emote/living/cat/purr
+	key = "purr"
+	key_third_person = "purrs"
+	message = "purrs."
+	emote_type = EMOTE_AUDIBLE
+	sound = /datum/sound_effect/cat_purr
+	vary = TRUE

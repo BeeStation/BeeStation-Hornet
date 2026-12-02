@@ -24,7 +24,7 @@
 	melee_damage = 5
 	attack_verb_continuous = "pecks"
 	attack_verb_simple = "peck"
-	attack_sound = "goose"
+	attack_sound = /datum/sound_effect/goose
 	attack_vis_effect = ATTACK_EFFECT_BITE
 	speak_emote = list("honks")
 	faction = list(FACTION_NEUTRAL)
@@ -183,7 +183,7 @@
 	name = "Vomit"
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon_state = "vomit"
-	button_icon = 'icons/mob/animal.dmi'
+	button_icon = 'icons/mob/simple/animal.dmi'
 	cooldown_time = 250
 
 /datum/action/vomit/is_available()

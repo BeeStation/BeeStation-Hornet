@@ -279,6 +279,9 @@
 
 	if(method == VAPOR)
 		exposed_mob.adjust_wet_stacks(reac_volume * WATER_TO_WET_STACKS_FACTOR_VAPOR) // Spraying someone with water with the hope to put them out is just simply too funny to me not to add it.
+		if(iscatperson(exposed_mob))
+			exposed_mob.incapacitate(0.1 SECONDS)
+			SEND_SIGNAL(exposed_mob, COMSIG_ADD_MOOD_EVENT, "watersprayed", /datum/mood_event/watersprayed)
 
 #undef WATER_TO_WET_STACKS_FACTOR_TOUCH
 #undef WATER_TO_WET_STACKS_FACTOR_VAPOR
@@ -388,7 +391,7 @@
 	if(IS_CULTIST(affected_mob))
 		need_mob_update += affected_mob.adjust_drowsiness(-10 SECONDS * REM * delta_time)
 		need_mob_update += affected_mob.AdjustAllImmobility(-40 * REM * delta_time)
-		need_mob_update += affected_mob.adjustStaminaLoss(-10 * REM * delta_time, updating_stamina = FALSE)
+		affected_mob.stamina.adjust(10 * REM * delta_time)
 		need_mob_update += affected_mob.adjustToxLoss(-2 * REM * delta_time, updating_health = FALSE, forced = TRUE)
 		need_mob_update += affected_mob.adjustOxyLoss(-2 * REM * delta_time, updating_health = FALSE)
 		need_mob_update += affected_mob.adjustBruteLoss(-2 * REM * delta_time, updating_health = FALSE)
@@ -2069,9 +2072,10 @@
 
 /datum/reagent/peaceborg/tire/on_mob_life(mob/living/carbon/affected_mob, delta_time, times_fired)
 	. = ..()
-	var/healthcomp = (100 - affected_mob.health) //DOES NOT ACCOUNT FOR ADMINBUS THINGS THAT MAKE YOU HAVE MORE THAN 200/210 HEALTH, OR SOMETHING OTHER THAN A HUMAN PROCESSING THIS.
-	if(affected_mob.getStaminaLoss() < (45 - healthcomp))	//At 50 health you would have 200 - 150 health meaning 50 compensation. 60 - 50 = 10, so would only do 10-19 stamina.)
-		affected_mob.adjustStaminaLoss(10 * REM * delta_time)
+	var/stun_threshold = affected_mob.stamina.maximum * STAMINA_STUN_THRESHOLD_MODIFIER
+	var/drain = min(35 * REM * delta_time, affected_mob.stamina.current - stun_threshold)
+	if(drain > 0)
+		affected_mob.stamina.adjust(-drain)
 	if(DT_PROB(16, delta_time))
 		to_chat(affected_mob, "You should sit down and take a rest...")
 
@@ -2121,7 +2125,7 @@
 	if(IS_HERETIC_OR_MONSTER(affected_mob))
 		affected_mob.adjust_drowsiness(-10 * REM * delta_time)
 		affected_mob.AdjustAllImmobility(-40 * REM * delta_time)
-		need_mob_update += affected_mob.adjustStaminaLoss(-10 * REM * delta_time, updating_stamina = FALSE)
+		affected_mob.stamina.adjust(10 * REM * delta_time)
 		need_mob_update += affected_mob.adjustToxLoss(-2 * REM * delta_time, updating_health = FALSE, forced = TRUE)
 		need_mob_update += affected_mob.adjustOxyLoss(-2 * REM * delta_time, updating_health = FALSE)
 		need_mob_update += affected_mob.adjustBruteLoss(-2 * REM * delta_time, updating_health = FALSE)
@@ -2153,7 +2157,7 @@
 /datum/reagent/consumable/ratlight/on_mob_life(mob/living/carbon/affected_mob, delta_time, times_fired)
 	. = ..()
 	if(DT_PROB(5, delta_time))
-		playsound(affected_mob, "scripture_tier_up", 50, 1)
+		playsound(affected_mob, 'sound/magic/clockwork/scripture_tier_up.ogg', 50, TRUE)
 
 /datum/reagent/consumable/ratlight/on_mob_metabolize(mob/living/carbon/affected_mob)
 	. = ..()

@@ -1,8 +1,11 @@
 /obj/item/clothing/shoes
 	abstract_type = /obj/item/clothing/shoes
 	name = "shoes"
-	icon = 'icons/obj/clothing/shoes.dmi'
 	desc = "Comfortable-looking shoes."
+	icon = 'icons/obj/clothing/shoes.dmi'
+	pickup_sound = 'sound/items/handling/shoes/sneakers_pickup1.ogg'
+	drop_sound = 'sound/items/handling/shoes/sneakers_drop1.ogg'
+	equip_sound = 'sound/items/equip/sneakers_equip1.ogg'
 	gender = PLURAL //Carn: for grammarically correct text-parsing
 	var/chained = 0
 
@@ -28,7 +31,7 @@
 			left.dismember()
 		if(right)
 			right.dismember()
-		playsound(user, "desecration", 50, TRUE, -1)
+		playsound(user, /datum/sound_effect/desecration, 50, TRUE, -1)
 		return BRUTELOSS
 	else//didnt realize this suicide act existed (was in miscellaneous.dm) and didnt want to remove it, so made it a 50/50 chance. Why not!
 		user.visible_message(span_suicide("[user] is bashing [user.p_their()] own head in with [src]! Ain't that a kick in the head?"))

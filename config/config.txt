@@ -547,11 +547,8 @@ DISABLE_HIGH_POP_MC_MODE_AMOUNT 100
 ## Uncomment to set the number of /world/Reboot()s before the DreamDaemon restarts itself. 0 means restart every round. Requires tgstation server tools.
 ROUNDS_UNTIL_HARD_RESTART 3
 
-##Default screen resolution, in tiles.
-##	By default, this is 15x15, which gets simplified to 7 by BYOND, as it is a 1:1 screen ratio.
-##	For reference, Goonstation uses a resolution of 21x15 for it's widescreen mode.
-##	Do note that changing this value will affect the title screen. The title screen will have to be updated manually if this is changed.
-DEFAULT_VIEW 17x15
+## Default screen resolution, in tiles.
+DEFAULT_VIEW 19x15
 
 ## Name your perpetual currency here
 ## This is used within the metashop and earned by playing the game.
@@ -646,3 +643,8 @@ ENABLE_MRAT
 ## Tgui payloads larger than the 2kb limit for BYOND topic requests are split into roughly 1kb chunks and sent in sequence.
 ## This config option limits the maximum chunk count for which the server will accept a payload, default is 32
 TGUI_MAX_CHUNK_COUNT 32
+
+## If enabled, all [Debugger.enabled] checks will pass regardless of if auxtools is detected or not.
+## This handles stuff like sending runtimes to chat, muting lobby music, etc.
+## Only enable in a test environment. Never on the live server.
+MIMIC_DEBUGGER
