@@ -253,7 +253,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/durand_shield)
 		return
 	. = ..()
 	z_flick("shield_impact", src)
-	if(!chassis.use_power((max_integrity - atom_integrity) * 100))
+	if(!chassis.use_power((max_integrity - atom_integrity) KILOWATT))
 		chassis.cell?.charge = 0
 		for(var/O in chassis.occupants)
 			var/mob/living/occupant = O
