@@ -285,6 +285,9 @@
 
 	if(methods & VAPOR)
 		exposed_mob.adjust_wet_stacks(reac_volume * WATER_TO_WET_STACKS_FACTOR_VAPOR) // Spraying someone with water with the hope to put them out is just simply too funny to me not to add it.
+		if(iscatperson(exposed_mob))
+			exposed_mob.incapacitate(0.1 SECONDS)
+			SEND_SIGNAL(exposed_mob, COMSIG_ADD_MOOD_EVENT, "watersprayed", /datum/mood_event/watersprayed)
 
 #undef WATER_TO_WET_STACKS_FACTOR_TOUCH
 #undef WATER_TO_WET_STACKS_FACTOR_VAPOR
@@ -2245,7 +2248,7 @@
 /datum/reagent/consumable/ratlight/on_mob_life(mob/living/carbon/affected_mob, delta_time, times_fired)
 	. = ..()
 	if(DT_PROB(5, delta_time))
-		playsound(affected_mob, "scripture_tier_up", 50, 1)
+		playsound(affected_mob, 'sound/magic/clockwork/scripture_tier_up.ogg', 50, TRUE)
 
 /datum/reagent/consumable/ratlight/on_mob_metabolize(mob/living/carbon/affected_mob)
 	. = ..()

@@ -412,3 +412,38 @@
   - bugfix: Orebag module shouldn't void materials anymore
   - bugfix: Boris Module now shows up in the correct category
   - balance: Nuka Cola wont instantly irradiate you
+  mrmanlikesbt:
+  - bugfix: Fixed various items not being able to fit in your survival box once
+      they were taken out.
+2026-11-26:
+  SunShine214:
+  - bugfix: Fixed gas tank suicides from runtiming.
+  - bugfix: Fixed IPC modPC controllers from being able to persist outside an IPC.
+  mrmanlikesbt:
+  - bugfix: Fixed various tiles which were mapped as broken/burnt not appearing as
+      broken/burnt
+2026-11-28:
+  mrmanlikesbt:
+  - bugfix: Fixed the shuttle subsystem sometimes taking 30 seconds to initialize
+2026-11-29:
+  SmArtKar:
+  - code_imp: Gas mixture archiving should be ~42% faster
+  mrmanlikesbt:
+  - refactor: Cables no longer manage a list of cables that they're connected to.
+      Instead, the connected cables list is only computed when needed. This should
+      use a lot less memory compared to before considering there are thousands of
+      cables in the world (we love BYOND's 4GB memory ceiling)
+  - bugfix: Fixed some random maintenance rooms spawning without some of their
+      objects (windows for example)
+  mrmanlikesbt, Melbert, TealSeer, PapaMichael:
+  - refactor: Refactored techweb code. Report anything strange or broken related to
+      science on GitHub.
+  - code_imp: Various list helpers now use the 516 for(var/key, value in list) syntax.
+      The in-lined value declaration is about ~40% faster based off of some previous
+      tests.
+  - code_imp: Added documentation to lazy lists.
+  - code_imp: Renamed the flatten_list() proc to assoc_to_values().
+2026-11-30:
+  mrmanlikesbt:
+  - code_imp: Sound effects have been converted to datums. Previously they were
+      hard-coded strings
