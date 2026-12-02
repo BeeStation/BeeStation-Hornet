@@ -2213,10 +2213,6 @@
 /obj/machinery/airalarm/directional/east,
 /turf/open/floor/iron,
 /area/station/cargo/miningoffice)
-"Io" = (
-/obj/effect/spawner/structure/window,
-/turf/open/floor/holofloor/plating,
-/area/station/holodeck/debug)
 "It" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/spawner/structure/window/reinforced,
@@ -6957,7 +6953,7 @@ qT
 qT
 qT
 qT
-Io
+qT
 qT
 qT
 qT
