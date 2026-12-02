@@ -15,9 +15,6 @@
 	obj_flags = CAN_BE_HIT
 	glass_amount = 2
 
-/obj/structure/window/fulltile/unanchored
-	anchored = FALSE
-
 /obj/structure/window/fulltile/plasma
 	name = "plasma window"
 	desc = "A window made out of a plasma-silicate alloy. It looks insanely tough to break and burn through. this one has a padding that is flush to the wall."
@@ -27,9 +24,6 @@
 	max_integrity = 600
 	plasma_made = TRUE
 	armor_type = /datum/armor/plasma_window
-
-/obj/structure/window/fulltile/plasma/unanchored
-	anchored = FALSE
 
 //to be converted to ordinary instead of reinforced
 /obj/structure/window/fulltile/depleteduranium
@@ -41,9 +35,6 @@
 	glass_type = /obj/item/stack/sheet/glass //TODO implement DU glass!
 	max_integrity = 1000
 	rad_insulation = RAD_FULL_INSULATION
-
-/obj/structure/window/fulltile/depleteduranium/unanchored
-	anchored = FALSE
 
 /obj/structure/window/fulltile/depleteduranium/debug
 	name = "unbreakable depleted uranium window"
@@ -136,10 +127,6 @@
 	canSmoothWith = list(SMOOTH_GROUP_WINDOW_FULLTILE)
 	max_integrity = 50
 
-/obj/structure/window/fulltile/bronze/unanchored
-	anchored = FALSE
-
-//TODO unfuck the ratrat windows and items, they do NOT belong under clockwork_turfs.dm!
 
 /// Reinforced fulltile window
 
@@ -151,9 +138,6 @@
 	base_icon_state = "reinforced_window"
 	max_integrity = 200
 	reinf = TRUE
-
-/obj/structure/window/fulltile/reinforced/unanchored
-	anchored = FALSE
 
 /obj/structure/window/fulltile/reinforced/tinted
 	icon = 'icons/obj/smooth_structures/windows/reinforced_tinted_window.dmi'
@@ -171,9 +155,6 @@
 	base_icon_state = "reinforced_plasma_window"
 	plasma_made = TRUE
 	max_integrity = 1200 //4000 max integrity is ridicolous, you get TWICE the normal variant, take it or leave it
-
-/obj/structure/window/fulltile/reinforced/plasma/unanchored
-	anchored = FALSE
 
 /obj/structure/window/fulltile/reinforced/ice //Currently unused maybe remove?
 	name = "frosted reinforced window"
@@ -199,17 +180,8 @@
 	glass_type = /obj/item/stack/sheet/titaniumglass
 	ricochet_chance_mod = 0.75
 
-/obj/structure/window/fulltile/reinforced/shuttle/unanchored
-	anchored = FALSE
-
 /obj/structure/window/fulltile/reinforced/shuttle/narsie_act()
 	add_atom_colour("#3C3434", FIXED_COLOUR_PRIORITY)
-
-/obj/structure/window/fulltile/reinforced/shuttle/tinted
-	opacity = TRUE
-
-/obj/structure/window/fulltile/reinforced/shuttle/unanchored
-	anchored = FALSE
 
 /obj/structure/window/fulltile/reinforced/shuttle/survival_pod
 	name = "pod window"
@@ -239,9 +211,6 @@
 /obj/structure/window/fulltile/reinforced/shuttle/narsie_act()
 	return //Evil knows evil... i think?
 
-/obj/structure/window/fulltile/reinforced/shuttle/plastitanium/unanchored
-	anchored = FALSE
-
 /obj/structure/window/fulltile/reinforced/clockwork
 	icon = 'icons/obj/smooth_structures/windows/clockwork_window.dmi'
 	icon_state = "clockwork_window-0"
@@ -249,6 +218,7 @@
 	smoothing_groups = list(SMOOTH_GROUP_WINDOW_FULLTILE, SMOOTH_GROUP_WINDOW_FULLTILE_BRONZE)
 	canSmoothWith = list(SMOOTH_GROUP_WINDOW_FULLTILE_BRONZE)
 	max_integrity = 120
+	var/made_glow = FALSE //cheap patch, maybe put it for all the windows?
 
 /obj/structure/window/fulltile/reinforced/clockwork/Initialize(mapload, direct)
 	made_glow = TRUE
@@ -269,6 +239,3 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window/reinforced/clockwork)
 		color = "#960000"
 		animate(src, color = previouscolor, time = 8)
 		addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_atom_colour)), 8)
-
-/obj/structure/window/fulltile/reinforced/clockwork/unanchored
-	anchored = FALSE

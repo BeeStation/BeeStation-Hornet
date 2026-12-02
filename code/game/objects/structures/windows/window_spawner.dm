@@ -148,3 +148,44 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/reinforced/clockwork/spawner, 
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/reinforced/clockwork/unanchored/spawner, 0)
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/reinforced/clockwork/corner/spawner, 0)
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/reinforced/clockwork/corner/unanchored/spawner, 0)
+
+///fulltile variants
+
+/obj/structure/window/fulltile/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/plasma/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/depleteduranium/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/paperframe/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/bronze/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/reinforced/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/reinforced/tinted/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/reinforced/plasma/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/reinforced/shuttle/tinted //no icon variation!
+	opacity = TRUE
+
+/obj/structure/window/fulltile/reinforced/shuttle/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/reinforced/shuttle/survival_pod/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/reinforced/shuttle/plastitanium/unanchored
+	anchored = FALSE
+
+/obj/structure/window/fulltile/reinforced/clockwork/unanchored
+	anchored = FALSE
