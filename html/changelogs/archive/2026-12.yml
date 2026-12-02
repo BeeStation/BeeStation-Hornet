@@ -16,3 +16,6 @@
       alongside each other.
   - admin: Removed the occasional "NO PARSED BOUNDS!" message sent on game initialization.
       Nothing was wrong when this happened.
+2026-12-02:
+  mrmanlikesbt:
+  - github: Fixed a flaky disarm unit test
