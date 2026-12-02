@@ -1,11 +1,11 @@
-#define DEFAULT_DOOMSDAY_TIMER 450 SECONDS
-#define DOOMSDAY_ANNOUNCE_INTERVAL 60 SECONDS
+#define DEFAULT_DOOMSDAY_TIMER (7.5 MINUTES)
+#define DOOMSDAY_ANNOUNCE_INTERVAL (1 MINUTES)
 
-#define MALF_VENDOR_TIPPING_TIME 0.5 SECONDS //within human reaction time
+#define MALF_VENDOR_TIPPING_TIME (0.5 SECONDS) //within human reaction time
 #define MALF_VENDOR_TIPPING_CRIT_CHANCE 100 //percent - guaranteed
 
-#define MALF_AI_ROLL_TIME 0.5 SECONDS
-#define MALF_AI_ROLL_COOLDOWN 1 SECONDS + MALF_AI_ROLL_TIME
+#define MALF_AI_ROLL_TIME (0.5 SECONDS)
+#define MALF_AI_ROLL_COOLDOWN (1 SECONDS + MALF_AI_ROLL_TIME)
 #define MALF_AI_ROLL_DAMAGE 75
 #define MALF_AI_ROLL_CRIT_CHANCE 5
 
@@ -370,12 +370,9 @@ GLOBAL_LIST_INIT(malf_modules, subtypesof(/datum/ai_module/malf))
 		next_announce += DOOMSDAY_ANNOUNCE_INTERVAL
 
 /obj/machinery/doomsday_device/proc/trigger_doomsday()
-	for(var/i in GLOB.mob_living_list)
-		var/mob/living/L = i
+	for(var/mob/living/L in GLOB.mob_living_list)
 		var/turf/T = get_turf(L)
-		if(!T || !is_station_level(T.z))
-			continue
-		if(issilicon(L))
+		if(!T || !is_station_level(T.z) || issilicon(L))
 			continue
 		to_chat(L, span_userdanger("The blast wave from [src] tears you atom from atom!"))
 		L.investigate_log("has been dusted by a doomsday device.", INVESTIGATE_DEATHS)
@@ -555,7 +552,7 @@ GLOBAL_LIST_INIT(malf_modules, subtypesof(/datum/ai_module/malf))
 		to_chat(clicker, span_warning("You cannot overload that device!"))
 		return FALSE
 
-	clicker.playsound_local(clicker, 'sound/effects/sparks1.ogg', 50, 0)
+	clicker.playsound_local(clicker, /datum/sound_effect/sparks, 50, 0)
 	adjust_uses(-1)
 
 	clicked_machine.audible_message(span_userdanger("You hear a loud electrical buzzing sound coming from [clicked_machine]!"))
@@ -570,7 +567,7 @@ GLOBAL_LIST_INIT(malf_modules, subtypesof(/datum/ai_module/malf))
 	cost = 15
 	power_type = /datum/action/innate/ai/blackout
 	unlock_text = span_notice("You hook into the powernet and route bonus power towards the station's lighting.")
-	unlock_sound = 'sound/effects/sparks1.ogg'
+	unlock_sound = 'sound/effects/sparks/sparks1.ogg'
 
 /datum/action/innate/ai/blackout
 	name = "Blackout"
@@ -586,7 +583,7 @@ GLOBAL_LIST_INIT(malf_modules, subtypesof(/datum/ai_module/malf))
 		else
 			apc.overload++
 	to_chat(owner, span_notice("Overcurrent applied to the powernet."))
-	owner.playsound_local(owner, 'sound/effects/sparks1.ogg', 50, 0)
+	owner.playsound_local(owner, /datum/sound_effect/sparks, 50, 0)
 	adjust_uses(-1)
 	if(QDELETED(src) || uses) //Not sure if not having src here would cause a runtime, so it's here to be safe
 		return
@@ -720,7 +717,7 @@ GLOBAL_LIST_INIT(malf_modules, subtypesof(/datum/ai_module/malf))
 			continue
 		AA.obj_flags |= EMAGGED
 	to_chat(owner, span_notice("All air alarm safeties on the station have been overridden. Air alarms may now use extremely dangerous environmental modes."))
-	owner.playsound_local(owner, 'sound/machines/terminal_off.ogg', 50, 0)
+	owner.playsound_local(owner, 'sound/machines/terminal/terminal_off.ogg', 50, 0)
 
 /// Thermal Sensor Override: Unlocks the ability to disable all fire alarms from doing their job.
 /datum/ai_module/malf/utility/break_fire_alarms
@@ -751,7 +748,7 @@ GLOBAL_LIST_INIT(malf_modules, subtypesof(/datum/ai_module/malf))
 			continue
 		firelock.on_emag(owner_AI)
 	to_chat(owner, span_notice("All thermal sensors on the station have been disabled. Fire alerts will no longer be recognized."))
-	owner.playsound_local(owner, 'sound/machines/terminal_off.ogg', 50, 0)
+	owner.playsound_local(owner, 'sound/machines/terminal/terminal_off.ogg', 50, 0)
 
 /// Reactivate Camera Network: Reactivates up to 20 cameras across the station.
 /datum/ai_module/malf/utility/reactivate_cameras
@@ -1008,7 +1005,7 @@ GLOBAL_LIST_INIT(malf_modules, subtypesof(/datum/ai_module/malf))
 	cost = 20
 	power_type = /datum/action/innate/ai/ranged/emag
 	unlock_text = span_notice("You download an illicit software package from a syndicate database leak and integrate it into your firmware, fighting off a few kernel intrusions along the way.")
-	unlock_sound = 'sound/effects/sparks1.ogg'
+	unlock_sound = 'sound/effects/sparks/sparks1.ogg'
 
 /datum/action/innate/ai/ranged/emag
 	name = "Targeted Safeties Override"
@@ -1261,7 +1258,7 @@ GLOBAL_LIST_INIT(malf_modules, subtypesof(/datum/ai_module/malf))
 	description = "Assess the most probable threats to the station, and send a distracting fake alert by hijacking the station's alert and threat identification systems."
 	cost = 20
 	power_type = /datum/action/innate/ai/fake_alert
-	unlock_sound = 'sound/effects/sparks1.ogg'
+	unlock_sound = 'sound/effects/sparks/sparks1.ogg'
 	unlock_text = span_notice("You gain control of the station's alert system.")
 
 /datum/action/innate/ai/fake_alert

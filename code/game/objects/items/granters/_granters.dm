@@ -16,12 +16,6 @@
 	var/uses = 1
 	/// The time it takes to read the book
 	var/reading_time = 5 SECONDS
-	/// The sounds played as the user's reading the book.
-	var/list/book_sounds = list(
-		'sound/effects/pageturn1.ogg',
-		'sound/effects/pageturn2.ogg',
-		'sound/effects/pageturn3.ogg',
-	)
 
 /obj/item/book/granter/attack_self(mob/living/user)
 	if(reading)
@@ -69,7 +63,7 @@
 
 /// The actual "turning over of the page" flavor bit that happens while someone is reading the granter.
 /obj/item/book/granter/proc/turn_page(mob/living/user)
-	playsound(user, pick(book_sounds), 30, TRUE)
+	playsound(user, /datum/sound_effect/page_turn, 30, TRUE)
 
 	if(!do_after(user, reading_time, src))
 		return FALSE
