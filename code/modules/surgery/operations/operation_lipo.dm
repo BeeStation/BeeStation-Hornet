@@ -74,7 +74,12 @@
 	if(limb.owner.flags_1 & HOLOGRAM_1)
 		return
 
-	var/typeofmeat = limb.owner.dna?.species ? limb.owner.dna.species.meat : /obj/item/food/meat/slab/human
+	var/typeofmeat = null
+	for(var/meat_path in limb.get_butcher_drops())
+		if(ispath(meat_path, /obj/item/food/meat))
+			typeofmeat = meat_path
+			break
+
 	if(!typeofmeat)
 		return
 
@@ -83,7 +88,7 @@
 	newmeat.desc = "Extremely fatty tissue taken from a patient."
 	newmeat.subjectname = limb.owner.real_name
 	newmeat.subjectjob = limb.owner.job
-	newmeat.reagents.add_reagent(/datum/reagent/consumable/nutriment, (removednutriment / 15)) //To balance with nutriment_factor of nutriment
+	newmeat.reagents.add_reagent(/datum/reagent/consumable/nutriment, (removednutriment / /datum/reagent/consumable/nutriment::nutriment_factor))
 
 /datum/surgery_operation/limb/lipoplasty/mechanic
 	name = "engage expulsion valve" //gross
