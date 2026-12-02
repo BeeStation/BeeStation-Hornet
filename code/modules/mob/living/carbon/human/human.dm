@@ -730,7 +730,7 @@
 	return TRUE
 
 /mob/living/carbon/human/vomit(vomit_flags = VOMIT_CATEGORY_DEFAULT, vomit_type = /obj/effect/decal/cleanable/vomit/toxic, lost_nutrition = 10, distance = 1, purge_ratio = 0.1)
-	if(!((vomit_flags & MOB_VOMIT_BLOOD) && HAS_TRAIT(src, TRAIT_NOBLOOD) && !HAS_TRAIT(src, TRAIT_TOXINLOVER)))
+	if(!((vomit_flags & MOB_VOMIT_BLOOD) && !CAN_HAVE_BLOOD(src) && !HAS_TRAIT(src, TRAIT_TOXINLOVER)))
 		return ..()
 
 	if(vomit_flags & MOB_VOMIT_MESSAGE)
@@ -877,7 +877,7 @@
 					sleep(0.2)
 
 				playsound(src, 'sound/effects/hit_kick.ogg', 80, 1, -1)
-				playsound(src, 'sound/weapons/punch2.ogg', 80, 1, -1)
+				playsound(src, 'sound/weapons/punch/punch2.ogg', 80, 1, -1)
 
 				var/obj/item/bodypart/BP = T.get_bodypart(BODY_ZONE_HEAD)
 				if(BP)

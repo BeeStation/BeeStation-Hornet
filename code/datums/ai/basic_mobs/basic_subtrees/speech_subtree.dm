@@ -159,9 +159,8 @@
 
 /datum/ai_planning_subtree/random_speech/cats
 	speech_chance = 10
-	sound = list("cat_meow")
+	sound = list(/datum/sound_effect/assoc/cat_meow)
 	emote_hear = list("meows.")
-	emote_see = list("meows.")
 
 /datum/ai_planning_subtree/random_speech/hamster
 	speech_chance = 5

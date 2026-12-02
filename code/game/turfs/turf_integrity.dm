@@ -252,7 +252,7 @@
 	mecha_attacker.do_attack_animation(src)
 	switch(mecha_attacker.damtype)
 		if(BRUTE)
-			playsound(src, 'sound/weapons/punch4.ogg', 50, TRUE)
+			playsound(src, 'sound/weapons/punch/punch4.ogg', 50, TRUE)
 		if(BURN)
 			playsound(src, 'sound/items/welder.ogg', 50, TRUE)
 		else
@@ -334,6 +334,7 @@
 
 	for(var/reagent in reagents)
 		var/datum/reagent/R = reagent
+		SEND_SIGNAL(R, COMSIG_REAGENT_EXPOSE_TURF, src, reagents[R])
 		. |= R.expose_turf(src, reagents[R])
 
 /turf/proc/burn_tile()
