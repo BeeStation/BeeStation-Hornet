@@ -59,3 +59,11 @@
 	bomb = 75
 	fire = 99
 	acid = 100
+
+/datum/armor/reinforced_clockwork
+	melee = 40
+	bullet = -20 //huh...
+	bomb = 25
+	bio = 100 //huh???
+	fire = 80
+	acid = 100

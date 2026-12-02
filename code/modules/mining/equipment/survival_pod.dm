@@ -127,35 +127,6 @@
 	icon_state = "capsuleeng"
 	icon = 'icons/obj/mining.dmi'
 	template_id = "shuttle_husk"
-//Pod objects
-
-//Window
-/obj/structure/window/fulltile/reinforced/shuttle/survival_pod
-	name = "pod window"
-	icon = 'icons/obj/smooth_structures/windows/pod_window.dmi'
-	icon_state = "pod_window-0"
-	base_icon_state = "pod_window"
-	smoothing_flags = SMOOTH_BITMASK
-	smoothing_groups = list(SMOOTH_GROUP_SURVIVAL_TIANIUM_POD, SMOOTH_GROUP_SHUTTLE_PARTS)
-	canSmoothWith = list(SMOOTH_GROUP_SURVIVAL_TIANIUM_POD)
-
-/obj/structure/window/reinforced/survival_pod
-	name = "pod window"
-	icon = 'icons/obj/lavaland/survival_pod.dmi'
-	icon_state = "pwindow"
-
-MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/reinforced/survival_pod/spawner, 0)
-
-/obj/structure/window/reinforced/survival_pod/corner
-	icon_state = "pwindow_corner"
-	density = FALSE
-
-MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/reinforced/survival_pod/corner/spawner, 0)
-
-/obj/structure/window/reinforced/survival_pod/corner/unanchored
-	anchored = FALSE
-
-MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/reinforced/survival_pod/corner/unanchored/spawner, 0)
 
 //Door
 /obj/machinery/door/airlock/survival_pod

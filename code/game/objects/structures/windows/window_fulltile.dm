@@ -7,7 +7,7 @@
 	base_icon_state = "window"
 	smoothing_flags = SMOOTH_BITMASK
 	smoothing_groups = list(SMOOTH_GROUP_WINDOW_FULLTILE)
-	canSmoothWith = list(SMOOTH_GROUP_WINDOW_FULLTILE, SMOOTH_GROUP_WALLS, SMOOTH_GROUP_AIRLOCK)
+	canSmoothWith = list(SMOOTH_GROUP_WALLS, SMOOTH_GROUP_WINDOW_FULLTILE, SMOOTH_GROUP_AIRLOCK)
 	max_integrity = 100
 	fulltile = TRUE
 	trim_enabled = TRUE
@@ -211,6 +211,15 @@
 /obj/structure/window/fulltile/reinforced/shuttle/unanchored
 	anchored = FALSE
 
+/obj/structure/window/fulltile/reinforced/shuttle/survival_pod
+	name = "pod window"
+	icon = 'icons/obj/smooth_structures/windows/pod_window.dmi'
+	icon_state = "pod_window-0"
+	base_icon_state = "pod_window"
+	smoothing_flags = SMOOTH_BITMASK
+	smoothing_groups = list(SMOOTH_GROUP_SURVIVAL_TIANIUM_POD, SMOOTH_GROUP_SHUTTLE_PARTS)
+	canSmoothWith = list(SMOOTH_GROUP_SURVIVAL_TIANIUM_POD)
+
 /obj/structure/window/fulltile/reinforced/shuttle/plastitanium
 	name = "plastitanium window"
 	desc = "A durable looking window made of an alloy of of plasma and titanium."
@@ -227,10 +236,39 @@
 	glass_type = /obj/item/stack/sheet/plastitaniumglass
 	ricochet_chance_mod = 0.9
 
-
 /obj/structure/window/fulltile/reinforced/shuttle/narsie_act()
 	return //Evil knows evil... i think?
 
 /obj/structure/window/fulltile/reinforced/shuttle/plastitanium/unanchored
 	anchored = FALSE
 
+/obj/structure/window/fulltile/reinforced/clockwork
+	icon = 'icons/obj/smooth_structures/windows/clockwork_window.dmi'
+	icon_state = "clockwork_window-0"
+	base_icon_state = "clockwork_window"
+	smoothing_groups = list(SMOOTH_GROUP_WINDOW_FULLTILE, SMOOTH_GROUP_WINDOW_FULLTILE_BRONZE)
+	canSmoothWith = list(SMOOTH_GROUP_WINDOW_FULLTILE_BRONZE)
+	max_integrity = 120
+
+/obj/structure/window/fulltile/reinforced/clockwork/Initialize(mapload, direct)
+	made_glow = TRUE
+	new /obj/effect/temp_visual/ratvar/window(get_turf(src))
+	return ..()
+
+CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window/reinforced/clockwork)
+
+/obj/structure/window/fulltile/reinforced/clockwork/spawnDebris(location)
+	. = list()
+	for(var/i in 1 to 4)
+		. += new /obj/item/clockwork/alloy_shards/medium/gear_bit(location)
+
+/obj/structure/window/fulltile/reinforced/clockwork/narsie_act()
+	take_damage(rand(25, 75), BRUTE)
+	if(!QDELETED(src))
+		var/previouscolor = color
+		color = "#960000"
+		animate(src, color = previouscolor, time = 8)
+		addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, update_atom_colour)), 8)
+
+/obj/structure/window/fulltile/reinforced/clockwork/unanchored
+	anchored = FALSE

@@ -453,20 +453,4 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window)
 /obj/structure/window/GetExplosionBlock()
 	return reinf && fulltile ? real_explosion_block : 0
 
-MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/spawner, 0)
 
-/obj/structure/window/unanchored
-	anchored = FALSE
-
-MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/unanchored/spawner, 0)
-
-/obj/structure/window/corner
-	icon_state = "window_corner"
-	density = FALSE
-
-MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/corner/spawner, 0)
-
-/obj/structure/window/corner/unanchored
-	anchored = FALSE
-
-MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/corner/unanchored/spawner, 0)

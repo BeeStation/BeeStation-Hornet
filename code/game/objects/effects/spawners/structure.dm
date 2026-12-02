@@ -203,7 +203,6 @@ again.
 	icon_state = "icewindow_spawner"
 	spawn_list = list(/obj/structure/grille, /obj/structure/window/fulltile/reinforced/ice)
 
-
 //survival pod window
 
 /obj/effect/spawner/structure/window/survival_pod

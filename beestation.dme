@@ -2165,6 +2165,7 @@
 #include "code\game\objects\structures\windows\window_armor.dm"
 #include "code\game\objects\structures\windows\window_fulltile.dm"
 #include "code\game\objects\structures\windows\window_misc.dm"
+#include "code\game\objects\structures\windows\window_spawner.dm"
 #include "code\game\sound\sound.dm"
 #include "code\game\sound\sound_effects\sound_effects.dm"
 #include "code\game\sound\sound_effects\sound_effects_assoc.dm"
