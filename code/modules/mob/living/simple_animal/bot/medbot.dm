@@ -389,7 +389,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 			to_chat(user, span_notice("You short out [src]'s reagent synthesis circuits."))
 		audible_message(span_danger("[src] buzzes oddly!"))
 		z_flick("medibot_spark", src)
-		playsound(src, "sparks", 75, TRUE)
+		playsound(src, /datum/sound_effect/sparks, 75, TRUE)
 		if(user)
 			oldpatient = user
 
@@ -525,7 +525,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 		update_icon()
 		if(COOLDOWN_FINISHED(src, synth_cooldown) && synth_epi && reagent_glass)
 			reagent_glass.reagents.add_reagent(/datum/reagent/medicine/epinephrine, 5)
-			playsound(src, "sound/effects/bubbles.ogg", 40)
+			playsound(src, 'sound/effects/bubbles.ogg', 40)
 			COOLDOWN_START(src, synth_cooldown, 5 MINUTES)
 		return
 	if(tipped)

@@ -514,7 +514,7 @@ GLOBAL_DATUM(blue_storage, /obj/item/storage/backpack/holding/bluespace)
 /obj/effect/warped_rune/redspace/on_entered(datum/source, atom/movable/AM, oldloc)
 	if(ishuman(AM))
 		var/mob/living/carbon/human/H = AM
-		add_blood_DNA(list("Non-human DNA" = random_blood_type()))
+		add_blood_DNA(list("Non-human DNA" = random_human_blood_type()))
 		for(var/obj/item/I in H.get_equipped_items(INCLUDE_POCKETS))
 			I.add_blood_DNA(GET_ATOM_BLOOD_DNA(src))
 			I.update_icon()
@@ -555,7 +555,7 @@ GLOBAL_DATUM(blue_storage, /obj/item/storage/backpack/holding/bluespace)
 ///adds the jolly mood effect along with hug sound effect.
 /obj/effect/warped_rune/pinkspace/on_entered(datum/source, atom/movable/AM, oldloc)
 	if(istype(AM, /mob/living/carbon/human))
-		playsound(rune_turf, "sound/weapons/thudswoosh.ogg", 50, TRUE)
+		playsound(rune_turf, 'sound/weapons/thudswoosh.ogg', 50, TRUE)
 		SEND_SIGNAL(AM, COMSIG_ADD_MOOD_EVENT,"jolly", /datum/mood_event/jolly)
 		to_chat(AM, span_notice("You feel happier."))
 		activated_on_step = TRUE

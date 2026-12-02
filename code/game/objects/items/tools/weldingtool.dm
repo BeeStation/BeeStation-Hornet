@@ -13,10 +13,10 @@
 	slot_flags = ITEM_SLOT_BELT
 	force = 3
 	throwforce = 5
-	hitsound = "swing_hit"
+	hitsound = /datum/sound_effect/swing_hit
 	usesound = list('sound/items/welder.ogg', 'sound/items/welder2.ogg')
-	drop_sound = 'sound/items/handling/weldingtool_drop.ogg'
-	pickup_sound =  'sound/items/handling/weldingtool_pickup.ogg'
+	drop_sound = 'sound/items/handling/tools/weldingtool_drop.ogg'
+	pickup_sound =  'sound/items/handling/tools/weldingtool_pickup.ogg'
 	var/acti_sound = 'sound/items/welderactivate.ogg'
 	var/deac_sound = 'sound/items/welderdeactivate.ogg'
 	light_system = MOVABLE_LIGHT
@@ -229,7 +229,7 @@
 
 	force = 3
 	damtype = BRUTE
-	hitsound = "swing_hit"
+	hitsound = /datum/sound_effect/swing_hit
 	update_icon()
 
 

@@ -50,7 +50,7 @@
 			return ITEM_INTERACT_BLOCKING
 		advanced_surgeries |= disky.surgeries
 		update_static_data_for_all_viewers()
-		playsound(src, 'sound/machines/terminal_success.ogg', 50, FALSE, SILENCED_SOUND_EXTRARANGE)
+		playsound(src, 'sound/machines/terminal/terminal_success.ogg', 50, FALSE, SILENCED_SOUND_EXTRARANGE)
 		balloon_alert(user, "surgeries loaded")
 		return ITEM_INTERACT_SUCCESS
 
@@ -188,12 +188,12 @@
 	data["patient"]["health"] = patient.health
 	data["patient"]["blood_type"] = patient.dna.blood_type.name
 	data["patient"]["maxHealth"] = patient.maxHealth
-	data["patient"]["minHealth"] = HEALTH_THRESHOLD_DEAD
+	data["patient"]["minHealth"] = patient.death_threshold
 	data["patient"]["bruteLoss"] = patient.getBruteLoss()
 	data["patient"]["fireLoss"] = patient.getFireLoss()
 	data["patient"]["toxLoss"] = patient.getToxLoss()
 	data["patient"]["oxyLoss"] = patient.getOxyLoss()
-	data["patient"]["blood_level"] = patient.blood_volume
+	data["patient"]["blood_level"] = patient.get_blood_volume(apply_modifiers = TRUE)
 	data["patient"]["standard_blood_level"] = BLOOD_VOLUME_NORMAL
 	data["patient"]["surgery_state"] = patient.get_surgery_state_as_list(deprecise_zone(target_zone))
 

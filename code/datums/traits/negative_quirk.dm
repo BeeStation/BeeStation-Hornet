@@ -30,10 +30,10 @@
 
 /datum/quirk/blooddeficiency/on_process(delta_time)
 	var/mob/living/carbon/human/H = quirk_target
-	if(HAS_TRAIT(H, TRAIT_NOBLOOD) || HAS_TRAIT(H, TRAIT_NO_BLOOD)) //can't lose blood if your species doesn't have any
+	if(H.stat == DEAD || HAS_TRAIT(H, TRAIT_NO_BLOOD))
 		return
-	if(H.blood_volume > (BLOOD_VOLUME_SAFE - 25)) // just barely survivable without treatment
-		H.blood_volume -= 0.275 * delta_time
+	// just barely survivable without treatment
+	H.adjust_blood_volume(-0.275 * delta_time, minimum = BLOOD_VOLUME_SAFE - 25)
 
 /datum/quirk/blindness
 	name = "Blind"
@@ -343,9 +343,9 @@
 		return //we're tied with the dark, so we don't get scared of it; don't cleanse outright to avoid cheese
 	var/turf/T = get_turf(quirk_target)
 	if(T.get_lumcount() <= LIGHTING_TILE_IS_DARK)
-		if(quirk_target.move_intent == MOVE_INTENT_RUN)
+		if(!MOVING_DELIBERATELY(quirk_target))
 			to_chat(quirk_target, span_warning("Easy, easy, take it slow... you're in the dark..."))
-			quirk_target.toggle_move_intent()
+			quirk_target.set_move_intent(/datum/move_intent/walk)
 		SEND_SIGNAL(quirk_target, COMSIG_ADD_MOOD_EVENT, "nyctophobia", /datum/mood_event/nyctophobia)
 	else
 		SEND_SIGNAL(quirk_target, COMSIG_CLEAR_MOOD_EVENT, "nyctophobia")

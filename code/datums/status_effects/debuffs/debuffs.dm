@@ -37,6 +37,19 @@
 	owner.remove_traits(list(TRAIT_INCAPACITATED, TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED), TRAIT_STATUS_EFFECT(id))
 	return ..()
 
+//INCAPACITATED
+/datum/status_effect/incapacitating/incapacitated
+	id = "incapacitated"
+
+/datum/status_effect/incapacitating/incapacitated/on_apply()
+	. = ..()
+	if(!.)
+		return
+	ADD_TRAIT(owner, TRAIT_INCAPACITATED, TRAIT_STATUS_EFFECT(id))
+
+/datum/status_effect/incapacitating/incapacitated/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_INCAPACITATED, TRAIT_STATUS_EFFECT(id))
+	return ..()
 
 //KNOCKDOWN
 /datum/status_effect/incapacitating/knockdown
@@ -96,8 +109,8 @@
 	return ..()
 
 /datum/status_effect/incapacitating/unconscious/tick(seconds_between_ticks)
-	if(owner.getStaminaLoss())
-		owner.adjustStaminaLoss(-0.3) //reduce stamina loss by 0.3 per tick, 6 per 2 seconds
+	if(owner.stamina.loss)
+		owner.stamina.adjust(0.3) //reduce stamina loss by 0.3 per tick, 6 per 2 seconds
 
 
 //SLEEPING
@@ -153,7 +166,7 @@
 			need_mob_update += owner.adjustBruteLoss(healing, updating_health = FALSE, required_bodytype = BODYTYPE_ORGANIC)
 			need_mob_update += owner.adjustFireLoss(healing, updating_health = FALSE, required_bodytype = BODYTYPE_ORGANIC)
 			need_mob_update += owner.adjustToxLoss(healing * 0.5, updating_health = FALSE, forced = TRUE, required_biotype = MOB_ORGANIC)
-			need_mob_update += owner.adjustStaminaLoss(healing, updating_stamina = FALSE)
+			owner.stamina.adjust(-healing)
 			if(need_mob_update)
 				owner.updatehealth()
 
@@ -436,8 +449,8 @@
 	var/turf/T = get_turf(owner)
 	new /obj/effect/temp_visual/bleed/explode(T)
 	for(var/d in GLOB.alldirs)
-		new /obj/effect/temp_visual/dir_setting/bloodsplatter(T, d)
-	playsound(T, "desceration", 200, 1, -1)
+		owner.create_splatter(d)
+	playsound(T, /datum/sound_effect/desecration, 200, TRUE, -1)
 
 /datum/status_effect/neck_slice
 	id = "neck_slice"
@@ -750,8 +763,8 @@
 	var/running_toggled = FALSE
 
 /datum/status_effect/interdiction/tick()
-	if(owner.move_intent == MOVE_INTENT_RUN)
-		owner.toggle_move_intent(owner)
+	if(!MOVING_DELIBERATELY(owner))
+		owner.set_move_intent(/datum/move_intent/walk)
 		owner.adjust_confusion_up_to(10 SECONDS, max_duration = 10 SECONDS)
 		running_toggled = TRUE
 		to_chat(owner, span_warning("You know you shouldn't be running here."))
@@ -759,8 +772,8 @@
 
 /datum/status_effect/interdiction/on_remove()
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/status_effect/interdiction)
-	if(running_toggled && owner.move_intent == MOVE_INTENT_WALK)
-		owner.toggle_move_intent(owner)
+	if(running_toggled && MOVING_DELIBERATELY(owner))
+		owner.set_move_intent(/datum/move_intent/run)
 
 /atom/movable/screen/alert/status_effect/interdiction
 	name = "Interdicted"
@@ -900,7 +913,7 @@
 /datum/status_effect/heretic_mark/ash/on_effect()
 	if(iscarbon(owner))
 		var/mob/living/carbon/carbon_owner = owner
-		carbon_owner.adjustStaminaLoss(6 * repetitions)
+		carbon_owner.stamina.adjust(-6 * repetitions)
 		carbon_owner.adjustFireLoss(3 * repetitions)
 		for(var/mob/living/carbon/victim in ohearers(1,carbon_owner))
 			if(IS_HERETIC(victim))

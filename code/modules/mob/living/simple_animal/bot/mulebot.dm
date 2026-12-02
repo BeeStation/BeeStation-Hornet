@@ -185,7 +185,7 @@
 		locked = !locked
 		to_chat(user, span_notice("You [locked ? "lock" : "unlock"] [src]'s controls!"))
 	z_flick("[base_icon]-emagged", src)
-	playsound(src, "sparks", 100, FALSE)
+	playsound(src, /datum/sound_effect/sparks, 100, FALSE)
 
 /mob/living/simple_animal/bot/mulebot/update_icon_state() //if you change the icon_state names, please make sure to update /datum/wires/mulebot/on_pulse() as well. <3
 	.=..()
@@ -360,15 +360,8 @@
 
 // mousedrop a crate to load the bot
 // can load anything if hacked
-/mob/living/simple_animal/bot/mulebot/MouseDrop_T(atom/movable/AM, mob/user)
-	if(..())
-		return
-	var/mob/living/L = user
-
-	if (!istype(L))
-		return
-
-	if(user.incapacitated || (istype(L) && L.body_position == LYING_DOWN))
+/mob/living/simple_animal/bot/mulebot/mouse_drop_receive(atom/movable/AM, mob/user, params)
+	if(!isliving(user))
 		return
 
 	if(!istype(AM) || isdead(AM) || iscameramob(AM) || istype(AM, /obj/effect/dummy/phased_mob))
@@ -774,7 +767,7 @@
 
 	do_sparks(3, TRUE, src)
 
-	new /obj/effect/decal/cleanable/oil(loc)
+	new /obj/effect/decal/cleanable/blood/oil(loc)
 	..()
 
 /mob/living/simple_animal/bot/mulebot/remove_air(amount) //To prevent riders suffocating

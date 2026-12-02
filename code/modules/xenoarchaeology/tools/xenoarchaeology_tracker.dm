@@ -55,10 +55,10 @@
 		say("Error: [target] is not compatible with [src].")
 	playsound(src, sound_in, 50, TRUE)
 
-/obj/item/sticker/artifact_tracker/AltClick(mob/user)
-	. = ..()
+/obj/item/sticker/artifact_tracker/click_alt(mob/user)
 	use_radio = !use_radio
 	to_chat(user, "<span class='[use_radio ? "notice" : "warning"]'>Internal radio [use_radio ? "enabled" : "disabled"].</span>")
+	return CLICK_ACTION_SUCCESS
 
 
 /obj/item/sticker/artifact_tracker/unstick(atom/override)
@@ -74,19 +74,18 @@
 	UnregisterSignal(artifact_component, COMSIG_QDELETING)
 	artifact_component = null
 
-/obj/item/sticker/artifact_tracker/proc/catch_activation(datum/source, priority)
+/obj/item/sticker/artifact_tracker/proc/catch_activation(datum/component/xenoartifact/source, priority)
 	SIGNAL_HANDLER
 
 	if(priority != TRAIT_PRIORITY_ACTIVATOR)
 		return
-	for(var/reward in rewards)
-		//Reward
-		var/reward_amount = rewards[reward]
-		linked_techweb?.add_point_type(reward, reward_amount)
-		//Message
-		if(!use_radio)
-			return
-		var/datum/component/xenoartifact/artifact_component = source
-		var/message = "[artifact_component.parent] has generated [reward_amount] points of [reward] at [get_area(get_turf(src))]."
+
+	linked_techweb?.adjust_multiple_points(rewards)
+	if(!use_radio)
+		return
+	//Message
+	var/our_area = get_area_name(src)
+	for(var/reward, reward_amount in rewards)
+		var/message = "[source.parent] has generated [reward_amount] points of [reward] at [our_area]."
 		say(message)
 		radio?.talk_into(src, message, RADIO_CHANNEL_SCIENCE)

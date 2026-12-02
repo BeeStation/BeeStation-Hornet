@@ -107,20 +107,16 @@
 			take_damage(RANDOM_DECIMAL(0.3, max(700 / max_integrity, 0.5)) * max_integrity, BRUTE, BOMB, 0)
 
 /turf/contents_explosion(severity, target)
-	for(var/thing in contents)
-		var/atom/atom_thing = thing
-		if(!QDELETED(atom_thing))
-			if(ismovable(atom_thing))
-				var/atom/movable/movable_thing = atom_thing
-				if(!movable_thing.ex_check(explosion_id))
-					continue
-				switch(severity)
-					if(EXPLODE_DEVASTATE)
-						SSexplosions.high_mov_atom += movable_thing
-					if(EXPLODE_HEAVY)
-						SSexplosions.med_mov_atom += movable_thing
-					if(EXPLODE_LIGHT)
-						SSexplosions.low_mov_atom += movable_thing
+	for(var/atom/movable/movable_thing as anything in contents)
+		if(QDELING(movable_thing))
+			continue
+		switch(severity)
+			if(EXPLODE_DEVASTATE)
+				SSexplosions.high_mov_atom += movable_thing
+			if(EXPLODE_HEAVY)
+				SSexplosions.med_mov_atom += movable_thing
+			if(EXPLODE_LIGHT)
+				SSexplosions.low_mov_atom += movable_thing
 
 //====================================
 // Bullets
@@ -256,7 +252,7 @@
 	mecha_attacker.do_attack_animation(src)
 	switch(mecha_attacker.damtype)
 		if(BRUTE)
-			playsound(src, 'sound/weapons/punch4.ogg', 50, TRUE)
+			playsound(src, 'sound/weapons/punch/punch4.ogg', 50, TRUE)
 		if(BURN)
 			playsound(src, 'sound/items/welder.ogg', 50, TRUE)
 		else
@@ -338,6 +334,7 @@
 
 	for(var/reagent in reagents)
 		var/datum/reagent/R = reagent
+		SEND_SIGNAL(R, COMSIG_REAGENT_EXPOSE_TURF, src, reagents[R])
 		. |= R.expose_turf(src, reagents[R])
 
 /turf/proc/burn_tile()

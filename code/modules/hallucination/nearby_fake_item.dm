@@ -92,7 +92,7 @@
 	image_icon_state = "baton"
 
 /datum/hallucination/nearby_fake_item/baton/generate_fake_image(mob/living/carbon/human/holder, file)
-	hallucinator.playsound_local(get_turf(holder), "sparks", 75, TRUE, -1)
+	hallucinator.playsound_local(get_turf(holder), /datum/sound_effect/sparks, 75, TRUE, -1)
 	return ..()
 
 /datum/hallucination/nearby_fake_item/flash
@@ -101,12 +101,12 @@
 	image_icon_state = "flashtool"
 
 /datum/hallucination/nearby_fake_item/flash/generate_fake_image(mob/living/carbon/human/holder, file)
-	hallucinator.playsound_local(get_turf(holder), 'sound/items/handling/component_pickup.ogg', 35, vary = FALSE)
+	hallucinator.playsound_local(get_turf(holder), 'sound/items/handling/component/component_pickup.ogg', 35, vary = FALSE)
 	return ..()
 
 /datum/hallucination/nearby_fake_item/flash/remove_image(mob/living/carbon/human/holder)
 	if(!QDELETED(holder))
-		hallucinator.playsound_local(get_turf(holder), 'sound/items/handling/component_drop.ogg', 35, vary = FALSE)
+		hallucinator.playsound_local(get_turf(holder), 'sound/items/handling/component/component_drop.ogg', 35, vary = FALSE)
 	return ..()
 
 /datum/hallucination/nearby_fake_item/armblade

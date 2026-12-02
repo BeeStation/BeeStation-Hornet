@@ -140,7 +140,7 @@
 /obj/vehicle/sealed/car/clowncar/on_emag(mob/user)
 	..()
 	to_chat(user, span_danger("You scramble the clowncar safety lock and enable high-octane waddling!"))
-	AddComponent(/datum/component/waddling)
+	AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling)
 	upgraded = TRUE
 
 /obj/vehicle/sealed/car/clowncar/Destroy()
@@ -150,7 +150,7 @@
 /obj/vehicle/sealed/car/clowncar/Move(newloc, dir)
 	. = ..()
 	if(droppingoil)
-		new /obj/effect/decal/cleanable/oil/slippery(loc)
+		new /obj/effect/decal/cleanable/blood/oil/slippery(loc)
 
 /obj/vehicle/sealed/car/clowncar/proc/RollTheDice(mob/user)
 	if(world.time - lastRTDtime < RTDcooldown)

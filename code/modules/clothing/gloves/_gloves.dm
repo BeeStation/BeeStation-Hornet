@@ -9,10 +9,12 @@
 	siemens_coefficient = 0.5
 	body_parts_covered = HANDS
 	slot_flags = ITEM_SLOT_GLOVES
+	drop_sound = 'sound/items/handling/gloves/glove_drop.ogg'
+	pickup_sound = 'sound/items/handling/gloves/glove_pick_up.ogg'
 	attack_verb_continuous = list("challenges")
 	attack_verb_simple = list("challenge")
-	strip_delay = 20
-	equip_delay_other = 40
+	strip_delay = 2 SECONDS
+	equip_delay_other = 4 SECONDS
 	dying_key = DYE_REGISTRY_GLOVES
 
 	// Path variable. If defined, will produced the type through interaction with wirecutters.
@@ -37,10 +39,9 @@
 
 	if(damaged_clothes)
 		. += mutable_appearance('icons/effects/item_damage.dmi', "damagedgloves", item_layer)
-	if(GET_ATOM_BLOOD_DNA_LENGTH(src))
-		var/mutable_appearance/bloody_hands = mutable_appearance('icons/effects/blood.dmi', "bloodyhands", item_layer)
-		bloody_hands.color = get_blood_dna_color(GET_ATOM_BLOOD_DNA(src))
-		. += bloody_hands
+	var/blood_overlay = get_blood_overlay("bloodyhands", item_layer)
+	if(blood_overlay)
+		. += blood_overlay
 
 /obj/item/clothing/gloves/update_clothes_damaged_state(damaged_state = CLOTHING_DAMAGED)
 	..()

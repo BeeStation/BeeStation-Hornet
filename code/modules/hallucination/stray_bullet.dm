@@ -194,16 +194,16 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/projectile/hallucination)
 /obj/projectile/hallucination/bullet
 	name = "bullet"
 	hal_icon_state = "bullet"
-	hal_fire_sound = "gunshot"
+	hal_fire_sound = 'sound/weapons/gun/revolver/shot.ogg'
 	hal_hitsound = 'sound/weapons/pierce.ogg'
-	hal_hitsound_wall = "ricochet"
+	hal_hitsound_wall = /datum/sound_effect/ricochet
 	hal_impact_effect = "impact_bullet"
 	hal_impact_effect_wall = "impact_bullet"
 	hit_duration = 5
 	hit_duration_wall = 5
 
 /obj/projectile/hallucination/bullet/apply_effect_to_hallucinator(mob/living/afflicted)
-	afflicted.adjustStaminaLoss(60)
+	afflicted.stamina.adjust(-60)
 
 /obj/projectile/hallucination/laser
 	name = "laser"
@@ -223,7 +223,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/projectile/hallucination)
 	reflectable = REFLECT_NORMAL // No idea if this works
 
 /obj/projectile/hallucination/laser/apply_effect_to_hallucinator(mob/living/afflicted)
-	afflicted.adjustStaminaLoss(20)
+	afflicted.stamina.adjust(-20)
 	afflicted.adjust_eye_blur(4 SECONDS)
 
 /obj/projectile/hallucination/taser
@@ -269,7 +269,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/projectile/hallucination)
 	reflectable = REFLECT_NORMAL // No idea if this works
 
 /obj/projectile/hallucination/disabler/apply_effect_to_hallucinator(mob/living/afflicted)
-	afflicted.adjustStaminaLoss(30)
+	afflicted.stamina.adjust(-30)
 
 /obj/projectile/hallucination/ebow
 	name = "bolt"
@@ -284,7 +284,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/projectile/hallucination)
 /obj/projectile/hallucination/ebow/apply_effect_to_hallucinator(mob/living/afflicted)
 	afflicted.adjust_stutter(10 SECONDS)
 	afflicted.Knockdown(1 SECONDS)
-	afflicted.adjustStaminaLoss(75) // 60 stam + 15 tox
+	afflicted.stamina.adjust(-75) // 60 stam + 15 tox
 	afflicted.set_eye_blur_if_lower(20 SECONDS)
 
 /obj/projectile/hallucination/change

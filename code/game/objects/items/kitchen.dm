@@ -33,7 +33,8 @@
 	attack_verb_simple = list("attack", "stab", "poke")
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	armor_type = /datum/armor/kitchen_fork
-
+	pickup_sound = /datum/sound_effect/cutlery_pickup
+	drop_sound = /datum/sound_effect/cutlery_drop
 
 /datum/armor/kitchen_fork
 	fire = 50
@@ -74,6 +75,8 @@
 	attack_verb_continuous = list("attacks", "slaps", "pokes")
 	attack_verb_simple = list("attack", "slap", "poke")
 	armor_type = /datum/armor/kitchen_fork
+	pickup_sound = /datum/sound_effect/cutlery_pickup
+	drop_sound = /datum/sound_effect/cutlery_drop
 
 /obj/item/kitchen/spoon/Initialize(mapload)
 	. = ..()
@@ -87,16 +90,24 @@
 	name = "rolling pin"
 	desc = "Used to knock out the Bartender."
 	icon_state = "rolling_pin"
+	worn_icon_state = "rolling_pin"
+
 	force = 8
-	throwforce = 5
+	throwforce = 10
 	throw_speed = 3
 	throw_range = 7
+	stamina_damage = 40
+	stamina_cost = 15
+	stamina_critical_chance = 2
+
 	custom_materials = list(/datum/material/wood = MINERAL_MATERIAL_AMOUNT * 1.5)
 	w_class = WEIGHT_CLASS_NORMAL
 	attack_verb_continuous = list("bashes", "batters", "bludgeons", "thrashes", "whacks")
 	attack_verb_simple = list("bash", "batter", "bludgeon", "thrash", "whack")
 	custom_price = 20
 	tool_behaviour = TOOL_ROLLINGPIN
+	pickup_sound = /datum/sound_effect/rolling_pin_pickup
+	drop_sound = /datum/sound_effect/rolling_pin_drop
 
 /obj/item/kitchen/rollingpin/suicide_act(mob/living/carbon/user)
 	user.visible_message(span_suicide("[user] begins flattening [user.p_their()] head with \the [src]! It looks like [user.p_theyre()] trying to commit suicide!"))

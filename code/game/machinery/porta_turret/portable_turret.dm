@@ -672,7 +672,6 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/porta_turret)
 	src.target_cyborgs = shoot_cyborgs
 	power_change()
 
-
 /datum/action/turret_toggle
 	name = "Toggle Mode"
 	button_icon = 'icons/hud/actions/actions_mecha.dmi'
@@ -752,8 +751,8 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/porta_turret)
 	mode = TURRET_LETHAL
 	stun_projectile = /obj/projectile/bullet
 	lethal_projectile = /obj/projectile/bullet
-	lethal_projectile_sound = 'sound/weapons/gunshot.ogg'
-	stun_projectile_sound = 'sound/weapons/gunshot.ogg'
+	lethal_projectile_sound = 'sound/weapons/gun/pistol/shot.ogg'
+	stun_projectile_sound = 'sound/weapons/gun/pistol/shot.ogg'
 	faction = list(FACTION_SYNDICATE)
 
 /obj/machinery/porta_turret/syndicate/Initialize(mapload)
@@ -806,8 +805,8 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/porta_turret)
 	shot_delay = 0.3 SECONDS
 	stun_projectile = /obj/projectile/bullet/p50/penetrator/shuttle
 	lethal_projectile = /obj/projectile/bullet/p50/penetrator/shuttle
-	lethal_projectile_sound = 'sound/weapons/gunshot_smg.ogg'
-	stun_projectile_sound = 'sound/weapons/gunshot_smg.ogg'
+	lethal_projectile_sound = 'sound/weapons/gun/smg/shot.ogg'
+	stun_projectile_sound = 'sound/weapons/gun/smg/shot.ogg'
 	armor_type = /datum/armor/syndicate_shuttle
 
 
@@ -913,7 +912,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/porta_turret)
 	density = FALSE
 	req_access = list(ACCESS_AI_UPLOAD)
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
-
+	interaction_flags_click = ALLOW_SILICON_REACH
 	/// Variable dictating if linked turrets are active and will shoot targets
 	var/enabled = TRUE
 	/// Variable dictating if linked turrets will shoot lethal projectiles
@@ -931,39 +930,42 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/porta_turret)
 
 CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/turretid)
 
-/obj/machinery/turretid/Initialize(mapload, ndir = 0, built = 0)
+/obj/machinery/turretid/Initialize(mapload, ndir = NONE, built = FALSE)
 	. = ..()
 	if(built)
 		locked = FALSE
+
+	// map-placed turrets autolink turrets
+	if(mapload)
+		if(control_area)
+			var/control_area_text = control_area
+			// despite the proc name, it can be a typepath as well
+			control_area = get_area_instance_from_text(control_area_text)
+			if(isnull(control_area))
+				control_area = get_area(src)
+				stack_trace("Bad control_area path ([control_area_text]) for [src], [src.control_area]")
+		else
+			control_area = get_area(src)
+
+		for(var/obj/machinery/porta_turret/turret_to_link in control_area)
+			turrets |= turret_to_link
+			turret_to_link.control_panel = src
+	control_area = null
+
 	power_change() //Checks power and initial settings
 
 /obj/machinery/turretid/Destroy()
-	turrets.Cut()
+	for(var/obj/machinery/porta_turret/linked_turret as anything in turrets)
+		linked_turret.control_panel = null
+	turrets = null
 	return ..()
-
-/obj/machinery/turretid/Initialize(mapload) //map-placed turrets autolink turrets
-	. = ..()
-	if(!mapload)
-		return
-
-	if(control_area)
-		var/control_area_text = control_area
-		control_area = get_area_instance_from_text(control_area_text)
-		if(isnull(control_area))
-			control_area = get_area(src)
-			stack_trace("Bad control_area path ([control_area_text]) for [src], [src.control_area]")
-	else
-		control_area = get_area(src)
-
-	for(var/obj/machinery/porta_turret/new_turret in control_area)
-		turrets |= new_turret
-		new_turret.control_panel = src
 
 /obj/machinery/turretid/examine(mob/user)
 	. = ..()
 	if(issilicon(user) && !(machine_stat & BROKEN))
 		. += span_notice("Ctrl-click [src] to [enabled ? "disable" : "enable"] turrets.")
 		. += span_notice("Alt-click [src] to set turrets to [ lethal ? "stun" : "kill"].")
+
 /obj/machinery/turretid/attackby(obj/item/attacking_item, mob/user, list/modifiers)
 	if(machine_stat & BROKEN)
 		return
@@ -1001,9 +1003,6 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/turretid)
 		return attack_hand(user)
 	else
 		to_chat(user, span_notice("There seems to be a firewall preventing you from accessing this device."))
-
-/obj/machinery/turretid/ui_state(mob/user)
-	return GLOB.default_state
 
 /obj/machinery/turretid/ui_interact(mob/user, datum/tgui/ui = null)
 	ui = SStgui.try_update_ui(user, src, ui)

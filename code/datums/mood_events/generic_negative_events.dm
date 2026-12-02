@@ -62,6 +62,16 @@
 	mood_change = -10
 	timeout = 8 MINUTES
 
+/datum/mood_event/splattered_with_blood
+	description = span_warning("Eugh, I just got coated in blood!")
+	mood_change = -4
+	timeout = 4 MINUTES
+
+/datum/mood_event/splattered_with_blood/add_effects()
+	if(HAS_TRAIT(owner, TRAIT_CULT_HALO))
+		mood_change = 2
+		description = span_nicegreen("Blood, blood! The Geometer will be pleased.")
+
 /datum/mood_event/tased
 	description = span_warning("There's no \"z\" in \"taser\". It's in the zap.")
 	mood_change = -3
@@ -113,6 +123,11 @@
 	description = span_warning("The rattling of those bones...It still haunts me.")
 	mood_change = -4
 	timeout = 4 MINUTES
+
+/datum/mood_event/watersprayed // Let's be real, moods dont do shit right now, but hey i needed to bring them alongside my cat emotes
+	description = "I hate being sprayed with water!"
+	mood_change = -1
+	timeout = 30 SECONDS
 
 /datum/mood_event/notcreeping
 	description = span_warning("The voices are not happy, and they painfully contort my thoughts into getting back on task.")

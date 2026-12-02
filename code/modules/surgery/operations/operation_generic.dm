@@ -56,15 +56,16 @@
 /datum/surgery_operation/limb/incise_skin/on_success(obj/item/bodypart/limb, mob/living/surgeon, obj/item/tool, list/operation_args)
 	. = ..() // default success message
 	limb.add_surgical_state(SURGERY_SKIN_CUT|SURGERY_VESSELS_UNCLAMPED) // ouch, cuts the vessels
-	if(!LIMB_HAS_VESSELS(limb) || (limb.owner && HAS_TRAIT(limb.owner, TRAIT_NO_BLOOD)))
+	if(!LIMB_HAS_VESSELS(limb) || (limb.owner && !limb.owner.can_bleed()))
 		return
 
+	var/blood_name = limb.owner?.get_bloodtype()?.get_blood_name() || "Blood"
 	display_results(
 		surgeon,
 		limb.owner,
-		span_notice("Blood pools around the incision in [FORMAT_LIMB_OWNER(limb)]."),
-		span_notice("Blood pools around the incision in [FORMAT_LIMB_OWNER(limb)]."),
-		span_notice("Blood pools around the incision in [FORMAT_LIMB_OWNER(limb)]."),
+		span_notice("[blood_name] pools around the incision in [FORMAT_LIMB_OWNER(limb)]."),
+		span_notice("[blood_name] pools around the incision in [FORMAT_LIMB_OWNER(limb)]."),
+		span_notice("[blood_name] pools around the incision in [FORMAT_LIMB_OWNER(limb)]."),
 	)
 
 /datum/surgery_operation/limb/incise_skin/on_failure(obj/item/bodypart/limb, mob/living/surgeon, obj/item/tool, list/operation_args)
