@@ -48,7 +48,7 @@
 		BP.name = "\improper[type_selection.name] [parse_zone(BP.body_zone)]"
 		// Bee insect_type has dimorphic parts while flies do not.
 		var/is_dimorphic_part = type_selection.gender_specific && (istype(BP, /obj/item/bodypart/head) || istype(BP, /obj/item/bodypart/chest))
-		BP.change_appearance(icon = BP.icon_static, id = type_selection.limbs_id, greyscale = !!type_selection.color_src, dimorphic = is_dimorphic_part)
+		BP.change_appearance(id = type_selection.limbs_id, greyscale = !!type_selection.color_src, dimorphic = is_dimorphic_part)
 
 /datum/species/fly/on_species_gain(mob/living/carbon/human/human_who_gained_species, datum/species/old_species)
 	. = ..()

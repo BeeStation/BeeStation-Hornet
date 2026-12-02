@@ -1231,16 +1231,16 @@
 /obj/item/bodypart/proc/_unembed_object(obj/item/unembed)
 	embedded_objects -= unembed
 
-///A multi-purpose setter for all things immediately important to the icon and iconstate of the limb.
+///A multi-purpose setter for all things immediately important to the icon and iconstate of the limb. A null icon keeps the current one.
 /obj/item/bodypart/proc/change_appearance(icon, id, greyscale, dimorphic)
 	var/icon_holder
 	if(greyscale)
-		icon_greyscale = icon
-		icon_holder = icon
+		icon_greyscale = icon || icon_greyscale
+		icon_holder = icon_greyscale
 		should_draw_greyscale = TRUE
 	else
-		icon_static = icon
-		icon_holder = icon
+		icon_static = icon || icon_static
+		icon_holder = icon_static
 		should_draw_greyscale = FALSE
 
 	if(id) //limb_id should never be falsey

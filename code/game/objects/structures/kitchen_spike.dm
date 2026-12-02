@@ -143,8 +143,6 @@
 	unbuckle_mob(M,force=1)
 	M.emote("scream")
 	M.AdjustParalyzed(20)
-	if(M.lying_angle == buckle_lying)
-		M.set_lying_angle(pick(LYING_ANGLE_EAST, LYING_ANGLE_WEST))
 
 /obj/structure/kitchenspike/Destroy()
 	if(has_buckled_mobs())

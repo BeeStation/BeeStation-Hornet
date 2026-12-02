@@ -1880,6 +1880,8 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 			var/atom/movable/old_buckled = .
 			if(old_buckled.buckle_lying == 0 && (resting || HAS_TRAIT(src, TRAIT_FLOORED))) // The buckle forced us to stay up (like a chair)
 				set_lying_down() // We want to rest or are otherwise floored, so let's drop on the ground.
+			else if(old_buckled.buckle_lying == 180)
+				set_lying_angle(pick(LYING_ANGLE_EAST, LYING_ANGLE_WEST))
 
 
 /mob/living/set_pulledby(new_pulledby)

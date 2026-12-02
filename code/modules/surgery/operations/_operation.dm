@@ -151,7 +151,7 @@
 	playsound(src, 'sound/surgery/cautery1.ogg', 50, TRUE)
 	if(!do_after(
 		user = src,
-		delay = /datum/surgery_operation/limb/close_skin::time * 2 * tool.toolspeed,
+		delay = /datum/surgery_operation/limb/close_skin::time * 2 * tool.get_toolspeed(src),
 		target = src,
 		extra_checks = CALLBACK(src, PROC_REF(manual_cauterize_check), tool, limb),
 	))
@@ -469,7 +469,7 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 	if(isnull(operating_on))
 		return FALSE
 
-	if(get_tool_quality(tool) <= 0)
+	if(get_tool_quality(tool, surgeon) <= 0)
 		return FALSE
 
 	if(!is_available(operating_on, operated_zone))
@@ -502,7 +502,7 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
  * 0 = unusable
  * 1 = standard quality
  */
-/datum/surgery_operation/proc/get_tool_quality(tool = IMPLEMENT_HAND)
+/datum/surgery_operation/proc/get_tool_quality(tool = IMPLEMENT_HAND, mob/living/surgeon)
 	PROTECTED_PROC(TRUE)
 	if(!length(implements))
 		return 1
@@ -512,7 +512,7 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 		return 0
 
 	var/obj/item/realtool = tool
-	return (realtool.toolspeed) * (implements[realtool.tool_behaviour] || is_type_in_list(realtool, implements, zebra = TRUE) || 0)
+	return realtool.get_toolspeed(surgeon) * (implements[realtool.tool_behaviour] || is_type_in_list(realtool, implements, zebra = TRUE) || 0)
 
 /**
  * Return a radial slice, a list of radial slices, or an assoc list of radial slice to operation info
@@ -732,7 +732,7 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 /datum/surgery_operation/proc/get_time_modifiers(atom/movable/operating_on, mob/living/surgeon, tool)
 	PROTECTED_PROC(TRUE)
 	var/total_mod = 1.0
-	total_mod *= get_tool_quality(tool) || 1.0
+	total_mod *= get_tool_quality(tool, surgeon) || 1.0
 	// Ignore alllll the penalties (but also all the bonuses)
 	if(!HAS_TRAIT(surgeon, TRAIT_IGNORE_SURGERY_MODIFIERS))
 		var/mob/living/patient = get_patient(operating_on)
