@@ -3911,7 +3911,7 @@
 	},
 /obj/effect/turf_decal/bot,
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /obj/machinery/camera/directional/south,
 /turf/open/floor/iron/dark,
@@ -33194,7 +33194,7 @@
 /obj/effect/turf_decal/bot,
 /obj/machinery/firealarm/directional/south,
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /turf/open/floor/iron/dark,
 /area/station/security/brig/upper)
@@ -59057,7 +59057,7 @@
 	},
 /obj/machinery/airalarm/directional/south,
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /turf/open/floor/iron/dark,
 /area/station/security/brig/upper)
@@ -66761,7 +66761,7 @@
 	},
 /obj/effect/turf_decal/bot,
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /turf/open/floor/iron/dark,
 /area/station/security/brig/upper)

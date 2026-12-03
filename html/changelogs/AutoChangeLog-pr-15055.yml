@@ -1,0 +1,7 @@
+author: mrmanlikesbt
+delete-after: true
+changes:
+  - bugfix: Fixed hallucinations playing their fake sounds as originating from the
+      that tile you're standing on.
+  - code_imp: Hallucinations now use the abstract_type framework instead of their
+      own snowflaked var.

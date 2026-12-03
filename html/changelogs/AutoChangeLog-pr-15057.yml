@@ -1,4 +1,0 @@
-author: mrmanlikesbt, mrman, mr. man
-delete-after: true
-changes:
-  - github: hopefully fixed changelogs not being generated for some PRs

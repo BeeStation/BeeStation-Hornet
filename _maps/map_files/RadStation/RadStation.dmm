@@ -35746,7 +35746,7 @@
 	dir = 5
 	},
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /obj/item/toy/beach_ball/holoball/dodgeball{
 	name = "dodgeball 2 of 5"
