@@ -25060,7 +25060,7 @@
 	dir = 1
 	},
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /turf/open/floor/iron/dark,
 /area/station/security/brig)
@@ -34792,7 +34792,7 @@
 	dir = 8
 	},
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/dark,
@@ -44887,7 +44887,7 @@
 	dir = 4
 	},
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /obj/machinery/camera/directional/north,
 /obj/structure/sign/poster/contraband/random{
@@ -52595,7 +52595,7 @@
 	dir = 8
 	},
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /turf/open/floor/iron/dark,
 /area/station/security/brig)

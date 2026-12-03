@@ -1519,7 +1519,7 @@
 /area/station/command/heads_quarters/captain/private)
 "aEs" = (
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /obj/effect/turf_decal/bot,
 /obj/effect/decal/cleanable/dirt,
@@ -35236,7 +35236,7 @@
 	pixel_y = -32
 	},
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron/dark/side,
@@ -46607,7 +46607,7 @@
 /area/station/cargo/miningoffice)
 "oHz" = (
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron/dark/side{
@@ -53129,7 +53129,7 @@
 /area/station/command/heads_quarters/captain/private)
 "qES" = (
 /obj/structure/closet{
-	name = "Evidence Closet"
+	name = "evidence closet"
 	},
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron/dark/side,
