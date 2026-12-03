@@ -4,6 +4,7 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 
 #define ORE_SILO_ID_TOGGLE_COOLDOWN (1 MINUTES)
 #define ORE_SILO_BAN_TOGGLE_COOLDOWN (30 SECONDS)
+#define ORE_SILO_ACCESS_DENIAL_COOLDOWN (30 SECONDS)
 #define ORE_SILO_LOG_MERGE_WINDOW (30 SECONDS)
 #define ORE_SILO_ANNOUNCE_BAN_NO_ACCESS (1<<0)
 #define ORE_SILO_ANNOUNCE_BAN_QM_TARGET (1<<1)
@@ -26,8 +27,8 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	var/log_page = 1
 	/// Bank account IDs that are banned from using the silo
 	var/list/banned_users = list()
-	/// We limit announcements so they're unable to spam them
-	var/list/ban_notice_cooldowns
+	/// Tracks users who recently triggered an access-denial announcement.
+	var/list/access_denial_cooldowns
 	/// A successful toggle locks the target account's button for all viewers.
 	var/list/ban_change_cooldowns
 	/// Do we need an ID to use the ore silo?
@@ -328,7 +329,7 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 				return TRUE
 			if(!user_has_qm_access(user) && !(obj_flags & EMAGGED))
 				to_chat(user, span_warning("You need Quartermaster access to change the ID requirement."))
-				announce_access(ORE_SILO_ANNOUNCE_RESTRICT_NO_ACCESS, "ACCESS ENFORCEMENT FAILURE: [user] attempted to change the ore silo ID requirement without Quartermaster access.")
+				announce_access_denial(user, ORE_SILO_ANNOUNCE_RESTRICT_NO_ACCESS, "ACCESS ENFORCEMENT FAILURE: [user] attempted to change the ore silo ID requirement without Quartermaster access.")
 				return TRUE
 			if(world.time < ID_toggle_cooldown_until)
 				SStgui.update_uis(src)
@@ -345,10 +346,11 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	var/change_until = ban_change_cooldowns?[account_key] || 0
 	return max(0, change_until - world.time)
 
-/obj/machinery/ore_silo/proc/announce_ban_denial(attempt_key, action, message)
-	if(world.time < (ban_notice_cooldowns?[attempt_key] || 0))
+/obj/machinery/ore_silo/proc/announce_access_denial(mob/user, action, message)
+	var/user_ref = REF(user)
+	if(world.time < (access_denial_cooldowns?[user_ref] || 0))
 		return
-	LAZYSET(ban_notice_cooldowns, attempt_key, world.time + ORE_SILO_BAN_TOGGLE_COOLDOWN)
+	LAZYSET(access_denial_cooldowns, user_ref, world.time + ORE_SILO_ACCESS_DENIAL_COOLDOWN)
 	announce_access(action, message)
 
 /obj/machinery/ore_silo/proc/toggle_user_ban(mob/user, entry_ref)
@@ -359,20 +361,19 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	if(!length(ban_keys) || target_user_data["chameleon"])
 		return TRUE
 	var/account_key = "[ban_keys[1]]"
-	var/attempt_key = "[REF(user)]/[account_key]"
 	if(ban_cooldown_remaining(account_key))
 		to_chat(user, span_warning("Wait before changing this account's ore silo access again."))
 		SStgui.update_uis(src)
 		return TRUE
 	if(!(obj_flags & EMAGGED) && (issilicon(user) || !user_has_qm_access(user)))
 		to_chat(user, span_warning("You need Quartermaster access to change silo bans."))
-		announce_ban_denial(attempt_key, ORE_SILO_ANNOUNCE_BAN_NO_ACCESS, "ACCESS ENFORCEMENT FAILURE: [user] attempted to change ore silo access bans without Quartermaster access.")
+		announce_access_denial(user, ORE_SILO_ANNOUNCE_BAN_NO_ACCESS, "ACCESS ENFORCEMENT FAILURE: [user] attempted to change ore silo access bans without Quartermaster access.")
 		return TRUE
 	var/list/target_accesses = target_user_data["accesses"]
 	var/list/silo_accesses = user_accesses(user)
 	if(!(obj_flags & EMAGGED) && target_accesses && (ACCESS_QM in target_accesses) && !(ACCESS_CAPTAIN in silo_accesses))
 		to_chat(user, span_warning("Only the Captain can ban a Quartermaster from the ore silo."))
-		announce_ban_denial(attempt_key, ORE_SILO_ANNOUNCE_BAN_QM_TARGET, "ACCESS ENFORCEMENT FAILURE: [user] attempted to ban a Quartermaster from the ore silo.")
+		announce_access_denial(user, ORE_SILO_ANNOUNCE_BAN_QM_TARGET, "ACCESS ENFORCEMENT FAILURE: [user] attempted to ban a Quartermaster from the ore silo.")
 		return TRUE
 	var/is_banned = FALSE
 	for(var/ban_key as anything in ban_keys)
@@ -599,6 +600,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/ore_silo)
 
 #undef ORE_SILO_ID_TOGGLE_COOLDOWN
 #undef ORE_SILO_BAN_TOGGLE_COOLDOWN
+#undef ORE_SILO_ACCESS_DENIAL_COOLDOWN
 #undef ORE_SILO_LOG_MERGE_WINDOW
 #undef ORE_SILO_ANNOUNCE_BAN_NO_ACCESS
 #undef ORE_SILO_ANNOUNCE_BAN_QM_TARGET
