@@ -1,7 +1,10 @@
 GLOBAL_DATUM(ore_silo_default, /obj/machinery/ore_silo)
+GLOBAL_LIST_EMPTY(ore_silo_station_candidates)
 GLOBAL_LIST_EMPTY(silo_access_logs)
 
 #define ORE_SILO_ID_TOGGLE_COOLDOWN (1 MINUTES)
+#define ORE_SILO_BAN_TOGGLE_COOLDOWN (30 SECONDS)
+#define ORE_SILO_LOG_MERGE_WINDOW (30 SECONDS)
 #define ORE_SILO_ANNOUNCE_BAN_NO_ACCESS (1<<0)
 #define ORE_SILO_ANNOUNCE_BAN_QM_TARGET (1<<1)
 #define ORE_SILO_ANNOUNCE_BAN_CONFIRMED (1<<2)
@@ -23,6 +26,10 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	var/log_page = 1
 	/// Bank account IDs that are banned from using the silo
 	var/list/banned_users = list()
+	/// Limit repeated denial announcements for the same operator and account.
+	var/list/ban_notice_cooldowns
+	/// A successful toggle locks the target account's button for all viewers.
+	var/list/ban_change_cooldowns
 	/// Do we need an ID to use the ore silo?
 	var/ID_required = FALSE
 	/// The earliest you can toggle between modes
@@ -53,25 +60,20 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 		/datum/material/plastic,
 		)
 	AddComponent(/datum/component/material_container, materials_list, INFINITY, MATCONTAINER_NO_INSERT, /obj/item/stack)
-	access_radio = new(src)
-	access_radio.subspace_transmission = TRUE
-	access_radio.canhear_range = 0
-	access_radio.set_listening(FALSE)
-	access_radio.keyslot = new
-	access_radio.keyslot.channels[RADIO_CHANNEL_COMMON] = TRUE
-	access_radio.keyslot.channels[RADIO_CHANNEL_COMMAND] = TRUE
-	access_radio.keyslot.channels[RADIO_CHANNEL_SECURITY] = TRUE
-	access_radio.keyslot.channels[RADIO_CHANNEL_SUPPLY] = TRUE
-	access_radio.recalculateChannels()
-	configure_default_announcements_policy()
-
-	if (!GLOB.ore_silo_default && mapload && is_station_level(z))
-		GLOB.ore_silo_default = src
-		ID_required = TRUE
+	if(is_station_level(z))
+		GLOB.ore_silo_station_candidates += src
+		if(!GLOB.ore_silo_default)
+			claim_default_silo(mapload)
 
 /obj/machinery/ore_silo/Destroy()
+	GLOB.ore_silo_station_candidates -= src
 	if (GLOB.ore_silo_default == src)
 		GLOB.ore_silo_default = null
+		for(var/obj/machinery/ore_silo/candidate as anything in GLOB.ore_silo_station_candidates)
+			if(QDELETED(candidate) || !is_station_level(candidate.z))
+				continue
+			if(candidate.claim_default_silo())
+				break
 
 	for(var/C in connected)
 		var/datum/component/remote_materials/mats = C
@@ -84,6 +86,31 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	QDEL_NULL(access_radio)
 
 	return ..()
+
+/obj/machinery/ore_silo/proc/claim_default_silo(mapload = FALSE)
+	if(GLOB.ore_silo_default && GLOB.ore_silo_default != src)
+		return FALSE
+	GLOB.ore_silo_default = src
+	// The map-placed station silo starts restricted. A replacement becomes authoritative but leaves
+	// its ID requirement off until a QM enables it.
+	if(mapload)
+		ID_required = TRUE
+	setup_access_radio()
+	return TRUE
+
+/obj/machinery/ore_silo/proc/setup_access_radio()
+	if(access_radio)
+		return
+	access_radio = new(src)
+	access_radio.subspace_transmission = TRUE
+	access_radio.canhear_range = 0
+	access_radio.set_listening(FALSE)
+	access_radio.keyslot = new
+	access_radio.keyslot.channels[RADIO_CHANNEL_COMMAND] = TRUE
+	access_radio.keyslot.channels[RADIO_CHANNEL_SECURITY] = TRUE
+	access_radio.keyslot.channels[RADIO_CHANNEL_SUPPLY] = TRUE
+	access_radio.recalculateChannels()
+	configure_default_announcements_policy()
 
 /obj/machinery/ore_silo/emp_act(severity)
 	. = ..()
@@ -138,10 +165,43 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	if(!powered())
 		return ..()
 
+	if(istype(W, /obj/item/storage/bag/sheetsnatcher))
+		return deposit_sheet_snatcher(W, user)
+
 	if(istype(W, /obj/item/stack))
 		return remote_attackby(src, user, W)
 
 	return ..()
+
+/obj/machinery/ore_silo/proc/deposit_sheet_snatcher(obj/item/storage/bag/sheetsnatcher/snatcher, mob/living/user)
+	if(!can_user_access(user))
+		return TRUE
+	if(user.combat_mode)
+		return TRUE
+
+	var/datum/component/material_container/materials = GetComponent(/datum/component/material_container)
+	var/total_sheets = 0
+	var/list/sheets_to_insert = snatcher.contents.Copy()
+	for(var/obj/item/stack/sheet/sheet as anything in sheets_to_insert)
+		if(QDELETED(sheet) || sheet.loc != snatcher || sheet.amount <= 0)
+			continue
+		if((sheet.flags_1 & HOLOGRAM_1) || (sheet.item_flags & (ABSTRACT | NO_MAT_REDEMPTION)))
+			continue
+		var/stack_amount = sheet.amount
+		var/list/item_materials = sheet.get_material_composition(NONE) & materials.materials
+		if(!length(item_materials) || !materials.insert_item(sheet, breakdown_flags = NONE))
+			continue
+		for(var/datum/material/material as anything in item_materials)
+			item_materials[material] /= stack_amount
+		silo_log(src, "deposited", stack_amount, "sheets", item_materials, user)
+		total_sheets += stack_amount
+		qdel(sheet)
+
+	if(!total_sheets)
+		to_chat(user, span_warning("[snatcher] contains no acceptable sheets."))
+		return TRUE
+	to_chat(user, span_notice("You deposit [total_sheets] sheets from [snatcher] into [src]."))
+	return TRUE
 
 /obj/machinery/ore_silo/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
@@ -167,6 +227,8 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 		var/hold_key = "[get_area(parent)]/[remote.category]"
 		data["machines"] += list(list(
 			"name" = parent.name,
+			"icon" = parent.icon,
+			"icon_state" = parent.icon_state,
 			"on_hold" = !!holds[hold_key],
 			"location" = get_area_name(parent, TRUE),
 		))
@@ -184,6 +246,9 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 			if(ban_key in banned_users)
 				is_banned = TRUE
 				break
+		var/ban_cooldown = 0
+		if(length(ban_keys))
+			ban_cooldown = ban_cooldown_remaining("[ban_keys[1]]")
 		data["logs"] += list(list(
 			"ref" = REF(entry),
 			"raw_materials" = length(material_lines) ? material_lines.Join(", ") : "No material details",
@@ -196,13 +261,14 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 			"user_data" = list(
 				"name" = entry.user_data?["name"] ? entry.user_data["name"] : "ID unreadable",
 				"assignment" = entry.user_data?["job"] && entry.user_data["job"] != "ID unreadable" && entry.user_data["job"] != "ID_READ_FAILURE" ? entry.user_data["job"] : "",
-				"can_ban" = !!(length(ban_keys) && !entry.user_data?["chameleon"] && (user_has_qm_access(user) || (obj_flags & EMAGGED))),
+				"can_be_banned" = !!(src == GLOB.ore_silo_default && length(ban_keys) && !entry.user_data?["chameleon"]),
 				"banned" = is_banned,
+				"ban_cooldown" = ban_cooldown,
 			),
 		))
+	data["station_silo"] = (src == GLOB.ore_silo_default)
 	data["ID_required"] = ID_required
 	data["ID_toggle_cooldown"] = max(0, ID_toggle_cooldown_until - world.time)
-	data["can_edit_access"] = !!(user_has_qm_access(user) || (obj_flags & EMAGGED))
 	return data
 
 /obj/machinery/ore_silo/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -210,6 +276,8 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	if(.)
 		return
 	var/mob/user = ui ? ui.user : usr
+	if(isobserver(user))
+		return TRUE
 	switch(action)
 		if("remove")
 			var/index = text2num(params["id"])
@@ -250,8 +318,12 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 			SStgui.update_uis(src)
 			return TRUE
 		if("toggle_ban")
+			if(src != GLOB.ore_silo_default)
+				return TRUE
 			return toggle_user_ban(user, params["entry"])
 		if("toggle_restrict")
+			if(src != GLOB.ore_silo_default)
+				return TRUE
 			if(!user_has_qm_access(user) && !(obj_flags & EMAGGED))
 				to_chat(user, span_warning("You need Quartermaster access to change the ID requirement."))
 				announce_access(ORE_SILO_ANNOUNCE_RESTRICT_NO_ACCESS, "ACCESS ENFORCEMENT FAILURE: [user] attempted to change the ore silo ID requirement without Quartermaster access.")
@@ -267,22 +339,38 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 			return TRUE
 	return FALSE
 
+/obj/machinery/ore_silo/proc/ban_cooldown_remaining(account_key)
+	var/change_until = ban_change_cooldowns?[account_key] || 0
+	return max(0, change_until - world.time)
+
+/obj/machinery/ore_silo/proc/announce_ban_denial(attempt_key, action, message)
+	if(world.time < (ban_notice_cooldowns?[attempt_key] || 0))
+		return
+	LAZYSET(ban_notice_cooldowns, attempt_key, world.time + ORE_SILO_BAN_TOGGLE_COOLDOWN)
+	announce_access(action, message)
+
 /obj/machinery/ore_silo/proc/toggle_user_ban(mob/user, entry_ref)
-	if(!(obj_flags & EMAGGED) && (issilicon(user) || !user_has_qm_access(user)))
-		to_chat(user, span_warning("You need Quartermaster access to change silo bans."))
-		announce_access(ORE_SILO_ANNOUNCE_BAN_NO_ACCESS, "ACCESS ENFORCEMENT FAILURE: [user] attempted to change ore silo access bans without Quartermaster access.")
-		return TRUE
 	var/list/datum/ore_silo_log/logs = GLOB.silo_access_logs[REF(src)]
 	var/datum/ore_silo_log/target_entry = locate(entry_ref) in logs
 	var/list/target_user_data = target_entry?.user_data
 	var/list/ban_keys = silo_user_ban_keys(target_user_data)
 	if(!length(ban_keys) || target_user_data["chameleon"])
 		return TRUE
+	var/account_key = "[ban_keys[1]]"
+	var/attempt_key = "[REF(user)]/[account_key]"
+	if(ban_cooldown_remaining(account_key))
+		to_chat(user, span_warning("Wait before changing this account's ore silo access again."))
+		SStgui.update_uis(src)
+		return TRUE
+	if(!(obj_flags & EMAGGED) && (issilicon(user) || !user_has_qm_access(user)))
+		to_chat(user, span_warning("You need Quartermaster access to change silo bans."))
+		announce_ban_denial(attempt_key, ORE_SILO_ANNOUNCE_BAN_NO_ACCESS, "ACCESS ENFORCEMENT FAILURE: [user] attempted to change ore silo access bans without Quartermaster access.")
+		return TRUE
 	var/list/target_accesses = target_user_data["accesses"]
 	var/list/silo_accesses = user_accesses(user)
 	if(!(obj_flags & EMAGGED) && target_accesses && (ACCESS_QM in target_accesses) && !(ACCESS_CAPTAIN in silo_accesses))
 		to_chat(user, span_warning("Only the Captain can ban a Quartermaster from the ore silo."))
-		announce_access(ORE_SILO_ANNOUNCE_BAN_QM_TARGET, "ACCESS ENFORCEMENT FAILURE: [user] attempted to ban a Quartermaster from the ore silo.")
+		announce_ban_denial(attempt_key, ORE_SILO_ANNOUNCE_BAN_QM_TARGET, "ACCESS ENFORCEMENT FAILURE: [user] attempted to ban a Quartermaster from the ore silo.")
 		return TRUE
 	var/is_banned = FALSE
 	for(var/ban_key as anything in ban_keys)
@@ -297,6 +385,7 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 		for(var/ban_key as anything in ban_keys)
 			banned_users |= ban_key
 		announce_access(ORE_SILO_ANNOUNCE_BAN_CONFIRMED, "[user] banned [target_user_data["name"]] from the ore silo.")
+	LAZYSET(ban_change_cooldowns, account_key, world.time + ORE_SILO_BAN_TOGGLE_COOLDOWN)
 	SStgui.update_uis(src)
 	return TRUE
 
@@ -309,7 +398,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/ore_silo)
 	return NONE
 
 /obj/machinery/ore_silo/proc/can_user_access(mob/user)
-	if(!ID_required || (obj_flags & EMAGGED) || issilicon(user))
+	if(src != GLOB.ore_silo_default || !ID_required || (obj_flags & EMAGGED) || issilicon(user))
 		return TRUE
 	var/mob/living/carbon/human/human_user = ishuman(user) ? user : null
 	var/obj/item/card/id/id_card = human_user?.get_idcard(hand_first = FALSE)
@@ -369,6 +458,8 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/ore_silo)
 
 /obj/machinery/ore_silo/proc/silo_user_data(mob/user)
 	var/list/data = list("name" = "ID unreadable", "job" = "")
+	if(user)
+		data["actor_ref"] = WEAKREF(user)
 	if(issilicon(user))
 		data["name"] = user.name
 		data["job"] = "Silicon"
@@ -403,8 +494,20 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/ore_silo)
 	var/list/datum/ore_silo_log/logs = GLOB.silo_access_logs[REF(src)]
 	if(!LAZYLEN(logs))
 		GLOB.silo_access_logs[REF(src)] = logs = list(entry)
-	else if(!logs[1].merge(entry))
-		logs.Insert(1, entry)
+	else
+		var/datum/ore_silo_log/matched_entry
+		for(var/datum/ore_silo_log/existing_entry as anything in logs)
+			if(world.time - existing_entry.last_action_time > ORE_SILO_LOG_MERGE_WINDOW)
+				break
+			if(existing_entry.merge(entry))
+				matched_entry = existing_entry
+				break
+		if(matched_entry)
+			logs -= matched_entry
+			logs.Insert(1, matched_entry)
+			qdel(entry)
+		else
+			logs.Insert(1, entry)
 
 	SStgui.update_uis(src)
 	z_flick("silo_active", src)
@@ -437,6 +540,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/ore_silo)
 	var/action
 	var/noun
 	var/amount
+	var/last_action_time
 	var/list/materials
 	var/list/user_data
 
@@ -446,6 +550,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/ore_silo)
 	area_name = get_area_name(M, TRUE)
 	action = _action
 	amount = _amount
+	last_action_time = world.time
 	noun = _noun
 	materials = mats.Copy()
 	user_data = _user_data
@@ -456,14 +561,18 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/ore_silo)
 /datum/ore_silo_log/proc/merge(datum/ore_silo_log/other)
 	if (other == src || action != other.action || noun != other.noun)
 		return FALSE
+	if (world.time - last_action_time > ORE_SILO_LOG_MERGE_WINDOW)
+		return FALSE
 	if (machine_name != other.machine_name || area_name != other.area_name)
 		return FALSE
-	if(isnull(user_data?["account_id"]) || isnull(other.user_data?["account_id"]))
-		return FALSE
+	if(isnull(user_data?["account_id"]))
+		if(!user_data?["actor_ref"] || user_data["actor_ref"] != other.user_data?["actor_ref"])
+			return FALSE
 	if(user_data?["account_id"] != other.user_data?["account_id"] || user_data?["name"] != other.user_data?["name"])
 		return FALSE
 
 	timestamp = other.timestamp
+	last_action_time = world.time
 	amount += other.amount
 	for(var/each in other.materials)
 		materials[each] += other.materials[each]
@@ -487,6 +596,8 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/ore_silo)
 	formatted = msg.Join()
 
 #undef ORE_SILO_ID_TOGGLE_COOLDOWN
+#undef ORE_SILO_BAN_TOGGLE_COOLDOWN
+#undef ORE_SILO_LOG_MERGE_WINDOW
 #undef ORE_SILO_ANNOUNCE_BAN_NO_ACCESS
 #undef ORE_SILO_ANNOUNCE_BAN_QM_TARGET
 #undef ORE_SILO_ANNOUNCE_BAN_CONFIRMED

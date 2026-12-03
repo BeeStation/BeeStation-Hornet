@@ -2,20 +2,7 @@
   height: 100%;
 }
 
-.OreSilo__Machine,
 .OreSilo__Log {
   padding: 0.5em;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.OreSilo__LogSummary {
-  cursor: pointer;
-  user-select: none;
-}
-
-.OreSilo__LogUser {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  padding: 0 0.5em;
 }

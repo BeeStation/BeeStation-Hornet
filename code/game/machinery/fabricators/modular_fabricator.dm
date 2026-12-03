@@ -69,7 +69,7 @@
 	// Queue items
 
 	/// An associative list of the designs in the queue
-	/// design_queue[design_id] = list("amount" = int, "repeating" = bool, "build_mat" = something)
+	/// design_queue[design_id] = list("amount" = int, "repeating" = bool, "build_mat" = something, "user_data" = list)
 	var/list/design_queue = list()
 	/// If TRUE, once a design is processed, it will be stuck right back onto the queue again
 	var/queue_repeating = FALSE
@@ -556,6 +556,15 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 			begin_process()
 			return TRUE
 
+/obj/machinery/modular_fabricator/proc/queue_users_match(list/first_user_data, list/second_user_data)
+	if(!first_user_data || !second_user_data)
+		return !first_user_data && !second_user_data
+	if(first_user_data["multiple_users"] || second_user_data["multiple_users"])
+		return first_user_data["multiple_users"] && second_user_data["multiple_users"]
+	if(first_user_data["account_id"] || second_user_data["account_id"])
+		return first_user_data["account_id"] == second_user_data["account_id"] && first_user_data["name"] == second_user_data["name"]
+	return first_user_data["actor_ref"] && first_user_data["actor_ref"] == second_user_data["actor_ref"]
+
 /**
  * Adds a design to the designs queue.
  *
@@ -564,10 +573,21 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
  * * amount - The amount of the design to fabricate
  * * used_material - The material that the design will be made of
  */
-/obj/machinery/modular_fabricator/proc/add_to_queue(design_id, amount, datum/material/used_material)
+/obj/machinery/modular_fabricator/proc/add_to_queue(design_id, amount, datum/material/used_material, list/user_data_override)
+	var/list/user_data = user_data_override
+	if(amount > 0)
+		var/datum/component/remote_materials/remote = GetComponent(/datum/component/remote_materials)
+		if(!user_data && remote?.silo && usr)
+			user_data = remote.silo.silo_user_data(usr)
+
 	if(design_queue["[design_id]"])
-		design_queue["[design_id]"]["amount"] += amount
-		if(design_queue["[design_id]"]["amount"] <= 0)
+		var/list/queued_data = design_queue["[design_id]"]
+		queued_data["amount"] += amount
+		if(amount > 0 && !queued_data["user_data"])
+			queued_data["user_data"] = user_data
+		else if(amount > 0 && !queue_users_match(queued_data["user_data"], user_data))
+			queued_data["user_data"] = list("name" = "Multiple users", "job" = "", "multiple_users" = TRUE)
+		if(queued_data["amount"] <= 0)
 			design_queue -= "[design_id]"
 		return
 	if(amount <= 0)
@@ -597,16 +617,13 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 				if(!used_material)
 					return //Didn't pick any material, so you can't build shit either.
 
-	var/datum/component/remote_materials/remote = GetComponent(/datum/component/remote_materials)
-	var/list/user_data
-	if(remote?.silo)
-		user_data = remote.silo.silo_user_data(usr)
-	design_queue["[design_id]"] = list(
+	var/list/queue_data = list(
 		"amount" = amount,
 		"repeating" = FALSE, // by default we aren't repeating
 		"build_mat" = used_material,
 		"user_data" = user_data,
 	)
+	design_queue["[design_id]"] = queue_data
 
 /obj/machinery/modular_fabricator/proc/get_release_turf()
 	var/turf/release_turf
@@ -720,6 +737,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 	//===Repeating mode===
 	//Remove from queue
 	var/list/queue_data = design_queue[requested_design_id]
+	var/list/build_user_data = queue_data["user_data"]
 	design_queue[requested_design_id]["amount"] -= items_to_build
 	var/removed = FALSE
 	if(design_queue[requested_design_id]["amount"] <= 0)
@@ -730,13 +748,13 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 	if(queue_repeating || queue_data["repeating"])
 		stored_item_amount ++
 		if(removed)
-			add_to_queue(requested_design_id, stored_item_amount, queue_data["build_mat"])
+			add_to_queue(requested_design_id, stored_item_amount, queue_data["build_mat"], build_user_data)
 			stored_item_amount = 0
 
 	// Create item & restart
 	process_completion_world_tick = world.time + time
 	total_build_time = time
-	addtimer(CALLBACK(src, PROC_REF(make_item), power, materials_used, custom_materials, items_to_build, coeff, is_stack, requested_design_id, queue_data), time)
+	addtimer(CALLBACK(src, PROC_REF(make_item), power, materials_used, custom_materials, items_to_build, coeff, is_stack, requested_design_id, queue_data, build_user_data), time)
 	addtimer(CALLBACK(src, PROC_REF(restart_process)), time + 0.5 SECONDS)
 
 /obj/machinery/modular_fabricator/proc/restart_process()
@@ -747,7 +765,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 		return
 	begin_process()
 
-/obj/machinery/modular_fabricator/proc/make_item(power, list/materials_used, list/picked_materials, items_to_build, coeff, is_stack, requested_design_id, queue_data)
+/obj/machinery/modular_fabricator/proc/make_item(power, list/materials_used, list/picked_materials, items_to_build, coeff, is_stack, requested_design_id, list/queue_data, list/build_user_data)
 	if(QDELETED(src))
 		return
 
@@ -758,7 +776,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 		set_default_sprite()
 		print_sound.stop()
 		// requeue the item
-		add_to_queue(requested_design_id, stored_item_amount + 1, queue_data["build_mat"])
+		add_to_queue(requested_design_id, stored_item_amount + 1, queue_data["build_mat"], build_user_data)
 		stored_item_amount = 0
 		return
 
@@ -771,14 +789,17 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 		set_default_sprite()
 		print_sound.stop()
 		// requeue the item
-		add_to_queue(requested_design_id, stored_item_amount + 1, queue_data["build_mat"])
+		add_to_queue(requested_design_id, stored_item_amount + 1, queue_data["build_mat"], build_user_data)
 		stored_item_amount = 0
 		return
 
 	// Consume power & materials
 	use_power(power)
 	materials.use_materials(materials_used)
-	remote?.silo_log(src, "built", -items_to_build, "[being_built.name]", materials_used, null, queue_data["user_data"])
+	var/list/materials_per_item = materials_used.Copy()
+	for(var/datum/material/material as anything in materials_per_item)
+		materials_per_item[material] /= items_to_build
+	remote?.silo_log(src, "built", -items_to_build, "[being_built.name]", materials_per_item, null, build_user_data)
 
 	// Actually make the item
 	var/turf/release_turf = get_release_turf()

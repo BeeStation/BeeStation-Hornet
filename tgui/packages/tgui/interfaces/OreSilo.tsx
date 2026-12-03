@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { capitalize } from '../../common/string';
+import { useFuzzySearch } from '../fuzzysearch';
+import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -11,14 +14,15 @@ import {
   Tabs,
   Tooltip,
 } from '../components';
-import { VirtualList } from 'tgui-core/components';
-import { useBackend } from '../backend';
+import { DmIcon, VirtualList } from 'tgui-core/components';
 import { Window } from '../layouts';
 import { MaterialAccessBar } from './Fabrication/MaterialAccessBar';
 import type { Material } from './Fabrication/Types';
 
 type Machine = {
   name: string;
+  icon: string;
+  icon_state: string;
   on_hold: boolean;
   location: string;
 };
@@ -26,8 +30,9 @@ type Machine = {
 type LogUser = {
   name: string;
   assignment: string;
-  can_ban: boolean;
+  can_be_banned: boolean;
   banned: boolean;
+  ban_cooldown: number;
 };
 
 type Log = {
@@ -46,17 +51,17 @@ type Data = {
   materials: Material[];
   machines: Machine[];
   logs: Log[];
+  station_silo: boolean;
   ID_required: boolean;
   ID_toggle_cooldown: number;
-  can_edit_access: boolean;
 };
 
 enum Tab {
-  Connections,
+  Machines,
   Logs,
 }
 
-const actionColors: Record<string, string> = {
+const actionToColor: Record<string, string> = {
   deposited: 'good',
   collected: 'good',
   ejected: 'bad',
@@ -72,41 +77,46 @@ const hasReadableAssignment = (assignment: string) =>
 
 export const OreSilo = () => {
   const { act, data } = useBackend<Data>();
-  const [tab, setTab] = useState<Tab>(Tab.Logs);
+  const { machines = [], logs = [] } = data;
+  const [currentTab, setCurrentTab] = useState<Tab>(Tab.Logs);
 
   return (
-    <Window title="Ore Silo" width={680} height={640}>
+    <Window title="Ore Silo" width={620} height={600}>
       <Window.Content className="OreSilo">
         <Stack vertical fill>
           <Stack.Item>
             <Tabs fluid>
               <Tabs.Tab
                 icon="plug"
-                selected={tab === Tab.Connections}
-                onClick={() => setTab(Tab.Connections)}
+                selected={currentTab === Tab.Machines}
+                onClick={() => setCurrentTab(Tab.Machines)}
               >
                 Connections
               </Tabs.Tab>
               <Tabs.Tab
                 icon="book-bookmark"
-                selected={tab === Tab.Logs}
-                onClick={() => setTab(Tab.Logs)}
+                selected={currentTab === Tab.Logs}
+                onClick={() => setCurrentTab(Tab.Logs)}
               >
                 Logs
               </Tabs.Tab>
             </Tabs>
           </Stack.Item>
           <Stack.Item grow>
-            {tab === Tab.Connections ? (
-              <MachineList machines={data.machines} />
+            {currentTab === Tab.Machines ? (
+              <MachineList
+                machines={machines}
+                onPause={(index) => act('hold', { id: index })}
+                onRemove={(index) => act('remove', { id: index })}
+              />
             ) : (
-              <LogsList logs={data.logs} canEditAccess={data.can_edit_access} />
+              <LogsList logs={logs} />
             )}
           </Stack.Item>
           <Stack.Item>
-            <Section title="Stored Materials">
+            <Section fill>
               <MaterialAccessBar
-                availableMaterials={data.materials}
+                availableMaterials={data.materials || []}
                 onEjectRequested={(material, amount) =>
                   act('eject', { ref: material.ref, amount })
                 }
@@ -119,69 +129,120 @@ export const OreSilo = () => {
   );
 };
 
-const MachineList = (props: { machines: Machine[] }) => {
-  const { machines } = props;
-  const { act } = useBackend<Data>();
-  if (!machines.length) {
-    return <NoticeBox>No machines connected.</NoticeBox>;
-  }
+type MachineListProps = {
+  machines: Machine[];
+  onPause: (index: number) => void;
+  onRemove: (index: number) => void;
+};
 
-  return (
-    <Section title="Connected Machines" fill scrollable>
+const MachineList = (props: MachineListProps) => {
+  const { machines, onPause, onRemove } = props;
+  return machines.length > 0 ? (
+    <Section fill scrollable>
       {machines.map((machine, index) => (
-        <Box className="OreSilo__Machine" key={`${machine.name}-${index}`}>
-          <Stack align="center">
-            <Stack.Item grow>
-              <Box bold>{machine.name}</Box>
-              <Box color="label">{machine.location}</Box>
-            </Stack.Item>
-            <Stack.Item>
-              <Tooltip content={machine.on_hold ? 'Resume material access' : 'Hold material access'}>
-                <Button
-                  icon={machine.on_hold ? 'circle-play' : 'circle-pause'}
-                  color={machine.on_hold ? 'good' : 'average'}
-                  onClick={() => act('hold', { id: index + 1 })}
-                />
-              </Tooltip>
-            </Stack.Item>
-            <Stack.Item>
-              <Tooltip content="Disconnect this machine">
-                <Button
-                  icon="trash-can"
-                  color="bad"
-                  onClick={() => act('remove', { id: index + 1 })}
-                />
-              </Tooltip>
-            </Stack.Item>
-          </Stack>
-        </Box>
+        <MachineDisplay
+          key={`${machine.name}-${index}`}
+          machine={machine}
+          onPause={() => onPause(index + 1)}
+          onRemove={() => onRemove(index + 1)}
+        />
       ))}
     </Section>
+  ) : (
+    <NoticeBox>No machines connected!</NoticeBox>
   );
 };
 
-const LogsList = (props: { logs: Log[]; canEditAccess: boolean }) => {
+type MachineDisplayProps = {
+  machine: Machine;
+  onPause: () => void;
+  onRemove: () => void;
+};
+
+const MachineDisplay = (props: MachineDisplayProps) => {
+  const { machine, onPause, onRemove } = props;
+  const locationStart = machine.name.indexOf('(');
+  const rawMachineName =
+    locationStart >= 0 ? machine.name.substring(0, locationStart) : machine.name;
+  const machineName = `${rawMachineName.trimEnd()} (${machine.location})`;
+
+  return (
+    <Box className="FabricatorRecipe">
+      <Box
+        className={
+          machine.on_hold
+            ? 'FabricatorRecipe__Title FabricatorRecipe__Title--disabled'
+            : 'FabricatorRecipe__Title'
+        }
+      >
+        <Box className="FabricatorRecipe__Icon">
+          <DmIcon
+            width="32px"
+            height="32px"
+            icon={machine.icon}
+            icon_state={machine.icon_state}
+          />
+        </Box>
+        <Box className="FabricatorRecipe__Label">{machineName}</Box>
+      </Box>
+      <Tooltip
+        content={
+          machine.on_hold
+            ? `Resume ${machine.name} usage.`
+            : `Put ${machine.name} on hold.`
+        }
+      >
+        <Box
+          className="FabricatorRecipe__Button FabricatorRecipe__Button--icon"
+          onClick={onPause}
+        >
+          <Icon
+            name={machine.on_hold ? 'circle-play' : 'circle-pause'}
+            color={machine.on_hold ? 'good' : 'average'}
+          />
+        </Box>
+      </Tooltip>
+      <Tooltip content={`Disconnect ${machine.name}.`}>
+        <Box
+          className="FabricatorRecipe__Button FabricatorRecipe__Button--icon"
+          onClick={onRemove}
+        >
+          <Icon name="trash-can" color="bad" />
+        </Box>
+      </Tooltip>
+    </Box>
+  );
+};
+
+type LogsListProps = {
+  logs: Log[];
+};
+
+const LogsList = (props: LogsListProps) => {
   const { act, data } = useBackend<Data>();
-  const { logs, canEditAccess } = props;
+  const { logs } = props;
   const toggleLockSeconds = Math.ceil(data.ID_toggle_cooldown / 10);
-  const [query, setQuery] = useState('');
-  const search = query.trim().toLowerCase();
-  const filteredLogs = search
-    ? logs.filter((log) =>
-        [
-          log.action,
-          log.user_data.name,
-          log.user_data.assignment,
-          log.raw_materials,
-          log.machine_name,
-          log.area_name,
-          log.noun,
-        ]
-          .join(' ')
-          .toLowerCase()
-          .includes(search),
-      )
-    : logs;
+  const searchableLogs = logs.map((log, index) => ({
+    id: index,
+    log,
+    searchString: [
+      log.action,
+      log.user_data.name,
+      log.user_data.assignment,
+      log.raw_materials,
+      log.machine_name,
+      log.area_name,
+      log.noun,
+    ]
+      .join(' ')
+      .toLowerCase(),
+  }));
+  const { query, setQuery, results } = useFuzzySearch({
+    searchArray: searchableLogs,
+    matchStrategy: 'smart',
+    getSearchString: (item) => item.searchString,
+  });
+  const filteredLogs = query ? results.map((result) => result.log) : logs;
 
   return (
     <Stack vertical fill>
@@ -189,7 +250,7 @@ const LogsList = (props: { logs: Log[]; canEditAccess: boolean }) => {
         <Section
           title="Action Logs"
           buttons={
-            !!canEditAccess && (
+            data.station_silo ? (
               <Button
                 icon="id-card"
                 color={data.ID_required ? 'bad' : 'good'}
@@ -202,27 +263,32 @@ const LogsList = (props: { logs: Log[]; canEditAccess: boolean }) => {
                     ? 'Disable ID Requirement'
                     : 'Enable ID Requirement'}
               </Button>
-            )
+            ) : undefined
           }
         >
           <Stack>
             <Stack.Item grow>
               <Input
                 fluid
-                placeholder="Search names, locations, machines, or materials..."
+                autoFocus
+                placeholder="Search for names, locations and resources..."
                 value={query}
                 onChange={(_, value) => setQuery(value)}
               />
             </Stack.Item>
             <Stack.Item>
-              <Button icon="close" onClick={() => setQuery('')} disabled={!query} />
+              <Button
+                icon="close"
+                onClick={() => setQuery('')}
+                disabled={!query}
+              />
             </Stack.Item>
           </Stack>
         </Section>
       </Stack.Item>
       <Stack.Item grow>
         <Section fill scrollable={filteredLogs.length > 0}>
-          {filteredLogs.length ? (
+          {filteredLogs.length > 0 ? (
             <VirtualList>
               {filteredLogs.map((log) => (
                 <LogEntry key={log.ref} log={log} />
@@ -230,7 +296,7 @@ const LogsList = (props: { logs: Log[]; canEditAccess: boolean }) => {
             </VirtualList>
           ) : (
             <NoticeBox textAlign="center">
-              {search ? 'No logs match that search.' : 'No silo activity recorded yet.'}
+              {query ? 'No logs seem to match your request.' : 'Nothing here...'}
             </NoticeBox>
           )}
         </Section>
@@ -239,85 +305,98 @@ const LogsList = (props: { logs: Log[]; canEditAccess: boolean }) => {
   );
 };
 
-const LogEntry = (props: { log: Log }) => {
+type LogEntryProps = {
+  log: Log;
+};
+
+const LogEntry = (props: LogEntryProps) => {
   const { log } = props;
   const { act } = useBackend<Data>();
   const [expanded, setExpanded] = useState(false);
-  const color = actionColors[log.action.toLowerCase()] || 'label';
-  const showSummaryAmount = !['deposited', 'ejected'].includes(
-    log.action.toLowerCase(),
-  );
+  const banCooldownSeconds = Math.ceil((log.user_data.ban_cooldown || 0) / 10);
+  const actionColor = actionToColor[log.action.toLowerCase()] || 'label';
 
   return (
     <Box className="OreSilo__Log">
-      <Box className="OreSilo__LogSummary" onClick={() => setExpanded(!expanded)}>
-        <Stack align="center">
+      <Box onClick={() => setExpanded(!expanded)}>
+        <Stack align="center" style={{ padding: '0.5em', cursor: 'pointer' }}>
           <Stack.Item>
-            <Icon name={expanded ? 'chevron-down' : 'chevron-right'} />
+            <Button
+              disabled
+              icon={expanded ? 'arrow-down' : 'arrow-right'}
+              color="disabled"
+            />
           </Stack.Item>
           <Stack.Item>
-            <Box
-              className={`Button Button--color--${color}`}
-              width="7em"
-              textAlign="center"
-            >
+            <Button color={actionColor} width="8em" textAlign="center">
               {log.action.toUpperCase()}
-            </Box>
+            </Button>
+          </Stack.Item>
+          <Stack.Item>
+            <Icon name="arrow-right" ml={1} mr={1} />
           </Stack.Item>
           <Stack.Item grow>
-            {showSummaryAmount && `${Math.abs(log.amount)} ${log.noun}`}
+            {`${Math.abs(log.amount)} ${log.noun}`}
           </Stack.Item>
           <Stack.Item>
-            <Box className="OreSilo__LogUser" color="label">
-              <Icon name="user" />
+            <Button icon="user" color="transparent">
               {hasReadableAssignment(log.user_data.assignment)
                 ? `${log.user_data.name} (${log.user_data.assignment})`
                 : log.user_data.name}
-            </Box>
+            </Button>
           </Stack.Item>
         </Stack>
       </Box>
       {expanded && (
-        <Table>
-          <Table.Row className="candystripe">
-            <Table.Cell width="25%">Time</Table.Cell>
-            <Table.Cell>{log.time}</Table.Cell>
-          </Table.Row>
-          <Table.Row className="candystripe">
-            <Table.Cell>Machine</Table.Cell>
-            <Table.Cell>{log.machine_name}</Table.Cell>
-          </Table.Row>
-          <Table.Row className="candystripe">
-            <Table.Cell>Location</Table.Cell>
-            <Table.Cell>{log.area_name}</Table.Cell>
-          </Table.Row>
-          <Table.Row className="candystripe">
-            <Table.Cell>Materials</Table.Cell>
-            <Table.Cell>{log.raw_materials}</Table.Cell>
-          </Table.Row>
-          <Table.Row className="candystripe">
-            <Table.Cell>User</Table.Cell>
-            <Table.Cell>
-              <Stack align="center">
-                <Stack.Item grow>
-                  {hasReadableAssignment(log.user_data.assignment)
-                    ? `${log.user_data.name} (${log.user_data.assignment})`
-                    : log.user_data.name}
-                </Stack.Item>
-                {!!log.user_data.can_ban && (
-                  <Stack.Item>
-                    <Button
-                      color={log.user_data.banned ? 'bad' : 'good'}
-                      onClick={() => act('toggle_ban', { entry: log.ref })}
-                    >
-                      {log.user_data.banned ? 'Unban access' : 'Ban access'}
-                    </Button>
+        <Box mt={0.5}>
+          <Table>
+            <Table.Row className="candystripe" lineHeight="26px">
+              <Table.Cell pl={1}>Time</Table.Cell>
+              <Table.Cell>{log.time}</Table.Cell>
+            </Table.Row>
+            <Table.Row className="candystripe" lineHeight="26px">
+              <Table.Cell pl={1}>Machine</Table.Cell>
+              <Table.Cell>{capitalize(log.machine_name)}</Table.Cell>
+            </Table.Row>
+            <Table.Row className="candystripe" lineHeight="26px">
+              <Table.Cell pl={1}>Location</Table.Cell>
+              <Table.Cell>{log.area_name}</Table.Cell>
+            </Table.Row>
+            <Table.Row className="candystripe" lineHeight="26px">
+              <Table.Cell pl={1}>Materials</Table.Cell>
+              <Table.Cell color={log.amount > 0 ? 'good' : 'bad'}>
+                {log.raw_materials}
+              </Table.Cell>
+            </Table.Row>
+            <Table.Row className="candystripe" lineHeight="26px">
+              <Table.Cell pl={1}>User</Table.Cell>
+              <Table.Cell>
+                <Stack align="center">
+                  <Stack.Item grow>
+                    {hasReadableAssignment(log.user_data.assignment)
+                      ? `${log.user_data.name}, ${log.user_data.assignment}`
+                      : log.user_data.name}
                   </Stack.Item>
-                )}
-              </Stack>
-            </Table.Cell>
-          </Table.Row>
-        </Table>
+                  {!!log.user_data.can_be_banned && (
+                    <Stack.Item>
+                      <Button
+                        color={log.user_data.banned ? 'bad' : 'good'}
+                        disabled={banCooldownSeconds > 0}
+                        onClick={() => act('toggle_ban', { entry: log.ref })}
+                      >
+                        {banCooldownSeconds > 0
+                          ? `Locked for ${banCooldownSeconds} second${banCooldownSeconds === 1 ? '' : 's'}`
+                          : log.user_data.banned
+                            ? 'Unban access'
+                            : 'Ban access'}
+                      </Button>
+                    </Stack.Item>
+                  )}
+                </Stack>
+              </Table.Cell>
+            </Table.Row>
+          </Table>
+        </Box>
       )}
     </Box>
   );
