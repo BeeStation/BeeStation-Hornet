@@ -6,8 +6,7 @@
 /obj/structure/sign/poster/contraband/random{
 	pixel_y = 32
 	},
-/obj/machinery/light/small{
-	icon_state = "bulb";
+/obj/machinery/light{
 	dir = 1
 	},
 /turf/open/floor/plating,
@@ -31,8 +30,7 @@
 "d" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/vending/boozeomat/all_access,
-/obj/machinery/light/small{
-	icon_state = "bulb";
+/obj/machinery/light{
 	dir = 1
 	},
 /turf/open/floor/plating,

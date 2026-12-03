@@ -30,14 +30,12 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "j" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
 "k" = (
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "n" = (
@@ -45,9 +43,7 @@
 /turf/open/floor/carpet/royalblue,
 /area/template_noop)
 "o" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "p" = (
@@ -67,9 +63,7 @@
 /obj/item/stack/sheet/wood,
 /obj/structure/table_frame/wood,
 /obj/item/stack/cable_coil,
-/obj/machinery/light/small/built{
-	dir = 4
-	},
+/obj/machinery/light/small/built/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "u" = (
@@ -88,9 +82,7 @@
 /obj/structure/chair/fancy/bench/pew{
 	dir = 8
 	},
-/obj/machinery/light/small/built{
-	dir = 4
-	},
+/obj/machinery/light/small/built/directional/east,
 /turf/open/floor/carpet/royalblue,
 /area/template_noop)
 "x" = (
@@ -109,9 +101,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "A" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "E" = (
@@ -130,9 +120,7 @@
 /area/template_noop)
 "I" = (
 /obj/effect/decal/cleanable/blood/oil,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "J" = (
@@ -153,13 +141,11 @@
 /obj/structure/chair/fancy/bench/pew{
 	dir = 1
 	},
-/obj/machinery/light/small/built,
+/obj/machinery/light/small/built/directional/south,
 /turf/open/floor/carpet/royalblue,
 /area/template_noop)
 "Q" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "R" = (
@@ -209,7 +195,7 @@
 "Z" = (
 /obj/structure/table/wood,
 /obj/item/storage/fancy/candle_box,
-/obj/machinery/light/small/built,
+/obj/machinery/light/small/built/directional/south,
 /turf/open/floor/carpet/royalblue,
 /area/template_noop)
 

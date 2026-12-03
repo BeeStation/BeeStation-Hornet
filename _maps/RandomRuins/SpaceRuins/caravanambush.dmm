@@ -126,9 +126,7 @@
 	name = "Cargo Blast Door Control";
 	pixel_y = 24
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark/airless,
@@ -440,9 +438,7 @@
 "hX" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/sign/warning/vacuum{
 	pixel_x = -32;
 	pixel_y = 32
@@ -853,9 +849,7 @@
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
 "pm" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/sign/warning/vacuum{
 	pixel_x = -32;
 	pixel_y = -32
@@ -930,9 +924,7 @@
 /area/shuttle/caravan/freighter3)
 "vV" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/sign/warning/vacuum{
 	pixel_x = -32;
 	pixel_y = -32
@@ -948,7 +940,7 @@
 	name = "Cargo Blast Door Control";
 	pixel_y = -24
 	},
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
 "yi" = (
@@ -982,7 +974,7 @@
 	name = "Cargo Blast Door Control";
 	pixel_y = -24
 	},
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
 "Ao" = (
@@ -1112,7 +1104,7 @@
 /area/shuttle/caravan/freighter3)
 "Kw" = (
 /obj/effect/turf_decal/bot_white,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/machinery/button/door{
 	id = "caravantrade3_cargo_starboard";
 	name = "Cargo Blast Door Control";
@@ -1148,9 +1140,7 @@
 	name = "Cargo Blast Door Control";
 	pixel_y = 24
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/item/ammo_box/magazine/m10mm{
 	pixel_x = -3;
 	pixel_y = 3
@@ -1180,9 +1170,7 @@
 	name = "Cargo Blast Door Control";
 	pixel_y = 24
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
 "Ur" = (
@@ -1193,9 +1181,7 @@
 /area/shuttle/caravan/freighter3)
 "Uv" = (
 /obj/effect/turf_decal/bot_white,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/machinery/button/door{
 	id = "caravantrade3_cargo_port";
 	name = "Cargo Blast Door Control";
@@ -1204,9 +1190,7 @@
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter3)
 "YG" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/sign/warning/vacuum{
 	pixel_x = -32;
 	pixel_y = 32

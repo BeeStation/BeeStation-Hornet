@@ -175,9 +175,7 @@
 /turf/open/floor/iron/dark/smooth_large,
 /area/ruin/syndicate_lava_base/brig)
 "bA" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/catwalk_floor,
 /area/ruin/syndicate_lava_base/port)
 "bB" = (
@@ -480,9 +478,7 @@
 /area/ruin/syndicate_lava_base/bar)
 "ei" = (
 /obj/machinery/atmospherics/miner/oxygen,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/engine/o2,
 /area/ruin/syndicate_lava_base/engineering)
 "el" = (
@@ -541,9 +537,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/cargo)
 "eH" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/machinery/atmospherics/pipe/layer_manifold{
 	dir = 4
 	},
@@ -749,9 +743,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/bridge)
 "gZ" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/sign/warning/xeno_mining{
 	pixel_x = -32
 	},
@@ -985,9 +977,7 @@
 /area/ruin/syndicate_lava_base/port)
 "jw" = (
 /obj/machinery/atmospherics/miner/plasma,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/engine/plasma,
 /area/ruin/syndicate_lava_base/engineering)
 "jy" = (
@@ -1052,9 +1042,7 @@
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/syndicate_lava_base/engineering)
 "kp" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/machinery/atmospherics/components/binary/pump/on{
 	target_pressure = 4500
 	},
@@ -1548,9 +1536,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/brig)
 "oy" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/syndicate_lava_base/main)
 "oz" = (
@@ -1752,9 +1738,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/main)
 "qB" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/syndicate_lava_base/main)
 "qE" = (
@@ -2486,9 +2470,7 @@
 /turf/open/floor/iron,
 /area/ruin/syndicate_lava_base/medbay)
 "yC" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/sign/warning/xeno_mining{
 	pixel_x = -32
 	},
@@ -3142,9 +3124,7 @@
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/syndicate_lava_base/virology)
 "GR" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/circuit/red,
 /area/ruin/syndicate_lava_base/bar)
 "GS" = (
@@ -4291,9 +4271,7 @@
 /area/ruin/syndicate_lava_base/engineering)
 "Ui" = (
 /obj/machinery/atmospherics/miner/nitrogen,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/engine/n2,
 /area/ruin/syndicate_lava_base/engineering)
 "Um" = (

@@ -15,9 +15,7 @@
 /obj/machinery/shower{
 	dir = 1
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "dC" = (
@@ -43,9 +41,7 @@
 /obj/structure/sign/poster/contraband/random{
 	pixel_x = 32
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "hp" = (
@@ -68,16 +64,12 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "kn" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron,
 /area/template_noop)
 "kI" = (
 /obj/item/trash/cheesie,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/mapping_helpers/burnt_floor,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -124,9 +116,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "oZ" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "qP" = (
@@ -167,9 +157,7 @@
 /area/template_noop)
 "yL" = (
 /obj/structure/chair/stool,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron,
 /area/template_noop)
 "AU" = (
@@ -178,9 +166,7 @@
 	pixel_x = -4;
 	pixel_y = 5
 	},
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "Bg" = (
@@ -190,9 +176,7 @@
 "BL" = (
 /obj/structure/closet,
 /obj/item/food/popcorn,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "GN" = (
@@ -228,9 +212,7 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "NQ" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "NR" = (

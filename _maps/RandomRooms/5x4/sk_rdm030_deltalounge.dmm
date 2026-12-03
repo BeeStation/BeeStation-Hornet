@@ -13,8 +13,7 @@
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/spawner/random/maintenance,
-/obj/machinery/light/small{
-	icon_state = "bulb";
+/obj/machinery/light{
 	dir = 1
 	},
 /turf/open/floor/iron/dark,
@@ -49,9 +48,7 @@
 /obj/machinery/newscaster{
 	pixel_x = -32
 	},
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/spawner/random/maintenance/two,
 /obj/item/toy/cards/deck/syndicate{

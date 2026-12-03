@@ -2,8 +2,7 @@
 "a" = (
 /obj/effect/spawner/random/maintenance/six,
 /obj/structure/closet/crate,
-/obj/machinery/light/small{
-	icon_state = "bulb";
+/obj/machinery/light{
 	dir = 1
 	},
 /turf/open/floor/plating,

@@ -234,9 +234,7 @@
 /area/template_noop)
 "dr" = (
 /obj/structure/table,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /obj/item/clothing/gloves/color/black,
 /obj/item/crowbar/red,

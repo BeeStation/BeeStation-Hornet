@@ -4,9 +4,7 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "ab" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/structure/chair/stool/directional/west,
 /turf/open/floor/iron/dark,
 /area/template_noop)
@@ -117,9 +115,7 @@
 /obj/item/reagent_containers/cup/glass/bottle/gin{
 	pixel_y = 8
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "aB" = (
@@ -156,9 +152,8 @@
 "aK" = (
 /obj/structure/closet/firecloset,
 /obj/effect/decal/cleanable/cobweb,
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,

@@ -29,8 +29,7 @@
 /area/template_noop)
 "f" = (
 /obj/machinery/washing_machine,
-/obj/machinery/light/small{
-	icon_state = "bulb";
+/obj/machinery/light{
 	dir = 4
 	},
 /obj/effect/decal/cleanable/glitter/white,

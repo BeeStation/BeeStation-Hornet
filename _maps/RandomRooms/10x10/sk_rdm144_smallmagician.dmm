@@ -59,9 +59,7 @@
 /turf/open/floor/iron/cafeteria,
 /area/template_noop)
 "ap" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/wood,
 /area/template_noop)
 "aq" = (
@@ -71,9 +69,7 @@
 /area/template_noop)
 "ar" = (
 /obj/item/trash/canned/peaches/maint,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/carpet/red,
 /area/template_noop)
 "at" = (
@@ -113,9 +109,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "aC" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "aD" = (
@@ -132,9 +126,7 @@
 "aF" = (
 /obj/structure/table,
 /obj/machinery/chem_dispenser/drinks,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/cafeteria,
 /area/template_noop)
 "aG" = (
@@ -213,9 +205,7 @@
 /obj/structure/window/reinforced/tinted/frosted/spawner/directional/east,
 /obj/effect/landmark/start/randommaint/magician,
 /obj/structure/chair/stool/bar,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/structure/sign/poster/contraband/syndicate_recruitment{
 	pixel_x = 4;
 	pixel_y = 33
@@ -226,9 +216,7 @@
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "pm" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -240,9 +228,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "sv" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
