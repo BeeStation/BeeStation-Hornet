@@ -68,7 +68,8 @@
 
 	// Queue items
 
-	/// An associative list of designs in the queue: design_queue[design_path] = list("amount" = int, "repeating" = bool, "build_mat" = something, "user_data" = list)
+	/// An associative list of designs in the queue
+	/// design_queue[design_path] = list("amount" = int, "repeating" = bool, "build_mat" = something, "user_data" = list)
 	var/list/design_queue = list()
 	/// If TRUE, once a design is processed, it will be stuck right back onto the queue again
 	var/queue_repeating = FALSE
@@ -104,7 +105,7 @@
 		cached_designs = list()
 
 	if(remote_materials)
-		AddComponent(/datum/component/remote_materials, "modfab", mapload, auto_link, mat_container_flags = BREAKDOWN_FLAGS_LATHE)
+		AddComponent(/datum/component/remote_materials, "modfab", mapload, auto_connect = auto_link, mat_container_flags = BREAKDOWN_FLAGS_LATHE)
 	else
 		AddComponent(/datum/component/material_container, SSmaterials.materialtypes_by_category[MAT_CATEGORY_RIGID], _mat_container_flags = MATCONTAINER_EXAMINE, _after_insert = CALLBACK(src, PROC_REF(after_material_insert)))
 	return ..()

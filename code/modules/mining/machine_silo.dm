@@ -26,7 +26,7 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	var/log_page = 1
 	/// Bank account IDs that are banned from using the silo
 	var/list/banned_users = list()
-	/// Limit repeated denial announcements for the same operator and account.
+	/// We limit announcements so they're unable to spam them
 	var/list/ban_notice_cooldowns
 	/// A successful toggle locks the target account's button for all viewers.
 	var/list/ban_change_cooldowns
@@ -35,7 +35,7 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	/// The earliest you can toggle between modes
 	var/ID_toggle_cooldown_until = 0
 	var/obj/item/radio/access_radio
-	/// Announcement events enabled for each radio channel.
+	/// Which announcements each radio channel gets from the silo.
 	var/list/radio_channels = list(
 		RADIO_CHANNEL_COMMON = NONE,
 		RADIO_CHANNEL_COMMAND = NONE,
@@ -61,7 +61,7 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 		)
 	AddComponent(/datum/component/material_container, materials_list, INFINITY, MATCONTAINER_NO_INSERT, /obj/item/stack)
 	if(is_station_level(z))
-		GLOB.ore_silo_station_candidates += src
+		GLOB.ore_silo_station_candidates += src // We check who are the silos we can make our new default
 		if(!GLOB.ore_silo_default)
 			claim_default_silo(mapload)
 
@@ -91,9 +91,7 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	if(GLOB.ore_silo_default && GLOB.ore_silo_default != src)
 		return FALSE
 	GLOB.ore_silo_default = src
-	// The map-placed station silo starts restricted. A replacement becomes authoritative but leaves
-	// its ID requirement off until a QM enables it.
-	if(mapload)
+	if(mapload) // This is our "default" ore silo, it starts with ID requirements on
 		ID_required = TRUE
 	setup_access_radio()
 	return TRUE
@@ -174,32 +172,36 @@ GLOBAL_LIST_EMPTY(silo_access_logs)
 	return ..()
 
 /obj/machinery/ore_silo/proc/deposit_sheet_snatcher(obj/item/storage/bag/sheetsnatcher/snatcher, mob/living/user)
-	if(!can_user_access(user))
-		return TRUE
-	if(user.combat_mode)
+	if(!can_user_access(user) || user.combat_mode)
 		return TRUE
 
 	var/datum/component/material_container/materials = GetComponent(/datum/component/material_container)
 	var/total_sheets = 0
-	var/list/sheets_to_insert = snatcher.contents.Copy()
-	for(var/obj/item/stack/sheet/sheet as anything in sheets_to_insert)
+	var/list/material_totals = list()
+	for(var/obj/item/stack/sheet/sheet as anything in snatcher.contents.Copy())
 		if(QDELETED(sheet) || sheet.loc != snatcher || sheet.amount <= 0)
 			continue
-		if((sheet.flags_1 & HOLOGRAM_1) || (sheet.item_flags & (ABSTRACT | NO_MAT_REDEMPTION)))
+		if(sheet.item_flags & (ABSTRACT | NO_MAT_REDEMPTION))
 			continue
-		var/stack_amount = sheet.amount
-		var/list/item_materials = sheet.get_material_composition(NONE) & materials.materials
-		if(!length(item_materials) || !materials.insert_item(sheet, breakdown_flags = NONE))
+
+		var/sheet_count = sheet.amount
+		var/list/sheet_materials = sheet.get_material_composition(NONE) & materials.materials
+		if(!length(sheet_materials))
 			continue
-		for(var/datum/material/material as anything in item_materials)
-			item_materials[material] /= stack_amount
-		silo_log(src, "deposited", stack_amount, "sheets", item_materials, user)
-		total_sheets += stack_amount
+		if(!materials.insert_item(sheet, breakdown_flags = NONE))
+			continue
+
+		for(var/datum/material/material as anything in sheet_materials)
+			material_totals[material] += sheet_materials[material]
+		total_sheets += sheet_count
 		qdel(sheet)
 
 	if(!total_sheets)
 		to_chat(user, span_warning("[snatcher] contains no acceptable sheets."))
 		return TRUE
+	for(var/datum/material/material as anything in material_totals)
+		material_totals[material] /= total_sheets
+	silo_log(src, "deposited", total_sheets, "sheets", material_totals, user)
 	to_chat(user, span_notice("You deposit [total_sheets] sheets from [snatcher] into [src]."))
 	return TRUE
 

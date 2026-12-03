@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { DmIcon, VirtualList } from 'tgui-core/components';
+
 import { capitalize } from '../../common/string';
-import { useFuzzySearch } from '../fuzzysearch';
 import { useBackend } from '../backend';
 import {
   Box,
@@ -14,7 +15,7 @@ import {
   Tabs,
   Tooltip,
 } from '../components';
-import { DmIcon, VirtualList } from 'tgui-core/components';
+import { useFuzzySearch } from '../fuzzysearch';
 import { Window } from '../layouts';
 import { MaterialAccessBar } from './Fabrication/MaterialAccessBar';
 import type { Material } from './Fabrication/Types';

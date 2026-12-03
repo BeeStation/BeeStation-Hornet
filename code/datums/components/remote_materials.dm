@@ -15,12 +15,12 @@ handles linking back and forth.
 	var/category
 	var/allow_standalone
 	var/local_size = INFINITY
-	/// Timer for connecting to the round's default silo.
-	var/connection_timer
+	/// Should we connect to the roundstart ore silo?
+	var/should_connect
 	///Flags used when converting inserted materials into their component materials.
 	var/mat_container_flags = NONE
 
-/datum/component/remote_materials/Initialize(category, mapload, allow_standalone = TRUE, force_connect = FALSE, mat_container_flags=NONE)
+/datum/component/remote_materials/Initialize(category, mapload, allow_standalone = TRUE, force_connect = FALSE, mat_container_flags=NONE, auto_connect = TRUE)
 	if (!isatom(parent))
 		return COMPONENT_INCOMPATIBLE
 
@@ -33,24 +33,22 @@ handles linking back and forth.
 	RegisterSignal(parent, COMSIG_PARENT_RECEIVE_BUFFER, PROC_REF(receive_buffer))
 
 	var/turf/T = get_turf(parent)
-	if (force_connect || (mapload && is_station_level(T.z)))
-		connection_timer = addtimer(CALLBACK(src, PROC_REF(LateInitialize)), 30, TIMER_STOPPABLE)
-	else if (allow_standalone)
-		_MakeLocal()
+	if (force_connect || (auto_connect && mapload && is_station_level(T.z)))
+		should_connect = TRUE
 
-/datum/component/remote_materials/proc/LateInitialize()
-	connection_timer = null
-	set_silo(GLOB.ore_silo_default)
-	if (silo)
-		silo.connected += src
-		mat_container = silo.GetComponent(/datum/component/material_container)
-	else
+/datum/component/remote_materials/RegisterWithParent()
+	if (should_connect)
+		var/obj/machinery/ore_silo/default_silo = GLOB.ore_silo_default
+		if (!QDELETED(default_silo))
+			set_silo(default_silo)
+			if (silo)
+				silo.connected += src
+				mat_container = silo.GetComponent(/datum/component/material_container)
+		should_connect = FALSE
+	if (!mat_container && allow_standalone)
 		_MakeLocal()
 
 /datum/component/remote_materials/Destroy()
-	if(connection_timer)
-		deltimer(connection_timer)
-		connection_timer = null
 	if (silo)
 		silo.connected -= src
 		SStgui.update_uis(silo)
