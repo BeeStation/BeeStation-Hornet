@@ -4,9 +4,7 @@
 /turf/open/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "ct" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -26
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/carpet/black,
 /area/shuttle/escape)
 "eX" = (
@@ -96,9 +94,7 @@
 /area/shuttle/escape)
 "ml" = (
 /obj/structure/table/wood/fancy/red,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 29
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/item/storage/fancy/cigarettes/cigars/havana,
 /obj/item/storage/box/matches{
 	pixel_y = 9
@@ -144,9 +140,7 @@
 /turf/open/floor/carpet/royalblue,
 /area/shuttle/escape)
 "ru" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 26
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/carpet/black,
 /area/shuttle/escape)
 "sV" = (
@@ -159,9 +153,7 @@
 /turf/open/floor/wood,
 /area/shuttle/escape)
 "vI" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 26
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/computer/operating{
 	dir = 8
 	},
@@ -497,9 +489,7 @@
 /turf/open/floor/carpet/black,
 /area/shuttle/escape)
 "Sk" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 29
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/light/directional/north,
 /turf/open/floor/carpet/royalblue,
 /area/shuttle/escape)

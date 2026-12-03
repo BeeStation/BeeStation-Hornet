@@ -9,9 +9,7 @@
 /area/template_noop)
 "k" = (
 /obj/structure/flora/grass/jungle/b,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/light/directional/east,
 /turf/open/floor/grass,
 /area/template_noop)

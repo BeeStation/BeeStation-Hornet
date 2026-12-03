@@ -108,9 +108,7 @@
 /turf/open/floor/mineral/titanium,
 /area/shuttle/escape)
 "aG" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/table/glass,
 /obj/item/storage/box/syringes{
 	pixel_x = 3;

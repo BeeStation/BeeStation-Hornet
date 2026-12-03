@@ -68,9 +68,7 @@
 	icon_state = "floor6-old";
 	pixel_y = 16
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/item/multitool{
 	pixel_x = 9
 	},
@@ -164,9 +162,7 @@
 /obj/effect/turf_decal/edges/techfloor{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 26
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/tech,
 /area/shuttle/hunter)
 "jw" = (
@@ -431,9 +427,7 @@
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -24
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/iron/tech,
 /area/shuttle/hunter)
 "ua" = (

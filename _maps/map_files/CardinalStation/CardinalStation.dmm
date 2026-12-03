@@ -49515,6 +49515,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 10
 	},
+/obj/machinery/firealarm/directional/south,
 /turf/open/floor/wood,
 /area/station/commons/vacant_room/office)
 "lHD" = (
@@ -62096,11 +62097,6 @@
 /turf/open/floor/prison/dark,
 /area/station/security/prison)
 "oCu" = (
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -28;
-	pixel_x = 5
-	},
 /obj/effect/turf_decal/tile/neutral/opposingcorners{
 	dir = 1
 	},
@@ -62110,6 +62106,7 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 1
 	},
+/obj/machinery/firealarm/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/service/bar)
 "oCD" = (
@@ -70731,11 +70728,6 @@
 /obj/machinery/photocopier,
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/light/directional/south,
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -28;
-	pixel_x = -16
-	},
 /turf/open/floor/wood,
 /area/station/commons/vacant_room/office)
 "qHA" = (

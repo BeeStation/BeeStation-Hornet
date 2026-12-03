@@ -45,9 +45,7 @@
 /area/template_noop)
 "m" = (
 /obj/machinery/portable_atmospherics/canister/oxygen,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/railing{
 	dir = 1
 	},

@@ -1299,9 +1299,7 @@
 /turf/open/floor/iron/cafeteria_red,
 /area/station/service/bar)
 "Ec" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/machinery/vending/wallmed{
 	pixel_y = 32
 	},

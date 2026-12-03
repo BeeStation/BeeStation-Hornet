@@ -203,9 +203,7 @@
 	},
 /area/centcom/central_command_areas/ferry)
 "aaA" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -24
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 8
 	},
@@ -229,9 +227,7 @@
 	pixel_x = 5;
 	pixel_y = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/grid/steel{
 	color = "#808080"
 	},
@@ -444,9 +440,7 @@
 /area/centcom/syndicate_mothership/control)
 "abg" = (
 /obj/item/kirbyplants/random,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -24
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tile/red/anticorner/contrasted{
 	dir = 8
 	},
@@ -2279,9 +2273,7 @@
 /area/centcom/syndicate_mothership/control)
 "afr" = (
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/item/kirbyplants/random,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supply)
@@ -3553,10 +3545,7 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
 "ajj" = (
-/obj/structure/extinguisher_cabinet{
-	dir = 4;
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -7648,9 +7637,7 @@
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "auI" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
 	},
@@ -8009,9 +7996,7 @@
 /obj/structure/chair{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
@@ -8860,9 +8845,7 @@
 /turf/open/floor/plating/ice/smooth,
 /area/centcom/syndicate_mothership)
 "ayh" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -24
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tile/red,
 /turf/open/floor/iron/dark/smooth_corner,
 /area/centcom/central_command_areas/control)
@@ -9476,9 +9459,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "aAd" = (
@@ -12220,9 +12201,7 @@
 	dir = 4
 	},
 /obj/structure/closet/crate/freezer/blood,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/evacuation/ship)
 "aHK" = (
@@ -14100,9 +14079,7 @@
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aMN" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 26
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tile/steelgrid{
 	dir = 8
 	},
@@ -15447,9 +15424,7 @@
 /area/centcom/tdome/administration)
 "aQi" = (
 /obj/effect/turf_decal/weather/dirt/corner,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "aQj" = (
@@ -17181,9 +17156,7 @@
 /turf/open/floor/sepia,
 /area/centcom/central_command_areas/evacuation/ship)
 "aUJ" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aUK" = (
@@ -18483,17 +18456,13 @@
 "aYg" = (
 /obj/machinery/firealarm/directional/south,
 /obj/structure/closet/crate/bin,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 1
 	},
 /area/centcom/central_command_areas/ferry)
 "aYh" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aYi" = (
@@ -19268,9 +19237,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/stripes/line,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 26
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
 "bTK" = (
@@ -19479,9 +19446,7 @@
 /obj/effect/turf_decal/weather/dirt/corner{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
 "drb" = (
@@ -20039,9 +20004,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
 "gVs" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/computer/records/medical{
 	dir = 8
 	},
@@ -21286,9 +21249,7 @@
 /obj/effect/turf_decal/weather/dirt{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/wood/big,
 /area/centcom/syndicate_mothership/control)
 "mEY" = (

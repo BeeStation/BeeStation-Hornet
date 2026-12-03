@@ -121,9 +121,7 @@
 /turf/open/indestructible/hotelwood,
 /area/misc/hilbertshotel)
 "aB" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/indestructible/hotelwood,
 /area/misc/hilbertshotel)
 "aC" = (

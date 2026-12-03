@@ -689,9 +689,7 @@
 /turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "Qu" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/table,
 /obj/item/storage/box/drinkingglasses,
 /obj/item/reagent_containers/cup/glass/bottle/lizardwine,

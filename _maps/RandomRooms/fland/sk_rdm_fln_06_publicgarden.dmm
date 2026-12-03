@@ -82,9 +82,7 @@
 /area/template_noop)
 "v" = (
 /obj/structure/reagent_dispensers/watertank,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron,
 /area/template_noop)
 "w" = (

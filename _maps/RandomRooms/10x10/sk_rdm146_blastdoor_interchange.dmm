@@ -286,9 +286,7 @@
 /area/template_noop)
 "Rn" = (
 /obj/structure/grille/broken,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "Sc" = (

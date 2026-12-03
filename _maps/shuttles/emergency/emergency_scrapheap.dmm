@@ -126,9 +126,7 @@
 /turf/closed/wall/mineral/titanium/interior,
 /area/shuttle/escape)
 "aD" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/structure/table,
 /obj/item/extinguisher,
 /obj/item/crowbar,
@@ -211,9 +209,7 @@
 /obj/structure/chair/fancy/shuttle{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/mineral/titanium/blue,
 /area/shuttle/escape)
 "aU" = (
@@ -245,9 +241,7 @@
 /turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "bf" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/freezer,
 /area/shuttle/escape)
@@ -360,9 +354,7 @@
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "sZ" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron,
 /area/shuttle/escape)

@@ -709,9 +709,7 @@
 /turf/closed/wall/r_wall/rust,
 /area/station/science/mixing)
 "aBP" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -33
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/ai_monitored/security/armory)
@@ -850,9 +848,7 @@
 	dir = 1
 	},
 /obj/machinery/computer/prisoner/management,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/iron,
 /area/station/command/bridge)
 "aHB" = (
@@ -1248,9 +1244,7 @@
 /turf/open/floor/plating/rust,
 /area/station/science/test_area)
 "aVI" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/engine,
 /area/station/ai_monitored/turret_protected/ai)
 "aVP" = (
@@ -1766,9 +1760,7 @@
 "bsR" = (
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/light_switch{
 	pixel_x = -21;
 	pixel_y = -22
@@ -3465,14 +3457,13 @@
 /area/station/commons/fitness/recreation)
 "cvC" = (
 /obj/machinery/vending/wallmed{
-	pixel_x = -6;
-	pixel_y = -32
-	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 7;
-	pixel_y = -32
+	pixel_x = -7;
+	pixel_y = -29
 	},
 /obj/effect/decal/cleanable/greenglow/filled,
+/obj/structure/extinguisher_cabinet/directional/south{
+	pixel_x = 7
+	},
 /turf/open/floor/iron/white,
 /area/station/medical/pharmacy)
 "cvN" = (
@@ -3793,10 +3784,6 @@
 	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
-	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -26;
-	pixel_y = -32
 	},
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
@@ -4396,9 +4383,7 @@
 /turf/open/floor/plating,
 /area/station/science/mixing)
 "cYa" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -26
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/light/directional/west,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -5084,9 +5069,7 @@
 /area/station/engineering/hallway)
 "dsW" = (
 /obj/structure/chair/stool/bar/directional/west,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/structure/cable/yellow,
 /obj/machinery/camera/directional/north,
 /turf/open/floor/iron/dark,
@@ -5505,10 +5488,6 @@
 /turf/open/floor/prison/dark,
 /area/station/security/prison)
 "dGx" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 1;
-	pixel_y = -31
-	},
 /obj/effect/turf_decal/siding/wideplating/dark,
 /obj/structure/closet/secure_closet/quartermaster,
 /obj/item/gps/mining{
@@ -5526,6 +5505,7 @@
 /obj/effect/turf_decal/bot,
 /obj/item/clothing/glasses/welding,
 /obj/item/card/id/job/shaft_miner,
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/carpet/orange,
 /area/station/cargo/qm)
 "dGI" = (
@@ -6050,9 +6030,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/dark,
 /area/station/science/robotics)
 "dUL" = (
@@ -6211,9 +6189,7 @@
 /area/station/science/server)
 "ebD" = (
 /obj/structure/chair/stool/bar/directional/west,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/iron/cafeteria_red,
 /area/station/service/cafeteria)
 "eda" = (
@@ -6501,16 +6477,16 @@
 "ekW" = (
 /obj/effect/turf_decal/tile/purple/anticorner/contrasted,
 /obj/machinery/light/directional/south,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -8;
-	pixel_y = -33
-	},
 /obj/machinery/newscaster{
 	pixel_x = 8;
 	pixel_y = -31
 	},
 /obj/structure/sink/directional/west,
 /obj/effect/turf_decal/bot/right,
+/obj/structure/extinguisher_cabinet/directional/south{
+	pixel_x = -8;
+	pixel_y = -33
+	},
 /turf/open/floor/iron/white,
 /area/station/science/xenobiology)
 "elc" = (
@@ -7150,10 +7126,7 @@
 /obj/item/assembly/flash/handheld,
 /obj/structure/rack,
 /obj/effect/turf_decal/delivery,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -5;
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/engineering/storage/tech)
 "eDn" = (
@@ -8813,9 +8786,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/department/science/xenobiology)
 "fzv" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 33
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/item/kirbyplants/random,
 /turf/open/floor/wood,
 /area/station/service/chapel)
@@ -10597,9 +10568,7 @@
 /area/station/engineering/main)
 "gBY" = (
 /obj/effect/turf_decal/bot,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/chem_master/condimaster,
 /turf/open/floor/iron/freezer,
 /area/station/service/kitchen/coldroom)
@@ -10620,9 +10589,7 @@
 /obj/item/reagent_containers/spray/cleaner{
 	pixel_x = 7
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 28
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/white/corner{
 	dir = 8
 	},
@@ -10644,9 +10611,7 @@
 	dir = 1
 	},
 /obj/machinery/light/directional/west,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/wood,
 /area/station/service/cafeteria)
@@ -11722,9 +11687,7 @@
 /turf/open/floor/engine/air,
 /area/station/engineering/atmos)
 "hoK" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -26
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/engine,
 /area/station/ai_monitored/turret_protected/ai)
 "hpl" = (
@@ -13755,7 +13718,9 @@
 /obj/machinery/computer/slot_machine,
 /obj/structure/railing,
 /obj/effect/turf_decal/siding/white,
-/obj/machinery/firealarm/directional/east,
+/obj/machinery/firealarm/directional/east{
+	pixel_x = 25
+	},
 /turf/open/floor/carpet/green,
 /area/station/service/cafeteria)
 "iGy" = (
@@ -14364,16 +14329,13 @@
 /turf/open/floor/iron/dark/corner,
 /area/station/hallway/primary/fore)
 "iUT" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 32;
-	pixel_y = -1
-	},
 /obj/machinery/disposal/bin,
 /obj/effect/turf_decal/bot,
 /obj/machinery/light/directional/east,
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/carpet/blue,
 /area/station/command/heads_quarters/hop)
 "iUU" = (
@@ -14500,9 +14462,7 @@
 "iXh" = (
 /obj/structure/window/reinforced/plasma/spawner/directional/east,
 /obj/structure/cable,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold/green/visible{
 	dir = 8
 	},
@@ -16057,9 +16017,7 @@
 	},
 /obj/structure/closet/secure_closet/security/sec,
 /obj/effect/turf_decal/bot,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/item/clothing/shoes/winterboots/noslip{
 	pixel_y = 6;
 	pixel_x = 2
@@ -16777,9 +16735,7 @@
 "ktz" = (
 /obj/structure/closet/secure_closet/medical2,
 /obj/effect/turf_decal/bot,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/light/small/directional/west,
 /turf/open/floor/iron,
 /area/station/medical/surgery)
@@ -16876,9 +16832,7 @@
 /area/station/security/detectives_office)
 "kxc" = (
 /obj/machinery/camera/directional/east,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 25
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/table,
 /obj/item/paper_bin{
 	pixel_x = 8;
@@ -17764,11 +17718,8 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 10
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 29;
-	pixel_y = -2
-	},
 /obj/structure/cable/yellow,
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/grid/steel,
 /area/station/service/janitor)
 "lag" = (
@@ -18877,10 +18828,7 @@
 /obj/structure/chair/fancy/sofa/old/corner/concave{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -25;
-	pixel_y = -1
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/wood,
 /area/station/hallway/secondary/service)
 "lLf" = (
@@ -18932,9 +18880,7 @@
 	pixel_x = -1;
 	pixel_y = 2
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -19480,9 +19426,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 31
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/structure/window/reinforced/spawner/directional/east,
 /obj/machinery/light/directional/north,
 /turf/open/floor/iron/dark,
@@ -20469,9 +20413,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/department/engine/atmos)
 "mHi" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/atmospherics/components/unary/portables_connector/visible{
 	dir = 4
 	},
@@ -21711,9 +21653,7 @@
 	dir = 1
 	},
 /obj/machinery/camera/directional/south,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/plating/asteroid,
 /area/station/commons/dorms)
 "nsj" = (
@@ -22157,9 +22097,7 @@
 	pixel_x = -23;
 	pixel_y = -24
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/carpet/red,
 /area/station/medical/exam_room)
 "nFt" = (
@@ -22267,9 +22205,7 @@
 /area/station/hallway/primary/fore)
 "nKA" = (
 /obj/effect/turf_decal/bot,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 31
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer/on,
 /turf/open/floor/iron/dark,
 /area/station/science/server)
@@ -22515,9 +22451,7 @@
 /area/station/hallway/primary/fore)
 "nUg" = (
 /obj/structure/stairs,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/pod/dark,
 /area/station/hallway/primary/fore)
 "nUA" = (
@@ -22790,9 +22724,7 @@
 /area/station/engineering/main)
 "oad" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/circuit,
 /area/station/command/gateway)
 "oaf" = (
@@ -24168,12 +24100,11 @@
 	},
 /obj/effect/turf_decal/bot,
 /obj/machinery/vending/tool,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -30;
-	pixel_y = 31
-	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/structure/extinguisher_cabinet/directional/north{
+	pixel_x = -26
+	},
 /turf/open/floor/iron,
 /area/station/commons/storage/primary)
 "oWB" = (
@@ -24342,13 +24273,13 @@
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -36
-	},
 /obj/effect/turf_decal/numbers{
 	dir = 1
 	},
 /obj/effect/turf_decal/bot,
+/obj/structure/extinguisher_cabinet/directional/west{
+	pixel_x = -36
+	},
 /turf/open/floor/iron,
 /area/station/science/mixing)
 "pbU" = (
@@ -24530,12 +24461,11 @@
 /turf/open/floor/iron/sepia,
 /area/station/cargo/storage)
 "pgR" = (
-/obj/machinery/firealarm/directional/west,
+/obj/machinery/firealarm/directional/west{
+	pixel_x = -25
+	},
 /obj/effect/turf_decal/tile/blue/opposingcorners{
 	dir = 1
-	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -38
 	},
 /obj/item/storage/secure/briefcase{
 	pixel_y = 6
@@ -24551,6 +24481,9 @@
 /obj/machinery/airalarm/directional/north,
 /obj/machinery/camera/directional/west,
 /obj/machinery/light/directional/north,
+/obj/structure/extinguisher_cabinet/directional/west{
+	pixel_x = -40
+	},
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/cmo)
 "phx" = (
@@ -25616,9 +25549,7 @@
 /turf/open/openspace/planetary,
 /area/station/maintenance/department/chapel)
 "pJi" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 28
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
@@ -26603,9 +26534,7 @@
 /turf/open/floor/iron/dark,
 /area/station/command/meeting_room)
 "qtW" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/item/kirbyplants/random{
 	pixel_y = 22
 	},
@@ -26982,9 +26911,7 @@
 /area/station/engineering/atmos)
 "qCD" = (
 /obj/machinery/computer/nanite_cloud_controller,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/stripes/corner,
 /turf/open/floor/iron,
 /area/station/science/research)
@@ -27306,10 +27233,7 @@
 /obj/effect/turf_decal/bot{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -5;
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/iron/dark,
 /area/station/engineering/atmos)
 "qKj" = (
@@ -29523,6 +29447,16 @@
 /obj/effect/spawner/room/tenxfive,
 /turf/open/floor/plating,
 /area/station/ai_monitored/turret_protected/aisat/maint)
+"seA" = (
+/obj/effect/turf_decal/tile/blue/half/contrasted{
+	dir = 1
+	},
+/obj/structure/disposalpipe/segment,
+/obj/structure/extinguisher_cabinet/directional/west{
+	pixel_x = -24
+	},
+/turf/open/floor/iron,
+/area/station/hallway/primary/central)
 "seM" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/light/directional/south,
@@ -29998,10 +29932,6 @@
 "spI" = (
 /obj/effect/turf_decal/tile/blue/anticorner/contrasted{
 	dir = 4
-	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 5;
-	pixel_y = 32
 	},
 /obj/machinery/light/directional/north,
 /obj/machinery/door/firedoor,
@@ -30603,9 +30533,7 @@
 	pixel_x = 5;
 	pixel_y = 32
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/decal/cleanable/cobweb,
 /obj/machinery/vending/cigarette,
 /turf/open/floor/iron,
@@ -30974,9 +30902,7 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/supply/shipping,
 /obj/effect/turf_decal/tile/brown/fourcorners/contrasted,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -31152,9 +31078,7 @@
 /turf/open/floor/iron,
 /area/station/science/mixing)
 "tdi" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 25
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/shower{
 	dir = 8;
@@ -32308,12 +32232,6 @@
 /obj/machinery/digital_clock/directional/south,
 /turf/open/floor/glass/reinforced,
 /area/station/medical/medbay/central)
-"tQF" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -1
-	},
-/turf/closed/wall,
-/area/station/service/janitor)
 "tQH" = (
 /obj/effect/turf_decal/delivery,
 /obj/machinery/portable_atmospherics/pump,
@@ -32375,9 +32293,9 @@
 	dir = 9
 	},
 /obj/machinery/light/directional/south,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 6;
-	pixel_y = -33
+/obj/structure/extinguisher_cabinet/directional/south{
+	pixel_x = 7;
+	pixel_y = -32
 	},
 /turf/open/floor/carpet/green,
 /area/station/service/cafeteria)
@@ -32890,12 +32808,6 @@
 	},
 /turf/open/floor/wood,
 /area/station/service/library/abandoned)
-"uhG" = (
-/obj/structure/disposalpipe/sorting/mail/destination/xenobiology{
-	dir = 4
-	},
-/turf/closed/wall/r_wall,
-/area/station/science/mixing)
 "uhU" = (
 /obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
@@ -34860,9 +34772,7 @@
 	pixel_x = 2;
 	pixel_y = 13
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 25
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/window/reinforced/plasma/spawner/directional/south,
 /turf/open/floor/iron/large,
 /area/station/engineering/main)
@@ -35854,10 +35764,6 @@
 /turf/open/floor/plating,
 /area/station/maintenance/department/security/brig)
 "vUe" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 32;
-	pixel_y = -1
-	},
 /obj/machinery/light/directional/east,
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
@@ -35867,6 +35773,7 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/carpet/blue,
 /area/station/command/heads_quarters/captain/private)
 "vUq" = (
@@ -36108,6 +36015,9 @@
 "wbB" = (
 /obj/machinery/light/directional/south,
 /obj/item/kirbyplants/random,
+/obj/structure/extinguisher_cabinet/directional/south{
+	pixel_x = 6
+	},
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
 "wbD" = (
@@ -36292,6 +36202,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/carpet/green,
 /area/station/service/cafeteria)
 "wgW" = (
@@ -36624,9 +36535,7 @@
 /obj/machinery/power/apc/auto_name/directional/north{
 	pixel_y = 24
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/stripes/line,
 /obj/structure/cable/yellow,
 /obj/machinery/rnd/production/protolathe/department/science,
@@ -36943,9 +36852,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/department/engine)
 "wAU" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/ore_silo,
 /obj/effect/turf_decal/delivery,
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
@@ -39266,9 +39173,7 @@
 /turf/open/floor/engine/light,
 /area/station/holodeck/small)
 "ydt" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -39409,9 +39314,7 @@
 /turf/open/floor/plating,
 /area/station/medical/surgery)
 "ygM" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -31
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /mob/living/simple_animal/bot/mulebot{
 	beacon_freq = 1400;
 	home_destination = "QM #1";
@@ -118672,7 +118575,7 @@ czd
 vCC
 iWt
 aRr
-rtB
+seA
 rtB
 aQM
 aQM
@@ -120454,7 +120357,7 @@ bfU
 rtr
 bfU
 bfU
-tQF
+bfU
 wgV
 vgt
 oTe
@@ -190646,7 +190549,7 @@ hUf
 irE
 lDz
 lsx
-uhG
+tgl
 vJj
 twu
 arf

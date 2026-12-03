@@ -59,9 +59,7 @@
 "w" = (
 /obj/machinery/suit_storage_unit/open,
 /obj/effect/decal/cleanable/cobweb,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/newscaster{
 	pixel_x = -32
 	},
