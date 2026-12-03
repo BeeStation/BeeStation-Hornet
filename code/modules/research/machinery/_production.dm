@@ -226,7 +226,7 @@
 	. = ..()
 	if(.)
 		return
-	if(action in list("build", "remove_mat") && materials.silo && !materials.silo.can_user_access(usr))
+	if((action in list("build", "remove_mat")) && materials.silo && !materials.silo.can_user_access(usr))
 		return TRUE
 
 	. = TRUE
