@@ -108,10 +108,6 @@
 /obj/structure/table/wood,
 /turf/open/floor/wood,
 /area/template_noop)
-"bK" = (
-/mob/living/basic/pet/penguin/emperor,
-/turf/open/floor/plating/asteroid/snow/planetary,
-/area/template_noop)
 "bP" = (
 /obj/machinery/power/smes,
 /obj/structure/cable/yellow,
@@ -230,6 +226,10 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/techmaint/planetary,
 /area/template_noop)
+"dP" = (
+/mob/living/basic/pet/penguin/baby/permanent,
+/turf/open/floor/plating/ice/smooth/planetary,
+/area/template_noop)
 "dR" = (
 /obj/effect/turf_decal/siding/red{
 	alpha = 100;
@@ -296,6 +296,14 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable,
 /turf/open/floor/iron/solarpanel/cold,
+/area/template_noop)
+"ff" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old{
+	name = "Seamoth fragment";
+	pixel_x = -3;
+	pixel_y = 5
+	},
+/turf/open/floor/plating/ice/smooth/planetary,
 /area/template_noop)
 "fm" = (
 /obj/structure/urinal{
@@ -470,13 +478,6 @@
 /obj/effect/turf_decal/tile/neutral,
 /turf/open/floor/sepia/planetary{
 	slowdown = 0;
-	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
-	},
-/area/template_noop)
-"hf" = (
-/mob/living/basic/turkey/tom,
-/obj/structure/closet/crate/critter,
-/turf/open/floor/mineral/plastitanium{
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
@@ -664,6 +665,27 @@
 	},
 /turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
+"jE" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/item/reagent_containers/cup/bucket{
+	pixel_x = 12;
+	pixel_y = 7
+	},
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/turf/open/floor/wood{
+	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
+	},
+/area/template_noop)
 "jH" = (
 /obj/structure/curtain,
 /obj/machinery/shower{
@@ -734,27 +756,6 @@
 "kD" = (
 /turf/open/floor/sepia/planetary{
 	slowdown = 0;
-	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
-	},
-/area/template_noop)
-"kE" = (
-/obj/effect/turf_decal/siding/wood,
-/obj/item/reagent_containers/cup/bucket{
-	pixel_x = 12;
-	pixel_y = 7
-	},
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 10
-	},
-/turf/open/floor/wood{
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
@@ -933,6 +934,10 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/freezer,
 /area/template_noop)
+"nE" = (
+/mob/living/basic/pet/penguin/emperor,
+/turf/open/floor/plating/asteroid/snow/planetary,
+/area/template_noop)
 "nF" = (
 /obj/machinery/atmospherics/components/unary/shuttle/heater{
 	dir = 1
@@ -993,14 +998,6 @@
 /obj/item/circuitboard/machine/paystand,
 /turf/open/floor/iron,
 /area/template_noop)
-"pd" = (
-/mob/living/basic/pet/penguin/baby/permanent,
-/turf/open/floor/plating/ice/smooth/planetary,
-/area/template_noop)
-"pg" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
-/area/template_noop)
 "pi" = (
 /obj/machinery/light{
 	dir = 8
@@ -1043,16 +1040,6 @@
 /turf/open/floor/catwalk_floor/iron_dark{
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
-/area/template_noop)
-"qs" = (
-/obj/effect/turf_decal/siding/wideplating/terracotta{
-	dir = 1
-	},
-/obj/item/plant_tray/soil,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
 "qA" = (
 /obj/item/toy/snowball{
@@ -1605,10 +1592,6 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/plating/snowed/smoothed/planetary,
 /area/template_noop)
-"yz" = (
-/mob/living/basic/pet/penguin/baby/permanent,
-/turf/open/floor/plating/asteroid/snow/planetary,
-/area/template_noop)
 "yB" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable/yellow,
@@ -1744,6 +1727,10 @@
 	},
 /turf/open/floor/mineral/titanium,
 /area/template_noop)
+"Ba" = (
+/mob/living/basic/pet/penguin/baby/permanent,
+/turf/open/floor/plating/asteroid/snow/planetary,
+/area/template_noop)
 "Bj" = (
 /obj/machinery/button/door{
 	id = "Toilet 2";
@@ -1860,6 +1847,16 @@
 "Ci" = (
 /obj/item/pool/rubber_ring,
 /turf/open/floor/plating/ice/smooth/planetary,
+/area/template_noop)
+"Co" = (
+/obj/effect/turf_decal/siding/wideplating/terracotta{
+	dir = 1
+	},
+/obj/item/plant_tray/soil,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
 "Cp" = (
 /turf/open/floor/plating/dirt/planetary{
@@ -2122,6 +2119,10 @@
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
+"FD" = (
+/mob/living/basic/pet/penguin/emperor,
+/turf/open/floor/plating/ice/smooth/planetary,
+/area/template_noop)
 "FH" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/effect/turf_decal/weather/snow/corner,
@@ -2143,14 +2144,6 @@
 	slowdown = 0;
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
-/area/template_noop)
-"FW" = (
-/obj/effect/decal/cleanable/robot_debris/old{
-	name = "Seamoth fragment";
-	pixel_x = -3;
-	pixel_y = 5
-	},
-/turf/open/floor/plating/ice/smooth/planetary,
 /area/template_noop)
 "Gi" = (
 /turf/open/floor/plating/asteroid/frozengrass,
@@ -2358,9 +2351,9 @@
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
-"Kq" = (
-/mob/living/basic/pet/penguin/emperor,
-/turf/open/floor/plating/ice/smooth/planetary,
+"KU" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
 /area/template_noop)
 "KW" = (
 /obj/structure/railing/corner{
@@ -2580,10 +2573,6 @@
 	slowdown = 0;
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
-/area/template_noop)
-"Ox" = (
-/obj/item/plant_tray/soil,
-/turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
 "Oy" = (
 /obj/machinery/door/airlock/maintenance_hatch{
@@ -2946,6 +2935,10 @@
 /obj/structure/fence{
 	dir = 8
 	},
+/turf/open/floor/plating/asteroid/snow/planetary,
+/area/template_noop)
+"Tt" = (
+/obj/item/plant_tray/soil,
 /turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
 "Tu" = (
@@ -3431,6 +3424,13 @@
 "Zw" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/asteroid/frozengrass,
+/area/template_noop)
+"ZK" = (
+/mob/living/basic/turkey/tom,
+/obj/structure/closet/crate/critter,
+/turf/open/floor/mineral/plastitanium{
+	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
+	},
 /area/template_noop)
 
 (1,1,1) = {"
@@ -6803,9 +6803,9 @@ gf
 gf
 gf
 Kg
-qs
-Ox
-Ox
+Co
+Tt
+Tt
 XB
 XB
 XB
@@ -6937,9 +6937,9 @@ gf
 bj
 PO
 FH
-qs
+Co
 yW
-Ox
+Tt
 XB
 XB
 XB
@@ -7071,9 +7071,9 @@ gf
 gf
 gf
 FH
-qs
-Ox
-Ox
+Co
+Tt
+Tt
 XB
 XB
 XB
@@ -7202,7 +7202,7 @@ XB
 XB
 gf
 bE
-pg
+KU
 gf
 HX
 Du
@@ -7472,7 +7472,7 @@ gf
 tf
 sV
 gf
-kE
+jE
 Du
 DS
 XB
@@ -9255,7 +9255,7 @@ LO
 pz
 Zw
 Zw
-hf
+ZK
 Gi
 MT
 iB
@@ -11919,11 +11919,11 @@ XB
 XB
 XB
 XB
-bK
+nE
 XB
-Kq
+FD
 gm
-Kq
+FD
 gm
 VX
 VX
@@ -12054,8 +12054,8 @@ XB
 XB
 XB
 XB
-pd
-pd
+dP
+dP
 gm
 gm
 gm
@@ -12188,9 +12188,9 @@ XB
 XB
 XB
 gm
-Kq
+FD
 gm
-Kq
+FD
 gm
 gm
 gm
@@ -12585,12 +12585,12 @@ XB
 XB
 XB
 XB
-bK
+nE
 XB
-Kq
+FD
 gm
 gm
-Kq
+FD
 gm
 gm
 gm
@@ -12719,9 +12719,9 @@ XB
 XB
 XB
 XB
-bK
+nE
 gm
-pd
+dP
 gm
 gm
 gm
@@ -12853,7 +12853,7 @@ XB
 XB
 XB
 XB
-yz
+Ba
 gm
 gm
 gm
@@ -12987,7 +12987,7 @@ XB
 XB
 XB
 XB
-bK
+nE
 gm
 gm
 gm
@@ -13123,7 +13123,7 @@ XB
 XB
 XB
 gm
-Kq
+FD
 gm
 gm
 gm
@@ -13256,7 +13256,7 @@ th
 YZ
 XB
 gm
-Kq
+FD
 gm
 gm
 gm
@@ -13391,7 +13391,7 @@ mn
 XB
 gm
 gm
-pd
+dP
 gm
 gm
 gm
@@ -14253,7 +14253,7 @@ gm
 gm
 gm
 gm
-FW
+ff
 gm
 gm
 gm

@@ -3,8 +3,19 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "c" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
+/obj/structure/table/glass,
+/obj/item/reagent_containers/spray/plantbgone{
+	pixel_x = 6;
+	pixel_y = 6
+	},
+/obj/item/plant_scanner,
+/obj/item/shovel/spade,
+/obj/item/cultivator{
+	pixel_x = 6
+	},
+/obj/item/reagent_containers/cup/bucket,
+/obj/item/reagent_containers/cup/bucket,
+/turf/open/floor/grass,
 /area/template_noop)
 "d" = (
 /obj/structure/closet{
@@ -37,8 +48,7 @@
 /turf/open/floor/grass,
 /area/template_noop)
 "i" = (
-/obj/item/plant_tray/soil,
-/obj/item/plant_seeds/preset/cabbage,
+/obj/machinery/seeder,
 /turf/open/floor/grass,
 /area/template_noop)
 "l" = (
@@ -48,6 +58,15 @@
 "m" = (
 /obj/structure/flora/grass/jungle/b,
 /turf/open/floor/grass,
+/area/template_noop)
+"n" = (
+/obj/effect/spawner/structure/window,
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
+/area/template_noop)
+"o" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "p" = (
 /obj/structure/closet{
@@ -72,55 +91,40 @@
 /obj/structure/sink/puddle,
 /turf/open/floor/grass,
 /area/template_noop)
-"t" = (
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/plating,
+"s" = (
+/obj/item/plant_tray/soil,
+/obj/item/plant_seeds/preset/liberty,
+/turf/open/floor/grass,
 /area/template_noop)
 "u" = (
 /turf/open/floor/monotile/steel,
 /area/template_noop)
+"v" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/template_noop)
 "w" = (
 /obj/item/plant_tray/soil,
-/obj/item/plant_seeds/preset/diona_pod,
+/obj/item/plant_seeds/preset/cabbage,
 /turf/open/floor/grass,
 /area/template_noop)
 "x" = (
 /obj/effect/landmark/event_spawn,
 /turf/open/floor/grass,
 /area/template_noop)
-"y" = (
-/obj/item/plant_tray/soil,
-/obj/item/plant_seeds/preset/liberty,
-/turf/open/floor/grass,
-/area/template_noop)
 "A" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/obj/item/plant_tray/soil,
+/obj/item/plant_seeds/preset/glowshroom,
+/turf/open/floor/grass,
 /area/template_noop)
 "B" = (
-/obj/structure/table/glass,
-/obj/item/reagent_containers/spray/plantbgone{
-	pixel_x = 6;
-	pixel_y = 6
-	},
-/obj/item/plant_scanner,
-/obj/item/shovel/spade,
-/obj/item/cultivator{
-	pixel_x = 6
-	},
-/obj/item/reagent_containers/cup/bucket,
-/obj/item/reagent_containers/cup/bucket,
-/turf/open/floor/grass,
-/area/template_noop)
-"C" = (
 /obj/item/plant_tray/soil,
 /obj/item/plant_seeds/preset/ambrosia,
 /turf/open/floor/grass,
 /area/template_noop)
-"F" = (
-/obj/item/plant_tray/soil,
-/obj/item/plant_seeds/preset/glowshroom,
-/turf/open/floor/grass,
+"E" = (
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/plating,
 /area/template_noop)
 "G" = (
 /obj/structure/flora/ausbushes/ppflowers,
@@ -130,12 +134,8 @@
 /turf/closed/wall,
 /area/template_noop)
 "I" = (
-/obj/effect/spawner/structure/window,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
-/area/template_noop)
-"J" = (
-/obj/machinery/seeder,
+/obj/item/plant_tray/soil,
+/obj/item/plant_seeds/preset/bamboo,
 /turf/open/floor/grass,
 /area/template_noop)
 "K" = (
@@ -159,6 +159,11 @@
 /obj/item/plant_seeds/preset/carrot,
 /turf/open/floor/grass,
 /area/template_noop)
+"S" = (
+/obj/item/plant_tray/soil,
+/obj/item/plant_seeds/preset/cannabis,
+/turf/open/floor/grass,
+/area/template_noop)
 "T" = (
 /obj/structure/beebox,
 /turf/open/floor/grass,
@@ -168,12 +173,7 @@
 /area/template_noop)
 "V" = (
 /obj/item/plant_tray/soil,
-/obj/item/plant_seeds/preset/cannabis,
-/turf/open/floor/grass,
-/area/template_noop)
-"W" = (
-/obj/item/plant_tray/soil,
-/obj/item/plant_seeds/preset/bamboo,
+/obj/item/plant_seeds/preset/diona_pod,
 /turf/open/floor/grass,
 /area/template_noop)
 "X" = (
@@ -189,7 +189,7 @@ a
 a
 a
 a
-c
+o
 a
 a
 "}
@@ -208,30 +208,30 @@ a
 (3,1,1) = {"
 a
 e
-F
-i
-U
-U
-U
-y
-e
 A
+w
+U
+U
+U
+s
+e
+v
 "}
 (4,1,1) = {"
-c
+o
 e
-C
+B
 U
 U
 P
 U
-w
+V
 e
 a
 "}
 (5,1,1) = {"
 a
-I
+n
 T
 M
 X
@@ -242,8 +242,8 @@ e
 a
 "}
 (6,1,1) = {"
-t
-I
+E
+n
 T
 U
 x
@@ -256,23 +256,23 @@ a
 (7,1,1) = {"
 a
 e
-W
+I
 G
 U
 U
 m
-J
+i
 e
 a
 "}
 (8,1,1) = {"
-c
+o
 e
-V
+S
 R
 U
 U
-B
+c
 g
 e
 K
@@ -295,7 +295,7 @@ a
 a
 a
 a
-c
+o
 a
 a
 N

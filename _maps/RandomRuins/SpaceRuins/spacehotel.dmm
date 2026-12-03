@@ -329,6 +329,11 @@
 /obj/structure/reagent_dispensers/watertank,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/hotel)
+"bM" = (
+/obj/structure/sink/directional/west,
+/obj/structure/mirror/directional/east,
+/turf/open/floor/iron/showroomfloor,
+/area/ruin/space/has_grav/hotel/guestroom/room_3)
 "bN" = (
 /obj/machinery/power/apc/highcap/five_k{
 	name = "Guest Room APC";
@@ -357,6 +362,11 @@
 	},
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/hotel/guestroom/room_3)
+"bS" = (
+/obj/structure/sink/directional/west,
+/obj/structure/mirror/directional/east,
+/turf/open/floor/iron/showroomfloor,
+/area/ruin/space/has_grav/hotel/guestroom/room_4)
 "bT" = (
 /obj/machinery/power/apc/highcap/five_k{
 	name = "Guest Room APC";
@@ -390,6 +400,11 @@
 /obj/item/lipstick,
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/hotel/guestroom/room_4)
+"bY" = (
+/obj/structure/sink/directional/west,
+/obj/structure/mirror/directional/east,
+/turf/open/floor/iron/showroomfloor,
+/area/ruin/space/has_grav/hotel/guestroom/room_5)
 "bZ" = (
 /obj/machinery/power/apc/highcap/five_k{
 	name = "Guest Room APC";
@@ -423,6 +438,11 @@
 /obj/item/clothing/head/collectable/kitty,
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/hotel/guestroom/room_5)
+"ce" = (
+/obj/structure/sink/directional/west,
+/obj/structure/mirror/directional/east,
+/turf/open/floor/iron/showroomfloor,
+/area/ruin/space/has_grav/hotel/guestroom/room_6)
 "cf" = (
 /obj/machinery/power/apc/highcap/five_k{
 	name = "Guest Room APC";
@@ -802,6 +822,11 @@
 /obj/item/soap,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/space/has_grav/hotel/guestroom/room_2)
+"dm" = (
+/obj/structure/sink/directional/west,
+/obj/structure/mirror/directional/east,
+/turf/open/floor/iron/showroomfloor,
+/area/ruin/space/has_grav/hotel/guestroom/room_2)
 "dn" = (
 /obj/machinery/power/apc/highcap/five_k{
 	dir = 1;
@@ -834,6 +859,11 @@
 	dir = 4
 	},
 /obj/item/soap,
+/turf/open/floor/iron/showroomfloor,
+/area/ruin/space/has_grav/hotel/guestroom/room_1)
+"du" = (
+/obj/structure/sink/directional/west,
+/obj/structure/mirror/directional/east,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/space/has_grav/hotel/guestroom/room_1)
 "dv" = (
@@ -984,10 +1014,6 @@
 /obj/machinery/door/firedoor,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/hotel/workroom)
-"ed" = (
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/plating,
-/area/ruin/space/has_grav/hotel)
 "ee" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -1518,12 +1544,6 @@
 	},
 /turf/open/floor/carpet,
 /area/ruin/space/has_grav/hotel/dock)
-"gj" = (
-/obj/effect/decal/cleanable/oil,
-/obj/structure/cable/yellow,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,
-/turf/open/floor/plating,
-/area/ruin/space/has_grav/hotel)
 "gk" = (
 /obj/structure/kitchenspike,
 /turf/open/floor/iron/freezer,
@@ -1883,6 +1903,10 @@
 /mob/living/simple_animal/bot/medbot{
 	name = "Accidents Happen"
 	},
+/turf/open/floor/iron/dark,
+/area/ruin/space/has_grav/hotel/workroom)
+"hB" = (
+/obj/structure/mirror/directional/south,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/hotel/workroom)
 "hC" = (
@@ -2605,6 +2629,11 @@
 	},
 /turf/open/floor/iron/freezer,
 /area/ruin/space/has_grav/hotel/pool)
+"ln" = (
+/obj/structure/mirror/directional/north,
+/obj/structure/sink/directional/south,
+/turf/open/floor/iron/freezer,
+/area/ruin/space/has_grav/hotel/pool)
 "lo" = (
 /obj/structure/closet/athletic_mixed,
 /turf/open/floor/iron/freezer,
@@ -2705,6 +2734,11 @@
 /obj/item/lipstick,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/space/has_grav/hotel/pool)
+"mc" = (
+/obj/structure/mirror/directional/north,
+/obj/structure/sink/directional/south,
+/turf/open/floor/iron/showroomfloor,
+/area/ruin/space/has_grav/hotel/pool)
 "md" = (
 /turf/closed/wall,
 /area/ruin/space/has_grav/hotel/custodial)
@@ -2762,6 +2796,13 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/pool)
+"mE" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/ruin/space/has_grav/hotel)
 "mL" = (
 /obj/machinery/light,
 /obj/structure/table,
@@ -2855,6 +2896,10 @@
 /obj/effect/mapping_helpers/airlock/access/all/away/general,
 /turf/open/floor/carpet/grimy,
 /area/ruin/space/has_grav/hotel/bar)
+"pI" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
+/area/ruin/space/has_grav/hotel/guestroom/room_6)
 "pS" = (
 /obj/machinery/light/small{
 	dir = 4
@@ -2870,11 +2915,6 @@
 /obj/item/pool/rubber_ring,
 /turf/open/indestructible/sound/pool,
 /area/ruin/space/has_grav/hotel/pool)
-"qs" = (
-/obj/structure/sink/directional/west,
-/obj/structure/mirror/directional/east,
-/turf/open/floor/iron/showroomfloor,
-/area/ruin/space/has_grav/hotel/guestroom/room_6)
 "qu" = (
 /obj/machinery/power/smes/engineering,
 /obj/structure/cable/yellow,
@@ -2923,11 +2963,6 @@
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/carpet/grimy,
 /area/ruin/space/has_grav/hotel/dock)
-"sE" = (
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
-/turf/open/floor/iron,
-/area/ruin/space/has_grav/hotel/custodial)
 "sK" = (
 /obj/structure/table,
 /obj/item/stack/sheet/iron/fifty,
@@ -3002,22 +3037,11 @@
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/hotel/security)
-"uw" = (
-/obj/structure/mirror/directional/south,
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/hotel/workroom)
 "uz" = (
 /obj/structure/closet/crate/trashcart,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/custodial)
-"vs" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on{
-	dir = 1
-	},
-/turf/open/floor/wood,
-/area/ruin/space/has_grav/hotel)
 "vD" = (
 /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/hidden{
 	dir = 4
@@ -3036,6 +3060,10 @@
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/hotel/security)
+"wb" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
+/area/ruin/space/has_grav/hotel/guestroom/room_5)
 "wf" = (
 /obj/effect/turf_decal/tile/red/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
@@ -3125,11 +3153,6 @@
 /obj/structure/window/spawner/directional/west,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/space/has_grav/hotel/guestroom/room_2)
-"yA" = (
-/obj/structure/mirror/directional/north,
-/obj/structure/sink/directional/south,
-/turf/open/floor/iron/freezer,
-/area/ruin/space/has_grav/hotel/pool)
 "yJ" = (
 /obj/structure/table,
 /obj/item/reagent_containers/cup/bucket,
@@ -3147,6 +3170,11 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/power)
+"yX" = (
+/obj/structure/mirror/directional/east,
+/obj/effect/turf_decal/tile/red/fourcorners/contrasted,
+/turf/open/floor/iron/dark,
+/area/ruin/space/has_grav/hotel/security)
 "zd" = (
 /obj/structure/table/reinforced,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
@@ -3179,16 +3207,15 @@
 /obj/structure/pool_ladder,
 /turf/open/indestructible/sound/pool/end,
 /area/ruin/space/has_grav/hotel/pool)
-"Aj" = (
-/obj/structure/sink/directional/west,
-/obj/structure/mirror/directional/east,
-/turf/open/floor/iron/showroomfloor,
-/area/ruin/space/has_grav/hotel/guestroom/room_2)
 "Ak" = (
 /obj/structure/window/spawner/directional/west,
 /obj/structure/toilet,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/space/has_grav/hotel/guestroom/room_6)
+"Ay" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/iron/dark,
+/area/ruin/space/has_grav/hotel/workroom)
 "AP" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on{
 	dir = 4
@@ -3254,11 +3281,12 @@
 /obj/effect/spawner/structure/random_piano,
 /turf/open/floor/carpet/grimy,
 /area/ruin/space/has_grav/hotel/bar)
-"Df" = (
-/obj/structure/sink/directional/west,
-/obj/structure/mirror/directional/east,
-/turf/open/floor/iron/showroomfloor,
-/area/ruin/space/has_grav/hotel/guestroom/room_5)
+"CJ" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/hotel)
 "Dv" = (
 /obj/structure/table,
 /obj/item/grenade/chem_grenade/cleaner,
@@ -3358,6 +3386,10 @@
 /obj/structure/window/spawner/directional/west,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/space/has_grav/hotel/guestroom/room_3)
+"GJ" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
+/area/ruin/space/has_grav/hotel)
 "GX" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
@@ -3372,10 +3404,6 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/security)
-"Hg" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/hotel/workroom)
 "Hh" = (
 /obj/structure/chair{
 	dir = 8
@@ -3390,10 +3418,6 @@
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/hotel/security)
-"Hl" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
-/area/ruin/space/has_grav/hotel/guestroom/room_4)
 "Ho" = (
 /obj/effect/turf_decal/pool/corner{
 	dir = 1
@@ -3496,10 +3520,10 @@
 /obj/structure/window/spawner/directional/west,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/space/has_grav/hotel/guestroom/room_5)
-"JC" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
-/area/ruin/space/has_grav/hotel/guestroom/room_2)
+"JN" = (
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/hotel)
 "JU" = (
 /obj/structure/cable/yellow,
 /obj/structure/sign/warning/fire{
@@ -3564,14 +3588,10 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/security)
-"Mc" = (
+"LR" = (
 /obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/hotel/guestroom/room_3)
-"Mh" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
-/area/ruin/space/has_grav/hotel/dock)
 "MR" = (
 /turf/open/indestructible/sound/pool/end,
 /area/ruin/space/has_grav/hotel/pool)
@@ -3621,11 +3641,10 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/custodial)
-"OE" = (
-/obj/structure/mirror/directional/north,
-/obj/structure/sink/directional/south,
-/turf/open/floor/iron/showroomfloor,
-/area/ruin/space/has_grav/hotel/pool)
+"OD" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
+/area/ruin/space/has_grav/hotel/dock)
 "OW" = (
 /obj/effect/turf_decal/tile/red/half/contrasted,
 /turf/open/floor/iron,
@@ -3639,6 +3658,11 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/hotel/secondary_solars)
+"Pi" = (
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/turf/open/floor/iron,
+/area/ruin/space/has_grav/hotel/custodial)
 "Pr" = (
 /obj/structure/window/spawner/directional/west,
 /obj/structure/toilet,
@@ -3666,11 +3690,6 @@
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/bar)
-"Qe" = (
-/obj/structure/mirror/directional/east,
-/obj/effect/turf_decal/tile/red/fourcorners/contrasted,
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/hotel/security)
 "QA" = (
 /obj/structure/chair{
 	dir = 8
@@ -3682,6 +3701,14 @@
 /obj/machinery/pool_filter,
 /turf/open/indestructible/sound/pool/end,
 /area/ruin/space/has_grav/hotel/pool)
+"QI" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
+/area/ruin/space/has_grav/hotel/guestroom/room_1)
+"QL" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
+/area/ruin/space/has_grav/hotel/guestroom/room_4)
 "QN" = (
 /obj/structure/window/spawner/directional/west,
 /obj/structure/toilet,
@@ -3743,11 +3770,6 @@
 /obj/effect/turf_decal/tile/red/anticorner/contrasted,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/security)
-"Sc" = (
-/obj/structure/sink/directional/west,
-/obj/structure/mirror/directional/east,
-/turf/open/floor/iron/showroomfloor,
-/area/ruin/space/has_grav/hotel/guestroom/room_3)
 "Se" = (
 /obj/effect/turf_decal/pool{
 	dir = 1
@@ -3765,14 +3787,6 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/security)
-"Sn" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
-/area/ruin/space/has_grav/hotel/guestroom/room_6)
-"Sx" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
-/area/ruin/space/has_grav/hotel)
 "SF" = (
 /obj/machinery/vending/boozeomat{
 	req_access_txt = "200"
@@ -3792,11 +3806,6 @@
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/bar)
-"SR" = (
-/obj/structure/sink/directional/west,
-/obj/structure/mirror/directional/east,
-/turf/open/floor/iron/showroomfloor,
-/area/ruin/space/has_grav/hotel/guestroom/room_4)
 "Te" = (
 /obj/structure/janitorialcart,
 /obj/item/mop,
@@ -3843,10 +3852,6 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/power)
-"Ui" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
-/area/ruin/space/has_grav/hotel/guestroom/room_5)
 "Uy" = (
 /obj/structure/chair,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -3919,11 +3924,6 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/security)
-"Xa" = (
-/obj/structure/sink/directional/west,
-/obj/structure/mirror/directional/east,
-/turf/open/floor/iron/showroomfloor,
-/area/ruin/space/has_grav/hotel/guestroom/room_1)
 "Xl" = (
 /obj/structure/closet/crate,
 /obj/item/clothing/head/costume/papersack/smiley,
@@ -3934,6 +3934,10 @@
 /obj/effect/turf_decal/tile/yellow/anticorner/contrasted,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/hotel/power)
+"XH" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
+/area/ruin/space/has_grav/hotel/guestroom/room_2)
 "XS" = (
 /obj/structure/table/wood,
 /obj/structure/window/reinforced/spawner/directional/east,
@@ -3961,10 +3965,6 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/hotel/pool)
-"Yk" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
-/area/ruin/space/has_grav/hotel/guestroom/room_1)
 "Yp" = (
 /obj/structure/chair{
 	dir = 4
@@ -4542,7 +4542,7 @@ fd
 cQ
 cQ
 cQ
-gj
+CJ
 cQ
 cQ
 hf
@@ -4744,7 +4744,7 @@ aw
 aw
 bC
 aw
-ed
+JN
 aw
 aw
 eJ
@@ -5016,13 +5016,13 @@ an
 az
 bf
 az
-Sc
+bM
 an
 cx
 cL
 cF
 cZ
-Aj
+dm
 dH
 ee
 dH
@@ -5263,13 +5263,13 @@ kk
 Si
 If
 wf
-Qe
+yX
 IZ
 jG
 Vb
 Ob
 Ob
-sE
+Pi
 md
 ac
 ac
@@ -5363,7 +5363,7 @@ ab
 aa
 af
 ao
-Mc
+LR
 aB
 aB
 bQ
@@ -5372,7 +5372,7 @@ cx
 cL
 cF
 cZ
-JC
+XH
 dM
 dM
 dM
@@ -5716,13 +5716,13 @@ ap
 aH
 bl
 aH
-SR
+bS
 ap
 cx
 cL
 cF
 dc
-Xa
+du
 dO
 ei
 dO
@@ -5889,7 +5889,7 @@ bL
 aw
 aw
 aw
-ed
+JN
 aw
 aw
 aw
@@ -5969,7 +5969,7 @@ ma
 ck
 cv
 mz
-ed
+JN
 fg
 am
 aa
@@ -6063,7 +6063,7 @@ ab
 aa
 af
 aq
-Hl
+QL
 aJ
 aJ
 bW
@@ -6072,7 +6072,7 @@ cx
 cL
 cF
 dc
-Yk
+QI
 dT
 dT
 dT
@@ -6149,7 +6149,7 @@ ex
 dc
 eM
 ct
-vs
+mE
 cF
 cF
 cF
@@ -6365,7 +6365,7 @@ cR
 di
 gF
 ha
-Hg
+Ay
 hA
 di
 cF
@@ -6416,7 +6416,7 @@ ar
 aP
 br
 aP
-Df
+bY
 ar
 cx
 cO
@@ -6506,7 +6506,7 @@ di
 gH
 gG
 gG
-uw
+hB
 di
 mR
 cF
@@ -6651,7 +6651,7 @@ di
 mR
 cF
 eT
-Sx
+GJ
 ja
 jt
 jV
@@ -6763,7 +6763,7 @@ ab
 aa
 af
 as
-Ui
+wb
 aR
 aR
 cc
@@ -7116,7 +7116,7 @@ at
 aX
 bx
 aX
-qs
+ce
 at
 cx
 cL
@@ -7463,7 +7463,7 @@ ac
 ac
 af
 au
-Sn
+pI
 aZ
 aZ
 ci
@@ -7481,14 +7481,14 @@ eW
 fu
 fu
 fu
-Mh
+OD
 eW
 gw
 gw
 gw
 gw
 eW
-Mh
+OD
 in
 fu
 fu
@@ -7708,14 +7708,14 @@ aa
 aa
 aa
 jQ
-yA
+ln
 lu
 lu
 lH
 lH
 lH
 jQ
-OE
+mc
 lH
 lH
 lu
@@ -7761,14 +7761,14 @@ eX
 fu
 fu
 fu
-Mh
+OD
 eW
 gw
 gw
 gw
 gw
 eW
-Mh
+OD
 in
 fu
 fu
@@ -7778,14 +7778,14 @@ aa
 aa
 aa
 jQ
-yA
+ln
 lu
 lu
 lH
 lH
 lH
 jQ
-OE
+mc
 lH
 lH
 lu

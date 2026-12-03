@@ -3,6 +3,13 @@
 /obj/structure/fence,
 /turf/open/floor/plating/dirt/planetary,
 /area/template_noop)
+"am" = (
+/obj/effect/turf_decal/siding/wideplating/terracotta{
+	dir = 1
+	},
+/obj/item/plant_tray/soil,
+/turf/open/floor/plating/grass,
+/area/template_noop)
 "an" = (
 /obj/effect/turf_decal/tile/blue/opposingcorners{
 	dir = 1
@@ -175,6 +182,10 @@
 	},
 /turf/open/floor/plating/grass,
 /area/template_noop)
+"cV" = (
+/obj/item/plant_tray/soil,
+/turf/open/floor/plating/grass,
+/area/template_noop)
 "dg" = (
 /turf/open/floor/plating/beach/water{
 	dir = 9
@@ -320,6 +331,10 @@
 /area/template_noop)
 "fw" = (
 /turf/open/floor/plating/asteroid/planetary,
+/area/template_noop)
+"fQ" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
 /area/template_noop)
 "fR" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -714,13 +729,6 @@
 /obj/effect/landmark/loneops,
 /turf/open/floor/plating/grass,
 /area/template_noop)
-"lH" = (
-/obj/effect/turf_decal/siding/wideplating/terracotta{
-	dir = 1
-	},
-/obj/item/plant_tray/soil,
-/turf/open/floor/plating/grass,
-/area/template_noop)
 "lI" = (
 /obj/structure/flora/ausbushes/sparsegrass,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -916,22 +924,6 @@
 "pK" = (
 /obj/structure/cable/yellow,
 /turf/open/floor/plating/asteroid/planetary,
-/area/template_noop)
-"pU" = (
-/obj/effect/turf_decal/siding/wood,
-/obj/item/reagent_containers/cup/bucket{
-	pixel_x = 12;
-	pixel_y = 7
-	},
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/item/plant_seeds/preset/whitebeet,
-/turf/open/floor/wood,
 /area/template_noop)
 "pW" = (
 /obj/effect/landmark/start/assistant,
@@ -1463,10 +1455,6 @@
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/plating/dirt/planetary,
 /area/template_noop)
-"yR" = (
-/obj/item/plant_tray/soil,
-/turf/open/floor/plating/grass,
-/area/template_noop)
 "yW" = (
 /obj/structure/sink/puddle,
 /turf/open/floor/plating/grass,
@@ -1561,6 +1549,14 @@
 "AU" = (
 /obj/machinery/light/small/broken/directional/east,
 /turf/open/floor/plating/dirt/planetary,
+/area/template_noop)
+"AV" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old{
+	name = "Seamoth fragment";
+	pixel_x = -3;
+	pixel_y = 5
+	},
+/turf/open/floor/plating/beach/water,
 /area/template_noop)
 "AX" = (
 /obj/machinery/door/poddoor/shutters{
@@ -1770,10 +1766,6 @@
 /obj/item/storage/backpack/satchel/flat/treasure,
 /turf/open/floor/plating/beach/sand,
 /area/template_noop)
-"DK" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
-/area/template_noop)
 "DO" = (
 /obj/item/storage/basket/easter{
 	pixel_y = 8;
@@ -1923,19 +1915,27 @@
 	slowdown = 0
 	},
 /area/template_noop)
+"FS" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/item/reagent_containers/cup/bucket{
+	pixel_x = 12;
+	pixel_y = 7
+	},
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/turf/open/floor/wood,
+/area/template_noop)
 "FV" = (
 /obj/effect/turf_decal/sand/plating,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable/yellow,
 /turf/open/floor/plating/asteroid/planetary,
-/area/template_noop)
-"FW" = (
-/obj/effect/decal/cleanable/robot_debris/old{
-	name = "Seamoth fragment";
-	pixel_x = -3;
-	pixel_y = 5
-	},
-/turf/open/floor/plating/beach/water,
 /area/template_noop)
 "Gi" = (
 /turf/open/floor/plating/dirt/planetary,
@@ -2587,11 +2587,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/mineral/titanium,
 /area/template_noop)
-"Sg" = (
-/mob/living/basic/turkey/tom,
-/obj/structure/closet/crate/critter,
-/turf/open/floor/mineral/plastitanium,
-/area/template_noop)
 "Sj" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -3130,6 +3125,11 @@
 "Zw" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/dirt/planetary,
+/area/template_noop)
+"ZK" = (
+/mob/living/basic/turkey/tom,
+/obj/structure/closet/crate/critter,
+/turf/open/floor/mineral/plastitanium,
 /area/template_noop)
 "ZZ" = (
 /obj/effect/turf_decal/sand/plating,
@@ -6509,9 +6509,9 @@ gf
 gf
 gf
 Kg
-lH
-yR
-yR
+am
+cV
+cV
 Mg
 Mg
 Mg
@@ -6643,9 +6643,9 @@ gf
 bj
 PO
 FH
-lH
+am
 yW
-yR
+cV
 Mg
 Mg
 Mg
@@ -6777,9 +6777,9 @@ gf
 gf
 gf
 FH
-lH
-yR
-yR
+am
+cV
+cV
 Mg
 Mg
 Mg
@@ -6908,7 +6908,7 @@ Mg
 Mg
 gf
 bE
-DK
+fQ
 gf
 FH
 Du
@@ -7178,7 +7178,7 @@ gf
 tf
 sV
 gf
-pU
+FS
 Du
 DS
 Mg
@@ -8961,7 +8961,7 @@ LO
 pz
 Zw
 Zw
-Sg
+ZK
 Gi
 MT
 iB
@@ -13959,7 +13959,7 @@ gm
 gm
 gm
 gm
-FW
+AV
 gm
 gm
 gm

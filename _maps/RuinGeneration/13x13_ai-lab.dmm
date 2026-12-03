@@ -17,9 +17,16 @@
 	},
 /turf/open/floor/circuit/red,
 /area/ruin/powered)
-"ef" = (
-/obj/effect/decal/cleanable/oil/streak,
+"cM" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
 /turf/open/floor/iron/tech/grid,
+/area/ruin/powered)
+"db" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/carpet/black,
 /area/ruin/powered)
 "er" = (
 /obj/machinery/power/smes{
@@ -68,22 +75,12 @@
 	},
 /turf/open/floor/carpet/black,
 /area/ruin/powered)
-"lX" = (
-/obj/effect/decal/cleanable/robot_debris/old,
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 1
-	},
-/turf/open/floor/iron/tech/grid,
-/area/ruin/powered)
 "py" = (
 /obj/structure/sign/warning/electric_shock,
 /turf/closed/wall/r_wall,
 /area/ruin/powered)
-"qg" = (
-/obj/effect/decal/cleanable/oil/slippery,
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 1
-	},
+"qu" = (
+/obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
 "sx" = (
@@ -139,9 +136,19 @@
 "tO" = (
 /turf/open/floor/circuit/red,
 /area/ruin/powered)
-"tV" = (
-/obj/effect/decal/cleanable/robot_debris/limb,
-/turf/open/floor/iron/tech/grid,
+"ul" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old,
+/obj/machinery/camera{
+	c_tag = "Telecomms - Server Room - Aft-Port";
+	dir = 6
+	},
+/obj/effect/decal/cleanable/blood/tracks,
+/obj/item/ammo_casing/c9mm{
+	dir = 8;
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/turf/open/floor/carpet/black,
 /area/ruin/powered)
 "uw" = (
 /turf/template_noop,
@@ -149,6 +156,12 @@
 "vj" = (
 /obj/machinery/holopad,
 /turf/open/floor/iron/tech/grid,
+/area/ruin/powered)
+"vv" = (
+/obj/structure/ai_core{
+	name = "broken AI core"
+	},
+/turf/open/floor/circuit/red,
 /area/ruin/powered)
 "vX" = (
 /obj/effect/spawner/structure/window/reinforced/plasma,
@@ -170,6 +183,13 @@
 /obj/effect/decal/cleanable/blood/tracks,
 /obj/effect/mob_spawn/human/corpse/nanotrasensoldier,
 /turf/open/floor/carpet/black,
+/area/ruin/powered)
+"yN" = (
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
 "AP" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/east,
@@ -197,10 +217,6 @@
 "Dy" = (
 /obj/item/ammo_casing/c9mm,
 /turf/open/floor/carpet/black,
-/area/ruin/powered)
-"EN" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
 "Fw" = (
 /turf/open/floor/circuit/red/anim,
@@ -271,13 +287,6 @@
 /obj/effect/spawner/random/ruinloot/important,
 /turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
-"Nt" = (
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 1
-	},
-/turf/open/floor/iron/tech/grid,
-/area/ruin/powered)
 "NP" = (
 /obj/effect/turf_decal/caution/stand_clear{
 	dir = 1
@@ -301,9 +310,12 @@
 	},
 /turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
-"PD" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/carpet/black,
+"PY" = (
+/obj/effect/decal/cleanable/blood/oil/slippery,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
 "Qa" = (
 /obj/effect/spawner/random/ruinloot/important,
@@ -314,32 +326,20 @@
 /obj/effect/spawner/random/ruinloot/important,
 /turf/open/floor/carpet/black,
 /area/ruin/powered)
-"RT" = (
-/obj/effect/decal/cleanable/oil,
+"Rq" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/iron/tech/grid,
+/area/ruin/powered)
+"Sj" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/limb,
 /turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
 "SV" = (
 /turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
-"TP" = (
-/obj/effect/decal/cleanable/robot_debris/old,
-/obj/machinery/camera{
-	c_tag = "Telecomms - Server Room - Aft-Port";
-	dir = 6
-	},
-/obj/effect/decal/cleanable/blood/tracks,
-/obj/item/ammo_casing/c9mm{
-	dir = 8;
-	pixel_x = 3;
-	pixel_y = 3
-	},
-/turf/open/floor/carpet/black,
-/area/ruin/powered)
-"UH" = (
-/obj/structure/ai_core{
-	name = "broken AI core"
-	},
-/turf/open/floor/circuit/red,
+"TT" = (
+/obj/effect/decal/cleanable/blood/splatter/oil,
+/turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
 "WX" = (
 /obj/machinery/door/airlock/grunge{
@@ -406,11 +406,11 @@ er
 Kx
 MV
 JS
-EN
+Rq
 ZS
 JG
 Os
-EN
+Rq
 JS
 "}
 (3,1,1) = {"
@@ -421,10 +421,10 @@ SV
 SV
 SV
 WX
-RT
+qu
 SV
-tV
-ef
+Sj
+TT
 SV
 tD
 "}
@@ -437,7 +437,7 @@ ew
 Kp
 GZ
 SV
-ef
+TT
 SV
 SV
 SV
@@ -466,7 +466,7 @@ tO
 tO
 tO
 KU
-lX
+cM
 SV
 SV
 SV
@@ -482,7 +482,7 @@ Fw
 gf
 JS
 tL
-ef
+TT
 al
 JD
 CO
@@ -496,7 +496,7 @@ Ib
 Xd
 tO
 BT
-qg
+PY
 SV
 iT
 jp
@@ -520,17 +520,17 @@ JS
 "}
 (10,1,1) = {"
 JS
-UH
+vv
 sx
 tA
 tO
 tO
 KU
-Nt
+yN
 SV
 wO
-TP
-PD
+ul
+db
 JS
 "}
 (11,1,1) = {"

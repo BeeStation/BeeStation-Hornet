@@ -189,11 +189,6 @@
 /obj/effect/turf_decal/box,
 /turf/open/floor/iron/white/smooth_large,
 /area/shuttle/escape)
-"bp" = (
-/obj/effect/decal/cleanable/oil,
-/obj/structure/extinguisher_cabinet/directional/north,
-/turf/open/floor/iron/freezer,
-/area/shuttle/escape)
 "br" = (
 /obj/machinery/iv_drip,
 /obj/structure/bed/roller,
@@ -337,6 +332,10 @@
 	dir = 8
 	},
 /area/shuttle/escape)
+"ci" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
+/area/shuttle/escape)
 "cS" = (
 /obj/machinery/status_display/evac/directional/west,
 /obj/effect/turf_decal/siding/wood{
@@ -401,6 +400,10 @@
 	},
 /turf/open/floor/wood,
 /area/shuttle/escape)
+"hK" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/carpet/grimy,
+/area/shuttle/escape)
 "hM" = (
 /obj/structure/chair/fancy/shuttle{
 	dir = 1
@@ -453,6 +456,11 @@
 	},
 /turf/open/floor/wood,
 /area/shuttle/escape)
+"qF" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/status_display/evac/directional/east,
+/turf/open/floor/wood,
+/area/shuttle/escape)
 "rb" = (
 /obj/machinery/door/airlock{
 	name = "Unit 2"
@@ -498,16 +506,10 @@
 	},
 /turf/open/floor/iron,
 /area/shuttle/escape)
-"uH" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/open/floor/wood,
-/area/shuttle/escape)
-"wx" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/carpet/grimy,
+"wM" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "ys" = (
 /obj/structure/table/wood/bar{
@@ -542,11 +544,6 @@
 	},
 /turf/open/floor/wood,
 /area/shuttle/escape)
-"Bv" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/status_display/evac/directional/east,
-/turf/open/floor/wood,
-/area/shuttle/escape)
 "BP" = (
 /obj/structure/shuttle/engine/heater,
 /obj/effect/spawner/structure/window/reinforced/shuttle,
@@ -565,11 +562,6 @@
 	dir = 1
 	},
 /turf/open/floor/iron/white/smooth_edge,
-/area/shuttle/escape)
-"EY" = (
-/obj/structure/mirror/directional/north,
-/obj/structure/sink/directional/south,
-/turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "Fm" = (
 /obj/effect/turf_decal/siding/wood{
@@ -684,6 +676,18 @@
 	},
 /turf/open/floor/iron/white,
 /area/shuttle/escape)
+"PN" = (
+/obj/structure/mirror/directional/north,
+/obj/structure/sink/directional/south,
+/turf/open/floor/iron/freezer,
+/area/shuttle/escape)
+"PV" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/shuttle/escape)
 "Qu" = (
 /obj/structure/extinguisher_cabinet{
 	pixel_x = 27
@@ -787,10 +791,6 @@
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/iron,
 /area/shuttle/escape)
-"ZV" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
-/area/shuttle/escape)
 
 (1,1,1) = {"
 aa
@@ -829,12 +829,12 @@ ab
 oF
 cS
 aZ
-wx
+hK
 aZ
 bH
 Xz
 ab
-bp
+wM
 YJ
 bx
 ab
@@ -858,7 +858,7 @@ bO
 bQ
 kS
 ab
-EY
+PN
 ab
 ab
 BP
@@ -882,7 +882,7 @@ bP
 bQ
 rp
 ab
-EY
+PN
 rb
 Xg
 BP
@@ -918,7 +918,7 @@ ah
 an
 at
 ab
-uH
+PV
 kS
 kS
 Vx
@@ -966,7 +966,7 @@ ai
 ao
 NU
 ab
-ZV
+ci
 kS
 ys
 tV
@@ -1023,7 +1023,7 @@ aY
 ek
 hS
 Zw
-Bv
+qF
 kj
 KT
 br

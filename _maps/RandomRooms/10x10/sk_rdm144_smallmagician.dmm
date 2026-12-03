@@ -13,10 +13,16 @@
 "ad" = (
 /obj/machinery/vending/boozeomat,
 /obj/structure/window/reinforced/spawner/directional/west,
-/turf/open/floor/iron/cafeteria,
+/turf/open/floor/plating,
 /area/template_noop)
 "ae" = (
 /obj/effect/spawner/random/structure/crate_abandoned,
+/turf/open/floor/plating,
+/area/template_noop)
+"af" = (
+/obj/structure/table_frame/wood,
+/obj/item/stack/sheet/wood,
+/obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
 "ag" = (
@@ -104,8 +110,22 @@
 /obj/structure/grille/broken,
 /turf/open/floor/plating,
 /area/template_noop)
+"aw" = (
+/obj/machinery/light/small{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/template_noop)
 "ax" = (
 /obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/plating,
+/area/template_noop)
+"ay" = (
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
 "az" = (
@@ -149,12 +169,16 @@
 /turf/open/floor/iron/cafeteria,
 /area/template_noop)
 "aG" = (
-/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/plating,
 /area/template_noop)
 "aH" = (
 /obj/machinery/vending/autodrobe,
 /turf/open/floor/wood,
+/area/template_noop)
+"aI" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "aJ" = (
 /obj/structure/table/wood,
@@ -176,6 +200,10 @@
 /obj/structure/window/reinforced/spawner/directional/west,
 /obj/effect/spawner/random/entertainment/gambling,
 /turf/open/floor/iron/cafeteria,
+/area/template_noop)
+"aN" = (
+/obj/item/kirbyplants/random,
+/turf/open/floor/wood,
 /area/template_noop)
 "aO" = (
 /obj/effect/decal/cleanable/insectguts,
@@ -232,45 +260,43 @@
 "aY" = (
 /turf/open/floor/monotile/steel,
 /area/template_noop)
-"AG" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/template_noop)
-"Ee" = (
+"aZ" = (
 /obj/structure/grille/broken,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
-"Ir" = (
+"cr" = (
 /obj/structure/table_frame/wood,
 /obj/item/stack/sheet/wood,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/iron/cafeteria,
 /area/template_noop)
-"IK" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/template_noop)
-"Kk" = (
+"rz" = (
 /obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
+/area/template_noop)
+"En" = (
+/obj/effect/decal/cleanable/blood/oil{
+	icon_state = "floor5"
+	},
+/obj/structure/grille/broken,
+/turf/open/floor/plating,
+/area/template_noop)
+"RW" = (
+/obj/machinery/vending/boozeomat,
+/obj/structure/window/reinforced/spawner/directional/west,
+/turf/open/floor/iron/cafeteria,
 /area/template_noop)
 
 (1,1,1) = {"
 aS
 aa
 aC
-as
+En
 aa
 aa
 aa
-ao
+aG
 aa
 aa
 "}
@@ -284,7 +310,7 @@ aV
 al
 al
 av
-aG
+aI
 "}
 (3,1,1) = {"
 aa
@@ -292,14 +318,14 @@ aO
 al
 aH
 aL
-Kk
+rz
 aD
 ar
 aD
 aa
 "}
 (4,1,1) = {"
-Ee
+aZ
 ak
 al
 ap
@@ -308,10 +334,10 @@ aL
 az
 aR
 az
-ao
+aG
 "}
 (5,1,1) = {"
-AG
+ay
 aE
 aV
 aL
@@ -341,7 +367,7 @@ al
 aK
 al
 al
-ad
+RW
 aM
 ag
 aP
@@ -367,18 +393,18 @@ aT
 al
 an
 am
-Ir
+cr
 aP
 "}
 (10,1,1) = {"
 aa
 aa
-Ee
+aZ
 aa
 aa
-IK
+aw
 aa
-aG
+aI
 ax
 aa
 "}

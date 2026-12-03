@@ -30,6 +30,15 @@
 /obj/item/food/deadmouse,
 /turf/open/floor/iron/dark,
 /area/template_noop)
+"ah" = (
+/obj/structure/window/reinforced/spawner/directional/east,
+/obj/structure/window/reinforced/spawner/directional/north,
+/obj/structure/window/reinforced/spawner/directional/west,
+/mob/living/basic/chicken{
+	name = "Cletus"
+	},
+/turf/open/floor/engine,
+/area/template_noop)
 "ai" = (
 /obj/effect/decal/cleanable/vomit/old,
 /turf/open/floor/iron/dark,
@@ -80,6 +89,13 @@
 /obj/structure/chair/stool,
 /turf/open/floor/engine,
 /area/template_noop)
+"av" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/mob/living/basic/chicken{
+	name = "Bloodthirsty Peckins"
+	},
+/turf/open/floor/engine,
+/area/template_noop)
 "aw" = (
 /obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/floor/engine,
@@ -89,12 +105,14 @@
 /obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/floor/engine,
 /area/template_noop)
-"aA" = (
-/obj/effect/decal/cleanable/oil{
-	icon_state = "floor6"
+"az" = (
+/obj/structure/window/reinforced/spawner/directional/south,
+/obj/structure/window/reinforced/spawner/directional/west,
+/obj/structure/window/reinforced/spawner/directional/east,
+/mob/living/basic/chicken{
+	name = "Kentucky Fried Terror"
 	},
-/obj/effect/decal/cleanable/robot_debris/old,
-/turf/open/floor/iron/dark,
+/turf/open/floor/engine,
 /area/template_noop)
 "aB" = (
 /obj/structure/window/reinforced/spawner/directional/west,
@@ -110,10 +128,6 @@
 "aE" = (
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/engine,
-/area/template_noop)
-"aG" = (
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/iron/dark,
 /area/template_noop)
 "aH" = (
 /obj/structure/table,
@@ -131,6 +145,13 @@
 /area/template_noop)
 "aK" = (
 /obj/structure/window/reinforced/spawner/directional/south,
+/turf/open/floor/engine,
+/area/template_noop)
+"aL" = (
+/obj/structure/window/reinforced/spawner/directional/south,
+/mob/living/basic/chicken{
+	name = "Killer Cluck"
+	},
 /turf/open/floor/engine,
 /area/template_noop)
 "aM" = (
@@ -215,42 +236,6 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/template_noop)
-"tC" = (
-/obj/structure/window/reinforced/spawner/directional/north,
-/mob/living/basic/chicken{
-	name = "Bloodthirsty Peckins"
-	},
-/turf/open/floor/engine,
-/area/template_noop)
-"yM" = (
-/obj/structure/window/reinforced/spawner/directional/east,
-/obj/structure/window/reinforced/spawner/directional/north,
-/obj/structure/window/reinforced/spawner/directional/west,
-/mob/living/basic/chicken{
-	name = "Cletus"
-	},
-/turf/open/floor/engine,
-/area/template_noop)
-"zC" = (
-/obj/structure/window/reinforced/spawner/directional/south,
-/obj/structure/window/reinforced/spawner/directional/west,
-/obj/structure/window/reinforced/spawner/directional/east,
-/mob/living/basic/chicken{
-	name = "Kentucky Fried Terror"
-	},
-/turf/open/floor/engine,
-/area/template_noop)
-"DG" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/iron/dark,
-/area/template_noop)
-"Er" = (
-/obj/structure/window/reinforced/spawner/directional/south,
-/mob/living/basic/chicken{
-	name = "Killer Cluck"
-	},
-/turf/open/floor/engine,
-/area/template_noop)
 "Hq" = (
 /obj/item/trash/popcorn,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -261,6 +246,14 @@
 	color = "#666666"
 	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/turf/open/floor/iron/dark,
+/area/template_noop)
+"OS" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/iron/dark,
+/area/template_noop)
+"QE" = (
+/obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "RY" = (
@@ -292,10 +285,17 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/template_noop)
+"Ze" = (
+/obj/effect/decal/cleanable/blood/oil{
+	icon_state = "floor6"
+	},
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old,
+/turf/open/floor/iron/dark,
+/area/template_noop)
 
 (1,1,1) = {"
 aa
-yM
+ah
 ak
 at
 aa
@@ -306,11 +306,11 @@ aP
 aR
 "}
 (2,1,1) = {"
-DG
+OS
 aa
 al
 aa
-aA
+Ze
 aa
 aI
 aa
@@ -345,7 +345,7 @@ aU
 aa
 aa
 VF
-tC
+av
 aC
 aC
 aK
@@ -360,7 +360,7 @@ Im
 aw
 aC
 aE
-Er
+aL
 aZ
 aa
 aa
@@ -395,7 +395,7 @@ aa
 aa
 aa
 aa
-aG
+QE
 aa
 aa
 aa
@@ -405,7 +405,7 @@ aX
 aa
 aj
 as
-zC
+az
 aa
 aa
 aa

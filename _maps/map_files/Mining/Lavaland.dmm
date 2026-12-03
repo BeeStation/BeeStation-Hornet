@@ -402,6 +402,16 @@
 	},
 /turf/open/floor/iron/grid/steel,
 /area/mine/laborcamp)
+"ck" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/cable/yellow,
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 1
+	},
+/obj/structure/spider/stickyweb,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospostengine)
 "cl" = (
 /obj/structure/fence/corner{
 	dir = 4
@@ -424,6 +434,15 @@
 /obj/item/electronics/firealarm,
 /turf/open/floor/plating/asteroid,
 /area/mine/atmospostengine)
+"cq" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/structure/extinguisher_cabinet{
+	pixel_x = -26
+	},
+/turf/open/floor/wood,
+/area/mine/living_quarters)
 "cs" = (
 /obj/effect/turf_decal/tile/brown/half/contrasted{
 	dir = 8
@@ -573,10 +592,6 @@
 	},
 /turf/open/floor/iron,
 /area/mine/living_quarters)
-"dG" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "dJ" = (
 /obj/structure/stone_tile/block{
 	dir = 1
@@ -618,16 +633,6 @@
 	},
 /turf/open/lava/smooth/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"dS" = (
-/obj/machinery/door/window/westleft{
-	dir = 4
-	},
-/obj/structure/table/reinforced,
-/obj/structure/barricade/wooden/crude,
-/obj/machinery/door/firedoor,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmosposthallway)
 "dW" = (
 /obj/effect/turf_decal/loading_area{
 	dir = 8
@@ -978,11 +983,6 @@
 	},
 /turf/open/floor/iron,
 /area/mine/laborcamp/security)
-"ga" = (
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/tile/red/anticorner/contrasted,
-/turf/open/floor/iron,
-/area/mine/laborcamp/security)
 "gb" = (
 /obj/machinery/recharge_station,
 /obj/item/radio/intercom/directional/west,
@@ -1060,6 +1060,11 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/wood,
 /area/mine/living_quarters)
+"gC" = (
+/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible/layer2,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospost)
 "gI" = (
 /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/visible/layer4{
 	dir = 4
@@ -1206,6 +1211,11 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
+"hw" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospostengine)
 "hz" = (
 /obj/structure/stone_tile,
 /obj/structure/stone_tile/cracked{
@@ -1237,17 +1247,6 @@
 /obj/machinery/light,
 /turf/open/floor/iron,
 /area/mine/living_quarters)
-"hM" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 9
-	},
-/obj/effect/turf_decal/bot,
-/obj/machinery/seeder,
-/obj/effect/turf_decal/tile/green/anticorner/contrasted{
-	dir = 1
-	},
-/turf/open/floor/iron/techmaint,
-/area/mine/laborcamp)
 "hP" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -1281,6 +1280,12 @@
 	dir = 8
 	},
 /turf/open/floor/iron,
+/area/mine/atmospost)
+"hX" = (
+/obj/effect/decal/cleanable/glass,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/mine/atmospost)
 "ia" = (
 /obj/structure/stone_tile/surrounding_tile{
@@ -1355,6 +1360,15 @@
 	},
 /turf/open/lava/smooth/lava_land_surface,
 /area/lavaland/surface/outdoors)
+"iq" = (
+/obj/structure/extinguisher_cabinet/directional/south,
+/obj/structure/table,
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/tile/brown/anticorner/contrasted{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/mine/atmospost)
 "iu" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 4
@@ -1646,6 +1660,14 @@
 	initial_gas_mix = "o2=14;n2=5;co2=13;plasma=0.25;TEMP=300"
 	},
 /area/mine/atmospost)
+"jT" = (
+/obj/effect/turf_decal/stripes/closeup,
+/obj/machinery/door/firedoor,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/blood/oil/slippery,
+/obj/structure/spider/stickyweb,
+/turf/open/floor/catwalk_floor/iron,
+/area/mine/atmospostengine)
 "jU" = (
 /obj/machinery/button/door/directional/east{
 	name = "Emergency Nitrogen Tank Vent ";
@@ -1704,6 +1726,14 @@
 	},
 /turf/open/floor/iron,
 /area/mine/atmosposthallway)
+"kp" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/sign/poster/official/nanotrasen_logo{
+	pixel_y = -32
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospost)
 "ks" = (
 /obj/structure/stone_tile,
 /obj/structure/stone_tile{
@@ -1756,16 +1786,6 @@
 	initial_gas_mix = "o2=14;n2=5;co2=13;plasma=0.25;TEMP=300"
 	},
 /area/mine/atmosposthallway)
-"kI" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/cable/yellow,
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 1
-	},
-/obj/structure/spider/stickyweb,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospostengine)
 "kL" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/asteroid,
@@ -1974,6 +1994,18 @@
 	},
 /turf/open/floor/wood,
 /area/mine/living_quarters)
+"me" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/bot,
+/obj/item/plant_tray,
+/obj/item/plant_seeds/preset/soybean,
+/obj/effect/turf_decal/tile/green/half/contrasted{
+	dir = 4
+	},
+/turf/open/floor/iron/techmaint,
+/area/mine/laborcamp)
 "mf" = (
 /obj/structure/foamedmetal,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -1989,14 +2021,6 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"mj" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospostengine)
 "ml" = (
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/structure/cable/yellow,
@@ -2079,6 +2103,11 @@
 "mD" = (
 /turf/closed/indestructible/riveted/boss/see_through,
 /area/lavaland/surface/outdoors)
+"mJ" = (
+/obj/structure/extinguisher_cabinet/directional/east,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospost)
 "mK" = (
 /obj/structure/stone_tile/block{
 	dir = 8
@@ -2131,18 +2160,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/mine/gateway)
-"nc" = (
-/obj/effect/decal/cleanable/glass,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
-"nd" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "ne" = (
 /obj/structure/marker_beacon,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
@@ -2296,11 +2313,6 @@
 /obj/item/stack/cable_coil,
 /turf/open/floor/iron/dark,
 /area/mine/atmosposthallway)
-"oq" = (
-/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible/layer2,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "os" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
@@ -2392,18 +2404,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/plating/asteroid,
 /area/mine/atmospost)
-"ph" = (
-/obj/structure/railing,
-/obj/effect/turf_decal/stripes/line,
-/obj/effect/turf_decal/bot,
-/obj/item/plant_tray,
-/obj/item/plant_seeds/preset/onion,
-/obj/machinery/light,
-/obj/effect/turf_decal/tile/green/half/contrasted{
-	dir = 8
-	},
-/turf/open/floor/iron/techmaint,
-/area/mine/laborcamp)
 "pi" = (
 /turf/open/floor/iron/dark,
 /area/mine/atmospostengine)
@@ -2474,6 +2474,18 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/techmaint,
 /area/mine/living_quarters)
+"px" = (
+/obj/machinery/camera{
+	c_tag = "Crew Area";
+	dir = 9
+	},
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/tile/bar/opposingcorners,
+/obj/structure/sign/poster/official/random{
+	pixel_x = 32
+	},
+/turf/open/floor/iron/checker,
+/area/mine/production)
 "pz" = (
 /obj/structure/stone_tile/cracked{
 	dir = 8
@@ -2490,6 +2502,18 @@
 /obj/structure/stone_tile,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
+"pB" = (
+/obj/structure/railing,
+/obj/effect/turf_decal/stripes/line,
+/obj/effect/turf_decal/bot,
+/obj/item/plant_tray,
+/obj/item/plant_seeds/preset/onion,
+/obj/machinery/light,
+/obj/effect/turf_decal/tile/green/half/contrasted{
+	dir = 8
+	},
+/turf/open/floor/iron/techmaint,
+/area/mine/laborcamp)
 "pF" = (
 /obj/machinery/camera{
 	c_tag = "Labor Camp External";
@@ -2519,6 +2543,12 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/techmaint,
 /area/mine/living_quarters)
+"pL" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospost)
 "pN" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 4
@@ -2595,6 +2625,23 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/catwalk_floor/iron,
 /area/mine/atmosposthallway)
+"qp" = (
+/obj/structure/frame/computer{
+	anchored = 1;
+	dir = 8
+	},
+/obj/item/shard,
+/obj/item/shard,
+/obj/item/shard{
+	pixel_y = -3;
+	pixel_x = 2
+	},
+/obj/effect/decal/cleanable/glass,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/effect/turf_decal/bot,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospost)
 "qr" = (
 /obj/item/radio/intercom/directional/west,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -2649,14 +2696,6 @@
 /obj/machinery/gear_requisition/mining,
 /turf/open/floor/iron/dark,
 /area/mine/gateway)
-"qQ" = (
-/obj/effect/turf_decal/stripes/closeup,
-/obj/machinery/door/firedoor,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/oil/slippery,
-/obj/structure/spider/stickyweb,
-/turf/open/floor/catwalk_floor/iron,
-/area/mine/atmospostengine)
 "qR" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -2683,11 +2722,6 @@
 	},
 /turf/open/floor/iron,
 /area/mine/laborcamp/security)
-"qU" = (
-/obj/structure/extinguisher_cabinet/directional/east,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "qZ" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
@@ -2717,17 +2751,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron,
 /area/mine/atmospost)
-"rp" = (
-/obj/structure/railing,
-/obj/effect/turf_decal/stripes/line,
-/obj/effect/turf_decal/bot,
-/obj/item/plant_tray,
-/obj/item/plant_seeds/preset/carrot,
-/obj/effect/turf_decal/tile/green/half/contrasted{
-	dir = 8
-	},
-/turf/open/floor/iron/techmaint,
-/area/mine/laborcamp)
 "rt" = (
 /obj/structure/stone_tile{
 	dir = 4
@@ -2846,23 +2869,6 @@
 /obj/structure/stone_tile,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"sg" = (
-/obj/structure/frame/computer{
-	anchored = 1;
-	dir = 8
-	},
-/obj/item/shard,
-/obj/item/shard,
-/obj/item/shard{
-	pixel_y = -3;
-	pixel_x = 2
-	},
-/obj/effect/decal/cleanable/glass,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/effect/turf_decal/bot,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "sh" = (
 /obj/structure/stone_tile{
 	dir = 4
@@ -3086,22 +3092,6 @@
 	},
 /turf/open/lava/smooth/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"tq" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 5
-	},
-/obj/effect/turf_decal/bot,
-/obj/item/plant_tray,
-/obj/item/plant_scanner,
-/obj/machinery/camera{
-	c_tag = "Labor Camp Hydroponics";
-	dir = 9
-	},
-/obj/effect/turf_decal/tile/green/anticorner/contrasted{
-	dir = 4
-	},
-/turf/open/floor/iron/techmaint,
-/area/mine/laborcamp)
 "tu" = (
 /obj/machinery/mech_bay_recharge_port{
 	dir = 2
@@ -3172,6 +3162,21 @@
 	},
 /turf/open/floor/iron,
 /area/mine/laborcamp/security)
+"tT" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospost)
+"tX" = (
+/obj/effect/decal/cleanable/blood/oil/slippery,
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/mine/atmosposthallway)
 "tY" = (
 /obj/effect/turf_decal/tile/red,
 /turf/open/floor/iron,
@@ -3193,6 +3198,11 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
+"ud" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/iron,
+/area/mine/living_quarters)
 "ue" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron,
@@ -3420,11 +3430,6 @@
 /obj/machinery/light_switch/directional/south,
 /turf/open/floor/iron,
 /area/mine/gateway)
-"vA" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/iron,
-/area/mine/living_quarters)
 "vF" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -3469,6 +3474,12 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/iron/dark,
+/area/mine/atmosposthallway)
+"vQ" = (
+/obj/structure/table,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark,
 /area/mine/atmosposthallway)
 "vT" = (
@@ -3534,6 +3545,17 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
+"wg" = (
+/obj/machinery/light_switch/directional/east,
+/obj/effect/decal/cleanable/blood/oil/slippery,
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 8
+	},
+/turf/open/floor/iron,
+/area/mine/atmosposthallway)
 "wk" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron/checker,
@@ -3745,6 +3767,14 @@
 /obj/structure/mirror/directional/east,
 /turf/open/floor/iron/freezer,
 /area/mine/laborcamp)
+"xJ" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospostengine)
 "xL" = (
 /obj/machinery/suit_storage_unit,
 /obj/machinery/light/small,
@@ -3917,22 +3947,6 @@
 /obj/machinery/camera/directional/north,
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
-/area/mine/atmospost)
-"yR" = (
-/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible/layer2,
-/mob/living/simple_animal/hostile/poison/giant_spider{
-	melee_damage = 8;
-	health = 40;
-	web_speed = 500;
-	maxHealth = 40;
-	webbing = 500;
-	wrap = 500;
-	poison_per_bite = 2;
-	cocoon_target = 500;
-	spider_team = 101
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
 /area/mine/atmospost)
 "yU" = (
 /obj/structure/stone_tile/block{
@@ -4269,21 +4283,6 @@
 	},
 /turf/open/floor/iron,
 /area/mine/laborcamp)
-"Bw" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/effect/turf_decal/bot,
-/obj/item/plant_tray,
-/obj/item/plant_seeds/preset/whitebeet,
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/green/half/contrasted{
-	dir = 4
-	},
-/turf/open/floor/iron/techmaint,
-/area/mine/laborcamp)
 "Bx" = (
 /obj/structure/stone_tile/block/cracked,
 /obj/structure/stone_tile{
@@ -4348,13 +4347,6 @@
 	},
 /turf/open/floor/iron,
 /area/mine/atmosposthallway)
-"BQ" = (
-/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible/layer2{
-	dir = 6
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "BR" = (
 /obj/structure/stone_tile/block,
 /obj/structure/stone_tile/cracked{
@@ -4438,6 +4430,20 @@
 	dir = 4
 	},
 /area/mine/atmosposthallway)
+"Cl" = (
+/obj/machinery/atmospherics/pipe/smart/simple/green/hidden{
+	dir = 4;
+	hide = 0
+	},
+/obj/machinery/airalarm/directional/north{
+	pixel_y = 22
+	},
+/obj/effect/decal/cleanable/blood/oil/slippery,
+/obj/effect/turf_decal/tile/brown/half/contrasted{
+	dir = 4
+	},
+/turf/open/floor/iron,
+/area/mine/atmospost)
 "Cm" = (
 /turf/open/floor/wood,
 /area/mine/living_quarters)
@@ -4556,6 +4562,17 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron,
 /area/mine/atmospost)
+"CW" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 9
+	},
+/obj/effect/turf_decal/bot,
+/obj/machinery/seeder,
+/obj/effect/turf_decal/tile/green/anticorner/contrasted{
+	dir = 1
+	},
+/turf/open/floor/iron/techmaint,
+/area/mine/laborcamp)
 "CX" = (
 /obj/structure/bed,
 /obj/item/bedsheet/brown,
@@ -4770,6 +4787,22 @@
 /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/visible/layer2,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
+"Eu" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 5
+	},
+/obj/effect/turf_decal/bot,
+/obj/item/plant_tray,
+/obj/item/plant_scanner,
+/obj/machinery/camera{
+	c_tag = "Labor Camp Hydroponics";
+	dir = 9
+	},
+/obj/effect/turf_decal/tile/green/anticorner/contrasted{
+	dir = 4
+	},
+/turf/open/floor/iron/techmaint,
+/area/mine/laborcamp)
 "Ew" = (
 /turf/open/floor/plating/lavaland,
 /area/mine/laborcamp)
@@ -4839,6 +4872,16 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/iron,
 /area/mine/living_quarters)
+"EM" = (
+/obj/machinery/door/window/westleft{
+	dir = 4
+	},
+/obj/structure/table/reinforced,
+/obj/structure/barricade/wooden/crude,
+/obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmosposthallway)
 "EO" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
@@ -5227,18 +5270,6 @@
 /obj/structure/lattice/catwalk/over,
 /turf/open/floor/plating,
 /area/mine/production)
-"GO" = (
-/obj/machinery/camera{
-	c_tag = "Crew Area";
-	dir = 9
-	},
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/tile/bar/opposingcorners,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
-/turf/open/floor/iron/checker,
-/area/mine/production)
 "GP" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/blood/splatter,
@@ -5425,6 +5456,21 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
+"HJ" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/bot,
+/obj/item/plant_tray,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/green/half/contrasted{
+	dir = 4
+	},
+/turf/open/floor/iron/techmaint,
+/area/mine/laborcamp)
 "HK" = (
 /obj/effect/turf_decal/siding/wideplating/dark{
 	dir = 8
@@ -5485,15 +5531,6 @@
 "If" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/techmaint/planetary,
-/area/mine/atmospostengine)
-"Ij" = (
-/obj/structure/cable,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
 /area/mine/atmospostengine)
 "Il" = (
 /obj/structure/table,
@@ -5654,15 +5691,6 @@
 /obj/structure/fluff/drake_statue/falling,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"Jj" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -26
-	},
-/turf/open/floor/wood,
-/area/mine/living_quarters)
 "Jk" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -5821,11 +5849,6 @@
 /obj/structure/sign/warning/docking,
 /turf/closed/wall,
 /area/mine/atmosposthallway)
-"Kl" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "Km" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
@@ -6138,16 +6161,6 @@
 	},
 /turf/open/floor/iron,
 /area/mine/laborcamp)
-"Mr" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/camera/directional/north{
-	c_tag = "Labor Camp Monitoring"
-	},
-/obj/effect/turf_decal/tile/red/half/contrasted{
-	dir = 4
-	},
-/turf/open/floor/iron,
-/area/mine/laborcamp/security)
 "Mw" = (
 /obj/structure/fence{
 	dir = 4
@@ -6171,14 +6184,13 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/carpet/blue,
 /area/mine/living_quarters)
-"MK" = (
-/obj/machinery/light_switch/directional/east,
-/obj/effect/decal/cleanable/oil/slippery,
+"MH" = (
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/stripes/line{
-	dir = 4
+	dir = 1
 	},
 /obj/effect/turf_decal/siding/thinplating{
-	dir = 8
+	dir = 6
 	},
 /turf/open/floor/iron,
 /area/mine/atmosposthallway)
@@ -6191,12 +6203,6 @@
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
 /area/mine/atmospostengine)
-"MX" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "MY" = (
 /obj/machinery/firealarm{
 	dir = 4;
@@ -6248,14 +6254,6 @@
 /obj/effect/turf_decal/box,
 /turf/open/floor/iron/dark,
 /area/mine/gateway)
-"Nl" = (
-/obj/machinery/light/small,
-/obj/item/plant_tray/pot/random,
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/mine/laborcamp)
 "Nm" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -6276,11 +6274,13 @@
 	},
 /turf/open/floor/iron,
 /area/mine/atmospost)
-"Nz" = (
-/obj/effect/decal/cleanable/dirt/dust,
+"Nu" = (
+/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible/layer2{
+	dir = 6
+	},
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
-/area/mine/atmospostengine)
+/area/mine/atmospost)
 "NA" = (
 /turf/closed/wall/r_wall,
 /area/mine/atmospost)
@@ -6392,35 +6392,10 @@
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
 /area/mine/atmospost)
-"NX" = (
-/obj/machinery/atmospherics/pipe/smart/simple/green/hidden{
-	dir = 4;
-	hide = 0
-	},
-/obj/machinery/airalarm/directional/north{
-	pixel_y = 22
-	},
-/obj/effect/decal/cleanable/oil/slippery,
-/obj/effect/turf_decal/tile/brown/half/contrasted{
-	dir = 4
-	},
-/turf/open/floor/iron,
-/area/mine/atmospost)
-"Oa" = (
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 6
-	},
-/turf/open/floor/iron,
-/area/mine/atmosposthallway)
-"Ob" = (
-/obj/effect/decal/cleanable/blood/old,
+"NY" = (
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
-/area/mine/atmospostengine)
+/area/mine/atmospost)
 "Oc" = (
 /obj/machinery/light/small/directional/north,
 /turf/open/floor/engine/vacuum{
@@ -6590,21 +6565,6 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"OY" = (
-/mob/living/simple_animal/hostile/poison/giant_spider{
-	melee_damage = 8;
-	health = 40;
-	web_speed = 500;
-	maxHealth = 40;
-	webbing = 500;
-	wrap = 500;
-	poison_per_bite = 2;
-	cocoon_target = 500;
-	spider_team = 101
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "Pa" = (
 /obj/structure/cable,
 /turf/open/floor/iron/techmaint,
@@ -6683,19 +6643,6 @@
 	},
 /turf/open/floor/iron/techmaint,
 /area/mine/production)
-"PB" = (
-/obj/structure/extinguisher_cabinet/directional/south,
-/obj/structure/table,
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/tile/brown/anticorner/contrasted{
-	dir = 8
-	},
-/turf/open/floor/iron,
-/area/mine/atmospost)
-"PG" = (
-/obj/effect/decal/cleanable/oil/slippery,
-/turf/open/floor/iron/dark,
-/area/mine/atmospostengine)
 "PH" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/structure/sign/poster/official/random{
@@ -6717,6 +6664,11 @@
 /obj/structure/ore_box,
 /turf/open/floor/plating/lavaland,
 /area/lavaland/surface/outdoors/explored)
+"PL" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospostengine)
 "PM" = (
 /obj/machinery/atmospherics/components/binary/pump/on/general/visible/layer2{
 	dir = 8
@@ -6807,12 +6759,17 @@
 /obj/structure/lattice/catwalk,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/mine/atmospost)
-"Qn" = (
-/obj/structure/table,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/iron/dark,
-/area/mine/atmosposthallway)
+"Qp" = (
+/obj/structure/railing,
+/obj/effect/turf_decal/stripes/line,
+/obj/effect/turf_decal/bot,
+/obj/item/plant_tray,
+/obj/item/plant_seeds/preset/carrot,
+/obj/effect/turf_decal/tile/green/half/contrasted{
+	dir = 8
+	},
+/turf/open/floor/iron/techmaint,
+/area/mine/laborcamp)
 "Qs" = (
 /turf/closed/mineral/random/high_chance/volcanic,
 /area/lavaland/surface/outdoors)
@@ -6968,6 +6925,12 @@
 /obj/structure/chair/stool/directional/west,
 /turf/open/floor/iron/grid/steel,
 /area/mine/laborcamp)
+"Rv" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospost)
 "Rw" = (
 /obj/item/storage/firstaid/toxin{
 	pixel_x = 3;
@@ -7029,17 +6992,6 @@
 /obj/effect/turf_decal/stripes/closeup,
 /turf/open/floor/iron/techmaint,
 /area/mine/laborcamp)
-"RO" = (
-/obj/structure/railing,
-/obj/effect/turf_decal/stripes/line{
-	dir = 6
-	},
-/obj/effect/turf_decal/bot,
-/obj/item/plant_tray,
-/obj/item/plant_seeds/preset/potato,
-/obj/effect/turf_decal/tile/green/anticorner/contrasted,
-/turf/open/floor/iron/techmaint,
-/area/mine/laborcamp)
 "RP" = (
 /obj/machinery/door/poddoor{
 	id = "NitrogenTank"
@@ -7076,6 +7028,17 @@
 "RV" = (
 /turf/closed/wall/rust,
 /area/mine/atmospostengine)
+"RW" = (
+/obj/structure/railing,
+/obj/effect/turf_decal/stripes/line{
+	dir = 6
+	},
+/obj/effect/turf_decal/bot,
+/obj/item/plant_tray,
+/obj/item/plant_seeds/preset/potato,
+/obj/effect/turf_decal/tile/green/anticorner/contrasted,
+/turf/open/floor/iron/techmaint,
+/area/mine/laborcamp)
 "RZ" = (
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/stripes/closeup{
@@ -7112,6 +7075,11 @@
 	},
 /turf/open/floor/plating/lavaland,
 /area/lavaland/surface/outdoors/explored)
+"Sn" = (
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/tile/red/anticorner/contrasted,
+/turf/open/floor/iron,
+/area/mine/laborcamp/security)
 "Ss" = (
 /obj/effect/turf_decal/bot,
 /obj/machinery/computer/records/security{
@@ -7205,6 +7173,21 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors/unexplored)
+"Td" = (
+/mob/living/simple_animal/hostile/poison/giant_spider{
+	melee_damage = 8;
+	health = 40;
+	web_speed = 500;
+	maxHealth = 40;
+	webbing = 500;
+	wrap = 500;
+	poison_per_bite = 2;
+	cocoon_target = 500;
+	spider_team = 101
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospost)
 "Te" = (
 /obj/structure/ore_box,
 /turf/open/floor/iron,
@@ -7290,6 +7273,15 @@
 /obj/structure/closet/crate/engineering/electrical,
 /turf/open/floor/iron,
 /area/mine/atmospost)
+"TJ" = (
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/turf_decal/siding/thinplating{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospostengine)
 "TL" = (
 /obj/structure/ore_box,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
@@ -7385,6 +7377,38 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors/unexplored)
+"UB" = (
+/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible/layer2,
+/mob/living/simple_animal/hostile/poison/giant_spider{
+	melee_damage = 8;
+	health = 40;
+	web_speed = 500;
+	maxHealth = 40;
+	webbing = 500;
+	wrap = 500;
+	poison_per_bite = 2;
+	cocoon_target = 500;
+	spider_team = 101
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospost)
+"UD" = (
+/obj/structure/window/reinforced/spawner/directional/east,
+/obj/structure/window/reinforced/spawner/directional/south,
+/obj/structure/frame/computer{
+	anchored = 1;
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible/layer2{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/visible,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/turf_decal/bot,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/mine/atmospost)
 "UF" = (
 /obj/machinery/atmospherics/components/binary/pump/on/layer2{
 	dir = 8;
@@ -7534,6 +7558,16 @@
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
 /area/mine/atmospost)
+"Vp" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/camera/directional/north{
+	c_tag = "Labor Camp Monitoring"
+	},
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 4
+	},
+/turf/open/floor/iron,
+/area/mine/laborcamp/security)
 "Vy" = (
 /obj/machinery/camera{
 	c_tag = "Crew Area Hallway West";
@@ -7670,12 +7704,24 @@
 /obj/structure/cable,
 /turf/open/floor/iron/techmaint/planetary,
 /area/mine/atmospostengine)
+"Wi" = (
+/obj/effect/decal/cleanable/blood/oil/slippery,
+/turf/open/floor/iron/dark,
+/area/mine/atmospostengine)
 "Wn" = (
 /obj/effect/turf_decal/loading_area{
 	dir = 1
 	},
 /turf/open/floor/iron/dark,
 /area/mine/eva)
+"Wo" = (
+/obj/machinery/light/small,
+/obj/item/plant_tray/pot/random,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/mine/laborcamp)
 "Wr" = (
 /obj/structure/closet/crate,
 /turf/open/floor/iron/dark,
@@ -8140,22 +8186,6 @@
 /obj/machinery/power/smes/engineering,
 /turf/open/floor/iron/techmaint,
 /area/mine/production)
-"YP" = (
-/obj/structure/window/reinforced/spawner/directional/east,
-/obj/structure/window/reinforced/spawner/directional/south,
-/obj/structure/frame/computer{
-	anchored = 1;
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible/layer2{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/visible,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/bot,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "YU" = (
 /turf/closed/wall,
 /area/mine/atmosposthallway)
@@ -8271,18 +8301,6 @@
 	},
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"Zx" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/effect/turf_decal/bot,
-/obj/item/plant_tray,
-/obj/item/plant_seeds/preset/soybean,
-/obj/effect/turf_decal/tile/green/half/contrasted{
-	dir = 4
-	},
-/turf/open/floor/iron/techmaint,
-/area/mine/laborcamp)
 "Zy" = (
 /obj/structure/stone_tile/cracked{
 	dir = 4
@@ -8348,28 +8366,10 @@
 	},
 /turf/open/lava/smooth/lava_land_surface,
 /area/lavaland/surface/outdoors)
-"ZR" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/sign/poster/official/nanotrasen_logo{
-	pixel_y = -32
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/mine/atmospost)
 "ZT" = (
 /obj/structure/chair/stool,
 /turf/open/floor/iron/grid/steel,
 /area/mine/laborcamp)
-"ZV" = (
-/obj/effect/decal/cleanable/oil/slippery,
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/obj/effect/turf_decal/siding/thinplating{
-	dir = 8
-	},
-/turf/open/floor/iron,
-/area/mine/atmosposthallway)
 
 (1,1,1) = {"
 nO
@@ -32767,7 +32767,7 @@ aR
 rw
 JF
 rw
-hM
+CW
 Fb
 Bo
 BZ
@@ -33018,15 +33018,15 @@ kw
 zp
 np
 Rp
-Nl
+Wo
 rw
 ij
 rw
 wB
 rw
-Zx
+me
 tL
-rp
+Qp
 BZ
 IJ
 IJ
@@ -33281,9 +33281,9 @@ zQ
 Tr
 zP
 rw
-Bw
+HJ
 tL
-ph
+pB
 BZ
 IJ
 IJ
@@ -33538,9 +33538,9 @@ rw
 rw
 rw
 rw
-tq
+Eu
 sD
-RO
+RW
 BZ
 BZ
 BZ
@@ -36357,7 +36357,7 @@ BZ
 BZ
 BZ
 Xj
-Mr
+Vp
 UK
 oc
 oc
@@ -36619,7 +36619,7 @@ Sy
 UW
 tY
 mT
-ga
+Sn
 Xj
 BZ
 BZ
@@ -43039,7 +43039,7 @@ jQ
 ub
 Qi
 jw
-GO
+px
 NT
 wk
 cz
@@ -43561,7 +43561,7 @@ qR
 Cg
 gB
 vH
-Jj
+cq
 cY
 Zd
 RR
@@ -46890,7 +46890,7 @@ sB
 eN
 xy
 vy
-vA
+ud
 EK
 dA
 Fa
@@ -49970,7 +49970,7 @@ Zj
 EV
 Ao
 xw
-Qn
+vQ
 Jm
 aI
 YU
@@ -50497,9 +50497,9 @@ ef
 te
 AC
 RS
-kI
-Nz
-PG
+ck
+hw
+Wi
 tO
 uJ
 RR
@@ -50735,7 +50735,7 @@ YU
 bd
 cw
 qS
-ZV
+tX
 ys
 Yj
 oI
@@ -50748,13 +50748,13 @@ vT
 sd
 ko
 ko
-MK
+wg
 sx
 ko
 MO
 Cf
 uD
-mj
+xJ
 pi
 KB
 pi
@@ -51003,7 +51003,7 @@ nq
 Sx
 YU
 WV
-dS
+EM
 WV
 YU
 Rk
@@ -51521,11 +51521,11 @@ Pw
 Gx
 EI
 Vz
-PB
+iq
 uJ
 lO
 Bp
-Ij
+TJ
 be
 Wh
 La
@@ -51760,7 +51760,7 @@ rf
 rf
 rf
 Kk
-Oa
+MH
 fd
 Hs
 WE
@@ -51769,13 +51769,13 @@ QI
 YU
 xA
 ho
-OY
-dG
+Td
+NY
 Gj
 FG
 wl
 Fp
-Kl
+tT
 PM
 Ry
 cs
@@ -52025,15 +52025,15 @@ tc
 nW
 tc
 sY
-MX
-qU
+Rv
+mJ
 Fw
 TW
 bp
 xe
 Li
-dG
-nd
+NY
+pL
 PX
 FA
 jh
@@ -52293,11 +52293,11 @@ ky
 Nc
 sA
 HN
-qQ
+jT
 kB
 sT
 Yc
-Ob
+PL
 pi
 Zq
 DG
@@ -52794,7 +52794,7 @@ bW
 rV
 nZ
 wC
-Kl
+tT
 FG
 Gj
 tc
@@ -53051,8 +53051,8 @@ RA
 jI
 uT
 GC
-Kl
-dG
+tT
+NY
 FG
 CE
 FN
@@ -53061,7 +53061,7 @@ XY
 av
 QX
 Gj
-dG
+NY
 lP
 sv
 RV
@@ -53306,18 +53306,18 @@ dx
 Wa
 hd
 Og
-NX
+Cl
 LH
-nc
-BQ
+hX
+Nu
 pV
 im
 aB
 nD
 il
 pV
-oq
-yR
+gC
+UB
 tF
 CS
 rE
@@ -53571,12 +53571,12 @@ nK
 nK
 nK
 aU
-YP
+UD
 rn
 fC
 Gj
 rm
-sg
+qp
 Un
 eg
 vF
@@ -54094,7 +54094,7 @@ Nm
 Og
 tc
 tc
-ZR
+kp
 tc
 Zd
 Zd

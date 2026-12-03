@@ -83,6 +83,15 @@
 /obj/structure/fans/tiny/invisible,
 /turf/open/floor/iron/techmaint,
 /area/ruin/syndicate_lava_base/arrivals)
+"aT" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 5
+	},
+/obj/effect/mapping_helpers/mapper_comment{
+	desc = "This might be the only player that ever uses the chameleon stamp unironically (unless they immediately fax CC calling them stupid)"
+	},
+/turf/open/floor/carpet/red,
+/area/ruin/syndicate_lava_base/telecomms)
 "aV" = (
 /obj/structure/table/reinforced,
 /obj/structure/window/reinforced/spawner/directional/east,
@@ -286,16 +295,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/cargo)
-"cn" = (
-/obj/effect/turf_decal/trimline/red/filled/line{
-	dir = 10
-	},
-/obj/item/plant_tray/pot/random,
-/obj/machinery/light/small/directional/west,
-/obj/machinery/airalarm/directional/west,
-/obj/effect/mapping_helpers/airalarm/syndicate_access,
-/turf/open/floor/iron/dark,
-/area/ruin/syndicate_lava_base/cargo)
 "cy" = (
 /obj/machinery/porta_turret/syndicate{
 	dir = 5
@@ -368,6 +367,13 @@
 	pixel_y = 6
 	},
 /turf/open/floor/carpet/red,
+/area/ruin/syndicate_lava_base/telecomms)
+"df" = (
+/obj/item/plant_tray/pot/random,
+/obj/structure/cable/yellow,
+/obj/machinery/firealarm/directional/east,
+/obj/machinery/power/apc/syndicate/directional/north,
+/turf/open/floor/wood,
 /area/ruin/syndicate_lava_base/telecomms)
 "dh" = (
 /obj/effect/decal/cleanable/dirt,
@@ -870,13 +876,6 @@
 /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/medbay)
-"ie" = (
-/obj/structure/cable/orange,
-/obj/effect/mapping_helpers/mapper_comment{
-	desc = "These tinyfans are a cope because holofields dont spawn until after roundstart which meant this bay always started depressurised. If that ever gets fixed remind me to remove these."
-	},
-/turf/open/floor/catwalk_floor,
-/area/ruin/syndicate_lava_base/arrivals)
 "ij" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
@@ -915,6 +914,16 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/syndicate_lava_base/port)
+"iF" = (
+/obj/effect/turf_decal/trimline/red/filled/line{
+	dir = 10
+	},
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light/small/directional/west,
+/obj/machinery/airalarm/directional/west,
+/obj/effect/mapping_helpers/airalarm/syndicate_access,
+/turf/open/floor/iron/dark,
+/area/ruin/syndicate_lava_base/cargo)
 "iG" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
@@ -1119,6 +1128,12 @@
 	},
 /turf/open/floor/engine,
 /area/ruin/syndicate_lava_base/engineering)
+"kO" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/iron/white,
+/area/ruin/syndicate_lava_base/testlab)
 "kR" = (
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /obj/structure/table/wood,
@@ -1316,6 +1331,13 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/main)
+"ma" = (
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/trimline/red/filled/line{
+	dir = 9
+	},
+/turf/open/floor/iron/dark,
+/area/ruin/syndicate_lava_base/main)
 "me" = (
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/bridge)
@@ -1443,13 +1465,14 @@
 /obj/structure/sign/warning/fire,
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/syndicate_lava_base/engineering)
-"mP" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
-	dir = 4
+"mQ" = (
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/trimline/red/filled/line{
+	dir = 10
 	},
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/iron/white,
-/area/ruin/syndicate_lava_base/chemistry)
+/obj/structure/extinguisher_cabinet/directional/south,
+/turf/open/floor/iron/dark,
+/area/ruin/syndicate_lava_base/bridge)
 "mS" = (
 /obj/structure/window/reinforced/spawner/directional/south,
 /obj/structure/table/reinforced,
@@ -1718,15 +1741,6 @@
 	},
 /turf/open/floor/carpet/red,
 /area/ruin/syndicate_lava_base/dormitories)
-"pF" = (
-/obj/machinery/syndicatebomb/self_destruct{
-	anchored = 1
-	},
-/obj/effect/mapping_helpers/mapper_comment{
-	desc = "Initially I wanted to put a rocket launcher in here because thats badass but the compelling point was made that the bases walls are made of explosives and our players are fucking stupid."
-	},
-/turf/open/floor/circuit/red,
-/area/ruin/syndicate_lava_base/bar)
 "pJ" = (
 /obj/effect/turf_decal/trimline/red/filled/line{
 	dir = 8
@@ -1865,6 +1879,13 @@
 /obj/machinery/computer/monitor/secret,
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/bridge)
+"ry" = (
+/obj/structure/cable/orange,
+/obj/effect/mapping_helpers/mapper_comment{
+	desc = "These tinyfans are a cope because holofields dont spawn until after roundstart which meant this bay always started depressurised. If that ever gets fixed remind me to remove these."
+	},
+/turf/open/floor/catwalk_floor,
+/area/ruin/syndicate_lava_base/arrivals)
 "rB" = (
 /mob/living/carbon/monkey{
 	faction = list("neutral","Syndicate")
@@ -1898,13 +1919,6 @@
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron/dark/smooth_large,
 /area/ruin/syndicate_lava_base/engineering)
-"rR" = (
-/obj/item/plant_tray/pot/random,
-/obj/structure/cable/yellow,
-/obj/machinery/firealarm/directional/east,
-/obj/machinery/power/apc/syndicate/directional/north,
-/turf/open/floor/wood,
-/area/ruin/syndicate_lava_base/telecomms)
 "rS" = (
 /obj/structure/table/reinforced,
 /obj/structure/window/reinforced/spawner/directional/west,
@@ -2123,12 +2137,6 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/bridge)
-"uI" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/iron/white,
-/area/ruin/syndicate_lava_base/testlab)
 "uL" = (
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/main)
@@ -2523,13 +2531,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/wood,
 /area/ruin/syndicate_lava_base/dormitories)
-"yS" = (
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/trimline/red/filled/line{
-	dir = 9
-	},
-/turf/open/floor/iron/dark,
-/area/ruin/syndicate_lava_base/main)
 "zk" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 4
@@ -2597,6 +2598,14 @@
 	dir = 4
 	},
 /obj/structure/cable/yellow,
+/turf/open/floor/iron/dark,
+/area/ruin/syndicate_lava_base/bridge)
+"zW" = (
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/trimline/red/filled/line{
+	dir = 6
+	},
+/obj/machinery/firealarm/directional/south,
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/bridge)
 "Ai" = (
@@ -2878,6 +2887,15 @@
 /obj/effect/mapping_helpers/airalarm/syndicate_access,
 /turf/open/floor/circuit/red,
 /area/ruin/syndicate_lava_base/bar)
+"DQ" = (
+/obj/structure/toilet{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/mapper_comment{
+	desc = "Skibidi."
+	},
+/turf/open/floor/iron/showroomfloor,
+/area/ruin/syndicate_lava_base/main)
 "DR" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
@@ -3714,15 +3732,6 @@
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/iron,
 /area/ruin/syndicate_lava_base/medbay)
-"Nc" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 5
-	},
-/obj/effect/mapping_helpers/mapper_comment{
-	desc = "This might be the only player that ever uses the chameleon stamp unironically (unless they immediately fax CC calling them stupid)"
-	},
-/turf/open/floor/carpet/red,
-/area/ruin/syndicate_lava_base/telecomms)
 "Ne" = (
 /obj/structure/chair/office{
 	dir = 1
@@ -3846,6 +3855,13 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/syndicate_lava_base/chemistry)
+"Os" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/iron/white,
+/area/ruin/syndicate_lava_base/chemistry)
 "Ot" = (
 /obj/machinery/computer/camera_advanced/syndie{
 	dir = 4
@@ -3905,6 +3921,15 @@
 /obj/machinery/light/cold/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
+/area/ruin/syndicate_lava_base/bar)
+"Pb" = (
+/obj/machinery/syndicatebomb/self_destruct{
+	anchored = 1
+	},
+/obj/effect/mapping_helpers/mapper_comment{
+	desc = "Initially I wanted to put a rocket launcher in here because thats badass but the compelling point was made that the bases walls are made of explosives and our players are fucking stupid."
+	},
+/turf/open/floor/circuit/red,
 /area/ruin/syndicate_lava_base/bar)
 "Pf" = (
 /obj/structure/window/reinforced/spawner/directional/west,
@@ -4085,14 +4110,6 @@
 	},
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/syndicate_lava_base/engineering)
-"Re" = (
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/trimline/red/filled/line{
-	dir = 10
-	},
-/obj/structure/extinguisher_cabinet/directional/south,
-/turf/open/floor/iron/dark,
-/area/ruin/syndicate_lava_base/bridge)
 "Rh" = (
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/stripes/closeup,
@@ -4319,15 +4336,6 @@
 /obj/item/folder/white,
 /turf/open/floor/iron/techmaint,
 /area/ruin/syndicate_lava_base/chemistry)
-"UC" = (
-/obj/structure/toilet{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/mapper_comment{
-	desc = "Skibidi."
-	},
-/turf/open/floor/iron/showroomfloor,
-/area/ruin/syndicate_lava_base/main)
 "UF" = (
 /obj/effect/turf_decal/trimline/red/filled/line{
 	dir = 10
@@ -4444,14 +4452,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/medbay)
-"Wn" = (
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/trimline/red/filled/line{
-	dir = 6
-	},
-/obj/machinery/firealarm/directional/south,
-/turf/open/floor/iron/dark,
-/area/ruin/syndicate_lava_base/bridge)
 "Wu" = (
 /obj/effect/mob_spawn/human/lavaland_syndicate/comms,
 /obj/effect/turf_decal/siding/wood{
@@ -5429,7 +5429,7 @@ dq
 Or
 Hq
 zk
-mP
+Os
 Py
 fI
 Ek
@@ -5495,7 +5495,7 @@ fT
 nG
 ny
 xo
-uI
+kO
 lo
 Ol
 mA
@@ -6164,7 +6164,7 @@ Ta
 Ta
 KW
 dy
-yS
+ma
 FY
 FY
 pJ
@@ -6419,7 +6419,7 @@ Ln
 fw
 CJ
 ZG
-UC
+DQ
 dy
 oy
 jm
@@ -6429,9 +6429,9 @@ hL
 fN
 vy
 KR
-rR
+df
 dl
-Nc
+aT
 aI
 Xs
 KR
@@ -6531,7 +6531,7 @@ hb
 vd
 OU
 uF
-Re
+mQ
 WV
 Iu
 sa
@@ -6668,7 +6668,7 @@ Tg
 el
 ZG
 GR
-pF
+Pb
 VQ
 NO
 tN
@@ -6779,7 +6779,7 @@ hb
 rS
 eN
 Ql
-Wn
+zW
 WV
 Iu
 yN
@@ -7538,7 +7538,7 @@ eA
 Ha
 lz
 eL
-cn
+iF
 Fu
 TX
 zC
@@ -7970,7 +7970,7 @@ IU
 NA
 Go
 OO
-ie
+ry
 OO
 IF
 iU

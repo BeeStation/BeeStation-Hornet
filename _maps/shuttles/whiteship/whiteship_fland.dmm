@@ -61,6 +61,20 @@
 	dir = 8
 	},
 /area/shuttle/abandoned)
+"eg" = (
+/obj/structure/cable/yellow,
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/structure/closet/firecloset{
+	anchored = 1
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 1;
+	hide = 0
+	},
+/turf/open/floor/iron/smooth_edge{
+	dir = 1
+	},
+/area/shuttle/abandoned)
 "eJ" = (
 /obj/machinery/smartfridge/food,
 /turf/open/floor/plating,
@@ -140,6 +154,15 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/pod/dark,
 /area/shuttle/abandoned)
+"iV" = (
+/obj/structure/cable/yellow,
+/obj/effect/turf_decal/trimline/yellow/filled/warning{
+	dir = 4
+	},
+/obj/structure/closet/emcloset/anchored,
+/obj/item/storage/toolbox/emergency,
+/turf/open/floor/iron/smooth,
+/area/shuttle/abandoned)
 "jb" = (
 /obj/machinery/vending/boozeomat,
 /turf/open/floor/plating,
@@ -166,24 +189,12 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron/cafeteria,
 /area/shuttle/abandoned)
-"kH" = (
-/obj/structure/reagent_dispensers/fueltank,
-/obj/item/weldingtool/largetank,
-/obj/effect/turf_decal/box,
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/plating,
-/area/shuttle/abandoned)
 "la" = (
 /obj/machinery/light/directional/north,
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
 	},
 /turf/open/floor/carpet/red,
-/area/shuttle/abandoned)
-"ls" = (
-/obj/machinery/seeder,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron/textured,
 /area/shuttle/abandoned)
 "lA" = (
 /obj/structure/sign/warning/vacuum/external,
@@ -214,14 +225,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/pod/dark,
 /area/shuttle/abandoned)
-"mr" = (
-/obj/item/plant_tray,
-/obj/effect/turf_decal/bot,
-/obj/structure/railing{
-	dir = 9
-	},
-/turf/open/floor/iron/textured,
-/area/shuttle/abandoned)
 "mt" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -249,15 +252,6 @@
 "nT" = (
 /obj/machinery/computer/shuttle_flight/white_ship,
 /turf/open/floor/iron/smooth_edge,
-/area/shuttle/abandoned)
-"nV" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/airalarm/directional/north,
-/obj/effect/mapping_helpers/airalarm/all_access,
-/obj/structure/railing{
-	dir = 4
-	},
-/turf/open/floor/wood,
 /area/shuttle/abandoned)
 "og" = (
 /obj/structure/fluff/hedge,
@@ -299,6 +293,16 @@
 /obj/machinery/vending/hydroseeds,
 /turf/open/floor/iron/textured,
 /area/shuttle/abandoned)
+"qX" = (
+/obj/machinery/power/port_gen/pacman{
+	anchored = 1
+	},
+/obj/structure/cable,
+/obj/item/wrench,
+/obj/machinery/airalarm/directional/east,
+/obj/effect/mapping_helpers/airalarm/all_access,
+/turf/open/floor/plating,
+/area/shuttle/abandoned)
 "qZ" = (
 /obj/structure/chair/wood/normal,
 /turf/open/floor/wood,
@@ -333,20 +337,33 @@
 "rR" = (
 /turf/open/floor/glass/reinforced,
 /area/shuttle/abandoned)
-"tg" = (
-/obj/structure/cable/yellow,
-/obj/effect/turf_decal/trimline/yellow/filled/warning{
-	dir = 4
-	},
-/obj/structure/closet/emcloset/anchored,
-/obj/item/storage/toolbox/emergency,
-/turf/open/floor/iron/smooth,
+"th" = (
+/obj/item/plant_tray,
+/obj/effect/turf_decal/bot,
+/obj/structure/railing,
+/turf/open/floor/iron/textured,
+/area/shuttle/abandoned)
+"ty" = (
+/obj/structure/reagent_dispensers/fueltank,
+/obj/item/weldingtool/largetank,
+/obj/effect/turf_decal/box,
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/plating,
 /area/shuttle/abandoned)
 "tB" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/iron/cafeteria,
+/area/shuttle/abandoned)
+"ud" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/airalarm/directional/north,
+/obj/effect/mapping_helpers/airalarm/all_access,
+/obj/structure/railing{
+	dir = 4
+	},
+/turf/open/floor/wood,
 /area/shuttle/abandoned)
 "ui" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners,
@@ -407,14 +424,6 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/iron/cafeteria,
 /area/shuttle/abandoned)
-"yb" = (
-/obj/item/plant_tray,
-/obj/effect/turf_decal/bot,
-/obj/structure/railing{
-	dir = 10
-	},
-/turf/open/floor/iron/textured,
-/area/shuttle/abandoned)
 "zf" = (
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 4
@@ -438,6 +447,11 @@
 /turf/open/floor/iron/smooth_edge{
 	dir = 4
 	},
+/area/shuttle/abandoned)
+"zH" = (
+/obj/machinery/seeder,
+/obj/effect/turf_decal/bot,
+/turf/open/floor/iron/textured,
 /area/shuttle/abandoned)
 "zK" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -468,12 +482,11 @@
 /obj/structure/chair/wood/normal,
 /turf/open/floor/wood,
 /area/shuttle/abandoned)
-"CJ" = (
-/obj/machinery/power/smes/engineering{
-	charge = 1e+006
-	},
-/obj/structure/cable/yellow,
-/turf/open/floor/plating,
+"DB" = (
+/obj/item/plant_tray,
+/obj/effect/turf_decal/bot,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/textured,
 /area/shuttle/abandoned)
 "DI" = (
 /obj/structure/table/reinforced,
@@ -512,12 +525,6 @@
 /obj/structure/chair/wood/normal,
 /turf/open/floor/carpet/red,
 /area/shuttle/abandoned)
-"Hj" = (
-/obj/item/plant_tray,
-/obj/effect/turf_decal/bot,
-/obj/structure/railing,
-/turf/open/floor/iron/textured,
-/area/shuttle/abandoned)
 "Hz" = (
 /obj/structure/chair/stool/bar/directional/south,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -554,20 +561,6 @@
 	dir = 1
 	},
 /turf/open/floor/iron/textured,
-/area/shuttle/abandoned)
-"KB" = (
-/obj/structure/cable/yellow,
-/obj/machinery/power/apc/auto_name/directional/south,
-/obj/structure/closet/firecloset{
-	anchored = 1
-	},
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
-	dir = 1;
-	hide = 0
-	},
-/turf/open/floor/iron/smooth_edge{
-	dir = 1
-	},
 /area/shuttle/abandoned)
 "KL" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -667,6 +660,21 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/iron,
 /area/shuttle/abandoned)
+"Oz" = (
+/obj/machinery/power/smes/engineering{
+	charge = 1e+006
+	},
+/obj/structure/cable/yellow,
+/turf/open/floor/plating,
+/area/shuttle/abandoned)
+"PE" = (
+/obj/item/plant_tray,
+/obj/effect/turf_decal/bot,
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/iron/textured,
+/area/shuttle/abandoned)
 "QS" = (
 /obj/effect/spawner/structure/window/reinforced/shuttle,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -732,6 +740,22 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /turf/open/floor/wood,
 /area/shuttle/abandoned)
+"Ti" = (
+/obj/item/plant_tray,
+/obj/effect/turf_decal/bot,
+/obj/structure/railing{
+	dir = 9
+	},
+/turf/open/floor/iron/textured,
+/area/shuttle/abandoned)
+"Tm" = (
+/obj/item/plant_tray,
+/obj/effect/turf_decal/bot,
+/obj/structure/railing{
+	dir = 10
+	},
+/turf/open/floor/iron/textured,
+/area/shuttle/abandoned)
 "Tq" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -762,12 +786,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/catwalk_floor/iron_smooth,
 /area/shuttle/abandoned)
-"Ub" = (
-/obj/item/plant_tray,
-/obj/effect/turf_decal/bot,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/iron/textured,
-/area/shuttle/abandoned)
 "Uo" = (
 /obj/structure/rack,
 /obj/item/clothing/head/flatcap{
@@ -783,18 +801,18 @@
 	dir = 1
 	},
 /area/shuttle/abandoned)
-"Wb" = (
+"Wr" = (
+/obj/effect/turf_decal/bot,
+/obj/machinery/vending/hydronutrients,
+/turf/open/floor/iron/textured,
+/area/shuttle/abandoned)
+"Wv" = (
 /obj/item/plant_tray,
 /obj/effect/turf_decal/bot,
 /obj/structure/railing{
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/turf/open/floor/iron/textured,
-/area/shuttle/abandoned)
-"Wr" = (
-/obj/effect/turf_decal/bot,
-/obj/machinery/vending/hydronutrients,
 /turf/open/floor/iron/textured,
 /area/shuttle/abandoned)
 "XJ" = (
@@ -833,24 +851,6 @@
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /obj/effect/decal/cleanable/food/flour,
 /turf/open/floor/iron/cafeteria,
-/area/shuttle/abandoned)
-"Zv" = (
-/obj/machinery/power/port_gen/pacman{
-	anchored = 1
-	},
-/obj/structure/cable,
-/obj/item/wrench,
-/obj/machinery/airalarm/directional/east,
-/obj/effect/mapping_helpers/airalarm/all_access,
-/turf/open/floor/plating,
-/area/shuttle/abandoned)
-"ZT" = (
-/obj/item/plant_tray,
-/obj/effect/turf_decal/bot,
-/obj/structure/railing{
-	dir = 8
-	},
-/turf/open/floor/iron/textured,
 /area/shuttle/abandoned)
 
 (1,1,1) = {"
@@ -961,7 +961,7 @@ lE
 hL
 hL
 lE
-nV
+ud
 Jz
 lE
 jb
@@ -999,16 +999,16 @@ Ih
 bm
 Ee
 Ee
-KB
+eg
 hL
 hL
 zf
 lE
 nN
 js
-mr
-ZT
-yb
+Ti
+PE
+Tm
 Yf
 qE
 dB
@@ -1019,7 +1019,7 @@ Ih
 ec
 MR
 ec
-tg
+iV
 hL
 Uo
 Ee
@@ -1036,19 +1036,19 @@ lF
 (10,1,1) = {"
 cS
 hL
-kH
-Zv
+ty
+qX
 oH
-CJ
+Oz
 hL
 vc
 TH
 hL
-ls
+zH
 an
-Wb
-Ub
-Hj
+Wv
+DB
+th
 vf
 fy
 mt

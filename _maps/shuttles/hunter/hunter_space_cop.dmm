@@ -42,6 +42,17 @@
 	},
 /turf/open/floor/iron/stairs,
 /area/shuttle/hunter)
+"bW" = (
+/obj/structure/lattice/catwalk,
+/obj/effect/turf_decal/arrows{
+	pixel_y = 15;
+	pixel_x = -10
+	},
+/obj/structure/cable/yellow,
+/obj/effect/decal/cleanable/blood/oil,
+/obj/machinery/atmospherics/pipe/smart/simple/purple/hidden,
+/turf/open/floor/plating,
+/area/shuttle/hunter)
 "ce" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 8
@@ -144,6 +155,18 @@
 /obj/item/clothing/glasses/hud/security,
 /obj/item/clothing/suit/armor/bulletproof,
 /turf/open/floor/iron/tech/grid,
+/area/shuttle/hunter)
+"ec" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/machinery/button/door{
+	id = "hunter_police_cargo";
+	name = "cargo shutters";
+	pixel_x = 22;
+	req_access_txt = "181"
+	},
+/turf/open/floor/iron/yellowsiding{
+	dir = 4
+	},
 /area/shuttle/hunter)
 "eH" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -382,17 +405,6 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/hunter)
-"jT" = (
-/obj/structure/lattice/catwalk,
-/obj/effect/turf_decal/arrows{
-	pixel_y = 15;
-	pixel_x = -10
-	},
-/obj/structure/cable/yellow,
-/obj/effect/decal/cleanable/oil,
-/obj/machinery/atmospherics/pipe/smart/simple/purple/hidden,
-/turf/open/floor/plating,
-/area/shuttle/hunter)
 "kT" = (
 /obj/structure/railing{
 	dir = 4
@@ -432,14 +444,25 @@
 	},
 /turf/open/floor/plating,
 /area/shuttle/hunter)
-"lQ" = (
-/obj/effect/turf_decal/siding/white{
-	dir = 10
+"lT" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/chair,
+/obj/structure/extinguisher_cabinet{
+	pixel_x = -24
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
+/area/shuttle/hunter)
+"mo" = (
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 1
 	},
 /obj/item/plant_tray/pot/random,
-/obj/structure/sign/poster/contraband/the_griffin{
-	pixel_x = -32
-	},
 /turf/open/floor/iron,
 /area/shuttle/hunter)
 "mM" = (
@@ -565,16 +588,12 @@
 	},
 /turf/open/floor/iron/techmaint,
 /area/shuttle/hunter)
-"qq" = (
-/obj/effect/turf_decal/bot,
-/obj/effect/turf_decal/bot/right,
-/obj/effect/turf_decal/bot/left,
-/obj/effect/decal/cleanable/robot_debris,
-/obj/machinery/light,
-/obj/effect/mob_spawn/human/fugitive_hunter/leader{
-	dir = 1
-	},
-/turf/open/floor/iron/tech/grid,
+"qm" = (
+/obj/effect/turf_decal/caution,
+/obj/item/plant_tray/pot/random,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/hidden,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/engine,
 /area/shuttle/hunter)
 "qy" = (
 /obj/effect/turf_decal/loading_area{
@@ -587,27 +606,6 @@
 	pixel_x = -2
 	},
 /turf/open/floor/iron/tech/grid,
-/area/shuttle/hunter)
-"qA" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/wood{
-	dir = 4
-	},
-/obj/structure/chair,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -24
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
-/area/shuttle/hunter)
-"ra" = (
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 1
-	},
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/iron,
 /area/shuttle/hunter)
 "sz" = (
 /obj/machinery/portable_atmospherics/canister/plasma,
@@ -704,6 +702,16 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/shuttle/hunter)
+"vJ" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
+/area/shuttle/hunter)
 "ws" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/tech/grid,
@@ -765,16 +773,6 @@
 "yh" = (
 /turf/open/floor/iron/yellowsiding,
 /area/shuttle/hunter)
-"AG" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/oil/streak{
-	pixel_y = 11
-	},
-/obj/effect/turf_decal/caution,
-/obj/item/plant_tray/pot/random,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/hidden,
-/turf/open/floor/engine,
-/area/shuttle/hunter)
 "Be" = (
 /obj/effect/spawner/structure/window/reinforced/shuttle,
 /obj/machinery/door/poddoor/preopen{
@@ -789,6 +787,17 @@
 /obj/machinery/vending/sustenance,
 /obj/machinery/light,
 /turf/open/floor/iron,
+/area/shuttle/hunter)
+"Cx" = (
+/obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/bot/right,
+/obj/effect/turf_decal/bot/left,
+/obj/effect/decal/cleanable/blood/gibs/robot_debris,
+/obj/machinery/light,
+/obj/effect/mob_spawn/human/fugitive_hunter/leader{
+	dir = 1
+	},
+/turf/open/floor/iron/tech/grid,
 /area/shuttle/hunter)
 "CE" = (
 /obj/structure/rack,
@@ -905,6 +914,29 @@
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/simple/purple/hidden,
 /turf/open/floor/iron/techmaint,
+/area/shuttle/hunter)
+"Ge" = (
+/obj/effect/turf_decal/siding/white{
+	dir = 10
+	},
+/obj/item/plant_tray/pot/random,
+/obj/structure/sign/poster/contraband/the_griffin{
+	pixel_x = -32
+	},
+/turf/open/floor/iron,
+/area/shuttle/hunter)
+"Gh" = (
+/obj/effect/decal/cleanable/blood/oil{
+	pixel_y = 11
+	},
+/obj/item/reagent_containers/cup/bucket{
+	pixel_x = -8;
+	pixel_y = 2
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/greenglow,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/hidden,
+/turf/open/floor/engine,
 /area/shuttle/hunter)
 "Gl" = (
 /obj/structure/chair/fancy/shuttle{
@@ -1102,18 +1134,6 @@
 	},
 /turf/open/floor/plating,
 /area/shuttle/hunter)
-"NS" = (
-/obj/effect/decal/cleanable/oil,
-/obj/machinery/button/door{
-	id = "hunter_police_cargo";
-	name = "cargo shutters";
-	pixel_x = 22;
-	req_access_txt = "181"
-	},
-/turf/open/floor/iron/yellowsiding{
-	dir = 4
-	},
-/area/shuttle/hunter)
 "Of" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 8
@@ -1159,19 +1179,6 @@
 	},
 /turf/open/floor/wood,
 /area/shuttle/hunter)
-"SW" = (
-/obj/effect/decal/cleanable/oil{
-	pixel_y = 11
-	},
-/obj/item/reagent_containers/cup/bucket{
-	pixel_x = -8;
-	pixel_y = 2
-	},
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/greenglow,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/purple/hidden,
-/turf/open/floor/engine,
-/area/shuttle/hunter)
 "TA" = (
 /obj/machinery/shuttle/engine/plasma{
 	dir = 4
@@ -1190,16 +1197,6 @@
 	dir = 1
 	},
 /turf/open/floor/engine,
-/area/shuttle/hunter)
-"TH" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/wood{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
 /area/shuttle/hunter)
 "Ua" = (
 /obj/machinery/atmospherics/components/unary/plasma_refiner,
@@ -1408,8 +1405,8 @@ GC
 TA
 GC
 Ua
-AG
-SW
+qm
+Gh
 sz
 GC
 TA
@@ -1435,7 +1432,7 @@ iD
 GC
 nT
 IG
-jT
+bW
 hq
 lw
 Wk
@@ -1482,7 +1479,7 @@ je
 uR
 Of
 ce
-lQ
+Ge
 Be
 iD
 "}
@@ -1524,7 +1521,7 @@ hx
 GC
 Lr
 SD
-qA
+lT
 fZ
 GC
 "}
@@ -1544,14 +1541,14 @@ Be
 "}
 (13,1,1) = {"
 nd
-NS
+ec
 gv
 UZ
 cU
 qy
 GC
 Il
-TH
+vJ
 mM
 aw
 GC
@@ -1580,7 +1577,7 @@ dE
 GC
 Wt
 tf
-qq
+Cx
 GC
 iD
 "}
@@ -1649,7 +1646,7 @@ DY
 GC
 Gl
 ht
-ra
+mo
 nB
 iD
 iD
