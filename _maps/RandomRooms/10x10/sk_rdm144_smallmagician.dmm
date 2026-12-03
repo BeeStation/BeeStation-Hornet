@@ -10,19 +10,8 @@
 /obj/item/stack/cable_coil/cut,
 /turf/open/floor/plating,
 /area/template_noop)
-"ad" = (
-/obj/machinery/vending/boozeomat,
-/obj/structure/window/reinforced/spawner/directional/west,
-/turf/open/floor/plating,
-/area/template_noop)
 "ae" = (
 /obj/effect/spawner/random/structure/crate_abandoned,
-/turf/open/floor/plating,
-/area/template_noop)
-"af" = (
-/obj/structure/table_frame/wood,
-/obj/item/stack/sheet/wood,
-/obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
 "ag" = (
@@ -64,10 +53,6 @@
 /obj/machinery/chem_dispenser/drinks/beer,
 /turf/open/floor/iron/cafeteria,
 /area/template_noop)
-"ao" = (
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/plating,
-/area/template_noop)
 "ap" = (
 /obj/machinery/light/small{
 	dir = 1
@@ -85,13 +70,6 @@
 	dir = 8
 	},
 /turf/open/floor/carpet/red,
-/area/template_noop)
-"as" = (
-/obj/effect/decal/cleanable/oil{
-	icon_state = "floor5"
-	},
-/obj/structure/grille/broken,
-/turf/open/floor/plating,
 /area/template_noop)
 "at" = (
 /obj/structure/closet/firecloset,
@@ -200,10 +178,6 @@
 /obj/structure/window/reinforced/spawner/directional/west,
 /obj/effect/spawner/random/entertainment/gambling,
 /turf/open/floor/iron/cafeteria,
-/area/template_noop)
-"aN" = (
-/obj/item/kirbyplants/random,
-/turf/open/floor/wood,
 /area/template_noop)
 "aO" = (
 /obj/effect/decal/cleanable/insectguts,
