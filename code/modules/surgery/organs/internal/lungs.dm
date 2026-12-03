@@ -30,14 +30,14 @@
 
 	var/breathing_class = BREATH_OXY // can be a gas instead of a breathing class
 	var/safe_breath_min = 16
-	var/safe_breath_max = 50
+	var/safe_breath_max = 0
 	var/safe_breath_dam_min = MIN_TOXIC_GAS_DAMAGE
 	var/safe_breath_dam_max = MAX_TOXIC_GAS_DAMAGE
 	var/safe_damage_type = OXY
+	var/safe_co2_max = 10
 	var/list/gas_min = list()
 	var/list/gas_max = list(
-		/datum/gas/carbon_dioxide = 30, // Yes it's an arbitrary value who cares?
-		/datum/breathing_class/plasma = MOLES_GAS_VISIBLE
+		/datum/gas/plasma = 0.05,
 	)
 	var/list/gas_damage = list(
 		"default" = list(
@@ -84,7 +84,8 @@
 
 /obj/item/organ/lungs/proc/populate_gas_info()
 	gas_min[breathing_class] = safe_breath_min
-	gas_max[breathing_class] = safe_breath_max
+	if(safe_breath_max)
+		gas_max[breathing_class] = safe_breath_max
 	gas_damage[breathing_class] = list(
 		min = safe_breath_dam_min,
 		max = safe_breath_dam_max,
@@ -197,6 +198,21 @@
 		else
 			if(alert_category)
 				H.clear_alert(alert_category)
+
+	if(safe_co2_max && PP(breath, /datum/gas/carbon_dioxide) > safe_co2_max)
+		if(!H.co2overloadtime)
+			H.co2overloadtime = world.time
+		else if(world.time - H.co2overloadtime > 12 SECONDS)
+			H.throw_alert(ALERT_TOO_MUCH_CO2, /atom/movable/screen/alert/too_much_co2)
+			H.Unconscious(6 SECONDS)
+			H.adjustOxyLoss(3)
+			if(world.time - H.co2overloadtime > 30 SECONDS)
+				H.adjustOxyLoss(8)
+		if(prob(20))
+			H.emote("cough")
+	else
+		H.co2overloadtime = 0
+		H.clear_alert(ALERT_TOO_MUCH_CO2)
 
 	for(var/gas_type, gas_amount in mole_adjustments)
 		cached_moles[gas_type] += gas_amount
@@ -339,7 +355,7 @@
 
 /obj/item/organ/lungs/plasmaman/populate_gas_info()
 	..()
-	gas_max -= /datum/breathing_class/plasma
+	gas_max -= /datum/gas/plasma
 
 /obj/item/organ/lungs/plasmaman/plasmaman_smoker
 	name = "smoker plasma filter"
@@ -368,7 +384,6 @@
 	organ_flags = ORGAN_ROBOTIC
 	maxHealth = 1.1 * STANDARD_ORGAN_THRESHOLD
 	safe_breath_min = 13
-	safe_breath_max = 100
 
 	var/emp_vulnerability = 60
 
@@ -376,11 +391,9 @@
 	name = "upgraded cybernetic lungs"
 	desc = "A more advanced version of the stock cybernetic lungs. Features the ability to filter out lower levels of toxins and carbon dioxide."
 	icon_state = "lungs-c-u"
-	safe_breath_min = 4
-	safe_breath_max = 250
+	safe_co2_max = 20
 	gas_max = list(
-		/datum/gas/plasma = 30,
-		/datum/gas/carbon_dioxide = 30
+		/datum/gas/plasma = 20,
 	)
 	maxHealth = 2 * STANDARD_ORGAN_THRESHOLD
 
@@ -405,8 +418,8 @@
 	desc = "Lungs from an apid, or beeperson. Thanks to the many spiracles an apid has, these lungs are capable of gathering more oxygen from low-pressure environments."
 	icon_state = "lungs"
 	safe_breath_min = 1 // If oxygen is present, they can breathe
+	safe_co2_max = 45
 	gas_max = list(
-		/datum/gas/carbon_dioxide = 45,
 		/datum/gas/plasma = 10,
 		/datum/gas/bz = 10
 	)
@@ -417,8 +430,8 @@
 	air to be oversaturated with oxygen."
 	safe_breath_min = 4
 	safe_breath_max = 20
+	safe_co2_max = 45
 	gas_max = list(
-		/datum/gas/carbon_dioxide = 45,
 		/datum/gas/plasma = 1
 	)
 
