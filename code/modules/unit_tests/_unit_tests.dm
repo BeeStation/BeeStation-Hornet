@@ -64,6 +64,7 @@
 #include "limbsanity.dm"
 #include "ling_decap.dm"
 #include "loadout.dm"
+#include "lungs.dm"
 #include "machine_power.dm"
 #include "mecha_damage.dm"
 #include "merge_type.dm"

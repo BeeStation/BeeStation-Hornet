@@ -61,39 +61,30 @@
 		return ..()
 
 /mob/living/carbon/human/check_breath(datum/gas_mixture/breath)
+	var/obj/item/organ/lungs/human_lungs = get_organ_slot(ORGAN_SLOT_LUNGS)
+	if(human_lungs)
+		. = human_lungs.check_breath(breath, src)
+		if(!.)
+			set_eye_blur(6 SECONDS)
+		return
 
-	var/L = get_organ_slot(ORGAN_SLOT_LUNGS)
+	var/oxy_damage = SUFFOCATION_OXYLOSS + 1
+	if(HAS_TRAIT(src, TRAIT_CRITICAL_CONDITION))
+		oxy_damage *= (HAS_TRAIT(src, TRAIT_NOCRITDAMAGE) ? 0 : SUFFOCATION_OXYLOSS_CRIT_MODIFIER)
 
-	if(!L)
-		if(health >= crit_threshold)
-			adjustOxyLoss(HUMAN_MAX_OXYLOSS + 1)
-		else if(!HAS_TRAIT(src, TRAIT_NOCRITDAMAGE))
-			adjustOxyLoss(HUMAN_CRIT_MAX_OXYLOSS)
+	if(oxy_damage > 0)
+		apply_damage(oxy_damage, OXY)
 
-		failed_last_breath = 1
-
-		var/datum/species/S = dna.species
-
-		if(S.breathid == GAS_O2)
+	failed_last_breath = TRUE
+	switch(dna.species.get_breath_type())
+		if(GAS_O2, null) // null means use oxyloss alert by default
 			throw_alert(ALERT_NOT_ENOUGH_OXYGEN, /atom/movable/screen/alert/not_enough_oxy)
-		else if(S.breathid == GAS_PLASMA)
+		if(GAS_PLASMA)
 			throw_alert(ALERT_NOT_ENOUGH_PLASMA, /atom/movable/screen/alert/not_enough_plas)
-		else if(S.breathid == "co2")
-			throw_alert(ALERT_NOT_ENOUGH_CO2, /atom/movable/screen/alert/not_enough_co2)
-		else if(S.breathid == "n2")
+		if(GAS_N2)
 			throw_alert(ALERT_NOT_ENOUGH_NITRO, /atom/movable/screen/alert/not_enough_nitro)
 
-		return FALSE
-	else
-		if(istype(L, /obj/item/organ/lungs))
-			var/obj/item/organ/lungs/lun = L
-			if(lun.check_breath(breath,src))
-				return
-			// Failed a breath for one reason or another.
-			set_eye_blur(6 SECONDS)
-			if(prob(20))
-				spawn(MAKE_SPAWN_ACT_LIKE_WAITFOR)
-					emote("gasp")
+	return FALSE
 
 /// Environment handlers for species
 /mob/living/carbon/human/handle_environment(datum/gas_mixture/environment, delta_time, times_fired)
