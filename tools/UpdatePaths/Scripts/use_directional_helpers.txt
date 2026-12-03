@@ -231,3 +231,68 @@
 
 # anything not caught by the above probably has really specific positioning and we don't want to touch their pixel offsets
 # you can have your var edits this one time...
+
+## extinguisher cabinets
+
+# 25
+
+/obj/structure/extinguisher_cabinet{pixel_y=25;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_y=-25;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=25;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=-25;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+# 26
+
+/obj/structure/extinguisher_cabinet{pixel_y=26;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_y=-26;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=26;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=-26;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+# 27
+
+/obj/structure/extinguisher_cabinet{pixel_y=27;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_y=-27;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=27;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=-27;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+# 28
+
+/obj/structure/extinguisher_cabinet{pixel_y=28;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_y=-28;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=28;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=-28;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+# 29
+
+/obj/structure/extinguisher_cabinet{pixel_y=29;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_y=-29;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=29;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=-29;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+# 30
+
+/obj/structure/extinguisher_cabinet{pixel_y=30;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_y=-30;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=30;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=-30;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+# 31
+
+/obj/structure/extinguisher_cabinet{pixel_y=31;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_y=-31;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=31;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=-31;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+# 32
+
+/obj/structure/extinguisher_cabinet{pixel_y=32;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_y=-32;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=32;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=-32;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+# 33
+
+/obj/structure/extinguisher_cabinet{pixel_y=33;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_y=-33;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=33;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/structure/extinguisher_cabinet{pixel_x=-33;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
