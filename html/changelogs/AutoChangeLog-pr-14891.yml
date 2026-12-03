@@ -1,0 +1,16 @@
+author: Isaac, StrangeWeirdKitten, Necromanceranne, SmArtKar, githubuser4141
+delete-after: true
+changes:
+  - bugfix: Mechs can no longer equip multiple repair droids
+  - balance: Durands and Gygaxes now have one armor slot, HONKS get two
+  - balance: Melee armor modules now provide 20 melee armor. Ranged armor modules
+      now provide 15 bullet and laser armor
+  - balance: Dark Gygax, Marauder, Mauler, and Seraph now have stronger armor by default
+      BUT they cannot equip armor upgrade modules
+  - balance: Armor-piercing projectiles can penetrate mech cockpits and hit pilots,
+      projectiles that completely bypass structures can hit the pilot directly
+  - balance: While in combat mode, melee weapons with enough armor penetration can
+      also damage mech pilots directly,  damage scales with penetration  and is reduced
+      by worn armor
+  - balance: Mounted RCDs now require line of sight to their targets
+  - balance: Reinforced walls take twice as long to deconstruct with an RCD
