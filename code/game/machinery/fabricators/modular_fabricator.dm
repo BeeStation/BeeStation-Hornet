@@ -68,7 +68,7 @@
 
 	// Queue items
 
-	/// An associative list of the designs in the queue	/// design_queue[design_id] = list("amount" = int, "repeating" = bool, "build_mat" = something, "user_data" = list)
+	/// An associative list of designs in the queue: design_queue[design_path] = list("amount" = int, "repeating" = bool, "build_mat" = something, "user_data" = list)
 	var/list/design_queue = list()
 	/// If TRUE, once a design is processed, it will be stuck right back onto the queue again
 	var/queue_repeating = FALSE
@@ -570,22 +570,22 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
  * * amount - The amount of the design to fabricate
  * * used_material - The material that the design will be made of
  */
-/obj/machinery/modular_fabricator/proc/add_to_queue(design_id, amount, datum/material/used_material, list/user_data_override)
+/obj/machinery/modular_fabricator/proc/add_to_queue(design_path, amount, datum/material/used_material, list/user_data_override)
 	var/list/user_data = user_data_override
 	if(amount > 0)
 		var/datum/component/remote_materials/remote = GetComponent(/datum/component/remote_materials)
 		if(!user_data && remote?.silo && usr)
 			user_data = remote.silo.silo_user_data(usr)
 
-	if(design_queue["[design_id]"])
-		var/list/queued_data = design_queue["[design_id]"]
+	if(design_queue[design_path])
+		var/list/queued_data = design_queue[design_path]
 		queued_data["amount"] += amount
 		if(amount > 0 && !queued_data["user_data"])
 			queued_data["user_data"] = user_data
 		else if(amount > 0 && !queue_users_match(queued_data["user_data"], user_data))
 			queued_data["user_data"] = list("name" = "Multiple users", "job" = "", "multiple_users" = TRUE)
 		if(queued_data["amount"] <= 0)
-			design_queue -= "[design_id]"
+			design_queue -= design_path
 		return
 	if(amount <= 0)
 		return
@@ -620,7 +620,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 		"build_mat" = used_material,
 		"user_data" = user_data,
 	)
-	design_queue["[design_id]"] = queue_data
+	design_queue[design_path] = queue_data
 
 /obj/machinery/modular_fabricator/proc/get_release_turf()
 	var/turf/release_turf
@@ -734,6 +734,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 	//===Repeating mode===
 	//Remove from queue
 	var/list/queue_data = design_queue[requested_design_path]
+	var/list/build_user_data = queue_data["user_data"]
 	design_queue[requested_design_path]["amount"] -= items_to_build
 	var/removed = FALSE
 	if(design_queue[requested_design_path]["amount"] <= 0)
@@ -744,13 +745,13 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 	if(queue_repeating || queue_data["repeating"])
 		stored_item_amount ++
 		if(removed)
-			add_to_queue(requested_design_path, stored_item_amount, queue_data["build_mat"])
+			add_to_queue(requested_design_path, stored_item_amount, queue_data["build_mat"], build_user_data)
 			stored_item_amount = 0
 
 	// Create item & restart
 	process_completion_world_tick = world.time + time
 	total_build_time = time
-	addtimer(CALLBACK(src, PROC_REF(make_item), power, materials_used, custom_materials, items_to_build, coeff, is_stack, requested_design_path, queue_data), time)
+	addtimer(CALLBACK(src, PROC_REF(make_item), power, materials_used, custom_materials, items_to_build, coeff, is_stack, requested_design_path, queue_data, build_user_data), time)
 	addtimer(CALLBACK(src, PROC_REF(restart_process)), time + 0.5 SECONDS)
 
 /obj/machinery/modular_fabricator/proc/restart_process()
@@ -761,7 +762,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 		return
 	begin_process()
 
-/obj/machinery/modular_fabricator/proc/make_item(power, list/materials_used, list/picked_materials, items_to_build, coeff, is_stack, requested_design_path, queue_data)
+/obj/machinery/modular_fabricator/proc/make_item(power, list/materials_used, list/picked_materials, items_to_build, coeff, is_stack, requested_design_path, queue_data, list/build_user_data)
 	if(QDELETED(src))
 		return
 
@@ -772,7 +773,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 		set_default_sprite()
 		print_sound.stop()
 		// requeue the item
-		add_to_queue(requested_design_path, stored_item_amount + 1, queue_data["build_mat"])
+		add_to_queue(requested_design_path, stored_item_amount + 1, queue_data["build_mat"], build_user_data)
 		stored_item_amount = 0
 		return
 
@@ -785,7 +786,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 		set_default_sprite()
 		print_sound.stop()
 		// requeue the item
-		add_to_queue(requested_design_path, stored_item_amount + 1, queue_data["build_mat"])
+		add_to_queue(requested_design_path, stored_item_amount + 1, queue_data["build_mat"], build_user_data)
 		stored_item_amount = 0
 		return
 
