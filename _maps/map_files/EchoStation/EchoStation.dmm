@@ -19694,9 +19694,7 @@
 /turf/open/floor/iron/white,
 /area/station/commons/fitness/recreation)
 "mjx" = (
-/obj/machinery/firealarm{
-	pixel_y = 24
-	},
+/obj/machinery/firealarm/directional/north,
 /obj/machinery/light_switch{
 	pixel_x = -23;
 	pixel_y = 25
@@ -22955,10 +22953,7 @@
 /area/station/hallway/secondary/service)
 "ohz" = (
 /obj/effect/turf_decal/siding/wood,
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -26
-	},
+/obj/machinery/firealarm/directional/south,
 /turf/open/floor/carpet/red,
 /area/station/service/theater/backstage)
 "ohA" = (

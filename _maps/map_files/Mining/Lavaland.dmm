@@ -774,10 +774,7 @@
 /turf/open/floor/iron,
 /area/mine/laborcamp/security)
 "ew" = (
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = -26
-	},
+/obj/machinery/firealarm/directional/west,
 /obj/effect/turf_decal/tile/brown/half/contrasted{
 	dir = 1
 	},
@@ -1088,10 +1085,7 @@
 	dir = 1
 	},
 /obj/structure/railing,
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = -26
-	},
+/obj/machinery/firealarm/directional/west,
 /turf/open/floor/iron/dark,
 /area/mine/eva)
 "gA" = (
@@ -1446,9 +1440,7 @@
 /turf/open/floor/iron/dark,
 /area/mine/eva)
 "iF" = (
-/obj/machinery/firealarm{
-	pixel_y = 26
-	},
+/obj/machinery/firealarm/directional/north,
 /turf/open/floor/iron,
 /area/mine/living_quarters)
 "iG" = (
@@ -1511,10 +1503,7 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "iY" = (
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -26
-	},
+/obj/machinery/firealarm/directional/south,
 /obj/effect/turf_decal/tile/purple{
 	dir = 8
 	},
@@ -2545,10 +2534,7 @@
 /turf/closed/mineral/random/volcanic,
 /area/lavaland/surface/outdoors/explored)
 "pY" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 26
-	},
+/obj/machinery/firealarm/directional/east,
 /turf/open/floor/iron,
 /area/mine/living_quarters)
 "qa" = (
@@ -5582,10 +5568,7 @@
 /area/lavaland/surface/outdoors)
 "IL" = (
 /obj/structure/ore_box,
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = -26
-	},
+/obj/machinery/firealarm/directional/west,
 /turf/open/floor/iron/dark,
 /area/mine/production)
 "IO" = (
@@ -5922,9 +5905,7 @@
 "KM" = (
 /obj/structure/table,
 /obj/structure/bedsheetbin,
-/obj/machinery/firealarm{
-	pixel_y = 26
-	},
+/obj/machinery/firealarm/directional/north,
 /obj/item/wrench,
 /turf/open/floor/iron/grid/steel,
 /area/mine/living_quarters)
@@ -6161,10 +6142,7 @@
 /turf/open/floor/plating,
 /area/mine/atmospostengine)
 "MY" = (
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = -26
-	},
+/obj/machinery/firealarm/directional/west,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron/checker,
 /area/mine/production)
@@ -6868,10 +6846,7 @@
 /turf/open/floor/iron/dark,
 /area/mine/atmosposthallway)
 "Rl" = (
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -26
-	},
+/obj/machinery/firealarm/directional/south,
 /turf/open/floor/iron,
 /area/mine/production)
 "Rp" = (
@@ -7164,10 +7139,7 @@
 /turf/open/floor/iron,
 /area/mine/gateway)
 "Tv" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 26
-	},
+/obj/machinery/firealarm/directional/east,
 /turf/open/floor/wood,
 /area/mine/living_quarters)
 "Tw" = (

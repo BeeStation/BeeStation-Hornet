@@ -522,10 +522,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -24
-	},
+/obj/machinery/firealarm/directional/south,
 /turf/open/floor/iron/tech,
 /area/shuttle/pirate)
 "oW" = (
@@ -1653,9 +1650,7 @@
 /turf/open/floor/pod/dark,
 /area/shuttle/pirate)
 "QG" = (
-/obj/machinery/firealarm{
-	pixel_y = 24
-	},
+/obj/machinery/firealarm/directional/north,
 /obj/structure/sign/departments/engineering{
 	pixel_x = -32
 	},
@@ -2012,10 +2007,7 @@
 /obj/effect/turf_decal/edges/techfloor{
 	dir = 1
 	},
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -24
-	},
+/obj/machinery/firealarm/directional/south,
 /turf/open/floor/pod,
 /area/shuttle/pirate)
 "Xt" = (

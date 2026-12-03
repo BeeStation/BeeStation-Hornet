@@ -428,9 +428,7 @@
 /area/ruin/space/has_grav/listeningstation)
 "xP" = (
 /obj/structure/table/reinforced,
-/obj/machinery/firealarm{
-	pixel_y = 24
-	},
+/obj/machinery/firealarm/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/computer/libraryconsole/bookmanagement,
 /turf/open/floor/iron/dark,
@@ -533,10 +531,7 @@
 /area/ruin/space/has_grav/listeningstation)
 "Df" = (
 /obj/structure/table,
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = -26
-	},
+/obj/machinery/firealarm/directional/west,
 /obj/machinery/microwave,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
@@ -644,9 +639,7 @@
 /area/ruin/space/has_grav/listeningstation)
 "Kv" = (
 /obj/machinery/light/small/directional/north,
-/obj/machinery/firealarm{
-	pixel_y = 24
-	},
+/obj/machinery/firealarm/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden{
 	dir = 1
 	},
