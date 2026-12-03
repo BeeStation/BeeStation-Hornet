@@ -83,7 +83,7 @@ SUBSYSTEM_DEF(blackbox)
 //Recorded on subsystem shutdown
 /datum/controller/subsystem/blackbox/proc/FinalFeedback()
 	record_feedback("tally", "ahelp_stats", GLOB.ahelp_tickets.active_tickets.len, "unresolved")
-	for (var/obj/machinery/telecomms/message_server/messages in GLOB.telecomms_list)
+	for (var/obj/machinery/telecomms/message_server/messages as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/message_server))
 		if (length(messages.modular_msgs))
 			record_feedback("tally", "radio_usage", length(messages.modular_msgs), "PDA")
 		if (length(messages.rc_msgs))

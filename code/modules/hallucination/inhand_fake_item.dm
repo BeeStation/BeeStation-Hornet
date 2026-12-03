@@ -1,6 +1,6 @@
 /// Hallucinates a fake item in our hands, pockets, or belt or whatever.
 /datum/hallucination/fake_item
-	abstract_hallucination_parent = /datum/hallucination/fake_item
+	abstract_type = /datum/hallucination/fake_item
 	random_hallucination_weight = 1
 
 	/// A flag of slots this fake item can appear in.
@@ -87,7 +87,7 @@
 	if((equip_flags & ITEM_SLOT_HANDS) && prob(30))
 		// Yes this can break if someone changes baton icon stuff
 		hallucinated_item.icon_state = "[hallucinated_item.icon_state]_active"
-		hallucinator.playsound_local(get_turf(hallucinator), "sparks", 75, TRUE, -1)
+		hallucinator.playsound_local(get_turf(hallucinator), /datum/sound_effect/sparks, 75, TRUE, -1)
 
 	return hallucinated_item
 

@@ -7,6 +7,7 @@
 	spark_system.attach(src)
 
 	add_traits(list(TRAIT_CAN_STRIP, TRAIT_FORCED_STANDING), INNATE_TRAIT)
+	LoadComponent(/datum/component/bloodysoles/bot)
 	AddComponent(/datum/component/tippable, \
 		tip_time = 3 SECONDS, \
 		untip_time = 2 SECONDS, \
@@ -601,7 +602,7 @@
 	if(!lamp_functional)
 		return
 	lamp_functional = FALSE
-	playsound(src, 'sound/effects/glass_step.ogg', 50)
+	playsound(src, 'sound/effects/footstep/glass_step.ogg', 50)
 	toggle_headlamp(TRUE)
 	to_chat(src, span_danger("Your headlamp is broken! You'll need a human to help replace it."))
 
@@ -1116,3 +1117,14 @@
 		lamp_doom = !!connected_ai.doomsday_device
 	else
 		lamp_doom = FALSE
+
+/mob/living/silicon/robot/get_bloodtype()
+	RETURN_TYPE(/datum/blood_type)
+	return get_blood_type(BLOOD_TYPE_OIL)
+
+/mob/living/silicon/robot/add_splatter_floor(turf/splatter_turf, small_drip = FALSE)
+	if(!splatter_turf)
+		splatter_turf = get_turf(src)
+	if(!isturf(splatter_turf))
+		return
+	return get_bloodtype().make_blood_splatter(src, splatter_turf, small_drip)

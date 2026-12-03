@@ -167,7 +167,7 @@
 		points *= 0.25
 
 	var/datum/techweb/science_web = locate(/datum/techweb/science) in SSresearch.techwebs
-	science_web.add_point_list(list(TECHWEB_POINT_TYPE_GENERIC = points))
+	science_web.adjust_points(TECHWEB_POINT_TYPE_GENERIC, points)
 
 /datum/nanite_program/researchplus
 	name = "Neural Network"
@@ -201,7 +201,7 @@
 	if(!C.client) //less brainpower
 		points *= 0.25
 	var/datum/techweb/science_web = locate(/datum/techweb/science) in SSresearch.techwebs
-	science_web.add_point_list(list(TECHWEB_POINT_TYPE_GENERIC = points))
+	science_web.adjust_points(TECHWEB_POINT_TYPE_GENERIC, points)
 
 /datum/nanite_program/access
 	name = "Subdermal ID"
@@ -433,7 +433,7 @@
 		return FALSE
 	if(!iscarbon(host_mob))
 		return FALSE
-	if(host_mob.blood_volume <= 0)
+	if(host_mob.get_blood_volume() <= 0)
 		return FALSE
 	if(ishuman(host_mob))
 		var/mob/living/carbon/human/host_human = host_mob
@@ -441,4 +441,4 @@
 			return FALSE
 
 /datum/nanite_program/vampire/active_effect()
-	host_mob.blood_volume = max(host_mob.blood_volume - 1.5, 0)
+	host_mob.adjust_blood_volume(-1.5)

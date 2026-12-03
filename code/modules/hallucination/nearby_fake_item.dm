@@ -1,6 +1,6 @@
 /// A hallucination that delivers the illusion that someone nearby has pulled out a weapon or item.
 /datum/hallucination/nearby_fake_item
-	abstract_hallucination_parent = /datum/hallucination/nearby_fake_item
+	abstract_type = /datum/hallucination/nearby_fake_item
 	random_hallucination_weight = 1
 
 	/// The icon file to draw from for left hand icons
@@ -92,7 +92,7 @@
 	image_icon_state = "baton"
 
 /datum/hallucination/nearby_fake_item/baton/generate_fake_image(mob/living/carbon/human/holder, file)
-	hallucinator.playsound_local(get_turf(holder), "sparks", 75, TRUE, -1)
+	hallucinator.playsound_local(get_turf(holder), /datum/sound_effect/sparks, 75, TRUE, -1)
 	return ..()
 
 /datum/hallucination/nearby_fake_item/flash
