@@ -229,7 +229,7 @@
 	if (!logged)  // Like /pda, only if logged
 		return
 	var/recipient_department = ckey(data["recipient_department"])
-	for (var/obj/machinery/requests_console/Console in GLOB.allConsoles)
+	for (var/obj/machinery/requests_console/Console as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/requests_console))
 		if(ckey(Console.department) == recipient_department || (data["ore_update"] && Console.receive_ore_updates))
 			Console.createmessage(data["sender"], data["sender_department"], data["message"], data["verified"], data["stamped"], data["priority"], data["notify_freq"])
 
