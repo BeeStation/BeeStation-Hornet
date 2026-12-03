@@ -73,7 +73,9 @@ const actionToColor: Record<string, string> = {
 };
 
 const hasReadableAssignment = (assignment: string) =>
-  !!assignment && assignment !== 'ID unreadable' && assignment !== 'ID_READ_FAILURE';
+  !!assignment &&
+  assignment !== 'ID unreadable' &&
+  assignment !== 'ID_READ_FAILURE';
 
 export const OreSilo = () => {
   const { act, data } = useBackend<Data>();
@@ -163,7 +165,9 @@ const MachineDisplay = (props: MachineDisplayProps) => {
   const { machine, onPause, onRemove } = props;
   const locationStart = machine.name.indexOf('(');
   const rawMachineName =
-    locationStart >= 0 ? machine.name.substring(0, locationStart) : machine.name;
+    locationStart >= 0
+      ? machine.name.substring(0, locationStart)
+      : machine.name;
   const machineName = `${rawMachineName.trimEnd()} (${machine.location})`;
 
   return (
@@ -296,7 +300,9 @@ const LogsList = (props: LogsListProps) => {
             </VirtualList>
           ) : (
             <NoticeBox textAlign="center">
-              {query ? 'No logs seem to match your request.' : 'Nothing here...'}
+              {query
+                ? 'No logs seem to match your request.'
+                : 'Nothing here...'}
             </NoticeBox>
           )}
         </Section>
@@ -335,9 +341,7 @@ const LogEntry = (props: LogEntryProps) => {
           <Stack.Item>
             <Icon name="arrow-right" ml={1} mr={1} />
           </Stack.Item>
-          <Stack.Item grow>
-            {`${Math.abs(log.amount)} ${log.noun}`}
-          </Stack.Item>
+          <Stack.Item grow>{`${Math.abs(log.amount)} ${log.noun}`}</Stack.Item>
           <Stack.Item>
             <Button icon="user" color="transparent">
               {hasReadableAssignment(log.user_data.assignment)
