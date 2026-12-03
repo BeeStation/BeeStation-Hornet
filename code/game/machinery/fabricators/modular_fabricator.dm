@@ -557,7 +557,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/modular_fabricator)
 			return TRUE
 
 /obj/machinery/modular_fabricator/proc/queue_users_match(list/first_user_data, list/second_user_data)
-	if(!first_user_data || !second_user_data)
+	if(!first_user_data || !second_user_data) // THIS is a bit dumb, however multiple users can add multiple items to a queue, we need to identify who added what precisely
 		return !first_user_data && !second_user_data
 	if(first_user_data["multiple_users"] || second_user_data["multiple_users"])
 		return first_user_data["multiple_users"] && second_user_data["multiple_users"]
