@@ -1,0 +1,179 @@
+## light tubes
+
+/obj/machinery/light/@SUBTYPES{icon_state="tube"} : /obj/machinery/light/@SUBTYPES{@OLD;icon_state=@SKIP}
+/obj/machinery/light/@SUBTYPES{icon_state="tube-broken"} : /obj/machinery/light/broken{@OLD;icon_state=@SKIP}
+/obj/machinery/light/@SUBTYPES{icon_state="tube-empty"} : /obj/machinery/light/built{@OLD;icon_state=@SKIP}
+
+# normal
+
+/obj/machinery/light{dir=1} : /obj/machinery/light/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light{dir=2} : /obj/machinery/light/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light{dir=@UNSET} : /obj/machinery/light/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light{dir=4} : /obj/machinery/light/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light{dir=8} : /obj/machinery/light/directional/west{@OLD;dir=@SKIP}
+
+# blacklight
+
+/obj/machinery/light/blacklight{dir=1} : /obj/machinery/light/blacklight/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/blacklight{dir=2} : /obj/machinery/light/blacklight/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/blacklight{dir=@UNSET} : /obj/machinery/light/blacklight/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/blacklight{dir=4} : /obj/machinery/light/blacklight/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/blacklight{dir=8} : /obj/machinery/light/blacklight/directional/west{@OLD;dir=@SKIP}
+
+# broken
+
+/obj/machinery/light/broken{dir=1} : /obj/machinery/light/broken/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/broken{dir=2} : /obj/machinery/light/broken/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/broken{dir=@UNSET} : /obj/machinery/light/broken/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/broken{dir=4} : /obj/machinery/light/broken/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/broken{dir=8} : /obj/machinery/light/broken/directional/west{@OLD;dir=@SKIP}
+
+# built
+
+/obj/machinery/light/built{dir=1} : /obj/machinery/light/built/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/built{dir=2} : /obj/machinery/light/built/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/built{dir=@UNSET} : /obj/machinery/light/built/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/built{dir=4} : /obj/machinery/light/built/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/built{dir=8} : /obj/machinery/light/built/directional/west{@OLD;dir=@SKIP}
+
+# burned
+
+/obj/machinery/light/burned{dir=1} : /obj/machinery/light/burned/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/burned{dir=2} : /obj/machinery/light/burned/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/burned{dir=@UNSET} : /obj/machinery/light/burned/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/burned{dir=4} : /obj/machinery/light/burned/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/burned{dir=8} : /obj/machinery/light/burned/directional/west{@OLD;dir=@SKIP}
+
+# cold
+
+/obj/machinery/light/cold{dir=1} : /obj/machinery/light/cold/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/cold{dir=2} : /obj/machinery/light/cold/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/cold{dir=@UNSET} : /obj/machinery/light/cold/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/cold{dir=4} : /obj/machinery/light/cold/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/cold{dir=8} : /obj/machinery/light/cold/directional/west{@OLD;dir=@SKIP}
+
+# dim
+
+/obj/machinery/light/dim{dir=1} : /obj/machinery/light/dim/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/dim{dir=2} : /obj/machinery/light/dim/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/dim{dir=@UNSET} : /obj/machinery/light/dim/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/dim{dir=4} : /obj/machinery/light/dim/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/dim{dir=8} : /obj/machinery/light/dim/directional/west{@OLD;dir=@SKIP}
+
+# no_nightlight
+
+/obj/machinery/light/no_nightlight{dir=1} : /obj/machinery/light/no_nightlight/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/no_nightlight{dir=2} : /obj/machinery/light/no_nightlight/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/no_nightlight{dir=@UNSET} : /obj/machinery/light/no_nightlight/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/no_nightlight{dir=4} : /obj/machinery/light/no_nightlight/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/no_nightlight{dir=8} : /obj/machinery/light/no_nightlight/directional/west{@OLD;dir=@SKIP}
+
+# red
+
+/obj/machinery/light/red{dir=1} : /obj/machinery/light/red/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/red{dir=2} : /obj/machinery/light/red/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/red{dir=@UNSET} : /obj/machinery/light/red/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/red{dir=4} : /obj/machinery/light/red/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/red{dir=8} : /obj/machinery/light/red/directional/west{@OLD;dir=@SKIP}
+
+# red/dim
+
+/obj/machinery/light/red/dim{dir=1} : /obj/machinery/light/red/dim/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/red/dim{dir=2} : /obj/machinery/light/red/dim/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/red/dim{dir=@UNSET} : /obj/machinery/light/red/dim/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/red/dim{dir=4} : /obj/machinery/light/red/dim/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/red/dim{dir=8} : /obj/machinery/light/red/dim/directional/west{@OLD;dir=@SKIP}
+
+# very_dim
+
+/obj/machinery/light/very_dim{dir=1} : /obj/machinery/light/very_dim/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/very_dim{dir=2} : /obj/machinery/light/very_dim/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/very_dim{dir=@UNSET} : /obj/machinery/light/very_dim/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/very_dim{dir=4} : /obj/machinery/light/very_dim/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/very_dim{dir=8} : /obj/machinery/light/very_dim/directional/west{@OLD;dir=@SKIP}
+
+# warm
+
+/obj/machinery/light/warm{dir=1} : /obj/machinery/light/warm/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/warm{dir=2} : /obj/machinery/light/warm/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/warm{dir=@UNSET} : /obj/machinery/light/warm/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/warm{dir=4} : /obj/machinery/light/warm/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/warm{dir=8} : /obj/machinery/light/warm/directional/west{@OLD;dir=@SKIP}
+
+# warm/no_nightlight
+
+/obj/machinery/light/warm/no_nightlight{dir=1} : /obj/machinery/light/warm/no_nightlight/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/warm/no_nightlight{dir=2} : /obj/machinery/light/warm/no_nightlight/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/warm/no_nightlight{dir=@UNSET} : /obj/machinery/light/warm/no_nightlight/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/warm/no_nightlight{dir=4} : /obj/machinery/light/warm/no_nightlight/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/warm/no_nightlight{dir=8} : /obj/machinery/light/warm/no_nightlight/directional/west{@OLD;dir=@SKIP}
+
+## light bulbs
+
+/obj/machinery/light/small/@SUBTYPES{icon_state="bulb"} : /obj/machinery/light/@SUBTYPES{@OLD;icon_state=@SKIP}
+/obj/machinery/light/small/@SUBTYPES{icon_state="bulb-broken"} : /obj/machinery/light/small/broken{@OLD;icon_state=@SKIP}
+/obj/machinery/light/small/@SUBTYPES{icon_state="bulb-empty"} : /obj/machinery/light/small/built{@OLD;icon_state=@SKIP}
+
+# normal
+
+/obj/machinery/light/small{dir=1} : /obj/machinery/light/small/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/small{dir=2} : /obj/machinery/light/small/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small{dir=@UNSET} : /obj/machinery/light/small/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small{dir=4} : /obj/machinery/light/small/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/small{dir=8} : /obj/machinery/light/small/directional/west{@OLD;dir=@SKIP}
+
+# blacklight
+
+/obj/machinery/light/small/blacklight{dir=1} : /obj/machinery/light/small/blacklight/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/small/blacklight{dir=2} : /obj/machinery/light/small/blacklight/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/blacklight{dir=@UNSET} : /obj/machinery/light/small/blacklight/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/blacklight{dir=4} : /obj/machinery/light/small/blacklight/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/small/blacklight{dir=8} : /obj/machinery/light/small/blacklight/directional/west{@OLD;dir=@SKIP}
+
+# broken
+
+/obj/machinery/light/small/broken{dir=1} : /obj/machinery/light/small/broken/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/small/broken{dir=2} : /obj/machinery/light/small/broken/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/broken{dir=@UNSET} : /obj/machinery/light/small/broken/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/broken{dir=4} : /obj/machinery/light/small/broken/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/small/broken{dir=8} : /obj/machinery/light/small/broken/directional/west{@OLD;dir=@SKIP}
+
+# built
+
+/obj/machinery/light/small/built{dir=1} : /obj/machinery/light/small/built/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/small/built{dir=2} : /obj/machinery/light/small/built/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/built{dir=@UNSET} : /obj/machinery/light/small/built/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/built{dir=4} : /obj/machinery/light/small/built/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/small/built{dir=8} : /obj/machinery/light/small/built/directional/west{@OLD;dir=@SKIP}
+
+# burned
+
+/obj/machinery/light/small/burned{dir=1} : /obj/machinery/light/small/burned/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/small/burned{dir=2} : /obj/machinery/light/small/burned/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/burned{dir=@UNSET} : /obj/machinery/light/small/burned/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/burned{dir=4} : /obj/machinery/light/small/burned/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/small/burned{dir=8} : /obj/machinery/light/small/burned/directional/west{@OLD;dir=@SKIP}
+
+# dim
+
+/obj/machinery/light/small/dim{dir=1} : /obj/machinery/light/small/dim/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/small/dim{dir=2} : /obj/machinery/light/small/dim/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/dim{dir=@UNSET} : /obj/machinery/light/small/dim/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/dim{dir=4} : /obj/machinery/light/small/dim/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/small/dim{dir=8} : /obj/machinery/light/small/dim/directional/west{@OLD;dir=@SKIP}
+
+# red
+
+/obj/machinery/light/small/red{dir=1} : /obj/machinery/light/small/red/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/small/red{dir=2} : /obj/machinery/light/small/red/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/red{dir=@UNSET} : /obj/machinery/light/small/red/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/red{dir=4} : /obj/machinery/light/small/red/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/small/red{dir=8} : /obj/machinery/light/small/red/directional/west{@OLD;dir=@SKIP}
+
+# red/dim
+
+/obj/machinery/light/small/red/dim{dir=1} : /obj/machinery/light/small/red/dim/directional/north{@OLD;dir=@SKIP}
+/obj/machinery/light/small/red/dim{dir=2} : /obj/machinery/light/small/red/dim/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/red/dim{dir=@UNSET} : /obj/machinery/light/small/red/dim/directional/south{@OLD;dir=@SKIP}
+/obj/machinery/light/small/red/dim{dir=4} : /obj/machinery/light/small/red/dim/directional/east{@OLD;dir=@SKIP}
+/obj/machinery/light/small/red/dim{dir=8} : /obj/machinery/light/small/red/dim/directional/west{@OLD;dir=@SKIP}
