@@ -203,7 +203,7 @@
 	//Load the generic list of goodies
 	var/list/goodies = generic_goodies.Copy()
 	//Tiny chance of getting a christmas gift in the mail, runs from 1st of december to 23rd
-	if(SSevents.holidays && SSevents.holidays[FESTIVE_SEASON] && !SSevents.holidays[CHRISTMAS] && text2num(time2text(world.timeofday, "DD")) <= 23)
+	if(SSevents.holidays && SSevents.holidays[FESTIVE_SEASON] && text2num(time2text(world.timeofday, "DD")) <= 23)
 		goodies[/obj/item/a_gift/anything] = 1
 
 	//Load the job the player have
