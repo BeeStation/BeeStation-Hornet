@@ -108,7 +108,6 @@
 
 ///Returns a list of all limbs this mob should have.
 /mob/living/proc/get_all_limbs() as /list
-	RETURN_TYPE(/list)
 	return GLOB.all_body_zones.Copy()
 
 ///Returns a list of all limbs this mob should have.

@@ -1,6 +1,6 @@
 /// A hallucination that delivers the illusion that someone nearby has pulled out a weapon or item.
 /datum/hallucination/nearby_fake_item
-	abstract_hallucination_parent = /datum/hallucination/nearby_fake_item
+	abstract_type = /datum/hallucination/nearby_fake_item
 	random_hallucination_weight = 1
 
 	/// The icon file to draw from for left hand icons
