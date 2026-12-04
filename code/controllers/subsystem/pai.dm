@@ -112,16 +112,16 @@ SUBSYSTEM_DEF(pai)
 		return FALSE
 	switch(action)
 		if("submit")
-			candidate.comments = params["candidate"]["comments"]
-			candidate.description = params["candidate"]["description"]
-			candidate.name = params["candidate"]["name"]
+			candidate.comments = trim(params["candidate"]["comments"], MAX_BROADCAST_LEN)
+			candidate.description = trim(params["candidate"]["description"], MAX_BROADCAST_LEN)
+			candidate.name = reject_bad_name(params["candidate"]["name"], allow_numbers = TRUE, cap_after_symbols = FALSE)
 			candidate.ready = TRUE
 			ui.close()
 			submit_alert()
 		if("save")
-			candidate.comments = params["candidate"]["comments"]
-			candidate.description = params["candidate"]["description"]
-			candidate.name = params["candidate"]["name"]
+			candidate.comments = trim(params["candidate"]["comments"], MAX_BROADCAST_LEN)
+			candidate.description = trim(params["candidate"]["description"], MAX_BROADCAST_LEN)
+			candidate.name = reject_bad_name(params["candidate"]["name"], allow_numbers = TRUE, cap_after_symbols = FALSE)
 			candidate.save(usr)
 		if("delete")
 			if(!candidate.ready)

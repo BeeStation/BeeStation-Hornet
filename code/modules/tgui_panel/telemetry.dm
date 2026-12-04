@@ -128,11 +128,11 @@
 		if(world.IsBanned(row["ckey"], row["address"], row["computer_id"], "tgui_telemetry", real_bans_only = TRUE))
 			if(!first_found_ban)
 				first_found_ban = row
-			LAZYSET(telemetry_notices,"TELEM_BANNED_[i]", span_bad("CONN_ID:[i]|BANNED ACCOUNT IN HISTORY! Matched: [row["ckey"]], [row["address"]], [row["computer_id"]]"))
+			LAZYSET(telemetry_notices,"TELEM_BANNED_[i]", span_bad("CONN_ID:[i]|BANNED ACCOUNT IN HISTORY! Matched: [html_encode("[row["ckey"]], [row["address"]], [row["computer_id"]]")]"))
 			alert_high = TRUE
 		//Check for protected CIDs
 		if(config.protected_cids.Find(row["computer_id"]))
-			LAZYSET(telemetry_notices, "TELEM_PROTECTED_[i]", span_bad("CONN_ID:[i]|[row["computer_id"]] is protected, Reason: [config.protected_cids[row["computer_id"]]]"))
+			LAZYSET(telemetry_notices, "TELEM_PROTECTED_[i]", span_bad("CONN_ID:[i]|[html_encode("[row["computer_id"]]")] is protected, Reason: [config.protected_cids[row["computer_id"]]]"))
 			alert_high = TRUE
 		//Track changes.
 		LAZYADD(all_ckeys, row["ckey"])
@@ -143,7 +143,7 @@
 	//Subtract the amount of skipped entries from len to account for possibly corrupt data
 	len -= skipped_entries
 	if(first_found_ban)
-		var/msg = "[key_name(client)] has a banned account in connection history! (Matched: [first_found_ban["ckey"]], [first_found_ban["address"]], [first_found_ban["computer_id"]])"
+		var/msg = "[key_name(client)] has a banned account in connection history! (Matched: [html_encode("[first_found_ban["ckey"]], [first_found_ban["address"]], [first_found_ban["computer_id"]]")])"
 		message_admins(msg)
 		log_admin_private(msg)
 	all_ckeys = unique_list(all_ckeys)
@@ -164,7 +164,7 @@
 		var/text_list_ckeys = ""
 		var/first = 1
 		for(var/entry in all_ckeys)
-			text_list_ckeys += "[first ? null : ","][entry]"
+			text_list_ckeys += "[first ? null : ","][html_encode("[entry]")]"
 			first = 0
 		LAZYSET(telemetry_notices, "TGUI_CKEY_LIST", "ALL_CKEYS|[text_list_ckeys]")
 	switch(length(all_ips))

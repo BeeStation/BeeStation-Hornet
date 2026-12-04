@@ -334,6 +334,8 @@
 	// Pass act type messages to ui_act
 	if(type && copytext(type, 1, 5) == "act/")
 		process_status()
+		if(!user.client?.holder && !src_object.ui_allows_angle_brackets())
+			payload = scrub_angle_brackets(payload)
 		if(src_object.ui_act(copytext(type, 5), payload, src, state))
 			SStgui.update_uis(src_object)
 		return FALSE
@@ -355,6 +357,11 @@
 		if("setSharedState")
 			if(status != UI_INTERACTIVE)
 				return
+			var/value = href_list["value"]
+			if(!user.client?.holder)
+				// value is JSON, where < and > can also be \u escapes. A decode and re-encode would turn {} into [] and true into 1
+				value = scrub_angle_brackets(value)
+				value = replacetext(replacetext(value, "\\u003c", "\\u02c2"), "\\u003e", "\\u02c3")
 			LAZYINITLIST(src_object.tgui_shared_states)
-			src_object.tgui_shared_states[href_list["key"]] = href_list["value"]
+			src_object.tgui_shared_states[href_list["key"]] = value
 			SStgui.update_uis(src_object)
