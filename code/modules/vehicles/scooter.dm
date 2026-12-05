@@ -193,14 +193,13 @@
 	var/first_press_done = FALSE
 	COOLDOWN_DECLARE(press_ignore_until)
 	var/image/first_ring
-	var/trail_timer
-	var/turf/last_trail_turf
 
 /datum/skate_bounce/New(obj/vehicle/ridden/scooter/skateboard/board, mob/living/carbon/rider)
 	src.board = board
 	src.rider = rider
 	board.bounce = src
 	RegisterSignal(board, COMSIG_MOVABLE_UNBUCKLE, PROC_REF(on_board_changed))
+	RegisterSignal(board, COMSIG_MOVABLE_MOVED, PROC_REF(on_board_moved))
 	expire_timer = addtimer(CALLBACK(src, PROC_REF(expire)), 3 SECONDS, TIMER_STOPPABLE) // Timer For How Long Bounce Is Active After Triggering
 	tilt_board(BOUNCE_WHEELIE_ANGLE, 3) //Tilt the board into a wheelie for ready visual cue
 
@@ -217,10 +216,9 @@
 /datum/skate_bounce/Destroy()
 	deltimer(expire_timer)
 	deltimer(window_timer)
-	deltimer(trail_timer)
 	release_shift(1)
 	if(board)
-		UnregisterSignal(board, COMSIG_MOVABLE_UNBUCKLE)
+		UnregisterSignal(board, list(COMSIG_MOVABLE_UNBUCKLE, COMSIG_MOVABLE_MOVED))
 		set_boost(1)
 		tilt_board(0, 3)
 		board.bounce = null
@@ -441,24 +439,21 @@
 		victim.throw_at(get_edge_target_turf(victim, bounce_dir), 3, 2) //Victim Knockback
 		victim.Knockdown(2 SECONDS) // Victim Stun time
 	set_boost(1 / (1 + 0.25 * capped_streak))
-	if(!trail_timer)
-		trail_tick()
 	deltimer(expire_timer)
 	expire_timer = addtimer(CALLBACK(src, PROC_REF(expire)), BOUNCE_BOOST_TIME, TIMER_STOPPABLE)
 	playsound(board, 'sound/vehicles/skateboard_ollie.ogg', 60, TRUE)
 	board.visible_message(span_notice("[rider] kicks off [victim ? victim : "the wall"]![streak > 1 ? " ([streak_text()])" : ""]"))
 
 //Streaks have a afterimage trail effect using the streak color
-/datum/skate_bounce/proc/trail_tick()
-	trail_timer = null
-	if(!board)
+/datum/skate_bounce/proc/on_board_moved(datum/source, atom/old_loc)
+	SIGNAL_HANDLER
+	if(!streak || pending)
 		return
-	var/turf/here = get_turf(board)
-	if(!pending && here != last_trail_turf)
-		var/obj/effect/temp_visual/decoy/fading/halfsecond/trail = new(here, board)
-		trail.color = streak_color()
-		last_trail_turf = here
-	trail_timer = addtimer(CALLBACK(src, PROC_REF(trail_tick)), 2, TIMER_STOPPABLE)
+	var/turf/trail_turf = get_turf(old_loc)
+	if(!trail_turf)
+		return
+	var/obj/effect/temp_visual/decoy/fading/halfsecond/trail = new(trail_turf, board)
+	trail.color = streak_color()
 
 /datum/skate_bounce/proc/streak_color() //Streak Color Formatting
 	if(streak > 18) // 18+ For A Red Streak Number
