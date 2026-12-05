@@ -85,6 +85,8 @@
 	. = ..()
 
 /obj/vehicle/ridden/scooter/skateboard/relaymove(mob/living/user, direction)
+	if(HAS_TRAIT(user, TRAIT_INCAPACITATED)) // Prevents crit riders from triggering board input
+		return ..()
 	if(bounce?.handle_press(direction)) // Let Bounce Handle Input When Triggered
 		return FALSE
 	if (grinding || COOLDOWN_TIMELEFT(src, next_crash))
@@ -434,9 +436,6 @@
 	var/capped_streak = min(streak, BOUNCE_MAX_STREAK)
 	tilt_board(BOUNCE_WHEELIE_ANGLE + 5 * capped_streak, 2)
 	board.balloon_alert(rider, streak > 1 ? "perfect! [streak_text()]" : "perfect!", show_in_chat = FALSE)
-	if(streak % 3 == 0) // Every # of streaks, restore stamina loss
-		rider.stamina.adjust(INFINITY)
-		to_chat(rider, span_notice("You catch your breath, your stamina is restored!"))
 	var/mob/living/victim = obstacle?.resolve()
 	if(istype(victim)) // Handles Victims End Of Being Hit By Bounce
 		victim.throw_at(get_edge_target_turf(victim, bounce_dir), 3, 2) //Victim Knockback
