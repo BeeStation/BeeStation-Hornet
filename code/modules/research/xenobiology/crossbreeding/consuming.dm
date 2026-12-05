@@ -250,7 +250,7 @@ Consuming extracts:
 	if(target)
 		do_teleport(M, target, 0, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
 		new /obj/effect/particle_effect/sparks(get_turf(M))
-		playsound(get_turf(M), "sparks", 50, 1)
+		playsound(get_turf(M), /datum/sound_effect/sparks, 50, TRUE)
 
 /obj/item/slimecross/consuming/sepia
 	colour = SLIME_TYPE_SEPIA
@@ -342,7 +342,7 @@ Consuming extracts:
 	playsound(get_turf(M), 'sound/effects/splat.ogg', 10, 1)
 	if(iscarbon(M))
 		var/mob/living/carbon/C = M
-		C.blood_volume += 25 //Half a vampire drain.
+		C.adjust_blood_volume(25)
 
 /obj/item/slimecross/consuming/green
 	colour = SLIME_TYPE_GREEN

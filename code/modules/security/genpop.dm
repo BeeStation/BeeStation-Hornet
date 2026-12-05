@@ -6,7 +6,7 @@
 	name = "turnstile"
 	desc = "A mechanical door that permits one-way access to the brig."
 	icon = 'icons/obj/machines/turnstile.dmi' //ADD ICON
-	icon_state = "turnstile_map" //ADD ICON
+	icon_state = MAP_SWITCH("turnstile", "turnstile_map") //ADD ICON
 	power_channel = AREA_USAGE_ENVIRON
 	density = TRUE
 	pass_flags_self = PASSTRANSPARENT | PASSGRILLE | PASSSTRUCTURE
@@ -24,7 +24,6 @@
 	COOLDOWN_DECLARE(shock_cooldown)
 	circuit = /obj/item/circuitboard/machine/turnstile
 	var/state = TURNSTILE_SECURED
-
 
 /datum/armor/machinery_turnstile
 	melee = 50
@@ -57,90 +56,105 @@
 	if(state == TURNSTILE_SHELL && !anchored)
 		. += span_notice("The turnstile frame is empty and unsecured, ready to be sliced through <b>welding</b>.")
 
-//Executive officer's line variant. For rule of cool.
-/*/obj/machinery/turnstile/xo
-	name = "\improper XO line turnstile"
-	req_one_access = list(ACCESS_BRIG, ACCESS_HEADS)
-*/
-
 /obj/structure/closet/secure_closet/genpop
 	name = "Prisoner locker"
 	desc = "A locker used to store a prisoner's valuables, that they can collect at a later date."
 	req_access = list(ACCESS_BRIG)
 	anchored = TRUE
 	locked = FALSE
+	/// The name of the inmate linked to this genpop closet
 	var/registered_name = null
-	var/assigned_id = null
+	/// The ID card linked to us
+	var/datum/weakref/assigned_id_weakref
 
-/obj/structure/closet/secure_closet/genpop/attackby(obj/item/W, mob/user, list/modifiers)
-	if(istype(W, /obj/item/card/id))
-		var/obj/item/card/id/I = W
-		if(broken)
-			to_chat(user, span_danger("It appears to be broken."))
-			return
-		if(!I || !I.registered_name)
-			return
-		//Sec officers can always open the lockers. Bypass the ID setting behaviour.
-		//Buuut, if they're holding a prisoner ID, that takes priority.
-		if(allowed(user) && !istype(I, /obj/item/card/id/prisoner))
-			if(!registered_name)
-				say("Invalid, please assign this locker to prisoners first before handling it!") // Prevents officers from "forgetting" to assign lockers to the prisoners they are handling.
-				return
-			else
-				var/unassign = alert(user, "Do you want to unassign this locker?", "Prisoner locker", "Yes", "No")
-				switch(unassign)
-					if("Yes")
-						var/obj/item/card/id/prisoner/P = assigned_id
-						P.assigned_locker = null
-						registered_name = null
-						desc = initial(desc)
-						locked = FALSE
-						update_icon()
-						playsound(src, 'sound/machines/ping.ogg', 50, 0)
-					if("No")
-						locked = FALSE
-						update_icon()
-				return
-		//Handle setting a new ID.
-		if(!registered_name)
-			if(istype(I, /obj/item/card/id/prisoner)) //Don't claim the locker for a sec officer mind you...
-				var/obj/item/card/id/prisoner/P = I
-				if(P.assigned_locker)
-					to_chat(user, span_notice("This ID card is already registered to a locker."))
-					return
-				P.assigned_locker = src
-				assigned_id = I
-				registered_name = I.registered_name
-				desc = "A locker used to store a prisoner's valuables, that they can collect at a later date.\nCurrently assigned to: [I.registered_name]. Swipe a security officer ID to unassign it."
-				say("Locker sealed. Assignee: [I.registered_name]")
-				playsound(src, 'sound/machines/terminal_insert_disc.ogg', 50, 0)
-				locked = TRUE
-				update_icon()
-			else
-				to_chat(user, span_danger("Invalid ID. Only prisoners and officers may use these lockers."))
-			return
-		//It's an ID, and is the correct registered name.
-		if(istype(I) && (registered_name == I.registered_name))
-			var/obj/item/card/id/prisoner/ID = I
-			//Not a prisoner ID.
-			if(!istype(ID))
-				return
-			if(ID.served_time < ID.sentence)
-				playsound(loc, 'sound/machines/buzz-sigh.ogg', 80) //find another sound
-				say("DANGER: PRISONER HAS NOT COMPLETED SENTENCE. AWAIT SENTENCE COMPLETION. COMPLIANCE IS IN YOUR BEST INTEREST.")
-				return
-			visible_message(span_warning("[user] slots [I] into [src]'s ID slot, freeing its contents!"))
-			registered_name = null
-			desc = initial(desc)
-			locked = FALSE
-			update_icon()
-			qdel(I)
-			playsound(src, 'sound/machines/terminal_insert_disc.ogg', 50, 0)
-		else
-			say("Access Denied. If you are a released prisoner, please insert your prisoner ID.")
-			return
-	else
+/obj/structure/closet/secure_closet/genpop/examine(mob/user)
+	. = ..()
+	if(registered_name)
+		. += span_notice("Currently assigned to: [registered_name]. Swipe a security officer ID to unassign it.")
+
+/obj/structure/closet/secure_closet/genpop/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(user.combat_mode || (user in src))
+		return NONE
+
+	if(!isidcard(tool) || opened)
 		return ..()
+	var/obj/item/card/id/id_card = tool
+
+	if(broken)
+		to_chat(user, span_danger("It appears to be broken."))
+		return ITEM_INTERACT_BLOCKING
+	if(!id_card.registered_name)
+		return ITEM_INTERACT_BLOCKING
+
+	// Sec officers can always open the lockers. Bypass the ID setting behaviour.
+	// Buuut, if they're holding a prisoner ID, that takes priority.
+	if(allowed(user) && !istype(id_card, /obj/item/card/id/prisoner))
+		if(!registered_name)
+			// Prevents officers from "forgetting" to assign lockers to the prisoners they are handling.
+			say("Invalid, please assign this locker to prisoners first before handling it!")
+			return ITEM_INTERACT_BLOCKING
+
+		var/unassign = tgui_alert(user, "Do you want to unassign this locker?", "Prisoner locker", list("Yes", "No"))
+		if(QDELETED(src) || !user.can_perform_action(src))
+			return ITEM_INTERACT_BLOCKING
+		switch(unassign)
+			if("Yes")
+				var/obj/item/card/id/prisoner/assigned_id = assigned_id_weakref?.resolve()
+				assigned_id?.assigned_locker_weakref = null
+				assigned_id_weakref = null
+				registered_name = null
+				desc = initial(desc)
+				unlock()
+				update_appearance()
+				playsound(src, 'sound/machines/ping.ogg', 50, FALSE)
+				return ITEM_INTERACT_SUCCESS
+			if("No")
+				unlock()
+				update_appearance()
+				return ITEM_INTERACT_SUCCESS
+		return ITEM_INTERACT_BLOCKING
+
+	// Handle setting a new ID.
+	if(!registered_name)
+		if(!istype(id_card, /obj/item/card/id/prisoner)) //Don't claim the locker for a sec officer mind you...
+			to_chat(user, span_danger("Invalid ID. Only prisoners and officers may use these lockers."))
+			return ITEM_INTERACT_BLOCKING
+
+		var/obj/item/card/id/prisoner/prisoner_card = id_card
+		if(prisoner_card.assigned_locker_weakref?.resolve())
+			to_chat(user, span_notice("This ID card is already registered to a locker."))
+			return ITEM_INTERACT_BLOCKING
+
+		prisoner_card.assigned_locker_weakref = WEAKREF(src)
+		assigned_id_weakref = WEAKREF(prisoner_card)
+		registered_name = prisoner_card.registered_name
+
+		say("Locker sealed. Assignee: [registered_name]")
+		playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, FALSE)
+		lock()
+		return ITEM_INTERACT_SUCCESS
+
+	//It's an ID, and is the correct registered name.
+	if(registered_name == id_card.registered_name)
+		var/obj/item/card/id/prisoner/prisoner_id = id_card
+		// Not a prisoner ID.
+		if(!istype(prisoner_id))
+			return ITEM_INTERACT_BLOCKING
+		if(prisoner_id.served_time < prisoner_id.sentence)
+			playsound(loc, 'sound/machines/buzz-sigh.ogg', 80) //find another sound
+			say("DANGER: PRISONER HAS NOT COMPLETED SENTENCE. AWAIT SENTENCE COMPLETION. COMPLIANCE IS IN YOUR BEST INTEREST.")
+			return ITEM_INTERACT_BLOCKING
+		visible_message(
+			span_warning("[user] slots [id_card] into [src]'s ID slot, freeing its contents!"),
+		)
+		registered_name = null
+		unlock()
+		qdel(id_card)
+		playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, FALSE)
+		return ITEM_INTERACT_SUCCESS
+
+	say("Access Denied. If you are a released prisoner, please insert your prisoner ID.")
+	return ITEM_INTERACT_BLOCKING
 
 /obj/structure/closet/secure_closet/genpop/attack_hand_secondary(mob/living/user, list/modifiers)
 	if(!registered_name && !opened && allowed(user) && !istype(user.get_idcard(), /obj/item/card/id/prisoner))
@@ -148,10 +162,8 @@
 		return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 	return ..()
 
-
 /obj/machinery/turnstile/Initialize(mapload)
 	. = ..()
-	icon_state = "turnstile"
 	//Attach a signal handler to the turf below for when someone passes through.
 	//Signal automatically gets unattached and reattached when we're moved.
 	var/static/list/loc_connections = list(
@@ -162,13 +174,13 @@
 
 /obj/machinery/turnstile/proc/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	SIGNAL_HANDLER
-	if(!istype(arrived, /mob))
+	if(!ismob(arrived))
 		return
 	z_flick("operate", src)
-	playsound(src,'sound/items/ratchet.ogg',50,0,3)
+	playsound(src, 'sound/items/ratchet.ogg', 50, FALSE, 3)
 	if(arrived.pulledby) // don't do anything else for prisoners that are being escorted.
 		return
-	if(!istype(arrived, /mob/living/carbon/human)) //we only want to prevent prisoners from being able to reuse their ID card.
+	if(!ishuman(arrived)) //we only want to prevent prisoners from being able to reuse their ID card.
 		return
 	var/mob/living/carbon/human/H = arrived
 	var/obj/item/card/id/id_card = H.get_idcard(hand_first = TRUE)
@@ -400,8 +412,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/genpop_interface)
 		load_default_crimelist()
 		return
 	//we need to get the names of each crime for the regex
-	for(var/key in crime_list)
-		var/value = crime_list[key]
+	for(var/key, value in crime_list)
 		for(var/second_key in value)
 			var/second_value = second_key["name"]
 			LAZYADD(crime_names, second_value)
@@ -604,7 +615,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/genpop_interface)
 	var/obj/item/paper/paperwork = new /obj/item/paper(get_turf(src))
 	paperwork.add_raw_text("<h1 id='record-of-incarceration'>Record Of Incarceration:</h1> <hr> <h2 id='name'>Name: </h2> <p>[desired_name]</p> <h2 id='crime'>Crime: </h2> <p>[desired_crime]</p> <h2 id='sentence-min'>Sentence (Min)</h2> <p>[desired_sentence/600]</p> <h2 id='description'>Description </h2> <p>[desired_details]</p> <p>Nanotrasen Disciplinary council.</p>")
 	paperwork.update_appearance()
-	playsound(src, 'sound/machines/terminal_insert_disc.ogg', 50, 0)
+	playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, 0)
 	next_print = world.time + 5 SECONDS
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_PRISONER_REGISTERED, user, desired_name, desired_crime, desired_sentence)
 	desired_name = null
@@ -614,7 +625,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/genpop_interface)
 	if(buildstage != 2 & panel_open)
 		return
 	if(isliving(usr))
-		playsound(src, 'sound/machines/terminal_prompt_confirm.ogg', 50, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, FALSE)
 	if(..())
 		return
 	if(!allowed(usr))
@@ -702,7 +713,7 @@ GLOBAL_LIST_EMPTY(prisoner_ids)
 	var/served_time = 0 //Seconds.
 	var/sentence = 0 //'ard time innit.
 	var/crime = null //What you in for mate?
-	var/atom/assigned_locker = null //Where's our stuff then guv?
+	var/datum/weakref/assigned_locker_weakref = null //Where's our stuff then guv?
 
 CREATION_TEST_IGNORE_SUBTYPES(/obj/item/card/id/prisoner)
 

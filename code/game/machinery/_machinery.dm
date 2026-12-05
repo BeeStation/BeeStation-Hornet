@@ -215,7 +215,7 @@
 		context.add_left_click_tool_action("Cut Wires", TOOL_WIRECUTTER)
 
 	var/can_unfasten = can_be_unfasten_wrench()
-	if(can_unfasten||!anchored)
+	if(can_unfasten || !anchored)
 		context.add_left_click_tool_action("[anchored ? "Unwrench from floor" : "Wrench to floor"]", TOOL_WRENCH)
 
 /obj/machinery/LateInitialize()
@@ -683,10 +683,15 @@
 	. = ..()
 
 /obj/machinery/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
-	add_fingerprint(usr)
-	if(isliving(usr) && in_range(src, usr))
+	SHOULD_CALL_PARENT(TRUE)
+	. = ..()
+	if(.)
+		return
+
+	var/mob/user = ui?.user || usr
+	add_fingerprint(user)
+	if(!issilicon(user) && in_range(src, user))
 		play_click_sound()
-	return ..()
 
 /obj/machinery/Topic(href, href_list)
 	..()

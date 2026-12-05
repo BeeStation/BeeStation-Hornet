@@ -6,8 +6,9 @@
 	max_integrity = 70
 	material_drop = /obj/item/stack/sheet/wood
 	material_drop_amount = 5
-	open_sound = 'sound/machines/wooden_closet_open.ogg'
-	close_sound = 'sound/machines/wooden_closet_close.ogg'
+	cutting_tool = TOOL_CROWBAR
+	open_sound = 'sound/machines/closet/wooden_closet_open.ogg'
+	close_sound = 'sound/machines/closet/wooden_closet_close.ogg'
 	open_sound_volume = 25
 	close_sound_volume = 50
 	door_anim_angle = 140
@@ -185,7 +186,7 @@
 		if(welded)
 			welded = FALSE
 			update_icon()
-		locked = FALSE
+		unlock()
 		return TRUE
 	playsound(get_turf(src), 'sound/machines/door_locked.ogg', 20, 1)
 	to_chat(user, span_notice("[src] appears to be locked tight from the inside."))
@@ -212,34 +213,36 @@
 		// You're in a Coffin, everything else is done, you're likely here to heal. Let's offer them the opportunity to do so.
 		vampire.check_begin_torpor()
 
-/// You cannot weld or deconstruct an owned coffin. Only the owner can destroy their own coffin.
-/obj/structure/closet/crate/coffin/attackby(obj/item/item, mob/user, list/modifiers)
+/obj/structure/closet/crate/coffin/can_disassemble(mob/living/user)
+	if(!resident || resident == user)
+		return TRUE
+	to_chat(user, span_notice("This is a much more complex mechanical structure than you thought. You don't know where to begin cutting [src]."))
+	return FALSE
+
+/obj/structure/closet/crate/coffin/crowbar_act(mob/living/user, obj/item/tool)
+	if(!resident || !locked)
+		return NONE
+
+	var/pry_time = pry_lid_timer * tool.get_toolspeed(user) // Pry speed must be affected by the speed of the tool.
+	user.visible_message(
+		span_notice("[user] tries to pry the lid off of [src] with [tool]."),
+		span_notice("You begin prying the lid off of [src] with [tool]. This should take about [DisplayTimeText(pry_time)]."),
+	)
+	if(!do_after(user, pry_time, src))
+		return ITEM_INTERACT_BLOCKING
+	bust_open()
+	user.visible_message(
+		span_notice("[user] snaps the door of [src] wide open."),
+		span_notice("The door of [src] snaps open."),
+	)
+	return ITEM_INTERACT_SUCCESS
+
+/obj/structure/closet/crate/coffin/wrench_act_secondary(mob/living/user, obj/item/tool)
 	if(!resident)
 		return ..()
-	if(user != resident)
-		if(istype(item, cutting_tool))
-			to_chat(user, span_notice("This is a much more complex mechanical structure than you thought. You don't know where to begin cutting [src]."))
-			return
-
-	if(anchored && item.tool_behaviour == TOOL_WRENCH)
+	if(anchored)
 		to_chat(user, span_danger("The coffin won't detach from the floor.[user == resident ? " You can Alt-Click to unclaim and unwrench your Coffin." : ""]"))
-		return
-
-	if(locked && item.tool_behaviour == TOOL_CROWBAR)
-		var/pry_time = pry_lid_timer * item.get_toolspeed(user) // Pry speed must be affected by the speed of the tool.
-		user.visible_message(
-			span_notice("[user] tries to pry the lid off of [src] with [item]."),
-			span_notice("You begin prying the lid off of [src] with [item]. This should take about [DisplayTimeText(pry_time)]."),
-		)
-		if(!do_after(user, pry_time, src))
-			return
-		bust_open()
-		user.visible_message(
-			span_notice("[user] snaps the door of [src] wide open."),
-			span_notice("The door of [src] snaps open."),
-		)
-		return
-	return ..()
+		return ITEM_INTERACT_BLOCKING
 
 /// Distance Check (Inside Of)
 /obj/structure/closet/crate/coffin/click_alt(mob/user)
@@ -252,27 +255,31 @@
 	balloon_alert(user, "unclaim coffin?")
 	var/static/list/unclaim_options = list(
 		"Yes" = image(icon = 'icons/hud/radials/radial_generic.dmi', icon_state = "radial_yes"),
-		"No" = image(icon = 'icons/hud/radials/radial_generic.dmi', icon_state = "radial_no"))
+		"No" = image(icon = 'icons/hud/radials/radial_generic.dmi', icon_state = "radial_no"),
+	)
 	var/unclaim_response = show_radial_menu(user, src, unclaim_options, radius = 36, require_near = TRUE)
 	if(unclaim_response == "Yes")
 		unclaim_coffin(TRUE)
 	return CLICK_ACTION_SUCCESS
 
 /obj/structure/closet/crate/proc/LockMe(mob/user, inLocked = TRUE)
-	if(user == resident)
-		if(!broken)
-			locked = inLocked
-			if(locked)
-				to_chat(user, span_notice("You flip a secret latch and lock yourself inside [src]."))
-			else
-				to_chat(user, span_notice("You flip a secret latch and unlock [src]."))
-			return
+	if(user != resident)
+		return
 
-		// Broken? Let's fix it.
-		to_chat(resident, span_notice("The secret latch that would lock [src] from the inside is broken. You set it back into place..."))
-		if(!do_after(resident, 5 SECONDS, src))
-			to_chat(resident, span_notice("You fail to fix [src]'s mechanism."))
-			return
-		to_chat(resident, span_notice("You fix the mechanism and lock it."))
-		broken = FALSE
-		locked = TRUE
+	if(!broken)
+		if(inLocked)
+			to_chat(user, span_notice("You flip a secret latch and lock yourself inside [src]."))
+			lock()
+		else
+			to_chat(user, span_notice("You flip a secret latch and unlock [src]."))
+			unlock()
+		return
+
+	// Broken? Let's fix it.
+	to_chat(resident, span_notice("The secret latch that would lock [src] from the inside is broken. You set it back into place..."))
+	if(!do_after(resident, 5 SECONDS, src))
+		to_chat(resident, span_notice("You fail to fix [src]'s mechanism."))
+		return
+	to_chat(resident, span_notice("You fix the mechanism and lock it."))
+	broken = FALSE
+	lock()

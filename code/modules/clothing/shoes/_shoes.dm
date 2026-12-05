@@ -31,7 +31,7 @@
 			left.dismember()
 		if(right)
 			right.dismember()
-		playsound(user, "desecration", 50, TRUE, -1)
+		playsound(user, /datum/sound_effect/desecration, 50, TRUE, -1)
 		return BRUTELOSS
 	else//didnt realize this suicide act existed (was in miscellaneous.dm) and didnt want to remove it, so made it a 50/50 chance. Why not!
 		user.visible_message(span_suicide("[user] is bashing [user.p_their()] own head in with [src]! Ain't that a kick in the head?"))
@@ -47,11 +47,9 @@
 
 	if(damaged_clothes)
 		. += mutable_appearance('icons/effects/item_damage.dmi', "damagedshoe", item_layer)
-	if(GET_ATOM_BLOOD_DNA_LENGTH(src))
-		var/mutable_appearance/bloody_shoes
-		bloody_shoes = mutable_appearance('icons/effects/blood.dmi', "shoeblood", item_layer)
-		bloody_shoes.color = get_blood_dna_color(GET_ATOM_BLOOD_DNA(src))
-		. += bloody_shoes
+	var/blood_overlay = get_blood_overlay("shoeblood", item_layer)
+	if(blood_overlay)
+		. += blood_overlay
 
 /obj/item/clothing/shoes/visual_equipped(mob/user, slot)
 	. = ..()
