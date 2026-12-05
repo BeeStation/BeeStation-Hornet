@@ -248,10 +248,16 @@
 	var/atom/hit = obstacle?.resolve()
 	if(QDELETED(hit))
 		return FALSE
+	if(!hit.density || get_dist(board, hit) > 1) // Object in range must be in their dense state
+		return FALSE
+	if(istype(hit, /obj/machinery/door))
+		var/obj/machinery/door/bounce_target = hit
+		if(bounce_target.operating) // Catch airlocks AS they open with operating, not AFTER when density is set
+			return FALSE
 	if(!isliving(hit))
 		return TRUE
 	var/mob/living/target = hit
-	return target.body_position == STANDING_UP && get_dist(board, target) <= 1 && !target.buckled
+	return !target.buckled
 
 /datum/skate_bounce/proc/end_window(flash_color)
 	deltimer(window_timer)
