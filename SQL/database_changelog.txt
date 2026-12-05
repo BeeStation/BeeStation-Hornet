@@ -1,12 +1,21 @@
 Any time you make a change to the schema files, remember to increment the database schema version. Generally increment the minor number, major should be reserved for significant changes to the schema. Both values go up to 255.
 
-The latest database version is 7.8; The query to update the schema revision table is:
+The latest database version is 7.9; The query to update the schema revision table is:
 
-INSERT INTO `schema_revision` (`major`, `minor`) VALUES (7, 8);
+INSERT INTO `schema_revision` (`major`, `minor`) VALUES (7, 9);
 or
-INSERT INTO `SS13_schema_revision` (`major`, `minor`) VALUES (7, 8);
+INSERT INTO `SS13_schema_revision` (`major`, `minor`) VALUES (7, 9);
 
 In any query remember to add a prefix to the table names if you use one.
+
+-----------------------------------------------------
+Version 7.9, 5 December 2026, by boneyards
+Adds Job Estimation name preference column
+
+ALTER TABLE `SS13_characters`
+	ADD COLUMN IF NOT EXISTS `job_estimation_name` TINYINT(1) AFTER `job_preferences`;
+
+-----------------------------------------------------
 
 -----------------------------------------------------
 Version 7.8, 27 July 2026, by boneyards
