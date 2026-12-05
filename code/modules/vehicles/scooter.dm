@@ -279,7 +279,12 @@
 	if(!obstacle_valid())
 		cancel_window()
 		return FALSE
-	if(direction == REVERSE_DIR(bounce_dir))
+	var/launch_dir = REVERSE_DIR(bounce_dir)
+	if(!(direction in GLOB.cardinals)) // Makes diagonals apart of their cardinal direction
+		if(!(direction & launch_dir))
+			return TRUE
+		direction = launch_dir
+	if(direction == launch_dir)
 		if(COOLDOWN_TIMELEFT(src, press_ignore_until))
 			return TRUE
 		var/elapsed = world.time - window_start
