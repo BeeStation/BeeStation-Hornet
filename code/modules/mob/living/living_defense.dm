@@ -680,6 +680,11 @@
 	var/touch_protection = (methods & (VAPOR | TOUCH)) ? getarmor(null, BIO) * 0.01 : 0
 	for(var/datum/reagent/reagent as anything in reagents)
 		. |= reagent.expose_mob(src, methods, reagents[reagent], show_message, touch_protection, affecting)
+		reagent_expose(reagent, methods, reagents[reagent], show_message, touch_protection)
+
+/// Proc used for custom reagent exposure effects, if any
+/mob/living/proc/reagent_expose(datum/reagent/chem, methods = TOUCH, reac_volume, show_message = TRUE, touch_protection = 0)
+	return
 
 /// Simplified ricochet angle calculation for mobs (also the base version doesn't work on mobs)
 /mob/living/handle_ricochet(obj/projectile/ricocheting_projectile)

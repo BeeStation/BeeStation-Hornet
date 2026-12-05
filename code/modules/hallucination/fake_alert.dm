@@ -1,6 +1,6 @@
 /// Fake alert hallucination. Causes a fake alert to be thrown to the hallucinator.
 /datum/hallucination/fake_alert
-	abstract_hallucination_parent = /datum/hallucination/fake_alert
+	abstract_type = /datum/hallucination/fake_alert
 	random_hallucination_weight = 1
 
 	var/del_timer_id
