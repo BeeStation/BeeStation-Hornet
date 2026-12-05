@@ -48,4 +48,5 @@
 	If you want to get into plumbing, just wrench the trays down to connect them up.\n\
 	You can rotate them around, but just remember, red takes & blue gives.\n\
 	\n\
+	There's some logs on the terminal, flick through them if you have time. They will have some helpful tips.\n\
 	- Billy Bob Johnson"
