@@ -18,7 +18,7 @@
 		MECHA_R_ARM = 1,
 		MECHA_UTILITY = 3,
 		MECHA_POWER = 1,
-		MECHA_ARMOR = 3,
+		MECHA_ARMOR = 1,
 	)
 	var/obj/durand_shield/shield
 
@@ -253,7 +253,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/durand_shield)
 		return
 	. = ..()
 	z_flick("shield_impact", src)
-	if(!chassis.use_power((max_integrity - atom_integrity) * 100))
+	if(!chassis.use_power((max_integrity - atom_integrity) KILOWATT))
 		chassis.cell?.charge = 0
 		for(var/O in chassis.occupants)
 			var/mob/living/occupant = O

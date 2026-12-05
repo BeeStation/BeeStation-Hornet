@@ -42,16 +42,15 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/poster)
 	QDEL_NULL(poster_structure)
 	return ..()
 
-/obj/item/poster/attack_turf(turf/closed/wall_structure, mob/user)
-	. = ..()
-	if(!istype(wall_structure))
-		return FALSE
+/obj/item/poster/interact_with_atom(turf/closed/wall_structure, mob/user)
+	if(!isclosedturf(wall_structure))
+		return NONE
 
 	var/turf/user_turf = get_turf(user)
 	var/dir = get_dir(user_turf, wall_structure)
 	if(!(dir in GLOB.cardinals))
-		balloon_alert(user, "stand in line with wall!")
-		return FALSE
+		balloon_alert(user, "stand in line with the wall!")
+		return ITEM_INTERACT_BLOCKING
 
 	// Deny placing posters on currently-diagonal walls, although the wall may change in the future.
 	if (wall_structure.smoothing_flags & SMOOTH_DIAGONAL_CORNERS)
@@ -59,17 +58,14 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/poster)
 			var/image/new_image = overlay
 			if(copytext(new_image.icon_state, 1, 3) == "d-") //3 == length("d-") + 1
 				to_chat(user, span_warning("Cannot place on diagonal wall!"))
-				return FALSE
+				return ITEM_INTERACT_BLOCKING
 
 	var/stuff_on_wall = 0
 	for(var/obj/contained_object in wall_structure.contents) //Let's see if it already has a poster on it or too much stuff
-		if(istype(contained_object, /obj/structure/sign/poster))
-			balloon_alert(user, "no room!")
-			return FALSE
 		stuff_on_wall++
-		if(stuff_on_wall == 3)
+		if(istype(contained_object, /obj/structure/sign/poster) || stuff_on_wall == 3)
 			balloon_alert(user, "no room!")
-			return FALSE
+			return ITEM_INTERACT_BLOCKING
 
 	balloon_alert(user, "hanging poster...")
 	var/obj/structure/sign/poster/placed_poster = poster_structure || new poster_type(src)
@@ -96,8 +92,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/poster)
 		//only put back if the poster wasen't teared off or snipped with a wirecutter during placing
 		if(!QDELETED(placed_poster))
 			placed_poster.roll_and_drop(user_drop_location, user)
-		return FALSE
-	return TRUE
+		return ITEM_INTERACT_BLOCKING
+	return ITEM_INTERACT_SUCCESS
 
 /**
  * The structure form of a poster.
@@ -129,13 +125,15 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/poster)
 		name = "poster - [name]"
 		desc = "A large piece of space-resistant printed paper. [desc]"
 
+/obj/structure/sign/poster/add_context_self(datum/screentip_context/context, mob/user)
+	context.use_cache()
+	context.add_left_click_tool_action("Detach", TOOL_WIRECUTTER)
+
 /obj/structure/sign/poster/proc/randomise(base_type)
-	var/list/poster_types = subtypesof(base_type)
 	var/list/approved_types = list()
-	for(var/t in poster_types)
-		var/obj/structure/sign/poster/T = t
-		if(initial(T.icon_state) && !initial(T.never_random))
-			approved_types |= T
+	for(var/obj/structure/sign/poster/poster_subtype as anything in subtypesof(base_type))
+		if(poster_subtype::icon_state && !poster_subtype::never_random)
+			approved_types += poster_subtype
 
 	var/obj/structure/sign/poster/selected = pick(approved_types)
 
@@ -158,11 +156,12 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/poster)
 		roll_and_drop(Adjacent(user) ? get_turf(user) : loc, user)
 	return ITEM_INTERACT_SUCCESS
 
+/obj/structure/sign/poster/wrench_act(mob/living/user, obj/item/tool)
+	return NONE
+
 /obj/structure/sign/poster/attack_hand(mob/user, list/modifiers)
 	. = ..()
-	if(.)
-		return
-	if(ruined)
+	if(. || ruined)
 		return
 
 	visible_message("[user] rips [src] in a single, decisive motion!" )

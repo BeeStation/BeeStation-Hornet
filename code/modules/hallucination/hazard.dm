@@ -1,6 +1,6 @@
 /// Hallucinations that create a hazard somewhere nearby that actually has a danger associated.
 /datum/hallucination/hazard
-	abstract_hallucination_parent = /datum/hallucination/hazard
+	abstract_type = /datum/hallucination/hazard
 	random_hallucination_weight = 5
 
 	/// The type of effect we create

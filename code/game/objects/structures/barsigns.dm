@@ -10,7 +10,7 @@
 	max_integrity = 500
 	integrity_failure = 0.5
 	armor_type = /datum/armor/sign_barsign
-	buildable_sign = 0
+	buildable_sign = FALSE
 
 	var/panel_open = FALSE
 	var/datum/barsign/chosen_sign

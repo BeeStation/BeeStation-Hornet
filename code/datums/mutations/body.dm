@@ -37,7 +37,7 @@
 	if(prob(95))
 		switch(rand(1,3))
 			if(1)
-				new_mob = owner.easy_random_mutate(NEGATIVE + MINOR_NEGATIVE)
+				new_mob = owner.easy_random_mutate(NEGATIVE | MINOR_NEGATIVE)
 			if(2)
 				new_mob = owner.random_mutate_unique_identity()
 			if(3)
