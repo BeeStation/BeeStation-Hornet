@@ -285,12 +285,12 @@
 		reagents.remove_reagent(chem.type, chem.metabolization_rate * seconds_per_tick)
 		return COMSIG_MOB_STOP_REAGENT_CHECK
 
-/mob/living/carbon/reagent_expose(datum/reagent/chem, method = TOUCH, reac_volume, show_message = TRUE, touch_protection = 0)
+/mob/living/carbon/reagent_expose(datum/reagent/chem, methods = TOUCH, reac_volume, show_message = TRUE, touch_protection = 0)
 	. = ..()
 	if(. & COMPONENT_NO_EXPOSE_REAGENTS)
 		return
 
-	if(method != INJECT && !(method == INGEST && HAS_TRAIT(src, TRAIT_DRINKSBLOOD)))
+	if(!(methods & INJECT) && !((methods & INGEST) && HAS_TRAIT(src, TRAIT_DRINKSBLOOD)))
 		return
 
 	var/datum/blood_type/blood_type = get_bloodtype()
@@ -405,7 +405,7 @@
 /mob/living/carbon/proc/handle_dead_metabolization(delta_time, times_fired)
 	if (stat != DEAD)
 		return
-	reagents?.metabolize(src, delta_time, times_fired, can_overdose = TRUE, liverless = TRUE, dead = TRUE) // Your liver doesn't work while you're dead.
+	reagents?.metabolize(src, delta_time, can_overdose = TRUE, liverless = TRUE, dead = TRUE) // Your liver doesn't work while you're dead.
 
 /// Base carbon environment handler, adds natural stabilization
 /mob/living/carbon/handle_environment(datum/gas_mixture/environment, delta_time, times_fired)
@@ -584,7 +584,7 @@
 		return
 
 	reagents.end_metabolization(src, keep_liverless = TRUE) //Stops trait-based effects on reagents, to prevent permanent buffs
-	reagents.metabolize(src, delta_time, times_fired, can_overdose = TRUE, liverless = TRUE)
+	reagents.metabolize(src, delta_time, can_overdose = TRUE, liverless = TRUE)
 
 	if(HAS_TRAIT(src, TRAIT_STABLELIVER) || HAS_TRAIT(src, TRAIT_LIVERLESS_METABOLISM))
 		return

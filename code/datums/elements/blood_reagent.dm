@@ -65,10 +65,10 @@
 	))
 
 /// Cover the mob in blood and transfer our viruses and resistances to them
-/datum/element/blood_reagent/proc/on_mob_expose(datum/reagent/source, mob/living/exposed_mob, method = TOUCH, reac_volume, show_message = TRUE, touch_protection = 0)
+/datum/element/blood_reagent/proc/on_mob_expose(datum/reagent/source, mob/living/exposed_mob, methods = TOUCH, reac_volume, show_message = TRUE, touch_protection = 0)
 	SIGNAL_HANDLER
 
-	if ((method == TOUCH || method == VAPOR) && reac_volume >= 3 && (blood_type.blood_flags & (BLOOD_ADD_DNA | BLOOD_COVER_MOBS)))
+	if ((methods & (TOUCH|VAPOR)) && reac_volume >= 3 && (blood_type.blood_flags & (BLOOD_ADD_DNA | BLOOD_COVER_MOBS)))
 		exposed_mob.add_blood_DNA(list("[source.data?["blood_DNA"] || blood_type.dna_string]" = blood_type))
 
 	// Somehow got a no-data reagent, probably artificially created blood
@@ -82,25 +82,17 @@
 		if ((strain.spread_flags & DISEASE_SPREAD_SPECIAL) || (strain.spread_flags & DISEASE_SPREAD_NON_CONTAGIOUS))
 			continue
 
-		switch(method)
-			if(INGEST)
-				if (!strain.has_required_infectious_organ(exposed_mob, ORGAN_SLOT_STOMACH))
-					continue
-				exposed_mob.ForceContractDisease(strain)
-			if(INJECT, PATCH)
-				if (!strain.has_required_infectious_organ(exposed_mob, ORGAN_SLOT_HEART))
-					continue
-				exposed_mob.ForceContractDisease(strain)
-			if(VAPOR)
-				if (!(strain.spread_flags & DISEASE_SPREAD_CONTACT_FLUIDS) || !strain.has_required_infectious_organ(exposed_mob, ORGAN_SLOT_LUNGS))
-					continue
-				exposed_mob.ContactContractDisease(strain)
-			if(TOUCH)
-				if (strain.spread_flags & DISEASE_SPREAD_CONTACT_FLUIDS)
-					exposed_mob.ContactContractDisease(strain)
+		if ((methods & INGEST) && strain.has_required_infectious_organ(exposed_mob, ORGAN_SLOT_STOMACH))
+			exposed_mob.ForceContractDisease(strain)
+		else if ((methods & (INJECT|PATCH)) && strain.has_required_infectious_organ(exposed_mob, ORGAN_SLOT_HEART))
+			exposed_mob.ForceContractDisease(strain)
+		else if ((methods & VAPOR) && (strain.spread_flags & DISEASE_SPREAD_CONTACT_FLUIDS) && strain.has_required_infectious_organ(exposed_mob, ORGAN_SLOT_LUNGS))
+			exposed_mob.ContactContractDisease(strain)
+		else if ((methods & TOUCH) && (strain.spread_flags & DISEASE_SPREAD_CONTACT_FLUIDS))
+			exposed_mob.ContactContractDisease(strain)
 
 	/// Have to inject or ingest it. No curefoam/cheap curesprays
-	if (source.data["resistances"] && (method == INGEST || method == INJECT))
+	if (source.data["resistances"] && (methods & (INGEST|INJECT)))
 		for(var/datum/disease/infection in exposed_mob.diseases)
 			if (!infection.bypasses_immunity && (infection.GetDiseaseID() in source.data["resistances"]))
 				infection.cure(add_resistance = FALSE)
@@ -131,10 +123,10 @@
 
 	splatter.add_diseases(source.data["viruses"])
 
-/datum/element/blood_reagent/proc/on_obj_expose(datum/reagent/source, obj/exposed_obj, reac_volume, method = TOUCH, show_message = TRUE)
+/datum/element/blood_reagent/proc/on_obj_expose(datum/reagent/source, obj/exposed_obj, reac_volume, methods = TOUCH, show_message = TRUE)
 	SIGNAL_HANDLER
 
-	if (reac_volume < 3 || !(method == VAPOR || method == TOUCH))
+	if (reac_volume < 3 || !(methods & (TOUCH|VAPOR)))
 		return
 
 	if (blood_type.blood_flags & (BLOOD_ADD_DNA | BLOOD_COVER_ITEMS))
