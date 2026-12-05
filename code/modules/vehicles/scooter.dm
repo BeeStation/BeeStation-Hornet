@@ -406,16 +406,11 @@
 	first_ring = null
 	var/client/viewer = rider?.client
 	if(!flash_color || !viewer)
-		viewer?.images -= old_cues
-		QDEL_LIST(old_cues)
+		remove_image_from_client(old_cues, viewer)
 		return
 	for(var/image/cue as anything in old_cues)
 		animate(cue, color = bounce_tint(flash_color), alpha = 0, time = 4, flags = ANIMATION_PARALLEL)
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_bounce_cues), viewer, old_cues), 4)
-
-/proc/remove_bounce_cues(client/viewer, list/cues)
-	viewer?.images -= cues
-	QDEL_LIST(cues)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(remove_image_from_client), old_cues, viewer), 4)
 
 /datum/skate_bounce/proc/resolve(perfect)
 	end_window(perfect ? BOUNCE_GREEN : BOUNCE_ORANGE)
