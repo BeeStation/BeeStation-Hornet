@@ -68,7 +68,8 @@
 	COOLDOWN_START(src, nectar_timer, nectar_buff_duration)
 
 /datum/plant_need/proc/apply_buff(__delta_time)
-	deltimer(remove_buff_visual_timer)
+	if(timeleft(remove_buff_visual_timer) > 0)
+		deltimer(remove_buff_visual_timer)
 	//Buff visuals
 	if(do_buff_appearance)
 		animate(buff_appearance, alpha = 255, time = 1 SECONDS, flags = ANIMATION_PARALLEL)

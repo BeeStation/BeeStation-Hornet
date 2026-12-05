@@ -133,7 +133,8 @@
 /datum/plant_feature/fruit/setup_parent(_parent, reset_features)
 //Reset
 	for(var/timer as anything in growth_timers)
-		deltimer(growth_timers[timer])
+		growth_timers -= timer
+		visual_fruits -= timer
 	for(var/fruit as anything in fruits)
 		fruits -= fruit
 		qdel(fruit)
