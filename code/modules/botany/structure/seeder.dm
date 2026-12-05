@@ -77,6 +77,7 @@
 //Store seeds
 	if(istype(C, /obj/item/plant_seeds))
 		store_seed(C)
+		to_chat(user, span_notice("You insert [C] into [src]."))
 		focused_seeds = null
 		ui_update()
 		return
@@ -84,6 +85,7 @@
 	if(istype(C, /obj/item/storage/bag/plants))
 		for(var/obj/item/plant_seeds/seed in C.contents)
 			store_seed(seed)
+			to_chat(user, span_notice("You insert [seed] into [src]."))
 		ui_update()
 		return
 //Turn 'fruit' into seeds

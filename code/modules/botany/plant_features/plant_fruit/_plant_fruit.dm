@@ -1,6 +1,7 @@
 /datum/plant_feature/fruit
 	species_name = "testus testium"
 	name = "fruit"
+	type_display = "Fruit"
 	icon = 'icons/obj/hydroponics/features/fruit.dmi'
 	icon_state = "apple"
 	feature_catagories = PLANT_FEATURE_FRUIT

@@ -194,7 +194,7 @@
 			to_chat(user, span_info("You put [potential_plant.name] in [src.name]"))
 			mulchables += potential_plant
 		ui_update()
-		return TRUE
+		return ITEM_INTERACT_SUCCESS
 	//Invalid Item
 	else
 		to_chat(user, span_warning("You cannot put this in [src.name]!"))

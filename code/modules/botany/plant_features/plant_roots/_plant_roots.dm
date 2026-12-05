@@ -1,6 +1,7 @@
 /datum/plant_feature/roots
 	species_name = "primum radices"
 	name = "roots"
+	type_display = "Roots"
 	feature_catagories = PLANT_FEATURE_ROOTS
 	trait_type_shortcut = /datum/plant_feature/roots
 	genetic_budget = 1

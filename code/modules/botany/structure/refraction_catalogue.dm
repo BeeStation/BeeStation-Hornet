@@ -35,6 +35,10 @@
 	new /obj/item/sticker/sticky_note/tutorial/refraction(src)
 	screen = new(src, "refractor_on")
 
+/obj/machinery/refraction_catalogue/examine(mob/user)
+	. = ..()
+	. += span_notice("Chemicals can be inserted into [src] to automatically calculate their coordinates.")
+
 /obj/machinery/refraction_catalogue/add_context_self(datum/screentip_context/context, mob/user)
 	. = ..()
 	if(!isliving(user))

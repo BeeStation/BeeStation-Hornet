@@ -86,7 +86,9 @@
 		to_chat(attacker, span_warning("You can't clear [parent]'s substrate while it still contains plants!"))
 		//special code selecting specific plants to uproot, helps when visiblity is sucky
 		INVOKE_ASYNC(src, PROC_REF(async_spade_options), attacker, I)
-		return // Don't ITEM_INTERACT_BLOCKING, otherwise we get cucked and can't re-plant stuff
+		if(!length(I.contents))
+			return ITEM_INTERACT_SUCCESS
+		return
 //Ported legacy code from old trays
 	var/obj/obj_parent = parent
 	var/obj/item/reagent_containers/reagent_source = I
@@ -135,6 +137,8 @@
 	if(!length(plants))
 		return
 	for(var/datum/component/plant/plant as anything in plants)
+		SEND_SIGNAL(plant, COMSIG_PLANT_UPROOTED,  null, null, plant.plant_item.loc)
+		plant.plant_item.forceMove(get_turf(plant.plant_item))
 		qdel(plant.plant_item)
 	playsound(parent, 'sound/effects/shovel_dig.ogg', 60)
 

@@ -99,6 +99,7 @@
 	\[I MAINTAIN -- MOISTURE\] \n\
 	\[--CREW-- MOISTURE MEASURED AT 60% CAPACITY\] \n\
 	\[I MAINTAIN MOISTURE\] \n\
+	\n\
 	// -- DIAGNOSTIC END -- //\n\
 	\n\
 	(Plants like flowers have exclusive traits, nectar, that make them a valuable candidate for your garden.)"

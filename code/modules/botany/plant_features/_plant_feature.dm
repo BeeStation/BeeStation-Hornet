@@ -7,6 +7,8 @@
 	var/name = "test"
 	///  Family name - Used to help with implying forbidden combination
 	var/family = "Planta"
+	///  name plate for what category we are
+	var/type_display = "generic feature, uh oh"
 
 	///What category of feature/s are we? Mostly used for gene editing.
 	var/feature_catagories
@@ -136,7 +138,7 @@
 
 ///This is for display+, a pre-formatted list of nice looking text
 /datum/plant_feature/proc/get_ui_data()
-	return list(PLANT_DATA("Name", capitalize(name)), PLANT_DATA("Species Name", capitalize(species_name)), PLANT_DATA("Family", family), PLANT_DATA("Trait Power", trait_power), \
+	return list(PLANT_DATA("Name", capitalize(name)), PLANT_DATA("Species Name", capitalize(species_name)),  PLANT_DATA("Type", type_display), PLANT_DATA("Family", family), PLANT_DATA("Trait Power", trait_power), \
 	PLANT_DATA("Genetic Stability", genetic_budget), PLANT_DATA("Genetic Availability", remaining_genetic_budget), PLANT_DATA(null, null))
 
 //our traits

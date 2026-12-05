@@ -4,6 +4,7 @@
 /datum/plant_feature/body
 	species_name = "testus testium"
 	name = "plant body"
+	type_display = "Body"
 	icon = 'icons/obj/hydroponics/features/body.dmi'
 	icon_state = "tree"
 	plant_needs = list(/datum/plant_need/reagent/water, /datum/plant_need/reagent/buff/heal/tier_1, /datum/plant_need/reagent/buff/heal/tier_2, /datum/plant_need/reagent/buff/heal/tier_3,
