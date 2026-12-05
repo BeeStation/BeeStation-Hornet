@@ -843,6 +843,6 @@
 	desc = "A combination of plant matter and neurons used to produce visual feedback."
 	icon_state = "diona_eyeballs"
 	iris_overlays = FALSE
-	organ_flags = ORGAN_UNREMOVABLE
+	organ_flags = parent_type::organ_flags | ORGAN_UNREMOVABLE
 	flash_protect = FLASH_PROTECTION_SENSITIVE
 

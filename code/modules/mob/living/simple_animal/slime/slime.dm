@@ -358,11 +358,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/slime)
 
 			discipline_slime(M)
 	else
-		if(stat == DEAD && surgeries.len)
-			if(!M.combat_mode || LAZYACCESS(modifiers, RIGHT_CLICK))
-				for(var/datum/surgery/operations as anything in surgeries)
-					if(operations.next_step(M, modifiers))
-						return TRUE
 		if(..()) //successful attack
 			attacked += 10
 
@@ -373,11 +368,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/slime)
 
 
 /mob/living/simple_animal/slime/attackby(obj/item/W, mob/living/user, list/modifiers)
-	if(stat == DEAD && surgeries.len)
-		if(!user.combat_mode || (LAZYACCESS(modifiers, RIGHT_CLICK)))
-			for(var/datum/surgery/operations as anything in surgeries)
-				if(operations.next_step(user, modifiers))
-					return 1
 	if(istype(W, /obj/item/stack/sheet/mineral/plasma) && !stat) //Let's you feed slimes plasma.
 		add_friendship(user, 1)
 		to_chat(user, span_notice("You feed the slime the plasma. It chirps happily."))

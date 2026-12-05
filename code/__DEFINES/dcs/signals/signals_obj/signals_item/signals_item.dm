@@ -74,6 +74,10 @@
 /// Args: (mob/living/user, atom/interacting_with, list/modifiers)
 /// Return any ITEM_INTERACT_ flags as relevant (see tools.dm)
 #define COMSIG_ITEM_INTERACTING_WITH_ATOM_SECONDARY "item_interacting_with_atom_secondary"
+/// Sent from [/obj/item/proc/add_context_interaction] to the held item: (datum/screentip_context/context, mob/user, atom/target)
+#define COMSIG_ITEM_ADD_CONTEXT_INTERACTION "item_add_context_interaction"
+	/// Stops the item's type being cached as having no screentip context
+	#define ITEM_HAS_CONTEXT (1<<0)
 /// Sent from [atom/proc/item_interaction], when this atom is left-clicked on by a mob with a tool of a specific tool type
 /// Args: (mob/living/user, obj/item/tool, list/recipes)
 /// Return any ITEM_INTERACT_ flags as relevant (see tools.dm)

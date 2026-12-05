@@ -19,19 +19,20 @@
 		return
 	. += span_notice("Insert <b>Research Notes</b> to generate points.")
 
-/obj/machinery/rnd/server/oldstation/attackby(obj/item/attacking_item, mob/user, list/modifiers)
-	if(istype(attacking_item, /obj/item/research_notes) && stored_research)
-		var/obj/item/research_notes/research_notes = attacking_item
+/obj/machinery/rnd/server/oldstation/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(istype(tool, /obj/item/research_notes) && stored_research)
+		var/obj/item/research_notes/research_notes = tool
 		stored_research.adjust_multiple_points(list(
 			TECHWEB_POINT_TYPE_GENERIC = research_notes.value,
 			TECHWEB_POINT_TYPE_DISCOVERY = research_notes.value,
 		))
 		playsound(src, 'sound/machines/copier.ogg', 50, TRUE)
 		qdel(research_notes)
-		return
+		return ITEM_INTERACT_SUCCESS
+
 	return ..()
 
 ///Ancient computer that starts with dissection to tell players they have it.
 /obj/machinery/computer/operating/oldstation
 	name = "ancient operating computer"
-	advanced_surgeries = list(/datum/surgery/advanced/experimental_dissection)
+	advanced_surgeries = list(/datum/surgery_operation/basic/dissection)

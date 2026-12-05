@@ -337,13 +337,13 @@
 	var/mob/living/carbon/human/human_old_body = old_body
 
 	if(ishuman(human_new_body))
-		for(var/obj/item/bodypart/arm in human_new_body.bodyparts)
+		for(var/obj/item/bodypart/arm in human_new_body.get_bodyparts())
 			if(arm.body_zone == BODY_ZONE_L_ARM || arm.body_zone == BODY_ZONE_R_ARM)
 				arm.unarmed_damage = initial(arm.unarmed_damage) + 2
 		human_new_body.physiology.stamina_mod *= VAMPIRE_INHERENT_STAMINA_RESIST
 
 	if(ishuman(human_old_body))
-		for(var/obj/item/bodypart/arm in human_old_body.bodyparts)
+		for(var/obj/item/bodypart/arm in human_old_body.get_bodyparts())
 			if(arm.body_zone == BODY_ZONE_L_ARM || arm.body_zone == BODY_ZONE_R_ARM)
 				arm.unarmed_damage = initial(arm.unarmed_damage)
 		human_old_body.physiology.stamina_mod /= VAMPIRE_INHERENT_STAMINA_RESIST
@@ -465,7 +465,7 @@
 
 	// Species traits
 	if(ishuman(user) && user.dna)
-		for(var/obj/item/bodypart/arm in user.bodyparts)
+		for(var/obj/item/bodypart/arm in user.get_bodyparts())
 			if(arm.body_zone == BODY_ZONE_L_ARM || arm.body_zone == BODY_ZONE_R_ARM)
 				arm.unarmed_damage += 2
 		user.physiology.stamina_mod *= VAMPIRE_INHERENT_STAMINA_RESIST // Vampires have inherent stamina resistance
