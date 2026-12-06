@@ -381,7 +381,7 @@
 
 	// Consume materials & reagents
 	materials.mat_container.use_materials(materials_to_consume, amount)
-	materials.silo_log(src, "built", -amount, "[design.name]", materials_to_consume)
+	materials.silo_log(src, "built", -amount, "[design.name]", materials_to_consume, usr)
 	for(var/reagent, reagent_amount in design.reagents_list)
 		reagents.remove_reagent(reagent, reagent_amount * amount)
 
