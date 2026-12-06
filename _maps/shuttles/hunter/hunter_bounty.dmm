@@ -142,6 +142,14 @@
 /obj/machinery/atmospherics/pipe/smart/simple/purple/hidden,
 /turf/open/floor/iron/tech,
 /area/shuttle/hunter)
+"ie" = (
+/obj/structure/lattice/catwalk/over,
+/obj/structure/cable/yellow,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/atmospherics/pipe/smart/manifold/purple/hidden,
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
+/area/shuttle/hunter)
 "iD" = (
 /obj/effect/turf_decal/tile/dark/fourcorners/contrasted,
 /obj/effect/turf_decal/stripes/line{
@@ -154,21 +162,6 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/iron/tech,
-/area/shuttle/hunter)
-"js" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-10"
-	},
-/obj/structure/railing{
-	dir = 2
-	},
-/obj/effect/turf_decal/edges/techfloor{
-	dir = 1
-	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 26
-	},
 /turf/open/floor/iron/tech,
 /area/shuttle/hunter)
 "jw" = (
@@ -214,13 +207,6 @@
 	dir = 4
 	},
 /turf/open/floor/iron/grid/steel,
-/area/shuttle/hunter)
-"kV" = (
-/obj/structure/lattice/catwalk/over,
-/obj/structure/cable/yellow,
-/obj/machinery/atmospherics/pipe/smart/simple/purple/hidden,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
 /area/shuttle/hunter)
 "lg" = (
 /obj/machinery/computer/shuttle_flight/hunter{
@@ -403,6 +389,18 @@
 	},
 /turf/open/floor/iron/grid/steel,
 /area/shuttle/hunter)
+"rY" = (
+/obj/effect/turf_decal/siding/thinplating/dark{
+	dir = 6
+	},
+/obj/effect/turf_decal/edges/techfloor/corners,
+/obj/effect/decal/cleanable/dirt/dust,
+/mob/living/basic/pet/fox{
+	dir = 8
+	},
+/obj/structure/bed/dogbed,
+/turf/open/floor/iron/dark,
+/area/shuttle/hunter)
 "sc" = (
 /obj/effect/turf_decal/edges/techfloor{
 	dir = 1
@@ -412,6 +410,20 @@
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/tech,
+/area/shuttle/hunter)
+"sz" = (
+/obj/machinery/atmospherics/components/unary/portables_connector/visible{
+	dir = 8
+	},
+/obj/machinery/portable_atmospherics/canister/plasma,
+/obj/effect/turf_decal/bot/right,
+/obj/effect/turf_decal/bot/left,
+/obj/structure/sign/poster/contraband/tools{
+	pixel_x = 32
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/blood/gibs/robot_debris,
+/turf/open/floor/iron/tech/grid,
 /area/shuttle/hunter)
 "sS" = (
 /obj/effect/turf_decal/edges/techfloor{
@@ -468,14 +480,6 @@
 	},
 /turf/open/floor/iron/tech,
 /area/shuttle/hunter)
-"xT" = (
-/obj/structure/lattice/catwalk/over,
-/obj/structure/cable/yellow,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/atmospherics/pipe/smart/manifold/purple/hidden,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
-/area/shuttle/hunter)
 "yl" = (
 /obj/machinery/power/port_gen/pacman,
 /obj/effect/turf_decal/box,
@@ -489,18 +493,6 @@
 	req_access_txt = "181"
 	},
 /turf/open/floor/iron/tech/grid,
-/area/shuttle/hunter)
-"yq" = (
-/obj/effect/turf_decal/siding/thinplating/dark{
-	dir = 6
-	},
-/obj/effect/turf_decal/edges/techfloor/corners,
-/obj/effect/decal/cleanable/dirt/dust,
-/mob/living/basic/pet/fox{
-	dir = 8
-	},
-/obj/structure/bed/dogbed,
-/turf/open/floor/iron/dark,
 /area/shuttle/hunter)
 "zh" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -541,6 +533,13 @@
 	},
 /turf/open/floor/iron/grid/steel,
 /area/shuttle/hunter)
+"AT" = (
+/obj/structure/lattice/catwalk/over,
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/smart/simple/purple/hidden,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/shuttle/hunter)
 "BE" = (
 /obj/structure/fluff/empty_sleeper{
 	dir = 8
@@ -566,16 +565,6 @@
 	req_access_txt = "181"
 	},
 /turf/open/floor/iron/tech,
-/area/shuttle/hunter)
-"Ef" = (
-/obj/structure/lattice/catwalk/over,
-/obj/effect/decal/cleanable/glass,
-/obj/structure/cable/yellow,
-/obj/machinery/atmospherics/pipe/smart/simple/purple/hidden{
-	dir = 10
-	},
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
 /area/shuttle/hunter)
 "Fz" = (
 /obj/structure/table/reinforced{
@@ -652,20 +641,6 @@
 /obj/machinery/suit_storage_unit/bounty,
 /turf/open/floor/iron/tech/grid,
 /area/shuttle/hunter)
-"Ir" = (
-/obj/machinery/atmospherics/components/unary/portables_connector/visible{
-	dir = 8
-	},
-/obj/machinery/portable_atmospherics/canister/plasma,
-/obj/effect/turf_decal/bot/right,
-/obj/effect/turf_decal/bot/left,
-/obj/structure/sign/poster/contraband/tools{
-	pixel_x = 32
-	},
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/blood/gibs/robot_debris,
-/turf/open/floor/iron/tech/grid,
-/area/shuttle/hunter)
 "IA" = (
 /obj/effect/turf_decal/siding/thinplating/dark/corner,
 /obj/effect/turf_decal/siding/thinplating/dark/corner{
@@ -734,6 +709,16 @@
 /obj/effect/turf_decal/edges/techfloor,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/tech,
+/area/shuttle/hunter)
+"Lb" = (
+/obj/structure/lattice/catwalk/over,
+/obj/effect/decal/cleanable/glass,
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/smart/simple/purple/hidden{
+	dir = 10
+	},
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
 /area/shuttle/hunter)
 "Lo" = (
 /turf/closed/wall/mineral/titanium/survival,
@@ -874,14 +859,6 @@
 	},
 /turf/open/floor/iron/tech,
 /area/shuttle/hunter)
-"Ot" = (
-/obj/effect/turf_decal/edges/techfloor{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/blood/oil,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/iron/tech,
-/area/shuttle/hunter)
 "Pl" = (
 /obj/structure/window/reinforced/spawner/directional/east,
 /obj/machinery/atmospherics/components/unary/shuttle/heater{
@@ -917,6 +894,19 @@
 /area/shuttle/hunter)
 "RD" = (
 /turf/open/floor/iron/techmaint,
+/area/shuttle/hunter)
+"Sh" = (
+/obj/item/plant_tray/pot/random,
+/obj/structure/railing{
+	dir = 2
+	},
+/obj/effect/turf_decal/edges/techfloor{
+	dir = 1
+	},
+/obj/structure/extinguisher_cabinet{
+	pixel_x = 26
+	},
+/turf/open/floor/iron/tech,
 /area/shuttle/hunter)
 "TV" = (
 /obj/structure/table/reinforced{
@@ -1047,6 +1037,14 @@
 	},
 /turf/open/floor/iron/tech/grid,
 /area/shuttle/hunter)
+"Zf" = (
+/obj/effect/turf_decal/edges/techfloor{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/iron/tech,
+/area/shuttle/hunter)
 "ZJ" = (
 /obj/effect/turf_decal/siding/thinplating/dark,
 /obj/effect/turf_decal/siding/thinplating/dark{
@@ -1157,14 +1155,14 @@ nn
 nn
 Jh
 hO
-xT
+ie
 Vx
 JK
 jC
 Vx
 yl
 pK
-Ot
+Zf
 TV
 NG
 "}
@@ -1172,10 +1170,10 @@ NG
 nn
 jw
 GG
-Ef
+Lb
 aI
 zm
-kV
+AT
 aI
 ne
 TW
@@ -1194,7 +1192,7 @@ jl
 nn
 YS
 pB
-Ir
+sz
 nn
 Lo
 "}
@@ -1263,7 +1261,7 @@ UI
 UI
 nn
 Hl
-js
+Sh
 ms
 nn
 Gx
@@ -1311,7 +1309,7 @@ nn
 Rz
 Yj
 MR
-yq
+rY
 Uw
 nn
 UI

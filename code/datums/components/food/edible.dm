@@ -212,7 +212,7 @@ Behavior that's still missing from this component that original food items had t
 		return
 	if(!(SEND_SIGNAL(utensil, COMSIG_ITEM_UTENSIL_SCOOP, owner, user) & COMPONENT_UTENSIL_SCOOPED))
 		return
-	owner.reagents.trans_to(utensil, bite_consumption)
+	owner.reagents?.trans_to(utensil, bite_consumption)
 	utensil.update_appearance(UPDATE_OVERLAYS)
 	LAZYADD(loaded_utensils, utensil)
 	RegisterSignal(utensil, COMSIG_ITEM_UTENSIL_PRE_FEED, PROC_REF(on_utensil_pre_feed))
@@ -305,7 +305,7 @@ Behavior that's still missing from this component that original food items had t
 			continue
 
 		this_food.reagents.maximum_volume += crafted_part.reagents.maximum_volume
-		crafted_part.reagents.trans_to(this_food.reagents, crafted_part.reagents.maximum_volume)
+		crafted_part.reagents?.trans_to(this_food.reagents, crafted_part.reagents.maximum_volume)
 
 	this_food.reagents.maximum_volume = ROUND_UP(this_food.reagents.maximum_volume) // Just because I like whole numbers for this.
 
@@ -445,7 +445,7 @@ Behavior that's still missing from this component that original food items had t
 	if(!owner.reagents.total_volume)
 		return
 	bite_effects(eater, feeder, min(bite_consumption / owner.reagents.total_volume, 1))
-	owner.reagents.trans_to(eater, bite_consumption, transfered_by = feeder, method = INGEST)
+	owner.reagents?.trans_to(eater, bite_consumption, transfered_by = feeder, method = INGEST)
 	if(!owner.reagents.total_volume)
 		on_consume(eater, feeder)
 

@@ -226,6 +226,10 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/techmaint/planetary,
 /area/template_noop)
+"dP" = (
+/mob/living/basic/pet/penguin/baby/permanent,
+/turf/open/floor/plating/ice/smooth/planetary,
+/area/template_noop)
 "dR" = (
 /obj/effect/turf_decal/siding/red{
 	alpha = 100;
@@ -247,14 +251,6 @@
 /obj/machinery/door/airlock/public/glass,
 /obj/effect/turf_decal/weather/snow/corner,
 /turf/open/floor/iron/techmaint/planetary,
-/area/template_noop)
-"eb" = (
-/obj/effect/decal/cleanable/blood/gibs/robot_debris/old{
-	name = "Seamoth fragment";
-	pixel_x = -3;
-	pixel_y = 5
-	},
-/turf/open/floor/plating/ice/smooth/planetary,
 /area/template_noop)
 "ep" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -300,6 +296,14 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable,
 /turf/open/floor/iron/solarpanel/cold,
+/area/template_noop)
+"ff" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old{
+	name = "Seamoth fragment";
+	pixel_x = -3;
+	pixel_y = 5
+	},
+/turf/open/floor/plating/ice/smooth/planetary,
 /area/template_noop)
 "fm" = (
 /obj/structure/urinal{
@@ -585,16 +589,6 @@
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
-"iD" = (
-/obj/effect/turf_decal/siding/wideplating/terracotta{
-	dir = 1
-	},
-/obj/machinery/hydroponics/soil,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/asteroid/snow/planetary,
-/area/template_noop)
 "iJ" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -671,6 +665,27 @@
 	},
 /turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
+"jE" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/item/reagent_containers/cup/bucket{
+	pixel_x = 12;
+	pixel_y = 7
+	},
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/turf/open/floor/wood{
+	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
+	},
+/area/template_noop)
 "jH" = (
 /obj/structure/curtain,
 /obj/machinery/shower{
@@ -729,10 +744,6 @@
 	dir = 8
 	},
 /turf/open/floor/plating/asteroid/snow/planetary,
-/area/template_noop)
-"ky" = (
-/mob/living/basic/pet/penguin/emperor,
-/turf/open/floor/plating/ice/smooth/planetary,
 /area/template_noop)
 "kC" = (
 /obj/effect/turf_decal/stripes/line{
@@ -922,6 +933,10 @@
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/freezer,
+/area/template_noop)
+"nE" = (
+/mob/living/basic/pet/penguin/emperor,
+/turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
 "nF" = (
 /obj/machinery/atmospherics/components/unary/shuttle/heater{
@@ -1226,10 +1241,6 @@
 /obj/item/bedsheet/dorms,
 /turf/open/floor/wood,
 /area/template_noop)
-"tb" = (
-/obj/machinery/hydroponics/soil,
-/turf/open/floor/plating/asteroid/snow/planetary,
-/area/template_noop)
 "tf" = (
 /obj/structure/fireplace,
 /obj/structure/bed/dogbed,
@@ -1410,27 +1421,6 @@
 	},
 /obj/structure/sign/warning/secure_area,
 /turf/open/floor/plating/asteroid/snow/planetary,
-/area/template_noop)
-"wk" = (
-/obj/effect/turf_decal/siding/wood,
-/obj/item/reagent_containers/cup/bucket{
-	pixel_x = 12;
-	pixel_y = 7
-	},
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 10
-	},
-/turf/open/floor/wood{
-	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
-	},
 /area/template_noop)
 "wm" = (
 /obj/machinery/door/airlock{
@@ -1737,6 +1727,10 @@
 	},
 /turf/open/floor/mineral/titanium,
 /area/template_noop)
+"Ba" = (
+/mob/living/basic/pet/penguin/baby/permanent,
+/turf/open/floor/plating/asteroid/snow/planetary,
+/area/template_noop)
 "Bj" = (
 /obj/machinery/button/door{
 	id = "Toilet 2";
@@ -1853,6 +1847,16 @@
 "Ci" = (
 /obj/item/pool/rubber_ring,
 /turf/open/floor/plating/ice/smooth/planetary,
+/area/template_noop)
+"Co" = (
+/obj/effect/turf_decal/siding/wideplating/terracotta{
+	dir = 1
+	},
+/obj/item/plant_tray/soil,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
 "Cp" = (
 /turf/open/floor/plating/dirt/planetary{
@@ -2115,6 +2119,10 @@
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
+"FD" = (
+/mob/living/basic/pet/penguin/emperor,
+/turf/open/floor/plating/ice/smooth/planetary,
+/area/template_noop)
 "FH" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/effect/turf_decal/weather/snow/corner,
@@ -2342,6 +2350,10 @@
 /turf/open/floor/wood{
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
+/area/template_noop)
+"KU" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
 /area/template_noop)
 "KW" = (
 /obj/structure/railing/corner{
@@ -2617,10 +2629,6 @@
 	},
 /turf/open/floor/plating/snowed/smoothed/planetary,
 /area/template_noop)
-"Px" = (
-/mob/living/basic/pet/penguin/emperor,
-/turf/open/floor/plating/asteroid/snow/planetary,
-/area/template_noop)
 "PH" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
@@ -2663,10 +2671,6 @@
 /turf/open/floor/wood{
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
-/area/template_noop)
-"PP" = (
-/mob/living/basic/pet/penguin/baby/permanent,
-/turf/open/floor/plating/ice/smooth/planetary,
 /area/template_noop)
 "PQ" = (
 /obj/effect/turf_decal/weather/snow/corner{
@@ -2832,12 +2836,6 @@
 	},
 /turf/open/floor/iron/techmaint/planetary,
 /area/template_noop)
-"RO" = (
-/obj/item/kirbyplants{
-	pixel_x = -7
-	},
-/turf/open/floor/wood,
-/area/template_noop)
 "RZ" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/flora/ausbushes/lavendergrass,
@@ -2937,6 +2935,10 @@
 /obj/structure/fence{
 	dir = 8
 	},
+/turf/open/floor/plating/asteroid/snow/planetary,
+/area/template_noop)
+"Tt" = (
+/obj/item/plant_tray/soil,
 /turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
 "Tu" = (
@@ -3234,13 +3236,6 @@
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
-"Xl" = (
-/mob/living/basic/turkey/tom,
-/obj/structure/closet/crate/critter,
-/turf/open/floor/mineral/plastitanium{
-	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
-	},
-/area/template_noop)
 "Xq" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -3403,10 +3398,6 @@
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
-"Zj" = (
-/mob/living/basic/pet/penguin/baby/permanent,
-/turf/open/floor/plating/asteroid/snow/planetary,
-/area/template_noop)
 "Zr" = (
 /obj/structure/fence{
 	dir = 8
@@ -3433,6 +3424,13 @@
 "Zw" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/asteroid/frozengrass,
+/area/template_noop)
+"ZK" = (
+/mob/living/basic/turkey/tom,
+/obj/structure/closet/crate/critter,
+/turf/open/floor/mineral/plastitanium{
+	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
+	},
 /area/template_noop)
 
 (1,1,1) = {"
@@ -6805,9 +6803,9 @@ gf
 gf
 gf
 Kg
-iD
-tb
-tb
+Co
+Tt
+Tt
 XB
 XB
 XB
@@ -6939,9 +6937,9 @@ gf
 bj
 PO
 FH
-iD
+Co
 yW
-tb
+Tt
 XB
 XB
 XB
@@ -7073,9 +7071,9 @@ gf
 gf
 gf
 FH
-iD
-tb
-tb
+Co
+Tt
+Tt
 XB
 XB
 XB
@@ -7204,7 +7202,7 @@ XB
 XB
 gf
 bE
-RO
+KU
 gf
 HX
 Du
@@ -7474,7 +7472,7 @@ gf
 tf
 sV
 gf
-wk
+jE
 Du
 DS
 XB
@@ -9257,7 +9255,7 @@ LO
 pz
 Zw
 Zw
-Xl
+ZK
 Gi
 MT
 iB
@@ -11921,11 +11919,11 @@ XB
 XB
 XB
 XB
-Px
+nE
 XB
-ky
+FD
 gm
-ky
+FD
 gm
 VX
 VX
@@ -12056,8 +12054,8 @@ XB
 XB
 XB
 XB
-PP
-PP
+dP
+dP
 gm
 gm
 gm
@@ -12190,9 +12188,9 @@ XB
 XB
 XB
 gm
-ky
+FD
 gm
-ky
+FD
 gm
 gm
 gm
@@ -12587,12 +12585,12 @@ XB
 XB
 XB
 XB
-Px
+nE
 XB
-ky
+FD
 gm
 gm
-ky
+FD
 gm
 gm
 gm
@@ -12721,9 +12719,9 @@ XB
 XB
 XB
 XB
-Px
+nE
 gm
-PP
+dP
 gm
 gm
 gm
@@ -12855,7 +12853,7 @@ XB
 XB
 XB
 XB
-Zj
+Ba
 gm
 gm
 gm
@@ -12989,7 +12987,7 @@ XB
 XB
 XB
 XB
-Px
+nE
 gm
 gm
 gm
@@ -13125,7 +13123,7 @@ XB
 XB
 XB
 gm
-ky
+FD
 gm
 gm
 gm
@@ -13258,7 +13256,7 @@ th
 YZ
 XB
 gm
-ky
+FD
 gm
 gm
 gm
@@ -13393,7 +13391,7 @@ mn
 XB
 gm
 gm
-PP
+dP
 gm
 gm
 gm
@@ -14255,7 +14253,7 @@ gm
 gm
 gm
 gm
-eb
+ff
 gm
 gm
 gm

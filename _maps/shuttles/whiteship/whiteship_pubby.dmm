@@ -55,14 +55,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/smooth,
 /area/shuttle/abandoned)
-"i" = (
-/obj/effect/turf_decal/tile/brown/half/contrasted{
-	dir = 4
-	},
-/obj/machinery/atmospherics/components/unary/vent_pump/on,
-/obj/effect/decal/cleanable/blood/splatter/xeno,
-/turf/open/floor/iron/smooth,
-/area/shuttle/abandoned)
 "j" = (
 /obj/effect/turf_decal/tile/brown/half/contrasted{
 	dir = 4
@@ -79,14 +71,6 @@
 	},
 /obj/structure/window/reinforced/spawner/directional/west,
 /turf/open/floor/plating/airless,
-/area/shuttle/abandoned)
-"l" = (
-/obj/structure/cable/yellow,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/blood/gibs/xeno/larva/body,
-/turf/open/floor/iron/smooth,
 /area/shuttle/abandoned)
 "m" = (
 /obj/structure/cable/yellow,
@@ -169,17 +153,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/smooth,
 /area/shuttle/abandoned)
-"z" = (
-/obj/machinery/power/terminal{
-	dir = 1
-	},
-/obj/structure/cable/yellow,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
-	dir = 10
-	},
-/obj/effect/decal/cleanable/blood/splatter/xeno,
-/turf/open/floor/catwalk_floor/iron_smooth,
-/area/shuttle/abandoned)
 "D" = (
 /obj/machinery/computer/shuttle_flight/white_ship,
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted{
@@ -188,15 +161,11 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/smooth,
 /area/shuttle/abandoned)
-"G" = (
+"E" = (
 /obj/effect/turf_decal/siding/thinplating,
 /obj/structure/table,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
-/obj/item/kirbyplants{
-	icon_state = "plant-17";
-	pixel_x = 10;
-	pixel_y = 20
-	},
+/obj/item/plant_tray/pot/random,
 /obj/item/plate,
 /obj/item/reagent_containers/cup/glass/bottle/juice/orangejuice{
 	pixel_x = -8;
@@ -216,6 +185,14 @@
 /obj/structure/chair/stool/bar/directional/east,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/cafeteria,
+/area/shuttle/abandoned)
+"J" = (
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/blood/gibs/xeno/larva/body,
+/turf/open/floor/iron/smooth,
 /area/shuttle/abandoned)
 "P" = (
 /obj/machinery/door/airlock/public/glass{
@@ -250,6 +227,14 @@
 	},
 /turf/open/floor/iron/smooth,
 /area/shuttle/abandoned)
+"S" = (
+/obj/effect/turf_decal/tile/brown/half/contrasted{
+	dir = 4
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on,
+/obj/effect/decal/cleanable/blood/splatter/xeno,
+/turf/open/floor/iron/smooth,
+/area/shuttle/abandoned)
 "U" = (
 /obj/effect/turf_decal/tile/brown/half/contrasted{
 	dir = 1
@@ -263,6 +248,17 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/smooth,
+/area/shuttle/abandoned)
+"W" = (
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
+	dir = 10
+	},
+/obj/effect/decal/cleanable/blood/splatter/xeno,
+/turf/open/floor/catwalk_floor/iron_smooth,
 /area/shuttle/abandoned)
 "X" = (
 /obj/structure/table,
@@ -337,7 +333,7 @@ b
 r
 Z
 h
-l
+J
 b
 X
 r
@@ -347,7 +343,7 @@ b
 d
 p
 H
-i
+S
 m
 q
 y
@@ -357,7 +353,7 @@ d
 (6,1,1) = {"
 r
 r
-G
+E
 j
 n
 b
@@ -381,7 +377,7 @@ g
 k
 r
 c
-z
+W
 e
 r
 k

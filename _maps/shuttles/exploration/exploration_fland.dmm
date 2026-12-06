@@ -107,18 +107,6 @@
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
-"dT" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/purple/visible{
-	dir = 1
-	},
-/obj/effect/turf_decal/box,
-/obj/effect/decal/cleanable/blood/oil{
-	icon_state = "floor6"
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/iron/techmaint,
-/area/shuttle/exploration)
 "em" = (
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /obj/structure/cable/yellow,
@@ -174,11 +162,11 @@
 /obj/machinery/computer/rdconsole/unlocked,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
-"fW" = (
+"ft" = (
 /obj/effect/turf_decal/siding/wideplating_new{
 	dir = 4
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/carpet,
 /area/shuttle/exploration)
 "ge" = (
@@ -285,6 +273,15 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
+/turf/open/floor/iron/techmaint,
+/area/shuttle/exploration)
+"kJ" = (
+/obj/structure/chair/office{
+	dir = 4;
+	name = "tactical swivel chair"
+	},
+/obj/effect/decal/cleanable/blood/splatter/oil,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/exploration)
 "kV" = (
@@ -467,6 +464,17 @@
 	},
 /turf/open/floor/iron/tech/grid,
 /area/shuttle/exploration)
+"vh" = (
+/obj/structure/bed/dogbed,
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/decal/cleanable/cobweb,
+/obj/item/toy/plush/beeplushie,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
+/area/shuttle/exploration)
 "vp" = (
 /obj/structure/tank_dispenser/oxygen,
 /obj/effect/turf_decal/delivery,
@@ -516,15 +524,6 @@
 	pixel_y = 30
 	},
 /turf/open/floor/iron/grid/steel,
-/area/shuttle/exploration)
-"yx" = (
-/obj/structure/chair/office{
-	dir = 4;
-	name = "tactical swivel chair"
-	},
-/obj/effect/decal/cleanable/blood/splatter/oil,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/iron/techmaint,
 /area/shuttle/exploration)
 "yV" = (
 /obj/structure/lattice/catwalk/over,
@@ -865,17 +864,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/exploration)
-"RB" = (
-/obj/structure/bed/dogbed,
-/obj/effect/decal/cleanable/blood/oil,
-/obj/effect/decal/cleanable/cobweb,
-/obj/item/toy/plush/beeplushie,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
-/area/shuttle/exploration)
 "Sf" = (
 /obj/effect/turf_decal/box,
 /obj/structure/sign/poster/contraband/random{
@@ -1036,6 +1024,18 @@
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
+"YR" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/purple/visible{
+	dir = 1
+	},
+/obj/effect/turf_decal/box,
+/obj/effect/decal/cleanable/blood/oil{
+	icon_state = "floor6"
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/iron/techmaint,
+/area/shuttle/exploration)
 "Zf" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/visible{
 	dir = 4
@@ -1182,7 +1182,7 @@ nG
 eA
 du
 du
-fW
+ft
 nG
 Dj
 Rt
@@ -1258,7 +1258,7 @@ dL
 nG
 Xo
 HU
-dT
+YR
 Og
 Qv
 "}
@@ -1272,7 +1272,7 @@ su
 Df
 Df
 nG
-RB
+vh
 SO
 nG
 aO
@@ -1281,7 +1281,7 @@ Tf
 Ec
 nG
 kt
-yx
+kJ
 sy
 WU
 iF

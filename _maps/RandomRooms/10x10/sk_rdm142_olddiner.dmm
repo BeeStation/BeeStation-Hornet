@@ -12,13 +12,22 @@
 	},
 /turf/open/floor/wood,
 /area/template_noop)
+"gl" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
+/area/template_noop)
 "gK" = (
 /obj/structure/chair/stool/bar,
 /turf/open/floor/wood,
 /area/template_noop)
-"hP" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
+"hL" = (
+/obj/structure/table_frame/wood,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/template_noop)
+"ig" = (
+/obj/structure/chair/wood{
+	dir = 4
 	},
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/wood,
@@ -29,17 +38,6 @@
 /area/template_noop)
 "ja" = (
 /obj/machinery/door/airlock/wood,
-/turf/open/floor/wood,
-/area/template_noop)
-"lE" = (
-/obj/structure/chair/wood{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
-/area/template_noop)
-"lT" = (
-/obj/item/kirbyplants/random,
 /turf/open/floor/wood,
 /area/template_noop)
 "oV" = (
@@ -61,8 +59,8 @@
 /obj/structure/table_frame/wood,
 /turf/open/floor/carpet/royalblack,
 /area/template_noop)
-"sY" = (
-/obj/effect/mapping_helpers/broken_floor,
+"qU" = (
+/obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/plating,
 /area/template_noop)
 "tO" = (
@@ -118,6 +116,10 @@
 	},
 /turf/open/floor/plating,
 /area/template_noop)
+"yH" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/template_noop)
 "ze" = (
 /turf/open/floor/plating,
 /area/template_noop)
@@ -136,6 +138,13 @@
 /obj/item/storage/toolbox/electrical,
 /turf/open/floor/carpet/royalblack,
 /area/template_noop)
+"Bt" = (
+/obj/structure/sign/poster/contraband/random{
+	pixel_x = 32
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
+/area/template_noop)
 "Bw" = (
 /obj/machinery/light/small{
 	dir = 1
@@ -145,16 +154,15 @@
 "Ch" = (
 /turf/closed/wall,
 /area/template_noop)
-"Ft" = (
+"Dz" = (
 /obj/structure/table_frame/wood,
 /obj/item/stack/sheet/wood,
 /obj/effect/mapping_helpers/burnt_floor,
 /turf/open/floor/plating,
 /area/template_noop)
-"FD" = (
-/obj/structure/table_frame/wood,
+"Eg" = (
 /obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
+/turf/open/floor/wood,
 /area/template_noop)
 "FF" = (
 /obj/structure/sign/warning/no_smoking/circle,
@@ -176,10 +184,6 @@
 "Il" = (
 /turf/open/floor/carpet,
 /area/template_noop)
-"KA" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
-/area/template_noop)
 "Ly" = (
 /obj/structure/chair/fancy/comfy{
 	dir = 8
@@ -189,21 +193,17 @@
 "Mm" = (
 /turf/open/floor/iron/white,
 /area/template_noop)
-"Nf" = (
-/obj/effect/decal/cleanable/blood/oil,
-/turf/open/floor/plating,
-/area/template_noop)
 "Ny" = (
 /obj/structure/bookcase/random/reference,
 /turf/open/floor/carpet,
 /area/template_noop)
+"Ok" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
+/area/template_noop)
 "Os" = (
 /obj/item/chair/wood,
 /turf/open/floor/carpet/royalblack,
-/area/template_noop)
-"OD" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
 /area/template_noop)
 "Pi" = (
 /obj/machinery/smartfridge/drinks,
@@ -291,10 +291,10 @@
 /area/template_noop)
 
 (1,1,1) = {"
-lT
-KA
+gl
+Eg
 dZ
-lE
+ig
 dZ
 SJ
 wr
@@ -315,23 +315,23 @@ SJ
 iU
 "}
 (3,1,1) = {"
-KA
+Eg
 Os
 SJ
 SJ
 dZ
 SJ
 RI
-sY
+yH
 SJ
-KA
+Eg
 "}
 (4,1,1) = {"
 ze
 Zp
 SJ
 qm
-KA
+Eg
 Pi
 Ch
 Ch
@@ -339,8 +339,8 @@ QG
 Ch
 "}
 (5,1,1) = {"
-KA
-Ft
+Eg
+Dz
 Wn
 tO
 gK
@@ -353,13 +353,13 @@ ze
 (6,1,1) = {"
 dZ
 oV
-hP
+Bt
 dZ
 gK
-FD
+hL
 Sl
 ze
-sY
+yH
 Sl
 "}
 (7,1,1) = {"
@@ -391,7 +391,7 @@ vO
 Yt
 FF
 FK
-Nf
+qU
 Sl
 xT
 Ch
@@ -404,7 +404,7 @@ ZF
 Ch
 ya
 Sl
-OD
+Ok
 pI
 Ch
 Il

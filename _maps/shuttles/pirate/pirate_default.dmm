@@ -32,23 +32,42 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/pod/dark,
 /area/shuttle/pirate)
+"bf" = (
+/obj/structure/chair/fancy/shuttle{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/blood/gibs/robot_debris,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/floor/iron/dark,
+/area/shuttle/pirate)
 "bx" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/pod,
 /area/shuttle/pirate)
-"bN" = (
-/obj/effect/turf_decal/siding/dark/corner{
-	dir = 4
+"bA" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/food/plant_smudge{
+	pixel_y = -3;
+	pixel_x = -2
 	},
-/obj/structure/sink/kitchen/directional/south,
+/obj/effect/turf_decal/weather/dirt/corner,
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
-	dir = 4
+	dir = 9
 	},
 /obj/structure/cable/yellow,
-/obj/effect/mapping_helpers/broken_floor,
+/obj/structure/sign/painting/library{
+	pixel_y = -32
+	},
+/obj/effect/decal/fakelattice{
+	icon_state = "lattice-74"
+	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/turf/open/floor/iron/techmaint,
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
 /area/shuttle/pirate)
 "ce" = (
 /obj/structure/shuttle/engine/propulsion/right{
@@ -110,6 +129,16 @@
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/pod/light,
+/area/shuttle/pirate)
+"dP" = (
+/obj/effect/turf_decal/stripes/line,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/decal/cleanable/glass{
+	pixel_x = 16;
+	pixel_y = -3
+	},
+/turf/open/floor/pod/dark,
 /area/shuttle/pirate)
 "dY" = (
 /obj/item/melee/energy/sword/pirate{
@@ -293,40 +322,6 @@
 /obj/machinery/firealarm/directional/south,
 /turf/open/floor/iron/dark,
 /area/shuttle/pirate)
-"iq" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/item/cigbutt{
-	pixel_x = -15;
-	pixel_y = 17
-	},
-/obj/item/cigbutt{
-	pixel_x = -10;
-	pixel_y = 13
-	},
-/obj/effect/decal/cleanable/ash{
-	pixel_x = -7;
-	pixel_y = 24
-	},
-/obj/effect/decal/fakelattice{
-	icon_state = "lattice-29"
-	},
-/obj/item/trash/semki{
-	pixel_x = 11;
-	pixel_y = 2
-	},
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
-/area/shuttle/pirate)
-"iw" = (
-/obj/effect/turf_decal/tile/red/half/contrasted{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/iron/dark,
-/area/shuttle/pirate)
 "iK" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/bed/dogbed{
@@ -366,15 +361,37 @@
 	},
 /turf/open/floor/iron/stairs,
 /area/shuttle/pirate)
-"ku" = (
-/obj/effect/turf_decal/stripes/line,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/broken_floor,
-/obj/effect/decal/cleanable/glass{
-	pixel_x = 16;
-	pixel_y = -3
+"kH" = (
+/obj/effect/turf_decal/stripes/corner{
+	dir = 8
 	},
-/turf/open/floor/pod/dark,
+/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
+	dir = 4
+	},
+/obj/structure/cable/yellow,
+/obj/effect/mapping_helpers/broken_floor,
+/obj/machinery/door/airlock/hatch{
+	name = "Engineering"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/syndicate/pirate,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/door/firedoor,
+/turf/open/floor/iron/techmaint,
+/area/shuttle/pirate)
+"kS" = (
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/turf_decal/arrows,
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/structure/fluff/fans{
+	pixel_x = -24
+	},
+/turf/open/floor/iron/dark,
 /area/shuttle/pirate)
 "le" = (
 /obj/effect/turf_decal/stripes/line,
@@ -417,12 +434,6 @@
 	},
 /turf/open/floor/plating,
 /area/shuttle/pirate)
-"lH" = (
-/obj/structure/girder/reinforced,
-/obj/structure/barricade/wooden,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/shuttle/pirate)
 "lM" = (
 /obj/effect/turf_decal/tile/red/anticorner/contrasted{
 	dir = 8
@@ -430,22 +441,6 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,
 /turf/open/floor/iron/dark,
-/area/shuttle/pirate)
-"my" = (
-/obj/structure/chair/wood{
-	dir = 1;
-	pixel_x = -7;
-	pixel_y = 7
-	},
-/obj/effect/turf_decal/siding/wood,
-/obj/structure/sign/poster/contraband/have_a_puff{
-	pixel_y = -32
-	},
-/obj/machinery/light,
-/obj/machinery/airalarm/directional/west,
-/obj/effect/mapping_helpers/airalarm/all_access,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
 /area/shuttle/pirate)
 "mF" = (
 /obj/structure/table/reinforced,
@@ -487,6 +482,23 @@
 	},
 /turf/closed/wall/mineral/plastitanium,
 /area/shuttle/pirate)
+"nx" = (
+/obj/effect/decal/cleanable/glass{
+	pixel_y = -7;
+	pixel_x = 11
+	},
+/obj/structure/chair/fancy/comfy{
+	dir = 1
+	},
+/obj/structure/cable/yellow,
+/obj/effect/decal/cleanable/crayon{
+	icon_state = "antilizard";
+	pixel_x = 7;
+	pixel_y = 11
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
+/area/shuttle/pirate)
 "oa" = (
 /obj/effect/turf_decal/weather/dirt/corner,
 /turf/open/floor/plating,
@@ -501,14 +513,6 @@
 	},
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/iron/tech,
-/area/shuttle/pirate)
-"of" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on{
-	dir = 8
-	},
-/obj/structure/cable/yellow,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
 /area/shuttle/pirate)
 "ok" = (
 /obj/effect/turf_decal/siding/wood{
@@ -531,6 +535,14 @@
 	pixel_y = -24
 	},
 /turf/open/floor/iron/tech,
+/area/shuttle/pirate)
+"oQ" = (
+/obj/structure/grille,
+/obj/structure/fluff/fans{
+	pixel_x = -24
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/shuttle/pirate)
 "oW" = (
 /obj/effect/turf_decal/numbers,
@@ -567,49 +579,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/door/firedoor,
 /turf/open/floor/plating/rust,
-/area/shuttle/pirate)
-"pH" = (
-/obj/item/food/grown/wheat{
-	pixel_x = 2;
-	pixel_y = -2
-	},
-/obj/item/food/grown/wheat{
-	pixel_x = -7;
-	pixel_y = 1
-	},
-/obj/item/food/grown/wheat{
-	pixel_x = -6;
-	pixel_y = -3
-	},
-/obj/item/food/grown/wheat{
-	pixel_x = -8;
-	pixel_y = -2
-	},
-/obj/item/food/grown/wheat{
-	pixel_x = 1;
-	pixel_y = -10
-	},
-/obj/machinery/hydroponics/soil{
-	self_sustaining = 1
-	},
-/obj/item/seeds/wheat,
-/obj/machinery/door/window/eastright{
-	dir = 1;
-	req_access_txt = "180"
-	},
-/obj/effect/turf_decal/siding/dark{
-	dir = 1
-	},
-/turf/open/floor/grass/no_border,
-/area/shuttle/pirate)
-"qr" = (
-/obj/effect/mapping_helpers/broken_floor,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden{
-	dir = 1
-	},
-/obj/structure/cable/yellow,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/turf/open/floor/pod/light,
 /area/shuttle/pirate)
 "qF" = (
 /obj/effect/decal/cleanable/dirt,
@@ -694,6 +663,35 @@
 	dir = 9
 	},
 /turf/open/floor/iron/dark,
+/area/shuttle/pirate)
+"rM" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
+	dir = 6
+	},
+/obj/structure/cable/yellow,
+/obj/effect/decal/fakelattice{
+	icon_state = "lattice-29"
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
+/area/shuttle/pirate)
+"rN" = (
+/obj/structure/chair/wood{
+	dir = 1;
+	pixel_x = -7;
+	pixel_y = 7
+	},
+/obj/effect/turf_decal/siding/wood,
+/obj/structure/sign/poster/contraband/have_a_puff{
+	pixel_y = -32
+	},
+/obj/machinery/light,
+/obj/machinery/airalarm/directional/west,
+/obj/effect/mapping_helpers/airalarm/all_access,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
 /area/shuttle/pirate)
 "sf" = (
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
@@ -803,6 +801,10 @@
 	},
 /turf/open/floor/iron/dark,
 /area/shuttle/pirate)
+"tL" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/iron/tech,
+/area/shuttle/pirate)
 "uc" = (
 /obj/item/trash/semki{
 	pixel_x = 7;
@@ -833,7 +835,7 @@
 	},
 /turf/open/floor/pod/light,
 /area/shuttle/pirate)
-"uB" = (
+"um" = (
 /obj/effect/turf_decal/bot,
 /obj/item/storage/bag/money/vault{
 	pixel_y = 10;
@@ -900,29 +902,6 @@
 	pixel_x = -7
 	},
 /turf/open/floor/iron/tech,
-/area/shuttle/pirate)
-"xl" = (
-/obj/item/weldingtool{
-	pixel_x = 7;
-	pixel_y = 11
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/blood/old{
-	icon_state = "floor6-old";
-	pixel_x = 9;
-	pixel_y = -16
-	},
-/obj/effect/decal/cleanable/blood/oil{
-	pixel_x = 8;
-	pixel_y = 8
-	},
-/obj/structure/cable/yellow,
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/turf/open/floor/pod/light,
 /area/shuttle/pirate)
 "xm" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -1012,6 +991,18 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/shuttle/pirate)
+"zN" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/blood/oil{
+	pixel_x = 17;
+	pixel_y = 13
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/structure/cable/yellow,
+/turf/open/floor/iron/tech,
+/area/shuttle/pirate)
 "Ab" = (
 /obj/effect/turf_decal/tile/red/half/contrasted,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
@@ -1048,17 +1039,6 @@
 	},
 /obj/structure/cable,
 /turf/open/floor/pod/light,
-/area/shuttle/pirate)
-"AC" = (
-/obj/structure/chair/fancy/shuttle{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/red/half/contrasted{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/blood/gibs/robot_debris,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/iron/dark,
 /area/shuttle/pirate)
 "AW" = (
 /obj/structure/table/wood,
@@ -1153,64 +1133,14 @@
 	},
 /turf/open/floor/iron/dark,
 /area/shuttle/pirate)
-"DB" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
-	dir = 6
-	},
-/obj/structure/cable/yellow,
-/obj/effect/decal/fakelattice{
-	icon_state = "lattice-29"
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
-/area/shuttle/pirate)
-"Ed" = (
+"Ev" = (
 /obj/effect/mapping_helpers/broken_floor,
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden{
+	dir = 1
+	},
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/pod/light,
-/area/shuttle/pirate)
-"Em" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-22";
-	pixel_x = -10;
-	pixel_y = 21
-	},
-/obj/effect/turf_decal/stripes/corner{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/crayon{
-	icon_state = "Sleeping Carp";
-	pixel_x = 10;
-	pixel_y = 18
-	},
-/obj/effect/decal/cleanable/generic{
-	pixel_x = 16;
-	pixel_y = 4
-	},
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/turf/open/floor/pod/light,
-/area/shuttle/pirate)
-"Ep" = (
-/obj/effect/turf_decal/tile/red/half/contrasted{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/arrows,
-/obj/item/kirbyplants/random,
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/structure/fluff/fans{
-	pixel_x = -24
-	},
-/turf/open/floor/iron/dark,
 /area/shuttle/pirate)
 "EE" = (
 /obj/structure/table/reinforced,
@@ -1241,6 +1171,35 @@
 /obj/machinery/light,
 /turf/open/floor/iron/dark,
 /area/shuttle/pirate)
+"Fd" = (
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden,
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/turf/open/floor/pod/light,
+/area/shuttle/pirate)
+"Fh" = (
+/obj/effect/turf_decal/siding/dark/corner{
+	dir = 4
+	},
+/obj/structure/sink/kitchen/directional/south,
+/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
+	dir = 4
+	},
+/obj/structure/cable/yellow,
+/obj/effect/mapping_helpers/broken_floor,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/turf/open/floor/iron/techmaint,
+/area/shuttle/pirate)
+"Fq" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/structure/cable/yellow,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
+/area/shuttle/pirate)
 "Fr" = (
 /obj/machinery/door/airlock/external/glass{
 	id_tag = "piratestarboardexternal"
@@ -1257,6 +1216,52 @@
 	name = "Deep Space";
 	width = 24
 	},
+/turf/open/floor/plating,
+/area/shuttle/pirate)
+"Fw" = (
+/obj/item/weldingtool{
+	pixel_x = 7;
+	pixel_y = 11
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/blood/old{
+	icon_state = "floor6-old";
+	pixel_x = 9;
+	pixel_y = -16
+	},
+/obj/effect/decal/cleanable/blood/oil{
+	pixel_x = 8;
+	pixel_y = 8
+	},
+/obj/structure/cable/yellow,
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/turf/open/floor/pod/light,
+/area/shuttle/pirate)
+"FD" = (
+/obj/structure/railing/corner{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/dark/corner{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/obj/item/stock_parts/scanning_module{
+	pixel_x = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/glass{
+	pixel_y = -7
+	},
+/turf/open/floor/monotile/dark,
+/area/shuttle/pirate)
+"FY" = (
+/obj/structure/girder/reinforced,
+/obj/effect/turf_decal/weather/dirt,
+/obj/effect/mapping_helpers/burnt_floor,
 /turf/open/floor/plating,
 /area/shuttle/pirate)
 "FZ" = (
@@ -1292,12 +1297,6 @@
 	},
 /turf/open/floor/wood/big,
 /area/shuttle/pirate)
-"GU" = (
-/obj/structure/girder/reinforced,
-/obj/effect/turf_decal/weather/dirt,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
-/area/shuttle/pirate)
 "Ha" = (
 /obj/machinery/vending/boozeomat/all_access,
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
@@ -1321,10 +1320,6 @@
 /obj/effect/decal/cleanable/cobweb,
 /obj/structure/cable/yellow,
 /turf/open/floor/pod,
-/area/shuttle/pirate)
-"Im" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/iron/tech,
 /area/shuttle/pirate)
 "Iy" = (
 /obj/structure/fluff/paper/stack{
@@ -1386,10 +1381,23 @@
 	},
 /turf/open/floor/iron/tech,
 /area/shuttle/pirate)
-"Kw" = (
-/obj/effect/mapping_helpers/broken_floor,
-/obj/structure/cable/yellow,
-/obj/item/extinguisher,
+"Kc" = (
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/stripes/corner{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/crayon{
+	icon_state = "Sleeping Carp";
+	pixel_x = 10;
+	pixel_y = 18
+	},
+/obj/effect/decal/cleanable/generic{
+	pixel_x = 16;
+	pixel_y = 4
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/pod/light,
 /area/shuttle/pirate)
 "KR" = (
@@ -1401,35 +1409,6 @@
 	id = "pirate_engines_shutters"
 	},
 /turf/open/floor/plating/airless,
-/area/shuttle/pirate)
-"KY" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/blood/oil{
-	pixel_x = 17;
-	pixel_y = 13
-	},
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/structure/cable/yellow,
-/turf/open/floor/iron/tech,
-/area/shuttle/pirate)
-"KZ" = (
-/obj/effect/turf_decal/stripes/corner{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
-	dir = 4
-	},
-/obj/structure/cable/yellow,
-/obj/effect/mapping_helpers/broken_floor,
-/obj/machinery/door/airlock/hatch{
-	name = "Engineering"
-	},
-/obj/effect/mapping_helpers/airlock/access/all/syndicate/pirate,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/machinery/door/firedoor,
-/turf/open/floor/iron/techmaint,
 /area/shuttle/pirate)
 "LA" = (
 /obj/item/grenade/smokebomb{
@@ -1486,6 +1465,16 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron/dark,
 /area/shuttle/pirate)
+"MH" = (
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/iron/dark,
+/area/shuttle/pirate)
 "MW" = (
 /obj/structure/chair{
 	dir = 4
@@ -1493,6 +1482,38 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/yellow,
 /turf/open/floor/wood/big,
+/area/shuttle/pirate)
+"Nh" = (
+/obj/item/food/grown/wheat{
+	pixel_x = 2;
+	pixel_y = -2
+	},
+/obj/item/food/grown/wheat{
+	pixel_x = -7;
+	pixel_y = 1
+	},
+/obj/item/food/grown/wheat{
+	pixel_x = -6;
+	pixel_y = -3
+	},
+/obj/item/food/grown/wheat{
+	pixel_x = -8;
+	pixel_y = -2
+	},
+/obj/item/food/grown/wheat{
+	pixel_x = 1;
+	pixel_y = -10
+	},
+/obj/item/plant_tray/soil,
+/obj/item/plant_seeds/preset/wheat,
+/obj/machinery/door/window/eastright{
+	dir = 1;
+	req_access_txt = "180"
+	},
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/turf/open/floor/grass/no_border,
 /area/shuttle/pirate)
 "Nj" = (
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden{
@@ -1552,21 +1573,18 @@
 	},
 /turf/open/floor/iron/tech,
 /area/shuttle/pirate)
-"NZ" = (
-/obj/effect/decal/cleanable/glass{
-	pixel_y = -10
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/turf/open/floor/iron/techmaint,
-/area/shuttle/pirate)
 "Od" = (
 /obj/effect/turf_decal/tile/red/anticorner/contrasted{
 	dir = 1
 	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on,
 /turf/open/floor/iron/dark,
+/area/shuttle/pirate)
+"Oj" = (
+/obj/effect/mapping_helpers/broken_floor,
+/obj/structure/cable/yellow,
+/obj/item/extinguisher,
+/turf/open/floor/pod/light,
 /area/shuttle/pirate)
 "Oq" = (
 /obj/effect/decal/cleanable/dirt,
@@ -1734,23 +1752,6 @@
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/monotile/dark,
 /area/shuttle/pirate)
-"RG" = (
-/obj/effect/decal/cleanable/glass{
-	pixel_y = -7;
-	pixel_x = 11
-	},
-/obj/structure/chair/fancy/comfy{
-	dir = 1
-	},
-/obj/structure/cable/yellow,
-/obj/effect/decal/cleanable/crayon{
-	icon_state = "antilizard";
-	pixel_x = 7;
-	pixel_y = 11
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
-/area/shuttle/pirate)
 "RZ" = (
 /obj/item/storage/backpack/duffelbag/syndie/x4{
 	pixel_y = 10;
@@ -1845,6 +1846,30 @@
 	},
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/shuttle/pirate)
+"UQ" = (
+/obj/structure/table/wood,
+/obj/item/toy/cards/deck/cas/black{
+	pixel_x = -11;
+	pixel_y = 11
+	},
+/obj/item/toy/cards/deck/cas{
+	pixel_x = -8;
+	pixel_y = 8
+	},
+/obj/item/storage/fancy/candle_box{
+	pixel_x = 7;
+	pixel_y = 7
+	},
+/obj/item/trash/candy{
+	pixel_x = -1;
+	pixel_y = -1
+	},
+/obj/structure/sign/poster/contraband/ambrosia_vulgaris{
+	pixel_y = 32
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
+/area/shuttle/pirate)
 "UY" = (
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 8
@@ -1874,30 +1899,6 @@
 	},
 /turf/open/floor/iron/techmaint,
 /area/shuttle/pirate)
-"VK" = (
-/obj/structure/table/wood,
-/obj/item/toy/cards/deck/cas/black{
-	pixel_x = -11;
-	pixel_y = 11
-	},
-/obj/item/toy/cards/deck/cas{
-	pixel_x = -8;
-	pixel_y = 8
-	},
-/obj/item/storage/fancy/candle_box{
-	pixel_x = 7;
-	pixel_y = 7
-	},
-/obj/item/trash/candy{
-	pixel_x = -1;
-	pixel_y = -1
-	},
-/obj/structure/sign/poster/contraband/ambrosia_vulgaris{
-	pixel_y = 32
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
-/area/shuttle/pirate)
 "VU" = (
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,
 /obj/effect/decal/cleanable/dirt,
@@ -1919,22 +1920,29 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/pirate)
-"Wb" = (
-/obj/structure/railing/corner{
-	dir = 1
-	},
-/obj/effect/turf_decal/siding/dark/corner{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/obj/item/stock_parts/scanning_module{
-	pixel_x = 8
-	},
+"VZ" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/glass{
-	pixel_y = -7
+/obj/item/cigbutt{
+	pixel_x = -15;
+	pixel_y = 17
 	},
-/turf/open/floor/monotile/dark,
+/obj/item/cigbutt{
+	pixel_x = -10;
+	pixel_y = 13
+	},
+/obj/effect/decal/cleanable/ash{
+	pixel_x = -7;
+	pixel_y = 24
+	},
+/obj/effect/decal/fakelattice{
+	icon_state = "lattice-29"
+	},
+/obj/item/trash/semki{
+	pixel_x = 11;
+	pixel_y = 2
+	},
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
 /area/shuttle/pirate)
 "Wm" = (
 /obj/structure/table/wood/poker,
@@ -2023,6 +2031,15 @@
 	},
 /turf/open/floor/pod/dark,
 /area/shuttle/pirate)
+"WO" = (
+/obj/effect/decal/cleanable/glass{
+	pixel_y = -10
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/turf/open/floor/iron/techmaint,
+/area/shuttle/pirate)
 "Xp" = (
 /obj/machinery/power/rtg/advanced{
 	power_gen = 8000
@@ -2058,6 +2075,12 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on,
 /turf/open/floor/monotile/dark,
 /area/shuttle/pirate)
+"Yz" = (
+/obj/structure/girder/reinforced,
+/obj/structure/barricade/wooden,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/shuttle/pirate)
 "YF" = (
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "piratebridge"
@@ -2080,35 +2103,6 @@
 	pixel_x = -4
 	},
 /turf/open/floor/pod/light,
-/area/shuttle/pirate)
-"Zs" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/food/plant_smudge{
-	pixel_y = -3;
-	pixel_x = -2
-	},
-/obj/effect/turf_decal/weather/dirt/corner,
-/obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
-	dir = 9
-	},
-/obj/structure/cable/yellow,
-/obj/structure/sign/painting/library{
-	pixel_y = -32
-	},
-/obj/effect/decal/fakelattice{
-	icon_state = "lattice-74"
-	},
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
-/area/shuttle/pirate)
-"ZJ" = (
-/obj/structure/grille,
-/obj/structure/fluff/fans{
-	pixel_x = -24
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
 /area/shuttle/pirate)
 "ZK" = (
 /obj/structure/fans/tiny,
@@ -2161,7 +2155,7 @@ Gw
 Ht
 ch
 PZ
-ku
+dP
 Xp
 Gw
 Gw
@@ -2174,8 +2168,8 @@ yV
 yV
 Gw
 dD
-Em
-xl
+Kc
+Fw
 Cg
 hh
 aB
@@ -2192,7 +2186,7 @@ yV
 Gw
 re
 fr
-Kw
+Oj
 FZ
 Nj
 eH
@@ -2212,7 +2206,7 @@ fb
 Az
 Gw
 Gw
-KZ
+kH
 Gw
 Gw
 Gw
@@ -2233,7 +2227,7 @@ sf
 pa
 Gw
 Wm
-my
+rN
 Gw
 Gw
 "}
@@ -2246,7 +2240,7 @@ SX
 Gw
 Cp
 SS
-qr
+Ev
 th
 pw
 UC
@@ -2259,14 +2253,14 @@ lA
 bx
 qF
 hz
-NZ
+WO
 Ap
 hQ
-DB
-Zs
+rM
+bA
 Gw
 Gw
-of
+Fq
 yy
 NG
 Gw
@@ -2279,11 +2273,11 @@ yM
 VU
 Tc
 WN
-Ed
-GU
+Fd
+FY
 Gw
 AW
-RG
+nx
 Bn
 oM
 Gw
@@ -2293,13 +2287,13 @@ Tb
 Gw
 Wx
 Zc
-uB
+um
 Gw
 fl
 Oq
 BN
 Gw
-VK
+UQ
 xr
 OW
 Gw
@@ -2330,8 +2324,8 @@ RZ
 LA
 dY
 Gw
-bN
-ZJ
+Fh
+oQ
 Am
 cO
 Gw
@@ -2365,7 +2359,7 @@ sK
 Md
 kd
 rv
-iq
+VZ
 rw
 MW
 UF
@@ -2413,7 +2407,7 @@ yV
 Hg
 Gw
 Gw
-lH
+Yz
 Gw
 Gw
 qW
@@ -2431,10 +2425,10 @@ yV
 Gw
 Jy
 wN
-KY
+zN
 ki
 tB
-Ep
+kS
 mR
 Gw
 yV
@@ -2448,11 +2442,11 @@ yV
 YF
 lm
 an
-Im
+tL
 QU
-iw
+MH
 UD
-pH
+Nh
 Gw
 yV
 yV
@@ -2482,9 +2476,9 @@ yV
 YF
 jT
 zL
-Wb
+FD
 uc
-AC
+bf
 ij
 Gw
 yV

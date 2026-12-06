@@ -2,12 +2,6 @@
 "aa" = (
 /turf/open/floor/iron/dark,
 /area/template_noop)
-"ab" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-21"
-	},
-/turf/open/floor/iron/dark,
-/area/template_noop)
 "ac" = (
 /obj/structure/table,
 /obj/item/stack/sheet/iron/fifty,
@@ -35,6 +29,15 @@
 /obj/structure/closet/masks,
 /obj/item/food/deadmouse,
 /turf/open/floor/iron/dark,
+/area/template_noop)
+"ah" = (
+/obj/structure/window/reinforced/spawner/directional/east,
+/obj/structure/window/reinforced/spawner/directional/north,
+/obj/structure/window/reinforced/spawner/directional/west,
+/mob/living/basic/chicken{
+	name = "Cletus"
+	},
+/turf/open/floor/engine,
 /area/template_noop)
 "ai" = (
 /obj/effect/decal/cleanable/vomit/old,
@@ -86,6 +89,13 @@
 /obj/structure/chair/stool,
 /turf/open/floor/engine,
 /area/template_noop)
+"av" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/mob/living/basic/chicken{
+	name = "Bloodthirsty Peckins"
+	},
+/turf/open/floor/engine,
+/area/template_noop)
 "aw" = (
 /obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/floor/engine,
@@ -93,6 +103,15 @@
 "ax" = (
 /obj/structure/window/reinforced/spawner/directional/east,
 /obj/structure/window/reinforced/spawner/directional/north,
+/turf/open/floor/engine,
+/area/template_noop)
+"az" = (
+/obj/structure/window/reinforced/spawner/directional/south,
+/obj/structure/window/reinforced/spawner/directional/west,
+/obj/structure/window/reinforced/spawner/directional/east,
+/mob/living/basic/chicken{
+	name = "Kentucky Fried Terror"
+	},
 /turf/open/floor/engine,
 /area/template_noop)
 "aB" = (
@@ -126,6 +145,13 @@
 /area/template_noop)
 "aK" = (
 /obj/structure/window/reinforced/spawner/directional/south,
+/turf/open/floor/engine,
+/area/template_noop)
+"aL" = (
+/obj/structure/window/reinforced/spawner/directional/south,
+/mob/living/basic/chicken{
+	name = "Killer Cluck"
+	},
 /turf/open/floor/engine,
 /area/template_noop)
 "aM" = (
@@ -210,35 +236,6 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/template_noop)
-"vQ" = (
-/obj/effect/decal/cleanable/blood/oil,
-/turf/open/floor/iron/dark,
-/area/template_noop)
-"xi" = (
-/obj/structure/window/reinforced/spawner/directional/south,
-/obj/structure/window/reinforced/spawner/directional/west,
-/obj/structure/window/reinforced/spawner/directional/east,
-/mob/living/basic/chicken{
-	name = "Kentucky Fried Terror"
-	},
-/turf/open/floor/engine,
-/area/template_noop)
-"Bv" = (
-/obj/structure/window/reinforced/spawner/directional/east,
-/obj/structure/window/reinforced/spawner/directional/north,
-/obj/structure/window/reinforced/spawner/directional/west,
-/mob/living/basic/chicken{
-	name = "Cletus"
-	},
-/turf/open/floor/engine,
-/area/template_noop)
-"Cn" = (
-/obj/structure/window/reinforced/spawner/directional/south,
-/mob/living/basic/chicken{
-	name = "Killer Cluck"
-	},
-/turf/open/floor/engine,
-/area/template_noop)
 "Hq" = (
 /obj/item/trash/popcorn,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -251,12 +248,13 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/template_noop)
-"KD" = (
-/obj/structure/window/reinforced/spawner/directional/north,
-/mob/living/basic/chicken{
-	name = "Bloodthirsty Peckins"
-	},
-/turf/open/floor/engine,
+"OS" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/iron/dark,
+/area/template_noop)
+"QE" = (
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/iron/dark,
 /area/template_noop)
 "RY" = (
 /obj/structure/chair/fancy/comfy{
@@ -287,7 +285,7 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/template_noop)
-"ZN" = (
+"Ze" = (
 /obj/effect/decal/cleanable/blood/oil{
 	icon_state = "floor6"
 	},
@@ -297,7 +295,7 @@
 
 (1,1,1) = {"
 aa
-Bv
+ah
 ak
 at
 aa
@@ -308,11 +306,11 @@ aP
 aR
 "}
 (2,1,1) = {"
-ab
+OS
 aa
 al
 aa
-ZN
+Ze
 aa
 aI
 aa
@@ -347,7 +345,7 @@ aU
 aa
 aa
 VF
-KD
+av
 aC
 aC
 aK
@@ -362,7 +360,7 @@ Im
 aw
 aC
 aE
-Cn
+aL
 aZ
 aa
 aa
@@ -397,7 +395,7 @@ aa
 aa
 aa
 aa
-vQ
+QE
 aa
 aa
 aa
@@ -407,7 +405,7 @@ aX
 aa
 aj
 as
-xi
+az
 aa
 aa
 aa
