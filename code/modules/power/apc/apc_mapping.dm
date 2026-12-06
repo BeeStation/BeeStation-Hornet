@@ -1,9 +1,3 @@
-/obj/machinery/power/apc/unlocked
-	locked = FALSE
-
-/obj/machinery/power/apc/syndicate //general syndicate access
-	req_access = list(ACCESS_SYNDICATE)
-
 /obj/machinery/power/apc/highcap/five_k
 	cell_type = /obj/item/stock_parts/cell/upgraded/plus
 
@@ -16,5 +10,6 @@
 /obj/machinery/power/apc/auto_name
 	auto_name = TRUE
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/power/apc, APC_PIXEL_OFFSET)
+
 MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/power/apc/auto_name, APC_PIXEL_OFFSET)
-MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/power/apc/syndicate, APC_PIXEL_OFFSET)

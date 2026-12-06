@@ -317,3 +317,15 @@
 /obj/structure/extinguisher_cabinet{pixel_y=-34;pixel_x=@UNSET} : /obj/structure/extinguisher_cabinet/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
 /obj/structure/extinguisher_cabinet{pixel_x=34;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
 /obj/structure/extinguisher_cabinet{pixel_x=-34;pixel_y=@UNSET} : /obj/structure/extinguisher_cabinet/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+## apc stuff
+
+/obj/machinery/power/apc/@SUBTYPES{start_charge=0} : /obj/machinery/power/apc/@SUBTYPES{@OLD;start_charge=@SKIP} , /obj/effect/mapping_helpers/apc/no_charge
+/obj/machinery/power/apc/unlocked : /obj/machinery/power/apc{@OLD} , /obj/effect/mapping_helpers/apc/unlocked
+/obj/machinery/power/apc/syndicate/@SUBTYPES : /obj/machinery/power/apc/@SUBTYPES{@OLD} , /obj/effect/mapping_helpers/apc/syndicate_access
+
+/obj/machinery/power/apc{dir=1} : /obj/machinery/power/apc/directional/north{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
+/obj/machinery/power/apc{dir=2} : /obj/machinery/power/apc/directional/south{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
+/obj/machinery/power/apc{dir=@UNSET} : /obj/machinery/power/apc/directional/south{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
+/obj/machinery/power/apc{dir=4} : /obj/machinery/power/apc/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
+/obj/machinery/power/apc{dir=8} : /obj/machinery/power/apc/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
