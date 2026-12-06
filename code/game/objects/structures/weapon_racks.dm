@@ -26,11 +26,11 @@
 	if(held_weapon)
 		held_weapon = new held_weapon(src)
 		icon_state = "rack_" + held_weapon.icon_state
-	pixel_x = 0
-	pixel_y = 0
 
 /obj/structure/weapon_rack/examine(mob/user)
 	. = ..()
+	if(held_weapon)
+		. += span_notice("It has [held_weapon] mounted on it.")
 	if(written_text)
 		. += span_notice("It has an inscription:\n[written_text]")
 	. += span_notice("It's secured to the wall. A <b>wrench</b> could detach it.")
@@ -123,109 +123,114 @@
 	qdel(src)
 	return TRUE
 
+
 // Premade map placers
 
-/obj/structure/weapon_rack/shotgun
+/obj/structure/weapon_rack/premade
+
+/obj/structure/weapon_rack/premade/shotgun
 	icon_state = "rack_shotgun"
 	held_weapon = /obj/item/gun/ballistic/shotgun
 
-/obj/structure/weapon_rack/riot
+/obj/structure/weapon_rack/premade/riot
 	icon_state = "rack_riotshotgun"
 	held_weapon = /obj/item/gun/ballistic/shotgun/riot
 
-/obj/structure/weapon_rack/double
+/obj/structure/weapon_rack/premade/shotgun/double
 	icon_state = "rack_dshotgun"
 	held_weapon = /obj/item/gun/ballistic/shotgun/doublebarrel
 
-/obj/structure/weapon_rack/improvised
+/obj/structure/weapon_rack/premade/shotgun/improvised
 	icon_state = "rack_ishotgun"
 	held_weapon = /obj/item/gun/ballistic/shotgun/doublebarrel/improvised
 
-/obj/structure/weapon_rack/combat
+/obj/structure/weapon_rack/premade/shotgun/combat
 	icon_state = "rack_cshotgun"
 	held_weapon = /obj/item/gun/ballistic/shotgun/automatic/combat
 
-/obj/structure/weapon_rack/pipe
+/obj/structure/weapon_rack/premade/pipe
 	icon_state = "rack_piperifle"
 	held_weapon = /obj/item/gun/ballistic/rifle/pipe
 
-/obj/structure/weapon_rack/leverrifle
+/obj/structure/weapon_rack/premade/leverrifle
 	icon_state = "rack_leverrifle"
 	held_weapon = /obj/item/gun/ballistic/rifle/leveraction
 
-/obj/structure/weapon_rack/leverrifle_exploration
+/obj/structure/weapon_rack/premade/leverrifle_exploration
 	icon_state = "rack_leverrifleshiny"
 	held_weapon = /obj/item/gun/ballistic/rifle/leveraction/exploration
 
-/obj/structure/weapon_rack/leveraction
+/obj/structure/weapon_rack/premade/leveraction
 	icon_state = "rack_leveraction"
 	held_weapon = /obj/item/gun/ballistic/shotgun/lever_action
 
-/obj/structure/weapon_rack/surplus
+/obj/structure/weapon_rack/premade/surplus
 	icon_state = "rack_surplus"
 	held_weapon = /obj/item/gun/ballistic/automatic/surplus
 
-/obj/structure/weapon_rack/mosin
+/obj/structure/weapon_rack/premade/mosin
 	icon_state = "rack_moistnugget"
 	held_weapon = /obj/item/gun/ballistic/rifle/boltaction
 
-/obj/structure/weapon_rack/wt550
+/obj/structure/weapon_rack/premade/wt550
 	icon_state = "rack_wt550"
 	held_weapon = /obj/item/gun/ballistic/automatic/wt550
 
-/obj/structure/weapon_rack/sniper
+/obj/structure/weapon_rack/premade/sniper
 	icon_state = "rack_sniper"
 	held_weapon = /obj/item/gun/ballistic/sniper_rifle
 
-/obj/structure/weapon_rack/rocketlauncher
+/obj/structure/weapon_rack/premade/rocketlauncher
 	icon_state = "rack_rocketlauncher"
 	held_weapon = /obj/item/gun/ballistic/rocketlauncher
 
-/obj/structure/weapon_rack/speargun
+/obj/structure/weapon_rack/premade/speargun
 	icon_state = "rack_speargun"
 	held_weapon = /obj/item/pneumatic_cannon/speargun
 
-// Theres like 50 different shotgun skins apparently so use (current_skin)
-// if your gonna add any more try make em fit on the hooks and match sprite
 
-/obj/structure/weapon_rack/double_ash
+// Shotgun skin variants
+
+/obj/structure/weapon_rack/premade/shotgun/skins
+
+/obj/structure/weapon_rack/premade/shotgun/skins/ash
 	icon_state = "rack_dshotgun_f"
 	held_weapon = /obj/item/gun/ballistic/shotgun/doublebarrel
 
-/obj/structure/weapon_rack/double_ash/Initialize(mapload, ndir, building)
+/obj/structure/weapon_rack/premade/shotgun/skins/ash/Initialize(mapload, ndir, building)
 	. = ..()
 	if(held_weapon)
 		held_weapon.current_skin = "Ash"
 		held_weapon.update_icon()
 		icon_state = "rack_" + held_weapon.icon_state
 
-/obj/structure/weapon_rack/double_grey
+/obj/structure/weapon_rack/premade/shotgun/skins/grey
 	icon_state = "rack_dshotgun_g"
 	held_weapon = /obj/item/gun/ballistic/shotgun/doublebarrel
 
-/obj/structure/weapon_rack/double_grey/Initialize(mapload, ndir, building)
+/obj/structure/weapon_rack/premade/shotgun/skins/grey/Initialize(mapload, ndir, building)
 	. = ..()
 	if(held_weapon)
 		held_weapon.current_skin = "Faded Grey"
 		held_weapon.update_icon()
 		icon_state = "rack_" + held_weapon.icon_state
 
-/obj/structure/weapon_rack/double_maple
+/obj/structure/weapon_rack/premade/shotgun/skins/maple
 	icon_state = "rack_dshotgun_l"
 	held_weapon = /obj/item/gun/ballistic/shotgun/doublebarrel
 
-/obj/structure/weapon_rack/double_maple/Initialize(mapload, ndir, building)
+/obj/structure/weapon_rack/premade/shotgun/skins/maple/Initialize(mapload, ndir, building)
 	. = ..()
 	if(held_weapon)
 		held_weapon.current_skin = "Maple"
 		held_weapon.update_icon()
 		icon_state = "rack_" + held_weapon.icon_state
 
-/obj/structure/weapon_rack/double_rosewood
+/obj/structure/weapon_rack/premade/shotgun/skins/rosewood
 	icon_state = "rack_dshotgun_p"
 	held_weapon = /obj/item/gun/ballistic/shotgun/doublebarrel
 
-/obj/structure/weapon_rack/double_rosewood/Initialize(mapload, ndir, building)
+/obj/structure/weapon_rack/premade/shotgun/skins/rosewood/Initialize(mapload, ndir, building)
 	. = ..()
 	if(held_weapon)
 		held_weapon.current_skin = "Rosewood"
