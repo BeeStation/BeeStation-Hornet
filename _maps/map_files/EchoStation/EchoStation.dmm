@@ -1662,7 +1662,6 @@
 	id = "engsm";
 	name = "Radiation Chamber Shutters"
 	},
-/obj/structure/cable,
 /obj/effect/turf_decal/caution{
 	dir = 1
 	},
@@ -4545,7 +4544,6 @@
 	id = "engsm";
 	name = "Radiation Chamber Shutters"
 	},
-/obj/structure/cable,
 /obj/effect/turf_decal/caution,
 /turf/open/floor/plating,
 /area/station/engineering/supermatter)
@@ -30007,7 +30005,6 @@
 	pixel_y = 26;
 	req_access_txt = "11"
 	},
-/obj/structure/cable,
 /obj/effect/turf_decal/caution{
 	dir = 1
 	},

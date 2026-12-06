@@ -12923,7 +12923,6 @@
 	dir = 4
 	},
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/tcommsat/server";
 	dir = 1;
 	name = "Telecomms Server APC";
 	pixel_y = 24
@@ -14125,7 +14124,6 @@
 	dir = 1
 	},
 /obj/machinery/power/apc/highcap/fifteen_k{
-	areastring = "/area/station/engineering/main";
 	dir = 1;
 	name = "Engineering APC";
 	pixel_y = 24
@@ -40390,7 +40388,6 @@
 	dir = 8
 	},
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/ai_monitored/turret_protected/ai_upload";
 	name = "Upload APC";
 	pixel_y = -24
 	},
@@ -53533,7 +53530,6 @@
 "wCh" = (
 /obj/structure/closet/secure_closet/engineering_chief,
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/command/heads_quarters/chief";
 	dir = 4;
 	name = "CE Office APC";
 	pixel_x = 24
@@ -57589,7 +57585,6 @@
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/trimline/dark_blue/filled/line,
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/command/bridge";
 	name = "Bridge APC";
 	pixel_y = -24
 	},

@@ -5648,7 +5648,6 @@
 	c_tag = "Xenobiology Lab - Fore"
 	},
 /obj/machinery/power/apc/highcap/ten_k{
-	areastring = "/area/station/science/xenobiology";
 	dir = 1;
 	name = "Xenobiology APC";
 	pixel_y = 24
@@ -8953,7 +8952,6 @@
 /area/station/engineering/atmos)
 "dGC" = (
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/commons/toilet/auxiliary";
 	name = "Auxiliary Restrooms APC";
 	pixel_y = -24
 	},
@@ -11878,7 +11876,6 @@
 /area/station/science/server)
 "eEK" = (
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/hallway/primary/fore";
 	name = "Fore Primary Hallway APC";
 	pixel_y = -24
 	},
@@ -16028,7 +16025,6 @@
 	dir = 1
 	},
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/ai_monitored/security/armory";
 	name = "Armory APC";
 	pixel_y = -24
 	},
@@ -18738,7 +18734,6 @@
 /area/station/commons/fitness/recreation)
 "haN" = (
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/tcommsat/computer";
 	dir = 4;
 	name = "Telecomms Control Room APC";
 	pixel_x = 24
@@ -18877,7 +18872,6 @@
 "hdJ" = (
 /obj/item/cigbutt,
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/maintenance/port";
 	name = "Port Maintenance APC";
 	pixel_y = -24
 	},
@@ -23237,7 +23231,6 @@
 /area/station/maintenance/starboard/aft)
 "iGx" = (
 /obj/machinery/power/apc/highcap/ten_k{
-	areastring = "/area/station/engineering/main";
 	dir = 8;
 	name = "Engine Room APC";
 	pixel_x = -24
@@ -25217,7 +25210,6 @@
 	dir = 8
 	},
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/security/prison";
 	name = "Prison APC";
 	pixel_y = -24
 	},
@@ -29622,7 +29614,6 @@
 	},
 /obj/machinery/light/directional/east,
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/hallway/primary/aft";
 	dir = 4;
 	name = "Aft Hallway APC";
 	pixel_x = 24
@@ -31895,7 +31886,6 @@
 /area/station/security/brig)
 "lCM" = (
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/tcommsat/server";
 	dir = 4;
 	name = "Telecomms Server Room APC";
 	pixel_x = 24
@@ -38502,7 +38492,6 @@
 /area/station/science/shuttledock)
 "nLK" = (
 /obj/machinery/power/apc/highcap/ten_k{
-	areastring = "/area/station/command/bridge";
 	dir = 8;
 	name = "Bridge APC";
 	pixel_x = -24
@@ -41028,7 +41017,6 @@
 /area/station/maintenance/starboard/fore)
 "oGH" = (
 /obj/machinery/power/apc/highcap/ten_k{
-	areastring = "/area/station/hallway/secondary/command";
 	dir = 1;
 	name = "Command Hallway APC";
 	pixel_y = 24
@@ -43573,7 +43561,6 @@
 /obj/item/storage/toolbox/emergency,
 /obj/item/flashlight,
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/command/gateway";
 	dir = 4;
 	name = "Gateway APC";
 	pixel_x = 24
@@ -44029,7 +44016,6 @@
 /area/station/service/bar/atrium)
 "pKT" = (
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/security/office";
 	dir = 4;
 	name = "Security Office APC";
 	pixel_x = 24
@@ -44823,7 +44809,6 @@
 /area/station/maintenance/starboard/fore)
 "pXp" = (
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/ai_monitored/turret_protected/ai_upload";
 	name = "Upload APC";
 	pixel_y = -24
 	},
@@ -49699,13 +49684,6 @@
 /turf/open/floor/iron/grid/steel,
 /area/station/medical/patients_rooms)
 "rDr" = (
-/obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/security/warden";
-	dir = 8;
-	name = "Brig Control APC";
-	pixel_x = -1;
-	pixel_y = 24
-	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/siding/white{
 	dir = 8
@@ -49859,7 +49837,6 @@
 /area/station/engineering/main)
 "rGF" = (
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/command/corporate_showroom";
 	dir = 4;
 	name = "Nanotrasen Corporate Showroom APC";
 	pixel_x = 24
@@ -50154,7 +50131,6 @@
 /area/station/maintenance/starboard/greater)
 "rMC" = (
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/maintenance/starboard/aft";
 	name = "Starboard Quarter Maintenance APC";
 	pixel_y = -24
 	},
@@ -50179,7 +50155,6 @@
 	pixel_y = 8
 	},
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/science/storage";
 	dir = 1;
 	name = "Toxins Storage APC";
 	pixel_y = 24
@@ -51312,7 +51287,6 @@
 /area/station/security/office)
 "sks" = (
 /obj/machinery/power/apc/highcap/five_k{
-	areastring = "/area/station/hallway/secondary/exit/departure_lounge";
 	dir = 1;
 	name = "Departure Lounge APC";
 	pixel_y = 24
@@ -55815,6 +55789,8 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/box/red,
+/obj/structure/cable/yellow,
+/obj/machinery/power/apc/auto_name/directional/north,
 /turf/open/floor/iron/smooth_half,
 /area/station/security/warden)
 "tKF" = (
@@ -62876,7 +62852,6 @@
 /area/station/solars/port/fore)
 "wja" = (
 /obj/machinery/power/apc/highcap/ten_k{
-	areastring = "/area/station/security/brig";
 	name = "Brig APC";
 	pixel_y = -24
 	},
@@ -67348,7 +67323,6 @@
 /area/station/service/library)
 "xPn" = (
 /obj/machinery/power/apc/highcap/ten_k{
-	areastring = "/area/station/hallway/primary/central";
 	dir = 1;
 	name = "Central Primary Hallway APC";
 	pixel_y = 24
