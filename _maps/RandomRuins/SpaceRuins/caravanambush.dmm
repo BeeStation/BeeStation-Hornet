@@ -114,8 +114,7 @@
 "aQ" = (
 /obj/effect/turf_decal/bot_white/right,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/directional/west{
-	name = "Tiny Freighter APC";
+/obj/machinery/power/apc/auto_name/directional/west{
 	req_access = null
 	},
 /obj/effect/mapping_helpers/apc/no_charge,
@@ -1144,8 +1143,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/directional/west{
-	name = "Tiny Freighter APC";
+/obj/machinery/power/apc/auto_name/directional/west{
 	req_access = null
 	},
 /obj/effect/mapping_helpers/apc/no_charge,

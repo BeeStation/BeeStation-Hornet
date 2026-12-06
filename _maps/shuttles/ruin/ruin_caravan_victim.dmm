@@ -819,8 +819,7 @@
 "Qs" = (
 /obj/machinery/light/small/directional/east,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/directional/east{
-	name = "Small Freighter APC";
+/obj/machinery/power/apc/auto_name/directional/east{
 	req_access = null
 	},
 /obj/effect/mapping_helpers/apc/no_charge,
