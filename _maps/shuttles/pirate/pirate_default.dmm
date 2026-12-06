@@ -1292,9 +1292,9 @@
 /area/shuttle/pirate)
 "Ht" = (
 /obj/machinery/power/apc/directional/north{
-	aidisabled = 1;
 	name = "Pirate Corvette APC"
 	},
+/obj/effect/mapping_helpers/apc/cut_ai_wire,
 /obj/structure/reagent_dispensers/watertank,
 /obj/effect/turf_decal/delivery,
 /obj/effect/decal/cleanable/cobweb,

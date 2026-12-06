@@ -60128,11 +60128,8 @@
 /area/station/hallway/secondary/exit/departure_lounge)
 "sik" = (
 /obj/structure/table/reinforced,
-/obj/machinery/airalarm{
-	pixel_y = 23;
-	dir = 1;
-	locked = "0"
-	},
+/obj/machinery/airalarm/directional/north,
+/obj/effect/mapping_helpers/airalarm/unlocked,
 /obj/machinery/camera/directional/north{
 	c_tag = "Atmospherics - Turbines";
 	name = "atmospherics camera"
@@ -62908,10 +62905,7 @@
 /obj/effect/turf_decal/stripes/white/end{
 	dir = 8
 	},
-/obj/machinery/airalarm{
-	dir = 4;
-	pixel_x = 22
-	},
+/obj/machinery/airalarm/directional/east,
 /obj/effect/mapping_helpers/airalarm/tlv_no_checks,
 /obj/effect/mapping_helpers/airalarm/link{
 	chamber_id = "toxinsburn"
@@ -76203,10 +76197,7 @@
 /obj/effect/turf_decal/bot,
 /obj/structure/closet/secure_closet/freezer/kitchen,
 /obj/machinery/light/small/directional/east,
-/obj/machinery/airalarm{
-	pixel_x = 22;
-	dir = 4
-	},
+/obj/machinery/airalarm/directional/east,
 /turf/open/floor/iron/freezer,
 /area/station/service/kitchen/coldroom)
 "xcE" = (

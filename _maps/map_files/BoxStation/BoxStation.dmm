@@ -47370,10 +47370,7 @@
 /area/station/service/bar/atrium)
 "tXS" = (
 /obj/machinery/telecomms/processor/preset_exploration,
-/obj/machinery/airalarm{
-	pixel_x = -22;
-	dir = 8
-	},
+/obj/machinery/airalarm/directional/west,
 /obj/effect/mapping_helpers/airalarm/tlv_no_checks,
 /turf/open/floor/circuit/telecomms/server,
 /area/station/science/lower)

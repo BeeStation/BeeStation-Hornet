@@ -28555,10 +28555,7 @@
 /area/station/engineering/atmos)
 "rDp" = (
 /obj/machinery/light/directional/west,
-/obj/machinery/airalarm{
-	dir = 8;
-	pixel_x = -23
-	},
+/obj/machinery/airalarm/directional/west,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1

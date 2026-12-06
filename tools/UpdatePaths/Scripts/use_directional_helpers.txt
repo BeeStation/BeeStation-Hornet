@@ -337,3 +337,13 @@
 /obj/machinery/power/apc{dir=@UNSET} : /obj/machinery/power/apc/directional/south{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
 /obj/machinery/power/apc{dir=4} : /obj/machinery/power/apc/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
 /obj/machinery/power/apc{dir=8} : /obj/machinery/power/apc/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
+
+## air alarms
+
+/obj/machinery/airalarm/@SUBTYPES{locked="0"} : /obj/machinery/airalarm/@SUBTYPES{@OLD;locked=@SKIP} , /obj/effect/mapping_helpers/airalarm/unlocked
+
+/obj/machinery/airalarm{dir=1} : /obj/machinery/airalarm/directional/north{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
+/obj/machinery/airalarm{dir=2} : /obj/machinery/airalarm/directional/south{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
+/obj/machinery/airalarm{dir=@UNSET} : /obj/machinery/airalarm/directional/south{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
+/obj/machinery/airalarm{dir=4} : /obj/machinery/airalarm/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
+/obj/machinery/airalarm{dir=8} : /obj/machinery/airalarm/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
