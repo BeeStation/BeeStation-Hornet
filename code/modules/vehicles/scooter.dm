@@ -214,6 +214,8 @@
 	animate(board, transform = tilt_matrix, time = time, flags = ANIMATION_PARALLEL)
 
 /datum/skate_bounce/Destroy()
+	if(streak && rider) // Riders with a streak have their final score logged
+		rider.log_message("finished their bounce chain with a score of [streak]!", LOG_GAME)
 	deltimer(expire_timer)
 	deltimer(window_timer)
 	release_shift(1)
@@ -370,7 +372,10 @@
 	first_ring = closing_ring
 
 	//Doubles get a second, blue ring that lines up later
-	var/image/second_ring = double ? closing_ring_image("#56b9ff", perfect_time + double_gap) : null
+	var/image/second_ring = double ? closing_ring_image("#56b9ff", perfect_time + double_gap, "bounce_ring_inner") : null
+	if(second_ring) // Second ring animation, starting blue and shifting to green with correct timing
+		animate(second_ring, color = bounce_tint("#56b9ff"), time = perfect_time - leeway + double_gap, flags = ANIMATION_PARALLEL)
+		animate(color = bounce_tint(BOUNCE_GREEN), time = 1)
 
 	var/image/arrow = bounce_cue_image("bounce_arrow", 3)
 	var/matrix/arrow_matrix = matrix()
@@ -383,8 +388,8 @@
 		cue_images += second_ring
 	rider.client?.images += cue_images
 
-/datum/skate_bounce/proc/closing_ring_image(ring_color, close_time)
-	var/image/ring = bounce_cue_image("bounce_ring", 2)
+/datum/skate_bounce/proc/closing_ring_image(ring_color, close_time, state = "bounce_ring")
+	var/image/ring = bounce_cue_image(state, 2)
 	ring.color = bounce_tint(ring_color)
 	animate(ring, transform = matrix().Scale(BOUNCE_TARGET_SCALE), time = close_time, easing = LINEAR_EASING)
 	animate(transform = matrix().Scale(BOUNCE_TARGET_SCALE * 0.8), time = window_time - perfect_time, easing = LINEAR_EASING)
