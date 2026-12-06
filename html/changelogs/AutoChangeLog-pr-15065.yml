@@ -1,0 +1,5 @@
+author: Isaacnml
+delete-after: true
+changes:
+  - bugfix: Xenos stripping items will drop them into the ground instead of placing
+      them into their hands
