@@ -344,17 +344,17 @@ const LogEntry = (props: LogEntryProps) => {
             <Icon name="arrow-right" ml={1} mr={1} />
           </Stack.Item>
           <Stack.Item grow>{`${Math.abs(log.amount)} ${log.noun}`}</Stack.Item>
-		  <Stack.Item>
-			{log.user_data.automated ? (
-			  log.user_data.name
-			) : (
-			  <Button icon="user" color="transparent">
-				{hasReadableAssignment(log.user_data.assignment)
-				  ? `${log.user_data.name} (${log.user_data.assignment})`
-				  : log.user_data.name}
-			  </Button>
-			)}
-		  </Stack.Item>
+          <Stack.Item>
+            {log.user_data.automated ? (
+              log.user_data.name
+            ) : (
+              <Button icon="user" color="transparent">
+                {hasReadableAssignment(log.user_data.assignment)
+                  ? `${log.user_data.name} (${log.user_data.assignment})`
+                  : log.user_data.name}
+              </Button>
+            )}
+          </Stack.Item>
         </Stack>
       </Box>
       {expanded && (
