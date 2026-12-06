@@ -1,0 +1,17 @@
+author: Isaac, Metekillot, mcbalaam, Synclt21
+delete-after: true
+changes:
+  - rscadd: Ore silos accept sheets from a sheet snatcher, handy for placing materials
+      back inside a destroyed silo
+  - qol: Improved the ore silo interface with searchable logs, machine icons, and
+      clearer machine controls
+  - rscadd: You can now ban individual people from the ore silo, linked to the bank
+      account
+  - qol: Ore silo access changes now have cooldowns to prevent repeated ban toggles
+      and announcement spam
+  - rscadd: The ore silo now gets access to communications, speaking incase someone
+      without proper access attempts to change something important from it
+  - rscadd: If the main ore silo is destroyed a backup will be used as the new main,
+      it'll get access to communications the original silo had
+  - bugfix: The ore silo will no longer spit all materials inside when threatened
+      by deconstructing a mechfab
