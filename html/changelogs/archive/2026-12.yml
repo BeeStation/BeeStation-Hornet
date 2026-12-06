@@ -81,3 +81,9 @@
   - code_imp: Cleaned up closet & crate code
   - code_imp: Cleaned up poster/sign code
   - bugfix: Fixed chemical puffs sometimes not disappearing
+2026-12-06:
+  Isaacnml:
+  - bugfix: Xenos stripping items will drop them into the ground instead of placing
+      them into their hands
+  baherain:
+  - rscadd: Added chugging drinks back into the game
