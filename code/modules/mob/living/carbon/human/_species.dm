@@ -51,10 +51,9 @@ GLOBAL_LIST_EMPTY(features_by_species)
 
 	/// The color used for blush overlay
 	var/blush_color = COLOR_BLUSH_PINK
-	///If your race bleeds something other than bog standard blood, change this to reagent id. For example, ethereals bleed liquid electricity.
-	var/datum/reagent/exotic_blood
 	///If your race uses a non standard bloodtype (A+, O-, AB-, etc). For example, lizards have L type blood.
-	var/exotic_bloodtype = ""
+	///Reagent that your species bleeds, and what chemical can be used to recover lost blood depend on this
+	var/exotic_bloodtype
 	///What the species drops when gibbed by a gibber machine.
 	var/meat = /obj/item/food/meat/slab/human
 	var/skinned_type
@@ -109,9 +108,6 @@ GLOBAL_LIST_EMPTY(features_by_species)
 	var/bodytemp_heat_damage_limit = BODYTEMP_HEAT_DAMAGE_LIMIT
 	/// The body temperature limit the body can take before it starts taking damage from cold.
 	var/bodytemp_cold_damage_limit = BODYTEMP_COLD_DAMAGE_LIMIT
-
-	///Does our species have colors for its damage overlays?
-	var/use_damage_color = TRUE
 
 	/// Generic traits tied to having the species.
 	var/list/inherent_traits = list()
@@ -443,12 +439,13 @@ GLOBAL_LIST_EMPTY(features_by_species)
 	if(old_species.type != type)
 		replace_body(C, src)
 
-	//Assigns exotic blood type if the species has one
-	if(exotic_bloodtype)
-		C.set_blood_type(exotic_bloodtype)
-	//Otherwise, check if the previous species had an exotic bloodtype and we do not have one and assign a random blood type
-	else if(old_species.exotic_bloodtype)
-		C.set_blood_type(random_blood_type())
+	if(!C.get_bloodtype()?.is_species_universal) // Clown blood is forever.
+		//Assigns exotic blood type if the species has one
+		if(exotic_bloodtype && C.get_bloodtype()?.id != exotic_bloodtype)
+			C.set_blood_type(get_blood_type(exotic_bloodtype))
+		//Otherwise, check if the previous species had an exotic bloodtype and we do not have one and assign a random blood type
+		else if(old_species.exotic_bloodtype && isnull(exotic_bloodtype))
+			C.set_blood_type(random_human_blood_type())
 
 	regenerate_organs(C, old_species, replace_current = FALSE, visual_only = C.visual_only_organs)
 	// Update locked slots AFTER all organ and body stuff is handled
@@ -524,57 +521,6 @@ GLOBAL_LIST_EMPTY(features_by_species)
 	SEND_SIGNAL(C, COMSIG_SPECIES_LOSS, src)
 
 	C.living_flags &= ~STOP_OVERLAY_UPDATE_BODY_PARTS
-
-/*
- * Handles lipstick, having no eyes, eye color, undergarnments like underwear, undershirts, and socks, and body layers.
- * Arguments:
- * * species_human - Human, whoever we're handling the body for
- */
-/datum/species/proc/handle_body(mob/living/carbon/human/species_human)
-	species_human.remove_overlay(BODY_LAYER)
-
-	var/list/standing = list()
-
-	if(!HAS_TRAIT(species_human, TRAIT_HUSK))
-		var/obj/item/bodypart/head/noggin = species_human.get_bodypart(BODY_ZONE_HEAD)
-		if(noggin?.head_flags & HEAD_EYESPRITES)
-			// eyes (missing eye sprites get handled by the head itself, but sadly we have to do this stupid shit here, for now)
-			var/obj/item/organ/eyes/eye_organ = species_human.get_organ_slot(ORGAN_SLOT_EYES)
-			if(eye_organ)
-				eye_organ.refresh(call_update = FALSE)
-				for(var/eye_overlay in eye_organ.generate_body_overlay(species_human))
-					standing += eye_overlay
-
-	//Underwear, Undershirts & Socks
-	if(!HAS_TRAIT(species_human, TRAIT_NO_UNDERWEAR) && !HAS_TRAIT(species_human, TRAIT_HUSK))
-		var/body_type = MALE
-		if(sexes)
-			var/obj/item/bodypart/chest/our_chest = species_human.get_bodypart(BODY_ZONE_CHEST)
-			if(our_chest?.is_dimorphic)
-				body_type = species_human.physique
-
-		if(species_human.underwear)
-			var/datum/sprite_accessory/clothing/underwear/undie_accessory = GLOB.underwear_list[species_human.underwear]
-			var/mutable_appearance/underwear_overlay = undie_accessory?.make_appearance(species_human.underwear_color, body_type, species_human.bodyshape)
-			if(underwear_overlay)
-				standing += underwear_overlay
-
-		if(species_human.undershirt)
-			var/datum/sprite_accessory/clothing/undershirt/shirt_accessory = GLOB.undershirt_list[species_human.undershirt]
-			var/mutable_appearance/shirt_overlay = shirt_accessory?.make_appearance(null, body_type, species_human.bodyshape)
-			if(shirt_overlay)
-				standing += shirt_overlay
-
-		if(species_human.socks && species_human.num_legs >= 2 && !(species_human.bodyshape & BODYSHAPE_DIGITIGRADE) && !(HAS_TRAIT(species_human, TRAIT_NO_SOCKS)))
-			var/datum/sprite_accessory/clothing/socks/sock_accessory = GLOB.socks_list[species_human.socks]
-			var/mutable_appearance/socks_overlay = sock_accessory?.make_appearance(null, body_type, species_human.bodyshape)
-			if(socks_overlay)
-				standing += socks_overlay
-
-	if(standing.len)
-		species_human.overlays_standing[BODY_LAYER] = standing
-
-	species_human.apply_overlay(BODY_LAYER)
 
 ///Proc that will randomise the underwear (i.e. top, pants and socks) of a species' associated mob,
 /// but will not update the body right away.
@@ -804,10 +750,6 @@ GLOBAL_LIST_EMPTY(features_by_species)
  **/
 /datum/species/proc/handle_chemical(datum/reagent/chem, mob/living/carbon/human/affected, delta_time, times_fired)
 	SHOULD_CALL_PARENT(TRUE)
-	if(chem.type == exotic_blood)
-		affected.blood_volume = min(affected.blood_volume + round(chem.volume, 0.1), BLOOD_VOLUME_MAXIMUM)
-		affected.reagents.del_reagent(chem.type)
-		return COMSIG_MOB_STOP_REAGENT_CHECK
 	if(process_out_reagents(chem, affected))
 		return COMSIG_MOB_STOP_REAGENT_CHECK
 	if(!chem.overdosed && chem.overdose_threshold && chem.volume >= chem.overdose_threshold)
@@ -1018,6 +960,9 @@ GLOBAL_LIST_EMPTY(features_by_species)
 		log_combat(user, target, "punched", "punch")
 		. |= ATTACK_CONSUME_STAMINA
 
+	SEND_SIGNAL(target, COMSIG_HUMAN_GOT_PUNCHED, user, damage, attack_type, atk_effect, affecting, armor_block)
+	SEND_SIGNAL(user, COMSIG_HUMAN_PUNCHED, target, damage, attack_type, atk_effect, affecting, armor_block)
+
 	return ATTACK_CONTINUE | .
 
 /datum/species/proc/disarm(mob/living/carbon/user, mob/living/carbon/human/target, datum/martial_art/attacker_style)
@@ -1111,26 +1056,30 @@ GLOBAL_LIST_EMPTY(features_by_species)
 		if(IS_ORGANIC_LIMB(affecting))
 			weapon.add_mob_blood(human)	//Make the weapon bloody, not the person.
 			if(get_dist(user, human) <= 1)	//people with TK won't get smeared with blood
-				user.add_mob_blood(human)
+				if(ishuman(user))
+					var/bloodied_things = ITEM_SLOT_GLOVES
+					var/damage_done = weapon.force
+					if(damage_done >= 20 || (damage_done >= 15 && prob(25)))
+						bloodied_things |= ITEM_SLOT_ICLOTHING|ITEM_SLOT_OCLOTHING
+						if(prob(33) && damage_done >= 10)
+							bloodied_things |= ITEM_SLOT_FEET
+						if(prob(33) && damage_done >= 24) // fireaxe damage, because heeeeere's johnny
+							bloodied_things |= ITEM_SLOT_MASK
+						if(prob(33) && damage_done >= 30) // esword damage
+							bloodied_things |= ITEM_SLOT_HEAD
+					var/mob/living/carbon/human/human_attacker = user
+					human_attacker.add_blood_DNA_to_items(human.get_blood_dna_list(), bloodied_things)
+				else
+					user.add_mob_blood(human)
 			switch(hit_area)
 				if(BODY_ZONE_HEAD)
-					if(human.wear_mask)
-						human.wear_mask.add_mob_blood(human)
-						human.update_worn_mask()
-					if(human.head)
-						human.head.add_mob_blood(human)
-						human.update_worn_head()
-					if(human.glasses && prob(33))
-						human.glasses.add_mob_blood(human)
-						human.update_worn_glasses()
+					var/bloodied_things = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
+					if(prob(33))
+						bloodied_things |= ITEM_SLOT_EYES
+					human.add_blood_DNA_to_items(human.get_blood_dna_list(), bloodied_things)
 
 				if(BODY_ZONE_CHEST)
-					if(human.wear_suit)
-						human.wear_suit.add_mob_blood(human)
-						human.update_worn_oversuit()
-					if(human.w_uniform)
-						human.w_uniform.add_mob_blood(human)
-						human.update_worn_undersuit()
+					human.add_blood_DNA_to_items(human.get_blood_dna_list(), ITEM_SLOT_ICLOTHING|ITEM_SLOT_OCLOTHING)
 
 	human.send_item_attack_message(weapon, user, hit_area, affecting)
 	var/damage_dealt = human.apply_damage(
@@ -1165,7 +1114,7 @@ GLOBAL_LIST_EMPTY(features_by_species)
 
 	if(dismember_limb && affecting.dismember(weapon.damtype))
 		weapon.add_mob_blood(human)
-		playsound(get_turf(human), weapon.get_dismember_sound(), 80, 1)
+		playsound(get_turf(human), weapon.get_dismember_sound(), 80, TRUE)
 
 	if(weapon.damtype == BRUTE && (weapon.force >= max(10, armor_block) && hit_area == BODY_ZONE_HEAD))
 		if(!weapon.get_sharpness() && human.mind && human.stat <= SOFT_CRIT && human != user && (human.health - (weapon.force * weapon.attack_weight)) <= 0) // rev deconversion through blunt trauma.
@@ -1920,6 +1869,7 @@ GLOBAL_LIST_EMPTY(features_by_species)
  */
 /datum/species/proc/create_pref_blood_perks()
 	var/list/to_add = list()
+	var/datum/blood_type/blood_type = exotic_bloodtype ? get_blood_type(exotic_bloodtype) : null
 
 	// TRAIT_NOBLOOD takes priority by default
 	if(TRAIT_NOBLOOD in inherent_traits)
@@ -1931,12 +1881,12 @@ GLOBAL_LIST_EMPTY(features_by_species)
 		))
 
 	// Otherwise, check if their exotic blood is a valid typepath
-	else if(ispath(exotic_blood))
+	else if(blood_type && blood_type.reagent_type != /datum/reagent/blood)
 		to_add += list(list(
 			SPECIES_PERK_TYPE = SPECIES_NEUTRAL_PERK,
 			SPECIES_PERK_ICON = "tint",
-			SPECIES_PERK_NAME = initial(exotic_blood.name),
-			SPECIES_PERK_DESC = "[name] blood is [initial(exotic_blood.name)], which can make receiving medical treatment harder.",
+			SPECIES_PERK_NAME = initial(blood_type.reagent_type.name),
+			SPECIES_PERK_DESC = "[name] blood is [initial(blood_type.reagent_type.name)], which can make receiving medical treatment harder.",
 		))
 
 	// Otherwise otherwise, see if they have an exotic bloodtype set

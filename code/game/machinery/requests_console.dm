@@ -4,7 +4,6 @@
 GLOBAL_LIST_EMPTY(req_console_assistance)
 GLOBAL_LIST_EMPTY(req_console_supplies)
 GLOBAL_LIST_EMPTY(req_console_information)
-GLOBAL_LIST_EMPTY(allConsoles)
 GLOBAL_LIST_EMPTY(req_console_ckey_departments)
 
 
@@ -145,8 +144,6 @@ GLOBAL_LIST_EMPTY(req_console_ckey_departments)
 		else
 			name = "\improper [department] requests console" // and if we have a 'department', our name should reflect that.
 
-	GLOB.allConsoles += src
-
 	if(departmentType) // Do we have department type flags? Old, deletable once all req consoles are cleaned
 		if((departmentType & REQ_DEP_TYPE_ASSISTANCE) && !(department in GLOB.req_console_assistance))
 			assistance_requestable = TRUE
@@ -174,7 +171,6 @@ GLOBAL_LIST_EMPTY(req_console_ckey_departments)
 
 /obj/machinery/requests_console/Destroy()
 	QDEL_NULL(Radio)
-	GLOB.allConsoles -= src
 	return ..()
 
 /obj/machinery/requests_console/ui_interact(mob/user)
@@ -230,7 +226,7 @@ GLOBAL_LIST_EMPTY(req_console_ckey_departments)
 				dat += "<A href='byond://?src=[REF(src)];setScreen=[REQ_SCREEN_MAIN]'><< Back</A><BR>"
 
 			if(REQ_SCREEN_VIEW_MSGS)
-				for (var/obj/machinery/requests_console/Console in GLOB.allConsoles)
+				for (var/obj/machinery/requests_console/Console as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/requests_console))
 					if (Console.department == department)
 						Console.newmessagepriority = REQ_NO_NEW_MESSAGE
 						Console.update_icon()

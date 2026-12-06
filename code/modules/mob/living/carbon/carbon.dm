@@ -36,6 +36,9 @@ CREATION_TEST_IGNORE_SELF(/mob/living/carbon)
 	if(!held_index)
 		held_index = (active_hand_index % held_items.len)+1
 
+	if(!isnum(held_index))
+		CRASH("You passed [held_index] into swap_hand instead of a number. WTF man")
+
 	var/oindex = active_hand_index
 	active_hand_index = held_index
 	if(hud_used)
@@ -72,8 +75,7 @@ CREATION_TEST_IGNORE_SELF(/mob/living/carbon)
 
 	return ..()
 
-/mob/living/carbon/CtrlShiftClick(mob/user)
-	..()
+/mob/living/carbon/click_ctrl_shift(mob/user)
 	if(iscarbon(user))
 		var/mob/living/carbon/carbon_user = user
 		carbon_user.give(src)
@@ -100,14 +102,14 @@ CREATION_TEST_IGNORE_SELF(/mob/living/carbon)
 		var/turf/start = get_turf(src)
 		if(!comp.enabled)
 			new /obj/effect/particle_effect/sparks(start)
-			playsound(start, "sparks", 50, 1)
+			playsound(start, /datum/sound_effect/sparks, 50, TRUE)
 			return
 		if(!target)
 			return
 		// The better the CPU the farther it goes, and the more battery it needs
-		playsound(target, 'sound/effects/phasein.ogg', 25, 1)
-		playsound(start, "sparks", 50, 1)
-		playsound(target, "sparks", 50, 1)
+		playsound(target, 'sound/effects/phasein.ogg', 25, TRUE)
+		playsound(start, /datum/sound_effect/sparks, 50, TRUE)
+		playsound(target, /datum/sound_effect/sparks, 50, TRUE)
 		do_dash(src, start, target, 0, TRUE)
 		comp.use_power((250 * cpu.max_idle_programs))
 	if(iscarbon(hit_atom) && hit_atom != src)
@@ -127,7 +129,7 @@ CREATION_TEST_IGNORE_SELF(/mob/living/carbon)
 				Paralyze(20)
 				visible_message(span_danger("[src] crashes into [victim], knocking them both over!"),\
 					span_userdanger("You violently crash into [victim]!"))
-			playsound(src,'sound/weapons/punch1.ogg',50,1)
+			playsound(src,'sound/weapons/punch/punch1.ogg',50,1)
 
 	. = ..()
 
@@ -230,7 +232,7 @@ CREATION_TEST_IGNORE_SELF(/mob/living/carbon)
 
 /mob/living/carbon/Topic(href, href_list)
 	..()
-	if(href_list["embedded_object"] && usr.canUseTopic(src, BE_CLOSE, NO_DEXTERITY))
+	if(href_list["embedded_object"] && usr.can_perform_action(src, NEED_DEXTERITY))
 		var/obj/item/bodypart/L = locate(href_list["embedded_limb"]) in bodyparts
 		if(!L)
 			return
@@ -508,6 +510,9 @@ CREATION_TEST_IGNORE_SELF(/mob/living/carbon)
 	..()
 	if(dna)
 		dna.real_name = real_name
+	var/obj/item/bodypart/head/my_head = get_bodypart(BODY_ZONE_HEAD)
+	if(my_head)
+		my_head.real_name = real_name
 
 /mob/living/carbon/set_body_position(new_value)
 	. = ..()
@@ -874,8 +879,7 @@ CREATION_TEST_IGNORE_SELF(/mob/living/carbon)
 
 /mob/living/carbon/revive(full_heal_flags = NONE, excess_healing = 0, force_grab_ghost = FALSE)
 	if(excess_healing)
-		if(dna && !HAS_TRAIT(src, TRAIT_NOBLOOD))
-			blood_volume += (excess_healing * 2) //1 excess = 10 blood
+		adjust_blood_volume(excess_healing * 2)
 
 		for(var/obj/item/organ/target_organ as anything in internal_organs)
 			if(!target_organ.damage)

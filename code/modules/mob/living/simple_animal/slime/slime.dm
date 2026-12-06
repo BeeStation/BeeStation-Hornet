@@ -292,12 +292,11 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/slime)
 		return
 	powerlevel = 0 // oh no, the power!
 
-/mob/living/simple_animal/slime/MouseDrop(atom/movable/A as mob|obj)
-	if(isliving(A) && A != src && usr == src)
+/mob/living/simple_animal/slime/mouse_drop_dragged(atom/A, mob/user, src_location, over_location, params)
+	if(isliving(A) && A != src && user == src)
 		var/mob/living/Food = A
 		if(CanFeedon(Food))
 			Feedon(Food)
-	return ..()
 
 /mob/living/simple_animal/slime/doUnEquip(obj/item/W, was_thrown = FALSE, silent = FALSE)
 	return
@@ -349,7 +348,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/slime)
 		if(bucklestrength >= 0)
 			M.visible_message(span_warning("[M] attempts to wrestle \the [name] off!"), \
 				span_danger("You attempt to wrestle \the [name] off!"))
-			playsound(loc, 'sound/weapons/punchmiss.ogg', 25, 1, -1)
+			playsound(loc, 'sound/weapons/punch/punchmiss.ogg', 25, 1, -1)
 			bucklestrength --
 
 		else
@@ -539,10 +538,20 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/slime/random)
 /mob/living/simple_animal/slime/random/Initialize(mapload, new_colour, new_is_adult)
 	. = ..(mapload, pick(slime_colours), prob(50))
 
-/mob/living/simple_animal/slime/apply_damage(damage = 0,damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE, spread_damage = FALSE)
+/mob/living/simple_animal/slime/apply_damage(
+	damage = 0,
+	damagetype = BRUTE,
+	def_zone = null,
+	blocked = FALSE,
+	forced = FALSE,
+	spread_damage = FALSE,
+	sharpness = NONE,
+	attack_direction = null,
+	attacking_item,
+)
 	if(damage && damagetype == BRUTE && !forced && (transformeffects & SLIME_EFFECT_ADAMANTINE))
 		blocked += 50
-	. = ..(damage, damagetype, def_zone, blocked, forced, spread_damage)
+	. = ..()
 
 /mob/living/simple_animal/slime/get_discovery_id()
 	return "[colour] slime"

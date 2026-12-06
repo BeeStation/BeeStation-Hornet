@@ -74,10 +74,14 @@
 #define COLOR_BLUE_GRAY "#75A2BB"
 
 ///Colors for blood greyscale sprites
-#define BLOOD_COLOR_RED "#CC0000"
+#define BLOOD_COLOR_RED "#AA1010"
 #define BLOOD_COLOR_LIZARD "#009696"
 #define BLOOD_COLOR_ETHEREAL "#7fff7f"
 #define BLOOD_COLOR_SYNTHETIC "#dddeff"
+#define BLOOD_COLOR_XENO "#96BB00"
+#define BLOOD_COLOR_OIL "#2C2C2C"
+#define BLOOD_COLOR_BLACK "#1F1A00"
+#define BLOOD_COLOR_DRIED "#370404" // Not to be used normally, only exists for mapper convinience
 
 /// Starlight!
 #define COLOR_STARLIGHT "#8589fa"
@@ -298,6 +302,7 @@ GLOBAL_LIST_INIT(color_list_rainbow, list(
 #define EYE_COLOR_ORGAN_PRIORITY 1
 #define EYE_COLOR_SPECIES_PRIORITY 10
 #define EYE_COLOR_WEED_PRIORITY 20
-#define EYE_COLOR_CULT_PRIORITY 30
+#define EYE_COLOR_HUD_PRIORITY 30
+#define EYE_COLOR_CULT_PRIORITY 40
 
 #define HUSK_COLOR_TONE rgb(96, 88, 80)

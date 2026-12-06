@@ -14,7 +14,7 @@
 	integrity_failure = 0.33
 	armor_type = /datum/armor/machinery_airalarm
 	resistance_flags = FIRE_PROOF
-	clicksound = 'sound/machines/terminal_select.ogg'
+	clicksound = 'sound/machines/terminal/terminal_select.ogg'
 	layer = ABOVE_WINDOW_LAYER
 
 	/// Current alert level of our air alarm.
@@ -85,8 +85,6 @@
 	/// Default mode for the alarm, defaults based on the area setting if null
 	var/default_mode = null
 
-GLOBAL_LIST_EMPTY_TYPED(air_alarms, /obj/machinery/airalarm)
-
 /datum/armor/machinery_airalarm
 	energy = 100
 	fire = 90
@@ -132,7 +130,6 @@ GLOBAL_LIST_EMPTY_TYPED(air_alarms, /obj/machinery/airalarm)
 		/obj/item/circuit_component/air_alarm_vents
 	))
 
-	GLOB.air_alarms += src
 	check_enviroment()
 
 /obj/machinery/airalarm/proc/select_default_mode()
@@ -173,7 +170,6 @@ GLOBAL_LIST_EMPTY_TYPED(air_alarms, /obj/machinery/airalarm)
 		connected_sensor = null
 
 	QDEL_NULL(alarm_manager)
-	GLOB.air_alarms -= src
 	return ..()
 
 /obj/machinery/airalarm/proc/check_enviroment()

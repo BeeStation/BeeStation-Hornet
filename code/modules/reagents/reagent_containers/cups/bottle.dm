@@ -13,6 +13,8 @@
 	isGlass = TRUE
 	throwforce = 10
 	custom_price = 20
+	pickup_sound = 'sound/items/handling/beaker/beaker_pickup.ogg'
+	drop_sound = 'sound/items/handling/beaker/beaker_place.ogg'
 
 /obj/item/reagent_containers/cup/bottle/Initialize(mapload)
 	. = ..()
@@ -27,7 +29,7 @@
 	if(isGlass)
 		var/obj/item/shard/shard = new(loc)
 		hit_atom.Bumped(shard)
-		playsound(loc, "shatter", 100, TRUE)
+		playsound(loc, /datum/sound_effect/shatter, 100, TRUE)
 		qdel(src)
 	else
 		hit_atom.Bumped(src)

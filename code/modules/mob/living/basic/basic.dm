@@ -2,7 +2,7 @@
 /mob/living/basic
 	abstract_type = /mob/living/basic
 	name = "basic mob"
-	icon = 'icons/mob/animal.dmi'
+	icon = 'icons/mob/simple/animal.dmi'
 	health = 20
 	maxHealth = 20
 	gender = PLURAL
@@ -33,7 +33,7 @@
 	/// Override for the visual attack effect shown on 'do_attack_animation()'.
 	var/attack_vis_effect
 	///Played when someone punches the creature.
-	var/attacked_sound = "punch" //This should be an element
+	var/attacked_sound = /datum/sound_effect/punch //This should be an element
 	/// How often can you melee attack?
 	var/melee_attack_cooldown = 2 SECONDS
 

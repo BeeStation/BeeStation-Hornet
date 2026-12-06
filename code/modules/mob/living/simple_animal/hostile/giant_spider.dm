@@ -79,7 +79,7 @@
 
 /mob/living/simple_animal/hostile/poison/giant_spider/update_overlays() //Makes spiders eyes emissive, applies to all.
 	. = ..()
-	var/mutable_appearance/emissive_overlay = emissive_appearance(icon = 'icons/mob/animal.dmi', icon_state = spider_lightmask, layer = layer)
+	var/mutable_appearance/emissive_overlay = emissive_appearance(icon = 'icons/mob/simple/animal.dmi', icon_state = spider_lightmask, layer = layer)
 	. += emissive_overlay
 	ADD_LUM_SOURCE(src, LUM_SOURCE_MANAGED_OVERLAY)
 
@@ -201,8 +201,8 @@
 					if(L.stat != DEAD)
 						L.investigate_log("has been killed by being wrapped in a cocoon.", INVESTIGATE_DEATHS)
 						L.death() //If it's not already dead, we want it dead regardless of nourishment
-					if(L.blood_volume >= BLOOD_VOLUME_BAD && !isipc(L)) //IPCs and drained mobs are not nourishing.
-						L.blood_volume = 0 //Remove all fluids from this mob so they are no longer nourishing.
+					if(L.get_blood_volume() >= BLOOD_VOLUME_BAD && !isipc(L)) //IPCs and drained mobs are not nourishing.
+						L.set_blood_volume(0) //Remove all fluids from this mob so they are no longer nourishing.
 						health = maxHealth //heal up from feeding.
 						if(istype(L,/mob/living/carbon/human))
 							enriched_fed++ //it is a humanoid, and is very nourishing

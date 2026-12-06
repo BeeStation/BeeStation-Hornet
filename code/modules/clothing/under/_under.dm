@@ -8,9 +8,11 @@
 	armor_type = /datum/armor/clothing_under
 	supports_variations_flags = CLOTHING_DIGITIGRADE_MASK
 	bodyshapes_with_variations = BODYSHAPE_DIGITIGRADE
-	drop_sound = 'sound/items/handling/cloth_drop.ogg'
-	pickup_sound =  'sound/items/handling/cloth_pickup.ogg'
+	equip_sound = 'sound/items/equip/jumpsuit_equip.ogg'
+	drop_sound = 'sound/items/handling/cloth/cloth_drop.ogg'
+	pickup_sound =  'sound/items/handling/cloth/cloth_pickup.ogg'
 	dying_key = DYE_REGISTRY_UNDER
+	interaction_flags_click = ALLOW_RESTING
 
 	/// Has this undersuit been freshly laundered and, as such, imparts a mood bonus for wearing
 	var/freshly_laundered = FALSE
@@ -57,10 +59,9 @@
 
 	if(damaged_clothes)
 		. += mutable_appearance('icons/effects/item_damage.dmi', "damageduniform", item_layer +  0.0002)
-	if(GET_ATOM_BLOOD_DNA_LENGTH(src))
-		var/mutable_appearance/bloody_uniform = mutable_appearance('icons/effects/blood.dmi', "uniformblood", item_layer + 0.0002)
-		bloody_uniform.color = get_blood_dna_color(GET_ATOM_BLOOD_DNA(src))
-		. += bloody_uniform
+	var/blood_overlay = get_blood_overlay("uniformblood", item_layer + 0.0002)
+	if(blood_overlay)
+		. += blood_overlay
 	if(accessory_overlay_under)
 		accessory_overlay_under.layer = item_layer +  0.0001
 		. += accessory_overlay_under
@@ -120,7 +121,7 @@
 		return
 
 	set_sensor_mode(pick(SENSOR_OFF, SENSOR_OFF, SENSOR_OFF, SENSOR_LIVING, SENSOR_LIVING, SENSOR_VITALS, SENSOR_VITALS, SENSOR_COORDS))
-	playsound(src, 'sound/effects/sparks3.ogg', 75, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE, ignore_walls = FALSE)
+	playsound(src, 'sound/effects/sparks/sparks3.ogg', 75, TRUE, extrarange = SHORT_RANGE_SOUND_EXTRARANGE, ignore_walls = FALSE)
 	visible_message(span_warning("The [src]'s medical sensors flash and change rapidly!"), blind_message = span_warning("The [src] makes an electronic sizzling sound!"), vision_distance = COMBAT_MESSAGE_RANGE)
 
 /obj/item/clothing/under/visual_equipped(mob/user, slot)
@@ -405,13 +406,13 @@
 			return
 	return ..()
 
-/obj/item/clothing/under/AltClick(mob/user)
-	if(!user.canUseTopic(src, BE_CLOSE, NO_DEXTERITY, FALSE, !iscyborg(user)))
-		return
+/obj/item/clothing/under/click_alt(mob/user)
 	if(length(attached_accessories))
 		remove_accessory(user)
+		return CLICK_ACTION_SUCCESS
 	else
 		rolldown()
+		return CLICK_ACTION_SUCCESS
 
 /obj/item/clothing/under/verb/jumpsuit_adjust()
 	set name = "Adjust Jumpsuit Style"

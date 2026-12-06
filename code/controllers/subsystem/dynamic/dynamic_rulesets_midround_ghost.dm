@@ -120,6 +120,8 @@
 		return
 
 	poll = null
+	if(SSdynamic.midround_waiting_ruleset == src)
+		SSdynamic.midround_waiting_ruleset = null
 	source.end_poll()
 
 	// Pick our candidates
@@ -286,8 +288,9 @@
 	return /mob/living/carbon/alien/larva
 
 /datum/dynamic_ruleset/midround/ghost/xenomorph_infestation/generate_ruleset_body(mob/dead/observer/chosen_mob)
-	var/mob/living/carbon/alien/larva/new_xeno = new()
-	new_xeno.move_into_vent(pick_n_take(spawn_locations))
+	var/obj/machinery/atmospherics/components/unary/vent_pump/chosen_vent = pick_n_take(spawn_locations)
+	var/mob/living/carbon/alien/larva/new_xeno = new(chosen_vent)
+	new_xeno.move_into_vent(chosen_vent)
 
 	new_xeno.key = chosen_mob.key
 
@@ -295,17 +298,14 @@
 
 /datum/dynamic_ruleset/midround/ghost/xenomorph_infestation/get_spawn_locations()
 	for(var/obj/machinery/atmospherics/components/unary/vent_pump/vent as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/unary/vent_pump))
-		if(is_station_level(vent.loc.z) && !vent.welded)
-			var/datum/pipenet/vent_parent = vent.parents[1]
+		if(!is_station_level(vent.loc.z) || vent.welded)
+			continue
 
-			// Nothing is connected to the vent
-			if(!vent_parent)
-				continue
-			// Stop xenos from getting stuck in small networks
-			if(length(vent_parent.other_atmos_machines) < 20)
-				continue
-
-			spawn_locations += vent
+		var/datum/pipenet/vent_parent = vent.parents[1]
+		// Stop xenos from getting stuck in small networks
+		if(length(vent_parent?.other_atmos_machines) < 20)
+			continue
+		spawn_locations += vent
 
 //////////////////////////////////////////////
 //                                          //
@@ -505,8 +505,9 @@
 	return /mob/living/simple_animal/hostile/poison/giant_spider/broodmother
 
 /datum/dynamic_ruleset/midround/ghost/spiders/generate_ruleset_body(mob/dead/observer/chosen_mob)
-	var/mob/living/simple_animal/hostile/poison/giant_spider/broodmother/broodmother_body = new()
-	broodmother_body.move_into_vent(pick_n_take(spawn_locations))
+	var/obj/machinery/atmospherics/components/unary/vent_pump/chosen_vent = pick_n_take(spawn_locations)
+	var/mob/living/simple_animal/hostile/poison/giant_spider/broodmother/broodmother_body = new(chosen_vent)
+	broodmother_body.move_into_vent(chosen_vent)
 
 	broodmother_body.fed += 3
 	broodmother_body.lay_eggs.update_buttons()
@@ -526,17 +527,14 @@
 
 /datum/dynamic_ruleset/midround/ghost/spiders/get_spawn_locations()
 	for(var/obj/machinery/atmospherics/components/unary/vent_pump/vent as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/unary/vent_pump))
-		if(is_station_level(vent.loc.z) && !vent.welded)
-			var/datum/pipenet/vent_parent = vent.parents[1]
+		if(!is_station_level(vent.loc.z) || vent.welded)
+			continue
 
-			// Nothing is connected to the vent
-			if(!vent_parent)
-				continue
-			// Stop xenos from getting stuck in small networks
-			if(length(vent_parent.other_atmos_machines) < 20)
-				continue
-
-			spawn_locations += vent
+		var/datum/pipenet/vent_parent = vent.parents[1]
+		// Stop xenos from getting stuck in small networks
+		if(length(vent_parent?.other_atmos_machines) < 20)
+			continue
+		spawn_locations += vent
 
 //////////////////////////////////////////////
 //                                          //

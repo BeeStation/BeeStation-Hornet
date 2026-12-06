@@ -54,7 +54,7 @@
 	. = ..()
 	if(!.)
 		return
-	playsound(loc, "punch", 25, TRUE, -1)
+	playsound(loc, /datum/sound_effect/punch, 25, TRUE, -1)
 	visible_message(
 		span_danger("[user] punches [src]!"), \
 		span_userdanger("You're punched by [user]!"),
@@ -144,11 +144,6 @@
 		if(actuallydamage)
 			apply_damage(damage, damagetype, blocked = getarmor(null, armorcheck))
 		return TRUE
-
-/mob/living/basic/bullet_act(obj/projectile/Proj, def_zone, piercing_hit = FALSE)
-	apply_damage(Proj.damage, Proj.damage_type)
-	Proj.on_hit(src, 0, piercing_hit)
-	return BULLET_ACT_HIT
 
 /mob/living/basic/ex_act(severity, target, origin)
 	. = ..()

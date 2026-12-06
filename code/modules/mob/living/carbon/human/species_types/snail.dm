@@ -14,7 +14,7 @@
 
 	mutanteyes = /obj/item/organ/eyes/snail
 	mutanttongue = /obj/item/organ/tongue/snail
-	exotic_blood = /datum/reagent/lube
+	exotic_bloodtype = BLOOD_TYPE_SNAIL
 
 	bodypart_overrides = list(
 		BODY_ZONE_HEAD = /obj/item/bodypart/head/snail,
@@ -63,7 +63,9 @@
 	armor_type = /datum/armor/backpack_snail
 	max_integrity = 200
 	resistance_flags = FIRE_PROOF | ACID_PROOF
-
+	drop_sound = null
+	pickup_sound = null
+	equip_sound = null
 
 /datum/armor/backpack_snail
 	melee = 20
