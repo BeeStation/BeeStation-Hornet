@@ -25983,10 +25983,6 @@
 /obj/item/firing_pin/off_station,
 /obj/item/paper/pamphlet/ruin/spacehotel,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/structure/weapon_rack/leverrifle_exploration{
-	pixel_y = 1;
-	pixel_x = -32
-	},
 /turf/open/floor/iron/ridged/steel,
 /area/station/cargo/exploration_prep)
 "jhD" = (
@@ -40295,6 +40291,9 @@
 /area/station/cargo/office)
 "oLd" = (
 /obj/machinery/vending/coffee,
+/obj/structure/weapon_rack/premade/leverrifle_exploration{
+	pixel_x = -32
+	},
 /turf/open/floor/carpet/red,
 /area/station/cargo/exploration_prep)
 "oLe" = (
@@ -63021,7 +63020,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 2
 	},
-/obj/structure/weapon_rack/double{
+/obj/structure/weapon_rack/premade/shotgun/double{
 	pixel_y = 32
 	},
 /turf/open/floor/iron/dark,
@@ -63215,7 +63214,7 @@
 /obj/effect/turf_decal/tile/red/fourcorners,
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/structure/weapon_rack/combat{
+/obj/structure/weapon_rack/premade/shotgun/combat{
 	pixel_y = 32
 	},
 /turf/open/floor/iron/dark/textured_large,
