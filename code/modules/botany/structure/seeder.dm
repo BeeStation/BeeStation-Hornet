@@ -74,6 +74,7 @@
 		playsound(src, 'sound/machines/juicer.ogg', 30)
 		to_chat(user, span_notice("[new_seed_amount] seeds created!"))
 		shake()
+		return COMPONENT_CANCEL_ATTACK_CHAIN
 //Store seeds
 	if(istype(C, /obj/item/plant_seeds))
 		store_seed(C)
