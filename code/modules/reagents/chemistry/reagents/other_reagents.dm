@@ -50,6 +50,13 @@
 	required_drink_type = /datum/reagent/liquidgibs
 	icon_state = "shotglassred"
 
+/datum/reagent/bone_dust
+	name = "Bone Dust"
+	color = "#dbcdcb"
+	description = "Ground up bones, gross!"
+	reagent_state = SOLID
+	taste_description = "the most disgusting grain in existence"
+
 /datum/reagent/vaccine
 	//data must contain virus type
 	name = "Vaccine"

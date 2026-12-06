@@ -381,10 +381,14 @@
 	required_bodytype = ~BODYTYPE_ROBOTIC
 	operation_flags = OPERATION_NO_PATIENT_REQUIRED
 	implements = list(
+		/obj/item/stack/medical/bone_gel = 1,
+		/obj/item/stack/sticky_tape/surgical = 1,
 		/obj/item/stack/sticky_tape/super = 2,
 		/obj/item/stack/sticky_tape = 3.33,
 	)
 	preop_sound = list(
+		/obj/item/stack/medical/bone_gel = 'sound/misc/soggy.ogg',
+		/obj/item/stack/sticky_tape/surgical = 'sound/items/duct_tape/duct_tape_rip.ogg',
 		/obj/item/stack/sticky_tape/super = 'sound/items/duct_tape/duct_tape_rip.ogg',
 		/obj/item/stack/sticky_tape = 'sound/items/duct_tape/duct_tape_rip.ogg',
 	)
@@ -393,7 +397,7 @@
 	any_surgery_states_required = ALL_SURGERY_BONE_STATES
 
 /datum/surgery_operation/limb/fix_bones/get_default_radial_image()
-	return image(/obj/item/stack/sticky_tape)
+	return image(/obj/item/stack/medical/bone_gel)
 
 /datum/surgery_operation/limb/fix_bones/all_required_strings()
 	return ..() + list("the limb must have bones")
