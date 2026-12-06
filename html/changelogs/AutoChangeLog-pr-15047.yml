@@ -1,6 +1,0 @@
-author: mrmanlikesbt
-delete-after: true
-changes:
-  - qol: Added screentips to the cloning pod
-  - sound: Added the cryopod fishtank sound effects to the cloning pod
-  - code_imp: Cleaned up the cloning pod code a bit
