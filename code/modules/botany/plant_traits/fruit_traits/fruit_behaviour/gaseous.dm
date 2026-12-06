@@ -7,6 +7,8 @@
 	scales = "Smoke cloud area scales with trait power"
 	///How much smoke do we make, size
 	var/smoke_amount = 1.4
+	/// Smoke latch
+	var/latch = FALSE
 
 /datum/plant_trait/fruit/gaseous/setup_fruit_parent()
 	. = ..()
@@ -16,6 +18,8 @@
 /datum/plant_trait/fruit/gaseous/catch_activate(datum/source)
 	. = ..()
 	if(QDELING(src))
+		return
+	if(latch)
 		return
 	var/smoke_delta = smoke_amount*trait_power
 // Smoke
@@ -30,6 +34,7 @@
 	S.set_up(cloud_reagents, round(smoke_delta), T, 0)
 	S.start()
 	qdel(cloud_reagents)
+	latch = TRUE
 // Logging
 	log_admin_private("[fruit_parent.fingerprintslast] has caused a plant to create smoke containing [fruit_parent.reagents.log_list()] at [AREACOORD(T)]")
 	message_admins("[fruit_parent.fingerprintslast] has caused a plant to create smoke containing [fruit_parent.reagents.log_list()] at [ADMIN_VERBOSEJMP(T)]")

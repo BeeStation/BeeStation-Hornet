@@ -177,6 +177,11 @@
 		examine_text += span_warning("A horde of weeds cover [parent]!")
 	else if(weed_level > 50)
 		examine_text += span_warning("[parent] is overrun with weeds!")
+	// Who lives here
+	if(length(plants))
+		examine_text += span_notice("[parent] contains:")
+	for(var/datum/component/plant/plant as anything in plants)
+		examine_text += plant.parent
 
 /datum/component/planter/proc/catch_entered(datum/source, atom/movable/entering)
 	SIGNAL_HANDLER

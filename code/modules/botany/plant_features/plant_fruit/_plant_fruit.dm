@@ -227,6 +227,7 @@
 		fruits -= fruit
 		temp_fruits += fruit
 		fruit.forceMove(T)
+	to_chat(user, span_notice("You harvest [parent.parent]."))
 	SEND_SIGNAL(parent, COMSIG_PLANT_ACTION_HARVEST, user, temp_fruits, FALSE)
 	return TRUE
 

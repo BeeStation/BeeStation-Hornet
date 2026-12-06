@@ -62,10 +62,12 @@
 	var/mob/living/victim = entering
 	if(!isliving(victim) || !victim.reagents || !victim.can_inject(null, 0))
 		return
-//Counters
-	//Gloves will allow us to push past unharmed
 	var/mob/living/carbon/C = victim
-	if(istype(C) && C.gloves && HAS_TRAIT(C, TRAIT_PIERCEIMMUNE))
+//Counters
+	if(istype(C) && HAS_TRAIT(C, TRAIT_PIERCEIMMUNE))
+		return
+	//Gloves will allow us to push past unharmed
+	if(istype(C) && C.gloves?.clothing_flags & THICKMATERIAL)
 		return
 //FX
 	playsound(plant_item, 'sound/effects/prick.ogg', 60, TRUE)
