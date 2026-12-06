@@ -113,7 +113,7 @@
 		to_chat(user, span_notice("You telekinetically remove \the [W] from \the [src]."))
 
 /obj/structure/weapon_rack/wrench_act(mob/living/user, obj/item/I)
-	if(!user.canUseTopic(src, BE_CLOSE, FALSE, NO_TK))
+	if(!user.Adjacent(src))
 		return FALSE
 	I.play_tool_sound(src)
 	to_chat(user, span_notice("You detach \the [src] from the wall."))
