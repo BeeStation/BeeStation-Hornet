@@ -1963,10 +1963,7 @@
 	dir = 4
 	},
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/highcap/fifteen_k{
-	pixel_y = -25;
-	name = "Atmospherics"
-	},
+/obj/machinery/power/apc/auto_name/directional/south,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 1
 	},
@@ -24069,10 +24066,7 @@
 	dir = 1
 	},
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/highcap/ten_k{
-	pixel_x = 24;
-	name = "Vault"
-	},
+/obj/machinery/power/apc/auto_name/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/ai_monitored/command/nuke_storage)
 "oVK" = (
@@ -31640,8 +31634,9 @@
 "twB" = (
 /obj/structure/tank_dispenser,
 /obj/effect/turf_decal/stripes/box,
-/obj/machinery/power/apc/auto_name/directional/north{
-	areastring = "/area/station/science/mixing/chamber"
+/obj/machinery/power/apc/directional/north{
+	areastring = "/area/station/science/mixing/chamber";
+	name = "Toxins Chamber APC"
 	},
 /obj/structure/cable/yellow,
 /turf/open/floor/iron,

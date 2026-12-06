@@ -321,8 +321,16 @@
 ## apc stuff
 
 /obj/machinery/power/apc/@SUBTYPES{start_charge=0} : /obj/machinery/power/apc/@SUBTYPES{@OLD;start_charge=@SKIP} , /obj/effect/mapping_helpers/apc/no_charge
+
+/obj/machinery/power/apc/@SUBTYPES{locked=0} : /obj/machinery/power/apc/@SUBTYPES{@OLD;locked=@SKIP} , /obj/effect/mapping_helpers/apc/unlocked
 /obj/machinery/power/apc/unlocked : /obj/machinery/power/apc{@OLD} , /obj/effect/mapping_helpers/apc/unlocked
+
 /obj/machinery/power/apc/syndicate/@SUBTYPES : /obj/machinery/power/apc/@SUBTYPES{@OLD} , /obj/effect/mapping_helpers/apc/syndicate_access
+
+# all of the highcap subtypes had a power cell with less capacity than the default
+/obj/machinery/power/apc/highcap/@SUBTYPES : /obj/machinery/power/apc{@OLD}
+
+/obj/machinery/power/apc/@SUBTYPES{aidisabled=1} : /obj/machinery/power/apc/@SUBTYPES{@OLD;aidisabled=@SKIP} , /obj/effect/mapping_helpers/apc/cut_ai_wire
 
 /obj/machinery/power/apc{dir=1} : /obj/machinery/power/apc/directional/north{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}
 /obj/machinery/power/apc{dir=2} : /obj/machinery/power/apc/directional/south{@OLD;dir=@SKIP;pixel_x=@SKIP;pixel_y=@SKIP}

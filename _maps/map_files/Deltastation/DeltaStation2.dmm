@@ -37424,8 +37424,9 @@
 	name = "science camera"
 	},
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/auto_name/directional/east{
-	areastring = "/area/station/science/mixing/chamber"
+/obj/machinery/power/apc/directional/east{
+	areastring = "/area/station/science/mixing/chamber";
+	name = "Toxins Chamber APC"
 	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,

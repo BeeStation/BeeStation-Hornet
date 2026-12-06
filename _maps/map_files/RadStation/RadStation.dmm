@@ -6205,8 +6205,9 @@
 /obj/machinery/atmospherics/components/binary/valve{
 	dir = 4
 	},
-/obj/machinery/power/apc/auto_name/directional/north{
-	areastring = "/area/station/science/mixing/chamber"
+/obj/machinery/power/apc/directional/north{
+	areastring = "/area/station/science/mixing/chamber";
+	name = "Toxins Chamber APC"
 	},
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/dark/side{
@@ -42950,11 +42951,7 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
-/obj/machinery/power/apc/highcap/fifteen_k{
-	dir = 1;
-	name = "Atmospherics APC";
-	pixel_y = 24
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
 /obj/machinery/light_switch{
 	pixel_x = -11;
 	pixel_y = 22
@@ -54626,11 +54623,7 @@
 /obj/effect/turf_decal/tile/blue/opposingcorners{
 	dir = 1
 	},
-/obj/machinery/power/apc/highcap/fifteen_k{
-	dir = 1;
-	name = "Atmospherics APC";
-	pixel_y = 24
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
 /obj/structure/cable/yellow,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/aft)
@@ -61750,11 +61743,7 @@
 /area/station/hallway/primary/central)
 "xMd" = (
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/highcap/fifteen_k{
-	dir = 4;
-	name = "Engine room APC";
-	pixel_x = 24
-	},
+/obj/machinery/power/apc/auto_name/directional/east,
 /turf/open/floor/iron,
 /area/station/engineering/main)
 "xMe" = (

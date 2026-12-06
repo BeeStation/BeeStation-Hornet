@@ -12922,11 +12922,7 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
-/obj/machinery/power/apc/highcap/five_k{
-	dir = 1;
-	name = "Telecomms Server APC";
-	pixel_y = 24
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
 	dir = 4
 	},
@@ -14123,11 +14119,7 @@
 /obj/effect/turf_decal/bot{
 	dir = 1
 	},
-/obj/machinery/power/apc/highcap/fifteen_k{
-	dir = 1;
-	name = "Engineering APC";
-	pixel_y = 24
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
 /obj/structure/cable/yellow,
 /obj/item/stock_parts/cell/high/plus,
 /obj/item/inducer/eng,
@@ -27921,9 +27913,7 @@
 "lPs" = (
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/simple/green/visible/layer1,
-/obj/machinery/power/apc/highcap/fifteen_k{
-	pixel_x = -26
-	},
+/obj/machinery/power/apc/directional/south,
 /turf/open/floor/iron/dark/side{
 	dir = 8
 	},
@@ -40387,10 +40377,7 @@
 /obj/effect/turf_decal/siding/dark_blue{
 	dir = 8
 	},
-/obj/machinery/power/apc/highcap/five_k{
-	name = "Upload APC";
-	pixel_y = -24
-	},
+/obj/machinery/power/apc/auto_name/directional/south,
 /obj/machinery/camera/motion/directional/south{
 	c_tag = "AI Upload Chamber - Starboard"
 	},
@@ -41568,10 +41555,7 @@
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/highcap/ten_k{
-	pixel_y = -32;
-	auto_name = 1
-	},
+/obj/machinery/power/apc/auto_name/directional/south,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/dark,
 /area/station/security/prison)
@@ -53529,11 +53513,7 @@
 /area/station/hallway/primary/central)
 "wCh" = (
 /obj/structure/closet/secure_closet/engineering_chief,
-/obj/machinery/power/apc/highcap/five_k{
-	dir = 4;
-	name = "CE Office APC";
-	pixel_x = 24
-	},
+/obj/machinery/power/apc/auto_name/directional/east,
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
@@ -54277,8 +54257,9 @@
 	},
 /area/station/engineering/atmos)
 "wSq" = (
-/obj/machinery/power/apc/auto_name/directional/west{
-	areastring = "/area/station/science/mixing/chamber"
+/obj/machinery/power/apc/directional/west{
+	areastring = "/area/station/science/mixing/chamber";
+	name = "Toxins Chamber APC"
 	},
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
@@ -57584,10 +57565,7 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/trimline/dark_blue/filled/line,
-/obj/machinery/power/apc/highcap/five_k{
-	name = "Bridge APC";
-	pixel_y = -24
-	},
+/obj/machinery/power/apc/auto_name/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/command/bridge)
 "yij" = (

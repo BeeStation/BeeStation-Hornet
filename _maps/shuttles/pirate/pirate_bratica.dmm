@@ -1409,11 +1409,10 @@
 	},
 /obj/effect/turf_decal/tile/red/anticorner/contrasted,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/auto_name/directional/south{
-	auto_name = 0;
-	name = "Pirate Corvette APC";
-	aidisabled = 1
+/obj/machinery/power/apc/directional/south{
+	name = "Pirate Corvette APC"
 	},
+/obj/effect/mapping_helpers/apc/cut_ai_wire,
 /obj/machinery/light/directional/south,
 /obj/item/trash/canned,
 /turf/open/floor/iron/dark/textured_large,

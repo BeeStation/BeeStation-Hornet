@@ -158,12 +158,8 @@
 /turf/open/floor/plating,
 /area/shuttle/mining/large)
 "aE" = (
-/obj/machinery/power/apc/highcap{
-	dir = 4;
-	locked = 0;
-	name = "Mining Shuttle APC";
-	pixel_x = 24
-	},
+/obj/machinery/power/apc/auto_name/directional/east,
+/obj/effect/mapping_helpers/apc/unlocked,
 /obj/effect/turf_decal/stripes/white/line{
 	dir = 1
 	},

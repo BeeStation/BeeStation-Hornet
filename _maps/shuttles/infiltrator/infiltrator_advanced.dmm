@@ -171,9 +171,8 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/power/apc/auto_name/directional/south{
-	aidisabled = 1
-	},
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/effect/mapping_helpers/apc/cut_ai_wire,
 /obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/mineral/plastitanium/red,
@@ -279,9 +278,8 @@
 	name = "tactical chair"
 	},
 /obj/effect/turf_decal/bot,
-/obj/machinery/power/apc/auto_name/directional/east{
-	aidisabled = 1
-	},
+/obj/machinery/power/apc/auto_name/directional/east,
+/obj/effect/mapping_helpers/apc/cut_ai_wire,
 /obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/mineral/plastitanium,
@@ -718,9 +716,8 @@
 /obj/effect/turf_decal/box,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/auto_name/directional/north{
-	aidisabled = 1
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/effect/mapping_helpers/apc/cut_ai_wire,
 /obj/effect/mapping_helpers/apc/syndicate_access,
 /turf/open/floor/pod/dark,
 /area/shuttle/syndicate/eva)
@@ -1381,9 +1378,8 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/delivery,
-/obj/machinery/power/apc/auto_name/directional/west{
-	aidisabled = 1
-	},
+/obj/machinery/power/apc/auto_name/directional/west,
+/obj/effect/mapping_helpers/apc/cut_ai_wire,
 /obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /obj/effect/decal/cleanable/dirt,
@@ -1442,9 +1438,8 @@
 /obj/item/flashlight/seclite,
 /obj/item/flashlight/seclite,
 /obj/item/extinguisher/mini,
-/obj/machinery/power/apc/auto_name/directional/east{
-	aidisabled = 1
-	},
+/obj/machinery/power/apc/auto_name/directional/east,
+/obj/effect/mapping_helpers/apc/cut_ai_wire,
 /obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/pod/dark,
@@ -2020,9 +2015,8 @@
 	pixel_x = -6;
 	pixel_y = -2
 	},
-/obj/machinery/power/apc/auto_name/directional/north{
-	aidisabled = 1
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/effect/mapping_helpers/apc/cut_ai_wire,
 /obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /obj/machinery/airalarm/directional/east,
