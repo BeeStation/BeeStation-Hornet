@@ -73,14 +73,14 @@
 	else
 		if(O?.refined_type)
 			stored_points += O.points * O.amount
-		var/list/stack_mats = O.get_material_composition(BREAKDOWN_FLAGS_ORM)
-		var/mats = stack_mats & mat_container.materials
-		var/amount = O.amount
-		var/logged_amount = amount * ore_multiplier
+		var/list/stack_materials = O.get_material_composition(BREAKDOWN_FLAGS_ORM)
+		var/input_ore_amount = O.amount
+		var/output_sheet_amount = input_ore_amount * ore_multiplier
+		var/list/materials_per_sheet = list()
+		for(var/datum/material/material as anything in stack_materials & mat_container.materials)
+			materials_per_sheet[material] = stack_materials[material] / input_ore_amount
 		mat_container.insert_item(O, ore_multiplier, breakdown_flags=BREAKDOWN_FLAGS_ORM) //insert it
-		for(var/datum/material/material as anything in mats)
-			mats[material] /= amount
-		materials.silo_log(src, "smelted", logged_amount, "sheets", mats, user)
+		materials.silo_log(src, "smelted", output_sheet_amount, "sheets", materials_per_sheet, user)
 		qdel(O)
 
 /obj/machinery/mineral/ore_redemption/proc/can_smelt_alloy(datum/design/D)
