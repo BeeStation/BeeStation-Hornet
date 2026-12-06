@@ -48123,10 +48123,9 @@
 /area/station/engineering/atmos)
 "ptF" = (
 /obj/machinery/light/small/directional/south,
-/obj/machinery/power/apc{
+/obj/machinery/power/apc/directional/south{
 	areastring = "/area/station/maintenance/port/fore";
-	name = "Port Bow Maintenance APC";
-	pixel_y = -24
+	name = "Port Bow Maintenance APC"
 	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{

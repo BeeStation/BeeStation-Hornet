@@ -563,10 +563,8 @@
 "cl" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 4;
+/obj/machinery/power/apc/directional/east{
 	name = "Frigate Engineering APC";
-	pixel_x = 24;
 	req_access = null
 	},
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,
@@ -1074,10 +1072,8 @@
 "dJ" = (
 /obj/machinery/light/small/built/directional/west,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/power/apc{
-	dir = 8;
+/obj/machinery/power/apc/directional/west{
 	name = "Frigate Cargo APC";
-	pixel_x = -24;
 	req_access = null
 	},
 /obj/structure/cable/yellow,
@@ -1118,9 +1114,8 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/turf_decal/bot,
 /obj/structure/cable,
-/obj/machinery/power/apc{
+/obj/machinery/power/apc/directional/south{
 	name = "Frigate Medbay APC";
-	pixel_y = -24;
 	req_access = null
 	},
 /obj/structure/spider/stickyweb,
@@ -1373,10 +1368,8 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/light/small/directional/west,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 8;
+/obj/machinery/power/apc/directional/west{
 	name = "Frigate Bridge APC";
-	pixel_x = -24;
 	req_access = null
 	},
 /obj/effect/turf_decal/tile/blue/half/contrasted{
@@ -1647,10 +1640,8 @@
 "Cw" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 1;
+/obj/machinery/power/apc/directional/north{
 	name = "Frigate Crew Quarters APC";
-	pixel_y = 24;
 	req_access = null
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden{
@@ -1673,10 +1664,8 @@
 /obj/machinery/light/small/built/directional/west,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 8;
+/obj/machinery/power/apc/directional/west{
 	name = "Frigate Bar APC";
-	pixel_x = -24;
 	req_access = null
 	},
 /obj/structure/spider/stickyweb,

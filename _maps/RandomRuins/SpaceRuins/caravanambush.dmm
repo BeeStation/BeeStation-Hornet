@@ -114,13 +114,11 @@
 "aQ" = (
 /obj/effect/turf_decal/bot_white/right,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 8;
+/obj/machinery/power/apc/directional/west{
 	name = "Tiny Freighter APC";
-	pixel_x = -25;
-	req_access = null;
-	start_charge = 0
+	req_access = null
 	},
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/machinery/button/door{
 	id = "caravantrade3_cargo_port";
 	name = "Cargo Blast Door Control";
@@ -1146,13 +1144,11 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 8;
+/obj/machinery/power/apc/directional/west{
 	name = "Tiny Freighter APC";
-	pixel_x = -25;
-	req_access = null;
-	start_charge = 0
+	req_access = null
 	},
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/machinery/button/door{
 	id = "caravantrade2_cargo_port";
 	name = "Cargo Blast Door Control";

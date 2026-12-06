@@ -73,9 +73,8 @@
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/turretedoutpost)
 "ar" = (
-/obj/machinery/power/apc{
-	name = "Worn-out APC";
-	pixel_y = -24
+/obj/machinery/power/apc/directional/south{
+	name = "Worn-out APC"
 	},
 /obj/structure/cable,
 /turf/open/floor/iron,

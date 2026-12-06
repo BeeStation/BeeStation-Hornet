@@ -1583,10 +1583,10 @@
 /turf/open/floor/iron,
 /area/ruin/syndicate_lava_base/engineering)
 "ph" = (
-/obj/machinery/power/apc/syndicate{
-	name = "Experimentation Lab APC";
-	pixel_y = -23
+/obj/machinery/power/apc/directional/south{
+	name = "Experimentation Lab APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -1659,11 +1659,10 @@
 /turf/open/floor/iron,
 /area/ruin/syndicate_lava_base/engineering)
 "pT" = (
-/obj/machinery/power/apc/syndicate{
-	dir = 8;
-	name = "Chemistry APC";
-	pixel_x = -25
+/obj/machinery/power/apc/directional/west{
+	name = "Chemistry APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -1755,10 +1754,10 @@
 /obj/structure/table/wood,
 /obj/machinery/light/small/directional/south,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/syndicate{
-	name = "Bar APC";
-	pixel_y = -23
+/obj/machinery/power/apc/directional/south{
+	name = "Bar APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/machinery/reagentgrinder{
 	pixel_y = 4;
 	pixel_x = -6
@@ -1984,9 +1983,10 @@
 /obj/machinery/light/small/directional/east,
 /obj/effect/turf_decal/tile/purple/half/contrasted,
 /obj/effect/turf_decal/bot,
-/obj/machinery/power/apc/syndicate/directional/east{
+/obj/machinery/power/apc/directional/east{
 	name = "Science Lab APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron,
 /area/ruin/syndicate_lava_base/science)
@@ -2449,11 +2449,10 @@
 /area/ruin/syndicate_lava_base/cargo)
 "zK" = (
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/syndicate{
-	dir = 8;
-	name = "Primary Hallway APC";
-	pixel_x = -25
+/obj/machinery/power/apc/directional/west{
+	name = "Primary Hallway APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 1
 	},
@@ -2665,11 +2664,10 @@
 /area/ruin/syndicate_lava_base/medbay)
 "Bt" = (
 /obj/machinery/light/small/directional/north,
-/obj/machinery/power/apc/syndicate{
-	dir = 1;
-	name = "Engineering APC";
-	pixel_y = 23
+/obj/machinery/power/apc/directional/north{
+	name = "Engineering APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
@@ -2768,11 +2766,10 @@
 "Cr" = (
 /obj/structure/cable/yellow,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/power/apc/syndicate{
-	dir = 1;
-	name = "Arrival Hallway APC";
-	pixel_y = 23
+/obj/machinery/power/apc/directional/north{
+	name = "Arrival Hallway APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 4
 	},
@@ -3274,10 +3271,10 @@
 	dir = 8
 	},
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/syndicate{
-	name = "Telecommunications APC";
-	pixel_y = -23
+/obj/machinery/power/apc/directional/south{
+	name = "Telecommunications APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/telecomms)
@@ -3427,10 +3424,10 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/bar)
 "KN" = (
-/obj/machinery/power/apc/syndicate{
-	name = "Dormitories APC";
-	pixel_y = -23
+/obj/machinery/power/apc/directional/south{
+	name = "Dormitories APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/neutral,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -4007,11 +4004,10 @@
 "QM" = (
 /obj/machinery/light/small/directional/north,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/syndicate{
-	dir = 1;
-	name = "Cargo Bay APC";
-	pixel_y = 23
+/obj/machinery/power/apc/directional/north{
+	name = "Cargo Bay APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/closet/emcloset/anchored,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/tile/brown/half/contrasted{
@@ -4907,11 +4903,10 @@
 /obj/machinery/light/small/directional/south,
 /obj/structure/extinguisher_cabinet/directional/south,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/syndicate{
-	dir = 4;
-	name = "Medbay APC";
-	pixel_x = 24
+/obj/machinery/power/apc/directional/east{
+	name = "Medbay APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/ruin/syndicate_lava_base/medbay)

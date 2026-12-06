@@ -535,10 +535,8 @@
 /area/shuttle/caravan/pirate)
 "Cb" = (
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 8;
+/obj/machinery/power/apc/directional/west{
 	name = "Pirate Cutter APC";
-	pixel_x = -24;
 	req_access = null
 	},
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,

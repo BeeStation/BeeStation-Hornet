@@ -2736,10 +2736,8 @@
 /turf/open/floor/iron/white/textured,
 /area/centcom/ctf)
 "agW" = (
-/obj/machinery/power/apc{
-	dir = 4;
-	name = "Briefing Area APC";
-	pixel_x = 24
+/obj/machinery/power/apc/directional/east{
+	name = "Briefing Area APC"
 	},
 /obj/structure/cable/pink,
 /obj/effect/turf_decal/tile/steelgrid{
@@ -6519,10 +6517,8 @@
 /turf/open/floor/iron/dark/smooth_edge,
 /area/centcom/central_command_areas/ferry)
 "arB" = (
-/obj/machinery/power/apc{
-	dir = 4;
-	name = "Commander's Office APC";
-	pixel_x = 24
+/obj/machinery/power/apc/directional/east{
+	name = "Commander's Office APC"
 	},
 /obj/structure/table/reinforced,
 /obj/item/stack/sheet/iron/fifty,

@@ -39,11 +39,8 @@
 /turf/open/floor/plating/airless,
 /area/station/tcommsat/oldaisat)
 "ak" = (
-/obj/machinery/power/apc{
-	dir = 1;
-	name = "Worn-out APC";
-	pixel_x = 1;
-	pixel_y = 23
+/obj/machinery/power/apc/directional/north{
+	name = "Worn-out APC"
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/airless,

@@ -485,10 +485,8 @@
 /obj/item/wrench,
 /obj/item/crowbar,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 1;
+/obj/machinery/power/apc/directional/north{
 	name = "Hospital Ship Medbay APC";
-	pixel_y = 24;
 	req_access = null
 	},
 /turf/open/floor/iron/white,
@@ -794,9 +792,8 @@
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
 	dir = 4
 	},
-/obj/machinery/power/apc{
+/obj/machinery/power/apc/directional/south{
 	name = "Hospital Ship Engineering APC";
-	pixel_y = -24;
 	req_access = null
 	},
 /obj/structure/cable/yellow,
@@ -1315,10 +1312,8 @@
 /obj/machinery/light/small/built/directional/west,
 /obj/effect/mapping_helpers/airalarm/all_access,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 1;
+/obj/machinery/power/apc/directional/north{
 	name = "Hospital Ship Bridge APC";
-	pixel_y = 24;
 	req_access = null
 	},
 /obj/effect/turf_decal/tile/blue{
@@ -1795,10 +1790,8 @@
 /obj/item/food/tofu,
 /obj/item/food/burrito,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 1;
+/obj/machinery/power/apc/directional/north{
 	name = "Hospital Ship Crew Quarters APC";
-	pixel_y = 24;
 	req_access = null
 	},
 /obj/effect/turf_decal/tile/neutral/half/contrasted,

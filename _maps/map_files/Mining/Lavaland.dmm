@@ -2117,9 +2117,8 @@
 /turf/open/floor/plating/asteroid,
 /area/mine/living_quarters)
 "mM" = (
-/obj/machinery/power/apc/auto_name/directional/west{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/west,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/siding/thinplating/corner{
 	dir = 4
@@ -7656,9 +7655,8 @@
 	pixel_y = 2
 	},
 /obj/item/pipe_dispenser,
-/obj/machinery/power/apc/auto_name/directional/north{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/effect/mapping_helpers/apc/no_charge,
 /turf/open/floor/iron/tech,
 /area/mine/atmosfarmpost)
@@ -7677,9 +7675,8 @@
 /area/mine/atmosposthallway)
 "WI" = (
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/auto_name/directional/north{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/effect/decal/cleanable/cobweb,
 /obj/effect/turf_decal/delivery,
 /obj/structure/closet/crate/solarpanel_small,
@@ -8119,9 +8116,8 @@
 /turf/open/floor/catwalk_floor/iron,
 /area/mine/atmosposthallway)
 "Zj" = (
-/obj/machinery/power/apc/auto_name/directional/west{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/west,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/structure/cable/yellow,
 /obj/machinery/firealarm/directional/south,
 /obj/effect/mapping_helpers/apc/no_charge,

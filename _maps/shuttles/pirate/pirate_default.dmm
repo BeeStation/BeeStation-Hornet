@@ -1291,11 +1291,9 @@
 /turf/closed/wall/mineral/plastitanium,
 /area/shuttle/pirate)
 "Ht" = (
-/obj/machinery/power/apc{
+/obj/machinery/power/apc/directional/north{
 	aidisabled = 1;
-	dir = 1;
-	name = "Pirate Corvette APC";
-	pixel_y = 24
+	name = "Pirate Corvette APC"
 	},
 /obj/structure/reagent_dispensers/watertank,
 /obj/effect/turf_decal/delivery,

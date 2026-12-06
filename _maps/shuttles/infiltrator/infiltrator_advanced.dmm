@@ -171,12 +171,12 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/power/apc/syndicate{
+/obj/machinery/power/apc/directional/south{
 	aidisabled = 1;
 	area = "/area/shuttle/syndicate/bridge";
-	name = "Infiltrator E.V.A APC";
-	pixel_y = -24
+	name = "Infiltrator E.V.A APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate/bridge)
@@ -281,13 +281,12 @@
 	name = "tactical chair"
 	},
 /obj/effect/turf_decal/bot,
-/obj/machinery/power/apc/syndicate{
+/obj/machinery/power/apc/directional/east{
 	aidisabled = 1;
 	area = "/area/shuttle/syndicate/airlock";
-	dir = 4;
-	name = "Infiltrator Airlock APC";
-	pixel_x = 24
+	name = "Infiltrator Airlock APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/syndicate/airlock)
@@ -723,13 +722,12 @@
 /obj/effect/turf_decal/box,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/syndicate{
+/obj/machinery/power/apc/directional/north{
 	aidisabled = 1;
 	area = "/area/shuttle/syndicate/eva";
-	dir = 1;
-	name = "Infiltrator E.V.A APC";
-	pixel_y = 24
+	name = "Infiltrator E.V.A APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /turf/open/floor/pod/dark,
 /area/shuttle/syndicate/eva)
 "bT" = (
@@ -1389,13 +1387,12 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/delivery,
-/obj/machinery/power/apc/syndicate{
+/obj/machinery/power/apc/directional/west{
 	aidisabled = 1;
 	area = "/area/shuttle/syndicate/medical";
-	dir = 8;
-	name = "Infiltrator Medical APC";
-	pixel_x = -24
+	name = "Infiltrator Medical APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/pod/dark,
@@ -1453,13 +1450,12 @@
 /obj/item/flashlight/seclite,
 /obj/item/flashlight/seclite,
 /obj/item/extinguisher/mini,
-/obj/machinery/power/apc/syndicate{
+/obj/machinery/power/apc/directional/east{
 	aidisabled = 1;
 	area = "/area/shuttle/syndicate/armory";
-	dir = 4;
-	name = "Infiltrator Armory APC";
-	pixel_x = 24
+	name = "Infiltrator Armory APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/pod/dark,
 /area/shuttle/syndicate/armory)
@@ -2034,13 +2030,12 @@
 	pixel_x = -6;
 	pixel_y = -2
 	},
-/obj/machinery/power/apc/syndicate{
+/obj/machinery/power/apc/directional/north{
 	aidisabled = 1;
 	area = "/area/shuttle/syndicate/hallway";
-	dir = 1;
-	name = "Infiltrator APC";
-	pixel_y = 24
+	name = "Infiltrator APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /obj/machinery/airalarm/directional/east,
 /turf/open/floor/mineral/plastitanium,

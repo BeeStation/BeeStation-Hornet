@@ -819,13 +819,11 @@
 "Qs" = (
 /obj/machinery/light/small/directional/east,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 4;
+/obj/machinery/power/apc/directional/east{
 	name = "Small Freighter APC";
-	pixel_x = 24;
-	req_access = null;
-	start_charge = 0
+	req_access = null
 	},
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,
 /turf/open/floor/plating/airless,

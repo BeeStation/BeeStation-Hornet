@@ -8189,11 +8189,9 @@
 	pixel_y = -25
 	},
 /obj/machinery/meter,
-/obj/machinery/power/apc{
+/obj/machinery/power/apc/directional/east{
 	areastring = "/area/station/science/mixing/chamber";
-	dir = 4;
-	name = "Toxins Chamber APC";
-	pixel_x = 24
+	name = "Toxins Chamber APC"
 	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/trimline/purple/filled/line{

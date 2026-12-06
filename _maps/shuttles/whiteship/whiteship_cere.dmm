@@ -612,7 +612,8 @@
 	dir = 1
 	},
 /obj/structure/cable/pink,
-/obj/machinery/power/apc/syndicate/directional/south,
+/obj/machinery/power/apc/directional/south,
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /turf/open/floor/iron/ridged/steel{
 	color = "#808080"
 	},

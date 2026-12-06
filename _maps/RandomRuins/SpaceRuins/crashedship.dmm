@@ -109,13 +109,12 @@
 /area/awaymission/BMPship/Midship)
 "fz" = (
 /obj/structure/cable,
-/obj/machinery/power/apc/unlocked{
-	dir = 1;
+/obj/machinery/power/apc/directional/north{
 	environ = 0;
 	equipment = 3;
-	pixel_y = 23;
 	req_access = null
 	},
+/obj/effect/mapping_helpers/apc/unlocked,
 /turf/open/floor/plating,
 /area/awaymission/BMPship/Aft)
 "fF" = (
@@ -320,13 +319,12 @@
 /area/awaymission/BMPship/Midship)
 "ln" = (
 /obj/structure/cable,
-/obj/machinery/power/apc/unlocked{
-	dir = 1;
+/obj/machinery/power/apc/directional/north{
 	environ = 0;
 	equipment = 3;
-	pixel_y = 23;
 	req_access = null
 	},
+/obj/effect/mapping_helpers/apc/unlocked,
 /turf/open/floor/carpet,
 /area/awaymission/BMPship/Fore)
 "lA" = (
@@ -561,11 +559,10 @@
 /area/awaymission/BMPship/Fore)
 "sw" = (
 /obj/structure/cable,
-/obj/machinery/power/apc/unlocked{
-	dir = 1;
-	pixel_y = 23;
+/obj/machinery/power/apc/directional/north{
 	req_access = null
 	},
+/obj/effect/mapping_helpers/apc/unlocked,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron,
 /area/awaymission/BMPship/Midship)

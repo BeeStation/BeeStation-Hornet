@@ -59,10 +59,7 @@
 	locked = 0;
 	pixel_y = 23
 	},
-/obj/machinery/power/apc{
-	dir = 8;
-	pixel_x = -24
-	},
+/obj/machinery/power/apc/directional/west,
 /obj/structure/closet/secure_closet/engineering_electrical,
 /obj/structure/cable,
 /turf/open/floor/iron,
@@ -89,10 +86,8 @@
 /turf/open/floor/iron,
 /area/station/engineering/gravity_generator)
 "at" = (
-/obj/machinery/power/apc{
-	dir = 1;
-	name = "Gravity Generator APC";
-	pixel_y = 24
+/obj/machinery/power/apc/directional/north{
+	name = "Gravity Generator APC"
 	},
 /obj/structure/cable,
 /obj/effect/turf_decal/stripes/line{
@@ -277,10 +272,7 @@
 	},
 /area/station/engineering/gravity_generator)
 "bj" = (
-/obj/machinery/power/apc{
-	dir = 8;
-	pixel_x = -24
-	},
+/obj/machinery/power/apc/directional/west,
 /obj/structure/cable,
 /obj/machinery/light/directional/south,
 /obj/structure/table,
@@ -376,10 +368,7 @@
 /turf/closed/wall/r_wall,
 /area/station/hallway/primary/central)
 "bB" = (
-/obj/machinery/power/apc{
-	dir = 8;
-	pixel_x = -24
-	},
+/obj/machinery/power/apc/directional/west,
 /obj/structure/cable,
 /obj/machinery/airalarm/directional/north{
 	locked = 0;
@@ -412,10 +401,7 @@
 	locked = 0;
 	pixel_y = 23
 	},
-/obj/machinery/power/apc{
-	dir = 8;
-	pixel_x = -24
-	},
+/obj/machinery/power/apc/directional/west,
 /obj/structure/cable,
 /obj/structure/closet/secure_closet/captains,
 /turf/open/floor/iron{
@@ -489,10 +475,7 @@
 	locked = 0;
 	pixel_y = 23
 	},
-/obj/machinery/power/apc{
-	dir = 8;
-	pixel_x = -24
-	},
+/obj/machinery/power/apc/directional/west,
 /obj/structure/cable,
 /obj/structure/closet/firecloset,
 /turf/open/floor/iron{
@@ -750,10 +733,7 @@
 	pixel_y = 23
 	},
 /obj/structure/cable,
-/obj/machinery/power/apc{
-	dir = 8;
-	pixel_x = -24
-	},
+/obj/machinery/power/apc/directional/west,
 /obj/effect/turf_decal/stripes/corner,
 /turf/open/floor/iron,
 /area/station/construction)
@@ -780,10 +760,7 @@
 	locked = 0;
 	pixel_y = 23
 	},
-/obj/machinery/power/apc{
-	dir = 8;
-	pixel_x = -24
-	},
+/obj/machinery/power/apc/directional/west,
 /obj/structure/cable,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8

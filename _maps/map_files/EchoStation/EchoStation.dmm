@@ -12710,10 +12710,8 @@
 /turf/open/floor/iron,
 /area/station/commons/dorms)
 "hXN" = (
-/obj/machinery/power/apc{
-	dir = 1;
-	name = "Vacant Office APC";
-	pixel_y = 24
+/obj/machinery/power/apc/directional/north{
+	name = "Vacant Office APC"
 	},
 /obj/effect/mapping_helpers/apc/no_charge,
 /obj/structure/light_construct{
