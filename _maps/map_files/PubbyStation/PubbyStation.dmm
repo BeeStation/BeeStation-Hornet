@@ -25984,7 +25984,7 @@
 /obj/item/paper/pamphlet/ruin/spacehotel,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/structure/weapon_rack/leverrifle_exploration{
-	pixel_y = 0;
+	pixel_y = 1;
 	pixel_x = -32
 	},
 /turf/open/floor/iron/ridged/steel,
@@ -61731,10 +61731,9 @@
 	pixel_y = -4
 	},
 /obj/item/food/cheesynachos{
-	pixel_x = -7;
-	pixel_y = 0
+	pixel_x = -8;
+	pixel_y = -1
 	},
-/obj/effect/mapping_helpers/foodpreserver,
 /turf/open/floor/plating,
 /area/station/maintenance/fore/greater)
 "wUh" = (
