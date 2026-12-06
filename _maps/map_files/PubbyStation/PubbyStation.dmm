@@ -1294,14 +1294,14 @@
 /turf/open/floor/plating,
 /area/station/maintenance/aft/greater)
 "avy" = (
+/obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/structure/cable/yellow,
-/obj/effect/turf_decal/siding/wood{
-	dir = 1
+/obj/structure/disposalpipe/segment{
+	dir = 9
 	},
-/turf/open/floor/wood,
-/area/station/commons/fitness)
+/turf/open/floor/plating,
+/area/station/maintenance/starboard/aft)
 "avI" = (
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/black/half/contrasted{
@@ -40278,6 +40278,15 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/wood,
 /area/station/service/lawoffice)
+"oKK" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/structure/cable/yellow,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/station/commons/fitness)
 "oKL" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 4
@@ -46554,6 +46563,18 @@
 	dir = 2
 	},
 /area/station/security/courtroom)
+"rka" = (
+/obj/structure/cable/yellow,
+/obj/structure/disposalpipe/segment{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/light/small{
+	dir = 1
+	},
+/turf/open/floor/plating,
+/area/station/maintenance/starboard/aft)
 "rkg" = (
 /obj/structure/platform/wood{
 	dir = 1
@@ -107562,7 +107583,7 @@ wCN
 kCs
 kCs
 mBU
-avy
+oKK
 xmO
 rPa
 sjY
@@ -110158,7 +110179,7 @@ wRY
 wRY
 wRY
 wRY
-arZ
+rka
 arZ
 arZ
 tUW
@@ -110415,7 +110436,7 @@ wgE
 uta
 arZ
 arZ
-ebu
+avy
 wRY
 siW
 siW
@@ -110672,7 +110693,7 @@ wRY
 irf
 lXI
 vtr
-iLZ
+ebu
 vyK
 cfK
 cfK
