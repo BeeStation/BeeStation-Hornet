@@ -268,10 +268,8 @@
 	},
 /obj/item/clothing/mask/animal/small/jackal,
 /obj/structure/spider/stickyweb,
-/obj/machinery/newscaster{
-	pixel_y = 30
-	},
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
+/obj/machinery/newscaster/directional/north,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "hm" = (
@@ -334,15 +332,13 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "ED" = (
-/obj/structure/sign/warning/no_smoking{
-	pixel_y = 30
-	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
+/obj/structure/sign/warning/no_smoking/directional/north,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "Kv" = (

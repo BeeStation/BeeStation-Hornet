@@ -26,9 +26,7 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/syndicate_recruitment/directional/south{
-	pixel_x = 4
-	},
+/obj/structure/sign/poster/contraband/syndicate_recruitment/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "w" = (

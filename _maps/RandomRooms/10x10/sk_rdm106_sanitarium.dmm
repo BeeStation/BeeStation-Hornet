@@ -15,9 +15,7 @@
 /area/template_noop)
 "cl" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/poster/contraband/sun_kist{
-	pixel_x = 30
-	},
+/obj/structure/sign/poster/contraband/sun_kist/directional/east,
 /turf/open/floor/iron/white,
 /area/template_noop)
 "ec" = (
@@ -43,12 +41,10 @@
 	pixel_y = -5;
 	specialfunctions = 4
 	},
-/obj/structure/sign/poster/contraband/ambrosia_vulgaris{
-	pixel_y = 30
-	},
 /obj/item/reagent_containers/spray/cleaner{
 	pixel_x = -12
 	},
+/obj/structure/sign/poster/contraband/ambrosia_vulgaris/directional/north,
 /turf/open/floor/carpet/blue,
 /area/template_noop)
 "eX" = (
@@ -65,27 +61,21 @@
 /obj/item/bedsheet,
 /obj/structure/bed,
 /obj/structure/curtain,
-/obj/structure/sign/poster/official/no_erp{
-	pixel_x = 30
-	},
+/obj/structure/sign/poster/official/no_erp/directional/east,
 /turf/open/floor/carpet/cyan,
 /area/template_noop)
 "gO" = (
 /obj/item/chair,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/poster/official/do_not_question{
-	pixel_x = -30
-	},
 /obj/effect/spawner/random/unsorted/sanitarium,
+/obj/structure/sign/poster/official/do_not_question/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "iK" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/poster/official/obey{
-	pixel_x = 30
-	},
 /obj/effect/decal/remains/human,
+/obj/structure/sign/poster/official/obey/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "iY" = (
@@ -93,9 +83,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/blood/tracks,
 /obj/effect/decal/cleanable/blood/gibs/up,
-/obj/structure/sign/warning{
-	pixel_x = -30
-	},
+/obj/structure/sign/warning/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "jc" = (
@@ -104,15 +92,11 @@
 /area/template_noop)
 "jT" = (
 /obj/machinery/light/small/directional/east,
-/obj/structure/sign/poster/official/soft_cap_pop_art{
-	pixel_x = -30
-	},
+/obj/structure/sign/poster/official/soft_cap_pop_art/directional/west,
 /turf/open/floor/iron/white,
 /area/template_noop)
 "jY" = (
-/obj/structure/sign/poster/official/nanomichi_ad{
-	pixel_y = -30
-	},
+/obj/structure/sign/poster/official/nanomichi_ad/directional/south,
 /turf/open/floor/carpet/blue,
 /area/template_noop)
 "lF" = (
@@ -173,10 +157,8 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 1
 	},
-/obj/structure/sign/poster/official/no_erp{
-	pixel_y = -30
-	},
 /obj/effect/decal/cleanable/blood/gibs/old,
+/obj/structure/sign/poster/official/no_erp/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "tz" = (
@@ -195,9 +177,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "yM" = (
-/obj/structure/sign/poster/contraband/clown{
-	pixel_y = -30
-	},
+/obj/structure/sign/poster/contraband/clown/directional/south,
 /turf/open/floor/carpet/blue,
 /area/template_noop)
 "yQ" = (
@@ -212,9 +192,7 @@
 "zX" = (
 /obj/machinery/light/directional/north,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/poster/official/help_others{
-	pixel_y = 30
-	},
+/obj/structure/sign/poster/official/help_others/directional/north,
 /turf/open/floor/iron/white,
 /area/template_noop)
 "Ah" = (
@@ -283,9 +261,7 @@
 /area/template_noop)
 "Gz" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/poster/official/moth1{
-	pixel_y = -30
-	},
+/obj/structure/sign/poster/official/moth1/directional/south,
 /turf/open/floor/carpet/blue,
 /area/template_noop)
 "IY" = (
@@ -301,9 +277,7 @@
 /area/template_noop)
 "Jd" = (
 /obj/structure/reagent_dispensers/water_cooler,
-/obj/structure/sign/poster/official/cleanliness{
-	pixel_y = 30
-	},
+/obj/structure/sign/poster/official/cleanliness/directional/north,
 /turf/open/floor/iron/white,
 /area/template_noop)
 "Jg" = (
@@ -326,9 +300,7 @@
 	pixel_y = 3
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/poster/official/walk{
-	pixel_y = -30
-	},
+/obj/structure/sign/poster/official/walk/directional/south,
 /turf/open/floor/carpet/cyan,
 /area/template_noop)
 "KA" = (
@@ -350,9 +322,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/blood/tracks,
 /obj/effect/decal/cleanable/blood/gibs/down,
-/obj/structure/sign/warning/biohazard{
-	pixel_x = -30
-	},
+/obj/structure/sign/warning/biohazard/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "KL" = (
@@ -377,17 +347,13 @@
 /turf/open/floor/iron/white,
 /area/template_noop)
 "Ls" = (
-/obj/structure/sign/poster/official/ian{
-	pixel_x = -30
-	},
+/obj/structure/sign/poster/official/ian/directional/west,
 /turf/open/floor/iron/white,
 /area/template_noop)
 "Ms" = (
 /obj/machinery/light/directional/west,
 /obj/structure/filingcabinet/chestdrawer,
-/obj/structure/sign/poster/official/work_for_a_future{
-	pixel_y = -30
-	},
+/obj/structure/sign/poster/official/work_for_a_future/directional/south,
 /turf/open/floor/carpet/blue,
 /area/template_noop)
 "Ov" = (
@@ -406,9 +372,7 @@
 /obj/structure/chair/fancy/sofa/old/right{
 	dir = 8
 	},
-/obj/structure/sign/poster/contraband/donut_corp{
-	pixel_x = 30
-	},
+/obj/structure/sign/poster/contraband/donut_corp/directional/east,
 /turf/open/floor/carpet/blue,
 /area/template_noop)
 "RY" = (
@@ -419,9 +383,7 @@
 /turf/open/floor/iron/white,
 /area/template_noop)
 "SI" = (
-/obj/structure/sign/poster/official/do_not_question{
-	pixel_y = -30
-	},
+/obj/structure/sign/poster/official/do_not_question/directional/south,
 /turf/open/floor/iron/white,
 /area/template_noop)
 "VC" = (
@@ -433,9 +395,7 @@
 /obj/machinery/light/small/directional/north,
 /obj/structure/chair/fancy/comfy,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/poster/official/cleanliness{
-	pixel_y = 30
-	},
+/obj/structure/sign/poster/official/cleanliness/directional/north,
 /turf/open/floor/carpet/cyan,
 /area/template_noop)
 "WC" = (

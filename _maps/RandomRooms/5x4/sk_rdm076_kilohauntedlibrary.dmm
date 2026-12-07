@@ -59,9 +59,6 @@
 /area/template_noop)
 "m" = (
 /obj/effect/decal/cleanable/blood/old,
-/obj/structure/sign/plaques/kiddie/library/directional/south{
-	pixel_x = 32
-	},
 /turf/open/floor/wood,
 /area/template_noop)
 "n" = (
@@ -80,6 +77,7 @@
 "r" = (
 /obj/structure/bookcase/random/reference,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
+/obj/structure/sign/plaques/kiddie/library/directional/south,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "s" = (

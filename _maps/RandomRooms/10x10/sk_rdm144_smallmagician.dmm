@@ -206,10 +206,6 @@
 /obj/effect/landmark/start/randommaint/magician,
 /obj/structure/chair/stool/bar,
 /obj/machinery/light/small/directional/north,
-/obj/structure/sign/poster/contraband/syndicate_recruitment{
-	pixel_x = 4;
-	pixel_y = 33
-	},
 /turf/open/floor/carpet,
 /area/template_noop)
 "aY" = (
@@ -235,6 +231,12 @@
 "wu" = (
 /obj/structure/grille/broken,
 /obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/template_noop)
+"Wl" = (
+/obj/structure/grille/broken,
+/obj/effect/mapping_helpers/broken_floor,
+/obj/structure/sign/poster/contraband/syndicate_recruitment/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "Xk" = (
@@ -359,7 +361,7 @@ aP
 (10,1,1) = {"
 aa
 aa
-wu
+Wl
 aa
 aa
 sv

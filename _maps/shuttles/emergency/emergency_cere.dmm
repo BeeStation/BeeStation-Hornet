@@ -181,12 +181,6 @@
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/shuttle/escape)
-"bL" = (
-/obj/structure/sign/nanotrasen/directional/north{
-	pixel_x = -32
-	},
-/turf/open/floor/iron,
-/area/shuttle/escape)
 "bQ" = (
 /obj/machinery/light/directional/west,
 /turf/open/floor/iron,
@@ -221,12 +215,6 @@
 "ca" = (
 /obj/item/kirbyplants{
 	icon_state = "plant-21"
-	},
-/turf/open/floor/iron,
-/area/shuttle/escape)
-"cb" = (
-/obj/structure/sign/departments/medbay/alt/directional/south{
-	pixel_x = 32
 	},
 /turf/open/floor/iron,
 /area/shuttle/escape)
@@ -416,6 +404,13 @@
 	dir = 4
 	},
 /turf/open/floor/iron/white,
+/area/shuttle/escape)
+"gp" = (
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 1
+	},
+/obj/structure/sign/nanotrasen/directional/north,
+/turf/open/floor/iron,
 /area/shuttle/escape)
 "gz" = (
 /obj/structure/closet/crate/freezer,
@@ -860,6 +855,13 @@
 "Iv" = (
 /obj/effect/spawner/random/entertainment/arcade,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/turf/open/floor/iron,
+/area/shuttle/escape)
+"Ix" = (
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 4
+	},
+/obj/structure/sign/departments/medbay/alt/directional/south,
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "Jq" = (
@@ -1581,7 +1583,7 @@ LM
 LM
 Ev
 ad
-Dl
+gp
 bc
 bc
 Zn
@@ -1591,7 +1593,7 @@ Zn
 Zn
 Zn
 Zn
-cb
+bc
 bc
 cg
 bc
@@ -1625,7 +1627,7 @@ Dl
 Dl
 Dl
 Dl
-bL
+bc
 bc
 Mv
 Kw
@@ -1635,7 +1637,7 @@ Kw
 Kw
 Kw
 Kw
-kI
+Ix
 ad
 ab
 sV

@@ -156,14 +156,12 @@
 /area/ruin/powered/seedvault)
 "ja" = (
 /obj/structure/chair/office,
-/obj/structure/sign/warning/vacuum{
-	pixel_x = 33
-	},
 /obj/machinery/button/door{
 	id = "lifebring4";
 	pixel_y = -25;
 	pixel_x = 25
 	},
+/obj/structure/sign/warning/vacuum/directional/east,
 /turf/open/floor/grass,
 /area/ruin/powered/seedvault)
 "ji" = (
@@ -711,9 +709,7 @@
 "Jg" = (
 /obj/machinery/light/broken/directional/west,
 /obj/machinery/chem_master/condimaster,
-/obj/structure/sign/poster/ripped/directional/west{
-	pixel_y = 1
-	},
+/obj/structure/sign/poster/ripped/directional/west,
 /turf/open/floor/grass,
 /area/ruin/powered/seedvault)
 "Jr" = (
@@ -1218,14 +1214,12 @@
 "ZS" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/flora/ausbushes/ppflowers,
-/obj/structure/sign/warning/vacuum{
-	pixel_x = 33
-	},
 /obj/machinery/button/door{
 	id = "lifebring5";
 	pixel_y = 25;
 	pixel_x = 25
 	},
+/obj/structure/sign/warning/vacuum/directional/east,
 /turf/open/floor/grass,
 /area/ruin/powered/seedvault)
 
