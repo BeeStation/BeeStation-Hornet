@@ -27,6 +27,8 @@
 	///needed to send messages to sec radio
 	var/obj/item/radio/sec_radio
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/status_display/door_timer, 32)
+
 /obj/machinery/status_display/door_timer/Initialize(mapload)
 	. = ..()
 

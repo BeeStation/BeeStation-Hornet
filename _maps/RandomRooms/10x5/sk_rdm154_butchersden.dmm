@@ -26,9 +26,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "l" = (
-/obj/machinery/status_display/ai{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/ai/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "o" = (

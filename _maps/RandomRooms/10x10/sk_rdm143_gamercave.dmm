@@ -3,9 +3,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "b" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/rack,
 /obj/item/storage/toolbox/mechanical,
 /turf/open/floor/plating,
@@ -32,15 +30,11 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/cup/soda_cans/space_up,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/iron,
 /area/template_noop)
 "j" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/structure/grille/broken,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -54,9 +48,7 @@
 /area/template_noop)
 "m" = (
 /obj/structure/curtain,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "n" = (
@@ -95,9 +87,7 @@
 	pixel_y = 7
 	},
 /obj/item/reagent_containers/cup/soda_cans/space_up,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "x" = (
@@ -118,9 +108,7 @@
 "B" = (
 /obj/structure/table,
 /obj/effect/spawner/random/maintenance/two,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/iron,
 /area/template_noop)
 "C" = (
@@ -143,9 +131,7 @@
 /area/template_noop)
 "G" = (
 /obj/structure/reagent_dispensers/watertank,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "I" = (
@@ -170,7 +156,7 @@
 /turf/open/floor/carpet,
 /area/template_noop)
 "P" = (
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "Q" = (
@@ -185,9 +171,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "R" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "S" = (
@@ -206,9 +190,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "V" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/closet,
 /obj/effect/spawner/random/maintenance/eight,
 /turf/open/floor/plating,

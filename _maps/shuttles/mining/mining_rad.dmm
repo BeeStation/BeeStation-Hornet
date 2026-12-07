@@ -1,11 +1,4 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"b" = (
-/obj/machinery/status_display/evac{
-	pixel_x = 33;
-	pixel_y = -32
-	},
-/turf/closed/wall/mineral/titanium/survival/nodiagonal,
-/area/shuttle/mining)
 "e" = (
 /obj/structure/chair/fancy/shuttle{
 	dir = 4
@@ -38,9 +31,7 @@
 /obj/machinery/newscaster{
 	pixel_y = -32
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/tech,
 /area/shuttle/mining)
 "x" = (
@@ -74,9 +65,8 @@
 "I" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/toolbox/emergency,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
+/obj/machinery/status_display/evac/directional/south,
 /turf/open/floor/iron/tech,
 /area/shuttle/mining)
 "K" = (
@@ -136,7 +126,7 @@ s
 U
 U
 U
-b
+s
 K
 "}
 (2,1,1) = {"
