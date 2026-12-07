@@ -16714,10 +16714,8 @@
 "kwp" = (
 /obj/structure/table/wood,
 /obj/item/paper,
-/obj/structure/sign/poster/official/random{
-	pixel_x = -33
-	},
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/sign/poster/official/random/directional/west,
 /turf/open/floor/wood,
 /area/station/service/library/abandoned)
 "kwr" = (
@@ -22137,9 +22135,8 @@
 /area/station/ai_monitored/turret_protected/aisat/foyer)
 "nLH" = (
 /obj/machinery/atmospherics/components/unary/outlet_injector/monitored/toxins_burn_chamber_input,
-/obj/machinery/sparker/toxmix{
-	name = "chamber igniter";
-	pixel_x = -16
+/obj/machinery/sparker/toxmix/directional/west{
+	name = "chamber igniter"
 	},
 /turf/open/floor/engine/vacuum,
 /area/station/science/mixing/chamber)
@@ -22424,10 +22421,6 @@
 /obj/effect/turf_decal/bot,
 /turf/open/floor/carpet/blue,
 /area/station/command/heads_quarters/hop)
-"nVS" = (
-/obj/structure/sign/poster/random,
-/turf/closed/wall,
-/area/station/commons/storage/primary)
 "nVZ" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/turf_decal/stripes/line{
@@ -24970,9 +24963,8 @@
 /area/station/ai_monitored/security/armory)
 "pwZ" = (
 /obj/structure/cable,
-/obj/machinery/sparker{
-	id = "atmos_incinerator_igniter";
-	pixel_x = -17
+/obj/machinery/sparker/directional/west{
+	id = "atmos_incinerator_igniter"
 	},
 /obj/machinery/atmospherics/components/unary/outlet_injector/monitored/incinerator_input{
 	dir = 1
@@ -30874,6 +30866,7 @@
 	pixel_y = -25
 	},
 /obj/item/crowbar/red,
+/obj/structure/sign/poster/random/directional/south,
 /turf/open/floor/wood,
 /area/station/service/library/abandoned)
 "tbR" = (
@@ -55407,7 +55400,7 @@ mLR
 kwp
 gYc
 tbE
-nVS
+lMj
 bbm
 vsV
 dPJ

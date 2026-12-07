@@ -14588,9 +14588,7 @@
 /obj/machinery/atmospherics/components/unary/outlet_injector/monitored/toxins_burn_chamber_input{
 	dir = 1
 	},
-/obj/machinery/sparker/toxmix{
-	pixel_x = 25
-	},
+/obj/machinery/sparker/toxmix/directional/east,
 /turf/open/floor/engine,
 /area/station/science/mixing/chamber)
 "fEU" = (
@@ -54776,9 +54774,8 @@
 /area/station/medical/genetics/cloning)
 "tAB" = (
 /obj/machinery/light/small/directional/west,
-/obj/machinery/sparker{
-	id = "executionburn";
-	pixel_x = -25
+/obj/machinery/sparker/directional/west{
+	id = "executionburn"
 	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
@@ -58606,9 +58603,8 @@
 /turf/open/floor/iron,
 /area/station/hallway/secondary/command)
 "uQJ" = (
-/obj/machinery/sparker{
-	id = "Xenobio";
-	pixel_x = 25
+/obj/machinery/sparker/directional/east{
+	id = "Xenobio"
 	},
 /obj/machinery/light/directional/east,
 /turf/open/floor/engine,

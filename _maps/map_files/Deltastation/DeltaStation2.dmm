@@ -29238,6 +29238,13 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/catwalk_floor/iron,
 /area/station/hallway/primary/port)
+"jKL" = (
+/obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/obj/machinery/sparker/directional/west{
+	id = "Xenobio"
+	},
+/turf/open/floor/iron/dark,
+/area/station/science/xenobiology)
 "jKU" = (
 /obj/machinery/light/directional/south,
 /obj/structure/disposalpipe/segment{
@@ -39456,9 +39463,8 @@
 /turf/open/floor/carpet/red,
 /area/station/medical/exam_room)
 "mUC" = (
-/obj/machinery/sparker{
-	id = "executionflash";
-	pixel_x = -25
+/obj/machinery/sparker/directional/west{
+	id = "executionflash"
 	},
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
@@ -71338,13 +71344,6 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/station/service/chapel/office)
-"wOF" = (
-/obj/machinery/sparker{
-	id = "Xenobio";
-	pixel_x = 9
-	},
-/turf/closed/wall/r_wall,
-/area/station/science/xenobiology)
 "wOM" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/visible{
 	dir = 1
@@ -101339,7 +101338,7 @@ aIj
 aIj
 aIj
 aIj
-wOF
+aIj
 aIj
 aIj
 aIj
@@ -101596,7 +101595,7 @@ oON
 uvD
 uvD
 uFE
-uvD
+jKL
 uvD
 uvD
 aIj

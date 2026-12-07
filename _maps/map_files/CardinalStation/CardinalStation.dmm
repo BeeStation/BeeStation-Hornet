@@ -1566,8 +1566,7 @@
 /obj/effect/turf_decal/siding/yellow{
 	dir = 5
 	},
-/obj/machinery/sparker/toxmix{
-	pixel_x = 25;
+/obj/machinery/sparker/toxmix/directional/east{
 	id = "toxmix_igniter1"
 	},
 /turf/open/floor/engine,
@@ -17802,9 +17801,7 @@
 /obj/effect/turf_decal/siding/yellow{
 	dir = 5
 	},
-/obj/machinery/sparker/toxmix{
-	pixel_x = 25
-	},
+/obj/machinery/sparker/toxmix/directional/east,
 /turf/open/floor/engine,
 /area/station/science/mixing/chamber)
 "eoD" = (
@@ -26187,8 +26184,7 @@
 /obj/effect/turf_decal/siding/yellow{
 	dir = 6
 	},
-/obj/machinery/sparker/toxmix{
-	pixel_x = 25;
+/obj/machinery/sparker/toxmix/directional/east{
 	id = "toxmix_igniter1"
 	},
 /turf/open/floor/engine,
@@ -62394,9 +62390,7 @@
 /obj/effect/turf_decal/siding/yellow{
 	dir = 6
 	},
-/obj/machinery/sparker/toxmix{
-	pixel_x = 25
-	},
+/obj/machinery/sparker/toxmix/directional/east,
 /turf/open/floor/engine,
 /area/station/science/mixing/chamber)
 "oIN" = (

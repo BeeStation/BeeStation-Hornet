@@ -10715,13 +10715,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/security/brig)
-"eKp" = (
-/obj/machinery/sparker{
-	id = "Xenobio";
-	pixel_x = 9
-	},
-/turf/closed/wall/r_wall,
-/area/station/science/xenobiology)
 "eKv" = (
 /obj/effect/decal/cleanable/glass,
 /turf/open/floor/plating,
@@ -46168,9 +46161,7 @@
 /turf/open/floor/iron/dark,
 /area/station/command/bridge)
 "tEJ" = (
-/obj/machinery/sparker/toxmix{
-	pixel_x = 25
-	},
+/obj/machinery/sparker/toxmix/directional/east,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on{
 	dir = 4
 	},
@@ -49955,6 +49946,12 @@
 	},
 /turf/open/floor/iron,
 /area/station/hallway/primary/port)
+"vfG" = (
+/obj/machinery/sparker/directional/west{
+	id = "Xenobio"
+	},
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "vfK" = (
 /obj/effect/turf_decal/tile/red/anticorner/contrasted{
 	dir = 8
@@ -53936,9 +53933,8 @@
 /turf/open/floor/wood,
 /area/station/medical/exam_room)
 "wTx" = (
-/obj/machinery/sparker{
-	id = "testigniter";
-	pixel_x = -25
+/obj/machinery/sparker/directional/west{
+	id = "testigniter"
 	},
 /obj/structure/railing{
 	dir = 8
@@ -54394,9 +54390,8 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/machinery/sparker{
-	id = "executionburn";
-	pixel_y = 25
+/obj/machinery/sparker/directional/north{
+	id = "executionburn"
 	},
 /obj/item/electropack,
 /turf/open/floor/prison/dark,
@@ -56196,9 +56191,7 @@
 /turf/open/floor/iron/dark,
 /area/station/medical/cryo)
 "xOv" = (
-/obj/machinery/sparker/toxmix{
-	pixel_x = 25
-	},
+/obj/machinery/sparker/toxmix/directional/east,
 /obj/machinery/atmospherics/components/unary/outlet_injector/monitored/toxins_burn_chamber_input{
 	dir = 4
 	},
@@ -99420,7 +99413,7 @@ jAw
 mFh
 ljF
 ljF
-eKp
+ljF
 ljF
 ljF
 ljF
@@ -99677,7 +99670,7 @@ fcG
 fcG
 ljF
 hWt
-hWt
+vfG
 hWt
 ljF
 eDb

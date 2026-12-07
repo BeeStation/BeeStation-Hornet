@@ -1394,3 +1394,15 @@
 /obj/machinery/status_display/door_timer{pixel_y=-32} : /obj/machinery/status_display/door_timer/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
 /obj/machinery/status_display/door_timer{pixel_x=32} : /obj/machinery/status_display/door_timer/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
 /obj/machinery/status_display/door_timer{pixel_x=-32} : /obj/machinery/status_display/door_timer/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+## sparkers
+
+/obj/machinery/sparker{pixel_y=25} : /obj/machinery/sparker/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/sparker{pixel_y=-25} : /obj/machinery/sparker/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/sparker{pixel_x=25} : /obj/machinery/sparker/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/machinery/sparker{pixel_x=-25} : /obj/machinery/sparker/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+/obj/machinery/sparker/toxmix{pixel_y=25} : /obj/machinery/sparker/toxmix/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/sparker/toxmix{pixel_y=-25} : /obj/machinery/sparker/toxmix/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/sparker/toxmix{pixel_x=25} : /obj/machinery/sparker/toxmix/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/machinery/sparker/toxmix{pixel_x=-25} : /obj/machinery/sparker/toxmix/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}

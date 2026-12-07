@@ -18324,9 +18324,8 @@
 /obj/machinery/camera/directional/east{
 	c_tag = "Xenobiology Lab - Pen #7"
 	},
-/obj/machinery/sparker{
-	id = "Xenobio";
-	pixel_x = 25
+/obj/machinery/sparker/directional/east{
+	id = "Xenobio"
 	},
 /turf/open/floor/engine,
 /area/station/science/xenobiology)
@@ -62589,9 +62588,7 @@
 /turf/open/floor/catwalk_floor,
 /area/station/maintenance/department/security)
 "yha" = (
-/obj/machinery/sparker/toxmix{
-	pixel_x = 25
-	},
+/obj/machinery/sparker/toxmix/directional/east,
 /obj/machinery/atmospherics/pipe/smart/simple/general/visible{
 	dir = 4
 	},
