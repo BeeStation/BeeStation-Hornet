@@ -1359,3 +1359,16 @@
 /obj/structure/sign/picture_frame{pixel_y=-32} : /obj/structure/sign/picture_frame/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
 /obj/structure/sign/picture_frame{pixel_x=32} : /obj/structure/sign/picture_frame/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
 /obj/structure/sign/picture_frame{pixel_x=-32} : /obj/structure/sign/picture_frame/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+## intercoms
+## we only want to fetch intercoms with offsets equivalent to the directional helper because they're often placed alongside buttons & whatnot
+
+/obj/item/radio/intercom{pixel_y=26;pixel_x=@UNSET} : /obj/item/radio/intercom/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/item/radio/intercom{pixel_y=-26;pixel_x=@UNSET} : /obj/item/radio/intercom/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/item/radio/intercom{pixel_x=26;pixel_y=@UNSET} : /obj/item/radio/intercom/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/item/radio/intercom{pixel_x=-26;pixel_y=@UNSET} : /obj/item/radio/intercom/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+/obj/item/radio/intercom/chapel{pixel_y=26;pixel_x=@UNSET} : /obj/item/radio/intercom/chapel/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/item/radio/intercom/chapel{pixel_y=-26;pixel_x=@UNSET} : /obj/item/radio/intercom/chapel/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/item/radio/intercom/chapel{pixel_x=26;pixel_y=@UNSET} : /obj/item/radio/intercom/chapel/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/item/radio/intercom/chapel{pixel_x=-26;pixel_y=@UNSET} : /obj/item/radio/intercom/chapel/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
