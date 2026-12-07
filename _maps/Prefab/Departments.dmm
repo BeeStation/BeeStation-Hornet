@@ -516,10 +516,6 @@
 /obj/effect/landmark/start/assistant,
 /turf/open/floor/iron,
 /area/station/commons/dorms)
-"lh" = (
-/obj/machinery/status_display/shuttle,
-/turf/open/floor/iron,
-/area/misc/space)
 "lt" = (
 /turf/open/floor/engine,
 /area/station/science/mixing)
@@ -2883,7 +2879,7 @@ Km
 FA
 FA
 FA
-lh
+aL
 rq
 CS
 Kg

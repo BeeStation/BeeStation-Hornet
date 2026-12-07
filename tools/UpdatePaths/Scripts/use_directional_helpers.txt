@@ -1372,3 +1372,20 @@
 /obj/item/radio/intercom/chapel{pixel_y=-26;pixel_x=@UNSET} : /obj/item/radio/intercom/chapel/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
 /obj/item/radio/intercom/chapel{pixel_x=26;pixel_y=@UNSET} : /obj/item/radio/intercom/chapel/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
 /obj/item/radio/intercom/chapel{pixel_x=-26;pixel_y=@UNSET} : /obj/item/radio/intercom/chapel/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+## status displays
+
+/obj/machinery/status_display/ai{pixel_y=32} : /obj/machinery/status_display/ai/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/status_display/ai{pixel_y=-32} : /obj/machinery/status_display/ai/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/status_display/ai{pixel_x=32} : /obj/machinery/status_display/ai/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/machinery/status_display/ai{pixel_x=-32} : /obj/machinery/status_display/ai/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+/obj/machinery/status_display/evac{pixel_y=32} : /obj/machinery/status_display/evac/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/status_display/evac{pixel_y=-32} : /obj/machinery/status_display/evac/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/status_display/evac{pixel_x=32} : /obj/machinery/status_display/evac/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/machinery/status_display/evac{pixel_x=-32} : /obj/machinery/status_display/evac/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+/obj/machinery/status_display/supply{pixel_y=32} : /obj/machinery/status_display/supply/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/status_display/supply{pixel_y=-32} : /obj/machinery/status_display/supply/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/status_display/supply{pixel_x=32} : /obj/machinery/status_display/supply/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/machinery/status_display/supply{pixel_x=-32} : /obj/machinery/status_display/supply/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}

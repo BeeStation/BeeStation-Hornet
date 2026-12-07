@@ -4877,7 +4877,7 @@
 /obj/structure/rack,
 /obj/effect/spawner/random/techstorage/rnd_secure_all,
 /obj/machinery/light/small/directional/south,
-/obj/machinery/status_display/shuttle{
+/obj/machinery/status_display/evac{
 	pixel_y = -32
 	},
 /obj/effect/turf_decal/stripes/line{
@@ -10087,7 +10087,7 @@
 /area/station/hallway/secondary/entry)
 "eaz" = (
 /obj/machinery/power/smes,
-/obj/machinery/status_display/shuttle{
+/obj/machinery/status_display/evac{
 	pixel_y = -32
 	},
 /obj/effect/decal/cleanable/dirt,
@@ -18727,7 +18727,7 @@
 /turf/open/floor/iron/dark,
 /area/station/maintenance/fore)
 "gZo" = (
-/obj/machinery/status_display/shuttle,
+/obj/machinery/status_display/evac,
 /turf/closed/wall,
 /area/station/engineering/storage/tech)
 "gZp" = (
@@ -47870,7 +47870,7 @@
 /obj/machinery/computer/monitor{
 	dir = 8
 	},
-/obj/machinery/status_display/shuttle{
+/obj/machinery/status_display/evac{
 	pixel_x = 32
 	},
 /obj/machinery/computer/security/telescreen/minisat{
