@@ -102,3 +102,11 @@
       them into their hands
   baherain:
   - rscadd: Added chugging drinks back into the game
+2026-12-07:
+  Isaacnml:
+  - bugfix: ORM now properly tells the ore silo how many materials it smelted
+  - bugfix: ORM attempts to keep track of whoever might've smelted the materials,
+      if it cant figure out who did it'll just say it did it on it's own
+  - bugfix: Lathes properly show who printed what on them
+  - bugfix: Attempting to insert ore directly into an unpowered ORM no longer lets
+      you do it, its powerless
