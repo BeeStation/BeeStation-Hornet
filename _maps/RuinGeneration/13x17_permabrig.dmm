@@ -104,9 +104,7 @@
 /turf/open/floor/iron,
 /area/ruin/powered)
 "mv" = (
-/obj/structure/sign/warning/electric_shock{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/electric_shock/directional/north,
 /obj/machinery/hydroponics/soil,
 /obj/item/plant_analyzer,
 /obj/machinery/camera/directional/north,

@@ -222,9 +222,7 @@
 /area/shuttle/escape)
 "bS" = (
 /obj/structure/chair/fancy/shuttle,
-/obj/structure/sign/nanotrasen{
-	pixel_y = 32
-	},
+/obj/structure/sign/nanotrasen/directional/north,
 /obj/effect/turf_decal/bot_white,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/escape)

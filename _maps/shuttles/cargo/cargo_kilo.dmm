@@ -118,9 +118,7 @@
 /turf/open/floor/mineral/titanium/yellow,
 /area/shuttle/supply)
 "V" = (
-/obj/structure/sign/departments/cargo{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/cargo/directional/east,
 /obj/effect/turf_decal/tile/brown/opposingcorners,
 /turf/open/floor/mineral/titanium/yellow,
 /area/shuttle/supply)

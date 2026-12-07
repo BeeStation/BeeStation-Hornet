@@ -32,9 +32,7 @@
 	pixel_y = 3
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/revolver{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/revolver/directional/south,
 /turf/open/floor/iron,
 /area/template_noop)
 

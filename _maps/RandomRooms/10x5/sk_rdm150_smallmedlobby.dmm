@@ -92,9 +92,7 @@
 /obj/structure/table,
 /obj/item/folder/white,
 /obj/item/wrench/medical,
-/obj/structure/sign/poster/official/moth4{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/moth4/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "L" = (
@@ -143,9 +141,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "W" = (
-/obj/structure/sign/nanotrasen{
-	pixel_y = 32
-	},
+/obj/structure/sign/nanotrasen/directional/north,
 /obj/structure/chair/fancy/comfy{
 	color = "#66b266"
 	},

@@ -338,9 +338,7 @@
 	pixel_x = 8;
 	pixel_y = 3
 	},
-/obj/structure/sign/poster/contraband/red_rum{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/red_rum/directional/east,
 /turf/open/floor/iron/dark,
 /area/shuttle/caravan/pirate)
 "qX" = (
@@ -772,9 +770,7 @@
 /area/shuttle/caravan/pirate)
 "Sd" = (
 /obj/machinery/light/small/directional/west,
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/vacuum/directional/west,
 /turf/open/floor/plating,
 /area/shuttle/caravan/pirate)
 "SF" = (

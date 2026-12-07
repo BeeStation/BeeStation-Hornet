@@ -1070,9 +1070,7 @@
 /obj/item/kirbyplants{
 	icon_state = "plant-10"
 	},
-/obj/structure/sign/warning/no_smoking{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/no_smoking/directional/south,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "Rg" = (
@@ -1199,9 +1197,7 @@
 "ZP" = (
 /obj/structure/chair/fancy/shuttle,
 /obj/effect/turf_decal/bot,
-/obj/structure/sign/warning/no_smoking{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/no_smoking/directional/north,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/escape)
 "ZQ" = (

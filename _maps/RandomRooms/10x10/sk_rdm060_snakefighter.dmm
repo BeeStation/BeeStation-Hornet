@@ -6,9 +6,7 @@
 /area/template_noop)
 "b" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/departments/science{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/science/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "d" = (
@@ -23,17 +21,13 @@
 /area/template_noop)
 "h" = (
 /obj/structure/closet/secure_closet/freezer/meat/open,
-/obj/structure/sign/departments/science{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/science/directional/north,
 /obj/item/knife/kitchen,
 /turf/open/floor/plating,
 /area/template_noop)
 "i" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/warning{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/directional/south,
 /obj/machinery/power/shieldwallgen/xenobiologyaccess,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -194,9 +188,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "V" = (
-/obj/structure/sign/warning{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/directional/south,
 /obj/machinery/power/shieldwallgen/xenobiologyaccess,
 /turf/open/floor/plating,
 /area/template_noop)

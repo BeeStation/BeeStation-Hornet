@@ -295,9 +295,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "lH" = (
-/obj/structure/sign/departments/engineering{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/engineering/directional/north,
 /obj/machinery/light/directional/north,
 /obj/structure/chair/fancy/shuttle,
 /obj/effect/turf_decal/siding/dark{
@@ -596,9 +594,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "GY" = (
-/obj/structure/sign/departments/security{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/security/directional/north,
 /obj/machinery/light/directional/north,
 /obj/structure/chair/fancy/shuttle,
 /obj/effect/turf_decal/siding/dark{
@@ -875,9 +871,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "VD" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/north,
 /obj/effect/turf_decal/tile/brown/opposingcorners,
 /turf/open/floor/mineral/titanium/yellow,
 /area/shuttle/escape)

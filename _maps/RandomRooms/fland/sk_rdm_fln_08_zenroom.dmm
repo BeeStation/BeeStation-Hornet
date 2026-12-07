@@ -57,9 +57,7 @@
 /obj/structure/table/wood,
 /obj/effect/spawner/random/clothing/kittyears_or_rabbitears,
 /obj/effect/spawner/random/clothing/kittyears_or_rabbitears,
-/obj/structure/sign/poster/official/anniversary_vintage_reprint{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/anniversary_vintage_reprint/directional/south,
 /turf/open/floor/wood,
 /area/template_noop)
 "v" = (
@@ -110,9 +108,7 @@
 /turf/template_noop,
 /area/template_noop)
 "L" = (
-/obj/structure/sign/poster/official/moth6{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/moth6/directional/west,
 /obj/machinery/light/directional/west,
 /turf/open/floor/wood,
 /area/template_noop)

@@ -3,9 +3,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/chem_dispenser/drinks/beer,
 /obj/structure/table/wood/poker,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /obj/machinery/light/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)

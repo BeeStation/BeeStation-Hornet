@@ -17,9 +17,7 @@
 /turf/open/floor/wood,
 /area/template_noop)
 "hP" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/wood,
 /area/template_noop)
@@ -221,9 +219,7 @@
 /turf/open/floor/carpet/royalblack,
 /area/template_noop)
 "SV" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/west,
 /turf/open/floor/carpet,
 /area/template_noop)
 "Ue" = (

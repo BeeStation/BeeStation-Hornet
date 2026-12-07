@@ -9,9 +9,7 @@
 /area/misc/space)
 "e" = (
 /obj/structure/window/reinforced/spawner/directional/south,
-/obj/structure/sign/warning/vacuum{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/vacuum/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "g" = (

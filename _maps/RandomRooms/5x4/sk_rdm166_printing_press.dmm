@@ -38,9 +38,7 @@
 	dir = 10
 	},
 /obj/machinery/light/small/directional/east,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/wood,
 /area/template_noop)
 "p" = (
@@ -81,9 +79,7 @@
 /area/template_noop)
 "y" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /obj/machinery/photocopier{
 	pixel_y = 3
 	},

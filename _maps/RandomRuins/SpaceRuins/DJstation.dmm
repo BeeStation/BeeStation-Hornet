@@ -72,9 +72,7 @@
 /area/ruin/space/djstation)
 "aq" = (
 /obj/item/storage/box/lights/mixed,
-/obj/structure/sign/warning/electric_shock{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/electric_shock/directional/south,
 /obj/structure/cable/yellow,
 /turf/open/floor/plating,
 /area/ruin/space/djstation)
@@ -270,9 +268,7 @@
 /turf/open/floor/iron/cafeteria,
 /area/ruin/space/djstation)
 "bh" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /turf/open/floor/iron/cafeteria,
 /area/ruin/space/djstation)
 "bi" = (

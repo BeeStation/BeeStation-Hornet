@@ -58,9 +58,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 6
 	},
-/obj/structure/sign/warning/no_smoking/circle{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/no_smoking/circle/directional/west,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/escape)
 "ee" = (

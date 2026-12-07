@@ -182,9 +182,8 @@
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "bL" = (
-/obj/structure/sign/nanotrasen{
-	pixel_x = -32;
-	pixel_y = 32
+/obj/structure/sign/nanotrasen/directional/north{
+	pixel_x = -32
 	},
 /turf/open/floor/iron,
 /area/shuttle/escape)
@@ -226,9 +225,8 @@
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "cb" = (
-/obj/structure/sign/departments/medbay/alt{
-	pixel_x = 32;
-	pixel_y = -32
+/obj/structure/sign/departments/medbay/alt/directional/south{
+	pixel_x = 32
 	},
 /turf/open/floor/iron,
 /area/shuttle/escape)
@@ -453,9 +451,7 @@
 /area/shuttle/escape)
 "gS" = (
 /obj/structure/table,
-/obj/structure/sign/warning/engine_safety{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/engine_safety/directional/south,
 /obj/effect/turf_decal/tile/yellow/half/contrasted{
 	dir = 8
 	},
@@ -594,9 +590,7 @@
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "sL" = (
-/obj/structure/sign/warning/electric_shock{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/electric_shock/directional/east,
 /obj/effect/turf_decal/tile/yellow/half/contrasted,
 /turf/open/floor/iron,
 /area/shuttle/escape)

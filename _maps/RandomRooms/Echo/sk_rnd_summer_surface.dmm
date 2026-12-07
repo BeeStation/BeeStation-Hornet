@@ -10,10 +10,8 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/light/directional/south,
-/obj/structure/sign/map/echo{
-	dir = 8;
-	name = "map - level 0";
-	pixel_y = -32
+/obj/structure/sign/map/echo/directional/south{
+	name = "map - level 0"
 	},
 /turf/open/floor/iron/freezer,
 /area/template_noop)
@@ -829,9 +827,7 @@
 /area/template_noop)
 "nb" = (
 /obj/structure/chair/wood,
-/obj/structure/sign/painting/library{
-	pixel_y = 32
-	},
+/obj/structure/sign/painting/library/directional/north,
 /turf/open/floor/wood,
 /area/template_noop)
 "ng" = (
@@ -2400,10 +2396,8 @@
 /area/template_noop)
 "Qt" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/map/echo{
-	dir = 8;
-	name = "map - level 0";
-	pixel_y = 32
+/obj/structure/sign/map/echo/directional/north{
+	name = "map - level 0"
 	},
 /turf/open/floor/iron/techmaint/planetary,
 /area/template_noop)
@@ -2543,10 +2537,8 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable/yellow,
-/obj/structure/sign/map/echo{
-	dir = 4;
-	name = "map - level 3";
-	pixel_y = 32
+/obj/structure/sign/map/echo/directional/north{
+	name = "map - level 3"
 	},
 /turf/open/floor/iron/techmaint/planetary,
 /area/template_noop)

@@ -136,9 +136,7 @@
 	dir = 8;
 	req_access_txt = "150"
 	},
-/obj/structure/sign/warning/explosives/alt{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/explosives/alt/directional/east,
 /turf/open/floor/circuit/red,
 /area/ruin/space/has_grav/listeningstation)
 "bn" = (
@@ -281,9 +279,7 @@
 /area/ruin/space/has_grav/listeningstation)
 "eD" = (
 /obj/machinery/light/small/directional/south,
-/obj/structure/sign/warning/vacuum{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/vacuum/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/listeningstation)

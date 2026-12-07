@@ -47,9 +47,7 @@
 /area/shuttle/hunter)
 "fd" = (
 /obj/effect/turf_decal/bot,
-/obj/structure/sign/poster/contraband/lusty_xenomorph{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/lusty_xenomorph/directional/west,
 /obj/effect/mob_spawn/human/fugitive_hunter{
 	dir = 4
 	},
@@ -465,9 +463,7 @@
 /obj/structure/reagent_dispensers/fueltank,
 /obj/item/weldingtool/largetank,
 /obj/effect/turf_decal/delivery,
-/obj/structure/sign/poster/contraband/rebels_unite{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/rebels_unite/directional/north,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/hunter)
 "yY" = (
@@ -496,9 +492,7 @@
 	pixel_x = -10;
 	pixel_y = -4
 	},
-/obj/structure/sign/poster/contraband/syndicate_pistol{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/syndicate_pistol/directional/east,
 /turf/open/floor/iron/dark,
 /area/shuttle/hunter)
 "zj" = (
@@ -513,9 +507,7 @@
 /obj/effect/decal/cleanable/cobweb,
 /obj/effect/decal/cleanable/greenglow,
 /obj/effect/turf_decal/box,
-/obj/structure/sign/poster/contraband/atmosia_independence{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/atmosia_independence/directional/north,
 /obj/item/wrench,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/hunter)
@@ -550,9 +542,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/communist_state{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/communist_state/directional/north,
 /turf/open/floor/wood,
 /area/shuttle/hunter)
 "Ca" = (
@@ -957,9 +947,7 @@
 	dir = 8
 	},
 /obj/structure/mecha_wreckage/ripley,
-/obj/structure/sign/poster/contraband/bountyhunters{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/bountyhunters/directional/east,
 /turf/open/floor/iron/dark,
 /area/shuttle/hunter)
 "Ul" = (

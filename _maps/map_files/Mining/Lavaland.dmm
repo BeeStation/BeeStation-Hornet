@@ -339,9 +339,7 @@
 	icon_state = "right";
 	name = "Unisex Bathroom"
 	},
-/obj/structure/sign/poster/official/cleanliness{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/cleanliness/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/stripes/closeup{
@@ -606,9 +604,7 @@
 /turf/open/floor/iron,
 /area/mine/atmosposthallway)
 "dA" = (
-/obj/structure/sign/poster/official/science{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/science/directional/east,
 /turf/open/floor/iron,
 /area/mine/living_quarters)
 "dJ" = (
@@ -733,9 +729,7 @@
 "eq" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/portable_thermomachine,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/south,
 /turf/open/floor/plating,
 /area/mine/gateway)
 "er" = (
@@ -793,9 +787,7 @@
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted{
 	dir = 4
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /turf/open/floor/iron,
 /area/mine/gateway)
 "eC" = (
@@ -1041,9 +1033,7 @@
 /area/mine/living_quarters)
 "gq" = (
 /obj/effect/spawner/structure/window/reinforced,
-/obj/structure/sign/poster/official/nanotrasen_logo{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/nanotrasen_logo/directional/south,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/mine/atmospost)
@@ -1118,9 +1108,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/structure/sign/poster/official/safety_internals{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/safety_internals/directional/west,
 /turf/open/floor/iron/techmaint,
 /area/mine/eva)
 "gR" = (
@@ -1425,16 +1413,12 @@
 	dir = 4;
 	id = "gulag"
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /turf/open/floor/iron,
 /area/mine/laborcamp)
 "iC" = (
 /obj/structure/tank_dispenser/oxygen,
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /turf/open/floor/iron/dark,
 /area/mine/eva)
 "iF" = (
@@ -1460,9 +1444,7 @@
 /turf/open/floor/iron,
 /area/mine/atmosposthallway)
 "iP" = (
-/obj/structure/sign/poster/official/help_others{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/help_others/directional/east,
 /turf/open/floor/iron/white,
 /area/mine/living_quarters)
 "iQ" = (
@@ -1480,9 +1462,7 @@
 /area/mine/laborcamp/security)
 "iU" = (
 /obj/structure/fence,
-/obj/structure/sign/poster/official/nanotrasen_logo{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/nanotrasen_logo/directional/south,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "iV" = (
@@ -1493,9 +1473,7 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "iW" = (
-/obj/structure/sign/poster/official/nanotrasen_logo{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/nanotrasen_logo/directional/south,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors)
 "iY" = (
@@ -2750,9 +2728,7 @@
 	pixel_x = -4
 	},
 /obj/item/book/granter/crafting_recipe/cooking_sweets_101,
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /turf/open/floor/iron/grid/steel,
 /area/mine/laborcamp)
 "rN" = (
@@ -4210,9 +4186,7 @@
 /obj/effect/turf_decal/tile/green/anticorner/contrasted{
 	dir = 8
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /turf/open/floor/iron/techmaint,
 /area/mine/laborcamp)
 "Bp" = (
@@ -4249,9 +4223,7 @@
 "By" = (
 /obj/structure/closet/secure_closet/brig,
 /obj/effect/turf_decal/bot,
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /turf/open/floor/iron,
 /area/mine/laborcamp)
 "BA" = (
@@ -4365,9 +4337,7 @@
 /obj/machinery/camera/directional/south{
 	c_tag = "Mining area External"
 	},
-/obj/structure/sign/poster/official/nanotrasen_logo{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/nanotrasen_logo/directional/south,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/mine/eva)
 "Cj" = (
@@ -4395,9 +4365,7 @@
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted{
 	dir = 1
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /turf/open/floor/iron,
 /area/mine/gateway)
 "Ct" = (
@@ -4548,9 +4516,7 @@
 /area/mine/living_quarters)
 "Di" = (
 /obj/machinery/light/small/directional/south,
-/obj/structure/sign/poster/official/nanotrasen_logo{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/nanotrasen_logo/directional/south,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/mine/eva)
 "Dj" = (
@@ -5200,9 +5166,7 @@
 /obj/machinery/power/port_gen/pacman{
 	anchored = 1
 	},
-/obj/structure/sign/warning/electric_shock{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/electric_shock/directional/north,
 /obj/structure/lattice/catwalk/over,
 /turf/open/floor/plating,
 /area/mine/production)
@@ -5317,9 +5281,7 @@
 /area/mine/atmosposthallway)
 "Hl" = (
 /obj/machinery/iv_drip,
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /turf/open/floor/iron/white,
 /area/mine/living_quarters)
 "Hm" = (
@@ -5465,9 +5427,7 @@
 "Ic" = (
 /obj/machinery/deepfryer,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
-/obj/structure/sign/poster/official/moth1{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/moth1/directional/south,
 /turf/open/floor/iron/checker,
 /area/mine/production)
 "If" = (
@@ -6243,9 +6203,7 @@
 	},
 /obj/item/kirbyplants/random,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/iron/checker,
 /area/mine/production)
 "NL" = (
@@ -6441,9 +6399,7 @@
 /turf/open/floor/carpet/red,
 /area/mine/living_quarters)
 "OJ" = (
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /turf/open/floor/iron,
 /area/mine/living_quarters)
 "ON" = (
@@ -6586,9 +6542,7 @@
 /area/mine/production)
 "PH" = (
 /obj/effect/turf_decal/stripes/line,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/iron/techmaint,
 /area/mine/laborcamp)
 "PI" = (
@@ -6716,9 +6670,7 @@
 /obj/structure/chair/fancy/bench/pew/left{
 	dir = 4
 	},
-/obj/structure/sign/poster/official/no_erp{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/no_erp/directional/south,
 /obj/effect/turf_decal/siding/wood/corner,
 /turf/open/floor/wood,
 /area/mine/living_quarters)
@@ -6816,9 +6768,7 @@
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /turf/open/floor/iron,
 /area/mine/living_quarters)
 "Rk" = (
@@ -7906,9 +7856,7 @@
 /turf/open/floor/iron/freezer,
 /area/mine/laborcamp)
 "Yb" = (
-/obj/structure/sign/poster/official/no_erp{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/no_erp/directional/east,
 /turf/open/floor/wood,
 /area/mine/living_quarters)
 "Yc" = (
@@ -8035,9 +7983,7 @@
 	pixel_x = 3
 	},
 /obj/item/reagent_containers/condiment/flour,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/iron/grid/steel,
 /area/mine/laborcamp)
 "YM" = (

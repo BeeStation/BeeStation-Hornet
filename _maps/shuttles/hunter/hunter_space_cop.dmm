@@ -8,9 +8,7 @@
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/fun_police{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/fun_police/directional/east,
 /turf/open/floor/wood,
 /area/shuttle/hunter)
 "aH" = (
@@ -64,9 +62,7 @@
 /obj/item/stack/sheet/mineral/plasma/twenty,
 /obj/machinery/light/small/directional/east,
 /obj/structure/cable/yellow,
-/obj/structure/sign/poster/contraband/missing_gloves{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/missing_gloves/directional/north,
 /turf/open/floor/iron/tech/grid,
 /area/shuttle/hunter)
 "cU" = (
@@ -84,9 +80,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/sink/directional/west,
-/obj/structure/sign/poster/official/the_owl{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/the_owl/directional/north,
 /obj/effect/spawner/random/decoration/glowstick/lit,
 /obj/structure/mirror/directional/east,
 /turf/open/floor/iron/showroomfloor,
@@ -185,9 +179,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
 	},
-/obj/structure/sign/poster/official/fruit_bowl{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/fruit_bowl/directional/north,
 /turf/open/floor/iron/dark,
 /area/shuttle/hunter)
 "fm" = (
@@ -325,9 +317,7 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 8
 	},
-/obj/structure/sign/departments/engineering{
-	pixel_x = -32
-	},
+/obj/structure/sign/departments/engineering/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/shuttle/hunter)
@@ -474,9 +464,7 @@
 	},
 /obj/effect/decal/cleanable/generic,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/departments/cargo{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/cargo/directional/east,
 /turf/open/floor/iron,
 /area/shuttle/hunter)
 "nB" = (
@@ -506,9 +494,7 @@
 /obj/item/clothing/glasses/welding{
 	pixel_y = 5
 	},
-/obj/structure/sign/poster/official/safety_eye_protection{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/safety_eye_protection/directional/south,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/hunter)
 "nT" = (
@@ -529,9 +515,7 @@
 /obj/item/kirbyplants{
 	icon_state = "plant-03"
 	},
-/obj/structure/sign/poster/contraband/the_griffin{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/the_griffin/directional/west,
 /turf/open/floor/iron,
 /area/shuttle/hunter)
 "or" = (
@@ -637,9 +621,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/poster/official/space_cops{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/space_cops/directional/south,
 /turf/open/floor/iron,
 /area/shuttle/hunter)
 "tr" = (
@@ -746,9 +728,7 @@
 	pixel_y = -4;
 	pixel_x = -4
 	},
-/obj/structure/sign/poster/official/safety_internals{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/safety_internals/directional/west,
 /turf/open/floor/iron/yellowsiding{
 	dir = 8
 	},
@@ -841,9 +821,7 @@
 	dir = 9
 	},
 /obj/effect/decal/cleanable/cobweb,
-/obj/structure/sign/poster/contraband/smoke{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/smoke/directional/north,
 /turf/open/floor/iron,
 /area/shuttle/hunter)
 "DY" = (
@@ -855,9 +833,7 @@
 	pixel_y = 4
 	},
 /obj/effect/turf_decal/bot_red,
-/obj/structure/sign/poster/official/twelve_gauge{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/twelve_gauge/directional/east,
 /turf/open/floor/iron/tech/grid,
 /area/shuttle/hunter)
 "Eh" = (
@@ -939,9 +915,7 @@
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 8
 	},
-/obj/structure/sign/poster/contraband/punch_shit{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/punch_shit/directional/north,
 /turf/open/floor/wood,
 /area/shuttle/hunter)
 "Iw" = (
@@ -980,9 +954,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/cobweb/cobweb2,
-/obj/structure/sign/poster/official/obey{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/obey/directional/east,
 /obj/machinery/airalarm/directional/north{
 	req_access = null;
 	req_access_txt = "181"
@@ -997,9 +969,7 @@
 	},
 /obj/structure/reagent_dispensers/fueltank,
 /obj/item/weldingtool/largetank,
-/obj/structure/sign/warning/no_smoking{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/no_smoking/directional/east,
 /turf/open/floor/plating,
 /area/shuttle/hunter)
 "JH" = (
@@ -1178,9 +1148,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/cobweb,
-/obj/structure/sign/poster/official/moth3{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/moth3/directional/west,
 /turf/open/floor/iron/grid/steel,
 /area/shuttle/hunter)
 "UC" = (
@@ -1190,9 +1158,7 @@
 	dir = 1;
 	req_access_txt = "181"
 	},
-/obj/structure/sign/poster/official/cleanliness{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/cleanliness/directional/south,
 /turf/open/floor/iron/dark,
 /area/shuttle/hunter)
 "UZ" = (

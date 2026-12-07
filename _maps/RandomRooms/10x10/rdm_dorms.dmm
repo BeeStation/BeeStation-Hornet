@@ -20,9 +20,7 @@
 /obj/structure/chair/wood/normal{
 	dir = 8
 	},
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/south,
 /turf/open/floor/carpet/purple,
 /area/template_noop)
 "hK" = (
@@ -46,9 +44,7 @@
 /turf/open/floor/carpet/purple,
 /area/template_noop)
 "ld" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/decal/remains/human,
 /turf/open/floor/carpet/orange,
@@ -133,9 +129,7 @@
 /area/template_noop)
 "zg" = (
 /obj/structure/lattice/catwalk/over,
-/obj/structure/sign/poster/contraband/missing_gloves{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/missing_gloves/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "zQ" = (
@@ -254,9 +248,7 @@
 /obj/structure/chair/wood/normal{
 	dir = 4
 	},
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/carpet/royalblue,
 /area/template_noop)
 "NK" = (
@@ -287,9 +279,7 @@
 	},
 /obj/effect/mapping_helpers/dead_body_placer/maint_fridge,
 /obj/item/chair/wood,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/south,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/carpet/red,
 /area/template_noop)
@@ -321,9 +311,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "VX" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/west,
 /obj/structure/railing{
 	dir = 8
 	},
@@ -351,9 +339,7 @@
 /area/template_noop)
 "Xn" = (
 /obj/structure/lattice/catwalk/over,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "Yt" = (

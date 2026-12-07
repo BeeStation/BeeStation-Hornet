@@ -1209,9 +1209,7 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate/airlock)
 "do" = (
-/obj/structure/sign/departments/engineering{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/engineering/directional/east,
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/caution/stand_clear,
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,
@@ -1231,9 +1229,7 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate/armory)
 "dt" = (
-/obj/structure/sign/departments/medbay/alt{
-	pixel_x = -32
-	},
+/obj/structure/sign/departments/medbay/alt/directional/west,
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/caution/stand_clear,
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,
@@ -1368,9 +1364,7 @@
 	},
 /obj/effect/turf_decal/stripes/red/line,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/cc64k_ad{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/cc64k_ad/directional/north,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/syndicate/armory)
 "dH" = (
@@ -1411,9 +1405,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/delivery,
 /obj/structure/cable/yellow,
-/obj/structure/sign/warning/electric_shock{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/electric_shock/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/light/directional/north,
 /turf/open/floor/mineral/plastitanium,
@@ -1487,9 +1479,8 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden,
-/obj/structure/sign/departments/engineering{
-	pixel_x = 32;
-	pixel_y = -32
+/obj/structure/sign/departments/engineering/directional/south{
+	pixel_x = 32
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/yellow,
@@ -1757,9 +1748,8 @@
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/syndicate/airlock)
 "hg" = (
-/obj/structure/sign/departments/medbay/alt{
-	pixel_x = -32;
-	pixel_y = -32
+/obj/structure/sign/departments/medbay/alt/directional/south{
+	pixel_x = -32
 	},
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/shuttle/syndicate/medical)

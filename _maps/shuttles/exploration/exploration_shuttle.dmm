@@ -125,9 +125,7 @@
 	dir = 8
 	},
 /obj/machinery/light/small/directional/south,
-/obj/structure/sign/warning/no_smoking/circle{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/no_smoking/circle/directional/east,
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)

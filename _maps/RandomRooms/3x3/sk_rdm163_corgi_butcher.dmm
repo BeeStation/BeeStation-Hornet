@@ -41,9 +41,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "D" = (
-/obj/structure/sign/poster/official/ian{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/ian/directional/north,
 /mob/living/basic/pet/dog/corgi,
 /obj/structure/bed/dogbed,
 /obj/machinery/door/window/westleft{
@@ -61,9 +59,7 @@
 	req_access_txt = "1"
 	},
 /obj/structure/window/reinforced/spawner/directional/north,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /obj/item/knife/butcher,
 /obj/effect/decal/cleanable/blood/old,
 /obj/item/toy/plush/snakeplushie,

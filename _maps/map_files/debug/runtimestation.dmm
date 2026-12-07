@@ -43,9 +43,7 @@
 /area/misc/space/nearstation)
 "au" = (
 /obj/effect/spawner/structure/window/reinforced,
-/obj/structure/sign/warning/radiation/rad_area{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/radiation/rad_area/directional/north,
 /turf/open/floor/plating,
 /area/station/engineering/gravity_generator)
 "av" = (
@@ -798,17 +796,11 @@
 /turf/open/floor/iron,
 /area/station/cargo/storage)
 "fM" = (
-/obj/structure/sign/directions/supply{
-	dir = 4;
-	pixel_x = 32
-	},
-/obj/structure/sign/directions/engineering{
-	dir = 1;
-	pixel_x = 32;
+/obj/structure/sign/directions/supply/directional/east,
+/obj/structure/sign/directions/engineering/directional/east{
 	pixel_y = 7
 	},
-/obj/structure/sign/directions/evac{
-	pixel_x = 32;
+/obj/structure/sign/directions/evac/directional/east{
 	pixel_y = -7
 	},
 /turf/open/floor/iron,
@@ -1037,17 +1029,11 @@
 /turf/open/floor/iron,
 /area/station/commons/storage/primary)
 "jZ" = (
-/obj/structure/sign/directions/supply{
-	dir = 4;
-	pixel_x = -32
-	},
-/obj/structure/sign/directions/engineering{
-	dir = 1;
-	pixel_x = -32;
+/obj/structure/sign/directions/supply/directional/west,
+/obj/structure/sign/directions/engineering/directional/west{
 	pixel_y = 7
 	},
-/obj/structure/sign/directions/evac{
-	pixel_x = -32;
+/obj/structure/sign/directions/evac/directional/west{
 	pixel_y = -7
 	},
 /obj/effect/turf_decal/stripes/line{
@@ -1687,9 +1673,7 @@
 /turf/open/floor/iron,
 /area/station/construction)
 "yt" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/east,
 /obj/effect/turf_decal/tile/blue/half/contrasted,
 /turf/open/floor/iron,
 /area/station/medical/medbay)
@@ -2412,17 +2396,11 @@
 /turf/open/floor/iron,
 /area/station/commons/storage/primary)
 "NS" = (
-/obj/structure/sign/directions/supply{
-	dir = 4;
-	pixel_x = 32
-	},
-/obj/structure/sign/directions/engineering{
-	dir = 1;
-	pixel_x = 32;
+/obj/structure/sign/directions/supply/directional/east,
+/obj/structure/sign/directions/engineering/directional/east{
 	pixel_y = 7
 	},
-/obj/structure/sign/directions/evac{
-	pixel_x = 32;
+/obj/structure/sign/directions/evac/directional/east{
 	pixel_y = -7
 	},
 /obj/machinery/camera/directional/east,

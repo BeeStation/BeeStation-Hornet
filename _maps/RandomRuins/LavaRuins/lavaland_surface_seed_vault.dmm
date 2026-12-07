@@ -134,9 +134,7 @@
 /obj/item/storage/box/disks_plantgene,
 /obj/item/storage/box/disks_plantgene,
 /obj/effect/decal/cleanable/cobweb,
-/obj/structure/sign/poster/contraband/kudzu{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/kudzu/directional/north,
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "is" = (
@@ -707,16 +705,13 @@
 /obj/machinery/light/directional/south,
 /obj/machinery/vending/hydronutrients,
 /obj/effect/turf_decal/bot,
-/obj/structure/sign/poster/contraband/smoke{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/smoke/directional/south,
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "Jg" = (
 /obj/machinery/light/broken/directional/west,
 /obj/machinery/chem_master/condimaster,
-/obj/structure/sign/poster/ripped{
-	pixel_x = -32;
+/obj/structure/sign/poster/ripped/directional/west{
 	pixel_y = 1
 	},
 /turf/open/floor/grass,

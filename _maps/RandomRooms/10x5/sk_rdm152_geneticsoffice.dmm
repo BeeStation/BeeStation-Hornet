@@ -46,9 +46,7 @@
 /obj/item/folder/white,
 /obj/item/storage/box/disks,
 /obj/item/clothing/gloves/color/latex,
-/obj/structure/sign/poster/official/bless_this_spess{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/bless_this_spess/directional/east,
 /obj/effect/turf_decal/tile/blue/anticorner/contrasted,
 /turf/open/floor/iron,
 /area/template_noop)

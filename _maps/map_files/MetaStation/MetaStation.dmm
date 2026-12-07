@@ -1653,9 +1653,8 @@
 	pixel_y = 8
 	},
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
-/obj/structure/sign/departments/minsky/supply/hydroponics{
-	pixel_x = 32;
-	pixel_y = 32
+/obj/structure/sign/departments/minsky/supply/hydroponics/directional/north{
+	pixel_x = 32
 	},
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
@@ -1692,9 +1691,7 @@
 /area/station/maintenance/aft)
 "aMO" = (
 /obj/machinery/vending/cigarette,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/plating,
 /area/station/commons/toilet/auxiliary)
 "aMY" = (
@@ -1877,9 +1874,7 @@
 /area/station/maintenance/starboard/aft)
 "aRq" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -2290,9 +2285,7 @@
 /turf/open/floor/iron/dark,
 /area/station/command/bridge)
 "aYZ" = (
-/obj/structure/sign/warning/explosives{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/explosives/directional/south,
 /obj/structure/sink/directional/west,
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 6
@@ -2560,9 +2553,7 @@
 /obj/effect/spawner/random/maintenance,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/structure/sign/poster/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/random/directional/north,
 /turf/open/floor/iron,
 /area/station/maintenance/starboard/greater)
 "bfO" = (
@@ -2723,9 +2714,7 @@
 /turf/open/floor/iron/dark,
 /area/station/command/bridge)
 "bjO" = (
-/obj/structure/sign/departments/minsky/research/research{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/minsky/research/research/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/station/maintenance/department/science/xenobiology)
@@ -3302,9 +3291,7 @@
 /obj/item/clothing/mask/breath,
 /obj/machinery/portable_thermomachine,
 /obj/effect/spawner/random/maintenance,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/plating,
 /area/station/maintenance/department/science/central)
 "bxc" = (
@@ -3408,9 +3395,7 @@
 /turf/open/floor/iron/white,
 /area/station/science/xenobiology)
 "bzu" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/east,
 /obj/machinery/door/airlock/external,
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 1
@@ -3536,10 +3521,7 @@
 /obj/machinery/light/small/directional/east,
 /obj/structure/table,
 /obj/machinery/atmospherics/pipe/smart/simple/purple/visible,
-/obj/structure/sign/poster/official/build{
-	dir = 4;
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/build/directional/east,
 /obj/item/storage/bag/construction,
 /obj/item/storage/bag/construction,
 /obj/item/storage/bag/construction,
@@ -3563,9 +3545,7 @@
 /obj/structure/urinal{
 	pixel_y = 29
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /turf/open/floor/plating,
 /area/station/commons/toilet/auxiliary)
 "bCF" = (
@@ -3645,9 +3625,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 9
 	},
-/obj/structure/sign/departments/minsky/research/research{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/minsky/research/research/directional/east,
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 4
 	},
@@ -3799,9 +3777,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/port)
 "bHG" = (
-/obj/structure/sign/warning/secure_area{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/secure_area/directional/north,
 /obj/machinery/light/directional/north,
 /obj/item/kirbyplants/random,
 /obj/effect/turf_decal/stripes/corner{
@@ -4404,10 +4380,9 @@
 /area/station/security/office)
 "bWP" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/south{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-right-MS";
-	pixel_y = -32
+	icon_state = "map-right-MS"
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -5411,9 +5386,7 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/engineering/transit_tube)
 "cne" = (
@@ -5988,9 +5961,7 @@
 /turf/open/floor/wood,
 /area/station/command/heads_quarters/captain/private)
 "cyj" = (
-/obj/structure/sign/warning/fire{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/fire/directional/east,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/components/binary/pump{
 	name = "Fuel Pipe to Incinerator"
@@ -6233,9 +6204,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/secondary/exit/departure_lounge)
 "cDu" = (
-/obj/structure/sign/plaques/kiddie/library{
-	pixel_y = -32
-	},
+/obj/structure/sign/plaques/kiddie/library/directional/south,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 8
 	},
@@ -6272,9 +6241,7 @@
 /area/station/maintenance/port)
 "cDZ" = (
 /obj/structure/reagent_dispensers/fueltank,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/plating,
 /area/station/maintenance/port/fore)
 "cEk" = (
@@ -6379,9 +6346,7 @@
 /area/station/cargo/storage)
 "cGw" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/plating,
@@ -6525,8 +6490,7 @@
 /turf/open/floor/iron/white,
 /area/station/service/theater/backstage)
 "cJc" = (
-/obj/structure/sign/poster/official/suit_sensors{
-	pixel_x = -32;
+/obj/structure/sign/poster/official/suit_sensors/directional/west{
 	pixel_y = 1
 	},
 /obj/machinery/light/directional/west,
@@ -6586,9 +6550,7 @@
 /area/station/ai_monitored/security/armory)
 "cJR" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /obj/effect/spawner/structure/window/reinforced,
 /turf/closed/wall,
 /area/station/science/server)
@@ -6608,10 +6570,6 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/science/explab)
-"cJX" = (
-/obj/structure/sign/poster/contraband/free_drone,
-/turf/closed/wall,
-/area/misc/space/nearstation)
 "cKh" = (
 /obj/structure/table,
 /obj/machinery/fax/service,
@@ -7072,9 +7030,7 @@
 /area/station/hallway/primary/aft)
 "cVP" = (
 /obj/machinery/light/small/directional/north,
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /obj/effect/turf_decal/tile/brown/half/contrasted{
 	dir = 4
 	},
@@ -7325,9 +7281,7 @@
 /obj/machinery/camera/directional/east{
 	c_tag = "Security - Prison - Fore"
 	},
-/obj/structure/sign/painting/library{
-	pixel_x = 32
-	},
+/obj/structure/sign/painting/library/directional/east,
 /turf/open/floor/prison,
 /area/station/security/prison)
 "daK" = (
@@ -7478,9 +7432,7 @@
 /obj/structure/musician/piano{
 	icon_state = "piano"
 	},
-/obj/structure/sign/barsign{
-	pixel_y = 32
-	},
+/obj/structure/sign/barsign/directional/north,
 /turf/open/floor/carpet/red,
 /area/station/service/bar)
 "deg" = (
@@ -8006,10 +7958,7 @@
 /area/station/hallway/primary/central)
 "dmu" = (
 /obj/structure/lattice/catwalk,
-/obj/structure/sign/warning/secure_area{
-	pixel_x = -32;
-	dir = 8
-	},
+/obj/structure/sign/warning/secure_area/directional/west,
 /turf/open/space/basic,
 /area/misc/space/nearstation)
 "dmA" = (
@@ -8032,6 +7981,11 @@
 /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible,
 /turf/closed/wall/r_wall,
 /area/station/engineering/atmos)
+"dnc" = (
+/obj/structure/lattice,
+/obj/effect/spawner/random/structure/grille,
+/turf/open/space,
+/area/misc/space/nearstation)
 "dnj" = (
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -8251,10 +8205,7 @@
 	dir = 4
 	},
 /obj/structure/cable/yellow,
-/obj/structure/sign/warning/radiation/rad_area{
-	dir = 1;
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/radiation/rad_area/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -8450,8 +8401,7 @@
 	pixel_y = 3
 	},
 /obj/structure/table,
-/obj/structure/sign/poster/official/help_others{
-	pixel_x = -32;
+/obj/structure/sign/poster/official/help_others/directional/west{
 	pixel_y = -1
 	},
 /turf/open/floor/iron/grid/steel,
@@ -8464,9 +8414,7 @@
 /turf/open/floor/iron/freezer,
 /area/station/security/prison)
 "duS" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/station/maintenance/aft)
@@ -8559,9 +8507,7 @@
 	id = "aftstarboard";
 	name = "Starboard Quarter Solar Control"
 	},
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /obj/structure/cable,
 /obj/effect/mapping_helpers/lowpop/solar_console,
 /turf/open/floor/plating,
@@ -8877,9 +8823,7 @@
 /turf/open/floor/iron/dark,
 /area/station/ai_monitored/turret_protected/ai_upload)
 "dFn" = (
-/obj/structure/sign/departments/minsky/research/dorms{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/minsky/research/dorms/directional/east,
 /turf/open/floor/iron/dark/side{
 	dir = 6
 	},
@@ -8935,9 +8879,7 @@
 	},
 /obj/item/kirbyplants/random,
 /obj/effect/spawner/random/maintenance,
-/obj/structure/sign/painting/library{
-	pixel_y = 32
-	},
+/obj/structure/sign/painting/library/directional/north,
 /turf/open/floor/prison,
 /area/station/security/prison)
 "dGe" = (
@@ -9179,9 +9121,7 @@
 /area/station/engineering/atmospherics_engine)
 "dKX" = (
 /obj/machinery/light/small/directional/north,
-/obj/structure/sign/warning/secure_area{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/secure_area/directional/north,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 1
 	},
@@ -9444,9 +9384,7 @@
 /turf/open/floor/iron,
 /area/station/science/robotics/mechbay)
 "dOD" = (
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/wood,
 /area/station/commons/vacant_room/office)
 "dOF" = (
@@ -10014,9 +9952,7 @@
 /area/station/maintenance/starboard/fore)
 "dYF" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/west,
 /obj/effect/landmark/event_spawn,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -10156,10 +10092,9 @@
 /turf/closed/wall/r_wall,
 /area/station/hallway/secondary/command)
 "eaL" = (
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = 32
+	icon_state = "map-left-MS"
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -10514,12 +10449,8 @@
 "egM" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/table,
-/obj/structure/sign/poster/contraband/lusty_xenomorph{
-	pixel_x = -32
-	},
-/obj/structure/sign/poster/contraband/lizard{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/lusty_xenomorph/directional/west,
+/obj/structure/sign/poster/contraband/lizard/directional/south,
 /obj/item/reagent_containers/cup/glass/bottle/beer{
 	pixel_x = 6;
 	pixel_y = 7
@@ -11116,10 +11047,9 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /turf/open/floor/iron,
 /area/station/medical/break_room)
@@ -11142,9 +11072,7 @@
 /obj/effect/turf_decal/tile/red/anticorner{
 	dir = 4
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/iron/white/textured_corner{
 	dir = 8
 	},
@@ -12228,9 +12156,7 @@
 /area/station/ai_monitored/security/armory)
 "eKf" = (
 /obj/machinery/light/directional/east,
-/obj/structure/sign/departments/minsky/research/research{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/minsky/research/research/directional/east,
 /obj/effect/turf_decal/tile/purple,
 /turf/open/floor/iron,
 /area/station/hallway/primary/aft)
@@ -12670,9 +12596,7 @@
 	},
 /obj/effect/turf_decal/tile/red/fourcorners,
 /obj/item/clothing/suit/hooded/renault_costume,
-/obj/structure/sign/poster/contraband/fun_police{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/fun_police/directional/west,
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/smooth_large,
@@ -12920,9 +12844,7 @@
 /obj/item/analyzer,
 /obj/structure/cable/yellow,
 /obj/item/wrench,
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted{
 	dir = 8
 	},
@@ -12930,9 +12852,7 @@
 /turf/open/floor/iron,
 /area/station/commons/storage/primary)
 "eVH" = (
-/obj/structure/sign/warning/radiation/rad_area{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/radiation/rad_area/directional/north,
 /obj/effect/turf_decal/bot_white,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/machinery/light/directional/north,
@@ -13131,9 +13051,7 @@
 /obj/machinery/camera/directional/east{
 	c_tag = "Aft Primary Hallway - Aft"
 	},
-/obj/structure/sign/departments/evac{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/evac/directional/east,
 /obj/effect/turf_decal/tile/red{
 	dir = 8
 	},
@@ -13231,9 +13149,7 @@
 /turf/closed/wall,
 /area/station/engineering/atmos)
 "fci" = (
-/obj/structure/sign/plaques/kiddie/badger{
-	pixel_y = 32
-	},
+/obj/structure/sign/plaques/kiddie/badger/directional/north,
 /obj/item/food/grown/flower/poppy{
 	pixel_y = 2
 	},
@@ -13525,9 +13441,7 @@
 /area/station/maintenance/starboard/aft)
 "fjv" = (
 /obj/machinery/portable_thermomachine,
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/north,
 /turf/open/floor/plating,
 /area/station/maintenance/port/fore)
 "fjy" = (
@@ -13670,10 +13584,9 @@
 /area/station/commons/locker)
 "flM" = (
 /obj/item/paper,
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = 32
+	icon_state = "map-left-MS"
 	},
 /obj/machinery/computer/security/telescreen/entertainment{
 	pixel_x = -32
@@ -13808,9 +13721,7 @@
 /turf/open/floor/iron/white/corner,
 /area/station/hallway/secondary/entry)
 "fnL" = (
-/obj/structure/sign/departments/restroom{
-	pixel_x = -32
-	},
+/obj/structure/sign/departments/restroom/directional/west,
 /obj/effect/turf_decal/siding/wideplating_new{
 	dir = 1
 	},
@@ -14106,10 +14017,7 @@
 	c_tag = "Gravity Generator Foyer"
 	},
 /obj/structure/closet/radiation,
-/obj/structure/sign/warning/radiation/rad_area{
-	dir = 1;
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/radiation/rad_area/directional/north,
 /obj/machinery/airalarm/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
@@ -14744,9 +14652,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/plating,
 /area/station/maintenance/fore)
 "fFF" = (
@@ -15677,9 +15583,7 @@
 	},
 /obj/effect/turf_decal/tile/dark,
 /obj/machinery/light/blacklight/directional/south,
-/obj/structure/sign/poster/official/safety_internals{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/safety_internals/directional/south,
 /obj/machinery/computer/station_alert{
 	dir = 1
 	},
@@ -16109,10 +16013,9 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/starboard)
 "ggA" = (
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = 32
+	icon_state = "map-left-MS"
 	},
 /obj/effect/turf_decal/tile/neutral{
 	dir = 1
@@ -16182,10 +16085,9 @@
 /area/station/engineering/atmos)
 "ghf" = (
 /obj/effect/spawner/random/vending/snackvend,
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security in red at the top, you see engineering in yellow, science in purple, escape in checkered red-and-white, medbay in green, arrivals in checkered red-and-blue, and then cargo in brown.";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
@@ -16205,10 +16107,9 @@
 /area/station/ai_monitored/turret_protected/ai)
 "ghN" = (
 /obj/machinery/light/directional/north,
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
@@ -16372,9 +16273,7 @@
 	name = "Betsy";
 	real_name = "Betsy"
 	},
-/obj/structure/sign/poster/contraband/kudzu{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/kudzu/directional/east,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden)
 "gld" = (
@@ -16527,9 +16426,7 @@
 	c_tag = "Medbay - Recovery Room";
 	name = "medbay camera"
 	},
-/obj/structure/sign/poster/official/cleanliness{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/cleanliness/directional/north,
 /turf/open/floor/iron/white,
 /area/station/medical/medbay/aft)
 "gol" = (
@@ -16895,9 +16792,7 @@
 /turf/open/floor/iron,
 /area/station/maintenance/starboard/fore)
 "guw" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/east,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
@@ -17003,10 +16898,9 @@
 /area/station/service/library)
 "gxa" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -17019,9 +16913,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/sign/poster/contraband/missing_gloves{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/missing_gloves/directional/south,
 /obj/effect/turf_decal/tile/bar,
 /turf/open/floor/iron,
 /area/station/hallway/primary/starboard)
@@ -17224,9 +17116,7 @@
 "gAE" = (
 /obj/effect/turf_decal/tile/steelgrid/diagonal,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
-/obj/structure/sign/poster/official/no_erp{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/no_erp/directional/north,
 /turf/open/floor/iron/white,
 /area/station/commons/toilet/restrooms)
 "gAG" = (
@@ -17329,9 +17219,8 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/delivery,
-/obj/structure/sign/warning/no_smoking{
-	pixel_x = -20;
-	pixel_y = 32
+/obj/structure/sign/warning/no_smoking/directional/north{
+	pixel_x = -20
 	},
 /turf/open/floor/iron,
 /area/station/medical/chemistry)
@@ -17571,9 +17460,7 @@
 /area/station/ai_monitored/aisat/exterior)
 "gFW" = (
 /obj/effect/spawner/structure/window/reinforced,
-/obj/structure/sign/warning/biohazard{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/biohazard/directional/east,
 /obj/machinery/door/poddoor/preopen{
 	id = "xenobio7";
 	name = "containment Blast Door"
@@ -17844,9 +17731,8 @@
 /area/station/medical/medbay/aft)
 "gLF" = (
 /obj/structure/closet/emcloset,
-/obj/structure/sign/map/left{
-	icon_state = "map-left-MS";
-	pixel_y = 32
+/obj/structure/sign/map/left/directional/north{
+	icon_state = "map-left-MS"
 	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
@@ -18429,9 +18315,7 @@
 	},
 /obj/machinery/photocopier,
 /obj/effect/turf_decal/bot,
-/obj/structure/sign/poster/official/help_others{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/help_others/directional/west,
 /turf/open/floor/iron,
 /area/station/medical/break_room)
 "gWV" = (
@@ -18593,9 +18477,7 @@
 /area/station/maintenance/department/science/central)
 "gZb" = (
 /obj/effect/turf_decal/stripes/box,
-/obj/structure/sign/poster/contraband/fun_police{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/fun_police/directional/north,
 /obj/effect/turf_decal/tile/dark_green/half/contrasted{
 	dir = 4
 	},
@@ -18763,9 +18645,7 @@
 /turf/open/floor/engine/n2o,
 /area/station/engineering/atmos)
 "hbu" = (
-/obj/structure/sign/departments/minsky/research/xenobiology{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/minsky/research/xenobiology/directional/north,
 /turf/open/floor/plating,
 /area/station/maintenance/department/science/xenobiology)
 "hbI" = (
@@ -18882,10 +18762,9 @@
 	dir = 4
 	},
 /obj/machinery/vending/cigarette,
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
 	icon_state = "map-right-MS";
-	pixel_y = 32;
 	pixel_x = 11
 	},
 /turf/open/floor/iron/dark/side{
@@ -18910,9 +18789,7 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 1
 	},
-/obj/structure/sign/departments/minsky/research/genetics{
-	pixel_x = -32
-	},
+/obj/structure/sign/departments/minsky/research/genetics/directional/west,
 /obj/structure/disposalpipe/segment{
 	dir = 1
 	},
@@ -19759,10 +19636,9 @@
 /turf/closed/wall,
 /area/station/medical/medbay/aft)
 "htb" = (
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /obj/structure/table/glass,
 /obj/item/radio/off,
@@ -20032,9 +19908,7 @@
 /obj/structure/chair/office{
 	dir = 8
 	},
-/obj/structure/sign/painting/library{
-	pixel_y = -32
-	},
+/obj/structure/sign/painting/library/directional/south,
 /turf/open/floor/wood,
 /area/station/service/library)
 "hyL" = (
@@ -20570,9 +20444,7 @@
 /turf/open/floor/wood,
 /area/station/service/library)
 "hIG" = (
-/obj/structure/sign/poster/contraband/clown{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/clown/directional/south,
 /obj/structure/closet/secure_closet/freezer/cream_pie,
 /obj/effect/turf_decal/trimline/green/line{
 	dir = 1
@@ -20724,9 +20596,7 @@
 "hNu" = (
 /obj/structure/cable/yellow,
 /obj/effect/spawner/random/maintenance,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/west,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/decal/cleanable/dirt,
@@ -20784,9 +20654,7 @@
 /turf/open/floor/iron/dark,
 /area/station/security/execution/education)
 "hPO" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /obj/effect/turf_decal/stripes/line,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -20936,9 +20804,7 @@
 /turf/open/floor/iron/white,
 /area/station/maintenance/aft)
 "hSy" = (
-/obj/structure/sign/warning/no_smoking{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/no_smoking/directional/north,
 /obj/structure/rack,
 /obj/item/book/manual/wiki/robotics_cyborgs{
 	pixel_x = 2;
@@ -21102,10 +20968,9 @@
 /obj/machinery/camera/directional/north{
 	c_tag = "Central Primary Hallway - Fore - AI Upload"
 	},
-/obj/structure/sign/warning/secure_area{
+/obj/structure/sign/warning/secure_area/directional/north{
 	desc = "A warning sign which reads 'HIGH-POWER TURRETS AHEAD'.";
-	name = "\improper HIGH-POWER TURRETS AHEAD";
-	pixel_y = 32
+	name = "\improper HIGH-POWER TURRETS AHEAD"
 	},
 /obj/effect/turf_decal/stripes/corner{
 	dir = 4
@@ -21588,9 +21453,7 @@
 /turf/open/floor/iron,
 /area/station/medical/medbay/aft)
 "ifU" = (
-/obj/structure/sign/departments/minsky/research/robotics{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/minsky/research/robotics/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -21823,9 +21686,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
 "ijf" = (
-/obj/structure/sign/departments/minsky/security/security{
-	pixel_y = -32
-	},
+/obj/structure/sign/departments/minsky/security/security/directional/south,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/red,
@@ -21960,9 +21821,7 @@
 /turf/open/floor/iron/dark,
 /area/station/engineering/storage/tech)
 "imd" = (
-/obj/structure/sign/poster/contraband/lusty_xenomorph{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/lusty_xenomorph/directional/east,
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 4
 	},
@@ -22315,9 +22174,7 @@
 "iqV" = (
 /obj/structure/rack,
 /obj/item/storage/box,
-/obj/structure/sign/departments/minsky/engineering/engineering{
-	pixel_y = -32
-	},
+/obj/structure/sign/departments/minsky/engineering/engineering/directional/south,
 /turf/open/floor/plating,
 /area/station/maintenance/port)
 "irg" = (
@@ -22332,9 +22189,7 @@
 /turf/open/floor/iron/dark,
 /area/station/commons/locker)
 "irz" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/station/maintenance/fore)
@@ -22428,9 +22283,7 @@
 /turf/open/floor/prison,
 /area/station/security/prison)
 "itz" = (
-/obj/structure/sign/poster/contraband/lusty_xenomorph{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/lusty_xenomorph/directional/north,
 /obj/effect/turf_decal/trimline/green/line{
 	dir = 4
 	},
@@ -22441,9 +22294,7 @@
 /area/station/hallway/secondary/service)
 "itQ" = (
 /obj/effect/turf_decal/bot,
-/obj/structure/sign/poster/official/nanomichi_ad{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/nanomichi_ad/directional/north,
 /obj/machinery/stasis{
 	dir = 8
 	},
@@ -22877,9 +22728,7 @@
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
 "iCk" = (
-/obj/structure/sign/warning/secure_area{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/secure_area/directional/west,
 /obj/structure/cable/yellow,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
@@ -22999,10 +22848,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/structure/sign/warning/vacuum/external{
-	dir = 8;
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/west,
 /obj/machinery/atmospherics/components/unary/airlock_pump/unbolt_only,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/fore)
@@ -23065,9 +22911,7 @@
 /area/station/security/office)
 "iEg" = (
 /obj/machinery/door/firedoor,
-/obj/structure/sign/poster/official/wtf_is_co2{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/wtf_is_co2/directional/south,
 /obj/machinery/atmospherics/pipe/smart/manifold/cyan/visible/layer5,
 /turf/open/floor/iron/dark,
 /area/station/engineering/atmos)
@@ -23305,10 +23149,7 @@
 "iHM" = (
 /obj/structure/table,
 /obj/machinery/atmospherics/pipe/smart/simple/purple/visible,
-/obj/structure/sign/poster/official/nanotrasen_logo{
-	dir = 4;
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/nanotrasen_logo/directional/east,
 /obj/item/storage/toolbox/electrical{
 	pixel_y = 12
 	},
@@ -23636,9 +23477,7 @@
 /turf/open/floor/iron,
 /area/station/science/lab)
 "iNl" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /obj/machinery/atmospherics/components/unary/outlet_injector/monitored/incinerator_input{
 	dir = 1
 	},
@@ -24719,9 +24558,7 @@
 /turf/open/floor/plating,
 /area/station/medical/surgery)
 "jdR" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /obj/machinery/light/small/directional/south,
 /obj/effect/turf_decal/stripes/red/line{
 	dir = 1
@@ -25987,9 +25824,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/item/kirbyplants/random,
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /turf/open/floor/iron/dark/side{
 	dir = 9
 	},
@@ -26061,9 +25896,8 @@
 /area/station/medical/genetics)
 "jCh" = (
 /obj/structure/tank_dispenser,
-/obj/structure/sign/map/left{
-	icon_state = "map-left-MS";
-	pixel_y = 32
+/obj/structure/sign/map/left/directional/north{
+	icon_state = "map-left-MS"
 	},
 /obj/effect/turf_decal/tile/yellow{
 	dir = 4
@@ -26317,10 +26151,7 @@
 /area/station/command/bridge)
 "jGF" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/warning/radiation/rad_area{
-	dir = 1;
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/radiation/rad_area/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -27765,9 +27596,7 @@
 	pixel_x = 32;
 	pixel_y = -4
 	},
-/obj/structure/sign/warning/electric_shock{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/electric_shock/directional/south,
 /obj/effect/turf_decal/siding/dark_red{
 	dir = 8
 	},
@@ -27776,9 +27605,7 @@
 "kgG" = (
 /obj/structure/table/wood,
 /obj/item/folder,
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /turf/open/floor/wood,
 /area/station/commons/vacant_room/office)
 "kgK" = (
@@ -27869,9 +27696,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/sign/poster/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/random/directional/north,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/greater)
 "kjm" = (
@@ -27990,9 +27815,7 @@
 "kmc" = (
 /obj/structure/displaycase/labcage,
 /obj/machinery/light/small/directional/north,
-/obj/structure/sign/warning/biohazard{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/biohazard/directional/north,
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "kmn" = (
@@ -28290,9 +28113,7 @@
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/structure/sign/warning/biohazard{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/biohazard/directional/south,
 /turf/open/floor/plating,
 /area/station/maintenance/department/science/xenobiology)
 "ksr" = (
@@ -28682,10 +28503,9 @@
 /turf/open/floor/iron/dark/smooth_half,
 /area/station/security/office)
 "kzW" = (
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/south{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-right-MS";
-	pixel_y = -32
+	icon_state = "map-right-MS"
 	},
 /obj/item/kirbyplants{
 	icon_state = "plant-03"
@@ -28734,9 +28554,7 @@
 /area/station/science/research)
 "kAE" = (
 /obj/machinery/portable_atmospherics/canister/air,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/greater)
 "kAG" = (
@@ -29253,9 +29071,7 @@
 /area/station/service/library)
 "kIx" = (
 /obj/machinery/light/small/directional/west,
-/obj/structure/sign/warning/fire{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/fire/directional/west,
 /obj/machinery/atmospherics/components/binary/pump/on{
 	dir = 1
 	},
@@ -29289,9 +29105,7 @@
 /area/station/engineering/main)
 "kJm" = (
 /obj/structure/chair,
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -30050,9 +29864,7 @@
 /turf/open/floor/iron,
 /area/station/commons/vacant_room/commissary)
 "kWd" = (
-/obj/structure/sign/warning/vacuum{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/vacuum/directional/east,
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/plating,
 /area/station/maintenance/aft/greater)
@@ -30318,9 +30130,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
 "lbR" = (
-/obj/structure/sign/warning/explosives{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/explosives/directional/south,
 /obj/item/kirbyplants/random,
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 10
@@ -30449,10 +30259,9 @@
 /turf/open/floor/iron/freezer,
 /area/station/service/kitchen/coldroom)
 "led" = (
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/south{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = -32
+	icon_state = "map-left-MS"
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -30632,10 +30441,9 @@
 /turf/open/floor/iron/dark,
 /area/station/ai_monitored/turret_protected/aisat/foyer)
 "lhi" = (
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = 32
+	icon_state = "map-left-MS"
 	},
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
@@ -30873,9 +30681,7 @@
 /turf/open/floor/plating,
 /area/station/engineering/atmos)
 "lks" = (
-/obj/structure/sign/departments/minsky/research/robotics{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/minsky/research/robotics/directional/east,
 /obj/effect/turf_decal/tile/purple{
 	dir = 4
 	},
@@ -31005,9 +30811,7 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/tile/green/opposingcorners,
-/obj/structure/sign/departments/minsky/supply/hydroponics2{
-	pixel_y = -32
-	},
+/obj/structure/sign/departments/minsky/supply/hydroponics2/directional/south,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "lmr" = (
@@ -31646,9 +31450,7 @@
 /area/station/medical/virology)
 "lyl" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /obj/effect/landmark/event_spawn,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -31728,9 +31530,7 @@
 /turf/open/floor/carpet/red,
 /area/station/service/bar)
 "lAp" = (
-/obj/structure/sign/departments/evac{
-	pixel_x = -32
-	},
+/obj/structure/sign/departments/evac/directional/west,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/red{
@@ -32048,10 +31848,9 @@
 /turf/open/floor/prison,
 /area/station/security/prison)
 "lFQ" = (
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = 32
+	icon_state = "map-left-MS"
 	},
 /obj/item/kirbyplants/random,
 /obj/effect/turf_decal/tile/red/half{
@@ -32325,9 +32124,7 @@
 	dir = 4
 	},
 /obj/structure/closet/cardboard,
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/station/cargo/warehouse)
@@ -32545,9 +32342,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/sign/poster/contraband/punch_shit{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/punch_shit/directional/south,
 /turf/open/floor/iron,
 /area/station/hallway/primary/starboard)
 "lQH" = (
@@ -33231,9 +33026,7 @@
 /obj/machinery/mass_driver{
 	id = "chapelgun"
 	},
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/north,
 /obj/machinery/light/small/directional/north,
 /obj/item/gps,
 /obj/effect/turf_decal/stripes/line{
@@ -33359,9 +33152,7 @@
 	pixel_y = 7
 	},
 /obj/item/pen/invisible,
-/obj/structure/sign/painting/library_private{
-	pixel_y = -32
-	},
+/obj/structure/sign/painting/library_private/directional/south,
 /turf/open/floor/engine/cult,
 /area/station/service/library)
 "mfe" = (
@@ -34491,9 +34282,7 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 8
 	},
-/obj/structure/sign/warning/no_smoking{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/no_smoking/directional/west,
 /obj/structure/chair/office/light{
 	dir = 4
 	},
@@ -34650,9 +34439,7 @@
 	dir = 1
 	},
 /obj/machinery/door/firedoor,
-/obj/structure/sign/departments/minsky/research/xenobiology{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/minsky/research/xenobiology/directional/east,
 /obj/structure/disposalpipe/segment,
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 4
@@ -35067,9 +34854,7 @@
 /obj/item/radio/intercom{
 	pixel_y = 21
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/blue{
@@ -35614,9 +35399,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/central)
 "mRl" = (
-/obj/structure/sign/departments/minsky/medical/chemistry/chemical2{
-	pixel_x = -32
-	},
+/obj/structure/sign/departments/minsky/medical/chemistry/chemical2/directional/west,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/yellow{
@@ -35737,9 +35520,7 @@
 /obj/structure/table/wood,
 /obj/item/clipboard,
 /obj/item/paper,
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /turf/open/floor/wood,
 /area/station/commons/vacant_room/office)
 "mSC" = (
@@ -35806,9 +35587,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
-/obj/structure/sign/warning/electric_shock{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/electric_shock/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/science/xenobiology)
 "mUU" = (
@@ -36552,9 +36331,7 @@
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/hop)
 "nhH" = (
-/obj/structure/sign/plaques/kiddie/perfect_drone{
-	pixel_y = 32
-	},
+/obj/structure/sign/plaques/kiddie/perfect_drone/directional/north,
 /obj/structure/table/wood,
 /obj/item/storage/backpack/duffelbag/drone,
 /obj/structure/window/reinforced/spawner/directional/south,
@@ -36933,9 +36710,7 @@
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/security/office)
 "nnu" = (
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 1
 	},
@@ -37478,9 +37253,7 @@
 /obj/item/clothing/head/soft/blue,
 /obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/commons/fitness/recreation)
 "nvw" = (
@@ -37661,9 +37434,7 @@
 /turf/open/floor/iron/dark,
 /area/station/tcommsat/server)
 "nza" = (
-/obj/structure/sign/warning/biohazard{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/biohazard/directional/west,
 /obj/machinery/camera/directional/west{
 	c_tag = "Xenobiology Lab - Euthanization Chamber"
 	},
@@ -37735,10 +37506,9 @@
 /area/station/commons/dorms)
 "nzT" = (
 /obj/structure/extinguisher_cabinet/directional/east,
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /obj/effect/turf_decal/tile/neutral/anticorner/contrasted{
 	dir = 4
@@ -37827,9 +37597,7 @@
 /turf/open/floor/iron,
 /area/station/maintenance/starboard/fore)
 "nBa" = (
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/vacuum/directional/west,
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/exit/departure_lounge)
@@ -37842,9 +37610,7 @@
 /turf/open/floor/iron,
 /area/station/security/courtroom)
 "nBh" = (
-/obj/structure/sign/painting/library{
-	pixel_y = 32
-	},
+/obj/structure/sign/painting/library/directional/north,
 /obj/structure/cable/yellow,
 /turf/open/floor/wood,
 /area/station/service/library)
@@ -38036,9 +37802,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /obj/item/kirbyplants/random,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -38431,9 +38195,7 @@
 /obj/structure/chair{
 	dir = 8
 	},
-/obj/structure/sign/warning/electric_shock{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/electric_shock/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -41889,9 +41651,7 @@
 /area/station/maintenance/starboard/aft)
 "oXG" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/departments/minsky/research/research{
-	pixel_x = -32
-	},
+/obj/structure/sign/departments/minsky/research/research/directional/west,
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/structure/chair/fancy/comfy,
 /obj/machinery/camera/directional/west,
@@ -42064,9 +41824,7 @@
 /turf/open/floor/iron,
 /area/station/maintenance/port/fore)
 "pal" = (
-/obj/structure/sign/warning/secure_area{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/secure_area/directional/south,
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 10
 	},
@@ -42430,9 +42188,7 @@
 	dir = 8
 	},
 /obj/machinery/light/directional/south,
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/commons/locker)
 "pgc" = (
@@ -43145,9 +42901,7 @@
 /obj/structure/janitorialcart{
 	dir = 8
 	},
-/obj/structure/sign/poster/contraband/red_rum{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/red_rum/directional/south,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/service)
 "ptS" = (
@@ -43838,9 +43592,7 @@
 "pGG" = (
 /obj/structure/reagent_dispensers/watertank/high,
 /obj/item/reagent_containers/cup/bucket,
-/obj/structure/sign/poster/contraband/missing_gloves{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/missing_gloves/directional/west,
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/service)
@@ -43877,9 +43629,7 @@
 /obj/machinery/status_display/evac{
 	pixel_y = 32
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/iron/white/side{
 	dir = 4
 	},
@@ -44110,9 +43860,7 @@
 	dir = 4
 	},
 /obj/machinery/light/small/directional/north,
-/obj/structure/sign/poster/official/suit_sensors{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/suit_sensors/directional/north,
 /turf/open/floor/iron/white/textured_edge{
 	dir = 1
 	},
@@ -44394,9 +44142,7 @@
 /area/station/commons/dorms)
 "pRY" = (
 /obj/machinery/portable_thermomachine,
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/station/maintenance/port/fore)
@@ -44688,9 +44434,7 @@
 /turf/open/floor/iron,
 /area/station/maintenance/port/fore)
 "pWq" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/west,
 /obj/structure/rack,
 /obj/machinery/light/small/broken/directional/south,
 /turf/open/floor/plating,
@@ -44967,9 +44711,7 @@
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 5
 	},
-/obj/structure/sign/poster/official/xenoarchaeology_pearl{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/xenoarchaeology_pearl/directional/north,
 /turf/open/floor/iron/white,
 /area/station/science/explab)
 "qaF" = (
@@ -45023,9 +44765,7 @@
 	},
 /obj/machinery/fax/med,
 /obj/structure/table,
-/obj/structure/sign/poster/official/cleanliness{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/cleanliness/directional/west,
 /turf/open/floor/iron/grid/steel,
 /area/station/medical/patients_rooms)
 "qbs" = (
@@ -45213,9 +44953,7 @@
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},
-/obj/structure/sign/warning/electric_shock{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/electric_shock/directional/north,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/command)
 "qet" = (
@@ -45615,9 +45353,7 @@
 /turf/open/floor/iron,
 /area/station/cargo/office)
 "qkH" = (
-/obj/structure/sign/warning/vacuum{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/vacuum/directional/east,
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/exit/departure_lounge)
@@ -45834,9 +45570,7 @@
 /area/station/ai_monitored/turret_protected/ai_upload)
 "qpk" = (
 /obj/machinery/light/directional/east,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/blue{
 	dir = 4
@@ -45888,9 +45622,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/structure/sign/warning/no_smoking{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/no_smoking/directional/north,
 /obj/structure/sink/directional/south{
 	pixel_y = 5
 	},
@@ -46098,9 +45830,7 @@
 /area/station/command/heads_quarters/hop)
 "qsQ" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /obj/effect/decal/cleanable/vomit/old,
 /obj/effect/turf_decal/trimline/purple/filled/warning{
 	dir = 9
@@ -46260,9 +45990,7 @@
 /obj/item/stack/rods/fifty,
 /obj/item/paper,
 /obj/item/storage/box/lights/mixed,
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/station/cargo/warehouse)
@@ -46671,10 +46399,9 @@
 /turf/open/floor/iron,
 /area/station/engineering/main)
 "qDC" = (
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/south{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = -32
+	icon_state = "map-left-MS"
 	},
 /obj/effect/turf_decal/tile/neutral/anticorner/contrasted{
 	dir = 8
@@ -47304,9 +47031,7 @@
 /area/misc/space/nearstation)
 "qQO" = (
 /obj/machinery/light/small/directional/south,
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /turf/open/floor/plating,
 /area/station/commons/toilet/auxiliary)
 "qQQ" = (
@@ -48412,9 +48137,7 @@
 /obj/machinery/light_switch{
 	pixel_x = 23
 	},
-/obj/structure/sign/warning/secure_area{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/secure_area/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
@@ -48930,9 +48653,7 @@
 /area/station/medical/morgue)
 "roJ" = (
 /obj/machinery/firealarm/directional/north,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /obj/machinery/hydroponics/constructable,
 /obj/structure/railing{
 	pixel_y = 24
@@ -50335,9 +50056,7 @@
 /area/station/security/prison)
 "rRQ" = (
 /obj/structure/showcase/perfect_employee,
-/obj/structure/sign/plaques/kiddie/perfect_man{
-	pixel_y = 32
-	},
+/obj/structure/sign/plaques/kiddie/perfect_man/directional/north,
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/carpet/blue,
 /area/station/command/corporate_showroom)
@@ -50407,10 +50126,9 @@
 /area/station/engineering/atmos)
 "rTy" = (
 /obj/structure/table,
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security in red at the top, you see engineering in yellow, science in purple, escape in checkered red-and-white, medbay in green, arrivals in checkered red-and-blue, and then cargo in brown.";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /obj/effect/turf_decal/tile/red/anticorner{
 	dir = 4
@@ -50643,9 +50361,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/structure/sign/poster/official/xenoarchaeology{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/xenoarchaeology/directional/south,
 /obj/item/pai_card{
 	pixel_x = -7
 	},
@@ -51087,9 +50803,7 @@
 /area/station/maintenance/disposal)
 "shu" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/departments/minsky/supply/mining{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/minsky/supply/mining/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron,
@@ -51970,9 +51684,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/fore)
 "sxp" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/east,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
 	},
@@ -52101,9 +51813,7 @@
 	},
 /obj/item/pen,
 /obj/effect/decal/cleanable/cobweb,
-/obj/structure/sign/painting/library{
-	pixel_x = -32
-	},
+/obj/structure/sign/painting/library/directional/west,
 /turf/open/floor/wood,
 /area/station/service/library)
 "sza" = (
@@ -53092,9 +52802,7 @@
 	dir = 1;
 	id = "garbage"
 	},
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/vacuum/directional/west,
 /turf/open/floor/plating,
 /area/station/maintenance/disposal)
 "sRg" = (
@@ -53135,9 +52843,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/port)
 "sRA" = (
-/obj/structure/sign/warning/secure_area{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/secure_area/directional/north,
 /obj/structure/closet/radiation,
 /obj/effect/turf_decal/delivery,
 /obj/item/clothing/glasses/meson/engine,
@@ -53257,10 +52963,9 @@
 /turf/open/floor/iron/white,
 /area/station/medical/virology)
 "sTB" = (
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = 32
+	icon_state = "map-left-MS"
 	},
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
@@ -53896,10 +53601,9 @@
 /turf/open/floor/iron/dark,
 /area/station/command/bridge)
 "tfd" = (
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security in red at the top, you see engineering in yellow, science in purple, escape in checkered red-and-white, medbay in green, arrivals in checkered red-and-blue, and then cargo in brown.";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /obj/structure/closet/firecloset,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -53988,9 +53692,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
 "thl" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /obj/structure/grille/broken,
 /turf/open/floor/iron,
 /area/station/maintenance/port/fore)
@@ -54285,10 +53987,9 @@
 /area/station/hallway/secondary/entry)
 "tkv" = (
 /obj/structure/table,
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security in red at the top, you see engineering in yellow, science in purple, escape in checkered red-and-white, medbay in green, arrivals in checkered red-and-blue, and then cargo in brown.";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /obj/effect/turf_decal/tile/yellow{
 	dir = 4
@@ -54710,9 +54411,7 @@
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
 "trt" = (
-/obj/structure/sign/departments/minsky/security/security{
-	pixel_y = -32
-	},
+/obj/structure/sign/departments/minsky/security/security/directional/south,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/red{
@@ -55338,9 +55037,7 @@
 /turf/open/floor/wood,
 /area/station/command/heads_quarters/hop)
 "tDN" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/east,
 /turf/open/floor/plating,
 /area/station/maintenance/solars/port/fore)
 "tDR" = (
@@ -55673,9 +55370,7 @@
 	pixel_y = 4
 	},
 /obj/effect/turf_decal/tile/red/fourcorners,
-/obj/structure/sign/poster/contraband/clown{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/clown/directional/west,
 /turf/open/floor/iron/smooth_large,
 /area/station/service/theater)
 "tJZ" = (
@@ -56155,9 +55850,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/structure/sign/departments/minsky/engineering/engineering{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/minsky/engineering/engineering/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/decal/cleanable/dirt,
@@ -56449,9 +56142,7 @@
 	},
 /area/station/security/checkpoint/science/research)
 "tXG" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -56535,9 +56226,7 @@
 /area/station/science/xenobiology)
 "tZO" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
-/obj/structure/sign/poster/official/bless_this_spess{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/bless_this_spess/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/medical/morgue)
 "tZT" = (
@@ -56781,9 +56470,7 @@
 	pixel_y = 4;
 	req_access_txt = "55"
 	},
-/obj/structure/sign/warning/electric_shock{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/electric_shock/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/science/xenobiology)
 "udY" = (
@@ -56994,9 +56681,7 @@
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/security/prison)
 "ugO" = (
-/obj/structure/sign/poster/official/cleanliness{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/cleanliness/directional/east,
 /obj/structure/table,
 /obj/structure/railing,
 /obj/item/storage/box/beakers{
@@ -57280,6 +56965,11 @@
 /obj/item/cigbutt,
 /turf/open/floor/iron,
 /area/station/science/storage)
+"umU" = (
+/obj/structure/lattice,
+/obj/structure/sign/poster/contraband/free_drone/directional/north,
+/turf/open/space,
+/area/misc/space/nearstation)
 "unc" = (
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -57411,9 +57101,7 @@
 /turf/open/floor/iron,
 /area/station/security/courtroom)
 "uoZ" = (
-/obj/structure/sign/departments/minsky/security/security{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/minsky/security/security/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -57721,9 +57409,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /obj/machinery/atmospherics/components/unary/airlock_pump/unbolt_only{
 	dir = 8
 	},
@@ -57897,9 +57583,7 @@
 /turf/open/floor/iron,
 /area/station/science/storage)
 "uyn" = (
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /obj/structure/chair/fancy/bench/corporate/left{
 	cover_color = "#679340";
 	dir = 1
@@ -58165,10 +57849,9 @@
 /turf/open/floor/iron/dark,
 /area/station/engineering/gravity_generator)
 "uDe" = (
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -59116,10 +58799,9 @@
 /area/station/maintenance/starboard/fore)
 "uRF" = (
 /obj/machinery/vending/coffee,
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = 32
+	icon_state = "map-left-MS"
 	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
@@ -59379,10 +59061,9 @@
 /area/station/security/warden)
 "uWq" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = 32
+	icon_state = "map-left-MS"
 	},
 /obj/effect/turf_decal/stripes/corner{
 	dir = 1
@@ -59657,9 +59338,7 @@
 /area/station/engineering/atmos)
 "vbH" = (
 /obj/effect/turf_decal/tile/steelgrid/diagonal,
-/obj/structure/sign/poster/official/obey{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/obey/directional/west,
 /turf/open/floor/iron/white,
 /area/station/commons/toilet/restrooms)
 "vbO" = (
@@ -60055,9 +59734,7 @@
 /area/station/maintenance/port)
 "viP" = (
 /obj/machinery/vending/coffee,
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /obj/effect/turf_decal/trimline/black/filled/line{
 	dir = 8
 	},
@@ -60420,9 +60097,7 @@
 	c_tag = "Research Division Testing Range"
 	},
 /obj/structure/chair/stool/directional/west,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/south,
 /obj/effect/landmark/start/exploration,
 /obj/effect/turf_decal/tile/purple/fourcorners/contrasted,
 /turf/open/floor/iron,
@@ -60543,9 +60218,7 @@
 "vrD" = (
 /obj/item/kirbyplants/random,
 /obj/machinery/light/directional/east,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/wood,
 /area/station/commons/dorms)
 "vrJ" = (
@@ -60654,9 +60327,7 @@
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "vtp" = (
-/obj/structure/sign/plaques/kiddie{
-	pixel_y = 32
-	},
+/obj/structure/sign/plaques/kiddie/directional/north,
 /obj/structure/table,
 /obj/machinery/camera/directional/north{
 	c_tag = "AI Upload Chamber - Fore"
@@ -61338,10 +61009,9 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/port)
 "vGs" = (
-/obj/structure/sign/map/right{
+/obj/structure/sign/map/right/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-right-MS";
-	pixel_y = 32
+	icon_state = "map-right-MS"
 	},
 /obj/effect/turf_decal/tile/neutral{
 	dir = 1
@@ -61717,9 +61387,7 @@
 /turf/open/floor/plating,
 /area/station/hallway/secondary/entry)
 "vNU" = (
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -62190,9 +61858,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
 "vYw" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -62342,9 +62008,7 @@
 "wbx" = (
 /obj/structure/table/wood,
 /obj/item/paper,
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /turf/open/floor/wood,
 /area/station/commons/vacant_room/office)
 "wbA" = (
@@ -62622,10 +62286,9 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
-	icon_state = "map-left-MS";
-	pixel_y = 32
+	icon_state = "map-left-MS"
 	},
 /obj/machinery/light/directional/north,
 /turf/open/floor/iron,
@@ -63050,10 +62713,9 @@
 /obj/effect/turf_decal/tile/neutral{
 	dir = 4
 	},
-/obj/structure/sign/map/left{
+/obj/structure/sign/map/left/directional/north{
 	desc = "A framed picture of the station. Clockwise from security at the top (red), you see engineering (yellow), science (purple), escape (red and white), medbay (green), arrivals (blue and white), and finally cargo (brown).";
 	icon_state = "map-left-MS";
-	pixel_y = 32;
 	pixel_x = 11
 	},
 /turf/open/floor/iron/dark/side{
@@ -63153,9 +62815,7 @@
 /turf/open/floor/iron/smooth_half,
 /area/station/security/prison)
 "wpb" = (
-/obj/structure/sign/painting/library{
-	pixel_y = 32
-	},
+/obj/structure/sign/painting/library/directional/north,
 /turf/open/floor/wood,
 /area/station/service/library)
 "wpL" = (
@@ -63226,9 +62886,7 @@
 /area/station/medical/break_room)
 "wrD" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/brown{
@@ -63326,9 +62984,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/iron,
 /area/station/maintenance/starboard/greater)
 "wtp" = (
@@ -63625,9 +63281,7 @@
 "wzO" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/structure/sign/poster/official/work_for_a_future{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/work_for_a_future/directional/north,
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 1
 	},
@@ -63830,9 +63484,7 @@
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
 "wDE" = (
-/obj/structure/sign/warning/fire{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/fire/directional/east,
 /obj/machinery/light/small/directional/east,
 /obj/machinery/airlock_sensor/incinerator_atmos{
 	pixel_x = 8;
@@ -63853,9 +63505,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
 "wDJ" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/plating,
 /area/station/maintenance/aft)
 "wEd" = (
@@ -64437,9 +64087,7 @@
 /obj/machinery/light/small/directional/north{
 	pixel_x = -15
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /obj/structure/closet/secure_closet/personal/cabinet,
 /obj/item/clothing/head/costume/kitty,
 /obj/item/clothing/under/costume/maid,
@@ -64809,9 +64457,7 @@
 /turf/closed/wall/r_wall,
 /area/station/engineering/supermatter)
 "wVs" = (
-/obj/structure/sign/warning/secure_area{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/secure_area/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/yellow{
@@ -65398,9 +65044,7 @@
 /obj/effect/turf_decal/tile/neutral{
 	dir = 8
 	},
-/obj/structure/sign/departments/minsky/research/genetics{
-	pixel_x = -32
-	},
+/obj/structure/sign/departments/minsky/research/genetics/directional/west,
 /obj/structure/disposalpipe/segment{
 	dir = 1
 	},
@@ -65965,9 +65609,7 @@
 /area/station/commons/storage/primary)
 "xrY" = (
 /obj/machinery/atmospherics/components/binary/pump/on,
-/obj/structure/sign/warning/fire{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/fire/directional/east,
 /obj/machinery/atmospherics/pipe/layer_manifold/scrubbers/hidden{
 	dir = 4
 	},
@@ -66384,9 +66026,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/neutral,
-/obj/structure/sign/poster/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/random/directional/east,
 /obj/effect/turf_decal/tile/bar,
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
@@ -67054,9 +66694,7 @@
 /turf/open/floor/iron/white,
 /area/station/medical/medbay/lobby)
 "xLA" = (
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/entry)
@@ -67614,9 +67252,7 @@
 /turf/open/floor/iron/dark,
 /area/station/science/xenobiology)
 "xXd" = (
-/obj/structure/sign/warning/secure_area{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/secure_area/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
 	},
@@ -67683,9 +67319,7 @@
 "xYs" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/sink/directional/west,
-/obj/structure/sign/poster/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/random/directional/east,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
 	},
@@ -103155,7 +102789,7 @@ feE
 feE
 feE
 feE
-qPB
+dnc
 feE
 feE
 eZJ
@@ -103412,7 +103046,7 @@ feE
 feE
 feE
 feE
-mND
+dnc
 feE
 feE
 eZJ
@@ -103669,7 +103303,7 @@ feE
 feE
 feE
 feE
-mND
+dnc
 feE
 feE
 eZJ
@@ -103926,7 +103560,7 @@ feE
 feE
 feE
 feE
-mND
+dnc
 feE
 feE
 eZJ
@@ -104183,7 +103817,7 @@ feE
 feE
 feE
 feE
-qPB
+dnc
 feE
 feE
 eZJ
@@ -104440,7 +104074,7 @@ feE
 feE
 feE
 feE
-mND
+dnc
 feE
 feE
 eZJ
@@ -104697,7 +104331,7 @@ feE
 feE
 feE
 feE
-mND
+dnc
 feE
 feE
 eZJ
@@ -104954,7 +104588,7 @@ feE
 feE
 feE
 dQP
-qPB
+dnc
 eZJ
 eZJ
 eZJ
@@ -115001,14 +114635,14 @@ rtZ
 oGy
 eZJ
 iER
-ccM
-ccM
-ccM
+uNS
+uNS
+uNS
 iER
 iER
-ccM
-ccM
-ccM
+uNS
+uNS
+uNS
 iER
 iER
 iER
@@ -115016,9 +114650,9 @@ avW
 iER
 iER
 iER
-ccM
-ccM
-ccM
+uNS
+uNS
+uNS
 iER
 iER
 iER
@@ -115774,25 +115408,25 @@ nFG
 iER
 iER
 iER
-ccM
-ccM
-ccM
-ccM
+uNS
+uNS
+uNS
+uNS
 iER
-ccM
-ccM
-ccM
+uNS
+uNS
+uNS
 iER
 avW
 iER
-ccM
-ccM
-ccM
+uNS
+uNS
+uNS
 iER
-ccM
-ccM
-ccM
-ccM
+uNS
+uNS
+uNS
+uNS
 iER
 iER
 feE
@@ -116565,8 +116199,8 @@ feE
 feE
 feE
 lVR
-cJX
-eZJ
+jFK
+umU
 iER
 iER
 eZJ

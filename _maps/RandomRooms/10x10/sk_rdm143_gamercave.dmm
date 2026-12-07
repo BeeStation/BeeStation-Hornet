@@ -30,9 +30,7 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/cup/soda_cans/space_up,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/iron,
 /area/template_noop)
 "j" = (
@@ -89,9 +87,7 @@
 	pixel_y = 7
 	},
 /obj/item/reagent_containers/cup/soda_cans/space_up,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "x" = (
@@ -112,9 +108,7 @@
 "B" = (
 /obj/structure/table,
 /obj/effect/spawner/random/maintenance/two,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/iron,
 /area/template_noop)
 "C" = (

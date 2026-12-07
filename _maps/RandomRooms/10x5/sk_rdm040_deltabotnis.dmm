@@ -75,16 +75,12 @@
 "l" = (
 /obj/structure/sink/directional/west,
 /obj/effect/turf_decal/bot,
-/obj/structure/sign/departments/minsky/supply/hydroponics{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/minsky/supply/hydroponics/directional/east,
 /turf/open/floor/iron,
 /area/template_noop)
 "m" = (
 /obj/structure/sink/directional/east,
-/obj/structure/sign/warning/no_smoking{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/no_smoking/directional/west,
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
 /area/template_noop)

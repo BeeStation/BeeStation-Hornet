@@ -433,9 +433,8 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/light/small/directional/west,
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32;
-	pixel_y = 32
+/obj/structure/sign/warning/vacuum/directional/north{
+	pixel_x = -32
 	},
 /turf/open/floor/plating/airless,
 /area/shuttle/caravan/freighter2)
@@ -838,9 +837,8 @@
 /area/shuttle/caravan/freighter2)
 "pm" = (
 /obj/machinery/light/small/directional/west,
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32;
-	pixel_y = -32
+/obj/structure/sign/warning/vacuum/directional/south{
+	pixel_x = -32
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark/airless,
@@ -913,9 +911,8 @@
 "vV" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/light/small/directional/west,
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32;
-	pixel_y = -32
+/obj/structure/sign/warning/vacuum/directional/south{
+	pixel_x = -32
 	},
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
@@ -1173,9 +1170,8 @@
 /area/shuttle/caravan/freighter3)
 "YG" = (
 /obj/machinery/light/small/directional/west,
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32;
-	pixel_y = 32
+/obj/structure/sign/warning/vacuum/directional/north{
+	pixel_x = -32
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark/airless,

@@ -193,9 +193,7 @@
 /turf/open/floor/iron/cafeteria,
 /area/template_noop)
 "Z" = (
-/obj/structure/sign/barsign{
-	pixel_y = 32
-	},
+/obj/structure/sign/barsign/directional/north,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)

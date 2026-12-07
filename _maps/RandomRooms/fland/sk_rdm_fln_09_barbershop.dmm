@@ -139,9 +139,7 @@
 /turf/template_noop/closed,
 /area/template_noop)
 "L" = (
-/obj/structure/sign/poster/official/moth6{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/moth6/directional/west,
 /obj/machinery/light/directional/west,
 /obj/structure/table,
 /obj/item/reagent_containers/medspray/dye{

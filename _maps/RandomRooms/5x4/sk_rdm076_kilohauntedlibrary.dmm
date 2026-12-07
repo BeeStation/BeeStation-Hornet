@@ -12,9 +12,7 @@
 /obj/structure/chair/fancy/sofa/old{
 	color = "#c45c57"
 	},
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/wood,
 /area/template_noop)
 "e" = (
@@ -61,9 +59,8 @@
 /area/template_noop)
 "m" = (
 /obj/effect/decal/cleanable/blood/old,
-/obj/structure/sign/plaques/kiddie/library{
-	pixel_x = 32;
-	pixel_y = -32
+/obj/structure/sign/plaques/kiddie/library/directional/south{
+	pixel_x = 32
 	},
 /turf/open/floor/wood,
 /area/template_noop)
@@ -137,9 +134,7 @@
 /obj/effect/turf_decal/bot_white,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/cobweb,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/west,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/iron/dark,
 /area/template_noop)

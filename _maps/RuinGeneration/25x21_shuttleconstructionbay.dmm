@@ -243,9 +243,7 @@
 /turf/open/floor/mineral/titanium/airless,
 /area/template_noop)
 "IO" = (
-/obj/structure/sign/poster/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/random/directional/east,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/iron,
 /area/ruin/powered)
@@ -271,9 +269,7 @@
 /turf/open/floor/plating/airless,
 /area/template_noop)
 "Oy" = (
-/obj/structure/sign/nanotrasen{
-	pixel_x = 32
-	},
+/obj/structure/sign/nanotrasen/directional/east,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/iron,
 /area/ruin/powered)

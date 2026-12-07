@@ -1,5 +1,5 @@
 help: "Use the directional variants when possible."
-/obj/structure/sign/poster:
+/obj/structure/sign:
   banned_variables:
     pixel_x:
     pixel_y:

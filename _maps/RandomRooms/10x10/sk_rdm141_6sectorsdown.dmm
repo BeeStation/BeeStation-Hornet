@@ -2,9 +2,7 @@
 "bM" = (
 /obj/structure/closet,
 /obj/item/picket_sign,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "ce" = (
@@ -31,16 +29,12 @@
 /obj/machinery/shower{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/south,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "fy" = (
 /obj/machinery/shower,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /obj/machinery/light/small/directional/east,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
@@ -75,9 +69,7 @@
 /area/template_noop)
 "lo" = (
 /obj/structure/reagent_dispensers/water_cooler,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "mb" = (
@@ -253,9 +245,7 @@
 /area/template_noop)
 "UJ" = (
 /obj/structure/closet,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /obj/effect/spawner/random/maintenance/two,
 /turf/open/floor/monotile/steel,
 /area/template_noop)

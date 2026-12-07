@@ -745,18 +745,14 @@
 /area/ruin/syndicate_lava_base/bridge)
 "gZ" = (
 /obj/machinery/light/small/directional/west,
-/obj/structure/sign/warning/xeno_mining{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/xeno_mining/directional/west,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/port)
 "ha" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
 	},
-/obj/structure/sign/poster/contraband/syndiemoth{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/syndiemoth/directional/south,
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/wood,
@@ -1032,9 +1028,7 @@
 /turf/open/floor/iron/dark/textured,
 /area/ruin/syndicate_lava_base/brig)
 "kf" = (
-/obj/structure/sign/warning/fire{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/fire/directional/east,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/main)
 "kj" = (
@@ -1602,9 +1596,7 @@
 /turf/open/floor/catwalk_floor,
 /area/ruin/syndicate_lava_base/arrivals)
 "pf" = (
-/obj/structure/sign/warning/fire{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/fire/directional/east,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/port)
 "pg" = (
@@ -2405,9 +2397,7 @@
 	},
 /obj/machinery/power/smes/engineering,
 /obj/structure/cable/yellow,
-/obj/structure/sign/warning/electric_shock{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/electric_shock/directional/west,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/engineering)
 "xG" = (
@@ -2480,9 +2470,7 @@
 /area/ruin/syndicate_lava_base/medbay)
 "yC" = (
 /obj/machinery/light/small/directional/west,
-/obj/structure/sign/warning/xeno_mining{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/xeno_mining/directional/west,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/main)
 "yJ" = (
@@ -2803,9 +2791,7 @@
 /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{
 	dir = 1
 	},
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /turf/open/floor/engine/vacuum,
 /area/ruin/syndicate_lava_base/engineering)
 "CT" = (
@@ -3607,9 +3593,7 @@
 /turf/open/floor/iron/white,
 /area/ruin/syndicate_lava_base/chemistry)
 "LG" = (
-/obj/structure/sign/warning/fire{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/fire/directional/east,
 /obj/effect/turf_decal/trimline/red/filled/line{
 	dir = 4
 	},

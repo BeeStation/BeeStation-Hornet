@@ -45,9 +45,7 @@
 /obj/structure/chair/fancy/shuttle{
 	dir = 4
 	},
-/obj/structure/sign/poster/official/space_cops{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/space_cops/directional/south,
 /obj/machinery/light/directional/south,
 /turf/open/floor/iron/tech,
 /area/shuttle/hunter)
@@ -77,9 +75,7 @@
 "ei" = (
 /obj/effect/turf_decal/siding/thinplating/dark,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /obj/structure/closet/crate/freezer,
 /obj/item/storage/box/donkpockets/donkpocketspicy,
 /obj/item/storage/fancy/donut_box,
@@ -94,9 +90,7 @@
 /area/shuttle/hunter)
 "fp" = (
 /obj/effect/turf_decal/tile/dark/fourcorners/contrasted,
-/obj/structure/sign/poster/official/ian{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/ian/directional/west,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/turf_decal/delivery/white,
 /obj/effect/mob_spawn/human/fugitive_hunter{
@@ -124,9 +118,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/structure/sign/poster/contraband/busty_backdoor_xeno_babes_6{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/busty_backdoor_xeno_babes_6/directional/north,
 /obj/machinery/atmospherics/pipe/smart/simple/purple/hidden{
 	dir = 8
 	},
@@ -399,9 +391,7 @@
 /obj/effect/turf_decal/edges/techfloor{
 	dir = 1
 	},
-/obj/structure/sign/poster/official/anniversary_vintage_reprint{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/anniversary_vintage_reprint/directional/west,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/tech,
 /area/shuttle/hunter)
@@ -414,9 +404,7 @@
 	dir = 2
 	},
 /obj/effect/turf_decal/delivery,
-/obj/structure/sign/warning/no_smoking{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/no_smoking/directional/east,
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/tech,
 /area/shuttle/hunter)
@@ -516,9 +504,7 @@
 /area/shuttle/hunter)
 "zn" = (
 /obj/structure/lattice/catwalk/over,
-/obj/structure/sign/poster/contraband/missing_gloves{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/missing_gloves/directional/north,
 /obj/machinery/atmospherics/pipe/smart/simple/purple/hidden{
 	dir = 8
 	},
@@ -633,9 +619,7 @@
 "Hl" = (
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/bot/left,
-/obj/structure/sign/poster/official/moth4{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/moth4/directional/north,
 /obj/machinery/light/directional/north,
 /obj/machinery/suit_storage_unit/bounty,
 /turf/open/floor/iron/tech/grid,
@@ -647,9 +631,7 @@
 /obj/machinery/portable_atmospherics/canister/plasma,
 /obj/effect/turf_decal/bot/right,
 /obj/effect/turf_decal/bot/left,
-/obj/structure/sign/poster/contraband/tools{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/tools/directional/east,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/blood/gibs/robot_debris,
 /turf/open/floor/iron/tech/grid,
@@ -710,9 +692,7 @@
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/bountyhunters{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/bountyhunters/directional/north,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/hunter)
 "Ko" = (
@@ -737,16 +717,12 @@
 /obj/item/screwdriver{
 	pixel_y = -1
 	},
-/obj/structure/sign/poster/official/safety_internals{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/safety_internals/directional/west,
 /turf/open/floor/iron/tech,
 /area/shuttle/hunter)
 "Ly" = (
 /obj/effect/turf_decal/tile/dark/fourcorners/contrasted,
-/obj/structure/sign/poster/official/work_for_a_future{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/work_for_a_future/directional/south,
 /obj/effect/turf_decal/delivery/white,
 /obj/machinery/light/directional/east,
 /obj/effect/mob_spawn/human/fugitive_hunter{
@@ -889,9 +865,7 @@
 	pixel_y = -8;
 	pin = /obj/item/firing_pin
 	},
-/obj/structure/sign/poster/official/twelve_gauge{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/twelve_gauge/directional/north,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/tech/grid,
 /area/shuttle/hunter)
