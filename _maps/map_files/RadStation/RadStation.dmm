@@ -16126,12 +16126,11 @@
 /area/station/maintenance/starboard/aft)
 "gpG" = (
 /obj/effect/turf_decal/tile/red/fourcorners/contrasted,
-/obj/item/radio/intercom{
+/obj/item/radio/intercom/directional/north{
 	desc = "Talk through this. It looks like it has been modified to not broadcast.";
 	freerange = 1;
 	name = "Prison intercom";
-	prison_radio = 1;
-	pixel_y = 26
+	prison_radio = 1
 	},
 /turf/open/floor/prison,
 /area/station/security/prison)
@@ -58911,9 +58910,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
-/obj/item/radio/intercom{
-	pixel_y = -26
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/power/solar_control{
 	dir = 1
 	},

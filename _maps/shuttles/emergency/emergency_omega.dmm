@@ -64,9 +64,8 @@
 	pixel_x = -3;
 	pixel_y = 3
 	},
-/obj/item/radio/intercom{
-	name = "Station Intercom";
-	pixel_x = 26
+/obj/item/radio/intercom/directional/east{
+	name = "Station Intercom"
 	},
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
@@ -331,9 +330,8 @@
 /obj/item/pen,
 /obj/item/hand_labeler_refill,
 /obj/structure/sign/warning/no_smoking/circle/directional/west,
-/obj/item/radio/intercom{
-	name = "Station Intercom";
-	pixel_y = -26
+/obj/item/radio/intercom/directional/south{
+	name = "Station Intercom"
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/bot,
@@ -535,9 +533,8 @@
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "HX" = (
-/obj/item/radio/intercom{
-	name = "Station Intercom";
-	pixel_x = 26
+/obj/item/radio/intercom/directional/east{
+	name = "Station Intercom"
 	},
 /obj/machinery/stasis,
 /obj/effect/turf_decal/tile/blue/opposingcorners{

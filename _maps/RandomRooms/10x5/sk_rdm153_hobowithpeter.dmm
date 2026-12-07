@@ -137,9 +137,7 @@
 "L" = (
 /obj/structure/bed,
 /obj/item/bedsheet/random,
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/open/floor/carpet,
 /area/template_noop)
 "M" = (

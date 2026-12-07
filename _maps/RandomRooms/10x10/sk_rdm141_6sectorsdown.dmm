@@ -41,9 +41,7 @@
 "hp" = (
 /obj/structure/table,
 /obj/effect/spawner/random/maintenance,
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "iC" = (

@@ -115,9 +115,7 @@
 /area/template_noop)
 "V" = (
 /obj/structure/window/reinforced/spawner/directional/south,
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/mapping_helpers/burnt_floor,
 /turf/open/floor/plating,
 /area/template_noop)

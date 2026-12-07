@@ -105,9 +105,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "E" = (
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/open/floor/carpet/royalblue,
 /area/template_noop)
 "F" = (

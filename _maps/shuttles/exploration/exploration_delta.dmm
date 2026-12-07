@@ -401,10 +401,7 @@
 /obj/structure/chair/fancy/shuttle{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	frequency = 1453;
-	pixel_y = -30
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/light/small/directional/west,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)

@@ -109,9 +109,7 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "P" = (
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/machinery/light/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)

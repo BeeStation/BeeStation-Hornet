@@ -2090,12 +2090,11 @@
 /obj/effect/turf_decal/bot,
 /obj/item/pickaxe,
 /obj/item/shovel,
-/obj/item/radio/intercom{
+/obj/item/radio/intercom/directional/south{
 	broadcasting = 1;
 	frequency = 1447;
 	listening = 0;
-	name = "AI Intercom";
-	pixel_y = -26
+	name = "AI Intercom"
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai_monitored/turret_protected/ai_upload_foyer)
@@ -75079,12 +75078,11 @@
 /obj/item/paper_bin,
 /obj/item/pen,
 /obj/effect/decal/cleanable/dirt,
-/obj/item/radio/intercom{
+/obj/item/radio/intercom/directional/west{
 	broadcasting = 1;
 	frequency = 1423;
 	listening = 0;
-	name = "Interrogation Intercom";
-	pixel_x = -26
+	name = "Interrogation Intercom"
 	},
 /turf/open/floor/carpet/grimy,
 /area/station/security/office)

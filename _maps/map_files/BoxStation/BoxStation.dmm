@@ -598,9 +598,7 @@
 /area/station/maintenance/starboard/aft)
 "aoy" = (
 /obj/structure/table/reinforced,
-/obj/item/radio/intercom{
-	pixel_y = -26
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/item/paper_bin{
 	pixel_x = -3
 	},
@@ -9716,11 +9714,9 @@
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/fore)
 "eqU" = (
-/obj/item/radio/intercom{
-	dir = 8;
+/obj/item/radio/intercom/directional/north{
 	freerange = 1;
-	name = "Station Intercom (Telecomms)";
-	pixel_y = 26
+	name = "Station Intercom (Telecomms)"
 	},
 /obj/effect/turf_decal/tile/yellow/half/contrasted{
 	dir = 4
@@ -13438,9 +13434,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/aft)
 "fUr" = (
-/obj/item/radio/intercom{
-	pixel_x = -26
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
 	},
@@ -16704,9 +16698,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	pixel_x = 26
-	},
+/obj/item/radio/intercom/directional/east,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
 	},
@@ -30330,9 +30322,7 @@
 /turf/open/floor/iron/dark,
 /area/station/hallway/secondary/command)
 "mRm" = (
-/obj/item/radio/intercom/chapel{
-	pixel_x = 26
-	},
+/obj/item/radio/intercom/chapel/directional/east,
 /obj/structure/chair,
 /turf/open/floor/iron/dark,
 /area/station/service/chapel)
@@ -40995,9 +40985,7 @@
 /turf/open/space/basic,
 /area/misc/space/nearstation)
 "rvg" = (
-/obj/item/radio/intercom{
-	pixel_x = -26
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/open/floor/iron,
 /area/station/cargo/exploration_dock)
 "rvj" = (
@@ -47538,9 +47526,7 @@
 "ufB" = (
 /obj/machinery/suit_storage_unit/standard_unit,
 /obj/effect/turf_decal/tile/black/fourcorners,
-/obj/item/radio/intercom{
-	pixel_x = -26
-	},
+/obj/item/radio/intercom/directional/west,
 /turf/open/floor/iron/grid/steel,
 /area/station/ai_monitored/command/storage/eva)
 "ufH" = (
@@ -54425,9 +54411,7 @@
 /turf/open/floor/iron/dark,
 /area/station/medical/storage)
 "xcq" = (
-/obj/item/radio/intercom/chapel{
-	pixel_x = 26
-	},
+/obj/item/radio/intercom/chapel/directional/east,
 /obj/structure/chair{
 	dir = 1
 	},

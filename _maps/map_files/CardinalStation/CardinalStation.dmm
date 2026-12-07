@@ -9285,9 +9285,7 @@
 "cmB" = (
 /obj/effect/landmark/start/chaplain,
 /obj/structure/chair/fancy/comfy,
-/obj/item/radio/intercom/chapel{
-	pixel_x = 26
-	},
+/obj/item/radio/intercom/chapel/directional/east,
 /obj/machinery/light/floor,
 /obj/effect/turf_decal/siding/wood/end{
 	dir = 4
@@ -85128,11 +85126,9 @@
 	name = "Telecomms RC";
 	pixel_x = 30
 	},
-/obj/item/radio/intercom{
-	dir = 8;
+/obj/item/radio/intercom/directional/north{
 	freerange = 1;
-	name = "Station Intercom (Telecomms)";
-	pixel_y = 26
+	name = "Station Intercom (Telecomms)"
 	},
 /turf/open/floor/iron/tech/grid,
 /area/station/tcommsat/computer)
@@ -88074,9 +88070,7 @@
 /obj/structure/chair/wood/normal{
 	dir = 1
 	},
-/obj/item/radio/intercom/chapel{
-	pixel_x = 26
-	},
+/obj/item/radio/intercom/chapel/directional/east,
 /obj/machinery/light/floor,
 /obj/effect/turf_decal/siding/wood/end{
 	dir = 4

@@ -714,9 +714,7 @@
 /turf/open/floor/iron/dark,
 /area/station/science/xenobiology)
 "aqL" = (
-/obj/item/radio/intercom{
-	pixel_y = -26
-	},
+/obj/item/radio/intercom/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/security/courtroom)
 "ard" = (
@@ -1903,9 +1901,7 @@
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
 "aSh" = (
-/obj/item/radio/intercom{
-	pixel_x = 26
-	},
+/obj/item/radio/intercom/directional/east,
 /turf/closed/wall/r_wall,
 /area/station/security/office)
 "aSk" = (
@@ -5661,9 +5657,7 @@
 /area/station/hallway/primary/central)
 "csC" = (
 /obj/structure/cable/yellow,
-/obj/item/radio/intercom{
-	pixel_y = -26
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/camera/directional/south{
 	c_tag = "Storage Wing"
 	},
@@ -8934,9 +8928,7 @@
 /turf/open/floor/iron,
 /area/station/medical/morgue)
 "dHF" = (
-/obj/item/radio/intercom/chapel{
-	pixel_x = -26
-	},
+/obj/item/radio/intercom/chapel/directional/west,
 /obj/structure/chair,
 /turf/open/floor/iron/dark,
 /area/station/service/chapel/office)
@@ -19151,9 +19143,7 @@
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/security/brig)
 "hkp" = (
-/obj/item/radio/intercom{
-	pixel_y = -26
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/red{
 	dir = 8
@@ -22854,9 +22844,7 @@
 /area/station/maintenance/starboard/fore)
 "iDG" = (
 /obj/machinery/light/directional/north,
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -27205,9 +27193,7 @@
 /area/station/maintenance/aft)
 "kan" = (
 /obj/machinery/light/small/directional/south,
-/obj/item/radio/intercom{
-	pixel_y = -26
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/structure/cable/yellow,
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -31752,9 +31738,7 @@
 /obj/effect/turf_decal/tile/red{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/machinery/camera/directional/north{
 	c_tag = "Security - Hallway - Entrance"
 	},
@@ -39582,9 +39566,7 @@
 /area/station/maintenance/fore)
 "oko" = (
 /obj/machinery/light/directional/west,
-/obj/item/radio/intercom{
-	pixel_x = -26
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 4
 	},
@@ -42870,9 +42852,7 @@
 	},
 /area/station/commons/locker)
 "psI" = (
-/obj/item/radio/intercom{
-	pixel_y = -26
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/wood,
 /area/station/command/heads_quarters/captain/private)
@@ -43559,9 +43539,7 @@
 /turf/open/space/basic,
 /area/station/ai_monitored/security/armory)
 "pGj" = (
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tile/red/half{
 	dir = 4
 	},
@@ -53193,9 +53171,7 @@
 /turf/open/floor/iron/white,
 /area/station/science/mixing)
 "sYY" = (
-/obj/item/radio/intercom/chapel{
-	pixel_x = 26
-	},
+/obj/item/radio/intercom/chapel/directional/east,
 /obj/structure/chair{
 	dir = 1
 	},
@@ -53228,9 +53204,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/fore)
 "tac" = (
-/obj/item/radio/intercom{
-	pixel_x = -26
-	},
+/obj/item/radio/intercom/directional/west,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/blue,
@@ -58880,9 +58854,7 @@
 /turf/open/floor/iron/dark,
 /area/station/engineering/main)
 "uTp" = (
-/obj/item/radio/intercom{
-	pixel_y = -26
-	},
+/obj/item/radio/intercom/directional/south,
 /obj/machinery/camera/directional/south{
 	c_tag = "Locker Room Port"
 	},

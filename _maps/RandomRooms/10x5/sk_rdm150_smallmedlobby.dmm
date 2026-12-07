@@ -128,9 +128,7 @@
 /obj/structure/chair/fancy/comfy{
 	color = "#66b266"
 	},
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tile/blue/half/contrasted{
 	dir = 4
 	},
