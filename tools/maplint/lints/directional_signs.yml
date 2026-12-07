@@ -3,5 +3,3 @@ help: "Use the directional variants when possible."
   banned_variables:
     pixel_x:
     pixel_y:
-  banned_neighbors:
-    - /turf/closed
