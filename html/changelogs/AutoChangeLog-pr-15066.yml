@@ -1,0 +1,5 @@
+author: Isaacnml
+delete-after: true
+changes:
+  - rscadd: Gifts can now roll in the mail pool, ranging from 1st of december to 23rd
+      with a really small chance
