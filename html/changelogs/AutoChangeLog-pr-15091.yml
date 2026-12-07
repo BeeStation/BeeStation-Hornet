@@ -1,7 +1,0 @@
-author: mrmanlikesbt
-delete-after: true
-changes:
-  - map: A ton of mapped objects now use their directional helpers. If you see any
-      wallmounted things clipping into eachother, please report it on GitHub
-  - map: Fixed posters and other wall mounted things spawning on non-walls during
-      random room generation
