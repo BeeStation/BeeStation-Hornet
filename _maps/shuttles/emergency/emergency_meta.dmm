@@ -76,10 +76,7 @@
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "at" = (
-/obj/machinery/status_display/evac{
-	dir = 8;
-	pixel_x = 32
-	},
+/obj/machinery/status_display/evac/directional/east,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "au" = (

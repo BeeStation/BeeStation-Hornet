@@ -123,9 +123,7 @@
 /turf/open/floor/mineral/titanium/yellow,
 /area/shuttle/mining)
 "F" = (
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/effect/turf_decal/tile/brown/opposingcorners,
 /turf/open/floor/mineral/titanium/yellow,
 /area/shuttle/mining)

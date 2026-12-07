@@ -339,9 +339,7 @@
 /turf/open/floor/iron,
 /area/shuttle/arrival)
 "xX" = (
-/obj/machinery/status_display/ai{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/ai/directional/east,
 /obj/item/kirbyplants{
 	icon_state = "plant-21"
 	},
@@ -376,9 +374,7 @@
 /turf/open/floor/iron,
 /area/shuttle/arrival)
 "VX" = (
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/item/kirbyplants{
 	icon_state = "plant-21"
 	},

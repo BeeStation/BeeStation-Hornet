@@ -364,10 +364,7 @@
 	id = "MailConv"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/status_display/supply{
-	pixel_x = 1;
-	pixel_y = 32
-	},
+/obj/machinery/status_display/supply/directional/north,
 /turf/open/floor/iron/dark,
 /area/shuttle/supply)
 "S" = (

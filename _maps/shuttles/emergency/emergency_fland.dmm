@@ -688,9 +688,7 @@
 /obj/machinery/computer/station_alert,
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/pod/dark,
 /area/shuttle/escape)
 "Am" = (
@@ -908,9 +906,7 @@
 /obj/machinery/computer/crew,
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/pod/dark,
 /area/shuttle/escape)
 "Jx" = (

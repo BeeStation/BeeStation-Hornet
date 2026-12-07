@@ -2267,9 +2267,7 @@
 /obj/item/storage/secure/safe{
 	pixel_x = 32
 	},
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -4227,9 +4225,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/secondary/command)
 "bUi" = (
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 8
 	},
@@ -6167,9 +6163,7 @@
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
-/obj/machinery/status_display/supply{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/supply/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -8015,9 +8009,7 @@
 /turf/closed/wall/r_wall,
 /area/station/maintenance/starboard/fore)
 "dnN" = (
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/neutral{
@@ -8718,9 +8710,7 @@
 	pixel_x = -25;
 	pixel_y = 25
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/structure/extinguisher_cabinet/directional/west,
 /obj/machinery/computer/apc_control,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -10009,9 +9999,7 @@
 	pixel_x = -2;
 	pixel_y = 4
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/light/small/directional/north,
 /obj/machinery/firealarm/directional/east,
 /obj/machinery/camera/directional/north{
@@ -10286,9 +10274,7 @@
 /turf/open/floor/iron/checker,
 /area/station/service/kitchen)
 "edL" = (
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/machinery/computer/station_alert,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
@@ -10304,9 +10290,7 @@
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
 "edV" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/light/directional/north,
 /obj/machinery/camera/directional/north{
 	c_tag = "Courtroom"
@@ -11108,9 +11092,7 @@
 /turf/open/floor/wood,
 /area/station/medical/exam_room)
 "esp" = (
-/obj/machinery/status_display/supply{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/supply/directional/north,
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -11229,9 +11211,7 @@
 /turf/open/floor/iron/white,
 /area/station/science/lab)
 "euH" = (
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/machinery/camera/directional/west{
 	c_tag = "Central Primary Hallway - Starboard - Kitchen"
 	},
@@ -12186,9 +12166,7 @@
 /obj/machinery/camera/directional/south{
 	c_tag = "Arrivals - Middle Arm - Far"
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /obj/effect/turf_decal/stripes/line,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/iron,
@@ -13547,9 +13525,7 @@
 	use_power = 0
 	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
-/obj/machinery/status_display/evac{
-	pixel_y = 31
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/structure/sink/directional/west,
 /turf/open/floor/iron/dark,
 /area/station/medical/surgery)
@@ -14319,9 +14295,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/aft)
 "fAb" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 4
 	},
@@ -14796,9 +14770,7 @@
 "fJK" = (
 /obj/structure/table,
 /obj/machinery/light/directional/east,
-/obj/machinery/status_display/evac{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/evac/directional/east,
 /obj/machinery/flasher{
 	id = "AI";
 	pixel_y = -24
@@ -14834,9 +14806,7 @@
 /turf/open/floor/iron/techmaint,
 /area/station/science/shuttledock)
 "fJV" = (
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/item/storage/toolbox/mechanical{
 	pixel_x = -1;
 	pixel_y = 4
@@ -16552,9 +16522,7 @@
 /turf/open/floor/iron,
 /area/station/maintenance/starboard/fore)
 "gpZ" = (
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/structure/disposalpipe/segment{
 	dir = 6
 	},
@@ -19246,9 +19214,7 @@
 	},
 /area/station/service/chapel)
 "hmd" = (
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 4
 	},
@@ -19461,9 +19427,7 @@
 /obj/structure/table,
 /obj/item/clipboard,
 /obj/item/stamp/quartermaster,
-/obj/machinery/status_display/supply{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/supply/directional/east,
 /turf/open/floor/iron,
 /area/station/cargo/qm)
 "hpZ" = (
@@ -19778,9 +19742,7 @@
 /area/station/medical/surgery)
 "hvn" = (
 /obj/machinery/light/directional/north,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 4
 	},
@@ -21317,9 +21279,7 @@
 /turf/open/floor/iron/dark,
 /area/station/engineering/atmospherics_engine)
 "icx" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -21986,9 +21946,7 @@
 /area/station/maintenance/starboard/greater)
 "inQ" = (
 /obj/machinery/light/directional/east,
-/obj/machinery/status_display/evac{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/evac/directional/east,
 /obj/structure/bed/double,
 /obj/item/bedsheet/double/cmo,
 /obj/effect/turf_decal/siding/wideplating/dark{
@@ -22485,9 +22443,7 @@
 /area/station/engineering/atmos)
 "ixz" = (
 /obj/structure/rack,
-/obj/machinery/status_display/ai{
-	pixel_y = 31
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/effect/spawner/random/techstorage/medical_all,
 /turf/open/floor/iron/dark,
 /area/station/engineering/storage/tech)
@@ -25244,9 +25200,7 @@
 /area/station/engineering/atmos)
 "jry" = (
 /obj/machinery/light/directional/east,
-/obj/machinery/status_display/ai{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/ai/directional/east,
 /turf/open/floor/circuit,
 /area/station/ai_monitored/turret_protected/ai)
 "jrL" = (
@@ -26124,9 +26078,7 @@
 /turf/open/floor/iron,
 /area/station/maintenance/aft)
 "jGt" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/camera/directional/north{
 	c_tag = "Bridge - Central"
 	},
@@ -28977,9 +28929,7 @@
 /obj/structure/displaycase/captain{
 	pixel_y = 5
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/siding/wood{
 	dir = 9
 	},
@@ -32417,9 +32367,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/disposal/incinerator)
 "lTh" = (
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/machinery/porta_turret/ai,
 /obj/machinery/computer/security/telescreen/rd{
 	dir = 4;
@@ -33118,9 +33066,7 @@
 /turf/open/floor/iron,
 /area/station/medical/break_room)
 "mdL" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 2
-	},
+/obj/machinery/status_display/evac,
 /turf/closed/wall,
 /area/station/service/hydroponics/garden)
 "meg" = (
@@ -33662,9 +33608,7 @@
 	},
 /area/station/tcommsat/server)
 "mpG" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/command)
@@ -34287,9 +34231,7 @@
 /turf/open/floor/iron,
 /area/station/engineering/main)
 "myN" = (
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/item/kirbyplants/random,
 /turf/open/floor/iron/cafeteria{
 	dir = 5
@@ -34379,9 +34321,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/aft)
 "mAO" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/structure/table/wood,
 /obj/item/pinpointer/nuke,
 /obj/item/disk/nuclear,
@@ -34672,9 +34612,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/starboard)
 "mFw" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/spawner/xmastree/rdrod,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
@@ -35149,9 +35087,7 @@
 /turf/open/floor/iron/dark,
 /area/station/service/chapel/office)
 "mNS" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 1
 	},
@@ -37199,10 +37135,9 @@
 	dir = 8
 	},
 /obj/machinery/light/directional/north,
-/obj/machinery/status_display/door_timer{
+/obj/machinery/status_display/door_timer/directional/north{
 	id = "cell";
-	name = "Solitary confinement timer";
-	pixel_y = 32
+	name = "Solitary confinement timer"
 	},
 /turf/open/floor/prison,
 /area/station/security/prison)
@@ -37623,9 +37558,7 @@
 /turf/open/floor/prison,
 /area/station/security/prison)
 "nBC" = (
-/obj/machinery/status_display/supply{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/supply/directional/north,
 /obj/structure/table,
 /obj/item/folder/yellow,
 /obj/effect/turf_decal/tile/brown/half/contrasted{
@@ -37928,9 +37861,7 @@
 /obj/structure/chair/office{
 	dir = 4
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/ai_monitored/turret_protected/ai)
 "nHc" = (
@@ -38993,9 +38924,7 @@
 /area/station/service/hydroponics/garden)
 "oai" = (
 /obj/machinery/recharge_station,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
@@ -40271,9 +40200,7 @@
 /area/station/medical/medbay/aft)
 "owz" = (
 /obj/machinery/light/directional/north,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
@@ -41523,9 +41450,7 @@
 	pixel_x = 19;
 	pixel_y = 4
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = 34
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/spawner/random/entertainment/arcade,
 /turf/open/floor/iron/dark/side{
 	dir = 1
@@ -41852,17 +41777,13 @@
 /turf/open/floor/iron,
 /area/station/maintenance/port/fore)
 "pbG" = (
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/machinery/vending/medical,
 /obj/machinery/light/directional/west,
 /turf/open/floor/iron,
 /area/station/medical/genetics/cloning)
 "pbP" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/porta_turret/ai,
 /obj/machinery/computer/security/telescreen/minisat{
 	dir = 8;
@@ -42196,9 +42117,7 @@
 /obj/item/assembly/flash/handheld/weak,
 /obj/item/assembly/flash/handheld/weak,
 /obj/item/assembly/flash/handheld/weak,
-/obj/machinery/status_display/ai{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/ai/directional/east,
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/station/science/robotics/lab)
@@ -43562,9 +43481,7 @@
 /obj/structure/closet/l3closet/virology,
 /obj/item/storage/box/gloves,
 /obj/effect/turf_decal/box,
-/obj/machinery/status_display/ai{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/ai/directional/east,
 /turf/open/floor/iron/grid/steel,
 /area/station/medical/virology)
 "pGG" = (
@@ -43604,9 +43521,7 @@
 /area/station/maintenance/fore)
 "pHm" = (
 /obj/machinery/vending/cigarette,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/iron/white/side{
 	dir = 4
@@ -46211,9 +46126,7 @@
 /turf/open/floor/iron/dark/textured,
 /area/station/security/interrogation)
 "qAJ" = (
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -46719,9 +46632,7 @@
 /area/station/maintenance/disposal/incinerator)
 "qLs" = (
 /obj/machinery/teleport/station,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/station/ai_monitored/turret_protected/aisat/foyer)
@@ -48200,9 +48111,7 @@
 /turf/open/space,
 /area/misc/space/nearstation)
 "rhx" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/dark,
@@ -48438,9 +48347,7 @@
 /area/station/hallway/secondary/entry)
 "rli" = (
 /obj/machinery/light/directional/west,
-/obj/machinery/status_display/ai{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/ai/directional/west,
 /turf/open/floor/circuit,
 /area/station/ai_monitored/turret_protected/ai)
 "rll" = (
@@ -48569,9 +48476,7 @@
 /area/station/medical/break_room)
 "rnx" = (
 /obj/machinery/holopad,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/light/directional/north,
 /turf/open/floor/iron/dark,
 /area/station/command/bridge)
@@ -48695,9 +48600,7 @@
 /area/station/engineering/main)
 "rrh" = (
 /obj/structure/table/wood,
-/obj/machinery/status_display/evac{
-	pixel_y = 31
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/item/book/manual/wiki/tcomms,
 /obj/item/folder/blue,
 /obj/item/pen,
@@ -49980,9 +49883,7 @@
 	name = "Station Intercom (Captain)";
 	pixel_x = 28
 	},
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/machinery/keycard_auth{
 	pixel_x = 24;
 	pixel_y = 24
@@ -51058,9 +50959,7 @@
 /obj/effect/turf_decal/tile/neutral{
 	dir = 8
 	},
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
 "snu" = (
@@ -52246,9 +52145,7 @@
 /turf/open/floor/engine,
 /area/station/engineering/atmospherics_engine)
 "sIm" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/bot_white,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
@@ -52761,9 +52658,8 @@
 /turf/open/floor/engine,
 /area/station/maintenance/department/science/xenobiology)
 "sQY" = (
-/obj/machinery/status_display/evac{
-	pixel_x = 32;
-	pixel_y = 32
+/obj/machinery/status_display/evac/directional/north{
+	pixel_x = 32
 	},
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 8
@@ -53048,9 +52944,7 @@
 /obj/effect/turf_decal/tile/blue{
 	dir = 8
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /obj/machinery/vending/coffee,
 /turf/open/floor/iron/white,
 /area/station/medical/surgery)
@@ -54999,9 +54893,7 @@
 /turf/open/floor/iron,
 /area/station/cargo/sorting)
 "tDF" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/structure/bed/dogbed/ian,
 /mob/living/basic/pet/dog/corgi/ian,
 /obj/effect/turf_decal/siding/wood,
@@ -56487,9 +56379,7 @@
 /obj/structure/chair/office{
 	dir = 8
 	},
-/obj/machinery/status_display/ai{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/ai/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/ai_monitored/turret_protected/ai)
 "uew" = (
@@ -56680,9 +56570,7 @@
 /turf/closed/wall,
 /area/station/medical/medbay/lobby)
 "ugW" = (
-/obj/machinery/status_display/evac{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/evac/directional/east,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/turf_decal/tile/blue{
 	dir = 4
@@ -57301,9 +57189,7 @@
 "uti" = (
 /obj/effect/turf_decal/tile/steelgrid/diagonal,
 /obj/machinery/light/directional/north,
-/obj/machinery/status_display/evac{
-	pixel_y = 34
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/iron/white,
 /area/station/commons/toilet/restrooms)
 "utG" = (
@@ -58192,9 +58078,7 @@
 /area/station/maintenance/port)
 "uHz" = (
 /obj/machinery/light/directional/north,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 1
 	},
@@ -58790,9 +58674,7 @@
 	pixel_x = -28;
 	pixel_y = 23
 	},
-/obj/machinery/status_display/supply{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/supply/directional/north,
 /obj/machinery/conveyor{
 	dir = 5;
 	id = "QMLoad2"
@@ -60416,9 +60298,7 @@
 /area/station/service/bar)
 "vvn" = (
 /obj/structure/table/wood,
-/obj/machinery/status_display/ai{
-	pixel_y = 31
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/item/flashlight/lamp,
 /turf/open/floor/carpet/grimy,
 /area/station/tcommsat/computer)
@@ -60830,9 +60710,7 @@
 /turf/closed/wall,
 /area/station/construction/storage_wing)
 "vCv" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /obj/structure/cable,
 /turf/open/floor/iron/dark,
@@ -61482,9 +61360,7 @@
 /turf/closed/wall,
 /area/station/service/chapel/office)
 "vQt" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/camera/directional/north{
 	c_tag = "Engineering - Power Monitoring"
 	},
@@ -62029,9 +61905,7 @@
 /area/station/engineering/atmos)
 "wcv" = (
 /obj/structure/cable/yellow,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 8
 	},
@@ -62537,9 +62411,7 @@
 /turf/open/floor/iron/dark,
 /area/station/security/brig)
 "wlo" = (
-/obj/machinery/status_display/ai{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/ai/directional/west,
 /obj/machinery/light/directional/west,
 /turf/open/floor/circuit,
 /area/station/ai_monitored/turret_protected/ai)
@@ -62882,9 +62754,7 @@
 	pixel_x = 24;
 	pixel_y = 11
 	},
-/obj/machinery/status_display/ai{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/ai/directional/south,
 /obj/machinery/camera/directional/east{
 	c_tag = "Medbay - Surgery";
 	name = "medbay camera"
@@ -63775,9 +63645,7 @@
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/rd)
 "wJK" = (
-/obj/machinery/status_display/supply{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/supply/directional/north,
 /obj/effect/turf_decal/tile/brown/half/contrasted{
 	dir = 4
 	},
@@ -64505,8 +64373,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/cable/yellow,
-/obj/machinery/status_display/evac{
-	pixel_y = 32;
+/obj/machinery/status_display/evac/directional/north{
 	pixel_x = -32
 	},
 /turf/open/floor/iron/dark/corner{
@@ -64802,9 +64669,7 @@
 	c_tag = "Council Chamber"
 	},
 /obj/machinery/light/directional/north,
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /turf/open/floor/iron/dark,
 /area/station/command/bridge)
 "xcQ" = (
@@ -64896,9 +64761,7 @@
 /area/station/maintenance/starboard)
 "xdT" = (
 /obj/machinery/light/directional/north,
-/obj/machinery/status_display/evac{
-	pixel_y = 30
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/photocopier{
 	pixel_y = 3
 	},
@@ -65598,9 +65461,8 @@
 	},
 /area/station/engineering/main)
 "xss" = (
-/obj/machinery/status_display/evac{
-	pixel_x = -32;
-	pixel_y = 32
+/obj/machinery/status_display/evac/directional/north{
+	pixel_x = -32
 	},
 /obj/effect/turf_decal/siding/dark/corner,
 /turf/open/floor/iron/dark,
@@ -67208,9 +67070,7 @@
 /area/station/commons/locker)
 "xWP" = (
 /obj/structure/closet/emcloset,
-/obj/machinery/status_display/supply{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/supply/directional/north,
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted{
 	dir = 1
 	},
@@ -67772,9 +67632,7 @@
 /obj/structure/table,
 /obj/item/ai_module/reset,
 /obj/machinery/light/directional/west,
-/obj/machinery/status_display/ai{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/ai/directional/west,
 /obj/machinery/flasher{
 	id = "AI";
 	pixel_y = -24

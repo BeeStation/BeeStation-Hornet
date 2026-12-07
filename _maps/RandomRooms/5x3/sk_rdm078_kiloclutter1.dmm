@@ -7,9 +7,7 @@
 	icon_state = "0"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "b" = (

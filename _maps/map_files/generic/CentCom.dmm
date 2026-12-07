@@ -1149,9 +1149,7 @@
 	dir = 1
 	},
 /obj/machinery/light/directional/south,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/control)
 "acL" = (
@@ -1680,9 +1678,7 @@
 	},
 /area/centcom/central_command_areas/supplypod/loading/ert)
 "aed" = (
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/item/kirbyplants/random,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
@@ -13561,9 +13557,7 @@
 /turf/closed/wall/mineral/titanium,
 /area/centcom/central_command_areas/evacuation/ship)
 "aLt" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "aLv" = (
@@ -15084,9 +15078,7 @@
 /obj/effect/turf_decal/tile/yellow/opposingcorners{
 	dir = 1
 	},
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/machinery/light/directional/north,
 /obj/structure/railing/corner,
 /obj/structure/railing/corner{
@@ -15146,9 +15138,7 @@
 /area/centcom/central_command_areas/holding)
 "aPM" = (
 /obj/structure/bookcase/random,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
 	},

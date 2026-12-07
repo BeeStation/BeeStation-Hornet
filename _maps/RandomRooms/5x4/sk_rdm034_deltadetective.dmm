@@ -41,9 +41,7 @@
 "k" = (
 /obj/structure/frame/computer,
 /obj/machinery/light/small/directional/west,
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/item/circuitboard/computer/records/security,
 /turf/open/floor/carpet/red,
 /area/template_noop)

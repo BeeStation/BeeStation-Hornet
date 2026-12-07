@@ -2328,9 +2328,7 @@
 /turf/open/floor/iron/dark,
 /area/station/cargo/storage)
 "aRo" = (
-/obj/machinery/status_display/evac{
-	pixel_x = 33
-	},
+/obj/machinery/status_display/evac/directional/east,
 /obj/structure/disposalpipe/segment,
 /obj/effect/turf_decal/guideline/guideline_edge/yellow{
 	dir = 4
@@ -3270,10 +3268,7 @@
 /obj/effect/turf_decal/siding/wideplating/dark{
 	dir = 6
 	},
-/obj/machinery/status_display/supply{
-	pixel_x = 33;
-	pixel_y = -1
-	},
+/obj/machinery/status_display/supply/directional/east,
 /obj/structure/filingcabinet/chestdrawer,
 /turf/open/floor/carpet/orange,
 /area/station/cargo/qm)
@@ -12870,9 +12865,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /obj/effect/turf_decal/guideline/guideline_in/green{
 	color = "#439C1E";
 	dir = 1
@@ -16633,9 +16626,7 @@
 	dir = 1
 	},
 /obj/machinery/teleport/station,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /turf/open/floor/iron/dark,
 /area/station/command/teleporter)
 "gAO" = (
@@ -17197,9 +17188,7 @@
 /turf/open/floor/iron/dark,
 /area/station/security/prison)
 "gNJ" = (
-/obj/machinery/status_display/evac{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/evac/directional/east,
 /obj/structure/closet/crate/goldcrate,
 /obj/effect/turf_decal/delivery,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
@@ -18860,10 +18849,7 @@
 	req_access = "0"
 	},
 /obj/effect/turf_decal/bot,
-/obj/machinery/status_display/evac{
-	pixel_x = -31;
-	pixel_y = -1
-	},
+/obj/machinery/status_display/evac/directional/west,
 /turf/open/floor/holofloor/wood,
 /area/station/security/office)
 "hvF" = (
@@ -19213,10 +19199,9 @@
 "hAL" = (
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/red/fourcorners/contrasted,
-/obj/machinery/status_display/door_timer{
+/obj/machinery/status_display/door_timer/directional/south{
 	id = "cell";
-	name = "Solitary confinement timer";
-	pixel_y = -32
+	name = "Solitary confinement timer"
 	},
 /turf/open/floor/prison,
 /area/station/security/prison)
@@ -20973,9 +20958,7 @@
 /turf/open/floor/circuit/green,
 /area/station/science/robotics/mechbay)
 "ikZ" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/tile/blue/opposingcorners{
 	dir = 1
 	},
@@ -22739,9 +22722,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
-/obj/machinery/status_display/supply{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/supply/directional/south,
 /mob/living/simple_animal/bot/mulebot{
 	home_destination = "QM #2";
 	suffix = "#2"
@@ -23029,10 +23010,9 @@
 /area/station/science/research)
 "jeD" = (
 /obj/effect/turf_decal/tile/red/fourcorners/contrasted,
-/obj/machinery/status_display/door_timer{
+/obj/machinery/status_display/door_timer/directional/east{
 	id = "cell";
-	name = "Solitary confinement timer";
-	pixel_x = 32
+	name = "Solitary confinement timer"
 	},
 /obj/effect/spawner/random/maintenance,
 /obj/machinery/camera/directional/east,
@@ -23248,9 +23228,7 @@
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/white/side{
 	dir = 10
@@ -23695,9 +23673,7 @@
 	pixel_y = 2
 	},
 /obj/effect/spawner/random/maintenance,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/wood,
 /area/station/maintenance/port/aft)
 "jqw" = (
@@ -26663,9 +26639,7 @@
 /turf/open/floor/iron,
 /area/station/ai_monitored/security/armory)
 "ktX" = (
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/structure/table/reinforced,
 /obj/item/crowbar/red,
 /obj/item/wrench,
@@ -27264,9 +27238,7 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/iron,
 /area/station/commons/dorms)
 "kJI" = (
@@ -27874,9 +27846,7 @@
 /mob/living/basic/pet/dog/bullterrier/tyson{
 	density = 0
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/iron/dark,
 /area/station/security/warden)
 "kVA" = (
@@ -28236,9 +28206,7 @@
 	pixel_x = 6;
 	pixel_y = 17
 	},
-/obj/machinery/status_display/evac{
-	pixel_x = -31
-	},
+/obj/machinery/status_display/evac/directional/west,
 /turf/open/floor/iron,
 /area/station/science/lab)
 "laM" = (
@@ -30439,9 +30407,7 @@
 	dir = 6
 	},
 /obj/machinery/telecomms/processor/preset_four,
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/machinery/atmospherics/pipe/heat_exchanging/simple{
 	dir = 10
 	},
@@ -30814,9 +30780,7 @@
 /area/station/engineering/atmos)
 "lWY" = (
 /obj/structure/lattice,
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /turf/open/space/basic,
 /area/misc/space/nearstation)
 "lXq" = (
@@ -31524,9 +31488,7 @@
 /turf/open/floor/noslip/standard,
 /area/station/commons/toilet)
 "mkh" = (
-/obj/machinery/status_display/ai{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/ai/directional/east,
 /obj/machinery/light/small/directional/north,
 /obj/item/reagent_containers/cup/bucket{
 	pixel_x = 10;
@@ -32955,10 +32917,9 @@
 	pixel_y = 17
 	},
 /obj/machinery/light/small/directional/south,
-/obj/machinery/status_display/door_timer{
+/obj/machinery/status_display/door_timer/directional/north{
 	id = "cell";
-	name = "Solitary confinement timer";
-	pixel_y = 32
+	name = "Solitary confinement timer"
 	},
 /obj/effect/spawner/random/maintenance,
 /turf/open/floor/iron/freezer,
@@ -35663,9 +35624,7 @@
 /obj/effect/turf_decal/siding/wideplating/dark{
 	dir = 5
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/carpet/orange,
 /area/station/cargo/qm)
 "nHg" = (
@@ -35780,9 +35739,7 @@
 /turf/closed/wall,
 /area/station/command/bridge)
 "nJi" = (
-/obj/machinery/status_display/ai{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/ai/directional/west,
 /obj/item/aicard,
 /obj/item/ai_module/reset,
 /obj/item/pai_card{
@@ -38239,9 +38196,7 @@
 /turf/open/floor/iron/tech,
 /area/station/science/xenobiology)
 "oJo" = (
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
 /area/station/engineering/main)
@@ -40765,10 +40720,9 @@
 /obj/effect/turf_decal/guideline/guideline_half_edge/red{
 	dir = 5
 	},
-/obj/machinery/status_display/door_timer{
+/obj/machinery/status_display/door_timer/directional/east{
 	id = "cell";
-	name = "Solitary confinement timer";
-	pixel_x = 32
+	name = "Solitary confinement timer"
 	},
 /turf/open/floor/iron,
 /area/station/security/brig)
@@ -40779,9 +40733,7 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 8
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /turf/open/floor/iron,
 /area/station/commons/dorms)
 "pHr" = (
@@ -41060,9 +41012,7 @@
 	},
 /obj/structure/closet/secure_closet/brig,
 /obj/effect/turf_decal/bot,
-/obj/machinery/status_display/evac{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/evac/directional/east,
 /turf/open/floor/iron/dark,
 /area/station/security/brig/dock)
 "pMs" = (
@@ -42331,9 +42281,7 @@
 	dir = 1;
 	pixel_y = 2
 	},
-/obj/machinery/status_display/supply{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/supply/directional/south,
 /obj/machinery/firealarm/directional/east,
 /turf/open/floor/iron,
 /area/station/cargo/qm)
@@ -42661,9 +42609,8 @@
 /turf/open/floor/iron/dark,
 /area/station/service/chapel/office)
 "qwy" = (
-/obj/machinery/status_display/supply{
-	pixel_x = 1;
-	pixel_y = 32
+/obj/machinery/status_display/supply/directional/north{
+	pixel_x = 1
 	},
 /obj/machinery/conveyor{
 	dir = 8;
@@ -44543,10 +44490,9 @@
 /turf/open/floor/catwalk_floor,
 /area/station/maintenance/port/central)
 "rbc" = (
-/obj/machinery/status_display/door_timer{
+/obj/machinery/status_display/door_timer/directional/east{
 	id = "cell";
-	name = "Solitary confinement timer";
-	pixel_x = 32
+	name = "Solitary confinement timer"
 	},
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
@@ -45111,8 +45057,7 @@
 /obj/machinery/modular_fabricator/exosuit_fab{
 	output_direction = 8
 	},
-/obj/machinery/status_display/evac{
-	pixel_x = 32;
+/obj/machinery/status_display/evac/directional/east{
 	pixel_y = 1
 	},
 /obj/effect/turf_decal/guideline/guideline_edge/purple{
@@ -45980,9 +45925,7 @@
 /obj/effect/turf_decal/siding/wideplating/dark/corner{
 	dir = 1
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/camera/directional/north,
 /turf/open/floor/iron/dark/corner{
 	dir = 1
@@ -46418,9 +46361,7 @@
 	pixel_x = 32
 	},
 /obj/machinery/vending/cigarette,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/light_switch{
 	pixel_x = 23
 	},
@@ -47614,9 +47555,7 @@
 /turf/open/floor/iron/dark,
 /area/station/service/chapel)
 "sqJ" = (
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /obj/structure/table/wood,
 /obj/item/flashlight/lamp/green{
 	pixel_x = -8;
@@ -49102,9 +49041,7 @@
 /obj/machinery/computer/operating{
 	dir = 4
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/iron/dark,
 /area/station/security/medical)
 "sTR" = (
@@ -52558,10 +52495,9 @@
 /area/station/hallway/secondary/entry)
 "ufG" = (
 /obj/effect/turf_decal/tile/red/fourcorners/contrasted,
-/obj/machinery/status_display/door_timer{
+/obj/machinery/status_display/door_timer/directional/south{
 	id = "cell";
-	name = "Solitary confinement timer";
-	pixel_y = -32
+	name = "Solitary confinement timer"
 	},
 /turf/open/floor/prison,
 /area/station/security/prison)
@@ -54297,9 +54233,7 @@
 /obj/item/paper_bin,
 /obj/item/pen/fountain,
 /obj/effect/turf_decal/siding/wideplating/dark,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /turf/open/floor/carpet/blue,
 /area/station/command/meeting_room)
 "uVh" = (
@@ -55720,9 +55654,8 @@
 /obj/item/assembly/prox_sensor{
 	pixel_y = 2
 	},
-/obj/machinery/status_display/evac{
-	pixel_x = 1;
-	pixel_y = -32
+/obj/machinery/status_display/evac/directional/south{
+	pixel_x = 1
 	},
 /obj/effect/turf_decal/siding/dark,
 /turf/open/floor/iron/dark,
@@ -55914,9 +55847,7 @@
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/station/engineering/main)
 "vGq" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/light/directional/north,
 /obj/structure/closet/secure_closet/personal/patient,
 /obj/effect/turf_decal/bot{
@@ -62452,9 +62383,7 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 8
 	},
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /turf/open/floor/iron,
 /area/station/hallway/primary/starboard)
 "yct" = (

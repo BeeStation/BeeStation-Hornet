@@ -174,9 +174,7 @@
 	},
 /obj/machinery/light/directional/north,
 /obj/structure/chair/fancy/shuttle,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "aR" = (
@@ -194,9 +192,7 @@
 /area/shuttle/escape)
 "aU" = (
 /obj/machinery/light/directional/north,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/structure/table/optable,
 /obj/item/surgical_drapes,
 /turf/open/floor/iron/white/side{
@@ -1184,10 +1180,7 @@
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "iU" = (
-/obj/machinery/status_display/evac{
-	dir = 8;
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
@@ -1390,9 +1383,7 @@
 /area/shuttle/escape)
 "xy" = (
 /obj/machinery/light/directional/south,
-/obj/machinery/status_display/ai{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/ai/directional/south,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/tile/blue/anticorner/contrasted{
 	dir = 8
@@ -1441,10 +1432,7 @@
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "yP" = (
-/obj/machinery/status_display/evac{
-	dir = 8;
-	pixel_x = 32
-	},
+/obj/machinery/status_display/evac/directional/east,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
@@ -1648,9 +1636,7 @@
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "LG" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 8
 	},
@@ -1781,9 +1767,7 @@
 /area/shuttle/escape)
 "SK" = (
 /obj/machinery/light/directional/south,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /obj/effect/turf_decal/tile/blue/anticorner/contrasted,
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)

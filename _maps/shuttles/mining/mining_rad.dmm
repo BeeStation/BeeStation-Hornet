@@ -1,8 +1,7 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "b" = (
-/obj/machinery/status_display/evac{
-	pixel_x = 33;
-	pixel_y = -32
+/obj/machinery/status_display/evac/directional/south{
+	pixel_x = 32
 	},
 /turf/closed/wall/mineral/titanium/survival/nodiagonal,
 /area/shuttle/mining)

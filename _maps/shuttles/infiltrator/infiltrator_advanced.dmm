@@ -88,9 +88,8 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
 	},
-/obj/machinery/status_display/evac{
-	pixel_x = -32;
-	pixel_y = 32
+/obj/machinery/status_display/evac/directional/north{
+	pixel_x = -32
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/yellow,
@@ -146,9 +145,8 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
-/obj/machinery/status_display/ai{
-	pixel_x = 32;
-	pixel_y = 32
+/obj/machinery/status_display/ai/directional/north{
+	pixel_x = 32
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/yellow,
@@ -234,9 +232,7 @@
 /obj/effect/turf_decal/bot,
 /obj/machinery/light/directional/north,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/syndicate/airlock)
 "aF" = (
@@ -431,9 +427,7 @@
 	},
 /obj/item/stack/medical/ointment,
 /obj/structure/extinguisher_cabinet/directional/west,
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /turf/open/floor/pod/dark,
 /area/shuttle/syndicate/medical)
 "be" = (
@@ -528,9 +522,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /turf/open/floor/pod/dark,
 /area/shuttle/syndicate/medical)
 "bp" = (
@@ -684,9 +676,8 @@
 "bO" = (
 /obj/structure/tank_dispenser/oxygen,
 /obj/effect/turf_decal/bot,
-/obj/machinery/status_display/ai{
-	pixel_x = -32;
-	pixel_y = 32
+/obj/machinery/status_display/ai/directional/north{
+	pixel_x = -32
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/syndicate/eva)
@@ -850,9 +841,7 @@
 /area/shuttle/syndicate/medical)
 "ci" = (
 /obj/structure/table/reinforced,
-/obj/machinery/status_display/evac{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/evac/directional/east,
 /obj/item/stack/sheet/mineral/plastitanium{
 	amount = 30
 	},
@@ -1119,9 +1108,7 @@
 /area/shuttle/syndicate/armory)
 "db" = (
 /obj/structure/table/reinforced,
-/obj/machinery/status_display/ai{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/ai/directional/east,
 /obj/machinery/cell_charger,
 /obj/item/stock_parts/cell/high/plus{
 	pixel_x = 4;
@@ -1284,9 +1271,7 @@
 /obj/structure/table/reinforced,
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/machinery/light/directional/west,
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/pod/dark,
 /area/shuttle/syndicate/medical)
@@ -1452,9 +1437,7 @@
 /obj/machinery/suit_storage_unit/syndicate,
 /obj/effect/turf_decal/box,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /turf/open/floor/pod/dark,
 /area/shuttle/syndicate/eva)
 "dQ" = (
@@ -1550,9 +1533,7 @@
 /obj/effect/turf_decal/delivery,
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/machinery/light/directional/east,
-/obj/machinery/status_display/evac{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/evac/directional/east,
 /turf/open/floor/pod/dark,
 /area/shuttle/syndicate/armory)
 "ea" = (

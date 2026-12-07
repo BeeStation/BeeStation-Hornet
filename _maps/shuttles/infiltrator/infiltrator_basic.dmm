@@ -549,9 +549,7 @@
 /area/shuttle/syndicate/bridge)
 "he" = (
 /obj/structure/table/reinforced,
-/obj/machinery/status_display/ai{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/ai/directional/east,
 /obj/item/storage/fancy/donut_box,
 /obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -559,9 +557,7 @@
 /area/shuttle/syndicate/bridge)
 "hQ" = (
 /obj/structure/table/reinforced,
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /obj/item/clipboard,
 /obj/machinery/light/directional/west,
 /obj/item/folder/red,

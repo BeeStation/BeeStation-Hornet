@@ -18,9 +18,7 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "d" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/light/small/directional/north,
 /turf/open/floor/wood,
 /area/template_noop)
@@ -50,9 +48,7 @@
 /turf/open/floor/wood,
 /area/template_noop)
 "i" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/light/small/directional/north,
 /obj/item/kirbyplants/random,
 /turf/open/floor/wood,

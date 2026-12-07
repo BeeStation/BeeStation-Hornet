@@ -1389,3 +1389,8 @@
 /obj/machinery/status_display/supply{pixel_y=-32} : /obj/machinery/status_display/supply/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
 /obj/machinery/status_display/supply{pixel_x=32} : /obj/machinery/status_display/supply/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
 /obj/machinery/status_display/supply{pixel_x=-32} : /obj/machinery/status_display/supply/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
+
+/obj/machinery/status_display/door_timer{pixel_y=32} : /obj/machinery/status_display/door_timer/directional/north{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/status_display/door_timer{pixel_y=-32} : /obj/machinery/status_display/door_timer/directional/south{@OLD;dir=@SKIP;pixel_y=@SKIP}
+/obj/machinery/status_display/door_timer{pixel_x=32} : /obj/machinery/status_display/door_timer/directional/east{@OLD;dir=@SKIP;pixel_x=@SKIP}
+/obj/machinery/status_display/door_timer{pixel_x=-32} : /obj/machinery/status_display/door_timer/directional/west{@OLD;dir=@SKIP;pixel_x=@SKIP}
