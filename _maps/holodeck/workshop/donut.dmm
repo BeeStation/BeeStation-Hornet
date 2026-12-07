@@ -35,9 +35,7 @@
 "t" = (
 /obj/structure/reagent_dispensers/nutriment/fat/oil,
 /obj/effect/turf_decal/tile/dark_blue/fourcorners,
-/obj/structure/sign/poster/official/moth1{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/moth1/directional/north,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},

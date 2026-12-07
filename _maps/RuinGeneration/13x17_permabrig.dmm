@@ -104,9 +104,7 @@
 /turf/open/floor/iron,
 /area/ruin/powered)
 "mv" = (
-/obj/structure/sign/warning/electric_shock{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/electric_shock/directional/north,
 /obj/machinery/hydroponics/soil,
 /obj/item/plant_analyzer,
 /obj/machinery/camera/directional/north,
@@ -335,7 +333,7 @@
 /turf/open/floor/iron/cafeteria,
 /area/ruin/powered)
 "Ha" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/vending/sustenance,
 /turf/open/floor/iron,
@@ -364,9 +362,7 @@
 /turf/open/floor/iron,
 /area/ruin/powered)
 "Nf" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/plating,
 /area/ruin/powered)
 "NR" = (

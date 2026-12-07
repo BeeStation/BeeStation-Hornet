@@ -116,6 +116,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/poster)
 	var/poster_item_icon_state = "rolled_poster"
 	var/poster_item_type = /obj/item/poster
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/poster, 32)
+
 /obj/structure/sign/poster/Initialize(mapload)
 	. = ..()
 	if(random_basetype)

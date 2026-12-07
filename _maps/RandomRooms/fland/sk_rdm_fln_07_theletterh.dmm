@@ -50,9 +50,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "p" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -24
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tile/red/half/contrasted,
 /turf/open/floor/iron,
 /area/template_noop)

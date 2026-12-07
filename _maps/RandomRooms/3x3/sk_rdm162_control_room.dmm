@@ -6,9 +6,7 @@
 	},
 /obj/effect/turf_decal/bot,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/status_display/evac{
-	pixel_x = -32
-	},
+/obj/machinery/status_display/evac/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "c" = (
@@ -25,15 +23,10 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "g" = (
-/obj/machinery/light/small{
-	dir = 1;
-	icon_state = "bulb"
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/rack,
 /obj/effect/spawner/random/maintenance/three,
-/obj/structure/sign/warning/secure_area{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/secure_area/directional/west,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -94,12 +87,8 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
-/obj/structure/sign/warning/secure_area{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
+/obj/structure/sign/warning/secure_area/directional/east,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)

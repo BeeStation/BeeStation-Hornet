@@ -19,6 +19,8 @@
 	desc = "How can signs be real if our eyes aren't real?"
 	icon_state = "backing"
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/basic, 32)
+
 /obj/structure/sign/add_context_self(datum/screentip_context/context, mob/user)
 	if(buildable_sign)
 		context.add_left_click_tool_action("Detach", TOOL_WRENCH)
@@ -142,7 +144,11 @@
 	desc = "A sign with the Nanotrasen logo on it. Glory to Nanotrasen!"
 	icon_state = "nanotrasen"
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/nanotrasen, 32)
+
 /obj/structure/sign/logo
 	name = "\improper Nanotrasen logo"
 	desc = "The Nanotrasen corporate logo."
 	icon_state = "nanotrasen_sign1"
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/logo, 32)
