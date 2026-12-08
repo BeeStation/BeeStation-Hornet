@@ -13,6 +13,9 @@
 #define PROSKATER_MULTIPLIER 0.3 // Stamina drain for Skate Trait Users - 70% reduction
 #define REGSKATER_MULTIPLIER 1 // Stamina drain for regular skaters
 
+GLOBAL_VAR_INIT(highest_bounce_streak, 0) // Tracks highest bounce score achieved
+GLOBAL_VAR(best_bounce_holder) // Tracks who got the highest bounce score for Endround Report
+
 /obj/vehicle/ridden/scooter
 	name = "scooter"
 	desc = "A fun way to get around."
@@ -216,6 +219,9 @@
 /datum/skate_bounce/Destroy()
 	if(streak && rider) // Riders with a streak have their final score logged
 		rider.log_message("finished their bounce chain with a score of [streak]!", LOG_GAME)
+		if(streak > GLOB.highest_bounce_streak)
+			GLOB.highest_bounce_streak = streak
+			GLOB.best_bounce_holder = rider.real_name
 	deltimer(expire_timer)
 	deltimer(window_timer)
 	release_shift(1)
@@ -344,7 +350,8 @@
 	shift_toward(push_x * 4, push_y * 4, 1) // Offsets Rider+Board Towards Whats Being Bounced Off Of
 	window_start = world.time
 	show_cues(REVERSE_DIR(hit_dir))
-	to_chat(rider, span_notice("You hit [obstacle_hit]! Hit the arrow's direction as the rings overlap!"))
+	if(!streak)
+		to_chat(rider, span_notice("You hit [obstacle_hit]! Hit the arrow's direction as the rings overlap!"))
 	window_timer = addtimer(CALLBACK(src, PROC_REF(fail)), window_time + double_gap, TIMER_STOPPABLE)
 	return TRUE
 
@@ -458,7 +465,7 @@
 	if(!trail_turf)
 		return
 	var/obj/effect/temp_visual/decoy/fading/halfsecond/trail = new(trail_turf, board)
-	trail.color = streak_color()
+	if(streak > 3) trail.color = streak_color()
 
 /datum/skate_bounce/proc/streak_color() //Streak Color Formatting
 	if(streak > 18) // 18+ For A Red Streak Number
@@ -467,10 +474,10 @@
 		return BOUNCE_ORANGE
 	if(streak > 3) // 3+, A Full Combo Changes The # To Yellow
 		return BOUNCE_YELLOW
-	return "#ffffff"
+	return "#54d476"
 
 /datum/skate_bounce/proc/streak_text(with_x = TRUE) //Streak Text Formatting
-	var/color = streak_color()
+	var/color = streak_color() // Makes streaks use chat color till streak_color applies
 	var/size = 100
 	if(streak > 36)
 		size = 140 // 40% Bigger Streak # Above 36

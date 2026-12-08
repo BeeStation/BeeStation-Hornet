@@ -339,6 +339,8 @@ GLOBAL_VAR(survivor_report) //! Contains shared survivor report for roundend rep
 	parts += goal_report()
 	//Economy & Money
 	parts += market_report()
+	//Skateboarding Bounce Score
+	parts += bounce_report()
 
 	list_clear_nulls(parts)
 
@@ -562,6 +564,12 @@ GLOBAL_VAR(survivor_report) //! Contains shared survivor report for roundend rep
 	else
 		parts += "Somehow, nobody made any money this shift! This'll result in some budget cuts...</div>"
 	return parts
+
+///Roundend Report for Highest Bounce Streak and the Rider who achieved it
+/datum/controller/subsystem/ticker/proc/bounce_report()
+	if(GLOB.highest_bounce_streak <= 1)
+		return null
+	return "<div class='panel stationborder'>The gnarliest skateboard rider was <b>[GLOB.best_bounce_holder]</b> with a total trick streak of <b>[GLOB.highest_bounce_streak]</b>!!</div>"
 
 /datum/controller/subsystem/ticker/proc/medal_report()
 	if(GLOB.commendations.len)
