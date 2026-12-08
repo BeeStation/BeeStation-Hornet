@@ -9,12 +9,12 @@
 
 /obj/projectile/ion/on_hit(atom/target, blocked = FALSE)
 	..()
-	target.emp_act(EMP_LIGHT)
+	target.emp_act(EMP_HEAVY)
 	return BULLET_ACT_HIT
 
 /obj/projectile/ion/weak
 
 /obj/projectile/ion/weak/on_hit(atom/target, blocked = FALSE)
 	..()
-	target.emp_act(EMP_HEAVY)
+	target.emp_act(EMP_LIGHT)
 	return BULLET_ACT_HIT
