@@ -23267,8 +23267,7 @@
 /obj/machinery/status_display/evac/directional/south,
 /obj/structure/sign/warning/secure_area/directional/north{
 	desc = "A warning sign which reads 'SERVER ROOM'.";
-	name = "SERVER ROOM";
-	pixel_x = 0
+	name = "SERVER ROOM"
 	},
 /turf/open/floor/iron/dark{
 	dir = 1
