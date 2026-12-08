@@ -112,7 +112,7 @@
 /obj/structure/table/wood/poker,
 /obj/item/storage/box/drinkingglasses,
 /obj/item/reagent_containers/cup/glass/bottle/whiskey,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/siding/dark,
 /turf/open/floor/carpet/royalblue,
 /area/shuttle/escape)
@@ -139,9 +139,8 @@
 /turf/open/floor/carpet/grimy,
 /area/shuttle/escape)
 "aH" = (
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /obj/structure/reagent_dispensers/peppertank/directional/west,
 /turf/open/floor/mineral/plastitanium/red/brig,
@@ -183,11 +182,20 @@
 /obj/effect/spawner/random/entertainment/gambling,
 /turf/open/floor/carpet/grimy,
 /area/shuttle/escape)
+"bc" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/carpet/grimy,
+/area/shuttle/escape)
 "bi" = (
 /obj/effect/turf_decal/tile/blue/fourcorners,
 /obj/machinery/holopad,
 /obj/effect/turf_decal/box,
 /turf/open/floor/iron/white/smooth_large,
+/area/shuttle/escape)
+"bp" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/structure/extinguisher_cabinet/directional/north,
+/turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "br" = (
 /obj/machinery/iv_drip,
@@ -200,9 +208,8 @@
 "bw" = (
 /obj/structure/table/optable,
 /obj/item/surgical_drapes,
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /obj/machinery/camera/directional/west,
 /obj/machinery/newscaster/directional/west,
@@ -216,9 +223,7 @@
 /area/shuttle/escape)
 "bx" = (
 /obj/machinery/recharge_station,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/item/radio/intercom/directional/west,
 /obj/machinery/newscaster/directional/east,
 /turf/open/floor/iron/freezer,
@@ -312,16 +317,12 @@
 /turf/open/floor/iron/white,
 /area/shuttle/escape)
 "bW" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/machinery/status_display/ai/directional/east,
 /turf/open/floor/carpet/grimy,
 /area/shuttle/escape)
 "cb" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/machinery/stasis,
 /obj/machinery/status_display/evac/directional/east,
 /obj/effect/turf_decal/trimline/blue/filled/line{
@@ -331,10 +332,6 @@
 /turf/open/floor/iron/white/smooth_edge{
 	dir = 8
 	},
-/area/shuttle/escape)
-"ci" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/wood,
 /area/shuttle/escape)
 "cS" = (
 /obj/machinery/status_display/evac/directional/west,
@@ -400,10 +397,6 @@
 	},
 /turf/open/floor/wood,
 /area/shuttle/escape)
-"hK" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/carpet/grimy,
-/area/shuttle/escape)
 "hM" = (
 /obj/structure/chair/fancy/shuttle{
 	dir = 1
@@ -421,7 +414,7 @@
 /area/shuttle/escape)
 "jv" = (
 /obj/machinery/status_display/evac/directional/north,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "kj" = (
@@ -446,19 +439,16 @@
 /obj/effect/turf_decal/box,
 /turf/open/floor/carpet/royalblue,
 /area/shuttle/escape)
+"oh" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
+/area/shuttle/escape)
 "ox" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "oF" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/wood,
-/area/shuttle/escape)
-"qF" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/status_display/evac/directional/east,
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/wood,
 /area/shuttle/escape)
 "rb" = (
@@ -506,10 +496,15 @@
 	},
 /turf/open/floor/iron,
 /area/shuttle/escape)
-"wM" = (
-/obj/effect/decal/cleanable/blood/oil,
-/obj/structure/extinguisher_cabinet/directional/north,
-/turf/open/floor/iron/freezer,
+"wI" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light/directional/north,
+/turf/open/floor/wood,
+/area/shuttle/escape)
+"xh" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/status_display/evac/directional/east,
+/turf/open/floor/wood,
 /area/shuttle/escape)
 "ys" = (
 /obj/structure/table/wood/bar{
@@ -522,7 +517,7 @@
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "zE" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/machinery/newscaster/directional/south,
 /turf/open/floor/wood,
 /area/shuttle/escape)
@@ -589,9 +584,7 @@
 	},
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /obj/machinery/camera/directional/east,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/machinery/newscaster/directional/east,
 /turf/open/floor/iron,
 /area/shuttle/escape)
@@ -681,17 +674,8 @@
 /obj/structure/sink/directional/south,
 /turf/open/floor/iron/freezer,
 /area/shuttle/escape)
-"PV" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/open/floor/wood,
-/area/shuttle/escape)
 "Qu" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/table,
 /obj/item/storage/box/drinkingglasses,
 /obj/item/reagent_containers/cup/glass/bottle/lizardwine,
@@ -723,9 +707,7 @@
 /turf/open/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "Sq" = (
-/obj/structure/sign/departments/medbay/alt{
-	pixel_y = -32
-	},
+/obj/structure/sign/departments/medbay/alt/directional/south,
 /turf/open/floor/wood,
 /area/shuttle/escape)
 "Tc" = (
@@ -733,30 +715,24 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
-/obj/structure/sign/nanotrasen{
-	pixel_y = 32
-	},
+/obj/structure/sign/nanotrasen/directional/north,
 /turf/open/floor/carpet/grimy,
 /area/shuttle/escape)
 "Vx" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/wood,
 /area/shuttle/escape)
 "Xg" = (
 /obj/structure/toilet{
 	dir = 4
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/machinery/newscaster/directional/east,
 /obj/item/radio/intercom/directional/west,
 /turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "Xz" = (
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/wood,
 /area/shuttle/escape)
@@ -829,12 +805,12 @@ ab
 oF
 cS
 aZ
-hK
+bc
 aZ
 bH
 Xz
 ab
-wM
+bp
 YJ
 bx
 ab
@@ -918,7 +894,7 @@ ah
 an
 at
 ab
-PV
+wI
 kS
 kS
 Vx
@@ -966,7 +942,7 @@ ai
 ao
 NU
 ab
-ci
+oh
 kS
 ys
 tV
@@ -1023,7 +999,7 @@ aY
 ek
 hS
 Zw
-qF
+xh
 kj
 KT
 br

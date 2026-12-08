@@ -1,41 +1,24 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"d" = (
-/obj/effect/abstract/open_area_marker,
+"a" = (
+/turf/closed/wall,
+/area/ruin/powered)
+"b" = (
+/obj/effect/turf_decal/tile/neutral/opposingcorners{
+	dir = 1
+	},
 /turf/open/floor/iron,
 /area/ruin/powered)
-"e" = (
+"f" = (
+/turf/open/floor/iron,
+/area/ruin/powered)
+"h" = (
 /obj/machinery/vending/cigarette,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
 /turf/open/floor/iron,
 /area/ruin/powered)
-"g" = (
-/obj/effect/turf_decal/tile/neutral/opposingcorners{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/ruin/powered)
-"l" = (
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/neutral/opposingcorners{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/ruin/powered)
-"n" = (
-/obj/effect/abstract/open_area_marker{
-	dir = 8
-	},
-/turf/open/floor/iron,
-/area/ruin/powered)
-"q" = (
-/turf/open/floor/plating,
-/area/ruin/powered)
-"r" = (
+"i" = (
 /obj/machinery/vending/coffee,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -45,18 +28,33 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/powered)
-"t" = (
-/obj/structure/reagent_dispensers/fueltank,
+"k" = (
+/obj/item/toy/plush/lizard_plushie,
 /turf/open/floor/plating,
 /area/ruin/powered)
-"x" = (
-/obj/effect/turf_decal/tile/neutral/opposingcorners,
+"m" = (
+/obj/effect/spawner/structure/window/reinforced,
+/turf/open/floor/plating,
+/area/ruin/powered)
+"o" = (
+/turf/open/floor/plating,
+/area/ruin/powered)
+"p" = (
+/obj/effect/abstract/doorway_marker,
+/turf/open/floor/plating,
+/area/ruin/powered)
+"s" = (
+/obj/structure/closet/firecloset,
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
 /turf/open/floor/iron,
 /area/ruin/powered)
-"y" = (
-/turf/open/floor/iron,
+"u" = (
+/obj/structure/closet/emcloset,
+/turf/open/floor/plating,
 /area/ruin/powered)
-"A" = (
+"v" = (
 /obj/effect/spawner/random/vending/snackvend,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -64,26 +62,26 @@
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/iron,
 /area/ruin/powered)
-"D" = (
-/obj/structure/sign/poster/contraband/lizard{
-	pixel_y = 32
-	},
-/obj/effect/spawner/random/maintenance,
-/turf/open/floor/plating,
+"w" = (
+/obj/effect/abstract/open_area_marker,
+/turf/open/floor/iron,
 /area/ruin/powered)
-"E" = (
+"z" = (
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/neutral/opposingcorners{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/ruin/powered)
+"C" = (
 /obj/machinery/door/airlock/maintenance_hatch,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/maintenance,
 /turf/open/floor/plating,
 /area/ruin/powered)
-"J" = (
-/obj/structure/lattice,
-/obj/structure/sign/logo{
-	pixel_y = 32
-	},
-/turf/template_noop,
-/area/misc/space)
-"K" = (
+"F" = (
 /obj/structure/closet/emcloset,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -91,254 +89,248 @@
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/iron,
 /area/ruin/powered)
-"L" = (
-/obj/effect/spawner/structure/window/reinforced,
-/turf/open/floor/plating,
-/area/ruin/powered)
-"M" = (
-/obj/structure/lattice,
-/obj/structure/sign/logo{
-	icon_state = "nanotrasen_sign2";
-	pixel_y = 32
+"G" = (
+/obj/effect/abstract/open_area_marker{
+	dir = 8
 	},
-/turf/template_noop,
-/area/misc/space)
-"N" = (
+/turf/open/floor/iron,
+/area/ruin/powered)
+"I" = (
 /obj/item/plant_tray/pot/random,
 /obj/structure/window/fulltile,
 /turf/open/floor/plating,
 /area/ruin/powered)
-"P" = (
+"J" = (
 /obj/structure/lattice,
-/obj/structure/sign/logo{
-	icon_state = "nanotrasen_sign3";
-	pixel_y = 32
+/obj/structure/sign/logo/directional/north,
+/turf/template_noop,
+/area/misc/space)
+"M" = (
+/obj/structure/lattice,
+/obj/structure/sign/logo/directional/north{
+	icon_state = "nanotrasen_sign2"
 	},
 /turf/template_noop,
 /area/misc/space)
-"Q" = (
-/obj/structure/closet/emcloset,
+"O" = (
+/obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/plating,
 /area/ruin/powered)
-"R" = (
-/obj/effect/abstract/doorway_marker,
-/turf/open/floor/plating,
+"P" = (
+/obj/structure/lattice,
+/obj/structure/sign/logo/directional/north{
+	icon_state = "nanotrasen_sign3"
+	},
+/turf/template_noop,
+/area/misc/space)
+"V" = (
+/obj/effect/turf_decal/tile/neutral/opposingcorners,
+/turf/open/floor/iron,
 /area/ruin/powered)
-"S" = (
-/obj/item/toy/plush/lizard_plushie,
+"W" = (
+/obj/structure/sign/poster/contraband/lizard/directional/north,
+/obj/effect/spawner/random/maintenance,
 /turf/open/floor/plating,
-/area/ruin/powered)
-"T" = (
-/turf/closed/wall,
 /area/ruin/powered)
 "X" = (
 /obj/structure/lattice,
-/obj/structure/sign/logo{
-	icon_state = "nanotrasen_sign4";
-	pixel_y = 32
+/obj/structure/sign/logo/directional/north{
+	icon_state = "nanotrasen_sign4"
 	},
 /turf/template_noop,
 /area/misc/space)
 "Y" = (
 /obj/structure/lattice,
-/obj/structure/sign/logo{
-	icon_state = "nanotrasen_sign5";
-	pixel_y = 32
+/obj/structure/sign/logo/directional/north{
+	icon_state = "nanotrasen_sign5"
 	},
 /turf/template_noop,
 /area/misc/space)
-"Z" = (
-/obj/structure/closet/firecloset,
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/ruin/powered)
 
 (1,1,1) = {"
-T
-T
-T
-T
-T
-x
-n
-g
-T
+a
+a
+a
+a
+a
+V
+G
+b
+a
 "}
 (2,1,1) = {"
-L
-l
-g
-y
-y
-y
-y
-y
-g
+m
+z
+b
+f
+f
+f
+f
+f
+b
 "}
 (3,1,1) = {"
-L
-Z
-y
-y
-y
-y
-y
-y
-d
+m
+s
+f
+f
+f
+f
+f
+f
+w
 "}
 (4,1,1) = {"
-L
-K
-x
-y
-y
-y
-x
-x
-x
+m
+F
+V
+f
+f
+f
+V
+V
+V
 "}
 (5,1,1) = {"
-T
-T
-T
-x
-y
-g
-T
-T
-T
+a
+a
+a
+V
+f
+b
+a
+a
+a
 "}
 (6,1,1) = {"
-T
-N
-T
-x
-y
-g
-T
-t
-T
+a
+I
+a
+V
+f
+b
+a
+O
+a
 "}
 (7,1,1) = {"
-T
+a
 J
-L
-x
-y
-g
-E
-q
-R
+m
+V
+f
+b
+C
+o
+p
 "}
 (8,1,1) = {"
-T
+a
 M
-L
-x
-y
-g
-T
-q
-T
+m
+V
+f
+b
+a
+o
+a
 "}
 (9,1,1) = {"
-T
+a
 P
-L
-x
-y
-g
-T
-Q
-T
+m
+V
+f
+b
+a
+u
+a
 "}
 (10,1,1) = {"
-T
+a
 X
-L
-x
-y
-g
-T
-T
-T
+m
+V
+f
+b
+a
+a
+a
 "}
 (11,1,1) = {"
-T
+a
 Y
-L
-x
-y
-g
-T
-D
-T
+m
+V
+f
+b
+a
+W
+a
 "}
 (12,1,1) = {"
-T
-N
-T
-x
-y
-g
-T
-S
-T
+a
+I
+a
+V
+f
+b
+a
+k
+a
 "}
 (13,1,1) = {"
-T
-T
-T
-x
-y
-g
-T
-T
-T
+a
+a
+a
+V
+f
+b
+a
+a
+a
 "}
 (14,1,1) = {"
-L
-r
-g
-y
-y
-y
-g
-g
-g
+m
+i
+b
+f
+f
+f
+b
+b
+b
 "}
 (15,1,1) = {"
-L
-e
-y
-y
-y
-y
-y
-y
-d
+m
+h
+f
+f
+f
+f
+f
+f
+w
 "}
 (16,1,1) = {"
-L
-A
-x
-y
-y
-y
-y
-y
-x
+m
+v
+V
+f
+f
+f
+f
+f
+V
 "}
 (17,1,1) = {"
-T
-T
-T
-T
-T
-T
-T
-T
-T
+a
+a
+a
+a
+a
+a
+a
+a
+a
 "}

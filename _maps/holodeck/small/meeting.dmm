@@ -219,9 +219,7 @@
 	},
 /area/template_noop)
 "W" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/structure/bookcase/random,
 /turf/open/floor/holofloor{
 	dir = 9;

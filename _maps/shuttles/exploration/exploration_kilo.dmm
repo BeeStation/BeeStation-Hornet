@@ -21,6 +21,13 @@
 /obj/effect/turf_decal/tile/brown/opposingcorners,
 /turf/open/floor/mineral/titanium/yellow,
 /area/shuttle/exploration)
+"fg" = (
+/obj/machinery/light/directional/south,
+/obj/item/plant_tray/pot/random,
+/obj/structure/sign/warning/vacuum/external/directional/south,
+/obj/effect/turf_decal/tile/blue/opposingcorners,
+/turf/open/floor/mineral/titanium/white,
+/area/shuttle/exploration)
 "gl" = (
 /obj/effect/turf_decal/delivery,
 /obj/structure/fans/tiny,
@@ -31,6 +38,12 @@
 	dir = 1
 	},
 /turf/open/floor/plating,
+/area/shuttle/exploration)
+"hz" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light/directional/west,
+/obj/effect/turf_decal/tile/blue/opposingcorners,
+/turf/open/floor/mineral/titanium/white,
 /area/shuttle/exploration)
 "kU" = (
 /obj/effect/turf_decal/tile/brown/opposingcorners,
@@ -136,14 +149,6 @@
 "wG" = (
 /turf/closed/wall/mineral/titanium,
 /area/shuttle/exploration)
-"xy" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/effect/turf_decal/tile/blue/opposingcorners,
-/turf/open/floor/mineral/titanium/white,
-/area/shuttle/exploration)
 "AE" = (
 /turf/closed/wall/mineral/titanium/nodiagonal,
 /area/shuttle/exploration)
@@ -174,12 +179,6 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
-"Da" = (
-/obj/machinery/light,
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/tile/blue/opposingcorners,
-/turf/open/floor/mineral/titanium/white,
-/area/shuttle/exploration)
 "Dr" = (
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /obj/effect/turf_decal/siding/dark{
@@ -192,6 +191,12 @@
 	pixel_y = 6
 	},
 /obj/structure/table/reinforced,
+/obj/effect/turf_decal/tile/blue/opposingcorners,
+/turf/open/floor/mineral/titanium/white,
+/area/shuttle/exploration)
+"Ij" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/blue/opposingcorners,
 /turf/open/floor/mineral/titanium/white,
 /area/shuttle/exploration)
@@ -218,18 +223,16 @@
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
-"Nu" = (
+"Mx" = (
+/obj/machinery/light/directional/south,
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/tile/blue/opposingcorners,
+/turf/open/floor/mineral/titanium/white,
+/area/shuttle/exploration)
+"NL" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/marker_beacon/purple,
 /turf/template_noop,
-/area/shuttle/exploration)
-"Px" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/blue/opposingcorners,
-/turf/open/floor/mineral/titanium/white,
 /area/shuttle/exploration)
 "PK" = (
 /obj/machinery/shuttle/engine/plasma{
@@ -254,21 +257,11 @@
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
-"TD" = (
-/obj/machinery/light,
-/obj/item/plant_tray/pot/random,
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
-/obj/effect/turf_decal/tile/blue/opposingcorners,
-/turf/open/floor/mineral/titanium/white,
-/area/shuttle/exploration)
 "TQ" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/visible{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 8;
+/obj/machinery/light/directional/west{
 	light_color = "#e8eaff"
 	},
 /obj/effect/turf_decal/tile/brown/opposingcorners,
@@ -340,7 +333,7 @@
 /area/shuttle/exploration)
 
 (1,1,1) = {"
-Nu
+NL
 AZ
 wG
 wG
@@ -353,18 +346,18 @@ wG
 qZ
 rh
 Vg
-Nu
+NL
 "}
 (2,1,1) = {"
 AZ
 AZ
 Fy
-xy
+hz
 pY
 pY
 pY
 pY
-TD
+fg
 wG
 kU
 TQ
@@ -439,12 +432,12 @@ PK
 AZ
 AZ
 Qu
-Px
+Ij
 pY
 pY
 pY
 aT
-Da
+Mx
 wG
 wn
 nI
@@ -452,7 +445,7 @@ si
 Vg
 "}
 (8,1,1) = {"
-Nu
+NL
 AZ
 AZ
 wG
@@ -465,5 +458,5 @@ wG
 wG
 AE
 Vg
-Nu
+NL
 "}

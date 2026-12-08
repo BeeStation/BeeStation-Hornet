@@ -59,9 +59,7 @@
 /turf/open/floor/grass/no_border,
 /area/shuttle/escape)
 "ec" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/machinery/camera/directional/west,
 /turf/open/floor/circuit/green{
 	luminosity = 2
@@ -143,9 +141,7 @@
 /obj/effect/turf_decal/trimline/dark/corner{
 	dir = 8
 	},
-/obj/structure/sign/departments/medbay/alt{
-	pixel_x = 32
-	},
+/obj/structure/sign/departments/medbay/alt/directional/east,
 /obj/effect/turf_decal/box/corners{
 	pixel_x = -16;
 	pixel_y = 16
@@ -192,9 +188,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "rZ" = (
-/obj/structure/sign/poster/official/state_laws{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/state_laws/directional/south,
 /obj/machinery/holopad,
 /obj/effect/turf_decal/box,
 /turf/open/floor/mineral/plastitanium,
@@ -295,9 +289,7 @@
 /obj/effect/turf_decal/tile/blue/opposingcorners{
 	dir = 1
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/machinery/vending/wallmed{
 	pixel_x = -32;
 	pixel_y = 1;
@@ -325,9 +317,7 @@
 /obj/item/restraints/handcuffs{
 	pixel_y = 2
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/machinery/camera/directional/east,
 /turf/open/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
@@ -377,7 +367,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "BB" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/structure/chair/fancy/shuttle{
 	dir = 1
 	},
@@ -413,9 +403,7 @@
 	pixel_x = -3;
 	pixel_y = 2
 	},
-/obj/structure/sign/poster/official/help_others{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/help_others/directional/south,
 /obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/mineral/titanium/white,
 /area/shuttle/escape)
@@ -464,9 +452,7 @@
 /turf/open/floor/iron/white,
 /area/shuttle/escape)
 "Ix" = (
-/obj/structure/sign/departments/security{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/security/directional/north,
 /obj/structure/table/reinforced,
 /obj/item/flashlight/lamp/green{
 	pixel_x = -4;
@@ -515,9 +501,7 @@
 /area/shuttle/escape)
 "Ns" = (
 /obj/effect/turf_decal/bot,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -567,9 +551,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "Pq" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/chair/fancy/shuttle,
 /obj/effect/turf_decal/bot,
 /turf/open/floor/mineral/plastitanium,

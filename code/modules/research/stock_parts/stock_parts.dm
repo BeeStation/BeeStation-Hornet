@@ -48,7 +48,7 @@ If you create T5+ please take a pass at gene_modder.dm [L40]. Max_values MUST fi
 		var/obj/structure/frame/machine/machine_frame = attacked_frame
 		if(attacked_frame.state == 1 || (!machine_frame.components && !(locate(/obj/item/circuitboard/machine) in contents)))
 			return FALSE
-	else
+	else if(istype(attacked_frame, /obj/structure/frame/computer))
 		if(attacked_frame.state == 0 || (attacked_frame.state == 1 && !(locate(/obj/item/circuitboard/computer) in contents)))
 			return FALSE
 

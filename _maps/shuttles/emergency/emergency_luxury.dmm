@@ -5,6 +5,12 @@
 "ab" = (
 /turf/closed/indestructible/riveted/uranium,
 /area/shuttle/escape/luxury)
+"ac" = (
+/obj/machinery/door/airlock/external,
+/obj/structure/fans/tiny,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
+/area/shuttle/escape/luxury)
 "ad" = (
 /obj/machinery/door/airlock/gold,
 /obj/effect/forcefield/luxury_shuttle{
@@ -30,6 +36,10 @@
 /turf/open/floor/wood,
 /area/shuttle/escape/luxury)
 "aj" = (
+/turf/open/floor/mineral/gold,
+/area/shuttle/escape/luxury)
+"ak" = (
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/mineral/gold,
 /area/shuttle/escape/luxury)
 "al" = (
@@ -227,17 +237,25 @@
 /turf/open/floor/mineral/gold,
 /area/shuttle/escape/luxury)
 "bi" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/mineral/gold,
 /area/shuttle/escape/luxury)
 "bj" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/mineral/gold,
 /area/shuttle/escape/luxury)
 "bk" = (
-/obj/machinery/light{
+/obj/machinery/light/directional/east,
+/turf/open/floor/mineral/gold,
+/area/shuttle/escape/luxury)
+"bl" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light/directional/west,
+/turf/open/floor/mineral/gold,
+/area/shuttle/escape/luxury)
+"cu" = (
+/obj/item/plant_tray/pot/random,
+/obj/effect/turf_decal/pool{
 	dir = 4
 	},
 /turf/open/floor/mineral/gold,
@@ -247,16 +265,14 @@
 /obj/item/food/honkdae,
 /turf/open/floor/carpet,
 /area/shuttle/escape/luxury)
+"ex" = (
+/obj/machinery/light/small/directional/south,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
+/area/shuttle/escape/luxury)
 "hA" = (
 /obj/structure/table/optable,
 /obj/item/surgical_drapes,
-/turf/open/floor/mineral/gold,
-/area/shuttle/escape/luxury)
-"ji" = (
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/pool{
-	dir = 8
-	},
 /turf/open/floor/mineral/gold,
 /area/shuttle/escape/luxury)
 "js" = (
@@ -273,6 +289,22 @@
 /obj/item/food/bearsteak,
 /turf/open/floor/carpet,
 /area/shuttle/escape/luxury)
+"vB" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light/directional/south,
+/obj/effect/turf_decal/pool{
+	dir = 8
+	},
+/turf/open/floor/mineral/gold,
+/area/shuttle/escape/luxury)
+"wf" = (
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light/directional/south,
+/obj/effect/turf_decal/pool{
+	dir = 4
+	},
+/turf/open/floor/mineral/gold,
+/area/shuttle/escape/luxury)
 "zg" = (
 /obj/machinery/vending/wallmed,
 /turf/closed/indestructible/riveted/uranium,
@@ -282,19 +314,12 @@
 /obj/item/food/eggplantparm,
 /turf/open/floor/carpet,
 /area/shuttle/escape/luxury)
-"CU" = (
-/obj/effect/turf_decal/pool/corner,
-/turf/open/floor/mineral/gold,
-/area/shuttle/escape/luxury)
-"Dd" = (
+"Cx" = (
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/wood,
 /area/shuttle/escape/luxury)
-"Ee" = (
-/obj/item/plant_tray/pot/random,
-/obj/effect/turf_decal/pool{
-	dir = 4
-	},
+"CU" = (
+/obj/effect/turf_decal/pool/corner,
 /turf/open/floor/mineral/gold,
 /area/shuttle/escape/luxury)
 "Eg" = (
@@ -304,14 +329,6 @@
 /area/shuttle/escape/luxury)
 "Jr" = (
 /obj/effect/turf_decal/pool,
-/turf/open/floor/mineral/gold,
-/area/shuttle/escape/luxury)
-"Oj" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/light,
-/obj/effect/turf_decal/pool{
-	dir = 4
-	},
 /turf/open/floor/mineral/gold,
 /area/shuttle/escape/luxury)
 "OL" = (
@@ -324,37 +341,14 @@
 /obj/structure/table/wood/fancy,
 /turf/open/floor/mineral/gold,
 /area/shuttle/escape/luxury)
-"Rk" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/mineral/gold,
-/area/shuttle/escape/luxury)
-"Sc" = (
-/obj/item/plant_tray/pot/random,
-/obj/machinery/light,
-/obj/effect/turf_decal/pool{
-	dir = 8
-	},
-/turf/open/floor/mineral/gold,
-/area/shuttle/escape/luxury)
 "SN" = (
 /obj/structure/table/wood/fancy,
 /obj/item/food/kebab/tofu,
 /turf/open/floor/carpet,
 /area/shuttle/escape/luxury)
-"Ue" = (
-/obj/machinery/door/airlock/external,
-/obj/structure/fans/tiny,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
-/area/shuttle/escape/luxury)
 "Ui" = (
 /obj/item/pool/rubber_ring,
 /turf/open/indestructible/sound/pool,
-/area/shuttle/escape/luxury)
-"Un" = (
-/obj/machinery/light/small,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
 /area/shuttle/escape/luxury)
 "Vf" = (
 /turf/open/indestructible/sound/pool,
@@ -365,9 +359,9 @@
 	},
 /turf/open/floor/mineral/gold,
 /area/shuttle/escape/luxury)
-"VO" = (
+"Vq" = (
 /obj/item/plant_tray/pot/random,
-/obj/machinery/light{
+/obj/effect/turf_decal/pool{
 	dir = 8
 	},
 /turf/open/floor/mineral/gold,
@@ -392,7 +386,7 @@ aa
 (2,1,1) = {"
 ab
 ab
-Dd
+Cx
 ab
 ab
 as
@@ -407,7 +401,7 @@ ab
 "}
 (3,1,1) = {"
 ab
-Dd
+Cx
 ag
 ab
 ab
@@ -424,9 +418,9 @@ ab
 (4,1,1) = {"
 ab
 ag
-Un
+ex
 ab
-VO
+bl
 aj
 aj
 aj
@@ -465,13 +459,13 @@ Eg
 bd
 aj
 CU
-Ee
-Oj
+cu
+wf
 ab
 "}
 (7,1,1) = {"
 ab
-Dd
+Cx
 ag
 ab
 aj
@@ -519,8 +513,8 @@ ab
 "}
 (10,1,1) = {"
 ab
-Dd
-Un
+Cx
+ex
 ab
 aj
 au
@@ -550,9 +544,9 @@ Vf
 ab
 "}
 (12,1,1) = {"
-Ue
+ac
 ag
-Dd
+Cx
 ab
 aj
 au
@@ -689,8 +683,8 @@ bb
 bd
 aj
 Vm
-ji
-Sc
+Vq
+vB
 ab
 "}
 (21,1,1) = {"
@@ -711,7 +705,7 @@ ab
 "}
 (22,1,1) = {"
 ab
-Rk
+ak
 ap
 ab
 aj
@@ -754,7 +748,7 @@ be
 bk
 aj
 aj
-Rk
+ak
 ab
 "}
 (25,1,1) = {"

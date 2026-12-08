@@ -215,7 +215,7 @@
 		context.add_left_click_tool_action("Cut Wires", TOOL_WIRECUTTER)
 
 	var/can_unfasten = can_be_unfasten_wrench()
-	if(can_unfasten||!anchored)
+	if(can_unfasten || !anchored)
 		context.add_left_click_tool_action("[anchored ? "Unwrench from floor" : "Wrench to floor"]", TOOL_WRENCH)
 
 /obj/machinery/LateInitialize()

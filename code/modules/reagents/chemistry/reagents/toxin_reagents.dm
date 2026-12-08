@@ -74,7 +74,7 @@
 		if(prob(positive_mutation_prob))
 			exposed_carbon.easy_random_mutate(POSITIVE)
 		else
-			exposed_carbon.easy_random_mutate(NEGATIVE+MINOR_NEGATIVE)
+			exposed_carbon.easy_random_mutate(NEGATIVE | MINOR_NEGATIVE)
 
 		exposed_carbon.updateappearance()
 		exposed_carbon.domutcheck()

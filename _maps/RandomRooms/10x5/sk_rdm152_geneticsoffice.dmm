@@ -18,9 +18,7 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "g" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "h" = (
@@ -42,17 +40,13 @@
 /obj/item/folder/white,
 /obj/item/storage/box/disks,
 /obj/item/clothing/gloves/color/latex,
-/obj/structure/sign/poster/official/bless_this_spess{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/bless_this_spess/directional/east,
 /obj/effect/turf_decal/tile/blue/anticorner/contrasted,
 /turf/open/floor/iron,
 /area/template_noop)
 "r" = (
 /obj/structure/reagent_dispensers/fueltank,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "t" = (
@@ -81,7 +75,7 @@
 /obj/machinery/computer/scan_consolenew{
 	dir = 1
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/blue/half/contrasted{
 	dir = 8
 	},
@@ -123,12 +117,8 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "P" = (
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/item/radio/intercom/directional/north,
+/obj/machinery/light/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "Q" = (
@@ -150,9 +140,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "W" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "Z" = (

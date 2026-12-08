@@ -1,9 +1,7 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "b" = (
 /obj/item/plant_tray/pot/random,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
@@ -20,11 +18,30 @@
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/template_noop)
+"e" = (
+/obj/structure/table,
+/obj/item/plant_seeds/preset/lily{
+	pixel_x = 4;
+	pixel_y = 4
+	},
+/obj/item/plant_seeds/preset/geranium,
+/obj/effect/decal/cleanable/dirt,
+/obj/item/food/grown/wheat,
+/obj/item/food/grown/corn,
+/obj/item/food/grown/apple,
+/obj/effect/turf_decal/bot,
+/turf/open/floor/iron,
+/area/template_noop)
+"f" = (
+/obj/item/plant_tray/soil,
+/obj/item/plant_seeds/preset/tea,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/turf_decal/delivery,
+/turf/open/floor/iron,
+/area/template_noop)
 "g" = (
 /obj/item/plant_tray/pot/random,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/template_noop)
@@ -39,6 +56,13 @@
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
 /area/template_noop)
+"i" = (
+/obj/item/plant_tray/soil,
+/obj/item/plant_seeds/preset/poppy,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/turf_decal/delivery,
+/turf/open/floor/iron,
+/area/template_noop)
 "j" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron,
@@ -46,9 +70,28 @@
 "k" = (
 /turf/open/floor/iron,
 /area/template_noop)
+"l" = (
+/obj/structure/sink/directional/west,
+/obj/effect/turf_decal/bot,
+/obj/structure/sign/departments/minsky/supply/hydroponics/directional/east,
+/turf/open/floor/iron,
+/area/template_noop)
+"m" = (
+/obj/structure/sink/directional/east,
+/obj/structure/sign/warning/no_smoking/directional/west,
+/obj/effect/turf_decal/bot,
+/turf/open/floor/iron,
+/area/template_noop)
 "n" = (
 /obj/item/plant_tray/pot/random,
 /obj/effect/decal/cleanable/dirt,
+/obj/effect/turf_decal/delivery,
+/turf/open/floor/iron,
+/area/template_noop)
+"o" = (
+/obj/item/plant_tray/soil,
+/obj/item/plant_seeds/preset/harebell,
+/obj/machinery/light/small/directional/south,
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/template_noop)
@@ -67,6 +110,13 @@
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
 /area/template_noop)
+"q" = (
+/obj/machinery/seeder,
+/obj/machinery/status_display/evac/directional/south,
+/obj/item/reagent_containers/cup/bucket,
+/obj/effect/turf_decal/delivery,
+/turf/open/floor/iron,
+/area/template_noop)
 "s" = (
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
@@ -79,72 +129,12 @@
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
 /area/template_noop)
-"D" = (
-/obj/item/plant_tray/soil,
-/obj/item/plant_seeds/preset/tea,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/delivery,
-/turf/open/floor/iron,
-/area/template_noop)
-"E" = (
+"u" = (
 /obj/item/plant_tray/soil,
 /obj/item/plant_seeds/preset/tower,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/effect/turf_decal/delivery,
-/turf/open/floor/iron,
-/area/template_noop)
-"H" = (
-/obj/machinery/seeder,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
-/obj/item/reagent_containers/cup/bucket,
-/obj/effect/turf_decal/delivery,
-/turf/open/floor/iron,
-/area/template_noop)
-"J" = (
-/obj/structure/sink/directional/west,
-/obj/effect/turf_decal/bot,
-/obj/structure/sign/departments/minsky/supply/hydroponics{
-	pixel_x = 32
-	},
-/turf/open/floor/iron,
-/area/template_noop)
-"L" = (
-/obj/structure/sink/directional/east,
-/obj/structure/sign/warning/no_smoking{
-	pixel_x = -32
-	},
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron,
-/area/template_noop)
-"O" = (
-/obj/item/plant_tray/soil,
-/obj/item/plant_seeds/preset/harebell,
-/obj/machinery/light/small,
-/obj/effect/turf_decal/delivery,
-/turf/open/floor/iron,
-/area/template_noop)
-"Q" = (
-/obj/item/plant_tray/soil,
-/obj/item/plant_seeds/preset/poppy,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/delivery,
-/turf/open/floor/iron,
-/area/template_noop)
-"W" = (
-/obj/structure/table,
-/obj/item/plant_seeds/preset/lily{
-	pixel_x = 4;
-	pixel_y = 4
-	},
-/obj/item/plant_seeds/preset/geranium,
-/obj/effect/decal/cleanable/dirt,
-/obj/item/food/grown/wheat,
-/obj/item/food/grown/corn,
-/obj/item/food/grown/apple,
-/obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
 /area/template_noop)
 
@@ -152,7 +142,7 @@
 b
 j
 k
-L
+m
 n
 "}
 (2,1,1) = {"
@@ -160,7 +150,7 @@ c
 k
 k
 j
-O
+o
 "}
 (3,1,1) = {"
 d
@@ -170,11 +160,11 @@ k
 p
 "}
 (4,1,1) = {"
-W
+e
 j
 k
 k
-H
+q
 "}
 (5,1,1) = {"
 s
@@ -184,7 +174,7 @@ k
 s
 "}
 (6,1,1) = {"
-D
+f
 k
 k
 k
@@ -209,11 +199,11 @@ b
 j
 k
 j
-E
+u
 "}
 (10,1,1) = {"
-Q
-J
+i
+l
 j
 j
 n

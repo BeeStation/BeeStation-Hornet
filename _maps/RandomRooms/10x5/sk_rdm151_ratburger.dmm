@@ -120,9 +120,7 @@
 /area/template_noop)
 "F" = (
 /obj/structure/table,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/item/food/burger/rat{
 	pixel_x = 7;
 	pixel_y = 5
@@ -135,19 +133,15 @@
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "G" = (
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "H" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "J" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "K" = (
@@ -160,9 +154,7 @@
 /turf/open/floor/grass,
 /area/template_noop)
 "M" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "N" = (
@@ -173,9 +165,7 @@
 /turf/open/floor/iron/cafeteria,
 /area/template_noop)
 "R" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/effect/spawner/random/trash/grille_or_waste,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -203,9 +193,7 @@
 /turf/open/floor/iron/cafeteria,
 /area/template_noop)
 "Z" = (
-/obj/structure/sign/barsign{
-	pixel_y = 32
-	},
+/obj/structure/sign/barsign/directional/north,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)

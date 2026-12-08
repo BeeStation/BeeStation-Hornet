@@ -56,7 +56,7 @@
 	var/alarm_count = priority_alarms.len + minor_alarms.len
 	priority_alarms.Cut()
 	minor_alarms.Cut()
-	for (var/obj/machinery/airalarm/air_alarm as anything in GLOB.air_alarms)
+	for (var/obj/machinery/airalarm/air_alarm as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/airalarm))
 		if (air_alarm.z != z || (air_alarm.machine_stat & (NOPOWER|BROKEN)))
 			continue
 		switch (air_alarm.danger_level)

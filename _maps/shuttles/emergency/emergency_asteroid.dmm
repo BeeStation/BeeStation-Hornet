@@ -86,7 +86,7 @@
 /obj/effect/turf_decal/bot,
 /obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/trimline/neutral/filled/line,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/edge{
 	dir = 1
 	},
@@ -124,9 +124,7 @@
 /obj/effect/turf_decal/trimline/neutral/filled/line{
 	dir = 1
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/edge,
 /area/shuttle/escape)
 "aN" = (
@@ -140,9 +138,7 @@
 "aQ" = (
 /obj/structure/bed,
 /obj/machinery/newscaster/directional/east,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/item/book/manual/wiki/security_space_law{
 	pixel_x = -4;
 	pixel_y = 4
@@ -165,9 +161,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/siding/thinplating_new/dark,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/chair/fancy/corp,
 /turf/open/floor/carpet/blue,
 /area/shuttle/escape)
@@ -207,6 +201,10 @@
 /turf/open/floor/iron/edge{
 	dir = 1
 	},
+/area/shuttle/escape)
+"bb" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "bc" = (
 /obj/structure/table,
@@ -255,7 +253,7 @@
 	dir = 1
 	},
 /obj/machinery/newscaster/directional/south,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/structure/chair/fancy/corp{
 	dir = 1
 	},
@@ -303,7 +301,7 @@
 /area/shuttle/escape)
 "bs" = (
 /obj/structure/bed,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/mineral/titanium/white,
 /area/shuttle/escape)
 "bt" = (
@@ -314,6 +312,15 @@
 	},
 /obj/item/radio/intercom/directional/south,
 /turf/open/floor/iron,
+/area/shuttle/escape)
+"bv" = (
+/obj/item/radio/intercom/directional/south,
+/obj/effect/turf_decal/trimline/neutral/filled/line,
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light/directional/south,
+/turf/open/floor/iron/edge{
+	dir = 1
+	},
 /area/shuttle/escape)
 "bw" = (
 /obj/structure/chair/fancy/shuttle{
@@ -364,9 +371,7 @@
 /obj/structure/toilet{
 	dir = 1
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/machinery/newscaster/directional/west,
 /obj/item/radio/intercom/directional/east,
 /turf/open/floor/mineral/titanium/white,
@@ -412,7 +417,7 @@
 /turf/open/floor/iron/white,
 /area/shuttle/escape)
 "bJ" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/trimline/yellow/filled/line{
 	dir = 10
 	},
@@ -427,9 +432,18 @@
 /turf/open/floor/iron/edge,
 /area/shuttle/escape)
 "bM" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/structure/reagent_dispensers/peppertank/directional/south,
 /turf/open/floor/mineral/plastitanium/red/brig,
+/area/shuttle/escape)
+"bN" = (
+/obj/structure/mirror/directional/north,
+/obj/structure/sink/directional/south,
+/obj/effect/turf_decal/trimline/neutral/filled/line,
+/obj/effect/turf_decal/trimline/neutral/filled/line{
+	dir = 1
+	},
+/turf/open/floor/iron,
 /area/shuttle/escape)
 "bP" = (
 /obj/structure/chair/fancy/shuttle{
@@ -442,9 +456,7 @@
 	},
 /area/shuttle/escape)
 "cl" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/trimline/blue/filled/line{
 	dir = 1
 	},
@@ -461,36 +473,16 @@
 /obj/effect/turf_decal/box,
 /turf/open/floor/carpet/blue,
 /area/shuttle/escape)
-"cW" = (
-/obj/item/radio/intercom/directional/south,
-/obj/effect/turf_decal/trimline/neutral/filled/line,
-/obj/item/plant_tray/pot/random,
-/obj/machinery/light,
-/turf/open/floor/iron/edge{
-	dir = 1
-	},
-/area/shuttle/escape)
 "dD" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /obj/machinery/holopad,
 /obj/effect/turf_decal/box,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/iron/large,
 /area/shuttle/escape)
 "fh" = (
 /obj/machinery/vending/wallmed,
 /turf/closed/wall/mineral/titanium/interior,
-/area/shuttle/escape)
-"iz" = (
-/obj/effect/turf_decal/trimline/neutral/filled/line{
-	dir = 4
-	},
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/iron/edge{
-	dir = 8
-	},
 /area/shuttle/escape)
 "iU" = (
 /obj/structure/closet/firecloset,
@@ -498,6 +490,15 @@
 /obj/effect/turf_decal/trimline/neutral/filled/line{
 	dir = 5
 	},
+/turf/open/floor/iron/edge,
+/area/shuttle/escape)
+"iZ" = (
+/obj/item/radio/intercom/directional/north,
+/obj/effect/turf_decal/trimline/neutral/filled/line{
+	dir = 1
+	},
+/obj/item/plant_tray/pot/random,
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/edge,
 /area/shuttle/escape)
 "jj" = (
@@ -516,24 +517,11 @@
 /obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
-"pK" = (
-/obj/item/radio/intercom/directional/north,
-/obj/effect/turf_decal/trimline/neutral/filled/line{
-	dir = 1
-	},
-/obj/item/plant_tray/pot/random,
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/open/floor/iron/edge,
-/area/shuttle/escape)
 "sV" = (
 /obj/structure/toilet{
 	dir = 1
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/item/radio/intercom/directional/west,
 /obj/machinery/newscaster/directional/east,
 /turf/open/floor/mineral/titanium/white,
@@ -543,14 +531,6 @@
 	dir = 8
 	},
 /turf/open/floor/mineral/plastitanium/red/brig,
-/area/shuttle/escape)
-"tk" = (
-/obj/structure/mirror/directional/north,
-/obj/structure/sink/directional/south,
-/obj/effect/turf_decal/trimline/neutral/filled/end{
-	dir = 4
-	},
-/turf/open/floor/iron,
 /area/shuttle/escape)
 "uc" = (
 /obj/machinery/status_display/evac,
@@ -616,6 +596,14 @@
 /turf/open/floor/iron/edge{
 	dir = 1
 	},
+/area/shuttle/escape)
+"Cf" = (
+/obj/structure/mirror/directional/north,
+/obj/structure/sink/directional/south,
+/obj/effect/turf_decal/trimline/neutral/filled/end{
+	dir = 4
+	},
+/turf/open/floor/iron,
 /area/shuttle/escape)
 "CC" = (
 /obj/effect/turf_decal/trimline/neutral/filled/line{
@@ -769,22 +757,18 @@
 /obj/effect/turf_decal/stripes/closeup,
 /turf/open/floor/iron/white,
 /area/shuttle/escape)
-"Vb" = (
-/obj/structure/mirror/directional/north,
-/obj/structure/sink/directional/south,
-/obj/effect/turf_decal/trimline/neutral/filled/line,
+"TP" = (
 /obj/effect/turf_decal/trimline/neutral/filled/line{
-	dir = 1
+	dir = 4
 	},
-/turf/open/floor/iron,
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/iron/edge{
+	dir = 8
+	},
 /area/shuttle/escape)
 "Vz" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/large,
-/area/shuttle/escape)
-"VD" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "VO" = (
 /obj/effect/spawner/structure/window/reinforced/shuttle,
@@ -794,9 +778,7 @@
 /obj/effect/turf_decal/trimline/neutral/filled/line{
 	dir = 8
 	},
-/obj/structure/sign/nanotrasen{
-	pixel_x = -32
-	},
+/obj/structure/sign/nanotrasen/directional/west,
 /turf/open/floor/iron/edge{
 	dir = 4
 	},
@@ -851,7 +833,7 @@
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "ZD" = (
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/machinery/status_display/evac/directional/south,
 /obj/effect/turf_decal/trimline/neutral/filled/line,
 /obj/effect/turf_decal/trimline/neutral/filled/line{
@@ -930,7 +912,7 @@ aU
 bd
 bl
 ac
-Vb
+bN
 RT
 bE
 VO
@@ -960,7 +942,7 @@ aW
 bf
 bn
 ac
-tk
+Cf
 Ym
 sV
 VO
@@ -999,13 +981,13 @@ aa
 aa
 aa
 ac
-pK
+iZ
 Vz
 Vz
 Vz
 Vz
 Vz
-cW
+bv
 ac
 aa
 aa
@@ -1167,7 +1149,7 @@ ac
 iU
 yg
 CC
-iz
+TP
 CC
 yg
 aN
@@ -1196,7 +1178,7 @@ OP
 aE
 av
 aw
-VD
+bb
 ac
 bp
 NA

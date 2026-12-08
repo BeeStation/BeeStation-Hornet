@@ -12,9 +12,7 @@
 /turf/open/floor/iron/grid/steel,
 /area/shuttle/exploration)
 "aO" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
@@ -35,13 +33,9 @@
 /obj/effect/decal/cleanable/blood/old{
 	pixel_y = 10
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/item/bedsheet/dorms,
-/obj/structure/sign/poster/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/random/directional/east,
 /turf/open/floor/wood,
 /area/shuttle/exploration)
 "bD" = (
@@ -107,6 +101,18 @@
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
+"dT" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/purple/visible{
+	dir = 1
+	},
+/obj/effect/turf_decal/box,
+/obj/effect/decal/cleanable/blood/oil{
+	icon_state = "floor6"
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/iron/techmaint,
+/area/shuttle/exploration)
 "em" = (
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /obj/structure/cable/yellow,
@@ -162,7 +168,7 @@
 /obj/machinery/computer/rdconsole/unlocked,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
-"ft" = (
+"fW" = (
 /obj/effect/turf_decal/siding/wideplating_new{
 	dir = 4
 	},
@@ -215,9 +221,7 @@
 /obj/structure/chair{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/carpet,
 /area/shuttle/exploration)
 "id" = (
@@ -264,24 +268,11 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
+/obj/machinery/light/small/directional/north,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
-/turf/open/floor/iron/techmaint,
-/area/shuttle/exploration)
-"kJ" = (
-/obj/structure/chair/office{
-	dir = 4;
-	name = "tactical swivel chair"
-	},
-/obj/effect/decal/cleanable/blood/splatter/oil,
-/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/exploration)
 "kV" = (
@@ -363,16 +354,14 @@
 	pixel_y = -7
 	},
 /obj/machinery/recharger,
-/obj/structure/sign/poster/contraband/fun_police{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/fun_police/directional/west,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
 "pJ" = (
 /turf/template_noop,
 /area/template_noop)
 "qX" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
 "rb" = (
@@ -388,9 +377,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/recharger,
 /obj/structure/table/reinforced,
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/item/paper/fluff{
 	default_raw_text = "We congratulate you on the purchase of the SF-1000 'Slimer' class exploration and pioneer shuttle, this shuttle features a minibar and an expanded cargo bay for your exploration needs, alongside a sleeping room for longer trips.";
 	name = "Congratulation on the New shuttle";
@@ -418,13 +405,8 @@
 "tF" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/light/directional/east,
+/obj/machinery/firealarm/directional/east,
 /obj/structure/table/reinforced,
 /obj/item/gps/mining/exploration{
 	pixel_x = 4;
@@ -464,38 +446,19 @@
 	},
 /turf/open/floor/iron/tech/grid,
 /area/shuttle/exploration)
-"vh" = (
-/obj/structure/bed/dogbed,
-/obj/effect/decal/cleanable/blood/oil,
-/obj/effect/decal/cleanable/cobweb,
-/obj/item/toy/plush/beeplushie,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/wood,
-/area/shuttle/exploration)
 "vp" = (
 /obj/structure/tank_dispenser/oxygen,
 /obj/effect/turf_decal/delivery,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/stripes/corner,
-/obj/structure/sign/warning/vacuum/external{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/east,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
 "vA" = (
 /obj/structure/reagent_dispensers/fueltank,
 /obj/effect/turf_decal/delivery,
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/machinery/firealarm{
-	pixel_y = 26
-	},
+/obj/machinery/light/small/directional/north,
+/obj/machinery/firealarm/directional/north,
 /turf/open/floor/iron/grid/steel,
 /area/shuttle/exploration)
 "wo" = (
@@ -520,18 +483,23 @@
 "xd" = (
 /obj/structure/reagent_dispensers/watertank,
 /obj/effect/turf_decal/delivery,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/iron/grid/steel,
+/area/shuttle/exploration)
+"yx" = (
+/obj/structure/chair/office{
+	dir = 4;
+	name = "tactical swivel chair"
+	},
+/obj/effect/decal/cleanable/blood/splatter/oil,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/iron/techmaint,
 /area/shuttle/exploration)
 "yV" = (
 /obj/structure/lattice/catwalk/over,
 /obj/machinery/power/port_gen/pacman,
 /obj/structure/cable/yellow,
-/obj/structure/sign/warning/no_smoking/circle{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/no_smoking/circle/directional/north,
 /turf/open/floor/plating,
 /area/shuttle/exploration)
 "zC" = (
@@ -549,7 +517,7 @@
 /area/shuttle/exploration)
 "Ab" = (
 /obj/effect/turf_decal/box,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/structure/closet/crate/critter,
 /mob/living/basic/turkey/tom,
 /turf/open/floor/iron/grid/steel,
@@ -560,9 +528,7 @@
 	},
 /obj/machinery/portable_atmospherics/canister/plasma,
 /obj/effect/turf_decal/bot,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/iron/tech/grid,
 /area/shuttle/exploration)
 "BP" = (
@@ -620,7 +586,7 @@
 /obj/item/reagent_containers/cup/glass/bottle/beer/almost_empty{
 	pixel_x = -8
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/carpet,
 /area/shuttle/exploration)
 "Df" = (
@@ -649,14 +615,12 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
 "Ec" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
 "FB" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /obj/structure/cable/yellow,
 /turf/open/floor/mineral/titanium,
@@ -691,10 +655,7 @@
 /turf/open/floor/iron/techmaint,
 /area/shuttle/exploration)
 "Iv" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
@@ -703,14 +664,14 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold/purple/visible,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/exploration)
 "Kh" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
 "Kj" = (
@@ -744,9 +705,7 @@
 /obj/effect/turf_decal/box,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/turf_decal/sand,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/grid/steel,
 /area/shuttle/exploration)
 "Nt" = (
@@ -800,9 +759,7 @@
 /obj/effect/turf_decal/stripes/corner{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
 "PA" = (
@@ -817,9 +774,7 @@
 /area/shuttle/exploration)
 "Qu" = (
 /obj/structure/table/reinforced,
-/obj/structure/sign/poster/contraband/power{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/power/directional/east,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/trash/canned/beans{
 	pixel_x = 6;
@@ -829,8 +784,7 @@
 	pixel_x = -8;
 	pixel_y = 2
 	},
-/obj/machinery/light/small{
-	dir = 4;
+/obj/machinery/light/small/directional/east{
 	light_color = "#d8b1b1"
 	},
 /turf/open/floor/iron/techmaint,
@@ -846,8 +800,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/bot,
-/obj/machinery/light{
-	dir = 8;
+/obj/machinery/light/directional/west{
 	light_color = "#e8eaff"
 	},
 /turf/open/floor/carpet,
@@ -864,11 +817,18 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/exploration)
+"RB" = (
+/obj/structure/bed/dogbed,
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/decal/cleanable/cobweb,
+/obj/item/toy/plush/beeplushie,
+/obj/machinery/light/small/directional/north,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
+/area/shuttle/exploration)
 "Sf" = (
 /obj/effect/turf_decal/box,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /obj/structure/closet/crate/large,
 /obj/effect/decal/cleanable/dirt,
 /obj/item/soap/nanotrasen,
@@ -992,9 +952,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/exploration)
 "XD" = (
@@ -1024,18 +982,6 @@
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
-"YR" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/purple/visible{
-	dir = 1
-	},
-/obj/effect/turf_decal/box,
-/obj/effect/decal/cleanable/blood/oil{
-	icon_state = "floor6"
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/iron/techmaint,
-/area/shuttle/exploration)
 "Zf" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/visible{
 	dir = 4
@@ -1061,12 +1007,8 @@
 /obj/effect/turf_decal/caution{
 	dir = 4
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 30
-	},
+/obj/machinery/light/small/directional/north,
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/exploration)
 
@@ -1182,7 +1124,7 @@ nG
 eA
 du
 du
-ft
+fW
 nG
 Dj
 Rt
@@ -1258,7 +1200,7 @@ dL
 nG
 Xo
 HU
-YR
+dT
 Og
 Qv
 "}
@@ -1272,7 +1214,7 @@ su
 Df
 Df
 nG
-vh
+RB
 SO
 nG
 aO
@@ -1281,7 +1223,7 @@ Tf
 Ec
 nG
 kt
-kJ
+yx
 sy
 WU
 iF

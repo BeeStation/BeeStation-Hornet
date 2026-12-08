@@ -164,10 +164,6 @@
 /obj/structure/table/reinforced,
 /turf/open/floor/carpet/grimy,
 /area/ruin/space/has_grav/hilbertresearchfacility)
-"aD" = (
-/obj/item/kirbyplants/random,
-/turf/open/floor/carpet/grimy,
-/area/ruin/space/has_grav/hilbertresearchfacility)
 "aE" = (
 /obj/structure/chair/office,
 /turf/open/floor/carpet/grimy,

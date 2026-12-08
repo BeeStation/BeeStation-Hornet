@@ -27,9 +27,7 @@
 "t" = (
 /obj/machinery/computer/slot_machine,
 /obj/effect/turf_decal/bot_white,
-/obj/structure/sign/poster/contraband/smoke{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/smoke/directional/east,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 4
@@ -44,9 +42,7 @@
 /turf/open/floor/wood,
 /area/template_noop)
 "y" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/table,
 /obj/effect/decal/cleanable/dirt,
 /obj/item/radio{
@@ -89,9 +85,7 @@
 /area/template_noop)
 "G" = (
 /obj/machinery/computer/slot_machine,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/effect/turf_decal/bot_white,
 /obj/effect/decal/cleanable/blood/old,
 /obj/effect/decal/cleanable/dirt,
@@ -113,9 +107,7 @@
 	pixel_y = 4
 	},
 /obj/item/lighter,
-/obj/structure/sign/poster/official/cohiba_robusto_ad{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/cohiba_robusto_ad/directional/west,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},

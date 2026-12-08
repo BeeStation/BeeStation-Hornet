@@ -36,9 +36,8 @@
 /turf/closed/wall/r_wall,
 /area/ruin/space/has_grav/storage/materials1)
 "aj" = (
-/obj/machinery/power/apc/auto_name/directional/west{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/west,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/materials3)
@@ -117,9 +116,8 @@
 /turf/closed/wall/r_wall,
 /area/ruin/space/has_grav/storage/materials2)
 "az" = (
-/obj/machinery/power/apc/auto_name/directional/east{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/east,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/structure/cable,
 /obj/effect/decal/cleanable/vomit,
 /turf/open/floor/iron,
@@ -183,9 +181,8 @@
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/materials2)
 "aL" = (
-/obj/machinery/power/apc/auto_name/directional/south{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/central2)
@@ -297,9 +294,8 @@
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/central)
 "bn" = (
-/obj/machinery/power/apc/auto_name/directional/east{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/east,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/central)
@@ -407,9 +403,8 @@
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/power2)
 "bK" = (
-/obj/machinery/power/apc/auto_name/directional/south{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/power1)
@@ -456,9 +451,8 @@
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/materials1)
 "bU" = (
-/obj/machinery/power/apc/auto_name/directional/west{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/west,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/power3)
@@ -471,9 +465,8 @@
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/materials2)
 "bY" = (
-/obj/machinery/power/apc/auto_name/directional/east{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/east,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/power2)
@@ -606,9 +599,8 @@
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/storage/central)
 "cz" = (
-/obj/machinery/power/apc/auto_name/directional/north{
-	start_charge = 0
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/effect/decal/cleanable/ash,
 /obj/structure/cable,
 /turf/open/floor/iron,

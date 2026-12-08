@@ -57,9 +57,7 @@
 /obj/structure/table/wood,
 /obj/effect/spawner/random/clothing/kittyears_or_rabbitears,
 /obj/effect/spawner/random/clothing/kittyears_or_rabbitears,
-/obj/structure/sign/poster/official/anniversary_vintage_reprint{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/anniversary_vintage_reprint/directional/south,
 /turf/open/floor/wood,
 /area/template_noop)
 "v" = (
@@ -75,9 +73,7 @@
 /obj/machinery/light_switch{
 	pixel_x = 27
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/bamboo,
 /area/template_noop)
 "G" = (
@@ -109,25 +105,19 @@
 /turf/template_noop,
 /area/template_noop)
 "L" = (
-/obj/structure/sign/poster/official/moth6{
-	pixel_x = -32
-	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/structure/sign/poster/official/moth6/directional/west,
+/obj/machinery/light/directional/west,
 /turf/open/floor/wood,
 /area/template_noop)
 "O" = (
 /obj/item/plant_tray,
-/obj/item/plant_seeds/preset/tea,
+/obj/item/plant_seeds/preset/tea/astra,
 /turf/open/floor/wood,
 /area/template_noop)
 "Q" = (
 /obj/item/plant_tray,
 /obj/item/plant_seeds/preset/tea,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/wood,
 /area/template_noop)
 "U" = (
@@ -148,15 +138,11 @@
 /obj/item/radio/intercom{
 	pixel_x = 28
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/bamboo,
 /area/template_noop)
 "Z" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -24
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/wood,
 /area/template_noop)
 

@@ -50,3 +50,70 @@
   - github: Fixed a flaky disarm unit test
   mrmanlikesbt, mrman, mr. man:
   - github: hopefully fixed changelogs not being generated for some PRs
+2026-12-03:
+  Isaac, StrangeWeirdKitten, Necromanceranne, SmArtKar, githubuser4141:
+  - bugfix: Mechs can no longer equip multiple repair droids
+  - balance: Durands and Gygaxes now have one armor slot, HONKS get two
+  - balance: Melee armor modules now provide 20 melee armor. Ranged armor modules
+      now provide 15 bullet and laser armor
+  - balance: Dark Gygax, Marauder, Mauler, and Seraph now have stronger armor by default
+      BUT they cannot equip armor upgrade modules
+  - balance: Armor-piercing projectiles can penetrate mech cockpits and hit pilots,
+      projectiles that completely bypass structures can hit the pilot directly
+  - balance: While in combat mode, melee weapons with enough armor penetration can
+      also damage mech pilots directly,  damage scales with penetration  and is reduced
+      by worn armor
+  - balance: Mounted RCDs now require line of sight to their targets
+  - balance: Reinforced walls take twice as long to deconstruct with an RCD
+  mrmanlikesbt:
+  - bugfix: Fixed hallucinations playing their fake sounds as originating from the
+      that tile you're standing on.
+  - code_imp: Hallucinations now use the abstract_type framework instead of their
+      own snowflaked var.
+  - qol: Added screentips to the cloning pod
+  - sound: Added the cryopod fishtank sound effects to the cloning pod
+  - code_imp: Cleaned up the cloning pod code a bit
+  mrmanlikesbt, NamelessFairy, grungussuss:
+  - qol: Locker screentips are accurate now
+  - qol: Added screentips to posters and signs
+  - sound: Added a lock/unlock sound to secure closets
+  - spellcheck: Standardized the naming conventions for closets/lockers
+  - code_imp: Cleaned up closet & crate code
+  - code_imp: Cleaned up poster/sign code
+  - bugfix: Fixed chemical puffs sometimes not disappearing
+2026-12-06:
+  Isaac, Metekillot, mcbalaam, Synclt21:
+  - rscadd: Ore silos accept sheets from a sheet snatcher, handy for placing materials
+      back inside a destroyed silo
+  - qol: Improved the ore silo interface with searchable logs, machine icons, and
+      clearer machine controls
+  - rscadd: You can now ban individual people from the ore silo, linked to the bank
+      account
+  - qol: Ore silo access changes now have cooldowns to prevent repeated ban toggles
+      and announcement spam
+  - rscadd: The ore silo now gets access to communications, speaking incase someone
+      without proper access attempts to change something important from it
+  - rscadd: If the main ore silo is destroyed a backup will be used as the new main,
+      it'll get access to communications the original silo had
+  - bugfix: The ore silo will no longer spit all materials inside when threatened
+      by deconstructing a mechfab
+  Isaacnml:
+  - bugfix: Xenos stripping items will drop them into the ground instead of placing
+      them into their hands
+  baherain:
+  - rscadd: Added chugging drinks back into the game
+2026-12-07:
+  Isaacnml:
+  - bugfix: ORM now properly tells the ore silo how many materials it smelted
+  - bugfix: ORM attempts to keep track of whoever might've smelted the materials,
+      if it cant figure out who did it'll just say it did it on it's own
+  - bugfix: Lathes properly show who printed what on them
+  - bugfix: Attempting to insert ore directly into an unpowered ORM no longer lets
+      you do it, its powerless
+  - rscadd: Gifts can now roll in the mail pool, ranging from 1st of december to 23rd
+      with a really small chance
+  mrmanlikesbt:
+  - map: A ton of mapped objects now use their directional helpers. If you see any
+      wallmounted things clipping into eachother, please report it on GitHub
+  - map: Fixed posters and other wall mounted things spawning on non-walls during
+      random room generation

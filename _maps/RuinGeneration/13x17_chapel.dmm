@@ -1,8 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "ax" = (
-/obj/structure/sign/departments/holy{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/holy/directional/north,
 /turf/open/floor/iron,
 /area/ruin/powered)
 "bB" = (

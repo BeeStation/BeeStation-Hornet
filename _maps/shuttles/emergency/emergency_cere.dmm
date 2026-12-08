@@ -60,13 +60,11 @@
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "aN" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "aO" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "aS" = (
@@ -75,9 +73,7 @@
 /area/shuttle/escape)
 "aT" = (
 /obj/structure/chair/fancy/shuttle,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "aU" = (
@@ -185,17 +181,8 @@
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/shuttle/escape)
-"bL" = (
-/obj/structure/sign/nanotrasen{
-	pixel_x = -32;
-	pixel_y = 32
-	},
-/turf/open/floor/iron,
-/area/shuttle/escape)
 "bQ" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "bS" = (
@@ -218,37 +205,31 @@
 	pixel_x = 2;
 	pixel_y = 3
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "bZ" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/iron,
 /area/shuttle/escape)
-"cb" = (
-/obj/structure/sign/departments/medbay/alt{
-	pixel_x = 32;
-	pixel_y = -32
-	},
+"ca" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/iron,
+/area/shuttle/escape)
+"cd" = (
+/obj/machinery/light/directional/east,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "cf" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/neutral{
 	dir = 8
 	},
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "cg" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "cp" = (
@@ -289,15 +270,16 @@
 /obj/structure/toilet{
 	dir = 8
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/iron/freezer,
+/area/shuttle/escape)
+"cX" = (
+/obj/structure/sink/directional/east,
+/obj/structure/mirror/directional/west,
 /turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "cY" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "da" = (
@@ -319,9 +301,7 @@
 /turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "dg" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/machinery/recharge_station,
 /turf/open/floor/iron/freezer,
 /area/shuttle/escape)
@@ -329,9 +309,7 @@
 /turf/open/floor/plating,
 /area/shuttle/escape)
 "ds" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/shuttle/escape)
 "dt" = (
@@ -378,9 +356,7 @@
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "dL" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tile/yellow/anticorner/contrasted,
 /turf/open/floor/iron,
 /area/shuttle/escape)
@@ -425,6 +401,13 @@
 	},
 /turf/open/floor/iron/white,
 /area/shuttle/escape)
+"gp" = (
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 1
+	},
+/obj/structure/sign/nanotrasen/directional/north,
+/turf/open/floor/iron,
+/area/shuttle/escape)
 "gz" = (
 /obj/structure/closet/crate/freezer,
 /obj/item/reagent_containers/blood,
@@ -459,9 +442,7 @@
 /area/shuttle/escape)
 "gS" = (
 /obj/structure/table,
-/obj/structure/sign/warning/engine_safety{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/engine_safety/directional/south,
 /obj/effect/turf_decal/tile/yellow/half/contrasted{
 	dir = 8
 	},
@@ -477,21 +458,8 @@
 /obj/structure/table,
 /obj/item/storage/toolbox/emergency,
 /obj/item/crowbar,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/purple/fourcorners/contrasted,
-/turf/open/floor/iron/dark,
-/area/shuttle/escape)
-"iE" = (
-/obj/item/plant_tray/pot/random,
-/obj/item/radio/intercom{
-	name = "Station Intercom (General)";
-	pixel_y = -29
-	},
-/obj/effect/turf_decal/tile/blue/half/contrasted{
-	dir = 4
-	},
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "iK" = (
@@ -501,9 +469,7 @@
 	pixel_y = 3
 	},
 /obj/item/storage/firstaid/o2,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
@@ -526,10 +492,6 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron,
 /area/shuttle/escape)
-"kH" = (
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/iron,
-/area/shuttle/escape)
 "kI" = (
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
@@ -548,9 +510,7 @@
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "mE" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/blue/fourcorners/contrasted,
 /turf/open/floor/iron/white,
 /area/shuttle/escape)
@@ -621,9 +581,7 @@
 /turf/open/floor/iron,
 /area/shuttle/escape)
 "sL" = (
-/obj/structure/sign/warning/electric_shock{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/electric_shock/directional/east,
 /obj/effect/turf_decal/tile/yellow/half/contrasted,
 /turf/open/floor/iron,
 /area/shuttle/escape)
@@ -634,6 +592,17 @@
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/tile/blue/fourcorners/contrasted,
 /turf/open/floor/iron/white,
+/area/shuttle/escape)
+"ua" = (
+/obj/item/plant_tray/pot/random,
+/obj/item/radio/intercom{
+	name = "Station Intercom (General)";
+	pixel_y = -29
+	},
+/obj/effect/turf_decal/tile/blue/half/contrasted{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "uv" = (
 /obj/machinery/door/airlock/shuttle{
@@ -693,9 +662,7 @@
 /turf/open/floor/iron/white,
 /area/shuttle/escape)
 "wP" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/machinery/computer/monitor/secret,
 /obj/effect/turf_decal/tile/yellow/half/contrasted{
 	dir = 4
@@ -711,12 +678,8 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/machinery/light{
-	dir = 8
-	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -28
-	},
+/obj/machinery/light/directional/west,
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tile/brown/half/contrasted{
 	dir = 1
 	},
@@ -840,9 +803,7 @@
 	dir = 1
 	},
 /obj/structure/closet,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/brown/half/contrasted,
 /turf/open/floor/iron,
 /area/shuttle/escape)
@@ -854,9 +815,7 @@
 /turf/open/floor/iron/white,
 /area/shuttle/escape)
 "Gm" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/machinery/stasis,
 /obj/effect/turf_decal/tile/blue/anticorner/contrasted{
 	dir = 4
@@ -867,16 +826,9 @@
 /obj/structure/table,
 /obj/item/paper_bin,
 /obj/item/pen,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron,
-/area/shuttle/escape)
-"GG" = (
-/obj/structure/sink/directional/east,
-/obj/structure/mirror/directional/west,
-/turf/open/floor/iron/freezer,
 /area/shuttle/escape)
 "Hh" = (
 /obj/effect/turf_decal/tile/red/fourcorners/contrasted,
@@ -899,8 +851,15 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron,
 /area/shuttle/escape)
+"Ix" = (
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 4
+	},
+/obj/structure/sign/departments/medbay/alt/directional/south,
+/turf/open/floor/iron,
+/area/shuttle/escape)
 "Jq" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/yellow/half/contrasted{
 	dir = 8
 	},
@@ -990,17 +949,6 @@
 	},
 /turf/open/floor/iron/white,
 /area/shuttle/escape)
-"Os" = (
-/obj/item/plant_tray/pot/random,
-/obj/item/radio/intercom{
-	name = "Station Intercom (General)";
-	pixel_y = -29
-	},
-/obj/effect/turf_decal/tile/red/half/contrasted{
-	dir = 4
-	},
-/turf/open/floor/iron/dark,
-/area/shuttle/escape)
 "Ot" = (
 /obj/structure/table/optable,
 /obj/effect/turf_decal/tile/blue/fourcorners/contrasted,
@@ -1012,15 +960,24 @@
 	},
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
+"PE" = (
+/obj/item/plant_tray/pot/random,
+/obj/item/radio/intercom{
+	name = "Station Intercom (General)";
+	pixel_y = -29
+	},
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/shuttle/escape)
 "PF" = (
 /obj/structure/table,
 /obj/effect/turf_decal/tile/blue/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "PQ" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
@@ -1143,7 +1100,7 @@
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "Yn" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
@@ -1156,13 +1113,6 @@
 /obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /obj/machinery/door/firedoor,
 /turf/open/floor/mineral/plastitanium/red/brig,
-/area/shuttle/escape)
-"YU" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/item/plant_tray/pot/random,
-/turf/open/floor/iron,
 /area/shuttle/escape)
 "Zn" = (
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
@@ -1283,8 +1233,8 @@ bc
 bc
 bc
 bQ
-kH
-kH
+ca
+ca
 cf
 Dl
 Dl
@@ -1397,7 +1347,7 @@ ik
 yC
 yC
 Rt
-iE
+ua
 ab
 aU
 bg
@@ -1600,7 +1550,7 @@ Dl
 Dl
 Dl
 bc
-kH
+ca
 ab
 Qb
 bc
@@ -1625,7 +1575,7 @@ LM
 LM
 Ev
 ad
-Dl
+gp
 bc
 bc
 Zn
@@ -1635,7 +1585,7 @@ Zn
 Zn
 Zn
 Zn
-cb
+bc
 bc
 cg
 bc
@@ -1669,7 +1619,7 @@ Dl
 Dl
 Dl
 Dl
-bL
+bc
 bc
 Mv
 Kw
@@ -1679,7 +1629,7 @@ Kw
 Kw
 Kw
 Kw
-kI
+Ix
 ad
 ab
 sV
@@ -1733,8 +1683,8 @@ gz
 Dp
 ab
 cR
-GG
-GG
+cX
+cX
 ab
 dr
 dv
@@ -1793,7 +1743,7 @@ iK
 Hh
 Hh
 Fs
-Os
+PE
 ab
 bb
 bj
@@ -1943,7 +1893,7 @@ bc
 bc
 bc
 bc
-YU
+cd
 ab
 gd
 ct
