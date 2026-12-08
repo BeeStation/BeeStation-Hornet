@@ -1164,7 +1164,7 @@
 	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
 	randomized_spawns = CHEMICAL_RNG_BOTANY
 
-/datum/glass_style/has_foodtype/has_foodtype/drinking_glass/hot_cocoa
+/datum/glass_style/has_foodtype/drinking_glass/hot_cocoa
 	required_drink_type = /datum/reagent/consumable/hot_cocoa
 	name = "glass of hot cocoa"
 	desc = "A favorite winter drink to warm you up."
