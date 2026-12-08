@@ -27,6 +27,10 @@
 /obj/machinery/light/cold/no_nightlight
 	nightshift_allowed = FALSE
 
+/obj/machinery/light/red
+	bulb_colour = COLOR_VIVID_RED
+	nightshift_allowed = FALSE
+
 /obj/machinery/light/red/dim
 	brightness = 4
 	bulb_power = 0.7
@@ -110,6 +114,12 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/light/cold, 0)
 
 // ---- No nightlight cold light tubes
 MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/light/cold/no_nightlight, 0)
+
+// ---- Red tubes
+MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/light/red, 0)
+
+// ---- Red dim tubes
+MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/light/red/dim, 0)
 
 // ---- Blacklight tubes
 MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/light/blacklight, 0)

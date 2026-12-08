@@ -82,8 +82,38 @@
   - code_imp: Cleaned up poster/sign code
   - bugfix: Fixed chemical puffs sometimes not disappearing
 2026-12-06:
+  Isaac, Metekillot, mcbalaam, Synclt21:
+  - rscadd: Ore silos accept sheets from a sheet snatcher, handy for placing materials
+      back inside a destroyed silo
+  - qol: Improved the ore silo interface with searchable logs, machine icons, and
+      clearer machine controls
+  - rscadd: You can now ban individual people from the ore silo, linked to the bank
+      account
+  - qol: Ore silo access changes now have cooldowns to prevent repeated ban toggles
+      and announcement spam
+  - rscadd: The ore silo now gets access to communications, speaking incase someone
+      without proper access attempts to change something important from it
+  - rscadd: If the main ore silo is destroyed a backup will be used as the new main,
+      it'll get access to communications the original silo had
+  - bugfix: The ore silo will no longer spit all materials inside when threatened
+      by deconstructing a mechfab
   Isaacnml:
   - bugfix: Xenos stripping items will drop them into the ground instead of placing
       them into their hands
   baherain:
   - rscadd: Added chugging drinks back into the game
+2026-12-07:
+  Isaacnml:
+  - bugfix: ORM now properly tells the ore silo how many materials it smelted
+  - bugfix: ORM attempts to keep track of whoever might've smelted the materials,
+      if it cant figure out who did it'll just say it did it on it's own
+  - bugfix: Lathes properly show who printed what on them
+  - bugfix: Attempting to insert ore directly into an unpowered ORM no longer lets
+      you do it, its powerless
+  - rscadd: Gifts can now roll in the mail pool, ranging from 1st of december to 23rd
+      with a really small chance
+  mrmanlikesbt:
+  - map: A ton of mapped objects now use their directional helpers. If you see any
+      wallmounted things clipping into eachother, please report it on GitHub
+  - map: Fixed posters and other wall mounted things spawning on non-walls during
+      random room generation
