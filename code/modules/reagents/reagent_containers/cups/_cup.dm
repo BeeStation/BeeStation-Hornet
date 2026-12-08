@@ -19,6 +19,7 @@
 	var/gulp_size = 5
 	///Whether the 'bottle' is made of glass or not so that milk cartons dont shatter when someone gets hit by it.
 	var/isGlass = FALSE
+	var/beingChugged = FALSE //We don't want people downing 100u super fast with drinking glasses
 
 /obj/item/reagent_containers/cup/Initialize(mapload, vol)
 	. = ..()
@@ -68,6 +69,7 @@
 		return ITEM_INTERACT_BLOCKING
 
 	user.changeNext_move(CLICK_CD_MELEE)
+	var/gulp_amount = gulp_size
 	if(target_mob != user)
 		if(DOING_INTERACTION_WITH_TARGET(user, target_mob))
 			return ITEM_INTERACT_BLOCKING
@@ -87,12 +89,22 @@
 			to_chat(target_mob, span_notice("You feel someone feed you something."))
 		log_combat(user, target_mob, "fed", reagents.get_reagent_log_string())
 
+	else if(user.get_combat_bodyzone(null, TRUE) == BODY_ZONE_PRECISE_MOUTH && !beingChugged)
+		beingChugged = TRUE
+		to_chat(user, span_notice("You start chugging [src]."))
+		if(!do_after(user, 3 SECONDS, target_mob))
+			return ITEM_INTERACT_BLOCKING
+		if(!reagents || !reagents.total_volume)
+			return ITEM_INTERACT_BLOCKING
+		gulp_amount = 50
+		to_chat(user, span_notice("You chug [src]."))
+		beingChugged = FALSE
 	else
 		to_chat(user, span_notice("You swallow a gulp of [src]."))
 
 	SEND_SIGNAL(src, COMSIG_GLASS_DRANK, target_mob, user)
-	var/fraction = min(gulp_size / reagents.total_volume, 1)
-	reagents.trans_to(target_mob, gulp_size, transfered_by = user, method = INGEST)
+	var/fraction = min(gulp_amount / reagents.total_volume, 1)
+	reagents.trans_to(target_mob, gulp_amount, transfered_by = user, method = INGEST)
 	checkLiked(fraction, target_mob)
 	playsound(target_mob, 'sound/items/drink.ogg', rand(10,50), TRUE)
 	var/list/datum/disease/diseases_to_add

@@ -6,9 +6,7 @@
 /obj/structure/chair/fancy/shuttle{
 	dir = 1
 	},
-/obj/machinery/status_display/evac{
-	pixel_x = 32
-	},
+/obj/machinery/status_display/evac/directional/east,
 /obj/machinery/computer/shuttle_flight/pod{
 	pixel_x = -32
 	},
@@ -37,9 +35,7 @@
 /obj/item/storage/pod{
 	pixel_x = -26
 	},
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/effect/landmark/navigate_destination,
 /turf/open/floor/mineral/titanium/blue,
 /area/shuttle/pod_1)

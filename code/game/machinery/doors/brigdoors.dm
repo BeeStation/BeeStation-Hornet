@@ -27,6 +27,8 @@
 	///needed to send messages to sec radio
 	var/obj/item/radio/sec_radio
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/status_display/door_timer, 32)
+
 /obj/machinery/status_display/door_timer/Initialize(mapload)
 	. = ..()
 
@@ -110,8 +112,7 @@
 			continue
 		if(closet.opened && !closet.close())
 			continue
-		closet.locked = TRUE
-		closet.update_appearance()
+		closet.lock()
 	return 1
 
 /**
@@ -150,8 +151,7 @@
 			continue
 		if(closet.opened)
 			continue
-		closet.locked = FALSE
-		closet.update_appearance()
+		closet.unlock()
 
 	return 1
 

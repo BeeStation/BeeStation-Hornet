@@ -71,9 +71,7 @@
 /turf/open/floor/iron/freezer,
 /area/shuttle/transport)
 "k" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 30
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/iron/freezer,
 /area/shuttle/transport)
 "l" = (
