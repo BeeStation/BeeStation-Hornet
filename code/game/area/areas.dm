@@ -610,13 +610,6 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 /area/proc/on_joining_game(mob/living/boarder)
 	return
 
-/// Gets an areas virtual z value. For having multiple areas on the same z-level treated mechanically as different z-levels
-/area/proc/get_virtual_z(turf/T)
-	return T.z
-
-/area/get_virtual_z_level()
-	return get_virtual_z(get_turf(src))
-
 /// if it returns true, the mood effect assigned to the area is defined. Defaults to checking mood_job_allowed
 /area/proc/mood_check(mob/living/carbon/subject)
 	if(!mood_bonus)
