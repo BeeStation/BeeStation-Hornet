@@ -23582,6 +23582,7 @@
 	alpha = 180;
 	dir = 8
 	},
+/obj/structure/cable/yellow,
 /turf/open/floor/iron,
 /area/station/engineering/main)
 "jnT" = (
@@ -34359,6 +34360,7 @@
 	alpha = 180;
 	dir = 8
 	},
+/obj/structure/cable/yellow,
 /turf/open/floor/iron,
 /area/station/engineering/main)
 "nmW" = (
@@ -40278,6 +40280,7 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/guideline/guideline_in/yellow,
+/obj/structure/cable/yellow,
 /turf/open/floor/iron,
 /area/station/engineering/main)
 "pyX" = (
@@ -48094,6 +48097,7 @@
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted{
 	alpha = 180
 	},
+/obj/structure/cable/yellow,
 /turf/open/floor/iron,
 /area/station/engineering/main)
 "sCy" = (
