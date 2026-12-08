@@ -1,7 +1,7 @@
 #define BOUNCE_BOOST_TIME (2 SECONDS) // How Long A Speed Boost Applies After A Bounce
 #define BOUNCE_WINDOW_TIME (1 SECONDS)
 #define BOUNCE_TARGET_SCALE 0.5
-#define BOUNCE_MAX_STREAK 3 // Cap for scaling features, wheelie tilt, speedboost, when random bounces start...
+#define BOUNCE_MAX_STREAK 3 // Cap for scaling features, wheelie tilt, when random bounces start...
 #define BOUNCE_WHEELIE_ANGLE 15 // Board Tilt For Wheelie
 #define BOUNCE_YELLOW "#ffe066"
 #define BOUNCE_GREEN "#4cff6a"
@@ -450,7 +450,7 @@ GLOBAL_VAR(best_bounce_holder) // Tracks who got the highest bounce score for En
 	if(istype(victim)) // Handles Victims End Of Being Hit By Bounce
 		victim.throw_at(get_edge_target_turf(victim, bounce_dir), 3, 2) //Victim Knockback
 		victim.Knockdown(2 SECONDS) // Victim Stun time
-	set_boost(1 / (1 + 0.25 * capped_streak))
+	set_boost(1 / (1 + 0.35 * sqrt(streak))) // Uncapped boost based on streak score
 	deltimer(expire_timer)
 	expire_timer = addtimer(CALLBACK(src, PROC_REF(expire)), BOUNCE_BOOST_TIME, TIMER_STOPPABLE)
 	playsound(board, 'sound/vehicles/skateboard_ollie.ogg', 60, TRUE)
