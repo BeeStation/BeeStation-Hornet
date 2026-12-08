@@ -53173,13 +53173,13 @@
 /turf/open/floor/iron,
 /area/station/maintenance/central/greater)
 "mAL" = (
-/obj/structure/disposalpipe/segment{
-	dir = 6
-	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/railing/corner,
 /obj/structure/cable/yellow,
+/obj/structure/disposalpipe/segment{
+	dir = 2
+	},
 /turf/open/floor/plating,
 /area/station/maintenance/department/engine)
 "mAN" = (
