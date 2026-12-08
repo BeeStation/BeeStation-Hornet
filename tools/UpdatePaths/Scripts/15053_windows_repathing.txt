@@ -1,1 +1,23 @@
 ## Updates the paths for a good chunk of the Windows
+
+/obj/structure/window/fulltile/bronze : /obj/structure/window/bronze/fulltile{@OLD}
+/obj/structure/window/fulltile/bronze/unanchored : /obj/structure/window/bronze/fulltile/unanchored{@OLD}
+/obj/structure/window/fulltile/depleteduranium : /obj/structure/window/depleteduranium/fulltile{@OLD}
+/obj/structure/window/fulltile/depleteduranium/unanchored : structure/window/depleteduranium/fulltile/unanchored{@OLD}
+/obj/structure/window/fulltile/paperframe : /obj/structure/window/paperframe{@OLD}
+/obj/structure/window/fulltile/plasma : /obj/structure/window/plasma/fulltile{@OLD}
+/obj/structure/window/fulltile/plasma/unanchored : /obj/structure/window/plasma/fulltile/unanchored{@OLD}
+/obj/structure/window/fulltile/reinforced : /obj/structure/window/reinforced/fulltile{@OLD}
+/obj/structure/window/fulltile/reinforced/unanchored : /obj/structure/window/reinforced/fulltile/unanchored{@OLD}
+/obj/structure/window/fulltile/reinforced/tinted : /obj/structure/window/reinforced/tinted/fulltile{@OLD}
+/obj/structure/window/fulltile/reinforced/tinted/nightclub : /obj/structure/window/reinforced/tinted/fulltile/nightclub{@OLD}
+/obj/structure/window/fulltile/reinforced/ice : /obj/structure/window/reinforced/fulltile/ice{@OLD}
+/obj/structure/window/fulltile/reinforced/plasma : /obj/structure/window/reinforced/plasma/fulltile{@OLD}
+/obj/structure/window/fulltile/reinforced/plasma/unanchored : /obj/structure/window/reinforced/plasma/fulltile/unanchored{@OLD}
+/obj/structure/window/fulltile/reinforced/shuttle : /obj/structure/window/reinforced/shuttle{@OLD}
+/obj/structure/window/fulltile/reinforced/shuttle/unanchored : /obj/structure/window/reinforced/shuttle/unanchored{@OLD}
+/obj/structure/window/fulltile/reinforced/shuttle/plastitanium : obj/structure/window/reinforced/plasma/plastitanium{@OLD}
+/obj/structure/window/fulltile/reinforced/shuttle/plastitanium/unanchored : /obj/structure/window/reinforced/plasma/plastitanium/unanchored{@OLD}
+/obj/structure/window/fulltile/reinforced/shuttle/survival_pod : /obj/structure/window/reinforced/shuttle/survival_pod{@OLD}
+/obj/structure/window/fulltile/reinforced/clockwork : /obj/structure/window/reinforced/clockwork/fulltile{@OLD}
+/obj/structure/window/fulltile/reinforced/clockwork/unanchored : /obj/structure/window/reinforced/clockwork/fulltile/unanchored{@OLD}

@@ -98,7 +98,7 @@
 			add_overlay(trim_overlay)
 			continue
 		else
-			for(var/obj/machinery/door/STUCK_DOOR_STUCK_PLEASE_I_BEG_YOU in adj_turf)
+			for(var/obj/machinery/door/airlock/STUCK_AIRLOCK_STUCK_PLEASE_I_BEG_YOU in adj_turf)
 				bordDoor = TRUE
 				trim_overlay = mutable_appearance(border_icon, "window_trim_[direction]")
 				add_overlay(trim_overlay)
@@ -143,9 +143,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window)
 		setDir()
 		obj_flags &= ~BLOCKS_CONSTRUCTION_DIR
 		obj_flags &= ~IGNORE_DENSITY
-		damagevariant = rand(1,8)
+		damagevariant = rand(1,9) //it starts from 1, if you're a coder, deal with it, the array start at 1 now :^)
 		if(trim_enabled)
-			windowSmoothLite() //update_icon just won't do it... don't ask
+			update_appearance()
 	else
 		AddElement(/datum/element/simple_rotation, ROTATION_NEEDS_ROOM, post_rotation_proccall = PROC_REF(post_rotation))
 	//windows only block while reinforced and fulltile, so we'll use the proc
