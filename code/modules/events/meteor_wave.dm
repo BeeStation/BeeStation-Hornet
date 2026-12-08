@@ -10,7 +10,7 @@
 	can_malf_fake_alert = TRUE
 
 /datum/round_event/meteor_wave
-	announceWhen	= 150
+	announceWhen = 150
 	startWhen = 1
 	endWhen = 151
 	var/list/wave_type
@@ -66,15 +66,15 @@
 			wave_type = GLOB.meteors_threatening
 		if("catastrophic")
 			if(SSevents.holidays && SSevents.holidays[HALLOWEEN])
-				wave_type = GLOB.meteorsSPOOKY
+				wave_type = GLOB.meteors_spooky
 			else
 				wave_type = GLOB.meteors_catastrophic
 		if("meaty")
-			wave_type = GLOB.meteorsB
+			wave_type = GLOB.meateors
 		if("space dust")
-			wave_type = GLOB.meteorsC
+			wave_type = GLOB.meteors_dust
 		if("halloween")
-			wave_type = GLOB.meteorsSPOOKY
+			wave_type = GLOB.meteors_spooky
 		else
 			WARNING("Wave name of [wave_name] not recognised.")
 			kill()

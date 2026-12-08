@@ -336,6 +336,12 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 		'sound/items/handling/reagent_containers/plastic_bottle/plastic_bottle_liquid_slosh2.ogg',
 	)
 
+/datum/sound_effect/hallucination_im_here
+	file_paths = list(
+		'sound/hallucinations/im_here1.ogg',
+		'sound/hallucinations/im_here2.ogg',
+	)
+
 /datum/sound_effect/writing_pen
 	file_paths = list(
 		'sound/effects/writing_pen/writing_pen1.ogg',
