@@ -23073,7 +23073,6 @@
 /area/station/maintenance/department/engine/atmos)
 "fym" = (
 /obj/effect/spawner/structure/window/reinforced,
-/obj/effect/mapping_helpers/airlock/access/all/engineering/construction,
 /obj/structure/cable/yellow,
 /turf/open/floor/plating,
 /area/station/engineering/storage_shared)
@@ -60953,7 +60952,6 @@
 /obj/effect/decal/cleanable/crayon{
 	icon_state = "electricdanger";
 	pixel_y = 30;
-	pixel_x = 0;
 	paint_colour = "#faaa22";
 	color = "#FFBB00"
 	},
@@ -65690,7 +65688,6 @@
 /obj/structure/cable/yellow,
 /obj/effect/decal/cleanable/crayon{
 	icon_state = "electricdanger";
-	pixel_y = 0;
 	pixel_x = -32;
 	paint_colour = "#faaa22";
 	color = "#FFBB00"
