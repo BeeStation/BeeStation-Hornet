@@ -164,11 +164,7 @@
 	icon_state = "lantern-on"
 	},
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/highcap/ten_k{
-	dir = 1;
-	name = "Monastery Exterior APC";
-	pixel_y = 24
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
 /turf/open/floor/plating/asteroid,
 /area/station/service/chapel/asteroid/monastery)
 "acy" = (
@@ -410,11 +406,8 @@
 /area/station/commons/fitness/recreation/entertainment)
 "ahp" = (
 /obj/structure/reagent_dispensers/fueltank,
-/obj/machinery/power/apc/highcap/five_k{
-	name = "MiniSat Starboard Maintenance APC";
-	pixel_x = 24
-	},
 /obj/structure/cable/yellow,
+/obj/machinery/power/apc/auto_name/directional/north,
 /turf/open/floor/plating,
 /area/station/ai_monitored/command/storage/satellite)
 "ahr" = (
@@ -1643,15 +1636,11 @@
 /turf/open/space,
 /area/station/solars/port)
 "aBZ" = (
-/obj/machinery/power/apc/highcap/five_k{
-	dir = 1;
-	name = "Upload APC";
-	pixel_y = 24
-	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/blue/anticorner{
 	dir = 4
 	},
+/obj/machinery/power/apc/auto_name/directional/north,
 /turf/open/floor/iron/techmaint,
 /area/station/ai_monitored/turret_protected/ai_upload)
 "aCb" = (
@@ -5905,11 +5894,7 @@
 	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/effect/landmark/start/ai/secondary,
-/obj/machinery/power/apc/highcap/ten_k{
-	dir = 1;
-	name = "Ai Chamber APC";
-	pixel_y = 24
-	},
+/obj/machinery/power/apc/auto_name/directional/north,
 /turf/open/floor/circuit,
 /area/station/ai_monitored/turret_protected/ai)
 "cae" = (
@@ -12392,16 +12377,12 @@
 /obj/item/storage/box/firingpins,
 /obj/item/storage/box/firingpins,
 /obj/item/key/security,
-/obj/machinery/power/apc/highcap/five_k{
-	dir = 4;
-	name = "Armory APC";
-	pixel_x = 24
-	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
+/obj/machinery/power/apc/auto_name/directional/east,
 /turf/open/floor/iron/dark/textured_large,
 /area/station/ai_monitored/security/armory)
 "epj" = (
@@ -14027,14 +14008,9 @@
 /obj/structure/chair{
 	dir = 8
 	},
-/obj/machinery/power/apc/highcap/five_k{
-	dir = 1;
-	name = "Departure Lounge APC";
-	pixel_y = 24;
-	cell_type = /obj/item/stock_parts/cell/high/plus
-	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/obj/machinery/power/apc/auto_name/directional/north,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/exit/departure_lounge)
 "eUd" = (
@@ -15554,14 +15530,10 @@
 /obj/structure/platform/white{
 	dir = 8
 	},
-/obj/machinery/power/apc/highcap/five_k{
-	dir = 1;
-	name = "Recreation Lounge APC";
-	pixel_y = 24
-	},
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 4
 	},
+/obj/machinery/power/apc/auto_name/directional/north,
 /turf/open/floor/iron,
 /area/station/commons/fitness/recreation/entertainment)
 "fuq" = (
@@ -16825,15 +16797,11 @@
 /turf/open/floor/wood,
 /area/station/medical/exam_room)
 "fSI" = (
-/obj/machinery/power/apc/highcap/ten_k{
-	dir = 4;
-	name = "Bridge APC";
-	pixel_x = 24
-	},
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/blue/half,
+/obj/machinery/power/apc/auto_name/directional/east,
 /turf/open/floor/iron/dark/textured_half{
 	dir = 1
 	},
@@ -20626,12 +20594,9 @@
 /turf/open/floor/prison/dark,
 /area/station/security/prison)
 "hiJ" = (
-/obj/machinery/power/apc/highcap/five_k{
-	name = "Cargo Bay APC";
-	pixel_y = -24
-	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/trimline/brown/line,
+/obj/machinery/power/apc/auto_name/directional/south,
 /turf/open/floor/iron/smooth_large,
 /area/station/cargo/storage)
 "hiM" = (
@@ -23180,12 +23145,8 @@
 /turf/open/floor/carpet/black,
 /area/station/service/chapel/office)
 "igF" = (
-/obj/machinery/power/apc/highcap/fifteen_k{
-	dir = 8;
-	name = "Engineering APC";
-	pixel_x = -24
-	},
 /obj/structure/cable/yellow,
+/obj/machinery/power/apc/auto_name/directional/west,
 /turf/open/floor/iron,
 /area/station/engineering/storage)
 "ihx" = (
@@ -26181,11 +26142,6 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
 "jlf" = (
-/obj/machinery/power/apc/highcap/ten_k{
-	dir = 1;
-	name = "Research Division APC";
-	pixel_y = 24
-	},
 /obj/structure/cable/yellow,
 /obj/machinery/firealarm{
 	dir = 4;
@@ -26196,6 +26152,7 @@
 /obj/effect/turf_decal/tile/purple/half{
 	dir = 4
 	},
+/obj/machinery/power/apc/auto_name/directional/north,
 /turf/open/floor/iron/dark,
 /area/station/science/misc_lab)
 "jlz" = (
@@ -36525,11 +36482,12 @@
 /turf/closed/wall/r_wall,
 /area/station/engineering/atmos)
 "nfn" = (
-/obj/machinery/power/apc/syndicate/directional/south,
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/stripes/line{
 	dir = 6
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
+/obj/machinery/power/apc/directional/south,
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/space/has_grav/syndiesat)
 "nfx" = (
@@ -38613,14 +38571,10 @@
 /turf/open/floor/iron/techmaint,
 /area/station/cargo/sorting)
 "nZs" = (
-/obj/machinery/power/apc/highcap/five_k{
-	dir = 1;
-	name = "Telecomms Server APC";
-	pixel_y = 24
-	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/edges/borderfloor/black/cee,
 /obj/effect/turf_decal/edges/techfloor,
+/obj/machinery/power/apc/auto_name/directional/north,
 /turf/open/floor/iron/dark/telecomms,
 /area/station/tcommsat/server)
 "nZt" = (
@@ -41194,13 +41148,9 @@
 /turf/open/space/basic,
 /area/station/engineering/transit_tube)
 "pgi" = (
-/obj/machinery/power/apc/highcap/fifteen_k{
-	dir = 4;
-	name = "Delivery Office APC";
-	pixel_x = 24
-	},
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted,
 /obj/structure/cable/yellow,
+/obj/machinery/power/apc/auto_name/directional/east,
 /turf/open/floor/iron/techmaint,
 /area/station/cargo/sorting)
 "pgj" = (
@@ -51650,11 +51600,6 @@
 /area/station/hallway/primary/central)
 "tce" = (
 /obj/item/stack/cable_coil,
-/obj/machinery/power/apc/highcap/ten_k{
-	dir = 8;
-	name = "Engine Room APC";
-	pixel_x = -24
-	},
 /obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/yellow/half{
 	dir = 1
@@ -51673,6 +51618,7 @@
 	pixel_y = 3
 	},
 /obj/structure/table,
+/obj/machinery/power/apc/auto_name/directional/west,
 /turf/open/floor/iron/dark/textured_half,
 /area/station/engineering/main)
 "tcf" = (
@@ -54283,14 +54229,10 @@
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/syndiesat)
 "ufE" = (
-/obj/machinery/power/apc/highcap/five_k{
-	dir = 8;
-	name = "Central Hall APC";
-	pixel_x = -24
-	},
 /obj/structure/cable/yellow,
 /obj/structure/disposalpipe/segment,
 /obj/item/kirbyplants/random,
+/obj/machinery/power/apc/auto_name/directional/west,
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
 "ufF" = (
@@ -60454,15 +60396,12 @@
 /turf/open/floor/engine,
 /area/station/engineering/main)
 "wsg" = (
-/obj/machinery/power/apc/highcap/five_k{
-	name = "Auxiliary Restrooms APC";
-	pixel_y = -24
-	},
 /obj/structure/cable/yellow,
 /obj/structure/sink/directional/west,
 /obj/structure/mirror{
 	pixel_x = 28
 	},
+/obj/machinery/power/apc/auto_name/directional/south,
 /turf/open/floor/iron/freezer,
 /area/station/hallway/primary/central)
 "wsD" = (
@@ -64451,12 +64390,8 @@
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/security/office)
 "xIP" = (
-/obj/machinery/power/apc/highcap/five_k{
-	dir = 8;
-	name = "Engineering Maintenance APC";
-	pixel_x = -24
-	},
 /obj/structure/cable/yellow,
+/obj/machinery/power/apc/auto_name/directional/west,
 /turf/open/floor/plating,
 /area/station/maintenance/aft/greater)
 "xIT" = (
