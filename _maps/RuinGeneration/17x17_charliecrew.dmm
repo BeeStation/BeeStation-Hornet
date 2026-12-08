@@ -73,9 +73,7 @@
 	},
 /area/ruin/powered)
 "il" = (
-/obj/structure/sign/departments/minsky/research/research{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/minsky/research/research/directional/north,
 /turf/open/floor/iron,
 /area/ruin/powered)
 "iY" = (
@@ -99,9 +97,7 @@
 /area/ruin/powered)
 "ko" = (
 /obj/effect/spawner/random/decoration/glowstick/lit,
-/obj/structure/sign/departments/minsky/research/robotics{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/minsky/research/robotics/directional/north,
 /turf/open/floor/iron/airless,
 /area/ruin/powered)
 "kF" = (
@@ -209,9 +205,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/powered)
 "uN" = (
-/obj/structure/sign/departments/minsky/medical/chemistry/chemical2{
-	pixel_x = -32
-	},
+/obj/structure/sign/departments/minsky/medical/chemistry/chemical2/directional/west,
 /turf/open/floor/iron,
 /area/ruin/powered)
 "vf" = (
@@ -258,9 +252,7 @@
 /turf/open/floor/iron/white,
 /area/ruin/powered)
 "xX" = (
-/obj/structure/sign/departments/minsky/medical/medical2{
-	pixel_y = -32
-	},
+/obj/structure/sign/departments/minsky/medical/medical2/directional/south,
 /turf/open/floor/iron,
 /area/ruin/powered)
 "ym" = (

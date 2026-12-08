@@ -460,6 +460,8 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/ore_silo)
 		addtimer(CALLBACK(access_radio, TYPE_PROC_REF(/obj/item, talk_into), src, message, channel), announcement_delay)
 
 /obj/machinery/ore_silo/proc/silo_user_data(mob/user)
+	if(!user)
+		return list("name" = "Automated Action", "job" = "", "automated" = TRUE)
 	var/list/data = list("name" = "ID unreadable", "job" = "")
 	if(user)
 		data["actor_ref"] = WEAKREF(user)

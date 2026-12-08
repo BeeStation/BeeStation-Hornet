@@ -274,11 +274,13 @@
 
 	//if area isn't specified use current
 	if(areastring)
+		if("[areastring]" == "[our_area.type]")
+			log_mapping("[src] at [AREACOORD(src)] has an area string set to the area that it's in.")
 		area = get_area_instance_from_text(areastring)
 		if(!area)
 			area = our_area
 			stack_trace("Bad areastring path for [src], [areastring]")
-	else if(isarea(our_area) && areastring == null)
+	else if(isarea(our_area) && isnull(areastring))
 		area = our_area
 
 	if(auto_name)

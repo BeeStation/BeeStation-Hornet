@@ -61,9 +61,7 @@
 /turf/open/floor/carpet/royalblack,
 /area/template_noop)
 "lB" = (
-/obj/structure/sign/poster/contraband/free_key{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/free_key/directional/east,
 /turf/open/floor/eighties,
 /area/template_noop)
 "lT" = (
@@ -72,9 +70,7 @@
 "ma" = (
 /obj/structure/closet/secure_closet/personal,
 /obj/effect/spawner/random/maintenance/two,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/carpet/royalblue,
 /area/template_noop)
 "nR" = (
@@ -172,9 +168,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "yg" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/west,
 /obj/structure/closet/secure_closet/personal,
 /obj/effect/spawner/random/maintenance/two,
 /turf/open/floor/iron,
@@ -201,9 +195,7 @@
 	pixel_y = -5
 	},
 /obj/effect/mapping_helpers/dead_body_placer/maint_fridge,
-/obj/structure/sign/poster/contraband/red_rum{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/red_rum/directional/north,
 /obj/machinery/light/very_dim/directional/north,
 /turf/open/floor/eighties,
 /area/template_noop)
@@ -232,7 +224,7 @@
 /turf/closed/wall,
 /area/template_noop)
 "FS" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/carpet/royalblack,
 /area/template_noop)
 "Hp" = (
@@ -334,7 +326,7 @@
 /obj/machinery/computer/security{
 	dir = 1
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/carpet/royalblack,
 /area/template_noop)
 "RR" = (

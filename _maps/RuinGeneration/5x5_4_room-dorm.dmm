@@ -35,9 +35,7 @@
 /turf/open/floor/wood,
 /area/ruin/powered)
 "W" = (
-/obj/structure/sign/poster/official/no_erp{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/no_erp/directional/north,
 /obj/structure/table_frame/wood,
 /obj/item/stack/sheet/wood,
 /turf/open/floor/wood,
