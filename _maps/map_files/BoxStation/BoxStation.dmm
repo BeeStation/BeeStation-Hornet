@@ -5695,9 +5695,7 @@
 /turf/open/floor/carpet/royalblack,
 /area/station/service/lawoffice)
 "cPL" = (
-/obj/structure/cable/yellow{
-	dir = 1
-	},
+/obj/structure/cable/yellow,
 /turf/open/floor/iron{
 	dir = 1
 	},
@@ -7184,9 +7182,7 @@
 /turf/open/floor/iron/dark,
 /area/station/hallway/secondary/command)
 "dsY" = (
-/obj/structure/cable/yellow{
-	dir = 1
-	},
+/obj/structure/cable/yellow,
 /obj/effect/turf_decal/siding/white{
 	dir = 8
 	},
@@ -11688,10 +11684,6 @@
 	name = "Chief Engineer RC";
 	pixel_y = -29
 	},
-/obj/machinery/keycard_auth{
-	pixel_y = 0;
-	pixel_x = -32
-	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/machinery/disposal/bin,
 /obj/structure/disposalpipe/trunk{
@@ -11700,6 +11692,7 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 10
 	},
+/obj/machinery/keycard_auth/directional/west,
 /turf/open/floor/iron,
 /area/station/command/heads_quarters/chief)
 "fgC" = (
@@ -21470,9 +21463,7 @@
 /obj/machinery/power/apc/auto_name/directional/south{
 	pixel_y = -24
 	},
-/obj/structure/cable/yellow{
-	dir = 1
-	},
+/obj/structure/cable/yellow,
 /obj/item/pen/blue{
 	dir = 1
 	},
@@ -23263,9 +23254,7 @@
 /obj/effect/mapping_helpers/airlock/access/all/engineering/tcoms{
 	dir = 1
 	},
-/obj/structure/cable/yellow{
-	dir = 1
-	},
+/obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted{
 	dir = 1
 	},
@@ -23276,6 +23265,11 @@
 	dir = 1
 	},
 /obj/machinery/status_display/evac/directional/south,
+/obj/structure/sign/warning/secure_area/directional/north{
+	desc = "A warning sign which reads 'SERVER ROOM'.";
+	name = "SERVER ROOM";
+	pixel_x = 0
+	},
 /turf/open/floor/iron/dark{
 	dir = 1
 	},
@@ -29641,16 +29635,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/aft)
-"mCN" = (
-/obj/structure/sign/warning/secure_area/directional/north{
-	desc = "A warning sign which reads 'SERVER ROOM'.";
-	name = "SERVER ROOM";
-	pixel_y = 0
-	},
-/turf/closed/wall{
-	dir = 1
-	},
-/area/station/tcommsat/computer)
 "mDp" = (
 /obj/machinery/requests_console/auto_name/directional/east,
 /obj/effect/turf_decal/trimline/yellow/warning_offset{
@@ -34547,9 +34531,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4{
 	dir = 1
 	},
-/obj/structure/cable/yellow{
-	dir = 1
-	},
+/obj/structure/cable/yellow,
 /obj/machinery/door/firedoor{
 	dir = 1
 	},
@@ -39442,9 +39424,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4{
 	dir = 1
 	},
-/obj/structure/cable/yellow{
-	dir = 1
-	},
+/obj/structure/cable/yellow,
 /obj/machinery/door/firedoor{
 	dir = 1
 	},
@@ -39707,9 +39687,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4{
 	dir = 1
 	},
-/obj/structure/cable/yellow{
-	dir = 1
-	},
+/obj/structure/cable/yellow,
 /turf/open/floor/iron/dark{
 	dir = 1
 	},
@@ -49265,9 +49243,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4{
 	dir = 1
 	},
-/obj/structure/cable/yellow{
-	dir = 1
-	},
+/obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/simple/general/hidden{
 	dir = 6
 	},
@@ -51478,9 +51454,7 @@
 /turf/open/floor/iron/checker,
 /area/station/service/kitchen)
 "vFF" = (
-/obj/structure/cable/yellow{
-	dir = 1
-	},
+/obj/structure/cable/yellow,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -52742,9 +52716,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4{
 	dir = 1
 	},
-/obj/structure/cable/yellow{
-	dir = 1
-	},
+/obj/structure/cable/yellow,
 /obj/effect/turf_decal/tile/yellow/half/contrasted{
 	dir = 4
 	},
@@ -84505,7 +84477,7 @@ jso
 iUY
 oqJ
 ajH
-mCN
+lud
 kau
 lud
 afr
