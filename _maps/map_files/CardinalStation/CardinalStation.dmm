@@ -70523,9 +70523,9 @@
 /area/station/hallway/primary/port)
 "qGJ" = (
 /obj/structure/closet/toolcloset,
-/obj/machinery/light/directional/south,
 /obj/item/clothing/ears/earmuffs,
 /obj/effect/turf_decal/bot,
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/tech,
 /area/station/engineering/storage_shared)
 "qGQ" = (
@@ -101443,6 +101443,17 @@
 /obj/structure/falsewall,
 /turf/open/floor/plating,
 /area/station/maintenance/department/eva)
+"yaf" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/machinery/door/poddoor/shutters/preopen{
+	name = "Engineering Storage Privacy Shutters";
+	id = "ENGP"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 2
+	},
+/turf/open/floor/plating,
+/area/station/engineering/storage_shared)
 "yas" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
@@ -134378,7 +134389,7 @@ dYS
 lGN
 pHR
 iBr
-kRD
+yaf
 djH
 sew
 opy

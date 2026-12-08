@@ -8030,7 +8030,7 @@
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/structure/disposalpipe/sorting/mail/destination/ce_office/flip,
+/obj/structure/disposalpipe/sorting/mail/destination/engineering/flip,
 /turf/open/floor/iron,
 /area/station/hallway/primary/aft)
 "dIR" = (
@@ -18146,6 +18146,14 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/hallway/secondary/command)
+"hQg" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/structure/disposalpipe/segment{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/station/engineering/main)
 "hQh" = (
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/iron/white,
@@ -20027,6 +20035,9 @@
 	},
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "engidesk"
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 10
 	},
 /turf/open/floor/iron,
 /area/station/engineering/break_room)
@@ -23623,8 +23634,8 @@
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/structure/disposalpipe/junction{
-	dir = 8
+/obj/structure/disposalpipe/segment{
+	dir = 9
 	},
 /turf/open/floor/iron,
 /area/station/hallway/primary/aft)
@@ -28011,7 +28022,7 @@
 /area/station/hallway/secondary/service)
 "lSP" = (
 /obj/structure/cable/yellow,
-/obj/structure/disposalpipe/sorting/mail/destination/engineering/flip{
+/obj/structure/disposalpipe/junction/flip{
 	dir = 8
 	},
 /turf/open/floor/plating,
@@ -31852,7 +31863,7 @@
 	id = "engidesk"
 	},
 /obj/structure/disposalpipe/segment{
-	dir = 4
+	dir = 5
 	},
 /turf/open/floor/plating,
 /area/station/engineering/break_room)
@@ -34734,10 +34745,10 @@
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/structure/disposalpipe/segment,
 /obj/effect/turf_decal/tile/yellow{
 	dir = 1
 	},
+/obj/structure/disposalpipe/sorting/mail/destination/ce_office/flip,
 /turf/open/floor/iron,
 /area/station/hallway/primary/aft)
 "oKw" = (
@@ -37110,7 +37121,7 @@
 	dir = 2
 	},
 /obj/structure/disposalpipe/segment{
-	dir = 4
+	dir = 10
 	},
 /turf/open/floor/iron,
 /area/station/hallway/primary/aft)
@@ -39925,6 +39936,9 @@
 /area/station/security/courtroom)
 "qRV" = (
 /obj/effect/turf_decal/tile/yellow/opposingcorners{
+	dir = 4
+	},
+/obj/structure/disposalpipe/segment{
 	dir = 4
 	},
 /turf/open/floor/iron,
@@ -52731,7 +52745,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/structure/disposalpipe/segment{
-	dir = 8
+	dir = 5
 	},
 /turf/open/floor/iron,
 /area/station/hallway/primary/aft)
@@ -87665,7 +87679,7 @@ dlD
 dlD
 skc
 heR
-cli
+hQg
 wss
 brZ
 oDX
