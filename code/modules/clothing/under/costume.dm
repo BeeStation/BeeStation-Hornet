@@ -89,7 +89,7 @@
 	name = "great kilt"
 	desc = "For the true Scotsman. Includes shoes and plaid."
 	icon_state = "kilt_great"
-	inhand_icon_state = "kilt"
+	inhand_icon_state = "kilt_great"
 	body_parts_covered = CHEST|GROIN|LEGS|FEET
 	female_sprite_flags = FEMALE_UNIFORM_TOP_ONLY
 	can_adjust = TRUE
