@@ -82,7 +82,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "eC" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/item/kirbyplants/random,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
@@ -122,9 +122,7 @@
 	name = "Arrivals Shuttle console";
 	pixel_y = 30
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/item/kirbyplants/random,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
@@ -180,9 +178,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "nj" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/item/kirbyplants/random,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
@@ -220,9 +216,7 @@
 /area/shuttle/arrival)
 "rt" = (
 /obj/machinery/holopad,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -363,7 +357,7 @@
 	name = "Station Intercom (General)";
 	pixel_y = -29
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/item/kirbyplants/random,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
@@ -383,9 +377,7 @@
 /area/shuttle/arrival)
 "GW" = (
 /obj/item/kirbyplants/random,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "GX" = (
@@ -394,9 +386,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "Hw" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -404,9 +394,7 @@
 /area/shuttle/arrival)
 "IY" = (
 /obj/structure/table/reinforced,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/item/storage/firstaid/regular{
 	pixel_x = 3;
 	pixel_y = 3

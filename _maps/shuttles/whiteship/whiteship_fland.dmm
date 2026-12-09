@@ -282,10 +282,7 @@
 /area/shuttle/abandoned)
 "pO" = (
 /obj/effect/turf_decal/siding/wood,
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 26
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron/stairs{
@@ -739,7 +736,7 @@
 	pixel_x = -5;
 	pixel_y = 11
 	},
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/catwalk_floor/iron_smooth,
 /area/shuttle/abandoned)
 "Sy" = (
@@ -812,10 +809,7 @@
 /area/shuttle/abandoned)
 "XJ" = (
 /obj/machinery/computer/crew,
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 26
-	},
+/obj/machinery/firealarm/directional/east,
 /turf/open/floor/iron/smooth_edge,
 /area/shuttle/abandoned)
 "XW" = (

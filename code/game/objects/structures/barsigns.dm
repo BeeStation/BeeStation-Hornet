@@ -15,6 +15,8 @@
 	var/panel_open = FALSE
 	var/datum/barsign/chosen_sign
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/barsign, 32)
+
 /datum/armor/sign_barsign
 	melee = 20
 	bullet = 20

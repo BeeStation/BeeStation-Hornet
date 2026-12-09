@@ -82,9 +82,7 @@
 /obj/machinery/shower{
 	pixel_y = 16
 	},
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "z" = (
@@ -139,9 +137,7 @@
 "L" = (
 /obj/structure/bed,
 /obj/item/bedsheet/random,
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/open/floor/carpet,
 /area/template_noop)
 "M" = (
@@ -156,9 +152,7 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "P" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/item/trash/canned/beans,
 /turf/open/floor/carpet,
 /area/template_noop)

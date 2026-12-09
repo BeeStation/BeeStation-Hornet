@@ -6,11 +6,10 @@
 	name = "emergency shower";
 	pixel_y = 6
 	},
-/obj/structure/sign/directions/engineering{
+/obj/structure/sign/directions/engineering/directional/north{
 	desc = "A handy sign praising the engineering department.";
 	icon_state = "safety";
-	name = "engineering plaque";
-	pixel_y = 32
+	name = "engineering plaque"
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/dark/visible/layer5,
@@ -22,9 +21,7 @@
 /obj/structure/railing{
 	dir = 4
 	},
-/obj/structure/sign/departments/minsky/engineering/atmospherics{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/minsky/engineering/atmospherics/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible/layer1,
@@ -45,9 +42,7 @@
 /area/template_noop)
 "m" = (
 /obj/machinery/portable_atmospherics/canister/oxygen,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/structure/railing{
 	dir = 1
 	},
@@ -74,9 +69,7 @@
 /obj/structure/disposaloutlet{
 	dir = 8
 	},
-/obj/structure/sign/departments/minsky/engineering/atmospherics{
-	pixel_y = -32
-	},
+/obj/structure/sign/departments/minsky/engineering/atmospherics/directional/south,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer4,
 /turf/open/floor/plating,
@@ -132,9 +125,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 5
 	},
-/obj/structure/sign/poster/official/moth7{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/moth7/directional/south,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible/layer1,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/dark/visible/layer5,
@@ -142,17 +133,13 @@
 /area/template_noop)
 "O" = (
 /obj/item/wrench,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/spawner/random/structure/crate_abandoned,
 /obj/structure/disposalpipe/segment,
 /obj/structure/railing{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/atmosia_independence{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/atmosia_independence/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/visible/layer2,
@@ -169,9 +156,7 @@
 	dir = 4
 	},
 /obj/item/radio/headset/headset_eng,
-/obj/structure/sign/poster/official/moth5{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/moth5/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/visible,

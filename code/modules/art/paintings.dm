@@ -387,6 +387,8 @@
 	var/desc_with_canvas
 	var/persistence_id
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/painting, 32)
+
 CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/sign/painting)
 
 /obj/structure/sign/painting/Initialize(mapload, dir, building)
@@ -539,17 +541,23 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/sign/painting)
 	desc_with_canvas = "A piece of art (or \"art\"). Anyone could've hung it."
 	persistence_id = "library"
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/painting/library, 32)
+
 /obj/structure/sign/painting/library_secure
 	name = "\improper Curated Painting Exhibit mounting"
 	desc = "For masterpieces hand-picked by the curator."
 	desc_with_canvas = "A masterpiece hand-picked by the curator, supposedly."
 	persistence_id = "library_secure"
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/painting/library_secure, 32)
+
 /obj/structure/sign/painting/library_private // keep your smut away from prying eyes, or non-librarians at least
 	name = "\improper Private Painting Exhibit mounting"
 	desc = "For art pieces deemed too subversive or too illegal to be shared outside of curators."
 	desc_with_canvas = "A painting hung away from lesser minds."
 	persistence_id = "library_private"
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/painting/library_private, 32)
 
 #define AVAILABLE_PALETTE_SPACE 14 // Enough to fill two radial menu pages
 

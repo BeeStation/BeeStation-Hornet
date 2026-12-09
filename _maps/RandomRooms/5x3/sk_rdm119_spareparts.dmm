@@ -54,7 +54,7 @@
 /area/template_noop)
 "B" = (
 /obj/structure/frame,
-/obj/machinery/light/built,
+/obj/machinery/light/built/directional/south,
 /obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -63,10 +63,7 @@
 /obj/item/stock_parts/manipulator,
 /obj/item/stock_parts/manipulator,
 /obj/item/stock_parts/manipulator,
-/obj/machinery/light/broken{
-	icon_state = "tube-broken";
-	dir = 1
-	},
+/obj/machinery/light/broken/directional/north,
 /obj/item/stock_parts/cell/hyper,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,

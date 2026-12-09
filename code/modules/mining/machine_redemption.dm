@@ -50,7 +50,7 @@
 	if(panel_open)
 		. += span_notice("Alt-click to rotate the input and output direction.")
 
-/obj/machinery/mineral/ore_redemption/proc/smelt_ore(obj/item/stack/ore/O)
+/obj/machinery/mineral/ore_redemption/proc/smelt_ore(obj/item/stack/ore/O, mob/user)
 	if(QDELETED(O))
 		return
 	var/datum/component/material_container/mat_container = materials.mat_container
@@ -73,11 +73,14 @@
 	else
 		if(O?.refined_type)
 			stored_points += O.points * O.amount
-		var/list/stack_mats = O.get_material_composition(BREAKDOWN_FLAGS_ORM)
-		var/mats = stack_mats & mat_container.materials
-		var/amount = O.amount
+		var/list/stack_materials = O.get_material_composition(BREAKDOWN_FLAGS_ORM)
+		var/input_ore_amount = O.amount
+		var/output_sheet_amount = input_ore_amount * ore_multiplier
+		var/list/materials_per_sheet = list()
+		for(var/datum/material/material as anything in stack_materials & mat_container.materials)
+			materials_per_sheet[material] = stack_materials[material] / input_ore_amount
 		mat_container.insert_item(O, ore_multiplier, breakdown_flags=BREAKDOWN_FLAGS_ORM) //insert it
-		materials.silo_log(src, "smelted", amount, "someone", mats)
+		materials.silo_log(src, "smelted", output_sheet_amount, "sheets", materials_per_sheet, user)
 		qdel(O)
 
 /obj/machinery/mineral/ore_redemption/proc/can_smelt_alloy(datum/design/D)
@@ -105,9 +108,9 @@
 
 	return build_amount
 
-/obj/machinery/mineral/ore_redemption/proc/process_ores(list/ores_to_process)
+/obj/machinery/mineral/ore_redemption/proc/process_ores(list/ores_to_process, mob/user)
 	for(var/ore in ores_to_process)
-		smelt_ore(ore)
+		smelt_ore(ore, user)
 
 /obj/machinery/mineral/ore_redemption/proc/send_console_message()
 	var/datum/component/material_container/mat_container = materials.mat_container
@@ -148,11 +151,12 @@
 
 	if(istype(target, /obj/structure/ore_box))
 		var/obj/structure/ore_box/box = target
-		process_ores(box.contents)
+		process_ores(box.contents, box.pulledby)
 		box.ui_update()
 	else if(istype(target, /obj/item/stack/ore))
 		var/obj/item/stack/ore/O = target
-		smelt_ore(O)
+		var/mob/user = O.pulledby
+		smelt_ore(O, user)
 	else
 		return
 
@@ -179,6 +183,8 @@
 		return
 
 	if(!powered())
+		if(istype(W, /obj/item/stack/ore))
+			return COMPONENT_CANCEL_ATTACK_CHAIN
 		return ..()
 
 	var/obj/item/stack/ore/O = W
@@ -186,7 +192,8 @@
 		if(isnull(O.refined_type))
 			to_chat(user, span_notice("[O] has already been refined!"))
 			return
-		smelt_ore(O)
+		smelt_ore(O, user)
+		return COMPONENT_CANCEL_ATTACK_CHAIN
 	return ..()
 
 /obj/machinery/mineral/ore_redemption/click_alt(mob/living/user)
@@ -274,6 +281,8 @@
 		if("Release")
 			if(!mat_container)
 				return
+			if(materials.silo && !materials.silo.can_user_access(usr))
+				return TRUE
 
 			if(materials.on_hold())
 				to_chat(usr, span_warning("Mineral access is on hold, please contact the quartermaster."))
@@ -297,12 +306,14 @@
 				var/count = mat_container.retrieve_sheets(sheets_to_remove, mat, get_step(src, output_dir))
 				var/list/mats = list()
 				mats[mat] = MINERAL_MATERIAL_AMOUNT
-				materials.silo_log(src, "released", -count, "sheets", mats)
+				materials.silo_log(src, "released", -count, "sheets", mats, usr)
 				//Logging deleted for quick coding
 				. = TRUE
 		if("Smelt")
 			if(!mat_container)
 				return
+			if(materials.silo && !materials.silo.can_user_access(usr))
+				return TRUE
 			if(materials.on_hold())
 				to_chat(usr, span_warning("Mineral access is on hold, please contact the quartermaster."))
 				return
@@ -318,7 +329,7 @@
 				if(amount < 1) //no negative mats
 					return
 				mat_container.use_materials(alloy.materials, amount)
-				materials.silo_log(src, "released", -amount, "sheets", alloy.materials)
+				materials.silo_log(src, "released", -amount, "sheets", alloy.materials, usr)
 				var/output
 				if(ispath(alloy.build_path, /obj/item/stack/sheet))
 					output = new alloy.build_path(src, amount)

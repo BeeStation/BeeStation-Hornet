@@ -25,9 +25,7 @@
 	pixel_x = 4
 	},
 /obj/effect/decal/cleanable/cobweb,
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "c" = (
