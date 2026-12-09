@@ -117,3 +117,7 @@
       wallmounted things clipping into eachother, please report it on GitHub
   - map: Fixed posters and other wall mounted things spawning on non-walls during
       random room generation
+2026-12-09:
+  Isaacnml:
+  - bugfix: Ore silo should connect itself to other machines more reliably roundstart
+  - bugfix: Bee are no longer invisible

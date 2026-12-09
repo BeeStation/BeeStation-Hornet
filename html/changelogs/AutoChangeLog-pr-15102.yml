@@ -1,5 +1,0 @@
-author: Isaacnml
-delete-after: true
-changes:
-  - bugfix: Ore silo should connect itself to other machines more reliably roundstart
-  - bugfix: Bee are no longer invisible
