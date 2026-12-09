@@ -835,7 +835,11 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 
 		var/list/patient_dna = get_patient_blood_dna(patient, operating_on)
 		if (patient_dna)
-			surgeon.add_blood_DNA(patient_dna)
+			if (ishuman(surgeon))
+				var/mob/living/carbon/human/surgeon_human = surgeon
+				surgeon_human.add_blood_DNA_to_items(patient_dna, ITEM_SLOT_GLOVES)
+			else
+				surgeon.add_blood_DNA(patient_dna)
 
 		// We modify speed modifier here AFTER the do after to increase failure chances, that's intentional
 		// Think of it as modifying "effective time" rather than "real time". Failure chance goes up but the time it took is unchanged

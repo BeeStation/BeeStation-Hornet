@@ -479,6 +479,9 @@
 /datum/surgery_operation/organ/repair/brain/state_check(obj/item/organ/brain/organ)
 	return TRUE // always available so you can intentionally fail it
 
+/datum/surgery_operation/organ/repair/brain/can_loop(mob/living/patient, obj/item/organ/brain/organ, mob/living/surgeon, tool, list/operation_args)
+	return ..() && (organ.damage > 0 || length(organ.get_traumas_type(resilience = TRAUMA_RESILIENCE_SURGERY)))
+
 /datum/surgery_operation/organ/repair/brain/on_preop(obj/item/organ/brain/organ, mob/living/surgeon, obj/item/tool, list/operation_args)
 	display_results(
 		surgeon,

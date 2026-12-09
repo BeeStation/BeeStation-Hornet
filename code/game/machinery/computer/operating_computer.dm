@@ -139,7 +139,7 @@
 		if(!LAZYLEN(zone_on_open))
 			target_zone = user.get_combat_bodyzone(precise = TRUE)
 		// recorded so it can be restored when they close it
-		LAZYSET(zone_on_open, WEAKREF(user), user.get_combat_bodyzone(precise = TRUE))
+		LAZYSET(zone_on_open, WEAKREF(user), user.zone_selected)
 
 	ui = new(user, src, "OperatingComputer", name)
 	ui.open()
