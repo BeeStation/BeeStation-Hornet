@@ -139,7 +139,8 @@
 		if(!LAZYLEN(zone_on_open))
 			target_zone = user.get_combat_bodyzone(precise = TRUE)
 		// recorded so it can be restored when they close it
-		LAZYSET(zone_on_open, WEAKREF(user), user.zone_selected)
+		var/atom/movable/screen/zone_sel/selector = user.hud_used?.zone_select
+		LAZYSET(zone_on_open, WEAKREF(user), selector?.selecting || user.get_combat_bodyzone(precise = TRUE))
 
 	ui = new(user, src, "OperatingComputer", name)
 	ui.open()
