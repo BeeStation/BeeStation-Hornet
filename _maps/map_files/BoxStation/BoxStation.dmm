@@ -6466,9 +6466,6 @@
 /area/station/command/heads_quarters/captain)
 "dfU" = (
 /obj/machinery/computer/station_alert,
-/obj/item/radio/intercom{
-	pixel_y = 20
-	},
 /obj/effect/turf_decal/bot{
 	dir = 1
 	},
@@ -7899,6 +7896,7 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 2
 	},
+/obj/machinery/status_display/evac/directional/east,
 /turf/open/floor/iron{
 	dir = 1
 	},
@@ -23299,7 +23297,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2{
 	dir = 1
 	},
-/obj/machinery/status_display/evac/directional/south,
 /obj/structure/sign/warning/secure_area/directional/north{
 	desc = "A warning sign which reads 'SERVER ROOM'.";
 	name = "SERVER ROOM"
@@ -27745,6 +27742,7 @@
 /obj/machinery/atmospherics/components/unary/thermomachine/freezer/on{
 	dir = 8
 	},
+/obj/machinery/status_display/evac/directional/east,
 /turf/open/floor/iron{
 	dir = 1
 	},
@@ -55245,6 +55243,7 @@
 /obj/effect/turf_decal/bot{
 	dir = 1
 	},
+/obj/item/radio/intercom/directional/east,
 /turf/open/floor/iron/techmaint,
 /area/station/engineering/main)
 "xki" = (
