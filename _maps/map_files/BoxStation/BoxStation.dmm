@@ -20026,7 +20026,6 @@
 	req_access_txt = "32";
 	name = "Engineering Desk"
 	},
-/obj/structure/cable/yellow,
 /obj/structure/desk_bell/wired/engineering{
 	pixel_x = -6;
 	pixel_y = 10
@@ -24923,6 +24922,7 @@
 /obj/machinery/atmospherics/pipe/smart/simple/orange/hidden{
 	dir = 8
 	},
+/obj/structure/cable/yellow,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/station/command/heads_quarters/chief)
 "kJY" = (
@@ -31863,6 +31863,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 5
 	},
+/obj/structure/cable/yellow,
 /turf/open/floor/plating,
 /area/station/engineering/break_room)
 "nvq" = (
