@@ -121,3 +121,5 @@
   Isaacnml:
   - bugfix: Ore silo should connect itself to other machines more reliably roundstart
   - bugfix: Bee are no longer invisible
+  PatienceStPim:
+  - bugfix: You can now get food buffs from crafted sushi
