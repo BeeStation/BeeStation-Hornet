@@ -57,8 +57,12 @@
 		return ITEM_INTERACT_BLOCKING
 
 	var/list/radial_operations = list()
+	var/autopick = TRUE
 	for(var/radial_slice in operations)
 		radial_operations[radial_slice] = radial_slice // weird but makes it easier to index later
+		var/datum/surgery_operation/operation = operations[radial_slice][1]
+		if(operation.operation_flags & OPERATION_NO_AUTOPICK)
+			autopick = FALSE
 
 	sortTim(radial_operations, GLOBAL_PROC_REF(cmp_name_asc))
 
@@ -67,7 +71,7 @@
 		anchor = operating_on,
 		choices = radial_operations,
 		require_near = TRUE,
-		autopick_single_option = TRUE,
+		autopick_single_option = autopick,
 		radius = 56,
 		custom_check = CALLBACK(src, PROC_REF(surgery_check), potential_tool, operating_on),
 	)

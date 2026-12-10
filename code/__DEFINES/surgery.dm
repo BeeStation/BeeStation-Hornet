@@ -107,6 +107,8 @@
 #define OPERATION_NO_WIKI (1<<11)
 /// This operation can be performed on a detached limb
 #define OPERATION_NO_PATIENT_REQUIRED (1<<12)
+/// The radial is always shown for this operation, even when it's the only option
+#define OPERATION_NO_AUTOPICK (1<<13)
 
 DEFINE_BITFIELD(operation_flags, list(
 	"AFFECTS MOOD" = OPERATION_AFFECTS_MOOD,
@@ -119,6 +121,7 @@ DEFINE_BITFIELD(operation_flags, list(
 	"IGNORE CLOTHES" = OPERATION_IGNORE_CLOTHES,
 	"PRIORITY NEXT STEP" = OPERATION_PRIORITY_NEXT_STEP,
 	"MECHANIC" = OPERATION_MECHANIC,
+	"NO AUTOPICK" = OPERATION_NO_AUTOPICK,
 ))
 
 /// All of these equipment slots are ignored when checking for clothing coverage during surgery
@@ -160,7 +163,7 @@ DEFINE_BITFIELD(operation_flags, list(
 #define OPERATION_BRUTE_MULTIPLIER "brute_multiplier"
 #define OPERATION_BURN_MULTIPLIER "burn_multiplier"
 
-/// Used in string formatting to print a limb as "John's right arm" or "the human right arm" 
+/// Used in string formatting to print a limb as "John's right arm" or "the human right arm"
 #define FORMAT_LIMB_OWNER(limb) (limb.owner ? "[limb.owner]'s [limb.plaintext_zone]" : limb)
 /// Used in string formatting to print an organ's location as "John" or "the human chest"
 #define FORMAT_ORGAN_OWNER(organ) (organ.owner || organ.loc)

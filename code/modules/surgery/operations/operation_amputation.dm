@@ -2,7 +2,7 @@
 	name = "amputate limb"
 	rnd_name = "Disarticulation (Amputation)"
 	desc = "Sever a limb from a patient's body."
-	operation_flags = OPERATION_AFFECTS_MOOD | OPERATION_NOTABLE
+	operation_flags = OPERATION_AFFECTS_MOOD | OPERATION_NOTABLE | OPERATION_NO_AUTOPICK
 	required_bodytype = ~BODYTYPE_ROBOTIC
 	implements = list(
 		TOOL_SAW = 1,
