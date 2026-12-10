@@ -181,6 +181,10 @@
 	result = /obj/item/food/breadslice/plain
 	category = CAT_BREAD
 
+/datum/crafting_recipe/food/knife/butterslice
+	reqs = list(/obj/item/food/butter = 1)
+	result = /obj/item/food/butterslice
+
 /datum/crafting_recipe/food/knife/cakeslice
 	reqs = list(/obj/item/food/cake/plain = 1)
 	result = /obj/item/food/cakeslice/plain

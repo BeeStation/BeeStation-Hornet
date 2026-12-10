@@ -80,7 +80,7 @@
 	reqs = list(
 		/obj/item/food/grown/garlic = 1,
 		/obj/item/food/breadslice/plain = 1,
-		/obj/item/food/butter = 1
+		/obj/item/food/butterslice = 1
 		)
 	category = CAT_BREAD
 
@@ -89,7 +89,7 @@
 	result = /obj/item/food/butterbiscuit
 	reqs = list(
 		/obj/item/food/bun = 1,
-		/obj/item/food/butter = 1
+		/obj/item/food/butterslice = 1
 		)
 	category = CAT_BREAD
 
@@ -98,7 +98,7 @@
 	result = /obj/item/food/butterdog
 	reqs = list(
 		/obj/item/food/bun = 1,
-		/obj/item/food/butter = 3
+		/obj/item/food/butter = 1
 		)
 	category = CAT_BREAD
 
@@ -137,7 +137,7 @@
 	result = /obj/item/food/butteredtoast
 	reqs = list(
 		/obj/item/food/breadslice/plain = 1,
-		/obj/item/food/butter = 1
+		/obj/item/food/butterslice = 1
 	)
 	category = CAT_BREAD
 
