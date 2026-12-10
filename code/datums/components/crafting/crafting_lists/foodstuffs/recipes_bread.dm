@@ -112,6 +112,16 @@
 		)
 	category = CAT_BREAD
 
+	/datum/crafting_recipe/food/raw_croissant
+	name = "Raw croissant"
+	reqs = list(
+		/obj/item/food/doughslice = 1,
+		/datum/reagent/consumable/sugar = 1,
+		/obj/item/food/butter = 1
+	)
+	result = /obj/item/food/raw_croissant
+	category = CAT_BREAD
+
 ////////////////////////////////////////////////TOAST////////////////////////////////////////////////
 
 /datum/crafting_recipe/food/slimetoast

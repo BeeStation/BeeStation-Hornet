@@ -542,6 +542,11 @@
 	result = /obj/item/food/yakiimo
 	category = CAT_SALAD
 
+/datum/crafting_recipe/food/oven/croissant
+	reqs = list(/obj/item/food/raw_croissant = 1)
+	result = /obj/item/food/croissant
+	category = CAT_PASTRY
+
 // Machinery: Drying rack
 /datum/crafting_recipe/food/drying
 	machinery = list(/obj/machinery/smartfridge/drying/rack)
