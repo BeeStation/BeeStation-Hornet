@@ -1,8 +1,0 @@
-author: Baherain
-delete-after: true
-changes:
-  - rscadd: Added great kilt.
-  - rscadd: Added tam o' shanter hat.
-  - tweak: made the kilt able to be worn casually.
-  - image: added great kilt, tam o' shanter, and casual versions of the kilts.
-  - code_imp: added kilt and new items to loadout
