@@ -9,19 +9,83 @@
 	custom_price = 25
 	var/mask_adjusted = FALSE
 	var/adjusted_flags = null
-	var/obj/item/organ/tongue/chosen_tongue = null
+	var/modifies_speech = FALSE //don't change this at runtime or at the very least while it is being worn
+	var/obj/item/organ/tongue/tongue_override = null //override say/yell/ask/etc verbs and speech spans using the selected tongue
+
+/obj/item/clothing/mask/dropped(mob/user, silent)
+	. = ..()
+	if(tongue_override)
+		clear_tongue_override(user)
+
+
+/obj/item/clothing/mask/equipped(mob/user, slot)
+	. = ..()
+	if((slot & ITEM_SLOT_MASK) && modifies_speech)
+		RegisterSignal(user, COMSIG_MOB_SAY, PROC_REF(modify_speech))
+		if(tongue_override)
+			set_tongue_override(user)
+	else if(modifies_speech)
+		UnregisterSignal(user, COMSIG_MOB_SAY)
+		if(tongue_override)
+			clear_tongue_override(user)
+
+/obj/item/clothing/mask/dropped(mob/M)
+	. = ..()
+	UnregisterSignal(M, COMSIG_MOB_SAY)
+
+
+/obj/item/clothing/mask/proc/modify_speech(datum/source, list/speech_args)
+	SIGNAL_HANDLER
+
+	//tongue override stuff
+	if(!tongue_override || (clothing_flags & VOICEBOX_DISABLED))
+		return
+	var/mob/living/carbon/human/wearer = source
+	var/obj/item/organ/tongue/user_tongue = wearer?.get_organ_slot(ORGAN_SLOT_TONGUE)
+	if(!user_tongue)
+		return
+	if(user_tongue.added_speech_span)
+		speech_args[SPEECH_SPANS] -= user_tongue.added_speech_span
+	speech_args[SPEECH_SPANS] |= tongue_override.added_speech_span
+
+/obj/item/clothing/mask/proc/set_tongue_override(user, obj/item/organ/tongue/tongue)
+	if(tongue)
+		tongue_override = tongue
+	if(clothing_flags & VOICEBOX_DISABLED)
+		return
+	var/mob/living/carbon/human/wearer = user
+	if(!wearer)
+		return
+	var/obj/item/organ/tongue/user_tongue = wearer.get_organ_slot(ORGAN_SLOT_TONGUE)
+	if(!user_tongue)
+		return
+
+	user_tongue.temp_say_mod = tongue_override.say_mod
+	user_tongue.temp_exclaim_mod = tongue_override.exclaim_mod
+	user_tongue.temp_yell_mod = tongue_override.yell_mod
+	user_tongue.temp_ask_mod = tongue_override.ask_mod
+
+/obj/item/clothing/mask/proc/clear_tongue_override(user)
+
+	var/mob/living/carbon/human/wearer = user
+	if(!user)
+		return
+	var/obj/item/organ/tongue/user_tongue = wearer.get_organ_slot(ORGAN_SLOT_TONGUE)
+	if(!user_tongue)
+		return
+
+	user_tongue.temp_say_mod = ""
+	user_tongue.temp_exclaim_mod = ""
+	user_tongue.temp_yell_mod = ""
+	user_tongue.temp_ask_mod = ""
 
 /obj/item/clothing/mask/attack_self(mob/user)
-	if((clothing_flags & VOICEBOX_TOGGLABLE))
-		clothing_flags ^= (VOICEBOX_DISABLED)
-		var/status = !(clothing_flags & VOICEBOX_DISABLED)
-		to_chat(user, span_notice("You turn the voice box in [src] [status ? "on" : "off"]."))
+	if(!(clothing_flags & VOICEBOX_TOGGLABLE))
+		return
 
-/obj/item/clothing/mask/Destroy()
-	chosen_tongue = null
-	return ..()
-
-
+	clothing_flags ^= (VOICEBOX_DISABLED)
+	var/status = !(clothing_flags & VOICEBOX_DISABLED)
+	to_chat(user, span_notice("You turn the voice box in [src] [status ? "on" : "off"]."))
 
 /obj/item/clothing/mask/worn_overlays(mutable_appearance/standing, isinhands = FALSE, icon_file, item_layer, atom/origin)
 	. = ..()

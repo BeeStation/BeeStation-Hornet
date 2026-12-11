@@ -182,8 +182,9 @@
 	if(QDELETED(target_mask))
 		return FALSE
 	if(isnull(picked_name))
-		target_mask.chosen_tongue = null
+		target_mask.tongue_override = null
+		target_mask.clear_tongue_override(user)
 		return FALSE
 
-	target_mask.chosen_tongue = tongue_list[picked_name]
+	target_mask.set_tongue_override(user, tongue_list[picked_name])
 	return TRUE

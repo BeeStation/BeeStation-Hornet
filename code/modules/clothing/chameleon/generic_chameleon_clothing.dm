@@ -255,6 +255,7 @@ do { \
 	flags_inv = HIDEEARS|HIDEEYES|HIDEFACE|HIDEFACIALHAIR|HIDESNOUT
 	gas_transfer_coefficient = 0.01
 	flags_cover = MASKCOVERSEYES | MASKCOVERSMOUTH
+	modifies_speech = TRUE //for tongue selection
 	actions_types = list(
 		/datum/action/item_action/chameleon/change/mask,
 		/datum/action/item_action/chameleon/tongue_change,

@@ -16,8 +16,8 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 /obj/item/clothing/mask/animal
 	w_class = WEIGHT_CLASS_SMALL
 	clothing_flags = VOICEBOX_TOGGLABLE
-	var/modifies_speech = TRUE
 	flags_cover = MASKCOVERSMOUTH
+	modifies_speech = TRUE
 
 	var/animal_type ///what kind of animal the masks represents. used for automatic name and description generation.
 	var/list/animal_sounds ///phrases to be said when the player attempts to talk when speech modification / voicebox is enabled.
@@ -32,17 +32,6 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	if(cursed)
 		make_cursed()
 
-/obj/item/clothing/mask/animal/equipped(mob/M, slot)
-	. = ..()
-	if ((slot & ITEM_SLOT_MASK) && modifies_speech)
-		RegisterSignal(M, COMSIG_MOB_SAY, PROC_REF(handle_speech))
-	else
-		UnregisterSignal(M, COMSIG_MOB_SAY)
-
-/obj/item/clothing/mask/animal/dropped(mob/M)
-	. = ..()
-	UnregisterSignal(M, COMSIG_MOB_SAY)
-
 /obj/item/clothing/mask/animal/vv_edit_var(vname, vval)
 	if(vname == NAMEOF(src, cursed))
 		if(vval)
@@ -55,7 +44,7 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 		if(M.get_item_by_slot(ITEM_SLOT_MASK) == src)
 			if(vval)
 				if(!modifies_speech)
-					RegisterSignal(M, COMSIG_MOB_SAY, PROC_REF(handle_speech))
+					RegisterSignal(M, COMSIG_MOB_SAY, PROC_REF(modify_speech))
 			else if(modifies_speech)
 				UnregisterSignal(M, COMSIG_MOB_SAY)
 	return ..()
@@ -88,7 +77,7 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 		var/mob/M = loc
 		if(M.get_item_by_slot(ITEM_SLOT_MASK) == src)
 			if(update_speech_mod)
-				RegisterSignal(M, COMSIG_MOB_SAY, PROC_REF(handle_speech))
+				RegisterSignal(M, COMSIG_MOB_SAY, PROC_REF(modify_speech), override = TRUE)
 			to_chat(M, span_userdanger("[src] was cursed!"))
 			M.update_worn_mask()
 			M.refresh_obscured()
@@ -110,14 +99,11 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 				UnregisterSignal(M, COMSIG_MOB_SAY)
 			M.update_worn_mask()
 
-/obj/item/clothing/mask/animal/proc/handle_speech(datum/source, list/speech_args)
+/obj/item/clothing/mask/animal/modify_speech(datum/source, list/speech_args)
 	SIGNAL_HANDLER
-
-	if(clothing_flags & VOICEBOX_DISABLED)
-		return
-	if(!modifies_speech || !LAZYLEN(animal_sounds))
-		return
-	speech_args[SPEECH_MESSAGE] = pick((prob(animal_sounds_alt_probability) && LAZYLEN(animal_sounds_alt)) ? animal_sounds_alt : animal_sounds)
+	if(modifies_speech && LAZYLEN(animal_sounds) && !(clothing_flags & VOICEBOX_DISABLED))
+		speech_args[SPEECH_MESSAGE] = pick((prob(animal_sounds_alt_probability) && LAZYLEN(animal_sounds_alt)) ? animal_sounds_alt : animal_sounds)
+	return ..()
 
 /obj/item/clothing/mask/animal/equipped(mob/user, slot)
 	if(!iscarbon(user))
