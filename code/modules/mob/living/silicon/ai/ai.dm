@@ -108,8 +108,6 @@
 
 	var/atom/movable/screen/ai/modpc/interfaceButton
 
-	var/datum/action/innate/ai/ranged/internal_nanite_remote/nanite_remote
-	var/datum/action/innate/internal_nanite_menu/nanite_remote_menu
 
 CREATION_TEST_IGNORE_SUBTYPES(/mob/living/silicon/ai)
 
@@ -166,11 +164,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/silicon/ai)
 	spark_system.attach(src)
 
 	add_verb(/mob/living/silicon/ai/proc/show_laws_verb)
-	nanite_remote = new(src)
-	nanite_remote_menu = new(nanite_remote)
-	nanite_remote.Grant(src)
-	nanite_remote_menu.Grant(src)
-
 	aiMulti = new(src)
 	aicamera = new/obj/item/camera/siliconcam/ai_camera(src)
 
@@ -234,8 +227,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/silicon/ai)
 	QDEL_NULL(doomsday_device)
 	QDEL_NULL(aiMulti)
 	QDEL_NULL(alert_control)
-	QDEL_NULL(nanite_remote_menu)
-	QDEL_NULL(nanite_remote)
 	malfhack = null
 	current_holopad = null
 	//bot_ref = null

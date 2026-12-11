@@ -893,22 +893,3 @@
 
 #undef STANDARD
 #undef CRITICAL
-/obj/item/borg/upgrade/nanite_remote
-	name = "peacekeeper cyborg nanite remote"
-	desc = "An upgrade for Peacekeeper cyborgs that installs a remote for signalling nanites in crew."
-	icon_state = "cyborg_upgrade3"
-	require_model = TRUE
-	model_type = list(/obj/item/robot_model/peacekeeper, /obj/item/robot_model/guard)
-
-/obj/item/borg/upgrade/nanite_remote/action(mob/living/silicon/robot/R)
-	. = ..()
-	if(.)
-		var/obj/item/nanite_remote/cyborg/remote = new(R.model)
-		R.model.basic_modules += remote
-		R.model.add_module(remote, FALSE, TRUE)
-
-/obj/item/borg/upgrade/nanite_remote/deactivate(mob/living/silicon/robot/R, user = usr)
-	. = ..()
-	if(.)
-		for(var/obj/item/nanite_remote/cyborg/remote in R.model.modules)
-			R.model.remove_module(remote, TRUE)
