@@ -4515,8 +4515,6 @@
 #include "code\modules\research\nanites\nanite_chamber_computer.dm"
 #include "code\modules\research\nanites\nanite_cloud_controller.dm"
 #include "code\modules\research\nanites\nanite_misc_items.dm"
-#include "code\modules\research\nanites\nanite_program_hub.dm"
-#include "code\modules\research\nanites\nanite_programmer.dm"
 #include "code\modules\research\nanites\nanite_programs.dm"
 #include "code\modules\research\nanites\nanite_remote.dm"
 #include "code\modules\research\nanites\program_disks.dm"

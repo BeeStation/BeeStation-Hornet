@@ -10,8 +10,6 @@
 		/datum/design/board/nanite_chamber,
 		/datum/design/board/nanite_cloud_control,
 		/datum/design/nanite_disk,
-		/datum/design/board/nanite_program_hub,
-		/datum/design/board/nanite_programmer,
 		/datum/design/nanite_remote,
 		/datum/design/nanite_comm_remote,
 		/datum/design/nanite_scanner,

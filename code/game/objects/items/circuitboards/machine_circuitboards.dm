@@ -1034,25 +1034,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/circuitboard/machine/smartfridge)
 		/datum/stock_part/manipulator = 1,
 	)
 
-/obj/item/circuitboard/machine/nanite_program_hub
-	name = "Nanite Program Hub"
-	icon_state = "science"
-	build_path = /obj/machinery/nanite_program_hub
-	req_components = list(
-		/datum/stock_part/matter_bin = 1,
-		/datum/stock_part/manipulator = 1,
-	)
-
-/obj/item/circuitboard/machine/nanite_programmer
-	name = "Nanite Programmer"
-	icon_state = "science"
-	build_path = /obj/machinery/nanite_programmer
-	req_components = list(
-		/datum/stock_part/manipulator = 2,
-		/datum/stock_part/micro_laser = 2,
-		/datum/stock_part/scanning_module = 1,
-	)
-
 /obj/item/circuitboard/machine/processor/slime
 	name = "Slime Processor"
 	icon_state = "science"

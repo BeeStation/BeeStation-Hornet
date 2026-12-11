@@ -1,6 +1,6 @@
 /obj/machinery/computer/nanite_cloud_controller
-	name = "nanite cloud controller"
-	desc = "Stores and controls nanite cloud backups."
+	name = "nanite programming and cloud console"
+	desc = "Programs nanite disks, downloads researched programs, and stores and controls nanite cloud backups."
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "nanite_cloud_controller"
 	circuit = /obj/item/circuitboard/computer/nanite_cloud_controller
@@ -15,6 +15,11 @@
 	var/obj/item/disk/nanite_program/disk
 	var/list/datum/nanite_cloud_backup/cloud_backups = list()
 	var/current_view = 0 //0 is the main menu, any other number is the page of the backup with that ID
+	var/datum/techweb/linked_techweb
+
+/obj/machinery/computer/nanite_cloud_controller/LateInitialize()
+	. = ..()
+	CONNECT_TO_RND_SERVER_ROUNDSTART(linked_techweb, src)
 
 /obj/machinery/computer/nanite_cloud_controller/Destroy()
 	QDEL_LIST(cloud_backups) //rip backups
@@ -76,7 +81,7 @@
 	. = ..()
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		ui = new(user, src, "NaniteCloudControl")
+		ui = new(user, src, "NaniteCloudControl", "Nanite Programming & Cloud Control")
 		ui.open()
 
 /obj/machinery/computer/nanite_cloud_controller/ui_data()
@@ -84,6 +89,7 @@
 
 	if(disk)
 		data["has_disk"] = TRUE
+		data["has_backup"] = length(disk.backup)
 		var/datum/nanite_program/P = disk.program
 		if(P)
 			data["has_program"] = TRUE
@@ -179,6 +185,30 @@
 		data["cloud_backups"] = backup_list
 	return data
 
+/obj/machinery/computer/nanite_cloud_controller/ui_static_data(mob/user)
+	var/list/data = list("programs" = list(), "program_categories" = list())
+	var/list/categories = list()
+	if(!linked_techweb)
+		return data
+	for(var/design_path in linked_techweb.researched_designs)
+		if(!ispath(design_path, /datum/design/nanites))
+			continue
+		var/datum/design/nanites/design = SSresearch.techweb_designs[design_path]
+		data["programs"] += list(list(
+			"path" = design.type,
+			"name" = design.name,
+			"desc" = design.desc,
+		))
+		var/category = design.category[1] || "Other"
+		categories[category] ||= list()
+		categories[category] += list(list(
+			"path" = design.type,
+			"name" = design.name,
+			"desc" = design.desc,
+		))
+	data["program_categories"] = categories
+	return data
+
 /obj/machinery/computer/nanite_cloud_controller/ui_act(action, params)
 	. = ..()
 	if(.)
@@ -188,6 +218,80 @@
 		if("eject")
 			eject(usr)
 			. = TRUE
+		if("refresh")
+			update_static_data(usr, bypass_cooldown = FALSE)
+			. = TRUE
+		if("download")
+			if(!disk || !linked_techweb)
+				return
+			var/design_path = text2path(params["program_path"])
+			if(!ispath(design_path, /datum/design/nanites) || !linked_techweb.researched_designs[design_path])
+				return
+			var/datum/design/nanites/downloaded = SSresearch.techweb_designs[design_path]
+			QDEL_NULL(disk.program)
+			disk.program = new downloaded.program_type
+			disk.name = "[initial(disk.name)] \[[disk.program.name]\]"
+			playsound(src, 'sound/machines/terminal/terminal_prompt.ogg', 25, FALSE)
+			. = TRUE
+		if("clear")
+			if(!disk?.program)
+				return
+			QDEL_NULL(disk.program)
+			disk.name = initial(disk.name)
+			. = TRUE
+		if("toggle_active")
+			if(disk?.program)
+				disk.program.activated = !disk.program.activated
+				. = TRUE
+		if("set_code")
+			if(disk?.program)
+				var/new_code = clamp(round(text2num(params["code"]), 1), 0, 9999)
+				switch(params["target_code"])
+					if("activation")
+						disk.program.activation_code = new_code
+					if("deactivation")
+						disk.program.deactivation_code = new_code
+					if("kill")
+						disk.program.kill_code = new_code
+					if("trigger")
+						disk.program.trigger_code = new_code
+				. = TRUE
+		if("set_extra_setting")
+			if(disk?.program)
+				disk.program.set_extra_setting(params["target_setting"], params["value"])
+				. = TRUE
+		if("set_delay")
+			if(disk?.program)
+				var/delay = clamp(round(text2num(params["delay"]), 1), 0, 3600) * 10
+				switch(params["target_delay"])
+					if("restart")
+						disk.program.timer_restart = delay
+					if("shutdown")
+						disk.program.timer_shutdown = delay
+					if("trigger")
+						disk.program.timer_trigger = delay
+					if("trigger_delay")
+						disk.program.timer_trigger_delay = delay
+				. = TRUE
+		if("store_backup")
+			if(!disk || !current_view)
+				return
+			var/datum/nanite_cloud_backup/backup = get_backup(current_view)
+			if(backup)
+				QDEL_LIST(disk.backup)
+				for(var/datum/nanite_program/program_to_copy in backup.nanites.programs)
+					disk.backup += program_to_copy.copy()
+				balloon_alert(usr, "saved cloud to disk")
+				. = TRUE
+		if("load_backup")
+			if(!disk || !length(disk.backup) || !current_view)
+				return
+			var/datum/nanite_cloud_backup/backup = get_backup(current_view)
+			if(backup)
+				for(var/datum/nanite_program/program_to_copy in disk.backup)
+					backup.nanites.add_program(null, program_to_copy.copy())
+				balloon_alert(usr, "loaded disk backup")
+				. = TRUE
 		if("set_view")
 			current_view = text2num(params["view"])
 			. = TRUE

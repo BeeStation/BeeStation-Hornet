@@ -19,6 +19,8 @@
 	var/code = 0
 	var/relay_code = 0
 	var/current_program_name = "Program"
+	/// Silicon remotes cannot be locked and cannot signal their own host.
+	var/silicon = FALSE
 
 /obj/item/nanite_remote/examine(mob/user)
 	. = ..()
@@ -98,6 +100,7 @@
 	data["locked"] = locked
 	data["saved_settings"] = saved_settings
 	data["program_name"] = current_program_name
+	data["silicon"] = silicon
 
 	return data
 
@@ -162,13 +165,21 @@
 		if("select_mode")
 			if(locked)
 				return
+			if(silicon && params["mode"] == REMOTE_MODE_SELF)
+				return
 			mode = params["mode"]
 			. = TRUE
 		if("lock")
-			if(!(obj_flags & EMAGGED))
+			if(!(obj_flags & EMAGGED) && !silicon)
 				locked = TRUE
 				update_icon()
 			. = TRUE
+
+/obj/item/nanite_remote/cyborg
+	name = "cyborg nanite remote"
+	desc = "An integrated nanite remote that can signal nanites in crew."
+	silicon = TRUE
+	req_access = null
 
 /obj/item/nanite_remote/comm
 	name = "nanite communication remote"

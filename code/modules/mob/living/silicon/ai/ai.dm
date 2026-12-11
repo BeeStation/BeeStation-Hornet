@@ -163,6 +163,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/silicon/ai)
 	spark_system.attach(src)
 
 	add_verb(/mob/living/silicon/ai/proc/show_laws_verb)
+	add_verb(/mob/living/silicon/ai/proc/nanite_remote)
 
 	aiMulti = new(src)
 	aicamera = new/obj/item/camera/siliconcam/ai_camera(src)
@@ -238,6 +239,21 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/silicon/ai)
 		ai_voicechanger.owner = null
 		ai_voicechanger = null
 	return ..()
+
+/mob/living/silicon/ai/proc/nanite_remote()
+	set name = "Nanite Remote"
+	set category = "AI Commands"
+	if(stat == DEAD || incapacitated)
+		return
+	var/code = input(src, "Nanite signal code", "Nanite Remote", 0) as num|null
+	if(isnull(code))
+		return
+	code = clamp(round(code), 0, 9999)
+	var/mob/target = input(src, "Select a nanite host", "Nanite Remote") as null|mob
+	if(!isliving(target) || stat == DEAD || incapacitated)
+		return
+	to_chat(src, span_notice("You signal the nanites inside [target]."))
+	SEND_SIGNAL(target, COMSIG_NANITE_SIGNAL, code, key_name(src))
 
 /mob/living/silicon/ai/proc/remove_malf_abilities()
 	QDEL_NULL(modules_action)

@@ -107,6 +107,12 @@
 	mix_message = span_danger("After sparks, fire, and the smell of mindbreaker, the mix is constantly spinning with no stop in sight.")
 	reaction_tags = REACTION_TAG_DAMAGING | REACTION_TAG_TOXIN | REACTION_TAG_OTHER
 
+/datum/chemical_reaction/radiomagnetic_disruptor
+	results = list(/datum/reagent/radiomagnetic_disruptor = 2)
+	required_reagents = list(/datum/reagent/thermite = 2, /datum/reagent/uranium/radium = 2, /datum/reagent/toxin/plasma = 1)
+	mix_message = span_warning("The mixture crackles ominously as the ingredients combine.")
+	reaction_tags = REACTION_TAG_DAMAGING | REACTION_TAG_OTHER
+
 /datum/chemical_reaction/anacea
 	name = "Anacea"
 	results = list(/datum/reagent/toxin/anacea = 3)

@@ -9,6 +9,7 @@ import {
   NumberInput,
   Section,
   Stack,
+  Tabs,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
@@ -24,22 +25,89 @@ type Data = {
   cloud_backup: BooleanLike;
   cloud_backups: number[];
   cloud_programs: NaniteProgram[];
+  programs: { path: string; name: string; desc: string }[];
+  program_categories: Record<string, { path: string; name: string; desc: string }[]>;
+  has_backup: BooleanLike;
 };
 
 export function NaniteCloudControl(props) {
   return (
-    <Window width={450} height={700}>
+    <Window title="Nanite Cloud Controller" width={1300} height={700}>
       <Window.Content>
-        <Stack vertical fill>
-          <Stack.Item>
-            <NaniteDiskBox />
+        <Stack fill>
+          <Stack.Item basis="33%" mr={1}>
+            <Section title="Programs" fill scrollable>
+              <ProgramLibrary />
+            </Section>
           </Stack.Item>
-          <Stack.Item grow>
-            <CloudStorage />
+          <Stack.Item basis="33%" mr={1}>
+            <Section title="Program Disk" fill scrollable>
+              <NaniteDiskBox />
+            </Section>
+          </Stack.Item>
+          <Stack.Item basis="34%">
+            <Section title="Cloud Storage" fill scrollable>
+              <CloudStorage />
+            </Section>
           </Stack.Item>
         </Stack>
       </Window.Content>
     </Window>
+  );
+}
+
+function ProgramLibrary(props) {
+  const { act, data } = useBackend<Data>();
+  const categories = Object.entries(data.program_categories || {});
+  const [selectedCategory, setSelectedCategory] = useState(categories[0]?.[0]);
+  const [detailed, setDetailed] = useState(false);
+  const activeCategory = selectedCategory || categories[0]?.[0];
+  const programs = (data.program_categories || {})[activeCategory] || [];
+  return (
+    <Stack fill>
+      <Stack.Item mr={1}>
+        <Tabs vertical>
+          {categories.map(([category]) => (
+            <Tabs.Tab
+              key={category}
+              selected={category === activeCategory}
+              onClick={() => setSelectedCategory(category)}
+            >
+              {category}
+            </Tabs.Tab>
+          ))}
+        </Tabs>
+      </Stack.Item>
+      <Stack.Item grow basis={0}>
+        <Stack vertical>
+          <Stack.Item>
+            <Button icon={detailed ? 'list' : 'info'} onClick={() => setDetailed(!detailed)}>
+              {detailed ? 'Compact' : 'Detailed'}
+            </Button>
+            <Button icon="sync" onClick={() => act('refresh')}>Sync Research</Button>
+          </Stack.Item>
+          {programs.map((program) => (
+            <Stack.Item key={program.path}>
+              <Stack>
+                <Stack.Item grow>
+                  <Box bold>{program.name}</Box>
+                  {detailed && <Box>{program.desc}</Box>}
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    icon="download"
+                    disabled={!data.has_disk}
+                    onClick={() => act('download', { program_path: program.path })}
+                  >
+                    Download
+                  </Button>
+                </Stack.Item>
+              </Stack>
+            </Stack.Item>
+          ))}
+        </Stack>
+      </Stack.Item>
+    </Stack>
   );
 }
 
@@ -51,9 +119,10 @@ function NaniteDiskBox(props) {
     <Section
       title={has_program ? `Program Disk: ${disk.name}` : 'Program Disk'}
       buttons={
-        <Button icon="eject" disabled={!has_disk} onClick={() => act('eject')}>
-          Eject
-        </Button>
+        <>
+          <Button icon="minus-circle" color="bad" tooltip="Clear disk" disabled={!has_program} onClick={() => act('clear')} />
+          <Button icon="eject" tooltip="Eject disk" disabled={!has_disk} onClick={() => act('eject')} />
+        </>
       }
     >
       {!has_disk ? (
@@ -61,8 +130,79 @@ function NaniteDiskBox(props) {
       ) : !has_program ? (
         <NoticeBox>No Program Installed</NoticeBox>
       ) : (
-        <ProgramInfoBox program={disk} />
+        <>
+          <ProgramInfoBox program={disk} />
+          <ProgramEditor program={disk} />
+        </>
       )}
+    </Section>
+  );
+}
+
+function ProgramEditor(props) {
+  const { act } = useBackend<Data>();
+  const { program } = props;
+  const code = (label, key) => (
+    <LabeledList.Item label={label}>
+      <NumberInput
+        value={program[key]}
+        width="55px"
+        minValue={0}
+        maxValue={9999}
+        onChange={(value) =>
+          act('set_code', { target_code: key.replace('_code', ''), code: value })
+        }
+      />
+    </LabeledList.Item>
+  );
+  const delay = (label, key) => (
+    <LabeledList.Item label={label}>
+      <NumberInput
+        value={program[key]}
+        width="55px"
+        minValue={0}
+        maxValue={3600}
+        onChange={(value) =>
+          act('set_delay', { target_delay: key.replace('timer_', ''), delay: value })
+        }
+      />
+    </LabeledList.Item>
+  );
+  return (
+    <Section
+      title="Program Settings"
+      buttons={
+        <Button
+          selected={program.activated}
+          color="bad"
+          onClick={() => act('toggle_active')}
+        >
+          {program.activated ? 'Active' : 'Inactive'}
+        </Button>
+      }
+    >
+      <Stack>
+        <Stack.Item grow>
+          <LabeledList>
+            {code('Activation', 'activation_code')}
+            {code('Deactivation', 'deactivation_code')}
+            {code('Kill', 'kill_code')}
+            {!!program.can_trigger && code('Trigger', 'trigger_code')}
+          </LabeledList>
+        </Stack.Item>
+        <Stack.Item grow>
+          <LabeledList>
+            {delay('Restart', 'timer_restart')}
+            {delay('Shutdown', 'timer_shutdown')}
+            {!!program.can_trigger && (
+              <>
+                {delay('Trigger', 'timer_trigger')}
+                {delay('Trigger Delay', 'timer_trigger_delay')}
+              </>
+            )}
+          </LabeledList>
+        </Stack.Item>
+      </Stack>
     </Section>
   );
 }
@@ -113,6 +253,21 @@ function CloudStorage(props) {
             onClick={() => act('upload_program')}
           >
             Upload From Disk
+          </Button>
+          <Button
+            icon="save"
+            disabled={!has_program}
+            onClick={() => act('store_backup')}
+          >
+            Save Cloud to Disk
+          </Button>
+          <Button
+            icon="download"
+            color="bad"
+            disabled={!data.has_backup}
+            onClick={() => act('load_backup')}
+          >
+            Load Disk Backup
           </Button>
           <Button
             icon="arrow-left"
