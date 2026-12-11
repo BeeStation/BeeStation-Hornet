@@ -233,6 +233,15 @@
 "ei" = (
 /turf/open/floor/iron/white,
 /area/station/science/robotics)
+"ep" = (
+/obj/machinery/newscaster{
+	pixel_y = 33
+	},
+/obj/machinery/light/directional/north,
+/obj/machinery/airalarm/directional/south,
+/obj/machinery/light/small/directional/south,
+/turf/open/floor/iron/goonplaque,
+/area/misc/space)
 "et" = (
 /obj/structure/disposalpipe/sorting/mail/destination/kitchen,
 /obj/machinery/oven,
@@ -332,6 +341,11 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/cmo)
+"gr" = (
+/obj/structure/bookcase/random/fiction,
+/obj/structure/destructible/cult/item_dispenser/archives,
+/turf/open/floor/carpet/royalblack,
+/area/station/service/library)
 "gs" = (
 /obj/item/toy/plush/moth/luna,
 /turf/open/floor/iron,
@@ -620,11 +634,17 @@
 "oa" = (
 /turf/open/floor/carpet/green,
 /area/station/service/lawoffice)
-"oo" = (
-/obj/structure/bookcase/random/fiction,
-/obj/structure/destructible/cult/tome,
-/turf/open/floor/carpet/royalblack,
-/area/station/service/library)
+"oc" = (
+/obj/structure/extinguisher_cabinet/directional/south,
+/obj/machinery/vending/wallmed{
+	pixel_y = 32
+	},
+/obj/machinery/turretid,
+/obj/machinery/shower{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/misc/space)
 "oq" = (
 /obj/machinery/door/airlock/command{
 	name = "Captain's Quarters"
@@ -1132,6 +1152,16 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/exploration,
 /turf/open/floor/engine,
 /area/station/science/mixing)
+"Ag" = (
+/obj/effect/decal/cleanable/cobweb,
+/obj/machinery/light/small/directional/west{
+	brightness = 3
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/glass,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/plating,
+/area/station/maintenance/central)
 "Aj" = (
 /obj/effect/turf_decal/tile/purple/fourcorners/contrasted,
 /obj/machinery/vending/wardrobe/jani_wardrobe,
@@ -1213,16 +1243,6 @@
 /obj/structure/rack,
 /turf/open/floor/iron,
 /area/misc/space)
-"Co" = (
-/obj/effect/decal/cleanable/cobweb,
-/obj/machinery/light/small/directional/west{
-	brightness = 3
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/glass,
-/obj/effect/decal/cleanable/blood/old,
-/turf/open/floor/plating,
-/area/station/maintenance/central)
 "CE" = (
 /obj/machinery/rnd/production/techfab/department/service,
 /turf/open/floor/wood,
@@ -1294,17 +1314,6 @@
 /obj/machinery/chem_dispenser/drinks,
 /turf/open/floor/iron/cafeteria_red,
 /area/station/service/bar)
-"Ec" = (
-/obj/structure/extinguisher_cabinet/directional/south,
-/obj/machinery/vending/wallmed{
-	pixel_y = 32
-	},
-/obj/machinery/turretid,
-/obj/machinery/shower{
-	dir = 4
-	},
-/turf/open/floor/iron/dark,
-/area/misc/space)
 "Eg" = (
 /obj/machinery/door/airlock{
 	name = "Theatre"
@@ -1617,15 +1626,6 @@
 /obj/effect/landmark/start/scientist,
 /turf/open/floor/engine,
 /area/station/science/mixing)
-"LW" = (
-/obj/machinery/newscaster{
-	pixel_y = 33
-	},
-/obj/machinery/light/directional/north,
-/obj/machinery/airalarm/directional/south,
-/obj/machinery/light/small/directional/south,
-/turf/open/floor/iron/goonplaque,
-/area/misc/space)
 "Mb" = (
 /obj/machinery/door/airlock/command/glass{
 	name = "Research Director"
@@ -2427,7 +2427,7 @@ De
 Bb
 "}
 (8,1,1) = {"
-oo
+gr
 dF
 xs
 VD
@@ -2720,7 +2720,7 @@ jz
 YD
 Wn
 sb
-LW
+ep
 sb
 jR
 dO
@@ -2800,7 +2800,7 @@ Qk
 gs
 Qk
 sb
-Ec
+oc
 sb
 wV
 TU
@@ -2842,7 +2842,7 @@ FA
 TX
 iP
 ps
-Co
+Ag
 Zj
 Bo
 "}

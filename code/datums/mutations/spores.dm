@@ -5,13 +5,13 @@
 	quality = POSITIVE
 	difficulty = 12
 	locked = TRUE
-	power_path = /datum/action/spell/spores
+	power_path = /datum/action/cooldown/spell/spores
 	instability = 30
 	energy_coeff = 1
 	power_coeff = 1
 	species_allowed = list(SPECIES_PSYPHOZA)
 
-/datum/action/spell/spores
+/datum/action/cooldown/spell/spores
 	name = "Release Spores"
 	desc = "A rare genome that forces the subject to evict spores from their pores."
 	school = "evocation"
@@ -20,21 +20,20 @@
 	cooldown_time = 300 SECONDS
 	invocation_type = INVOCATION_NONE
 	button_icon_state = "smoke"
-	mindbound = FALSE
 
-/datum/action/spell/spores/on_cast(mob/user, atom/target)
+/datum/action/cooldown/spell/spores/cast(atom/cast_on)
 	. = ..()
 	//Setup reagents
 	var/datum/reagents/holder = new()
 	//If our user is a carbon, use their blood
-	var/mob/living/carbon/C = user
-	if(iscarbon(user) && C.get_blood_volume() > 0)
+	var/mob/living/carbon/C = cast_on
+	if(iscarbon(cast_on) && C.get_blood_volume() > 0)
 		var/blood_drawn = -C.adjust_blood_volume(-15)
 		holder.add_reagent(C.get_blood_reagent() || /datum/reagent/blood, blood_drawn)
 	else
 		holder.add_reagent(/datum/reagent/drug/mushroomhallucinogen, 15)
 
-	var/location = get_turf(user)
+	var/location = get_turf(cast_on)
 	var/smoke_radius = round(sqrt(holder.total_volume / 2), 1)
 	var/datum/effect_system/smoke_spread/chem/S = new
 	S.attach(location)

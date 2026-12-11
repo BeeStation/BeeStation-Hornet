@@ -34,16 +34,17 @@
 		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/oozeling
 	)
 
-/datum/species/oozeling/on_species_loss(mob/living/carbon/C)
-	if(regenerate_limbs)
-		regenerate_limbs.Remove(C)
-	..()
-
-/datum/species/oozeling/on_species_gain(mob/living/carbon/C, datum/species/old_species)
-	..()
-	if(ishuman(C))
+/datum/species/oozeling/on_species_gain(mob/living/carbon/new_jellyperson, datum/species/old_species)
+	. = ..()
+	if(ishuman(new_jellyperson))
 		regenerate_limbs = new
-		regenerate_limbs.Grant(C)
+		regenerate_limbs.Grant(new_jellyperson)
+
+/datum/species/oozeling/on_species_loss(mob/living/carbon/former_jellyperson)
+	if(regenerate_limbs)
+		regenerate_limbs.Remove(former_jellyperson)
+
+	return ..()
 
 /datum/species/oozeling/spec_life(mob/living/carbon/human/H, delta_time, times_fired)
 	. = ..()
@@ -54,6 +55,7 @@
 		H.adjust_blood_volume(2.5 * delta_time)
 		H.adjustBruteLoss(2.5 * delta_time)
 		to_chat(H, span_danger("You feel empty!"))
+
 	if(H.nutrition >= NUTRITION_LEVEL_WELL_FED && H.get_blood_volume() <= 672)
 		if(H.nutrition >= NUTRITION_LEVEL_ALMOST_FULL)
 			H.adjust_blood_volume(5 * delta_time)
@@ -90,12 +92,14 @@
 					to_chat(H, span_danger("Your ooze melts away rapidly in the water vapor!"))
 			if(H.get_blood_volume() <= 672 && environment.moles[/datum/gas/plasma] >= 1)
 				H.adjust_blood_volume(15)
+
 	var/modified_blood_volume = H.get_blood_volume(apply_modifiers = TRUE)
-	if(modified_blood_volume < BLOOD_VOLUME_OKAY && prob(5))
-		to_chat(H, span_danger("You feel drained!"))
 	if(modified_blood_volume < BLOOD_VOLUME_OKAY)
+		if(DT_PROB(2.5, delta_time))
+			to_chat(H, span_danger("You feel drained!"))
 		Cannibalize_Body(H)
-	regenerate_limbs?.update_buttons()
+
+	regenerate_limbs?.build_all_button_icons()
 
 /datum/species/oozeling/proc/Cannibalize_Body(mob/living/carbon/human/H)
 	if(HAS_TRAIT(H, TRAIT_OOZELING_NO_CANNIBALIZE))
@@ -123,10 +127,11 @@
 	button_icon_state = "slimeheal"
 	button_icon = 'icons/hud/actions/actions_slime.dmi'
 	background_icon_state = "bg_alien"
+	overlay_icon_state = "bg_alien_border"
 
 	var/blood_per_limb = 80
 
-/datum/action/innate/regenerate_limbs/is_available()
+/datum/action/innate/regenerate_limbs/is_available(feedback = FALSE)
 	. = ..()
 	if(!.)
 		return
@@ -138,7 +143,7 @@
 		return TRUE
 	return FALSE
 
-/datum/action/innate/regenerate_limbs/on_activate()
+/datum/action/innate/regenerate_limbs/Activate()
 	var/mob/living/carbon/human/H = owner
 	if(DOING_INTERACTION(H, DOAFTER_SOURCE_REGEN_LIMBS))
 		return
@@ -146,7 +151,7 @@
 	if(!LAZYLEN(limbs_to_heal))
 		to_chat(H, span_notice("You feel intact enough as it is."))
 		return
-	to_chat(H, span_notice("You focus intently on your missing [limbs_to_heal.len >= 2 ? "limbs" : "limb"]..."))
+	to_chat(H, span_notice("You focus intently on your missing [length(limbs_to_heal) >= 2 ? "limbs" : "limb"]..."))
 	if(H.get_blood_volume() >= blood_per_limb * length(limbs_to_heal) + BLOOD_VOLUME_OKAY)
 		if(do_after(H, 6 SECONDS, target = H, interaction_key = DOAFTER_SOURCE_REGEN_LIMBS))
 			H.regenerate_limbs()

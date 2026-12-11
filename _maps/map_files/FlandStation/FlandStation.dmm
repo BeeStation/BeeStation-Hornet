@@ -21547,7 +21547,7 @@
 /area/station/service/hydroponics/garden)
 "gHJ" = (
 /obj/structure/extinguisher_cabinet/directional/north,
-/obj/structure/destructible/cult/tome,
+/obj/structure/destructible/cult/item_dispenser/archives,
 /obj/item/stack/cable_coil/cut,
 /turf/open/floor/wood,
 /area/station/service/library)
