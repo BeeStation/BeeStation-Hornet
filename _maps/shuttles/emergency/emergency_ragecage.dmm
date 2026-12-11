@@ -14,7 +14,7 @@
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "bB" = (
-/obj/effect/decal/cleanable/robot_debris/old,
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old,
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/plating/rust,
 /area/shuttle/escape)
@@ -212,9 +212,7 @@
 /turf/open/floor/plating,
 /area/shuttle/escape)
 "rb" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/table/reinforced,
 /obj/item/storage/firstaid{
 	pixel_x = 3;
@@ -425,7 +423,7 @@
 /turf/open/floor/iron/checker,
 /area/shuttle/escape)
 "JL" = (
-/obj/effect/decal/cleanable/robot_debris/old,
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old,
 /turf/open/floor/plating,
 /area/shuttle/escape)
 "KW" = (
@@ -562,7 +560,7 @@
 /turf/open/floor/mineral/titanium/white,
 /area/shuttle/escape)
 "Yu" = (
-/obj/effect/decal/cleanable/robot_debris/old,
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old,
 /turf/open/floor/plating/rust,
 /area/shuttle/escape)
 "Yy" = (

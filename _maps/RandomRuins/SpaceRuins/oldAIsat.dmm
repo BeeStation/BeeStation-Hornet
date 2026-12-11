@@ -39,19 +39,14 @@
 /turf/open/floor/plating/airless,
 /area/station/tcommsat/oldaisat)
 "ak" = (
-/obj/machinery/power/apc{
-	dir = 1;
-	name = "Worn-out APC";
-	pixel_x = 1;
-	pixel_y = 23
+/obj/machinery/power/apc/directional/north{
+	name = "Worn-out APC"
 	},
 /obj/structure/cable,
 /turf/open/floor/plating/airless,
 /area/station/tcommsat/oldaisat)
 "al" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/structure/cable,
 /turf/open/floor/plating/airless,
 /area/station/tcommsat/oldaisat)
@@ -72,13 +67,7 @@
 /turf/open/floor/iron/airless,
 /area/station/tcommsat/oldaisat)
 "aq" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/iron/airless,
-/area/station/tcommsat/oldaisat)
-"ar" = (
-/obj/effect/mapping_helpers/broken_floor,
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/airless,
 /area/station/tcommsat/oldaisat)
 "at" = (
@@ -120,9 +109,7 @@
 /obj/structure/table,
 /obj/item/paper_bin,
 /obj/item/pen/blue,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/airless,
 /area/station/tcommsat/oldaisat)
 "aC" = (
@@ -218,9 +205,7 @@
 /turf/closed/wall/r_wall,
 /area/station/tcommsat/oldaisat)
 "aV" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/iron/airless,
 /area/station/tcommsat/oldaisat)
 "aW" = (
@@ -404,19 +389,13 @@
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/plating,
 /area/station/tcommsat/oldaisat)
-"bT" = (
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/plating/airless,
-/area/station/tcommsat/oldaisat)
 "bV" = (
 /obj/structure/table,
 /obj/item/flashlight/lamp,
 /turf/open/floor/plating/airless,
 /area/station/tcommsat/oldaisat)
 "bY" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/iron/airless,
 /area/station/tcommsat/oldaisat)
 "bZ" = (
@@ -507,7 +486,7 @@
 /turf/open/floor/iron/airless,
 /area/station/tcommsat/oldaisat)
 "cw" = (
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/item/paper,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
@@ -580,9 +559,7 @@
 /turf/open/floor/iron,
 /area/station/tcommsat/oldaisat)
 "cK" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/iron,
 /area/station/tcommsat/oldaisat)
 "cL" = (
@@ -653,9 +630,7 @@
 /turf/open/floor/iron,
 /area/station/tcommsat/oldaisat)
 "cX" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 6
 	},
@@ -726,6 +701,10 @@
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/iron/dark/airless,
 /area/station/tcommsat/oldaisat)
+"yq" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/iron/airless,
+/area/station/tcommsat/oldaisat)
 "Ar" = (
 /obj/structure/table,
 /obj/item/hemostat,
@@ -759,6 +738,10 @@
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/structure/window/reinforced/spawner/directional/west,
 /turf/open/floor/iron/dark/airless,
+/area/station/tcommsat/oldaisat)
+"Ni" = (
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/plating/airless,
 /area/station/tcommsat/oldaisat)
 "SX" = (
 /obj/effect/decal/cleanable/blood,
@@ -2321,7 +2304,7 @@ ag
 FE
 ag
 ag
-ar
+yq
 az
 ag
 ag
@@ -2488,15 +2471,15 @@ bH
 dZ
 dZ
 dZ
-bT
+Ni
 dZ
 dZ
 dZ
 ac
 ag
-ar
+yq
 az
-ar
+yq
 ag
 az
 az
@@ -2555,9 +2538,9 @@ ac
 ag
 cn
 az
-ar
-ar
-ar
+yq
+yq
+yq
 az
 cD
 cF
@@ -2671,9 +2654,9 @@ kx
 dZ
 ac
 ag
-ar
+yq
 cs
-ar
+yq
 ag
 ag
 aq
@@ -3067,7 +3050,7 @@ aa
 ad
 ag
 ah
-ar
+yq
 az
 az
 az
@@ -3126,8 +3109,8 @@ aa
 ab
 ah
 ac
-ar
-ar
+yq
+yq
 az
 aY
 bg
@@ -3186,8 +3169,8 @@ aa
 ac
 ab
 ac
-ar
-ar
+yq
+yq
 aZ
 bj
 ag
@@ -3245,8 +3228,8 @@ aa
 ab
 ab
 ac
-ar
-ar
+yq
+yq
 ba
 bk
 ag

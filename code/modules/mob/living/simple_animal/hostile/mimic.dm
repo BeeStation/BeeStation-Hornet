@@ -68,8 +68,7 @@
 	if(spawaning_obj_type && ispath(spawaning_obj_type, /obj/structure/closet))
 		var/obj/structure/closet/crate = new spawaning_obj_type(turf_to_spawn)
 		crate.opened = TRUE
-		crate.locked = FALSE
-		crate.update_icon()
+		crate.unlock()
 	pop_out_stuff()
 	. = ..()
 

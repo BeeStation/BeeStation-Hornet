@@ -107,18 +107,6 @@
 /obj/machinery/door/window/eastleft,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/escape)
-"aG" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
-/obj/structure/table/glass,
-/obj/item/storage/box/syringes{
-	pixel_x = 3;
-	pixel_y = 3
-	},
-/obj/item/storage/box/beakers,
-/turf/open/floor/mineral/titanium/white,
-/area/shuttle/escape)
 "aH" = (
 /obj/machinery/status_display/evac,
 /turf/closed/wall/mineral/titanium,
@@ -143,13 +131,6 @@
 "aL" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/mineral/titanium,
-/area/shuttle/escape)
-"aM" = (
-/obj/machinery/chem_dispenser,
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/mineral/titanium/white,
 /area/shuttle/escape)
 "aN" = (
 /obj/structure/table,
@@ -205,54 +186,6 @@
 /obj/structure/shuttle/engine/propulsion,
 /turf/open/floor/plating/airless,
 /area/shuttle/escape)
-"bj" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/mineral/plastitanium/red/brig,
-/area/shuttle/escape)
-"bk" = (
-/obj/structure/chair/wood,
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/open/floor/cult,
-/area/shuttle/escape)
-"bl" = (
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/open/floor/mineral/titanium,
-/area/shuttle/escape)
-"bm" = (
-/obj/structure/chair/fancy/shuttle{
-	dir = 4
-	},
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/mineral/titanium/blue,
-/area/shuttle/escape)
-"bn" = (
-/obj/machinery/light,
-/turf/open/floor/mineral/titanium,
-/area/shuttle/escape)
-"bo" = (
-/obj/structure/chair/fancy/shuttle{
-	dir = 4
-	},
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
-	},
-/turf/open/floor/mineral/titanium/blue,
-/area/shuttle/escape)
-"bp" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/open/floor/mineral/titanium,
-/area/shuttle/escape)
 "bK" = (
 /obj/machinery/door/airlock/public/glass{
 	name = "Emergency Shuttle Brig"
@@ -261,10 +194,9 @@
 /obj/machinery/door/firedoor,
 /turf/open/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
-"dm" = (
-/obj/machinery/light,
-/obj/effect/turf_decal/tile/green/fourcorners/contrasted,
-/turf/open/floor/iron/dark,
+"ch" = (
+/obj/machinery/light/directional/north,
+/turf/open/floor/mineral/titanium,
 /area/shuttle/escape)
 "dV" = (
 /obj/effect/turf_decal/stripes/line{
@@ -308,6 +240,24 @@
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/floor/iron,
 /area/shuttle/escape)
+"mk" = (
+/obj/structure/destructible/cult/item_dispenser/forge{
+	desc = "An engine used in powering the shuttle.";
+	name = "magma engine"
+	},
+/obj/effect/turf_decal/tile/red/fourcorners/contrasted,
+/turf/open/floor/iron/white,
+/area/shuttle/escape)
+"mO" = (
+/obj/structure/extinguisher_cabinet/directional/east,
+/obj/structure/table/glass,
+/obj/item/storage/box/syringes{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/obj/item/storage/box/beakers,
+/turf/open/floor/mineral/titanium/white,
+/area/shuttle/escape)
 "nX" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -344,6 +294,14 @@
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/floor/iron,
 /area/shuttle/escape)
+"zj" = (
+/obj/structure/destructible/cult/item_dispenser/forge{
+	desc = "An engine used in powering the shuttle.";
+	name = "magma engine"
+	},
+/obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
+/turf/open/floor/iron,
+/area/shuttle/escape)
 "AO" = (
 /obj/machinery/door/airlock/titanium{
 	name = "Emergency Shuttle Airlock"
@@ -352,6 +310,11 @@
 /obj/structure/fans/tiny,
 /turf/open/floor/plating,
 /area/shuttle/escape)
+"Db" = (
+/obj/machinery/chem_dispenser,
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/mineral/titanium/white,
+/area/shuttle/escape)
 "Ec" = (
 /obj/structure/chair/fancy/shuttle{
 	dir = 8
@@ -359,25 +322,21 @@
 /obj/structure/window/reinforced/spawner/directional/east,
 /turf/open/floor/mineral/titanium/white,
 /area/shuttle/escape)
-"EC" = (
-/obj/structure/destructible/cult/item_dispenser/forge{
-	desc = "An engine used in powering the shuttle.";
-	name = "magma engine"
+"Gl" = (
+/obj/structure/chair/fancy/shuttle{
+	dir = 4
 	},
-/obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
-/turf/open/floor/iron,
+/obj/machinery/light/small/directional/west,
+/turf/open/floor/mineral/titanium/blue,
 /area/shuttle/escape)
 "Hm" = (
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
-"Jj" = (
-/obj/structure/destructible/cult/item_dispenser/forge{
-	desc = "An engine used in powering the shuttle.";
-	name = "magma engine"
-	},
-/obj/effect/turf_decal/tile/red/fourcorners/contrasted,
-/turf/open/floor/iron/white,
+"Jp" = (
+/obj/machinery/light/directional/south,
+/obj/effect/turf_decal/tile/green/fourcorners/contrasted,
+/turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "JM" = (
 /obj/machinery/door/airlock/titanium{
@@ -389,8 +348,26 @@
 /obj/structure/fans/tiny,
 /turf/open/floor/plating,
 /area/shuttle/escape)
+"JZ" = (
+/obj/structure/chair/wood,
+/obj/machinery/light/directional/west,
+/turf/open/floor/cult,
+/area/shuttle/escape)
 "MK" = (
 /obj/structure/chair/fancy/shuttle,
+/turf/open/floor/mineral/titanium/blue,
+/area/shuttle/escape)
+"Na" = (
+/obj/machinery/light/small/directional/north,
+/turf/open/floor/mineral/plastitanium/red/brig,
+/area/shuttle/escape)
+"PY" = (
+/obj/structure/chair/fancy/shuttle{
+	dir = 4
+	},
+/obj/machinery/light/small/directional/west{
+	brightness = 3
+	},
 /turf/open/floor/mineral/titanium/blue,
 /area/shuttle/escape)
 "Re" = (
@@ -405,10 +382,18 @@
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/floor/iron,
 /area/shuttle/escape)
+"UO" = (
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/mineral/titanium,
+/area/shuttle/escape)
 "Vj" = (
 /obj/structure/table/abductor/wabbajack/left,
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
+/area/shuttle/escape)
+"YB" = (
+/obj/machinery/light/directional/south,
+/turf/open/floor/mineral/titanium,
 /area/shuttle/escape)
 
 (1,1,1) = {"
@@ -446,15 +431,15 @@ at
 al
 as
 aq
-bm
+Gl
 aI
 aI
 aq
 ab
 aq
-bo
+PY
 wf
-EC
+zj
 be
 ab
 ab
@@ -465,7 +450,7 @@ ab
 Vj
 Hm
 ab
-bj
+Na
 al
 al
 bK
@@ -535,17 +520,17 @@ bg
 ft
 rT
 tN
-dm
+Jp
 ai
 an
-bk
+JZ
 ay
 ab
-bl
+ch
 aq
 aq
 aq
-bn
+YB
 aH
 ab
 ab
@@ -637,16 +622,16 @@ ar
 aw
 aw
 ab
-aG
-aM
+mO
+Db
 aQ
 aR
 aT
 as
 MK
-bp
+UO
 nX
-Jj
+mk
 be
 ab
 ab

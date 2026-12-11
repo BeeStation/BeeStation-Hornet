@@ -728,7 +728,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/melee/blood_magic)
 		blood_draw(target, user)
 	if(ishuman(target))
 		var/mob/living/carbon/human/human_bloodbag = target
-		if(HAS_TRAIT(human_bloodbag, TRAIT_NOBLOOD))
+		if(HAS_TRAIT(human_bloodbag, TRAIT_NOBLOOD) || HAS_TRAIT(human_bloodbag, TRAIT_NO_BLOOD))
 			human_bloodbag.balloon_alert(user, "no blood!")
 			return
 		if(human_bloodbag.stat == DEAD)
@@ -782,17 +782,17 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/melee/blood_magic)
 
 	/// used to ensure the proc returns TRUE if we completely restore an undamaged persons blood
 	var/blood_donor = FALSE
-	if(human_bloodbag.blood_volume < BLOOD_VOLUME_SAFE)
-		var/blood_needed = BLOOD_VOLUME_SAFE - human_bloodbag.blood_volume
+	if(human_bloodbag.get_blood_volume() < BLOOD_VOLUME_SAFE)
+		var/blood_needed = BLOOD_VOLUME_SAFE - human_bloodbag.get_blood_volume()
 		/// how much blood we are capable of restoring, based on spell charges
 		var/blood_bank = USES_TO_BLOOD * uses
 		if(blood_bank < blood_needed)
-			human_bloodbag.blood_volume += blood_bank
+			human_bloodbag.adjust_blood_volume(blood_bank)
 			to_chat(user,span_danger("You use the last of your blood rites to restore what blood you could!"))
 			uses = 0
 			return TRUE
 		blood_donor = TRUE
-		human_bloodbag.blood_volume = BLOOD_VOLUME_SAFE
+		human_bloodbag.set_blood_volume(BLOOD_VOLUME_SAFE)
 		uses -= round(blood_needed / USES_TO_BLOOD)
 		to_chat(user,span_warning("Your blood rites have restored [human_bloodbag == user ? "your" : "[human_bloodbag.p_their()]"] blood to safe levels!"))
 
@@ -834,10 +834,10 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/melee/blood_magic)
 	if(human_bloodbag.has_status_effect(/datum/status_effect/speech/slurring/cult))
 		to_chat(user,span_danger("[human_bloodbag.p_Their()] blood has been tainted by an even stronger form of blood magic, it's no use to us like this!"))
 		return FALSE
-	if(human_bloodbag.blood_volume <= BLOOD_VOLUME_SAFE)
+	if(human_bloodbag.get_blood_volume() <= BLOOD_VOLUME_SAFE)
 		to_chat(user,span_warning("[human_bloodbag.p_Theyre()] missing too much blood - you cannot drain [human_bloodbag.p_them()] further!"))
 		return FALSE
-	human_bloodbag.blood_volume -= BLOOD_DRAIN_GAIN * USES_TO_BLOOD
+	human_bloodbag.adjust_blood_volume(-BLOOD_DRAIN_GAIN * USES_TO_BLOOD)
 	uses += BLOOD_DRAIN_GAIN
 	user.Beam(human_bloodbag, icon_state="drainbeam", time = 1 SECONDS)
 	playsound(get_turf(human_bloodbag), 'sound/magic/enter_blood.ogg', 50)
@@ -854,21 +854,12 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/melee/blood_magic)
 	var/turf/our_turf = get_turf(target)
 	if(!our_turf)
 		return
-	for(var/obj/effect/decal/cleanable/blood/blood_around_us in range(our_turf,2))
-		if(blood_around_us.blood_state != BLOOD_STATE_HUMAN)
-			break
-		if(blood_around_us.bloodiness == 100) // Bonus for "pristine" bloodpools, also to prevent cheese with footprint spam
-			blood_to_gain += 30
-		else
-			blood_to_gain += max((blood_around_us.bloodiness**2)/800,1)
+	for(var/obj/effect/decal/cleanable/blood/blood_around_us in range(our_turf, 2))
+		if(blood_around_us.decal_reagent != /datum/reagent/blood && !blood_around_us.reagents?.has_reagent(/datum/reagent/blood))
+			continue
+		blood_to_gain += max(blood_around_us.bloodiness * 0.6 * BLOOD_TO_UNITS_MULTIPLIER, 1)
 		new /obj/effect/temp_visual/cult/turf/floor(get_turf(blood_around_us))
 		qdel(blood_around_us)
-	for(var/obj/effect/decal/cleanable/blood/trail_holder/trail_around_us in range(our_turf, 2))
-		if(trail_around_us.blood_state != BLOOD_STATE_HUMAN)
-			break
-		blood_to_gain += 5 //These don't get bloodiness, so we'll just increase this by a fixed value
-		new /obj/effect/temp_visual/cult/turf/floor(get_turf(trail_around_us))
-		qdel(trail_around_us)
 
 	if(!blood_to_gain)
 		return

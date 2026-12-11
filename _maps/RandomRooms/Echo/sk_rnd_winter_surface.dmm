@@ -21,11 +21,9 @@
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light,
-/obj/structure/sign/map/echo{
-	dir = 8;
-	name = "map - level 0";
-	pixel_y = -32
+/obj/machinery/light/directional/south,
+/obj/structure/sign/map/echo/directional/south{
+	name = "map - level 0"
 	},
 /turf/open/floor/iron/freezer,
 /area/template_noop)
@@ -226,10 +224,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/techmaint/planetary,
 /area/template_noop)
-"dP" = (
-/mob/living/basic/pet/penguin/baby/permanent,
-/turf/open/floor/plating/ice/smooth/planetary,
-/area/template_noop)
 "dR" = (
 /obj/effect/turf_decal/siding/red{
 	alpha = 100;
@@ -251,6 +245,14 @@
 /obj/machinery/door/airlock/public/glass,
 /obj/effect/turf_decal/weather/snow/corner,
 /turf/open/floor/iron/techmaint/planetary,
+/area/template_noop)
+"eb" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old{
+	name = "Seamoth fragment";
+	pixel_x = -3;
+	pixel_y = 5
+	},
+/turf/open/floor/plating/ice/smooth/planetary,
 /area/template_noop)
 "ep" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -726,6 +728,10 @@
 	},
 /turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
+"ky" = (
+/mob/living/basic/pet/penguin/emperor,
+/turf/open/floor/plating/ice/smooth/planetary,
+/area/template_noop)
 "kC" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
@@ -896,9 +902,7 @@
 /area/template_noop)
 "nb" = (
 /obj/structure/chair/wood,
-/obj/structure/sign/painting/library{
-	pixel_y = 32
-	},
+/obj/structure/sign/painting/library/directional/north,
 /turf/open/floor/wood,
 /area/template_noop)
 "ni" = (
@@ -914,10 +918,6 @@
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/freezer,
-/area/template_noop)
-"nE" = (
-/mob/living/basic/pet/penguin/emperor,
-/turf/open/floor/plating/asteroid/snow/planetary,
 /area/template_noop)
 "nF" = (
 /obj/machinery/atmospherics/components/unary/shuttle/heater{
@@ -980,9 +980,7 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "pi" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/template_noop,
 /area/template_noop)
 "pt" = (
@@ -1733,10 +1731,6 @@
 	},
 /turf/open/floor/mineral/titanium,
 /area/template_noop)
-"Ba" = (
-/mob/living/basic/pet/penguin/baby/permanent,
-/turf/open/floor/plating/asteroid/snow/planetary,
-/area/template_noop)
 "Bj" = (
 /obj/machinery/button/door{
 	id = "Toilet 2";
@@ -1746,7 +1740,7 @@
 	specialfunctions = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/machinery/newscaster/directional/east,
 /obj/structure/toilet{
 	dir = 8;
@@ -2115,10 +2109,6 @@
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
-"FD" = (
-/mob/living/basic/pet/penguin/emperor,
-/turf/open/floor/plating/ice/smooth/planetary,
-/area/template_noop)
 "FH" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/effect/turf_decal/weather/snow/corner,
@@ -2140,14 +2130,6 @@
 	slowdown = 0;
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
-/area/template_noop)
-"FW" = (
-/obj/effect/decal/cleanable/robot_debris/old{
-	name = "Seamoth fragment";
-	pixel_x = -3;
-	pixel_y = 5
-	},
-/turf/open/floor/plating/ice/smooth/planetary,
 /area/template_noop)
 "Gi" = (
 /turf/open/floor/plating/asteroid/frozengrass,
@@ -2439,9 +2421,7 @@
 "LY" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/cable/yellow,
 /turf/open/floor/plating/snowed/smoothed/planetary,
 /area/template_noop)
@@ -2629,6 +2609,10 @@
 	},
 /turf/open/floor/plating/snowed/smoothed/planetary,
 /area/template_noop)
+"Px" = (
+/mob/living/basic/pet/penguin/emperor,
+/turf/open/floor/plating/asteroid/snow/planetary,
+/area/template_noop)
 "PH" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
@@ -2672,6 +2656,10 @@
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
+"PP" = (
+/mob/living/basic/pet/penguin/baby/permanent,
+/turf/open/floor/plating/ice/smooth/planetary,
+/area/template_noop)
 "PQ" = (
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 5
@@ -2700,10 +2688,8 @@
 /area/template_noop)
 "Qt" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/map/echo{
-	dir = 8;
-	name = "map - level 0";
-	pixel_y = 32
+/obj/structure/sign/map/echo/directional/north{
+	name = "map - level 0"
 	},
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 1
@@ -2814,9 +2800,7 @@
 	},
 /area/template_noop)
 "RE" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/machinery/power/port_gen/pacman,
 /turf/open/floor/iron,
 /area/template_noop)
@@ -2828,7 +2812,7 @@
 	pixel_y = -31;
 	specialfunctions = 4
 	},
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/structure/toilet{
 	dir = 8;
 	pixel_x = -1;
@@ -2864,10 +2848,8 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable/yellow,
-/obj/structure/sign/map/echo{
-	dir = 4;
-	name = "map - level 3";
-	pixel_y = 32
+/obj/structure/sign/map/echo/directional/north{
+	name = "map - level 3"
 	},
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 1
@@ -3238,6 +3220,13 @@
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
+"Xl" = (
+/mob/living/basic/turkey/tom,
+/obj/structure/closet/crate/critter,
+/turf/open/floor/mineral/plastitanium{
+	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
+	},
+/area/template_noop)
 "Xq" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -3316,9 +3305,7 @@
 /area/template_noop)
 "Yj" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/plating/snowed/smoothed/planetary,
 /area/template_noop)
 "Yn" = (
@@ -3400,6 +3387,10 @@
 	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
 	},
 /area/template_noop)
+"Zj" = (
+/mob/living/basic/pet/penguin/baby/permanent,
+/turf/open/floor/plating/asteroid/snow/planetary,
+/area/template_noop)
 "Zr" = (
 /obj/structure/fence{
 	dir = 8
@@ -3426,13 +3417,6 @@
 "Zw" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/asteroid/frozengrass,
-/area/template_noop)
-"ZK" = (
-/mob/living/basic/turkey/tom,
-/obj/structure/closet/crate/critter,
-/turf/open/floor/mineral/plastitanium{
-	initial_gas_mix = "o2=26;n2=97;TEMP=259.15"
-	},
 /area/template_noop)
 
 (1,1,1) = {"
@@ -9257,7 +9241,7 @@ LO
 pz
 Zw
 Zw
-ZK
+Xl
 Gi
 MT
 iB
@@ -11921,11 +11905,11 @@ XB
 XB
 XB
 XB
-nE
+Px
 XB
-FD
+ky
 gm
-FD
+ky
 gm
 VX
 VX
@@ -12056,8 +12040,8 @@ XB
 XB
 XB
 XB
-dP
-dP
+PP
+PP
 gm
 gm
 gm
@@ -12190,9 +12174,9 @@ XB
 XB
 XB
 gm
-FD
+ky
 gm
-FD
+ky
 gm
 gm
 gm
@@ -12587,12 +12571,12 @@ XB
 XB
 XB
 XB
-nE
+Px
 XB
-FD
+ky
 gm
 gm
-FD
+ky
 gm
 gm
 gm
@@ -12721,9 +12705,9 @@ XB
 XB
 XB
 XB
-nE
+Px
 gm
-dP
+PP
 gm
 gm
 gm
@@ -12855,7 +12839,7 @@ XB
 XB
 XB
 XB
-Ba
+Zj
 gm
 gm
 gm
@@ -12989,7 +12973,7 @@ XB
 XB
 XB
 XB
-nE
+Px
 gm
 gm
 gm
@@ -13125,7 +13109,7 @@ XB
 XB
 XB
 gm
-FD
+ky
 gm
 gm
 gm
@@ -13258,7 +13242,7 @@ th
 YZ
 XB
 gm
-FD
+ky
 gm
 gm
 gm
@@ -13393,7 +13377,7 @@ mn
 XB
 gm
 gm
-dP
+PP
 gm
 gm
 gm
@@ -14255,7 +14239,7 @@ gm
 gm
 gm
 gm
-FW
+eb
 gm
 gm
 gm

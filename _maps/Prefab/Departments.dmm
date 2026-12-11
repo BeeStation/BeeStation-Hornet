@@ -166,6 +166,19 @@
 	},
 /turf/open/floor/iron/grid/steel,
 /area/misc/space)
+"cM" = (
+/obj/effect/turf_decal/tile/blue/fourcorners/contrasted,
+/mob/living/simple_animal/bot/medbot{
+	name = "Flint, RN"
+	},
+/mob/living/simple_animal/bot/cleanbot/larry{
+	on = 0
+	},
+/mob/living/basic/butterfly{
+	name = "Lisa, PsyD"
+	},
+/turf/open/floor/iron/white,
+/area/station/medical/treatment_center)
 "cP" = (
 /obj/effect/turf_decal/tile/blue/opposingcorners{
 	dir = 1
@@ -220,6 +233,15 @@
 "ei" = (
 /turf/open/floor/iron/white,
 /area/station/science/robotics)
+"ep" = (
+/obj/machinery/newscaster{
+	pixel_y = 33
+	},
+/obj/machinery/light/directional/north,
+/obj/machinery/airalarm/directional/south,
+/obj/machinery/light/small/directional/south,
+/turf/open/floor/iron/goonplaque,
+/area/misc/space)
 "et" = (
 /obj/structure/disposalpipe/sorting/mail/destination/kitchen,
 /obj/machinery/oven,
@@ -319,6 +341,11 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/command/heads_quarters/cmo)
+"gr" = (
+/obj/structure/bookcase/random/fiction,
+/obj/structure/destructible/cult/item_dispenser/archives,
+/turf/open/floor/carpet/royalblack,
+/area/station/service/library)
 "gs" = (
 /obj/item/toy/plush/moth/luna,
 /turf/open/floor/iron,
@@ -430,6 +457,15 @@
 	},
 /turf/open/floor/plating,
 /area/station/maintenance/disposal)
+"jF" = (
+/obj/effect/turf_decal/tile/green/fourcorners/contrasted,
+/mob/living/carbon/monkey,
+/mob/living/basic/pet/hamster/vector{
+	pixel_x = 1;
+	pixel_y = 10
+	},
+/turf/open/floor/iron/grid/steel,
+/area/station/medical/virology)
 "jK" = (
 /obj/effect/landmark/start/detective,
 /turf/open/floor/wood,
@@ -494,10 +530,6 @@
 /obj/effect/landmark/start/assistant,
 /turf/open/floor/iron,
 /area/station/commons/dorms)
-"lh" = (
-/obj/machinery/status_display/shuttle,
-/turf/open/floor/iron,
-/area/misc/space)
 "lt" = (
 /turf/open/floor/engine,
 /area/station/science/mixing)
@@ -599,14 +631,20 @@
 /obj/structure/closet/crate/wooden/toy,
 /turf/open/floor/carpet/red,
 /area/station/service/theater/backstage)
-"nS" = (
-/obj/structure/bookcase/random/fiction,
-/obj/structure/destructible/cult/item_dispenser/archives,
-/turf/open/floor/carpet/royalblack,
-/area/station/service/library)
 "oa" = (
 /turf/open/floor/carpet/green,
 /area/station/service/lawoffice)
+"oc" = (
+/obj/structure/extinguisher_cabinet/directional/south,
+/obj/machinery/vending/wallmed{
+	pixel_y = 32
+	},
+/obj/machinery/turretid,
+/obj/machinery/shower{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/misc/space)
 "oq" = (
 /obj/machinery/door/airlock/command{
 	name = "Captain's Quarters"
@@ -703,16 +741,6 @@
 /obj/machinery/requests_console,
 /turf/open/floor/iron/dark,
 /area/misc/space)
-"pH" = (
-/mob/living/simple_animal/bot/mulebot{
-	home_destination = "QM #2";
-	suffix = "#2"
-	},
-/mob/living/basic/sloth/citrus{
-	density = 0
-	},
-/turf/open/floor/iron/sepia,
-/area/station/cargo/storage)
 "pT" = (
 /obj/machinery/fax/sec,
 /turf/open/floor/carpet/red,
@@ -754,6 +782,14 @@
 	dir = 4
 	},
 /area/misc/space)
+"qD" = (
+/mob/living/basic/pet/fox/renault{
+	density = 0;
+	dir = 8;
+	pixel_y = 10
+	},
+/turf/open/floor/carpet/blue,
+/area/station/command/heads_quarters/captain)
 "qJ" = (
 /obj/effect/landmark/start/shaft_miner,
 /obj/effect/landmark/start/cargo_technician,
@@ -808,6 +844,16 @@
 "sb" = (
 /turf/closed/wall,
 /area/misc/space)
+"sn" = (
+/mob/living/simple_animal/bot/mulebot{
+	home_destination = "QM #2";
+	suffix = "#2"
+	},
+/mob/living/basic/sloth/citrus{
+	density = 0
+	},
+/turf/open/floor/iron/sepia,
+/area/station/cargo/storage)
 "sx" = (
 /obj/structure/closet/secure_closet/bar,
 /obj/structure/reagent_dispensers/beerkeg,
@@ -994,19 +1040,6 @@
 /obj/effect/turf_decal/edges/techfloor/corners,
 /turf/open/floor/iron,
 /area/misc/space)
-"xj" = (
-/mob/living/basic/goat/pete,
-/turf/open/floor/iron/freezer,
-/area/station/ai_monitored/turret_protected/ai)
-"xm" = (
-/obj/effect/turf_decal/tile/green/fourcorners/contrasted,
-/mob/living/carbon/monkey,
-/mob/living/basic/pet/hamster/vector{
-	pixel_x = 1;
-	pixel_y = 10
-	},
-/turf/open/floor/iron/grid/steel,
-/area/station/medical/virology)
 "xn" = (
 /obj/effect/turf_decal/edges/techfloor{
 	dir = 10
@@ -1119,6 +1152,16 @@
 /obj/effect/mapping_helpers/airlock/access/all/science/exploration,
 /turf/open/floor/engine,
 /area/station/science/mixing)
+"Ag" = (
+/obj/effect/decal/cleanable/cobweb,
+/obj/machinery/light/small/directional/west{
+	brightness = 3
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/glass,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/plating,
+/area/station/maintenance/central)
 "Aj" = (
 /obj/effect/turf_decal/tile/purple/fourcorners/contrasted,
 /obj/machinery/vending/wardrobe/jani_wardrobe,
@@ -1200,17 +1243,6 @@
 /obj/structure/rack,
 /turf/open/floor/iron,
 /area/misc/space)
-"Co" = (
-/obj/effect/decal/cleanable/cobweb,
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/glass,
-/obj/effect/decal/cleanable/blood/old,
-/turf/open/floor/plating,
-/area/station/maintenance/central)
 "CE" = (
 /obj/machinery/rnd/production/techfab/department/service,
 /turf/open/floor/wood,
@@ -1226,6 +1258,10 @@
 /obj/machinery/computer/security/telescreen/entertainment,
 /turf/open/floor/iron,
 /area/misc/space)
+"CT" = (
+/mob/living/basic/goat/pete,
+/turf/open/floor/iron/freezer,
+/area/station/ai_monitored/turret_protected/ai)
 "De" = (
 /obj/machinery/recycler,
 /turf/open/floor/plating,
@@ -1278,19 +1314,6 @@
 /obj/machinery/chem_dispenser/drinks,
 /turf/open/floor/iron/cafeteria_red,
 /area/station/service/bar)
-"Ec" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
-/obj/machinery/vending/wallmed{
-	pixel_y = 32
-	},
-/obj/machinery/turretid,
-/obj/machinery/shower{
-	dir = 4
-	},
-/turf/open/floor/iron/dark,
-/area/misc/space)
 "Eg" = (
 /obj/machinery/door/airlock{
 	name = "Theatre"
@@ -1440,15 +1463,6 @@
 /obj/item/toy/plush/moth/punished,
 /turf/open/floor/iron,
 /area/misc/space)
-"Io" = (
-/mob/living/carbon/monkey/punpun,
-/mob/living/basic/chicken{
-	name = "Kentucky";
-	real_name = "Kentucky"
-	},
-/obj/item/book/manual/wiki/barman_recipes,
-/turf/open/floor/iron/cafeteria_red,
-/area/station/service/bar)
 "Iu" = (
 /obj/machinery/gear_requisition/exploration,
 /turf/open/floor/iron/dark,
@@ -1612,17 +1626,6 @@
 /obj/effect/landmark/start/scientist,
 /turf/open/floor/engine,
 /area/station/science/mixing)
-"LW" = (
-/obj/machinery/newscaster{
-	pixel_y = 33
-	},
-/obj/machinery/light{
-	dir = 1
-	},
-/obj/machinery/airalarm/directional/south,
-/obj/machinery/light/small,
-/turf/open/floor/iron/goonplaque,
-/area/misc/space)
 "Mb" = (
 /obj/machinery/door/airlock/command/glass{
 	name = "Research Director"
@@ -1681,19 +1684,6 @@
 	},
 /turf/open/floor/circuit,
 /area/misc/space)
-"Ns" = (
-/obj/effect/turf_decal/tile/blue/fourcorners/contrasted,
-/mob/living/simple_animal/bot/medbot{
-	name = "Flint, RN"
-	},
-/mob/living/simple_animal/bot/cleanbot/larry{
-	on = 0
-	},
-/mob/living/basic/butterfly{
-	name = "Lisa, PsyD"
-	},
-/turf/open/floor/iron/white,
-/area/station/medical/treatment_center)
 "Nu" = (
 /obj/effect/landmark/start/botanist,
 /turf/open/floor/grass/no_border,
@@ -1942,14 +1932,6 @@
 /obj/structure/table_frame,
 /turf/open/floor/plating,
 /area/misc/space)
-"SB" = (
-/mob/living/basic/pet/fox/renault{
-	density = 0;
-	dir = 8;
-	pixel_y = 10
-	},
-/turf/open/floor/carpet/blue,
-/area/station/command/heads_quarters/captain)
 "SQ" = (
 /obj/effect/turf_decal/tile/blue/fourcorners/contrasted{
 	alpha = 200;
@@ -2168,6 +2150,15 @@
 	dir = 8
 	},
 /area/misc/space)
+"Wp" = (
+/mob/living/carbon/monkey/punpun,
+/mob/living/basic/chicken{
+	name = "Kentucky";
+	real_name = "Kentucky"
+	},
+/obj/item/book/manual/wiki/barman_recipes,
+/turf/open/floor/iron/cafeteria_red,
+/area/station/service/bar)
 "Wx" = (
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/floor/iron/white,
@@ -2318,7 +2309,7 @@ TZ
 (2,1,1) = {"
 DS
 vl
-SB
+qD
 rP
 Pz
 Os
@@ -2393,7 +2384,7 @@ rW
 nr
 dZ
 qJ
-pH
+sn
 "}
 (6,1,1) = {"
 tM
@@ -2436,7 +2427,7 @@ De
 Bb
 "}
 (8,1,1) = {"
-nS
+gr
 dF
 xs
 VD
@@ -2444,7 +2435,7 @@ LU
 lt
 ty
 EF
-Ns
+cM
 Qi
 jK
 ic
@@ -2558,13 +2549,13 @@ Qk
 (14,1,1) = {"
 mO
 Ky
-Io
+Wp
 xJ
 ee
 cc
 TS
 eL
-xm
+jF
 Qk
 ff
 Qk
@@ -2680,7 +2671,7 @@ ZA
 EM
 JN
 YE
-xj
+CT
 ou
 XF
 AF
@@ -2729,7 +2720,7 @@ jz
 YD
 Wn
 sb
-LW
+ep
 sb
 jR
 dO
@@ -2809,7 +2800,7 @@ Qk
 gs
 Qk
 sb
-Ec
+oc
 sb
 wV
 TU
@@ -2851,7 +2842,7 @@ FA
 TX
 iP
 ps
-Co
+Ag
 Zj
 Bo
 "}
@@ -2888,7 +2879,7 @@ Km
 FA
 FA
 FA
-lh
+aL
 rq
 CS
 Kg

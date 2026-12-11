@@ -110,40 +110,44 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/closet/crate/secure/owned)
 
 /obj/structure/closet/crate/secure/owned/togglelock(mob/living/user, silent)
 	if(!privacy_lock)
-		..()
-	else
-		if(broken)
-			if(!silent)
-				to_chat(user, span_warning("[src] is broken!"))
-			return FALSE
-		var/obj/item/card/id/id_card = user.get_idcard(TRUE)
-		if(!id_card)
-			if(!silent)
-				to_chat(user, span_notice("No ID detected!"))
-			return FALSE
-		if(!id_card.registered_account)
-			if(!silent)
-				to_chat(user, span_notice("No linked bank account detected!"))
-			return FALSE
-		if(!(id_card.registered_account == buyer_account))
-			if(!silent)
-				to_chat(user, span_notice("Bank account in ID card does not match with buyer!"))
-			return FALSE
-		if(department_purchase && !istype(id_card, /obj/item/card/id/departmental_budget))
-			if(!silent)
-				to_chat(user, span_notice("ID isn't a budget card!"))
-			return FALSE
-		if(!allowed(user))
-			if(!silent)
-				if(!department_purchase)
-					to_chat(user, span_notice("Access Denied, insufficient access on ID card."))
-				else
-					to_chat(user, span_notice("Access Denied, insufficient access on ID card. Equip an ID card with the required access to open, and tap the budget card onto the crate."))
-			return FALSE
-		if(iscarbon(user))
-			add_fingerprint(user)
-		locked = !locked
-		user.visible_message(span_notice("[user] unlocks [src]'s privacy lock."),
-						span_notice("You unlock [src]'s privacy lock."))
-		privacy_lock = FALSE
-		update_icon()
+		return ..()
+
+	if(broken)
+		if(!silent)
+			to_chat(user, span_warning("[src] is broken!"))
+		return FALSE
+	var/obj/item/card/id/id_card = user.get_idcard(TRUE)
+	if(!id_card)
+		if(!silent)
+			to_chat(user, span_notice("No ID detected!"))
+		return FALSE
+	if(!id_card.registered_account)
+		if(!silent)
+			to_chat(user, span_notice("No linked bank account detected!"))
+		return FALSE
+	if(!(id_card.registered_account == buyer_account))
+		if(!silent)
+			to_chat(user, span_notice("Bank account in ID card does not match with buyer!"))
+		return FALSE
+	if(department_purchase && !istype(id_card, /obj/item/card/id/departmental_budget))
+		if(!silent)
+			to_chat(user, span_notice("ID isn't a budget card!"))
+		return FALSE
+	if(!allowed(user))
+		if(!silent)
+			if(!department_purchase)
+				to_chat(user, span_notice("Access Denied, insufficient access on ID card."))
+			else
+				to_chat(user, span_notice("Access Denied, insufficient access on ID card. Equip an ID card with the required access to open, and tap the budget card onto the crate."))
+		return FALSE
+
+	add_fingerprint(user)
+	locked = !locked
+	play_closet_lock_sound()
+	user.visible_message(
+		span_notice("[user] unlocks [src]'s privacy lock."),
+		span_notice("You unlock [src]'s privacy lock."),
+	)
+	privacy_lock = FALSE
+	update_appearance()
+	return TRUE

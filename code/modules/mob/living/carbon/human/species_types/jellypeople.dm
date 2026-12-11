@@ -12,7 +12,7 @@
 		TRAIT_NOHAIRLOSS,
 		TRAIT_NOFIRE,
 		TRAIT_EASYDISMEMBER,
-		TRAIT_NOBLOOD,
+		TRAIT_NO_BLOOD,
 		TRAIT_MUTANT_COLORS,
 	)
 	hair_color_mode = USE_MUTANT_COLOR
@@ -53,7 +53,7 @@
 	bodies -= C // This means that the other bodies maintain a link
 	// so if someone mindswapped into them, they'd still be shared.
 	bodies = null
-	C.blood_volume = min(C.blood_volume, BLOOD_VOLUME_NORMAL)
+	C.set_blood_volume(min(C.get_blood_volume(), BLOOD_VOLUME_NORMAL))
 	..()
 
 /datum/species/oozeling/slime/spec_death(gibbed, mob/living/carbon/human/H)
@@ -77,11 +77,11 @@
 
 /datum/species/oozeling/slime/spec_life(mob/living/carbon/human/H, delta_time, times_fired)
 	. = ..()
-	if(H.blood_volume >= BLOOD_VOLUME_SLIME_SPLIT)
+	if(H.get_blood_volume() >= BLOOD_VOLUME_SLIME_SPLIT)
 		if(DT_PROB(2.5, delta_time))
 			to_chat(H, span_notice("You feel very bloated!"))
 	else if(H.nutrition >= NUTRITION_LEVEL_WELL_FED)
-		H.blood_volume += 1.5 * delta_time
+		H.adjust_blood_volume(1.5 * delta_time)
 		H.adjust_nutrition(-1.25 * delta_time)
 
 /datum/action/innate/split_body
@@ -97,7 +97,7 @@
 	if(!.)
 		return
 	var/mob/living/carbon/human/H = owner
-	if(H.blood_volume >= BLOOD_VOLUME_SLIME_SPLIT)
+	if(H.get_blood_volume() >= BLOOD_VOLUME_SLIME_SPLIT)
 		return TRUE
 	return FALSE
 
@@ -121,7 +121,7 @@
 	ADD_TRAIT(H, TRAIT_NO_TRANSFORM, REF(src))
 
 	if(do_after(owner, delay = 6 SECONDS, target = owner, timed_action_flags = IGNORE_HELD_ITEM))
-		if(H.blood_volume >= BLOOD_VOLUME_SLIME_SPLIT)
+		if(H.get_blood_volume() >= BLOOD_VOLUME_SLIME_SPLIT)
 			make_dupe()
 		else
 			to_chat(H, span_warning("...but there is not enough of you to go around! You must attain more mass to split!"))
@@ -153,7 +153,7 @@
 		spare.AddComponent(/datum/component/nanites, owner_nanites.nanite_volume)
 		SEND_SIGNAL(spare, COMSIG_NANITE_SYNC, owner_nanites, TRUE, TRUE, TRUE) //The trues are to copy activation as well
 
-	H.blood_volume *= 0.45
+	H.set_blood_volume(H.get_blood_volume() * 0.45)
 	REMOVE_TRAIT(H, TRAIT_NO_TRANSFORM, REF(src))
 
 	var/datum/species/oozeling/slime/origin_datum = H.dna.species
@@ -232,7 +232,7 @@
 			occupied = "available"
 
 		L["status"] = stat
-		L["exoticblood"] = body.blood_volume
+		L["exoticblood"] = body.get_blood_volume()
 		L["name"] = body.name
 		L["ref"] = "[REF(body)]"
 		L["occupied"] = occupied

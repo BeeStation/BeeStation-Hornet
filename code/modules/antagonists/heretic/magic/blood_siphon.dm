@@ -43,12 +43,11 @@
 	cast_on.adjustBruteLoss(20)
 	living_owner.adjustBruteLoss(-20)
 
-	if(!cast_on.blood_volume || !living_owner.blood_volume)
+	if(!cast_on.get_blood_volume() || !living_owner.get_blood_volume())
 		return TRUE
 
-	cast_on.blood_volume -= 20
-	if(living_owner.blood_volume < BLOOD_VOLUME_MAXIMUM) // we dont want to explode from casting
-		living_owner.blood_volume += 20
+	cast_on.adjust_blood_volume(-20)
+	living_owner.adjust_blood_volume(20)
 
 	if(!iscarbon(cast_on) || !iscarbon(owner))
 		return TRUE

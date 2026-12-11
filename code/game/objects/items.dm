@@ -1468,6 +1468,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 /obj/item/proc/doStrip(mob/stripper, mob/owner)
 	. = owner.doUnEquip(src, force, drop_location(), FALSE)
+	if(!. || !ISADVANCEDTOOLUSER(stripper))
+		return .
 	return stripper.put_in_hands(src)
 
 /obj/item/ex_act(severity, target)

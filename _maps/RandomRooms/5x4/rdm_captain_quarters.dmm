@@ -51,17 +51,13 @@
 /obj/machinery/light_switch{
 	pixel_x = 23
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/random/directional/north,
 /turf/open/floor/carpet/blue,
 /area/template_noop)
 "w" = (
 /obj/machinery/suit_storage_unit/open,
 /obj/effect/decal/cleanable/cobweb,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/newscaster{
 	pixel_x = -32
 	},
@@ -114,9 +110,7 @@
 /turf/open/floor/carpet/blue,
 /area/template_noop)
 "M" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/carpet/blue,
 /area/template_noop)
@@ -133,9 +127,7 @@
 /obj/structure/filingcabinet/security{
 	pixel_x = 8
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /turf/open/floor/carpet/blue,
 /area/template_noop)
 "X" = (

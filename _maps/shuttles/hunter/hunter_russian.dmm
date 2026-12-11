@@ -26,7 +26,7 @@
 /area/template_noop)
 "ds" = (
 /obj/effect/turf_decal/stripes/closeup,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/hunter)
 "dv" = (
@@ -34,9 +34,7 @@
 /obj/effect/turf_decal/arrows{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/item/pickaxe/mini,
 /turf/open/floor/iron/dark,
 /area/shuttle/hunter)
@@ -49,9 +47,7 @@
 /area/shuttle/hunter)
 "fd" = (
 /obj/effect/turf_decal/bot,
-/obj/structure/sign/poster/contraband/lusty_xenomorph{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/lusty_xenomorph/directional/west,
 /obj/effect/mob_spawn/human/fugitive_hunter{
 	dir = 4
 	},
@@ -185,7 +181,7 @@
 /obj/machinery/atmospherics/pipe/smart/simple/purple/visible{
 	dir = 9
 	},
-/obj/effect/decal/cleanable/oil{
+/obj/effect/decal/cleanable/blood/oil{
 	icon_state = "floor6"
 	},
 /obj/structure/chair/foldable{
@@ -327,7 +323,7 @@
 	reinforced = 1;
 	pixel_y = -7
 	},
-/obj/effect/decal/cleanable/robot_debris{
+/obj/effect/decal/cleanable/blood/gibs/robot_debris{
 	pixel_x = 8
 	},
 /turf/open/floor/iron/dark,
@@ -336,9 +332,7 @@
 /obj/effect/decal/cleanable/blood/old{
 	pixel_y = 10
 	},
-/obj/machinery/light{
-	dir = 2
-	},
+/obj/machinery/light/directional/south,
 /obj/effect/mob_spawn/human/fugitive_hunter/leader{
 	dir = 1
 	},
@@ -402,7 +396,7 @@
 /area/shuttle/hunter)
 "vK" = (
 /obj/machinery/suit_storage_unit/pirate,
-/obj/effect/decal/cleanable/robot_debris,
+/obj/effect/decal/cleanable/blood/gibs/robot_debris,
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/bot/right,
 /turf/open/floor/mineral/plastitanium,
@@ -469,9 +463,7 @@
 /obj/structure/reagent_dispensers/fueltank,
 /obj/item/weldingtool/largetank,
 /obj/effect/turf_decal/delivery,
-/obj/structure/sign/poster/contraband/rebels_unite{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/rebels_unite/directional/north,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/hunter)
 "yY" = (
@@ -500,9 +492,7 @@
 	pixel_x = -10;
 	pixel_y = -4
 	},
-/obj/structure/sign/poster/contraband/syndicate_pistol{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/syndicate_pistol/directional/east,
 /turf/open/floor/iron/dark,
 /area/shuttle/hunter)
 "zj" = (
@@ -517,9 +507,7 @@
 /obj/effect/decal/cleanable/cobweb,
 /obj/effect/decal/cleanable/greenglow,
 /obj/effect/turf_decal/box,
-/obj/structure/sign/poster/contraband/atmosia_independence{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/atmosia_independence/directional/north,
 /obj/item/wrench,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/hunter)
@@ -554,9 +542,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/communist_state{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/communist_state/directional/north,
 /turf/open/floor/wood,
 /area/shuttle/hunter)
 "Ca" = (
@@ -623,9 +609,7 @@
 /turf/open/floor/iron/dark,
 /area/shuttle/hunter)
 "Ec" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/delivery,
 /obj/machinery/fugitive_capture,
 /obj/effect/turf_decal/siding/thinplating/dark/corner{
@@ -693,9 +677,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/item/pinpointer/shuttle{
 	pixel_x = -3;
 	pixel_y = -2
@@ -721,7 +703,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold/purple/visible{
 	dir = 1
 	},
-/obj/effect/decal/cleanable/oil,
+/obj/effect/decal/cleanable/blood/oil,
 /obj/effect/mapping_helpers/broken_floor,
 /obj/structure/cable/yellow,
 /turf/open/floor/mineral/plastitanium,
@@ -852,9 +834,7 @@
 	pixel_x = 7;
 	pixel_y = 8
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/decal/cleanable/generic{
 	pixel_y = -7;
 	pixel_x = -9
@@ -967,9 +947,7 @@
 	dir = 8
 	},
 /obj/structure/mecha_wreckage/ripley,
-/obj/structure/sign/poster/contraband/bountyhunters{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/bountyhunters/directional/east,
 /turf/open/floor/iron/dark,
 /area/shuttle/hunter)
 "Ul" = (
@@ -1030,7 +1008,7 @@
 /turf/closed/wall/mineral/plastitanium,
 /area/shuttle/hunter)
 "WR" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/techmaint,
 /area/shuttle/hunter)
 "Xd" = (
@@ -1044,9 +1022,7 @@
 /obj/machinery/atmospherics/components/unary/portables_connector/visible{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/machinery/portable_atmospherics/canister/plasma,
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/bot/right,
