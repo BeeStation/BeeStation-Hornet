@@ -300,7 +300,6 @@
 #include "code\__DEFINES\dcs\signals\signals_mob\signals_mobattack.dm"
 #include "code\__DEFINES\dcs\signals\signals_mob\signals_silicon.dm"
 #include "code\__DEFINES\dcs\signals\signals_mob\signals_simplemob.dm"
-#include "code\__DEFINES\dcs\signals\signals_mob\signals_xenobiology.dm"
 #include "code\__DEFINES\dcs\signals\signals_obj\signals_atmospheric_machine.dm"
 #include "code\__DEFINES\dcs\signals\signals_obj\signals_mech.dm"
 #include "code\__DEFINES\dcs\signals\signals_obj\signals_mod.dm"

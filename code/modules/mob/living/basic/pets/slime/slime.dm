@@ -126,10 +126,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/basic/slime)
 
 /mob/living/basic/slime/Initialize(mapload, new_type = /datum/slime_type/grey, new_life_stage = SLIME_LIFE_STAGE_BABY)
 	GLOB.total_slimes++
-	if(isnull(possible_slime_types))
-		possible_slime_types = list()
-		for(var/datum/slime_type/slime_type as anything in subtypesof(/datum/slime_type))
-			possible_slime_types[slime_type] = new slime_type
+	possible_slime_types ||= init_subtypes_w_path_keys(/datum/slime_type)
 
 	set_slime_type(new_type) //refresh_gravity() in the parent reads it
 	. = ..()
@@ -274,16 +271,11 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/basic/slime/random)
 	switch(powerlevel)
 		if(SLIME_MIN_POWER to SLIME_EXTRA_SHOCK_COST)
 			. += "It is flickering gently with harmless levels of electrical activity."
-
 		if(SLIME_EXTRA_SHOCK_COST to SLIME_MEDIUM_POWER)
 			. += "It is glowing brightly with medium levels electrical activity."
-
-
 		if(SLIME_MEDIUM_POWER to SLIME_MAX_POWER)
 			. += "It is glowing alarmingly with high levels of electrical activity."
 
-		if(SLIME_MAX_POWER)
-			. += span_boldwarning("It is radiating with massive levels of electrical activity!")
 	if(overcrowded)
 		. += span_warning("It seems too overcroweded to properly reproduce!")
 
@@ -329,7 +321,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/basic/slime/random)
 /// If not provided with a type it will instead be random
 /mob/living/basic/slime/proc/set_slime_type(new_type = SLIME_TYPE_RANDOM)
 	if(new_type == SLIME_TYPE_RANDOM)
-		new_type = pick(subtypesof(/datum/slime_type))
+		new_type = pick(GLOB.random_slime_types)
 
 	slime_type = possible_slime_types[new_type]
 	update_name()
