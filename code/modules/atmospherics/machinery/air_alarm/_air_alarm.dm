@@ -514,7 +514,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/airalarm)
 			var/threshold_type = params["threshold_type"]
 			var/value = params["value"]
 			tlv.set_value(threshold_type, value)
-			investigate_log("threshold value for [threshold]:[threshold_type] was set to [html_encode(value)] by [key_name(user)]", INVESTIGATE_ATMOS)
+			investigate_log("threshold value for [threshold]:[html_encode(threshold_type)] was set to [html_encode(value)] by [key_name(user)]", INVESTIGATE_ATMOS)
 
 			check_enviroment()
 
@@ -525,7 +525,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/airalarm)
 				return
 			var/threshold_type = params["threshold_type"]
 			tlv.reset_value(threshold_type)
-			investigate_log("threshold value for [threshold]:[threshold_type] was reset by [key_name(user)]", INVESTIGATE_ATMOS)
+			investigate_log("threshold value for [threshold]:[html_encode(threshold_type)] was reset by [key_name(user)]", INVESTIGATE_ATMOS)
 
 			check_enviroment()
 

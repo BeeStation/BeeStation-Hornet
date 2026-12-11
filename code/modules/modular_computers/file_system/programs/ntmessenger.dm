@@ -288,7 +288,7 @@
 	var/message = null
 
 	if(mime_mode)
-		message = emoji_sanitize(tgui_input_emoji(user, "NT Messaging"))
+		message = sanitize(emoji_sanitize(tgui_input_emoji(user, "NT Messaging")))
 	else
 		message = tgui_input_text(user, "Enter a message", "NT Messaging[target_name ? " ([target_name])" : ""]")
 
@@ -296,7 +296,7 @@
 		return
 	if(!user.can_perform_action(computer))
 		return
-	return sanitize(message)
+	return message
 
 /datum/computer_file/program/messenger/proc/send_message(mob/living/user, list/obj/item/modular_computer/targets, everyone = FALSE, fake_name = null, fake_job = null, multi_delay = 0)
 	if(!length(targets))
@@ -335,7 +335,7 @@
 	var/datum/signal/subspace/messaging/tablet_msg/signal = new(computer, list(
 		"name" = fake_name || computer.saved_identification,
 		"job" = fake_job || computer.saved_job,
-		"message" = html_decode(message),
+		"message" = message,
 		"ref" = REF(computer),
 		"targets" = targets,
 		"emojis" = allow_emojis,

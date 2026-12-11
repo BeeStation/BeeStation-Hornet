@@ -31,6 +31,21 @@
 			index = findtext(t, char)
 	return t
 
+/// Swaps < and > for SAFE_LT and SAFE_GT in a string, or in every string key and value of a (nested) list.
+/proc/scrub_angle_brackets(input)
+	if(istext(input))
+		return replacetext(replacetext(input, "<", SAFE_LT), ">", SAFE_GT)
+	if(!islist(input))
+		return input
+	var/list/output = list()
+	for(var/key, value in input)
+		var/new_key = scrub_angle_brackets(key)
+		if(istext(key) && !isnull(value))
+			output[new_key] = scrub_angle_brackets(value)
+		else
+			output += list(new_key)
+	return output
+
 /// Removes all characters in `repl_chars`
 /proc/sanitize_simple(t,list/repl_chars = list("\n"="#","\t"="#"))
 	for(var/char in repl_chars)
@@ -96,7 +111,8 @@
 		if(char_count > max_length)
 			return
 		switch(text2ascii(char))
-			if(62, 60, 92, 47) // <, >, \, /
+			// BYOND checks ranges before single values, so no range here can include 60 or 62
+			if(60, 62) // <, >
 				return
 			if(0 to 31)
 				return
@@ -106,7 +122,7 @@
 				else
 					non_whitespace = TRUE
 					continue
-			if(58 to 64)
+			if(58, 59, 61, 63, 64)
 				if(alphanumeric_only)
 					return
 				else

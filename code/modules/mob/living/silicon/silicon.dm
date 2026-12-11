@@ -17,6 +17,8 @@
 	speech_span = SPAN_ROBOT
 	var/datum/ai_laws/laws = null//Now... THEY ALL CAN ALL HAVE LAWS
 	var/last_lawchange_announce = 0
+	/// Law text shown by each deadchat law change link. Keyed by GUID, so only those sent the link can view it
+	var/list/lawchange_texts
 	var/list/alarms_to_show = list()
 	var/list/alarms_to_clear = list()
 	var/designation = ""
@@ -223,8 +225,9 @@
 	if (href_list["laws"] && !currently_stating_laws) // With how my law selection code works, I changed statelaws from a verb to a proc, and call it through my law selection panel. --NeoFite
 		statelaws()
 
-	if (href_list["printlawtext"]) // this is kinda backwards
-		to_chat(usr, href_list["printlawtext"])
+	var/lawtext = lawchange_texts?[href_list["printlawtext"]]
+	if (lawtext)
+		to_chat(usr, lawtext)
 
 	return
 
