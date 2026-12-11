@@ -1,6 +1,6 @@
 /// Battle hallucination, makes it sound like a melee or gun battle is going on in the background.
 /datum/hallucination/battle
-	abstract_hallucination_parent = /datum/hallucination/battle
+	abstract_type = /datum/hallucination/battle
 	random_hallucination_weight = 3
 
 /// Helper to play a 3D sound to the hallucinator.
@@ -34,7 +34,7 @@
 
 /// Subtype of battle hallucination for gun based battles, where it sounds like someone is being shot.
 /datum/hallucination/battle/gun
-	abstract_hallucination_parent = /datum/hallucination/battle/gun
+	abstract_type = /datum/hallucination/battle/gun
 	/// The lower end to how many shots we'll fire.
 	var/shots_to_fire_lower_range = 3
 	/// The upper end to how many shots we'll fire.
@@ -143,7 +143,7 @@
 
 /// Subtype of battle hallucination for melee fights.
 /datum/hallucination/battle/melee
-	abstract_hallucination_parent = /datum/hallucination/battle/melee
+	abstract_type = /datum/hallucination/battle/melee
 	/// Lower bound for melee hits.
 	var/hits_lower_range = 3
 	/// Upper bound for melee hits.

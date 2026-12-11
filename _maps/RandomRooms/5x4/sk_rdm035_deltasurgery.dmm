@@ -87,9 +87,7 @@
 /area/template_noop)
 "y" = (
 /obj/structure/table/reinforced,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /obj/item/storage/firstaid/regular,
 /obj/item/clothing/gloves/color/latex,
 /obj/item/clothing/suit/apron/surgical,
@@ -117,7 +115,7 @@
 /area/template_noop)
 "O" = (
 /obj/structure/table/reinforced,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/structure/bedsheetbin,
 /obj/item/gun/syringe,
 /obj/effect/decal/cleanable/dirt,

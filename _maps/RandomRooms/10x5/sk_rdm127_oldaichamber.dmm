@@ -4,10 +4,7 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "c" = (
-/obj/machinery/light/small/built{
-	icon_state = "bulb-empty";
-	dir = 1
-	},
+/obj/machinery/light/small/built/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark,
 /area/template_noop)
@@ -23,20 +20,18 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "g" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "h" = (
 /turf/open/floor/plating,
 /area/template_noop)
 "i" = (
-/obj/effect/decal/cleanable/oil,
+/obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/plating,
 /area/template_noop)
 "j" = (
-/obj/effect/decal/cleanable/oil,
+/obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/circuit,
 /area/template_noop)
 "k" = (
@@ -80,7 +75,7 @@
 /area/template_noop)
 "r" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/robot_debris,
+/obj/effect/decal/cleanable/blood/gibs/robot_debris,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "s" = (
@@ -100,7 +95,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/oil,
+/obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/plating,
 /area/template_noop)
 "w" = (
@@ -110,12 +105,12 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "y" = (
-/obj/machinery/light/small/broken,
+/obj/machinery/light/small/broken/directional/south,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "z" = (
-/obj/machinery/light/small/broken,
+/obj/machinery/light/small/broken/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "C" = (

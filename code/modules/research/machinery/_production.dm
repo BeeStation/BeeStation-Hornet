@@ -226,6 +226,8 @@
 	. = ..()
 	if(.)
 		return
+	if((action in list("build", "remove_mat")) && materials.silo && !materials.silo.can_user_access(usr))
+		return TRUE
 
 	. = TRUE
 
@@ -379,7 +381,7 @@
 
 	// Consume materials & reagents
 	materials.mat_container.use_materials(materials_to_consume, amount)
-	materials.silo_log(src, "built", -amount, "[design.name]", materials_to_consume)
+	materials.silo_log(src, "built", -amount, "[design.name]", materials_to_consume, usr)
 	for(var/reagent, reagent_amount in design.reagents_list)
 		reagents.remove_reagent(reagent, reagent_amount * amount)
 
@@ -399,16 +401,18 @@
 
 /obj/machinery/rnd/production/proc/eject_sheets(eject_sheet, eject_amt)
 	var/datum/component/material_container/mat_container = materials.mat_container
+	if (materials.silo && !materials.silo.can_user_access(usr))
+		return FALSE
 	if (!mat_container)
 		say("No access to material storage, please contact the quartermaster.")
-		return 0
+		return FALSE
 	if (materials.on_hold())
 		say("Mineral access is on hold, please contact the quartermaster.")
-		return 0
+		return FALSE
 	var/count = mat_container.retrieve_sheets(text2num(eject_amt), eject_sheet, get_release_turf())
 	var/list/matlist = list()
 	matlist[eject_sheet] = MINERAL_MATERIAL_AMOUNT
-	materials.silo_log(src, "ejected", -count, "sheets", matlist)
+	materials.silo_log(src, "ejected", -count, "sheets", matlist, usr)
 	return count
 
 /obj/machinery/rnd/production/reset_busy()

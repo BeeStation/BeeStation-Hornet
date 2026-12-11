@@ -449,7 +449,7 @@
 	var/turf/T = get_turf(owner)
 	new /obj/effect/temp_visual/bleed/explode(T)
 	for(var/d in GLOB.alldirs)
-		new /obj/effect/temp_visual/dir_setting/bloodsplatter(T, d)
+		owner.create_splatter(d)
 	playsound(T, /datum/sound_effect/desecration, 200, TRUE, -1)
 
 /datum/status_effect/neck_slice

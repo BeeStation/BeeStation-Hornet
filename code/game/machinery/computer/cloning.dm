@@ -62,7 +62,7 @@
 	if(!length(connected_pods))
 		return
 	for(var/obj/machinery/clonepod/each_pod as anything in connected_pods)
-		if(each_pod.occupant || each_pod.attempting || each_pod.mess || !each_pod.is_operational)
+		if(each_pod.occupant || each_pod.mess || !each_pod.is_operational)
 			continue
 		if(each_pod.connected != src)
 			stack_trace("Clone pod is not connected to this cloning computer for an unknown reason.")
@@ -72,22 +72,16 @@
 // --------------------------------------
 // Manages a scanner
 /obj/machinery/computer/cloning/proc/find_scanner()
-	var/obj/machinery/dna_scannernew/found_scanner
 	for(var/direction in GLOB.cardinals)
-		found_scanner = locate(/obj/machinery/dna_scannernew, get_step(src, direction))
+		var/obj/machinery/dna_scannernew/found_scanner = locate(/obj/machinery/dna_scannernew, get_step(src, direction))
 		if(found_scanner?.is_operational)
 			return found_scanner
-	return null // no scanner found
 
 /obj/machinery/computer/cloning/proc/connect_scanner(obj/machinery/dna_scannernew/new_scanner)
 	if(connected_scanner)
-		UnregisterSignal(connected_scanner, COMSIG_MACHINE_OPEN)
-		UnregisterSignal(connected_scanner, COMSIG_MACHINE_CLOSE)
-
+		UnregisterSignal(connected_scanner, list(COMSIG_MACHINE_OPEN, COMSIG_MACHINE_CLOSE))
 	if(new_scanner)
-		RegisterSignal(new_scanner, COMSIG_MACHINE_OPEN, PROC_REF(scanner_ui_update))
-		RegisterSignal(new_scanner, COMSIG_MACHINE_CLOSE, PROC_REF(scanner_ui_update))
-
+		RegisterSignals(new_scanner, list(COMSIG_MACHINE_OPEN, COMSIG_MACHINE_CLOSE), PROC_REF(scanner_ui_update))
 	connected_scanner = new_scanner
 
 /obj/machinery/computer/cloning/proc/scanner_ui_update()
@@ -102,33 +96,33 @@
 
 // --------------------------------------
 // Other standard procs
-/obj/machinery/computer/cloning/attackby(obj/item/used_item, mob/user, list/modifiers)
-	if(istype(used_item, /obj/item/disk/data)) //INSERT SOME DISKETTES
-		if (!diskette)
-			if (!user.transferItemToLoc(used_item,src))
-				return
-			diskette = used_item
-			to_chat(user, span_notice("You insert [used_item]."))
-			playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, 0)
-	else
-		return ..()
+/obj/machinery/computer/cloning/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(!istype(tool, /obj/item/disk/data))
+		return NONE
+	if(diskette || !user.transferItemToLoc(tool, src))
+		return ITEM_INTERACT_BLOCKING
+
+	diskette = tool
+	to_chat(user, span_notice("You insert [tool]."))
+	playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, FALSE)
+	return ITEM_INTERACT_SUCCESS
 
 REGISTER_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 
 DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 	if(istype(buffer, /obj/machinery/clonepod))
 		if(get_area(buffer) != get_area(src))
-			to_chat(user, "<font color = #666633>-% Cannot link machines across power zones. Buffer cleared %-</font color>")
+			to_chat(user, "<font color = #666633>-% Cannot link machines across power zones. %-</font color>")
 			FLUSH_BUFFER(buffer_parent)
 			return NONE
-		to_chat(user, "<font color = #666633>-% Successfully linked [buffer] with [src] %-</font color>")
+		to_chat(user, "<font color = #666633>-% Successfully linked [buffer] with [src]. %-</font color>")
 		var/obj/machinery/clonepod/pod = buffer
 		if(pod.connected)
 			pod.connected.detach_clonepod(pod)
 		attach_clonepod(pod)
 	else
 		if (TRY_STORE_IN_BUFFER(buffer_parent, src))
-			to_chat(user, "<font color = #666633>-% Successfully stored [REF(src)] [name] in buffer %-</font color>")
+			to_chat(user, "<font color = #666633>-% Successfully stored [REF(src)] [name] in buffer. %-</font color>")
 	return COMPONENT_BUFFER_RECEIVED
 
 /obj/machinery/computer/cloning/click_alt(mob/user)
@@ -163,9 +157,13 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 	qdel(found_record)
 
 /obj/machinery/computer/cloning/proc/save_to_disk(mob/user, target_record)
-	if(!diskette || diskette.read_only)
-		scantemp = !diskette ? "Failed saving to disk: No disk." : "Failed saving to disk: Disk refuses override attempt."
-		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
+	if(!diskette)
+		scantemp = "Failed saving to disk: No disk."
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
+		return
+	if(diskette.read_only)
+		scantemp = "Failed saving to disk: Disk refuses override attempt."
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		return
 
 	var/datum/record/cloning/found_record
@@ -174,7 +172,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 			found_record = each_record
 			break
 	if(!found_record)
-		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		scantemp = "Failed saving to disk: Data Corrupted"
 		return
 
@@ -184,26 +182,26 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 
 	diskette.name = "data disk - '[diskette.data.name]'"
 	scantemp = "Saved to disk successfully."
-	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, 0)
+	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, FALSE)
 
 /obj/machinery/computer/cloning/proc/load_from_disk(mob/user)
-	if(!diskette || !diskette.data.name || !diskette.data)
+	if(!diskette?.data?.name)
 		scantemp = "Failed loading: Load error."
-		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		return
 
 	for(var/datum/record/cloning/each_record in records)
 		if(each_record.id == diskette.data.id)
 			scantemp = "Failed loading: Data already exists!"
+			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 			return
 
-	var/datum/record/cloning/new_record = new /datum/record/cloning(RECORD_STRICT_ARGS_NONE)
+	var/datum/record/cloning/new_record = new(RECORD_STRICT_ARGS_NONE)
 	diskette.data.copy_to(new_record)
 
 	records += new_record
 	scantemp = "Loaded into internal storage successfully."
-	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, 0)
-	return
+	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, FALSE)
 
 /obj/machinery/computer/cloning/proc/eject_disk(mob/user)
 	if(!diskette)
@@ -252,7 +250,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 
 /obj/machinery/computer/cloning/proc/scan_occupant(atom/atom_occupant, mob/user, body_only)
 	// Clone target variables
-	var/mob/living/carbon/human/human_mob = ishuman(atom_occupant) ? atom_occupant : null
+	var/mob/living/carbon/human/human_mob = astype(atom_occupant, /mob/living/carbon/human)
 	var/mob/living/brain/brainmob = get_brainmob(atom_occupant)
 	var/obj/item/organ/brain/brain_to_clone // Used when this code failed to find human_mob / brainmob (which means "atom_occupant" is an object and mindless)
 	/* Note:
@@ -375,37 +373,38 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 	playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50)
 	ui_update()
 
-/obj/machinery/computer/cloning/proc/can_scan(datum/dna/dna, mob/living/mob_occupant, datum/bank_account/account, body_only)
+/obj/machinery/computer/cloning/proc/can_scan(datum/dna/dna, mob/living/scanner_occupant, datum/bank_account/account, body_only)
 	if(!istype(dna))
 		scantemp = "Unable to locate valid genetic data."
-		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		return FALSE
-	if(isliving(mob_occupant))
-		if(HAS_TRAIT(mob_occupant, TRAIT_NO_DNA_COPY))
-			scantemp = "The DNA of this lifeform could not be read due to an unknown error!"
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
+	if(!isliving(scanner_occupant))
+		return TRUE
+	if(HAS_TRAIT(scanner_occupant, TRAIT_NO_DNA_COPY))
+		scantemp = "The DNA of this lifeform could not be read due to an unknown error!"
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
+		return FALSE
+	if(HAS_TRAIT(scanner_occupant, TRAIT_HUSK) && connected_scanner.scan_level < 2)
+		scantemp = "Subject's body is too damaged to scan properly."
+		playsound(src, 'sound/machines/terminal/terminal_alert.ogg', 50, FALSE)
+		return FALSE
+	if(HAS_TRAIT(scanner_occupant, TRAIT_BADDNA))
+		scantemp = "Subject's DNA is damaged beyond any hope of recovery."
+		playsound(src, 'sound/machines/terminal/terminal_alert.ogg', 50, FALSE)
+		return FALSE
+	if(!experimental && !body_only)
+		if(scanner_occupant.suiciding)
+			scantemp = "Subject's brain is not responding to scanning stimuli."
+			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 			return FALSE
-		if((HAS_TRAIT(mob_occupant, TRAIT_HUSK)) && (connected_scanner.scan_level < 2))
-			scantemp = "Subject's body is too damaged to scan properly."
-			playsound(src, 'sound/machines/terminal/terminal_alert.ogg', 50, 0)
+		if(isnull(scanner_occupant.mind))
+			scantemp = "Mental interface failure."
+			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 			return FALSE
-		if(HAS_TRAIT(mob_occupant, TRAIT_BADDNA))
-			scantemp = "Subject's DNA is damaged beyond any hope of recovery."
-			playsound(src, 'sound/machines/terminal/terminal_alert.ogg', 50, 0)
+		if(SSeconomy.full_ancap && !account)
+			scantemp = "Subject is either missing an ID card with a bank account on it, or does not have an account to begin with. Please ensure the ID card is on the body before attempting to scan."
+			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 			return FALSE
-		if(!experimental && !body_only)
-			if(mob_occupant.suiciding)
-				scantemp = "Subject's brain is not responding to scanning stimuli."
-				playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-				return FALSE
-			if(isnull(mob_occupant.mind))
-				scantemp = "Mental interface failure."
-				playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-				return FALSE
-			if(SSeconomy.full_ancap && !account)
-				scantemp = "Subject is either missing an ID card with a bank account on it, or does not have an account to begin with. Please ensure the ID card is on the body before attempting to scan."
-				playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
-				return FALSE
 	return TRUE
 
 /obj/machinery/computer/cloning/proc/start_clone(mob/user, target_record)
@@ -435,7 +434,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 		return
 	if(pod.occupant)
 		temp = "Warning: Cloning cycle already in progress."
-		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 		return
 
 	var/cloning_attempt_result = pod.growclone(CLONING_STRICT_ARGS(
@@ -455,54 +454,47 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 		/* 14 */ gender = found_record.gender,
 		/* 15 */ age = found_record.age,
 		/* 16 */ blood_type = found_record.datum_dna.blood_type ))
-	switch(cloning_attempt_result)
-		if(CLONING_SUCCESS)
-			temp = "Notice: [found_record.name] => Cloning cycle in progress..."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, 0)
-			if(!found_record.body_only)
-				records.Remove(found_record)
-		if(CLONING_SUCCESS_EXPERIMENTAL)
-			temp = "Notice: [found_record.name] => Experimental cloning cycle in progress..."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, 0)
-		if(ERROR_NO_SYNTHFLESH)
-			temp = "Error [ERROR_NO_SYNTHFLESH]: Out of synthflesh."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_PANEL_OPENED)
-			temp = "Error [ERROR_PANEL_OPENED]: Panel opened."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_MESS_OR_ATTEMPTING)
-			temp = "Error [ERROR_MESS_OR_ATTEMPTING]: Pod is already occupied."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_MISSING_EXPERIMENTAL_POD)
-			temp = "Error [ERROR_MISSING_EXPERIMENTAL_POD]: Experimental pod is not detected."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_NOT_MIND)
-			temp = "Error [ERROR_NOT_MIND]: [found_record.name]'s lack of their mind."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_PRESAVED_CLONE)
-			temp = "Error [ERROR_PRESAVED_CLONE]: [found_record.name]'s clone record is presaved."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_OUTDATED_CLONE)
-			temp = "Error [ERROR_OUTDATED_CLONE]: [found_record.name]'s clone record is outdated."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_ALREADY_ALIVE)
-			temp = "Error [ERROR_ALREADY_ALIVE]: [found_record.name] already alive."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_COMMITED_SUICIDE)
-			temp = "Error [ERROR_COMMITED_SUICIDE]: [found_record.name] commited a suicide."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_SOUL_DEPARTED)
-			temp = "Error [ERROR_SOUL_DEPARTED]: [found_record.name]'s soul had departed."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_SUICIDED_BODY)
-			temp = "Error [ERROR_SUICIDED_BODY]: Failed to capture [found_record.name]'s mind from a suicided body."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		if(ERROR_UNCLONABLE)
-			temp = "Error [ERROR_UNCLONABLE]: [found_record.name] is not clonable."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
-		else
-			temp = "Error unknown => Initialisation failure."
-			playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, 0)
+
+	if(cloning_attempt_result == CLONING_SUCCESS)
+		temp = "Notice: [found_record.name] => Cloning cycle in progress..."
+		playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, FALSE)
+		if(!found_record.body_only)
+			records.Remove(found_record)
+	else if(cloning_attempt_result == CLONING_SUCCESS_EXPERIMENTAL)
+		temp = "Notice: [found_record.name] => Experimental cloning cycle in progress..."
+		playsound(src, 'sound/machines/terminal/terminal_prompt_confirm.ogg', 50, FALSE)
+	else
+		switch(cloning_attempt_result)
+			if(ERROR_NO_SYNTHFLESH)
+				temp = "Error [ERROR_NO_SYNTHFLESH]: Out of synthflesh."
+			if(ERROR_PANEL_OPENED)
+				temp = "Error [ERROR_PANEL_OPENED]: Panel opened."
+			if(ERROR_MESS_OR_ATTEMPTING)
+				temp = "Error [ERROR_MESS_OR_ATTEMPTING]: Pod is already occupied."
+			if(ERROR_MISSING_EXPERIMENTAL_POD)
+				temp = "Error [ERROR_MISSING_EXPERIMENTAL_POD]: Experimental pod is not detected."
+			if(ERROR_NOT_OPERATIONAL)
+				temp = "Error [ERROR_NOT_OPERATIONAL]: Cloning pod is not operational"
+			if(ERROR_NOT_MIND)
+				temp = "Error [ERROR_NOT_MIND]: [found_record.name]'s lack of their mind."
+			if(ERROR_PRESAVED_CLONE)
+				temp = "Error [ERROR_PRESAVED_CLONE]: [found_record.name]'s clone record is presaved."
+			if(ERROR_OUTDATED_CLONE)
+				temp = "Error [ERROR_OUTDATED_CLONE]: [found_record.name]'s clone record is outdated."
+			if(ERROR_ALREADY_ALIVE)
+				temp = "Error [ERROR_ALREADY_ALIVE]: [found_record.name] already alive."
+			if(ERROR_COMMITED_SUICIDE)
+				temp = "Error [ERROR_COMMITED_SUICIDE]: [found_record.name] commited a suicide."
+			if(ERROR_SOUL_DEPARTED)
+				temp = "Error [ERROR_SOUL_DEPARTED]: [found_record.name]'s soul had departed."
+			if(ERROR_SUICIDED_BODY)
+				temp = "Error [ERROR_SUICIDED_BODY]: Failed to capture [found_record.name]'s mind from a suicided body."
+			if(ERROR_UNCLONABLE)
+				temp = "Error [ERROR_UNCLONABLE]: [found_record.name] is not clonable."
+			else
+				temp = "Error unknown => Initialisation failure."
+
+		playsound(src, 'sound/machines/terminal/terminal_prompt_deny.ogg', 50, FALSE)
 
 // --------------------------------------
 // TGUI parts
@@ -560,8 +552,9 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/cloning)
 	data["diskette"] = diskette
 	return data
 
-/obj/machinery/computer/cloning/ui_act(action, params)
-	if(..())
+/obj/machinery/computer/cloning/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
 		return
 
 	// Return TRUE on almost every operation, since operations write to temp and scantemp to display failure messages

@@ -2,6 +2,15 @@
 "aa" = (
 /turf/template_noop,
 /area/template_noop)
+"ad" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/indestructible/sound{
+	icon_state = "bananium";
+	name = "bananium floor";
+	sound = 'sound/effects/footstep/clownstep1.ogg';
+	wet = 16
+	},
+/area/ruin/powered/clownplanet)
 "am" = (
 /obj/structure/disposalpipe/segment{
 	dir = 6
@@ -174,9 +183,8 @@
 /obj/structure/disposalpipe/segment{
 	invisibility = 101
 	},
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /turf/open/indestructible{
 	icon_state = "white"
@@ -232,14 +240,6 @@
 	icon_state = "white"
 	},
 /area/ruin/powered/clownplanet)
-"bB" = (
-/turf/open/indestructible/sound{
-	icon_state = "bananium";
-	name = "bananium floor";
-	sound = 'sound/effects/footstep/clownstep1.ogg';
-	wet = 16
-	},
-/area/ruin/powered/clownplanet)
 "bD" = (
 /obj/structure/mecha_wreckage/honker,
 /obj/structure/disposalpipe/segment{
@@ -247,31 +247,6 @@
 	invisibility = 101
 	},
 /turf/open/floor/plating,
-/area/ruin/powered/clownplanet)
-"bE" = (
-/obj/effect/decal/cleanable/oil,
-/obj/structure/disposalpipe/segment{
-	dir = 10
-	},
-/turf/open/floor/plating,
-/area/ruin/powered/clownplanet)
-"bF" = (
-/obj/effect/decal/cleanable/cobweb/cobweb2,
-/turf/open/indestructible/sound{
-	icon_state = "bananium";
-	name = "bananium floor";
-	sound = 'sound/effects/footstep/clownstep1.ogg';
-	wet = 16
-	},
-/area/ruin/powered/clownplanet)
-"bH" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/indestructible/sound{
-	icon_state = "bananium";
-	name = "bananium floor";
-	sound = 'sound/effects/footstep/clownstep1.ogg';
-	wet = 16
-	},
 /area/ruin/powered/clownplanet)
 "bL" = (
 /obj/item/reagent_containers/cup/glass/trophy/gold_cup,
@@ -288,15 +263,6 @@
 	},
 /turf/open/floor/carpet,
 /area/ruin/powered/clownplanet)
-"bO" = (
-/obj/effect/decal/cleanable/cobweb,
-/turf/open/indestructible/sound{
-	icon_state = "bananium";
-	name = "bananium floor";
-	sound = 'sound/effects/footstep/clownstep1.ogg';
-	wet = 16
-	},
-/area/ruin/powered/clownplanet)
 "bP" = (
 /obj/structure/statue/bananium/clown,
 /turf/open/floor/carpet,
@@ -311,9 +277,7 @@
 /obj/item/coin/bananium,
 /obj/item/coin/bananium,
 /obj/item/coin/bananium,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/carpet,
 /area/ruin/powered/clownplanet)
 "bT" = (
@@ -331,44 +295,6 @@
 /obj/item/gun/magic/staff/honk,
 /obj/item/clothing/shoes/clown_shoes/banana_shoes,
 /turf/open/floor/carpet,
-/area/ruin/powered/clownplanet)
-"bW" = (
-/obj/item/bikehorn,
-/turf/open/indestructible/sound{
-	icon_state = "bananium";
-	name = "bananium floor";
-	sound = 'sound/effects/footstep/clownstep1.ogg';
-	wet = 16
-	},
-/area/ruin/powered/clownplanet)
-"bY" = (
-/obj/effect/mob_spawn/human/corpse/damaged,
-/obj/effect/decal/cleanable/blood/old,
-/turf/open/indestructible/sound{
-	icon_state = "bananium";
-	name = "bananium floor";
-	sound = 'sound/effects/footstep/clownstep1.ogg';
-	wet = 16
-	},
-/area/ruin/powered/clownplanet)
-"bZ" = (
-/obj/machinery/door/airlock/bananium,
-/turf/open/indestructible/sound{
-	icon_state = "bananium";
-	name = "bananium floor";
-	sound = 'sound/effects/footstep/clownstep1.ogg';
-	wet = 16
-	},
-/area/ruin/powered/clownplanet)
-"ca" = (
-/obj/item/bikehorn,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/indestructible/sound{
-	icon_state = "bananium";
-	name = "bananium floor";
-	sound = 'sound/effects/footstep/clownstep1.ogg';
-	wet = 16
-	},
 /area/ruin/powered/clownplanet)
 "cc" = (
 /turf/closed/wall/r_wall,
@@ -393,6 +319,14 @@
 "cu" = (
 /turf/open/floor/plating,
 /area/ruin/powered/clownplanet)
+"df" = (
+/turf/open/indestructible/sound{
+	icon_state = "bananium";
+	name = "bananium floor";
+	sound = 'sound/effects/footstep/clownstep1.ogg';
+	wet = 16
+	},
+/area/ruin/powered/clownplanet)
 "dy" = (
 /obj/structure/disposalpipe/segment{
 	dir = 9
@@ -408,9 +342,8 @@
 	dir = 4;
 	invisibility = 101
 	},
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /turf/open/indestructible{
 	icon_state = "white"
@@ -421,9 +354,7 @@
 	dir = 4;
 	invisibility = 101
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/indestructible{
 	icon_state = "white"
 	},
@@ -432,17 +363,13 @@
 /obj/structure/disposalpipe/segment{
 	dir = 9
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/indestructible{
 	icon_state = "white"
 	},
 /area/ruin/powered/clownplanet)
 "dK" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/carpet,
 /area/ruin/powered/clownplanet)
 "dL" = (
@@ -450,30 +377,8 @@
 /obj/item/coin/bananium,
 /obj/item/coin/bananium,
 /obj/item/coin/bananium,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/carpet,
-/area/ruin/powered/clownplanet)
-"dM" = (
-/obj/machinery/light{
-	dir = 1
-	},
-/turf/open/indestructible/sound{
-	icon_state = "bananium";
-	name = "bananium floor";
-	sound = 'sound/effects/footstep/clownstep1.ogg';
-	wet = 16
-	},
-/area/ruin/powered/clownplanet)
-"dO" = (
-/obj/machinery/light,
-/turf/open/indestructible/sound{
-	icon_state = "bananium";
-	name = "bananium floor";
-	sound = 'sound/effects/footstep/clownstep1.ogg';
-	wet = 16
-	},
 /area/ruin/powered/clownplanet)
 "dT" = (
 /obj/structure/disposalpipe/segment{
@@ -519,6 +424,15 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/chasm/lavaland,
 /area/lavaland/surface/outdoors/explored)
+"hv" = (
+/obj/machinery/light/directional/south,
+/turf/open/indestructible/sound{
+	icon_state = "bananium";
+	name = "bananium floor";
+	sound = 'sound/effects/footstep/clownstep1.ogg';
+	wet = 16
+	},
+/area/ruin/powered/clownplanet)
 "hC" = (
 /obj/structure/disposalpipe/segment{
 	dir = 5
@@ -531,7 +445,7 @@
 	},
 /area/ruin/powered/clownplanet)
 "hY" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/powered/clownplanet)
@@ -576,9 +490,7 @@
 	},
 /area/ruin/powered/clownplanet)
 "nM" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/red/fourcorners/contrasted,
 /turf/open/indestructible{
 	icon_state = "darkfull";
@@ -604,9 +516,7 @@
 	},
 /area/ruin/powered/clownplanet)
 "pv" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/powered/clownplanet)
 "pK" = (
@@ -622,9 +532,7 @@
 /obj/structure/disposalpipe/segment{
 	invisibility = 101
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/indestructible{
 	icon_state = "darkfull";
@@ -636,14 +544,19 @@
 	dir = 4;
 	invisibility = 101
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/indestructible{
 	icon_state = "darkfull";
 	wet = 8
 	},
+/area/ruin/powered/clownplanet)
+"rb" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/structure/disposalpipe/segment{
+	dir = 10
+	},
+/turf/open/floor/plating,
 /area/ruin/powered/clownplanet)
 "rR" = (
 /obj/structure/disposalpipe/segment{
@@ -664,6 +577,16 @@
 /turf/open/indestructible{
 	icon_state = "darkfull";
 	wet = 8
+	},
+/area/ruin/powered/clownplanet)
+"ta" = (
+/obj/effect/mob_spawn/human/corpse/damaged,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/indestructible/sound{
+	icon_state = "bananium";
+	name = "bananium floor";
+	sound = 'sound/effects/footstep/clownstep1.ogg';
+	wet = 16
 	},
 /area/ruin/powered/clownplanet)
 "vK" = (
@@ -694,8 +617,26 @@
 	wet = 8
 	},
 /area/ruin/powered/clownplanet)
+"xi" = (
+/obj/item/bikehorn,
+/turf/open/indestructible/sound{
+	icon_state = "bananium";
+	name = "bananium floor";
+	sound = 'sound/effects/footstep/clownstep1.ogg';
+	wet = 16
+	},
+/area/ruin/powered/clownplanet)
 "ye" = (
 /turf/open/lava/smooth,
+/area/ruin/powered/clownplanet)
+"yg" = (
+/obj/machinery/light/directional/north,
+/turf/open/indestructible/sound{
+	icon_state = "bananium";
+	name = "bananium floor";
+	sound = 'sound/effects/footstep/clownstep1.ogg';
+	wet = 16
+	},
 /area/ruin/powered/clownplanet)
 "zc" = (
 /obj/structure/disposalpipe/segment{
@@ -750,6 +691,15 @@
 	initial_gas_mix = "o2=14;n2=5;co2=13;TEMP=300"
 	},
 /area/lavaland/surface/outdoors/explored)
+"Ds" = (
+/obj/effect/decal/cleanable/cobweb,
+/turf/open/indestructible/sound{
+	icon_state = "bananium";
+	name = "bananium floor";
+	sound = 'sound/effects/footstep/clownstep1.ogg';
+	wet = 16
+	},
+/area/ruin/powered/clownplanet)
 "ER" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4;
@@ -788,9 +738,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 10
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/indestructible{
 	icon_state = "darkfull";
@@ -843,20 +791,34 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors/explored)
 "MR" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
+/area/ruin/powered/clownplanet)
+"Or" = (
+/obj/machinery/door/airlock/bananium,
+/turf/open/indestructible/sound{
+	icon_state = "bananium";
+	name = "bananium floor";
+	sound = 'sound/effects/footstep/clownstep1.ogg';
+	wet = 16
+	},
+/area/ruin/powered/clownplanet)
+"OY" = (
+/obj/effect/decal/cleanable/cobweb/cobweb2,
+/turf/open/indestructible/sound{
+	icon_state = "bananium";
+	name = "bananium floor";
+	sound = 'sound/effects/footstep/clownstep1.ogg';
+	wet = 16
+	},
 /area/ruin/powered/clownplanet)
 "Qq" = (
 /obj/structure/disposalpipe/segment{
 	dir = 10
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /turf/open/indestructible{
 	icon_state = "darkfull";
@@ -873,6 +835,16 @@
 /turf/open/indestructible{
 	icon_state = "darkfull";
 	wet = 8
+	},
+/area/ruin/powered/clownplanet)
+"Sn" = (
+/obj/item/bikehorn,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/indestructible/sound{
+	icon_state = "bananium";
+	name = "bananium floor";
+	sound = 'sound/effects/footstep/clownstep1.ogg';
+	wet = 16
 	},
 /area/ruin/powered/clownplanet)
 "Tk" = (
@@ -932,14 +904,12 @@
 	},
 /area/ruin/powered/clownplanet)
 "Yf" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/powered/clownplanet)
 "YI" = (
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/floor/noslip{
 	initial_gas_mix = "o2=14;n2=5;co2=13;TEMP=300"
@@ -1113,8 +1083,8 @@ cc
 cc
 cc
 cc
-bO
-bB
+Ds
+df
 aU
 ye
 ye
@@ -1143,14 +1113,14 @@ Ll
 aL
 ye
 cc
-bB
-bH
-bB
+df
+ad
+df
 cc
-bB
-bH
-bY
-bB
+df
+ad
+ta
+df
 aU
 ye
 aU
@@ -1178,14 +1148,14 @@ aL
 cc
 vK
 ml
-bB
-bH
-bH
-bB
-bH
-bB
-bB
-bB
+df
+ad
+ad
+df
+ad
+df
+df
+df
 cc
 ye
 cu
@@ -1213,14 +1183,14 @@ bp
 cc
 nM
 ml
-bB
+df
 cc
 cc
-bH
+ad
 cc
-bB
-bB
-bB
+df
+df
+df
 aU
 ye
 ye
@@ -1248,14 +1218,14 @@ bp
 cc
 cc
 ml
-bB
-bB
-bH
-bB
-bB
-ca
-bH
-dO
+df
+df
+ad
+df
+df
+Sn
+ad
+hv
 cc
 ye
 ye
@@ -1282,14 +1252,14 @@ br
 ml
 ml
 ml
-bB
+df
 cc
-bB
-bB
-bH
-bH
-bB
-bB
+df
+df
+ad
+ad
+df
+df
 ye
 aU
 ye
@@ -1316,14 +1286,14 @@ bp
 cc
 ml
 ml
-bB
-bB
+df
+df
 cc
-bB
-bB
-bB
-bB
-bH
+df
+df
+df
+df
+ad
 ye
 aU
 ye
@@ -1349,15 +1319,15 @@ br
 cc
 cc
 ml
-bB
-bB
+df
+df
 cc
 cc
-bB
-bB
+df
+df
 cc
-bB
-bH
+df
+ad
 ye
 cu
 aU
@@ -1388,11 +1358,11 @@ cc
 bP
 bS
 cc
-dM
-bB
-bH
-ca
-bB
+yg
+df
+ad
+Sn
+df
 ye
 aU
 ye
@@ -1423,10 +1393,10 @@ bM
 bM
 bM
 cc
-bB
-bH
-bH
-bB
+df
+ad
+ad
+df
 ye
 aU
 ye
@@ -1458,9 +1428,9 @@ bT
 bM
 cc
 cc
-bH
-bB
-bB
+ad
+df
+df
 ye
 aU
 ye
@@ -1490,10 +1460,10 @@ bN
 bM
 bU
 bM
-bZ
-bB
-bH
-bB
+Or
+df
+ad
+df
 cc
 ye
 aU
@@ -1525,10 +1495,10 @@ bQ
 bV
 bM
 cc
-bB
-bB
-bB
-bB
+df
+df
+df
+df
 ye
 aU
 ye
@@ -1559,10 +1529,10 @@ bM
 bM
 bM
 cc
-bB
-bB
-bB
-bB
+df
+df
+df
+df
 ye
 aU
 ye
@@ -1587,16 +1557,16 @@ cr
 cc
 bD
 cc
-bB
+df
 cc
 bP
 dL
 cc
-dM
-bB
-bH
-bH
-bB
+yg
+df
+ad
+ad
+df
 ye
 aU
 ye
@@ -1619,17 +1589,17 @@ bh
 bk
 bn
 cc
-bE
+rb
 aJ
-bB
-bB
+df
+df
 cc
 cc
-bY
-bB
-bB
-bH
-bB
+ta
+df
+df
+ad
+df
 ye
 aU
 cu
@@ -1656,14 +1626,14 @@ bp
 cc
 cr
 ml
-bB
-bB
+df
+df
 cc
-bB
-bH
-bB
-bB
-bB
+df
+ad
+df
+df
+df
 ye
 aU
 ye
@@ -1690,14 +1660,14 @@ bz
 ch
 Jf
 cc
-bB
-bB
-bH
-bH
-bH
-bB
-bW
-dO
+df
+df
+ad
+ad
+ad
+df
+xi
+hv
 cc
 aU
 ye
@@ -1724,12 +1694,12 @@ bp
 cc
 ml
 ml
-bB
-bB
-bH
-bH
-bB
-bB
+df
+df
+ad
+ad
+df
+df
 cc
 cc
 ye
@@ -1757,14 +1727,14 @@ bp
 cc
 nM
 ml
-bB
-bB
-bB
-bB
-bB
+df
+df
+df
+df
+df
 cc
-bB
-bB
+df
+df
 ye
 cu
 ye
@@ -1790,14 +1760,14 @@ cc
 cc
 ml
 ml
-bB
-bB
-bB
-bH
-bW
-bB
-bB
-bB
+df
+df
+df
+ad
+xi
+df
+df
+df
 cc
 ye
 aU
@@ -1823,15 +1793,15 @@ aS
 cc
 ye
 cc
-bF
-bB
-bB
+OY
+df
+df
 cc
-bB
-bB
+df
+df
 cc
-bB
-bB
+df
+df
 ye
 cu
 ye
@@ -1861,9 +1831,9 @@ cc
 cc
 cc
 cc
-bB
-bB
-bB
+df
+df
+df
 ye
 ye
 ye

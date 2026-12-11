@@ -16,9 +16,7 @@
 /turf/closed/wall,
 /area/ruin)
 "j" = (
-/obj/structure/sign/warning/radiation{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/radiation/directional/north,
 /turf/open/floor/iron,
 /area/ruin)
 "l" = (
@@ -30,9 +28,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "q" = (
-/obj/structure/sign/warning/radiation{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/radiation/directional/south,
 /turf/open/floor/iron,
 /area/ruin)
 "t" = (
