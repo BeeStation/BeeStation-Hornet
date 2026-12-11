@@ -160,6 +160,9 @@
 	button_icon = 'icons/obj/medical/organs/organs.dmi'
 	button_icon_state = "tonguebone"
 	var/static/list/tongue_list
+	 //these have special behaviours the chameleon mask does not copy
+	var/static/list/tongue_blacklist = list(/obj/item/organ/tongue/snail,
+											/obj/item/organ/tongue/abductor)
 
 /datum/action/item_action/chameleon/tongue_change/New(master)
 	. = ..()
@@ -168,7 +171,7 @@
 
 	tongue_list = list()
 	for(var/obj/item/organ/tongue/potential_tongue as anything in typesof(/obj/item/organ/tongue))
-		if((potential_tongue::item_flags & ABSTRACT) || !potential_tongue::icon_state)
+		if((potential_tongue::item_flags & ABSTRACT) || !potential_tongue::icon_state || (potential_tongue in tongue_blacklist))
 			continue
 		var/tongue_name = "[potential_tongue::name] ([replacetext(potential_tongue::icon_state, "_", " ")])"
 		tongue_list[tongue_name] = potential_tongue
