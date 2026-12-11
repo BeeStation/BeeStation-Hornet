@@ -13,6 +13,7 @@
 	canSmoothWith = null
 
 	var/obj/item/disk/nanite_program/disk
+	var/datum/nanite_program/program
 	var/list/datum/nanite_cloud_backup/cloud_backups = list()
 	var/current_view = 0 //0 is the main menu, any other number is the page of the backup with that ID
 	var/datum/techweb/linked_techweb
@@ -87,10 +88,9 @@
 /obj/machinery/computer/nanite_cloud_controller/ui_data()
 	var/list/data = list()
 
-	if(disk)
-		data["has_disk"] = TRUE
-		data["has_backup"] = length(disk.backup)
-		var/datum/nanite_program/P = disk.program
+	data["has_disk"] = !!disk
+	data["has_backup"] = disk && length(disk.backup)
+	var/datum/nanite_program/P = program
 		if(P)
 			data["has_program"] = TRUE
 
@@ -126,7 +126,6 @@
 		else
 			data["has_program"] = FALSE
 	else
-		data["has_disk"] = FALSE
 		data["has_program"] = FALSE
 
 	data["current_view"] = current_view
@@ -222,56 +221,54 @@
 			update_static_data(usr, bypass_cooldown = FALSE)
 			. = TRUE
 		if("download")
-			if(!disk || !linked_techweb)
+			if(!linked_techweb)
 				return
 			var/design_path = text2path(params["program_path"])
 			if(!ispath(design_path, /datum/design/nanites) || !linked_techweb.researched_designs[design_path])
 				return
 			var/datum/design/nanites/downloaded = SSresearch.techweb_designs[design_path]
-			QDEL_NULL(disk.program)
-			disk.program = new downloaded.program_type
-			disk.name = "[initial(disk.name)] \[[disk.program.name]\]"
+			QDEL_NULL(program)
+			program = new downloaded.program_type
 			playsound(src, 'sound/machines/terminal/terminal_prompt.ogg', 25, FALSE)
 			. = TRUE
 		if("clear")
-			if(!disk?.program)
+			if(!program)
 				return
-			QDEL_NULL(disk.program)
-			disk.name = initial(disk.name)
+			QDEL_NULL(program)
 			. = TRUE
 		if("toggle_active")
-			if(disk?.program)
-				disk.program.activated = !disk.program.activated
+			if(program)
+				program.activated = !program.activated
 				. = TRUE
 		if("set_code")
-			if(disk?.program)
+			if(program)
 				var/new_code = clamp(round(text2num(params["code"]), 1), 0, 9999)
 				switch(params["target_code"])
 					if("activation")
-						disk.program.activation_code = new_code
+						program.activation_code = new_code
 					if("deactivation")
-						disk.program.deactivation_code = new_code
+						program.deactivation_code = new_code
 					if("kill")
-						disk.program.kill_code = new_code
+						program.kill_code = new_code
 					if("trigger")
-						disk.program.trigger_code = new_code
+						program.trigger_code = new_code
 				. = TRUE
 		if("set_extra_setting")
-			if(disk?.program)
-				disk.program.set_extra_setting(params["target_setting"], params["value"])
+			if(program)
+				program.set_extra_setting(params["target_setting"], params["value"])
 				. = TRUE
 		if("set_delay")
-			if(disk?.program)
+			if(program)
 				var/delay = clamp(round(text2num(params["delay"]), 1), 0, 3600) * 10
 				switch(params["target_delay"])
 					if("restart")
-						disk.program.timer_restart = delay
+						program.timer_restart = delay
 					if("shutdown")
-						disk.program.timer_shutdown = delay
+						program.timer_shutdown = delay
 					if("trigger")
-						disk.program.timer_trigger = delay
+						program.timer_trigger = delay
 					if("trigger_delay")
-						disk.program.timer_trigger_delay = delay
+						program.timer_trigger_delay = delay
 				. = TRUE
 		if("store_backup")
 			if(!disk || !current_view)
@@ -311,13 +308,13 @@
 				balloon_alert(usr, "deleted backup")
 				. = TRUE
 		if("upload_program")
-			if(disk && disk.program)
+			if(program)
 				var/datum/nanite_cloud_backup/backup = get_backup(current_view)
 				if(backup)
 					playsound(src, 'sound/machines/terminal/terminal_prompt.ogg', 50, FALSE)
 					var/datum/component/nanites/nanites = backup.nanites
-					nanites.add_program(null, disk.program.copy())
-					usr.investigate_log(" uploaded program [disk.program.name] to cloud #[current_view]", INVESTIGATE_NANITES)
+					nanites.add_program(null, program.copy())
+					usr.investigate_log(" uploaded program [program.name] to cloud #[current_view]", INVESTIGATE_NANITES)
 					balloon_alert(usr, "uploaded program")
 					. = TRUE
 		if("remove_program")
@@ -331,8 +328,8 @@
 				qdel(P)
 				. = TRUE
 		if("add_rule")
-			if(disk && disk.program && istype(disk.program, /datum/nanite_program/sensor))
-				var/datum/nanite_program/sensor/rule_template = disk.program
+			if(program && istype(program, /datum/nanite_program/sensor))
+				var/datum/nanite_program/sensor/rule_template = program
 				if(!rule_template.can_rule)
 					return
 				var/datum/nanite_cloud_backup/backup = get_backup(current_view)

@@ -96,7 +96,6 @@ function ProgramLibrary(props) {
                 <Stack.Item>
                   <Button
                     icon="download"
-                    disabled={!data.has_disk}
                     onClick={() => act('download', { program_path: program.path })}
                   >
                     Download
@@ -113,21 +112,13 @@ function ProgramLibrary(props) {
 
 function NaniteDiskBox(props) {
   const { data, act } = useBackend<Data>();
-  const { has_disk, has_program, disk } = data;
+  const { has_program, disk } = data;
 
   return (
     <Section
-      title={has_program ? `Program Disk: ${disk.name}` : 'Program Disk'}
-      buttons={
-        <>
-          <Button icon="minus-circle" color="bad" tooltip="Clear disk" disabled={!has_program} onClick={() => act('clear')} />
-          <Button icon="eject" tooltip="Eject disk" disabled={!has_disk} onClick={() => act('eject')} />
-        </>
-      }
+      title={has_program ? disk.name : 'Program Slot'}
     >
-      {!has_disk ? (
-        <NoticeBox>No Disk Inserted</NoticeBox>
-      ) : !has_program ? (
+      {!has_program ? (
         <NoticeBox>No Program Installed</NoticeBox>
       ) : (
         <>
@@ -209,7 +200,7 @@ function ProgramEditor(props) {
 
 function CloudStorage(props) {
   const { data, act } = useBackend<Data>();
-  const { current_view, has_program } = data;
+  const { current_view, has_program, has_disk } = data;
 
   const [newBackupId, setNewBackupId] = useState(0);
 
@@ -252,11 +243,11 @@ function CloudStorage(props) {
             disabled={!has_program}
             onClick={() => act('upload_program')}
           >
-            Upload From Disk
+            Upload Program
           </Button>
           <Button
             icon="save"
-            disabled={!has_program}
+            disabled={!has_disk}
             onClick={() => act('store_backup')}
           >
             Save Cloud to Disk
@@ -264,7 +255,7 @@ function CloudStorage(props) {
           <Button
             icon="download"
             color="bad"
-            disabled={!data.has_backup}
+            disabled={!has_disk || !data.has_backup}
             onClick={() => act('load_backup')}
           >
             Load Disk Backup
