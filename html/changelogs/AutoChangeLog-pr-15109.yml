@@ -1,0 +1,5 @@
+author: VmpOS2NHSkhkejA9
+delete-after: true
+changes:
+  - bugfix: fixed mech movement, lights and equipment consuming and producing 1/10th
+      of the intended amount of cell charge.
