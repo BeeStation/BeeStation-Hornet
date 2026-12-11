@@ -108,6 +108,9 @@
 
 	var/atom/movable/screen/ai/modpc/interfaceButton
 
+	var/datum/action/innate/ai/ranged/internal_nanite_remote/nanite_remote
+	var/datum/action/innate/internal_nanite_menu/nanite_remote_menu
+
 CREATION_TEST_IGNORE_SUBTYPES(/mob/living/silicon/ai)
 
 /mob/living/silicon/ai/Initialize(mapload, datum/ai_laws/L, mob/target_ai, latejoining = FALSE)
@@ -163,7 +166,10 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/silicon/ai)
 	spark_system.attach(src)
 
 	add_verb(/mob/living/silicon/ai/proc/show_laws_verb)
-	add_verb(/mob/living/silicon/ai/proc/nanite_remote)
+	nanite_remote = new(src)
+	nanite_remote_menu = new(nanite_remote)
+	nanite_remote.Grant(src)
+	nanite_remote_menu.Grant(src)
 
 	aiMulti = new(src)
 	aicamera = new/obj/item/camera/siliconcam/ai_camera(src)
@@ -228,6 +234,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/silicon/ai)
 	QDEL_NULL(doomsday_device)
 	QDEL_NULL(aiMulti)
 	QDEL_NULL(alert_control)
+	QDEL_NULL(nanite_remote_menu)
+	QDEL_NULL(nanite_remote)
 	malfhack = null
 	current_holopad = null
 	//bot_ref = null
@@ -240,20 +248,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/silicon/ai)
 		ai_voicechanger = null
 	return ..()
 
-/mob/living/silicon/ai/proc/nanite_remote()
-	set name = "Nanite Remote"
-	set category = "AI Commands"
-	if(stat == DEAD || incapacitated)
-		return
-	var/code = input(src, "Nanite signal code", "Nanite Remote", 0) as num|null
-	if(isnull(code))
-		return
-	code = clamp(round(code), 0, 9999)
-	var/mob/target = input(src, "Select a nanite host", "Nanite Remote") as null|mob
-	if(!isliving(target) || stat == DEAD || incapacitated)
-		return
-	to_chat(src, span_notice("You signal the nanites inside [target]."))
-	SEND_SIGNAL(target, COMSIG_NANITE_SIGNAL, code, key_name(src))
 
 /mob/living/silicon/ai/proc/remove_malf_abilities()
 	QDEL_NULL(modules_action)

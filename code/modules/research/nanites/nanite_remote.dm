@@ -181,6 +181,93 @@
 	silicon = TRUE
 	req_access = null
 
+/datum/action/innate/internal_nanite_menu
+	name = "Nanite Remote Settings"
+	desc = "Configure the AI's nanite remote."
+	button_icon = 'icons/obj/device.dmi'
+	button_icon_state = "nanite_remote"
+	var/datum/action/innate/ai/ranged/internal_nanite_remote/remote
+
+/datum/action/innate/internal_nanite_menu/New(datum/action/innate/ai/ranged/internal_nanite_remote/remote_action)
+	. = ..()
+	remote = remote_action
+
+/datum/action/innate/internal_nanite_menu/on_activate(mob/user, atom/target, trigger_flags)
+	remote.ui_interact(owner)
+	return TRUE
+
+/datum/action/innate/ai/ranged/internal_nanite_remote
+	name = "Nanite Remote"
+	desc = "Remotely trigger nanite signals in crew."
+	ranged_mousepointer = 'icons/effects/mouse_pointers/override_machine_target.dmi'
+	toggleable = TRUE
+	var/mode = REMOTE_MODE_OFF
+	var/code = 0
+	var/relay_code = 0
+	var/list/saved_settings = list()
+	var/current_program_name = "Program"
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "NaniteRemote", "Nanite Remote Settings")
+		ui.open()
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/ui_data(mob/user)
+	return list(
+		"code" = code,
+		"relay_code" = relay_code,
+		"mode" = mode,
+		"locked" = FALSE,
+		"saved_settings" = saved_settings,
+		"program_name" = current_program_name,
+		"silicon" = TRUE,
+		"AI" = TRUE,
+	)
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/ui_act(action, list/params)
+	. = ..()
+	if(.)
+		return
+	if(!isAI(usr))
+		return
+	switch(action)
+		if("AItoggle")
+			trigger()
+			. = TRUE
+		if("set_code")
+			code = clamp(round(text2num(params["code"]), 1), 0, 9999)
+			. = TRUE
+		if("set_relay_code")
+			relay_code = clamp(round(text2num(params["code"]), 1), 0, 9999)
+			. = TRUE
+		if("select_mode")
+			if(params["mode"] != REMOTE_MODE_SELF)
+				mode = params["mode"]
+			. = TRUE
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/on_activate(mob/user, atom/target, trigger_flags)
+	switch(mode)
+		if(REMOTE_MODE_TARGET)
+			if(!isliving(target))
+				return FALSE
+			var/mob/living/living_target = target
+			SEND_SIGNAL(living_target, COMSIG_NANITE_SIGNAL, code, key_name(user))
+		if(REMOTE_MODE_AOE)
+			for(var/mob/living/host in view(target, 7))
+				SEND_SIGNAL(host, COMSIG_NANITE_SIGNAL, code, key_name(user))
+		if(REMOTE_MODE_RELAY)
+			for(var/X in SSnanites.nanite_relays)
+				var/datum/nanite_program/relay/relay = X
+				relay.relay_signal(code, relay_code, key_name(user))
+		else
+			return FALSE
+	to_chat(user, span_notice("You signal the nanites remotely."))
+	return TRUE
+
 /obj/item/nanite_remote/comm
 	name = "nanite communication remote"
 	desc = "A device that can send text messages to specific programs."

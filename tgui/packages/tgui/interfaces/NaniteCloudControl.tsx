@@ -36,19 +36,13 @@ export function NaniteCloudControl(props) {
       <Window.Content>
         <Stack fill>
           <Stack.Item basis="33%" mr={1}>
-            <Section title="Programs" fill scrollable>
-              <ProgramLibrary />
-            </Section>
+            <ProgramLibrary />
           </Stack.Item>
           <Stack.Item basis="33%" mr={1}>
-            <Section title="Program Disk" fill scrollable>
-              <NaniteDiskBox />
-            </Section>
+            <NaniteDiskBox />
           </Stack.Item>
           <Stack.Item basis="34%">
-            <Section title="Cloud Storage" fill scrollable>
-              <CloudStorage />
-            </Section>
+            <CloudStorage />
           </Stack.Item>
         </Stack>
       </Window.Content>
@@ -64,8 +58,23 @@ function ProgramLibrary(props) {
   const activeCategory = selectedCategory || categories[0]?.[0];
   const programs = (data.program_categories || {})[activeCategory] || [];
   return (
-    <Stack fill>
-      <Stack.Item mr={1}>
+    <Section
+      title="Programs"
+      fill
+      scrollable
+      buttons={
+        <>
+          <Button
+            icon={detailed ? 'list' : 'info'}
+            onClick={() => setDetailed(!detailed)}
+          >
+            {detailed ? 'Compact' : 'Detailed'}
+          </Button>
+        </>
+      }
+    >
+      <Stack fill>
+        <Stack.Item width="110px" mr={1}>
         <Tabs vertical>
           {categories.map(([category]) => (
             <Tabs.Tab
@@ -77,36 +86,50 @@ function ProgramLibrary(props) {
             </Tabs.Tab>
           ))}
         </Tabs>
-      </Stack.Item>
-      <Stack.Item grow basis={0}>
-        <Stack vertical>
-          <Stack.Item>
-            <Button icon={detailed ? 'list' : 'info'} onClick={() => setDetailed(!detailed)}>
-              {detailed ? 'Compact' : 'Detailed'}
-            </Button>
-            <Button icon="sync" onClick={() => act('refresh')}>Sync Research</Button>
-          </Stack.Item>
-          {programs.map((program) => (
-            <Stack.Item key={program.path}>
-              <Stack>
-                <Stack.Item grow>
-                  <Box bold>{program.name}</Box>
-                  {detailed && <Box>{program.desc}</Box>}
-                </Stack.Item>
-                <Stack.Item>
+        </Stack.Item>
+        <Stack.Item grow basis={0}>
+          {detailed ? (
+            programs.map((program) => (
+              <Section
+                key={program.path}
+                title={program.name}
+                level={2}
+                buttons={
                   <Button
                     icon="download"
                     onClick={() => act('download', { program_path: program.path })}
                   >
                     Download
                   </Button>
+                }
+              >
+                {program.desc}
+              </Section>
+            ))
+          ) : (
+            <Stack vertical>
+              {programs.map((program) => (
+                <Stack.Item key={program.path}>
+                  <Stack align="center">
+                    <Stack.Item grow basis={0}>
+                      {program.name}
+                    </Stack.Item>
+                    <Stack.Item>
+                    <Button
+                      icon="download"
+                      content="Download"
+                      width="90px"
+                      onClick={() => act('download', { program_path: program.path })}
+                    />
+                    </Stack.Item>
+                  </Stack>
                 </Stack.Item>
-              </Stack>
-            </Stack.Item>
-          ))}
-        </Stack>
-      </Stack.Item>
-    </Stack>
+              ))}
+            </Stack>
+          )}
+        </Stack.Item>
+      </Stack>
+    </Section>
   );
 }
 
@@ -116,13 +139,17 @@ function NaniteDiskBox(props) {
 
   return (
     <Section
-      title={has_program ? disk.name : 'Program Slot'}
+      title={has_program ? disk.name : 'Program'}
+      fill
+      scrollable
     >
       {!has_program ? (
         <NoticeBox>No Program Installed</NoticeBox>
       ) : (
         <>
-          <ProgramInfoBox program={disk} />
+          <Section title="Info" level={2}>
+            <ProgramInfoBox program={disk} />
+          </Section>
           <ProgramEditor program={disk} />
         </>
       )}
@@ -161,7 +188,7 @@ function ProgramEditor(props) {
   );
   return (
     <Section
-      title="Program Settings"
+      title="Settings"
       buttons={
         <Button
           selected={program.activated}
@@ -200,7 +227,7 @@ function ProgramEditor(props) {
 
 function CloudStorage(props) {
   const { data, act } = useBackend<Data>();
-  const { current_view, has_program, has_disk } = data;
+  const { current_view, has_program } = data;
 
   const [newBackupId, setNewBackupId] = useState(0);
 
@@ -241,24 +268,10 @@ function CloudStorage(props) {
             icon="upload"
             color="good"
             disabled={!has_program}
+            tooltip="Upload active program to cloud"
             onClick={() => act('upload_program')}
           >
-            Upload Program
-          </Button>
-          <Button
-            icon="save"
-            disabled={!has_disk}
-            onClick={() => act('store_backup')}
-          >
-            Save Cloud to Disk
-          </Button>
-          <Button
-            icon="download"
-            color="bad"
-            disabled={!has_disk || !data.has_backup}
-            onClick={() => act('load_backup')}
-          >
-            Load Disk Backup
+            Upload
           </Button>
           <Button
             icon="arrow-left"
@@ -286,17 +299,28 @@ function NaniteCloudBackupList(props) {
     <Stack vertical>
       {cloud_backups.map((backupNumber) => (
         <Stack.Item key={backupNumber}>
-          <Button
-            fluid
-            textAlign="center"
-            onClick={() =>
-              act('set_view', {
-                view: backupNumber,
-              })
-            }
-          >
-            {`Backup #${backupNumber}`}
-          </Button>
+          <Stack>
+            <Stack.Item grow>
+              <Button fluid onClick={() => act('set_view', { view: backupNumber })}>
+                {`Backup #${backupNumber}`}
+              </Button>
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="save"
+                tooltip="Save this cloud backup to disk"
+                disabled={!data.has_disk}
+                onClick={() => act('store_backup', { backup_id: backupNumber })}
+              />
+              <Button
+                icon="download"
+                color="bad"
+                tooltip="Load the disk backup into this cloud"
+                disabled={!data.has_disk || !data.has_backup}
+                onClick={() => act('load_backup', { backup_id: backupNumber })}
+              />
+            </Stack.Item>
+          </Stack>
         </Stack.Item>
       ))}
     </Stack>
@@ -461,15 +485,6 @@ function ProgramInfoBox(props) {
     can_trigger,
     trigger_cost,
     trigger_cooldown,
-    activation_code,
-    deactivation_code,
-    kill_code,
-    trigger_code,
-    timer_restart,
-    timer_shutdown,
-    timer_trigger,
-    timer_trigger_delay,
-    extra_settings = [],
   } = program;
 
   return (
@@ -490,36 +505,6 @@ function ProgramInfoBox(props) {
             />
           </Stack.Item>
         </Stack>
-      </Stack.Item>
-
-      <br />
-
-      <Stack.Item>
-        <Stack>
-          <Stack.Item grow>
-            <ProgramCodes
-              activation_code={activation_code}
-              deactivation_code={deactivation_code}
-              kill_code={kill_code}
-              trigger_code={trigger_code}
-              can_trigger={can_trigger}
-            />
-          </Stack.Item>
-
-          <Stack.Item grow>
-            <ProgramDelays
-              timer_restart={timer_restart}
-              timer_shutdown={timer_shutdown}
-              timer_trigger={timer_trigger}
-              timer_trigger_delay={timer_trigger_delay}
-              can_trigger={can_trigger}
-            />
-          </Stack.Item>
-        </Stack>
-      </Stack.Item>
-
-      <Stack.Item>
-        <ProgramExtraInfo extra_settings={extra_settings} />
       </Stack.Item>
     </Stack>
   );

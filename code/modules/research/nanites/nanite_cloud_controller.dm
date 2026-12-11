@@ -91,40 +91,38 @@
 	data["has_disk"] = !!disk
 	data["has_backup"] = disk && length(disk.backup)
 	var/datum/nanite_program/P = program
-		if(P)
-			data["has_program"] = TRUE
+	if(P)
+		data["has_program"] = TRUE
 
-			var/list/disk_data = list()
+		var/list/disk_data = list()
 
-			disk_data["name"] = P.name
-			disk_data["desc"] = P.desc
-			disk_data["use_rate"] = P.use_rate
-			disk_data["can_trigger"] = P.can_trigger
-			disk_data["trigger_cost"] = P.trigger_cost
-			disk_data["trigger_cooldown"] = P.trigger_cooldown / 10
+		disk_data["name"] = P.name
+		disk_data["desc"] = P.desc
+		disk_data["use_rate"] = P.use_rate
+		disk_data["can_trigger"] = P.can_trigger
+		disk_data["trigger_cost"] = P.trigger_cost
+		disk_data["trigger_cooldown"] = P.trigger_cooldown / 10
 
-			disk_data["activated"] = P.activated
-			disk_data["activation_code"] = P.activation_code
-			disk_data["deactivation_code"] = P.deactivation_code
-			disk_data["kill_code"] = P.kill_code
-			disk_data["trigger_code"] = P.trigger_code
-			disk_data["timer_restart"] = P.timer_restart / 10
-			disk_data["timer_shutdown"] = P.timer_shutdown / 10
-			disk_data["timer_trigger"] = P.timer_trigger / 10
-			disk_data["timer_trigger_delay"] = P.timer_trigger_delay / 10
+		disk_data["activated"] = P.activated
+		disk_data["activation_code"] = P.activation_code
+		disk_data["deactivation_code"] = P.deactivation_code
+		disk_data["kill_code"] = P.kill_code
+		disk_data["trigger_code"] = P.trigger_code
+		disk_data["timer_restart"] = P.timer_restart / 10
+		disk_data["timer_shutdown"] = P.timer_shutdown / 10
+		disk_data["timer_trigger"] = P.timer_trigger / 10
+		disk_data["timer_trigger_delay"] = P.timer_trigger_delay / 10
 
-			var/list/extra_settings = P.get_extra_settings_frontend()
-			disk_data["extra_settings"] = extra_settings
-			if(LAZYLEN(extra_settings))
-				disk_data["has_extra_settings"] = TRUE
-			if(istype(P, /datum/nanite_program/sensor))
-				var/datum/nanite_program/sensor/sensor = P
-				if(sensor.can_rule)
-					disk_data["can_rule"] = TRUE
+		var/list/extra_settings = P.get_extra_settings_frontend()
+		disk_data["extra_settings"] = extra_settings
+		if(LAZYLEN(extra_settings))
+			disk_data["has_extra_settings"] = TRUE
+		if(istype(P, /datum/nanite_program/sensor))
+			var/datum/nanite_program/sensor/sensor = P
+			if(sensor.can_rule)
+				disk_data["can_rule"] = TRUE
 
-			data["disk"] = disk_data
-		else
-			data["has_program"] = FALSE
+		data["disk"] = disk_data
 	else
 		data["has_program"] = FALSE
 
@@ -136,29 +134,29 @@
 			data["cloud_backup"] = TRUE
 			var/list/cloud_programs = list()
 			var/id = 1
-			for(var/datum/nanite_program/P in nanites.programs)
+			for(var/datum/nanite_program/cloud_program_datum in nanites.programs)
 				var/list/cloud_program = list()
-				cloud_program["name"] = P.name
-				cloud_program["desc"] = P.desc
+				cloud_program["name"] = cloud_program_datum.name
+				cloud_program["desc"] = cloud_program_datum.desc
 				cloud_program["id"] = id
-				cloud_program["use_rate"] = P.use_rate
-				cloud_program["can_trigger"] = P.can_trigger
-				cloud_program["trigger_cost"] = P.trigger_cost
-				cloud_program["trigger_cooldown"] = P.trigger_cooldown / 10
-				cloud_program["activated"] = P.activated
-				cloud_program["timer_restart"] = P.timer_restart / 10
-				cloud_program["timer_shutdown"] = P.timer_shutdown / 10
-				cloud_program["timer_trigger"] = P.timer_trigger / 10
-				cloud_program["timer_trigger_delay"] = P.timer_trigger_delay / 10
+				cloud_program["use_rate"] = cloud_program_datum.use_rate
+				cloud_program["can_trigger"] = cloud_program_datum.can_trigger
+				cloud_program["trigger_cost"] = cloud_program_datum.trigger_cost
+				cloud_program["trigger_cooldown"] = cloud_program_datum.trigger_cooldown / 10
+				cloud_program["activated"] = cloud_program_datum.activated
+				cloud_program["timer_restart"] = cloud_program_datum.timer_restart / 10
+				cloud_program["timer_shutdown"] = cloud_program_datum.timer_shutdown / 10
+				cloud_program["timer_trigger"] = cloud_program_datum.timer_trigger / 10
+				cloud_program["timer_trigger_delay"] = cloud_program_datum.timer_trigger_delay / 10
 
-				cloud_program["activation_code"] = P.activation_code
-				cloud_program["deactivation_code"] = P.deactivation_code
-				cloud_program["kill_code"] = P.kill_code
-				cloud_program["trigger_code"] = P.trigger_code
+				cloud_program["activation_code"] = cloud_program_datum.activation_code
+				cloud_program["deactivation_code"] = cloud_program_datum.deactivation_code
+				cloud_program["kill_code"] = cloud_program_datum.kill_code
+				cloud_program["trigger_code"] = cloud_program_datum.trigger_code
 
 				var/list/rules = list()
 				var/rule_id = 1
-				for(var/datum/nanite_rule/nanite_rule as anything in P.rules)
+				for(var/datum/nanite_rule/nanite_rule as anything in cloud_program_datum.rules)
 					rules += list(list(
 						"display" = nanite_rule.display(),
 						"program_id" = id,
@@ -170,7 +168,7 @@
 				if(LAZYLEN(rules))
 					cloud_program["has_rules"] = TRUE
 
-				var/list/extra_settings = P.get_extra_settings_frontend()
+				var/list/extra_settings = cloud_program_datum.get_extra_settings_frontend()
 				cloud_program["extra_settings"] = extra_settings
 				if(LAZYLEN(extra_settings))
 					cloud_program["has_extra_settings"] = TRUE
@@ -216,9 +214,6 @@
 	switch(action)
 		if("eject")
 			eject(usr)
-			. = TRUE
-		if("refresh")
-			update_static_data(usr, bypass_cooldown = FALSE)
 			. = TRUE
 		if("download")
 			if(!linked_techweb)
@@ -271,9 +266,10 @@
 						program.timer_trigger_delay = delay
 				. = TRUE
 		if("store_backup")
-			if(!disk || !current_view)
+			var/backup_id = text2num(params["backup_id"]) || current_view
+			if(!disk || !backup_id)
 				return
-			var/datum/nanite_cloud_backup/backup = get_backup(current_view)
+			var/datum/nanite_cloud_backup/backup = get_backup(backup_id)
 			if(backup)
 				QDEL_LIST(disk.backup)
 				for(var/datum/nanite_program/program_to_copy in backup.nanites.programs)
@@ -281,10 +277,13 @@
 				balloon_alert(usr, "saved cloud to disk")
 				. = TRUE
 		if("load_backup")
-			if(!disk || !length(disk.backup) || !current_view)
+			var/backup_id = text2num(params["backup_id"]) || current_view
+			if(!disk || !length(disk.backup) || !backup_id)
 				return
-			var/datum/nanite_cloud_backup/backup = get_backup(current_view)
+			var/datum/nanite_cloud_backup/backup = get_backup(backup_id)
 			if(backup)
+				for(var/datum/nanite_program/existing_program in backup.nanites.programs)
+					qdel(existing_program)
 				for(var/datum/nanite_program/program_to_copy in disk.backup)
 					backup.nanites.add_program(null, program_to_copy.copy())
 				balloon_alert(usr, "loaded disk backup")
