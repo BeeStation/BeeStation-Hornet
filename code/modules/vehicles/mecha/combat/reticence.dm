@@ -21,7 +21,7 @@
 		MECHA_POWER = 1,
 		MECHA_ARMOR = 1,
 	)
-	step_energy_drain = 4
+	step_energy_drain = 40 WATT
 	color = "#87878715"
 
 
