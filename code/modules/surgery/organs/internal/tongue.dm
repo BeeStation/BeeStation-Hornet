@@ -136,7 +136,7 @@
 	temp_ask_mod = ""
 	temp_yell_mod = ""
 	temp_exclaim_mod = ""
-	temp_added_speech_span = initial(added_speech_span)
+	temp_added_speech_span = null
 
 	UnregisterSignal(organ_owner, COMSIG_MOB_SAY)
 	REMOVE_TRAIT(organ_owner, TRAIT_SPEAKS_CLEARLY, SPEAKING_FROM_TONGUE)
