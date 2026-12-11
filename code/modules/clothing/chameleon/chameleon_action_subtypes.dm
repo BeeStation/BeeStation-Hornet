@@ -160,7 +160,7 @@
 	button_icon = 'icons/obj/medical/organs/organs.dmi'
 	button_icon_state = "tonguebone"
 	var/static/list/tongue_list
-	 //these have special behaviours the chameleon mask does not copy
+	//these have special behaviours the chameleon mask does not copy
 	var/static/list/tongue_blacklist = list(/obj/item/organ/tongue/snail,
 											/obj/item/organ/tongue/abductor)
 

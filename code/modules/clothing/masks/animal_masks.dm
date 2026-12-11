@@ -100,7 +100,6 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 			M.update_worn_mask()
 
 /obj/item/clothing/mask/animal/modify_speech(datum/source, list/speech_args)
-	SIGNAL_HANDLER
 	if(modifies_speech && LAZYLEN(animal_sounds) && !(clothing_flags & VOICEBOX_DISABLED))
 		speech_args[SPEECH_MESSAGE] = pick((prob(animal_sounds_alt_probability) && LAZYLEN(animal_sounds_alt)) ? animal_sounds_alt : animal_sounds)
 	return ..()
