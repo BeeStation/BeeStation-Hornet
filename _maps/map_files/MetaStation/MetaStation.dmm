@@ -1311,18 +1311,6 @@
 /area/station/cargo/office)
 "aCs" = (
 /mob/living/basic/slime,
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/machinery/camera/directional/west{
-	c_tag = "Xenobiology Lab - Pen #3"
-	},
-/obj/merge_conflict_marker{
-	name = "---Merge Conflict Marker---";
-	
-	desc = "A best-effort merge was performed. You must resolve this conflict yourself (manually) and remove this object once complete."
-	},
-/mob/living/simple_animal/slime,
 /obj/machinery/light/small/directional/west,
 /obj/machinery/camera/directional/west{
 	c_tag = "Xenobiology Lab - Pen #3"
@@ -14875,18 +14863,6 @@
 /area/station/engineering/atmos)
 "fKC" = (
 /mob/living/basic/slime,
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/machinery/camera/directional/west{
-	c_tag = "Xenobiology Lab - Pen #1"
-	},
-/obj/merge_conflict_marker{
-	name = "---Merge Conflict Marker---";
-	
-	desc = "A best-effort merge was performed. You must resolve this conflict yourself (manually) and remove this object once complete."
-	},
-/mob/living/simple_animal/slime,
 /obj/machinery/light/small/directional/west,
 /obj/machinery/camera/directional/west{
 	c_tag = "Xenobiology Lab - Pen #1"
@@ -59476,18 +59452,6 @@
 /area/station/ai_monitored/aisat/exterior)
 "vgl" = (
 /mob/living/basic/slime,
-/obj/machinery/camera/directional/west{
-	c_tag = "Xenobiology Lab - Pen #5"
-	},
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/merge_conflict_marker{
-	name = "---Merge Conflict Marker---";
-	
-	desc = "A best-effort merge was performed. You must resolve this conflict yourself (manually) and remove this object once complete."
-	},
-/mob/living/simple_animal/slime,
 /obj/machinery/camera/directional/west{
 	c_tag = "Xenobiology Lab - Pen #5"
 	},
