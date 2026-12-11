@@ -225,11 +225,11 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "lr" = (
-/obj/item/plant_tray/soil,
 /obj/structure/stone_tile/surrounding_tile/cracked,
 /obj/structure/stone_tile/cracked{
 	dir = 8
 	},
+/obj/item/plant_tray/soil/no_pests,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "mk" = (
@@ -431,8 +431,8 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "ug" = (
-/obj/item/plant_tray/soil,
 /obj/structure/stone_tile/block/cracked,
+/obj/item/plant_tray/soil/no_pests,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "up" = (
@@ -570,12 +570,12 @@
 /turf/open/indestructible/boss,
 /area/ruin/unpowered/ash_walkers)
 "zn" = (
-/obj/item/plant_tray/soil,
 /obj/structure/stone_tile/surrounding/cracked{
 	dir = 1;
 	icon_state = "cracked_surrounding1"
 	},
 /obj/structure/stone_tile/center,
+/obj/item/plant_tray/soil/no_pests,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "zt" = (
@@ -668,6 +668,9 @@
 	dir = 1
 	},
 /obj/item/shovel,
+/obj/item/plant_scanner,
+/obj/item/shovel/spade,
+/obj/item/shovel/spade,
 /obj/item/plant_scanner,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
@@ -925,6 +928,7 @@
 /obj/item/plant_seeds/preset/tower,
 /obj/item/plant_seeds/preset/charr,
 /obj/item/plant_seeds/preset/tobacco,
+/obj/item/plant_seeds/preset/glowshroom,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "Lv" = (
@@ -978,6 +982,7 @@
 	pixel_y = 12;
 	pixel_x = -9
 	},
+/obj/item/plant_seeds/preset/charr,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "Ne" = (
@@ -1097,8 +1102,8 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "RS" = (
-/obj/item/plant_tray/soil,
 /obj/structure/stone_tile/surrounding/cracked,
+/obj/item/plant_tray/soil/no_pests,
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "Sy" = (
