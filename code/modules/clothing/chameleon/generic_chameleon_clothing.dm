@@ -251,10 +251,11 @@ do { \
 	inhand_icon_state = "gas_alt"
 	resistance_flags = NONE
 	armor_type = /datum/armor/mask_chameleon
-	clothing_flags = BLOCK_GAS_SMOKE_EFFECT | MASKINTERNALS
+	clothing_flags = BLOCK_GAS_SMOKE_EFFECT | MASKINTERNALS | VOICEBOX_TOGGLABLE
 	flags_inv = HIDEEARS|HIDEEYES|HIDEFACE|HIDEFACIALHAIR|HIDESNOUT
 	gas_transfer_coefficient = 0.01
 	flags_cover = MASKCOVERSEYES | MASKCOVERSMOUTH
+	modifies_speech = TRUE //for tongue selection
 	actions_types = list(
 		/datum/action/item_action/chameleon/change/mask,
 		/datum/action/item_action/chameleon/tongue_change,
@@ -271,13 +272,21 @@ do { \
 	bleed = 10
 
 /obj/item/clothing/mask/chameleon/attack_self(mob/user)
-	var/on = (TRAIT_VOICE_MATCHES_ID in clothing_traits)
-	if(on)
-		detach_clothing_traits(TRAIT_VOICE_MATCHES_ID)
+	. = ..()
+	if(clothing_flags & VOICEBOX_DISABLED)
+		detach_clothing_traits(TRAIT_UNKNOWN_VOICE)
 	else
-		attach_clothing_traits(TRAIT_VOICE_MATCHES_ID)
-	on = !on
-	to_chat(user, span_notice("The voice changer is now [on ? "on" : "off"]!"))
+		attach_clothing_traits(TRAIT_UNKNOWN_VOICE)
+
+/obj/item/clothing/mask/chameleon/examine()
+	. = ..()
+	if(clothing_flags & VOICEBOX_DISABLED)
+		. += span_notice("The voicebox is turned off.")
+	else if(!tongue_override)
+		. += span_notice("The voice modulator is [span_bold("ON")] and could be configured to make the wearer speak like a specific species.")
+	else
+		var/sayverb_futuretense = copytext(tongue_override.say_mod, 1, -1)
+		. += span_notice("The voice modulator is [span_bold("ON")] and will make the wearer [span_bold(sayverb_futuretense)] their words.")
 
 /obj/item/clothing/mask/chameleon/broken
 
