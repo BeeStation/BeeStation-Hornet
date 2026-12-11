@@ -28,6 +28,7 @@
 				/obj/item/clothing/head/beanie/rasta = 3,
 				/obj/item/clothing/head/beret = 3,
 				/obj/item/clothing/head/beret/black = 3,
+				/obj/item/clothing/head/costume/tam_o_shanter = 1,
 				/obj/item/clothing/mask/bandana = 3,
 				/obj/item/clothing/mask/bandana/striped = 3,
 				/obj/item/clothing/mask/bandana/skull = 3,
@@ -203,7 +204,8 @@
 		/obj/item/clothing/under/pants/mustangjeans = 1,
 		/obj/item/clothing/neck/necklace/dope = 3,
 		/obj/item/clothing/neck/cloak/regal = 2,
-		/obj/item/clothing/suit/jacket/letterman_nanotrasen = 1
+		/obj/item/clothing/suit/jacket/letterman_nanotrasen = 1,
+		/obj/item/clothing/under/costume/kilt_great = 1,
 	)
 	refill_canister = /obj/item/vending_refill/clothing
 	default_price = PAYCHECK_MEDIUM
