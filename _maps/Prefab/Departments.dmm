@@ -130,6 +130,10 @@
 /obj/structure/closet/secure_closet/chemical,
 /turf/open/floor/iron/white,
 /area/station/medical/pharmacy)
+"cc" = (
+/mob/living/basic/slime,
+/turf/open/floor/iron/grid/steel,
+/area/station/science/xenobiology)
 "ck" = (
 /obj/effect/turf_decal/edges/techfloor,
 /turf/open/floor/iron,
@@ -512,15 +516,6 @@
 /obj/effect/landmark/start/assistant,
 /turf/open/floor/iron,
 /area/station/commons/dorms)
-"lb" = (
-/obj/machinery/newscaster{
-	pixel_y = 33
-	},
-/obj/machinery/light/directional/north,
-/obj/machinery/airalarm/directional/south,
-/obj/machinery/light/small/directional/south,
-/turf/open/floor/iron/goonplaque,
-/area/misc/space)
 "lt" = (
 /turf/open/floor/engine,
 /area/station/science/mixing)
@@ -735,10 +730,6 @@
 /obj/effect/turf_decal/tile/purple/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/station/medical/genetics)
-"qa" = (
-/mob/living/basic/slime,
-/turf/open/floor/iron/grid/steel,
-/area/station/science/xenobiology)
 "qf" = (
 /obj/effect/turf_decal/tile/yellow/fourcorners/contrasted,
 /obj/structure/disposalpipe/sorting/mail/destination/chemistry,
@@ -922,17 +913,6 @@
 /obj/machinery/processor,
 /turf/open/floor/iron/freezer,
 /area/station/ai_monitored/turret_protected/ai)
-"uw" = (
-/obj/structure/extinguisher_cabinet/directional/south,
-/obj/machinery/vending/wallmed{
-	pixel_y = 32
-	},
-/obj/machinery/turretid,
-/obj/machinery/shower{
-	dir = 4
-	},
-/turf/open/floor/iron/dark,
-/area/misc/space)
 "uy" = (
 /obj/machinery/door/airlock/highsecurity{
 	name = "AI Core"
@@ -1197,16 +1177,6 @@
 	},
 /turf/open/floor/plating,
 /area/station/maintenance/disposal)
-"Bn" = (
-/obj/effect/decal/cleanable/cobweb,
-/obj/machinery/light/small/directional/west{
-	brightness = 3
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/glass,
-/obj/effect/decal/cleanable/blood/old,
-/turf/open/floor/plating,
-/area/station/maintenance/central)
 "Bo" = (
 /obj/structure/reagent_dispensers/fueltank,
 /turf/open/floor/plating,
@@ -1243,6 +1213,16 @@
 /obj/structure/rack,
 /turf/open/floor/iron,
 /area/misc/space)
+"Co" = (
+/obj/effect/decal/cleanable/cobweb,
+/obj/machinery/light/small/directional/west{
+	brightness = 3
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/glass,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/plating,
+/area/station/maintenance/central)
 "CE" = (
 /obj/machinery/rnd/production/techfab/department/service,
 /turf/open/floor/wood,
@@ -1314,6 +1294,17 @@
 /obj/machinery/chem_dispenser/drinks,
 /turf/open/floor/iron/cafeteria_red,
 /area/station/service/bar)
+"Ec" = (
+/obj/structure/extinguisher_cabinet/directional/south,
+/obj/machinery/vending/wallmed{
+	pixel_y = 32
+	},
+/obj/machinery/turretid,
+/obj/machinery/shower{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/misc/space)
 "Eg" = (
 /obj/machinery/door/airlock{
 	name = "Theatre"
@@ -1626,6 +1617,15 @@
 /obj/effect/landmark/start/scientist,
 /turf/open/floor/engine,
 /area/station/science/mixing)
+"LW" = (
+/obj/machinery/newscaster{
+	pixel_y = 33
+	},
+/obj/machinery/light/directional/north,
+/obj/machinery/airalarm/directional/south,
+/obj/machinery/light/small/directional/south,
+/turf/open/floor/iron/goonplaque,
+/area/misc/space)
 "Mb" = (
 /obj/machinery/door/airlock/command/glass{
 	name = "Research Director"
@@ -2552,7 +2552,7 @@ Ky
 Wp
 xJ
 ee
-qa
+cc
 TS
 eL
 jF
@@ -2720,7 +2720,7 @@ jz
 YD
 Wn
 sb
-lb
+LW
 sb
 jR
 dO
@@ -2800,7 +2800,7 @@ Qk
 gs
 Qk
 sb
-uw
+Ec
 sb
 wV
 TU
@@ -2842,7 +2842,7 @@ FA
 TX
 iP
 ps
-Bn
+Co
 Zj
 Bo
 "}
