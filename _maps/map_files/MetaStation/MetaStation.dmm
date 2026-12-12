@@ -3892,6 +3892,8 @@
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/tech_storage,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/construction,
 /turf/open/floor/iron,
 /area/station/engineering/break_room)
 "bKM" = (
@@ -24010,7 +24012,7 @@
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "iWX" = (
-/mob/living/simple_animal/slime,
+/mob/living/basic/slime,
 /obj/machinery/camera/directional/west{
 	c_tag = "Xenobiology Lab - Pen #5"
 	},
@@ -27347,7 +27349,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/starboard)
 "kda" = (
-/mob/living/simple_animal/slime,
+/mob/living/basic/slime,
 /obj/machinery/light/small/directional/west,
 /obj/machinery/camera/directional/west{
 	c_tag = "Xenobiology Lab - Pen #1"
@@ -40449,7 +40451,7 @@
 /turf/open/floor/carpet/red,
 /area/station/security/detectives_office)
 "oCu" = (
-/mob/living/simple_animal/slime,
+/mob/living/basic/slime,
 /obj/machinery/light/small/directional/west,
 /obj/machinery/camera/directional/west{
 	c_tag = "Xenobiology Lab - Pen #3"
