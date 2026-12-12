@@ -4,6 +4,9 @@
 /// What's the chance that, when a singularity moves, it'll go to its target?
 #define CHANCE_TO_MOVE_TO_TARGET 60
 
+/// What's the /bloodthirsty subtype chance it'll go to its target?
+#define CHANCE_TO_MOVE_TO_TARGET_BLOODTHIRSTY 80
+
 /// Things that maybe move around and does stuff to things around them
 /// Used for the singularity (duh) and Nar'Sie
 /datum/component/singularity
@@ -44,6 +47,9 @@
 
 	/// The time that has elapsed since our last move/eat call
 	var/time_since_last_eat
+
+	/// What's the chance that, when a singularity moves, it'll go to its target?
+	var/chance_to_move_to_target = CHANCE_TO_MOVE_TO_TARGET
 
 	///Amount of turfs we need to eat
 	var/turfs_to_eat = 0
@@ -206,7 +212,7 @@
 /datum/component/singularity/proc/move()
 	var/drifting_dir = pick(GLOB.alldirs - last_failed_movement)
 
-	if(!QDELETED(target) && prob(CHANCE_TO_MOVE_TO_TARGET))
+	if(!QDELETED(target) && prob(chance_to_move_to_target))
 		drifting_dir = get_dir(parent, target)
 
 	step(parent, drifting_dir)
@@ -259,7 +265,7 @@
 			if(STAGE_ONE)
 				steps = 1
 			if(STAGE_TWO)
-				steps = 3//Yes this is right
+				steps = 2
 			if(STAGE_THREE)
 				steps = 3
 			if(STAGE_FOUR)
@@ -316,5 +322,41 @@
 	atom_parent.investigate_log("has been shot by bluespace artillery and destroyed.", INVESTIGATE_ENGINES)
 	qdel(parent)
 
+/datum/component/singularity/bloodthirsty
+	chance_to_move_to_target = CHANCE_TO_MOVE_TO_TARGET_BLOODTHIRSTY
+
+/datum/component/singularity/bloodthirsty/move()
+	var/atom/atom_parent = parent
+	//handle current target
+	if(target && !QDELETED(target))
+		if(istype(target, /obj/machinery/power/singularity_beacon))
+			return ..() //don't switch targets from a singulo beacon
+		if(target.z != atom_parent.z)
+			target = null
+		var/mob/living/potentially_closer = find_new_target()
+		if(potentially_closer != target && prob(20))
+			target = potentially_closer
+	//if we lost that target get a new one
+	if(QDELETED(target))
+		target = find_new_target()
+	return ..()
+
+///Searches the living list for the closest target, and begins chasing them down.
+/datum/component/singularity/bloodthirsty/proc/find_new_target()
+	var/atom/atom_parent = parent
+	var/closest_distance = INFINITY
+	var/mob/living/closest_target
+
+	var/our_virtual_z = atom_parent.get_virtual_z_level()
+	for(var/mob/living/target as anything in GLOB.mob_living_list)
+		if(HAS_TRAIT(target, TRAIT_GODMODE) || target.get_virtual_z_level() != our_virtual_z)
+			continue
+		var/distance_from_target = get_dist(target, atom_parent)
+		if(distance_from_target < closest_distance)
+			closest_distance = distance_from_target
+			closest_target = target
+	return closest_target
+
 #undef CHANCE_TO_MOVE_TO_TARGET
+#undef CHANCE_TO_MOVE_TO_TARGET_BLOODTHIRSTY
 #undef FIELD_CONTAINMENT_DISTANCE

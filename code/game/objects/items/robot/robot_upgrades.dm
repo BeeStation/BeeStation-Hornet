@@ -69,7 +69,7 @@
 
 	if(robot.mind)
 		robot.mind.grab_ghost()
-		playsound(loc, 'sound/voice/liveagain.ogg', 75, 1)
+		playsound(loc, 'sound/mobs/non-humanoids/cyborg/liveagain.ogg', 75, 1)
 
 	robot.revive()
 	robot.logevent("WARN -- System recovered from unexpected shutdown.")

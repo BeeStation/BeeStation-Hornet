@@ -255,7 +255,7 @@
 		// This canonizes that MMI'd cyborgs have memories of their previous life
 		//brainmob.add_mob_memory(/datum/memory/was_cyborged, protagonist = brainmob.mind, deuteragonist = user)
 		brainmob.mind.transfer_to(final_product)
-		playsound(final_product.loc, 'sound/voice/liveagain.ogg', 75, TRUE)
+		playsound(final_product.loc, 'sound/mobs/non-humanoids/cyborg/liveagain.ogg', 75, TRUE)
 
 		if(final_product.mind?.special_role)
 			to_chat(final_product, span_userdanger("You have been robotized!"))

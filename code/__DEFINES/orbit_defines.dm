@@ -6,7 +6,6 @@
 
 #define ORBITAL_UPDATE_RATE (1 SECONDS)	//10 stupidseconds
 #define ORBITAL_UPDATE_RATE_SECONDS 1	//1 second
-#define ORBITAL_UPDATES_PER_SECOND 1	//1 per second
 
 #define PRIMARY_ORBITAL_MAP "primary"
 

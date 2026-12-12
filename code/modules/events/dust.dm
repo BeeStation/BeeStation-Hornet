@@ -12,7 +12,7 @@
 	fakeable = FALSE
 
 /datum/round_event/space_dust/start()
-	spawn_meteors(1, GLOB.meteorsC)
+	spawn_meteors(1, GLOB.meteors_dust)
 
 /datum/round_event_control/sandstorm
 	name = "Sandstorm"
@@ -28,4 +28,4 @@
 	fakeable = FALSE
 
 /datum/round_event/sandstorm/tick()
-	spawn_meteors(10, GLOB.meteorsC)
+	spawn_meteors(10, GLOB.meteors_dust)

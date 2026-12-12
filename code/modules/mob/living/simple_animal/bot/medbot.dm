@@ -386,7 +386,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 	if(assess_patient(H))
 		last_found = world.time
 		if((last_newpatient_speak + 300) < world.time) //Don't spam these messages!
-			var/list/messagevoice = list("Hey, [H.name]! Hold on, I'm coming." = 'sound/voice/medbot/coming.ogg',"Wait [H.name]! I want to help!" = 'sound/voice/medbot/help.ogg',"[H.name], you appear to be injured!" = 'sound/voice/medbot/injured.ogg')
+			var/list/messagevoice = list("Hey, [H.name]! Hold on, I'm coming." = 'sound/mobs/non-humanoids/medbot/coming.ogg',"Wait [H.name]! I want to help!" = 'sound/mobs/non-humanoids/medbot/help.ogg',"[H.name], you appear to be injured!" = 'sound/mobs/non-humanoids/medbot/injured.ogg')
 			var/message = pick(messagevoice)
 			speak(message)
 			playsound(src, messagevoice[message], 50, 0)
@@ -406,11 +406,11 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 
 	COOLDOWN_START(src, last_tipping_action_voice, 15 SECONDS) // message for tipping happens when we start interacting, message for righting comes after finishing
 	var/static/list/messagevoice = list(
-		"Hey, wait..." = 'sound/voice/medbot/hey_wait.ogg',
-		"Please don't..." = 'sound/voice/medbot/please_dont.ogg',
-		"I trusted you..." = 'sound/voice/medbot/i_trusted_you.ogg',
-		"Nooo..." = 'sound/voice/medbot/nooo.ogg',
-		"Oh fuck-" = 'sound/voice/medbot/oh_fuck.ogg',
+		"Hey, wait..." = 'sound/mobs/non-humanoids/medbot/hey_wait.ogg',
+		"Please don't..." = 'sound/mobs/non-humanoids/medbot/please_dont.ogg',
+		"I trusted you..." = 'sound/mobs/non-humanoids/medbot/i_trusted_you.ogg',
+		"Nooo..." = 'sound/mobs/non-humanoids/medbot/nooo.ogg',
+		"Oh fuck-" = 'sound/mobs/non-humanoids/medbot/oh_fuck.ogg',
 		)
 	var/message = pick(messagevoice)
 	speak(message)
@@ -435,11 +435,11 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 	var/list/messagevoice
 	if(user)
 		if(user.name == tipper_name)
-			messagevoice = list("I forgive you." = 'sound/voice/medbot/forgive.ogg')
+			messagevoice = list("I forgive you." = 'sound/mobs/non-humanoids/medbot/forgive.ogg')
 		else
-			messagevoice = list("Thank you!" = 'sound/voice/medbot/thank_you.ogg', "You are a good person." = 'sound/voice/medbot/youre_good.ogg')
+			messagevoice = list("Thank you!" = 'sound/mobs/non-humanoids/medbot/thank_you.ogg', "You are a good person." = 'sound/mobs/non-humanoids/medbot/youre_good.ogg')
 	else
-		messagevoice = list("Fuck you." = 'sound/voice/medbot/fuck_you.ogg', "Your behavior has been reported, have a nice day." = 'sound/voice/medbot/reported.ogg')
+		messagevoice = list("Fuck you." = 'sound/mobs/non-humanoids/medbot/fuck_you.ogg', "Your behavior has been reported, have a nice day." = 'sound/mobs/non-humanoids/medbot/reported.ogg')
 
 	tipper_name = null
 	if(COOLDOWN_FINISHED(src, last_tipping_action_voice))
@@ -457,15 +457,15 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 
 	switch(tipped_status)
 		if(MEDBOT_PANIC_LOW)
-			messagevoice = list("I require assistance." = 'sound/voice/medbot/i_require_asst.ogg')
+			messagevoice = list("I require assistance." = 'sound/mobs/non-humanoids/medbot/i_require_asst.ogg')
 		if(MEDBOT_PANIC_MED)
-			messagevoice = list("Please put me back." = 'sound/voice/medbot/please_put_me_back.ogg')
+			messagevoice = list("Please put me back." = 'sound/mobs/non-humanoids/medbot/please_put_me_back.ogg')
 		if(MEDBOT_PANIC_HIGH)
-			messagevoice = list("Please, I am scared!" = 'sound/voice/medbot/please_im_scared.ogg')
+			messagevoice = list("Please, I am scared!" = 'sound/mobs/non-humanoids/medbot/please_im_scared.ogg')
 		if(MEDBOT_PANIC_AAAA)
-			messagevoice = list("I DON'T LIKE THIS, I NEED HELP!" = 'sound/voice/medbot/dont_like.ogg', "THIS HURTS, MY PAIN IS REAL!" = 'sound/voice/medbot/pain_is_real.ogg')
+			messagevoice = list("I DON'T LIKE THIS, I NEED HELP!" = 'sound/mobs/non-humanoids/medbot/dont_like.ogg', "THIS HURTS, MY PAIN IS REAL!" = 'sound/mobs/non-humanoids/medbot/pain_is_real.ogg')
 		if(MEDBOT_PANIC_ENDING)
-			messagevoice = list("Is this the end?" = 'sound/voice/medbot/is_this_the_end.ogg', "Nooo!" = 'sound/voice/medbot/nooo.ogg')
+			messagevoice = list("Is this the end?" = 'sound/mobs/non-humanoids/medbot/is_this_the_end.ogg', "Nooo!" = 'sound/mobs/non-humanoids/medbot/nooo.ogg')
 		if(MEDBOT_PANIC_END)
 			speak("PSYCH ALERT: Crewmember [tipper_name] recorded displaying antisocial tendencies by torturing bots in [get_area(src)]. Please schedule psych evaluation.", radio_channel)
 
@@ -530,13 +530,13 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 		if(!shut_up && prob(1))
 			if(emagged && prob(30))
 				var/list/i_need_scissors = list(
-					'sound/voice/medbot/fuck_you.ogg',
-					'sound/voice/medbot/im_different.ogg',
-					'sound/voice/medbot/shindemashou.ogg'
+					'sound/mobs/non-humanoids/medbot/fuck_you.ogg',
+					'sound/mobs/non-humanoids/medbot/im_different.ogg',
+					'sound/mobs/non-humanoids/medbot/shindemashou.ogg'
 				)
 				playsound(src, pick(i_need_scissors), 70)
 			else
-				var/list/messagevoice = list("Radar, put a mask on!" = 'sound/voice/medbot/radar.ogg',"There's always a catch, and I'm the best there is." = 'sound/voice/medbot/catch.ogg',"I knew it, I should've been a plastic surgeon." = 'sound/voice/medbot/surgeon.ogg',"What kind of medbay is this? Everyone's dropping like flies." = 'sound/voice/medbot/flies.ogg',"Delicious!" = 'sound/voice/medbot/delicious.ogg', "Why are we still here? Just to suffer?" = 'sound/voice/medbot/why.ogg')
+				var/list/messagevoice = list("Radar, put a mask on!" = 'sound/mobs/non-humanoids/medbot/radar.ogg',"There's always a catch, and I'm the best there is." = 'sound/mobs/non-humanoids/medbot/catch.ogg',"I knew it, I should've been a plastic surgeon." = 'sound/mobs/non-humanoids/medbot/surgeon.ogg',"What kind of medbay is this? Everyone's dropping like flies." = 'sound/mobs/non-humanoids/medbot/flies.ogg',"Delicious!" = 'sound/mobs/non-humanoids/medbot/delicious.ogg', "Why are we still here? Just to suffer?" = 'sound/mobs/non-humanoids/medbot/why.ogg')
 				var/message = pick(messagevoice)
 				speak(message)
 				playsound(src, messagevoice[message], 50)
@@ -678,7 +678,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 		return
 
 	if(C.stat == DEAD || (HAS_TRAIT(C, TRAIT_FAKEDEATH)))
-		var/list/messagevoice = list("No! Stay with me!" = 'sound/voice/medbot/no.ogg',"Live, damnit! LIVE!" = 'sound/voice/medbot/live.ogg',"I...I've never lost a patient before. Not today, I mean." = 'sound/voice/medbot/lost.ogg')
+		var/list/messagevoice = list("No! Stay with me!" = 'sound/mobs/non-humanoids/medbot/no.ogg',"Live, damnit! LIVE!" = 'sound/mobs/non-humanoids/medbot/live.ogg',"I...I've never lost a patient before. Not today, I mean." = 'sound/mobs/non-humanoids/medbot/lost.ogg')
 		var/message = pick(messagevoice)
 		speak(message)
 		playsound(src, messagevoice[message], 50)
@@ -713,7 +713,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 		if(!treat_behaviour) //If they don't need any of that they're probably cured!
 			if(!exceeds_heal_threshold(C))
 				to_chat(src, span_notice("[C] is healthy! Your programming prevents you from injecting anyone without at least [heal_threshold] total damage, or [heal_threshold_brute] brute, [heal_threshold_burn] burn, [heal_threshold_toxin] toxin or [heal_threshold_oxy] suffocation damage."))
-			var/list/messagevoice = list("All patched up!" = 'sound/voice/medbot/patchedup.ogg',"An apple a day keeps me away." = 'sound/voice/medbot/apple.ogg',"Feel better soon!" = 'sound/voice/medbot/feelbetter.ogg')
+			var/list/messagevoice = list("All patched up!" = 'sound/mobs/non-humanoids/medbot/patchedup.ogg',"An apple a day keeps me away." = 'sound/mobs/non-humanoids/medbot/apple.ogg',"Feel better soon!" = 'sound/mobs/non-humanoids/medbot/feelbetter.ogg')
 			var/message = pick(messagevoice)
 			speak(message, radio_channel)
 			playsound(src, messagevoice[message], 50)
@@ -742,7 +742,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 					reagent_glass.reagents.expose(patient, INJECT, fraction)
 					reagent_glass.reagents.trans_to(patient,injection_amount/efficiency, efficiency) //Inject from beaker.
 					if(!reagent_glass.reagents.total_volume && !synth_epi) //when empty, alert medbay unless we're on synth mode
-						var/list/messagevoice = list("Can someone fill me back up?" = 'sound/voice/medbot/fillmebackup.ogg',"I need new medicine." = 'sound/voice/medbot/needmedicine.ogg',"I need to restock." = 'sound/voice/medbot/needtorestock.ogg')
+						var/list/messagevoice = list("Can someone fill me back up?" = 'sound/mobs/non-humanoids/medbot/fillmebackup.ogg',"I need new medicine." = 'sound/mobs/non-humanoids/medbot/needmedicine.ogg',"I need to restock." = 'sound/mobs/non-humanoids/medbot/needtorestock.ogg')
 						var/message = pick(messagevoice)
 						speak(message,radio_channel)
 						playsound(src, messagevoice[message], 50)
@@ -788,7 +788,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 		drop_part(robot_arm, Tsec)
 
 	if(emagged && prob(25))
-		playsound(src, 'sound/voice/medbot/insult.ogg', 50)
+		playsound(src, 'sound/mobs/non-humanoids/medbot/insult.ogg', 50)
 
 	do_sparks(3, TRUE, src)
 	..()
