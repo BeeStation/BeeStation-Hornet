@@ -14,6 +14,17 @@
 	category = CAT_STRUCTURE
 	crafting_flags = CRAFT_CHECK_DENSITY | CRAFT_ONE_PER_TURF
 
+/datum/crafting_recipe/weapon_rack
+	name = "Weapon Rack Frame"
+	result = /obj/item/wallframe/weapon_rack
+	time = 5 SECONDS
+	tool_behaviors = list(TOOL_SCREWDRIVER)
+	reqs = list(
+		/obj/item/stack/sheet/wood = 5,
+		/obj/item/stack/sheet/iron = 2
+	)
+	category = CAT_STRUCTURE
+
 /datum/crafting_recipe/shutters
 	name = "Shutters"
 	result = /obj/machinery/door/poddoor/shutters/preopen

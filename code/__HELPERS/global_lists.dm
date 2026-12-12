@@ -272,6 +272,7 @@ GLOBAL_LIST_INIT(WALLITEMS_INTERIOR, typecacheof(list(
 	/obj/structure/fireaxecabinet,
 	/obj/machinery/computer/security/telescreen/entertainment,
 	/obj/structure/sign/picture_frame,
+	/obj/structure/weapon_rack,
 )))
 
 // Wall mounted machinery which are visually coming out of the wall.
