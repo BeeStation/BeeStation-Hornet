@@ -904,6 +904,36 @@
 	for(var/datum/reagent/medicine/medicine in affected_mob.reagents.reagent_list)
 		affected_mob.reagents.remove_reagent(medicine.type, remove_amt * REM * delta_time)
 
+/datum/reagent/radiomagnetic_disruptor
+	name = "Radiomagnetic Disruptor"
+	color = "#1d5a1aae"
+	description = "A toxic chemical that rapidly destroys nanites and causes highly localized EMPs."
+	taste_description = "radio waves"
+	metabolization_rate = 0.5 * REAGENTS_METABOLISM
+	overdose_threshold = 20
+	self_consuming = TRUE
+	var/purge_rate = 10
+
+/datum/reagent/radiomagnetic_disruptor/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, times_fired)
+	. = ..()
+	handle_effects(affected_mob, seconds_per_tick)
+
+/datum/reagent/radiomagnetic_disruptor/on_mob_dead(mob/living/carbon/affected_mob, seconds_per_tick)
+	. = ..()
+	handle_effects(affected_mob, seconds_per_tick)
+
+/datum/reagent/radiomagnetic_disruptor/proc/handle_effects(mob/living/carbon/affected_mob, seconds_per_tick)
+	if(prob(2))
+		empulse(affected_mob, heavy_range = 0, light_range = 1)
+	var/datum/component/nanites/nanites = affected_mob.GetComponent(/datum/component/nanites)
+	if(nanites)
+		nanites.adjust_nanites(null, -(overdosed ? purge_rate * 2 : purge_rate) * seconds_per_tick)
+
+/datum/reagent/radiomagnetic_disruptor/overdose_process(mob/living/carbon/affected_mob, seconds_per_tick, times_fired)
+	. = ..()
+	if(prob(4))
+		empulse(affected_mob, heavy_range = 1, light_range = 1)
+
 //ACID
 
 /datum/reagent/toxin/acid

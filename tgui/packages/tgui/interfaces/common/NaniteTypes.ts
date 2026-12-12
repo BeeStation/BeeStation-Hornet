@@ -36,4 +36,5 @@ type ProgramRule = {
   display: string;
   program_id: number;
   id: number;
+  combinable: BooleanLike;
 };

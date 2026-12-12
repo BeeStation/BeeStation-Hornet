@@ -274,8 +274,8 @@
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
 
 /datum/design/board/nanite_cloud_control
-	name = "Computer Design (Nanite Cloud Control)"
-	desc = "Allows for the construction of circuit boards used to build a new nanite cloud control console."
+	name = "Computer Design (Nanite Cloud Backup Controller)"
+	desc = "Allows for the construction of circuit boards used to build a new nanite cloud backup controller."
 	build_path = /obj/item/circuitboard/computer/nanite_cloud_controller
 	category = list(RND_CATEGORY_COMPUTER_BOARDS + RND_SUBCATEGORY_COMPUTER_RESEARCH)
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE

@@ -5254,9 +5254,6 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/structure/chair/office/light{
-	dir = 8
-	},
 /obj/effect/landmark/start/scientist,
 /turf/open/floor/iron,
 /area/station/science/nanite)
@@ -8901,6 +8898,9 @@
 /area/station/engineering/atmos)
 "dZx" = (
 /obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/structure/chair/office/light{
 	dir = 8
 	},
 /turf/open/floor/iron,
@@ -14422,8 +14422,15 @@
 /turf/open/floor/iron/dark,
 /area/station/command/teleporter)
 "gpg" = (
-/obj/machinery/nanite_programmer,
-/obj/effect/turf_decal/bot,
+/obj/structure/table,
+/obj/item/storage/box/disks_nanite{
+	pixel_y = 14;
+	pixel_x = -3
+	},
+/obj/item/nanite_scanner{
+	pixel_y = -2;
+	pixel_x = 4
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "gpi" = (
@@ -16324,7 +16331,6 @@
 /turf/open/floor/plating,
 /area/station/maintenance/port/fore)
 "hep" = (
-/obj/effect/turf_decal/bot,
 /obj/machinery/firealarm/directional/south,
 /obj/item/kirbyplants/random,
 /turf/open/floor/iron/dark,
@@ -18518,7 +18524,6 @@
 /turf/open/floor/iron/dark,
 /area/station/medical/morgue)
 "iao" = (
-/obj/effect/turf_decal/bot,
 /obj/item/kirbyplants/random,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
@@ -18677,8 +18682,14 @@
 /area/station/maintenance/starboard/aft)
 "ifD" = (
 /obj/machinery/light/directional/south,
-/obj/machinery/nanite_program_hub,
-/obj/effect/turf_decal/bot,
+/obj/structure/table,
+/obj/item/circuitboard/machine/public_nanite_chamber,
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 9
+	},
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 5
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "ifJ" = (
@@ -23186,7 +23197,6 @@
 /turf/open/floor/iron/tech/grid,
 /area/station/cargo/storage)
 "jYi" = (
-/obj/effect/turf_decal/loading_area,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "jYj" = (
@@ -25661,9 +25671,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/aft)
 "kXY" = (
-/obj/effect/turf_decal/loading_area,
 /obj/machinery/airalarm/directional/east,
-/obj/structure/closet/firecloset,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "kYb" = (
@@ -29845,11 +29853,6 @@
 /obj/item/wrench,
 /turf/open/floor/iron/dark,
 /area/station/engineering/main)
-"mGo" = (
-/obj/structure/table,
-/obj/item/storage/box/disks_nanite,
-/turf/open/floor/iron/dark,
-/area/station/science/nanite)
 "mHd" = (
 /obj/machinery/light/directional/south,
 /turf/open/floor/iron/white,
@@ -33891,8 +33894,7 @@
 /area/station/hallway/primary/central)
 "ouP" = (
 /obj/structure/extinguisher_cabinet/directional/west,
-/obj/machinery/nanite_chamber,
-/obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/loading_area,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "ouS" = (
@@ -41998,8 +42000,15 @@
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/fore)
 "rLr" = (
-/obj/machinery/nanite_program_hub,
-/obj/effect/turf_decal/bot,
+/obj/structure/table,
+/obj/item/stack/sheet/glass/twenty{
+	pixel_x = 1;
+	pixel_y = 1
+	},
+/obj/item/stack/sheet/iron/twenty{
+	pixel_y = 1;
+	pixel_x = -4
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "rLH" = (
@@ -56097,14 +56106,13 @@
 /turf/open/floor/prison,
 /area/station/security/prison)
 "xAV" = (
+/obj/structure/closet/firecloset,
 /obj/machinery/requests_console{
 	department = "Science";
 	departmentType = 2;
 	name = "Science Requests Console";
 	pixel_x = 30
 	},
-/obj/structure/table,
-/obj/item/nanite_scanner,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "xBu" = (
@@ -56798,7 +56806,14 @@
 /area/station/commons/dorms)
 "xPu" = (
 /obj/structure/table,
-/obj/item/nanite_remote,
+/obj/item/nanite_remote{
+	pixel_y = -1;
+	pixel_x = 8
+	},
+/obj/item/storage/box/radiomagnetic_disruptor{
+	pixel_y = 11;
+	pixel_x = -4
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "xPv" = (
@@ -104861,8 +104876,8 @@ lDi
 xQv
 jYi
 ouP
+pKK
 aUO
-mGo
 gpg
 uOS
 tRx
@@ -106145,9 +106160,9 @@ moR
 uWy
 rMi
 kXY
+xAV
 pKK
 xpj
-xAV
 xPu
 cwC
 tRx

@@ -4,11 +4,13 @@ import {
   Button,
   Collapsible,
   Dropdown,
+  Input,
   LabeledList,
   NoticeBox,
   NumberInput,
   Section,
   Stack,
+  Tabs,
 } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
@@ -24,17 +26,23 @@ type Data = {
   cloud_backup: BooleanLike;
   cloud_backups: number[];
   cloud_programs: NaniteProgram[];
+  programs: { path: string; name: string; desc: string }[];
+  program_categories: Record<string, { path: string; name: string; desc: string }[]>;
+  has_backup: BooleanLike;
 };
 
 export function NaniteCloudControl(props) {
   return (
-    <Window width={450} height={700}>
+    <Window title="Nanite Cloud Backup Controller" width={1300} height={700}>
       <Window.Content>
-        <Stack vertical fill>
-          <Stack.Item>
+        <Stack fill>
+          <Stack.Item basis="33%" mr={1}>
+            <ProgramLibrary />
+          </Stack.Item>
+          <Stack.Item basis="33%" mr={1}>
             <NaniteDiskBox />
           </Stack.Item>
-          <Stack.Item grow>
+          <Stack.Item basis="34%">
             <CloudStorage />
           </Stack.Item>
         </Stack>
@@ -43,27 +51,192 @@ export function NaniteCloudControl(props) {
   );
 }
 
+function ProgramLibrary(props) {
+  const { act, data } = useBackend<Data>();
+  const categories = Object.entries(data.program_categories || {});
+  const [selectedCategory, setSelectedCategory] = useState(categories[0]?.[0]);
+  const [detailed, setDetailed] = useState(true);
+  const activeCategory = selectedCategory || categories[0]?.[0];
+  const programs = (data.program_categories || {})[activeCategory] || [];
+  return (
+    <Section
+      title="Programs"
+      fill
+      scrollable
+      buttons={
+        <>
+          <Button
+            icon={detailed ? 'list' : 'info'}
+            onClick={() => setDetailed(!detailed)}
+          >
+            {detailed ? 'Compact' : 'Detailed'}
+          </Button>
+        </>
+      }
+    >
+      {categories.length === 0 ? (
+        <NoticeBox>No nanite programs are currently researched.</NoticeBox>
+      ) : (
+        <Stack fill>
+          <Stack.Item width="110px" mr={1}>
+            <Tabs vertical>
+              {categories.map(([category]) => (
+                <Tabs.Tab
+                  key={category}
+                  selected={category === activeCategory}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {category}
+                </Tabs.Tab>
+              ))}
+            </Tabs>
+          </Stack.Item>
+          <Stack.Item grow basis={0}>
+            {detailed ? (
+            programs.map((program) => (
+              <Section
+                key={program.path}
+                title={program.name}
+                level={2}
+                buttons={
+                  <Button
+                    icon="download"
+                    onClick={() => act('download', { program_path: program.path })}
+                  >
+                    Download
+                  </Button>
+                }
+              >
+                {program.desc}
+              </Section>
+            ))
+            ) : (
+              <Stack vertical>
+                {programs.map((program) => (
+                  <Stack.Item key={program.path}>
+                    <Stack align="center">
+                      <Stack.Item grow basis={0}>
+                        {program.name}
+                      </Stack.Item>
+                      <Stack.Item>
+                        <Button
+                          icon="download"
+                          content="Download"
+                          width="90px"
+                          onClick={() =>
+                            act('download', { program_path: program.path })
+                          }
+                        />
+                      </Stack.Item>
+                    </Stack>
+                  </Stack.Item>
+                ))}
+              </Stack>
+            )}
+          </Stack.Item>
+        </Stack>
+      )}
+    </Section>
+  );
+}
+
 function NaniteDiskBox(props) {
   const { data, act } = useBackend<Data>();
-  const { has_disk, has_program, disk } = data;
+  const { has_program, disk } = data;
 
   return (
     <Section
-      title={has_program ? `Program Disk: ${disk.name}` : 'Program Disk'}
-      buttons={
-        <Button icon="eject" disabled={!has_disk} onClick={() => act('eject')}>
-          Eject
-        </Button>
-      }
+      title={has_program ? disk.name : 'Program'}
+      fill
+      scrollable
     >
-      {!has_disk ? (
-        <NoticeBox>No Disk Inserted</NoticeBox>
-      ) : !has_program ? (
+      {!has_program ? (
         <NoticeBox>No Program Installed</NoticeBox>
       ) : (
-        <ProgramInfoBox program={disk} />
+        <>
+          <Section
+            title="Info"
+            level={2}
+            mb={1}
+          >
+            <ProgramInfoBox program={disk} editable />
+          </Section>
+          <ProgramEditor program={disk} />
+        </>
       )}
     </Section>
+  );
+}
+
+function ProgramEditor(props) {
+  const { act } = useBackend<Data>();
+  const { program } = props;
+  const code = (label, key) => (
+    <LabeledList.Item label={label}>
+      <NumberInput
+        value={program[key]}
+        width="45px"
+        step={1}
+        stepPixelSize={3}
+        minValue={0}
+        maxValue={9999}
+        onChange={(value) =>
+          act('set_code', { target_code: key.replace('_code', ''), code: value })
+        }
+      />
+    </LabeledList.Item>
+  );
+  const delay = (label, key) => (
+    <LabeledList.Item label={label}>
+      <NumberInput
+        value={program[key]}
+        width="45px"
+        step={1}
+        stepPixelSize={3}
+        minValue={0}
+        maxValue={3600}
+        onChange={(value) =>
+          act('set_delay', { target_delay: key.replace('timer_', ''), delay: value })
+        }
+      />
+    </LabeledList.Item>
+  );
+  return (
+    <>
+      <Stack>
+          <Stack.Item
+            grow
+            basis={0}
+            style={{ marginRight: '6px' }}
+          >
+            <Section title="Codes">
+              <LabeledList>
+                {code('Activation', 'activation_code')}
+                {code('Deactivation', 'deactivation_code')}
+                {code('Kill', 'kill_code')}
+                {!!program.can_trigger && code('Trigger', 'trigger_code')}
+              </LabeledList>
+            </Section>
+          </Stack.Item>
+          <Stack.Item grow basis={0}>
+            <Section title="Delays">
+              <LabeledList>
+                {delay('Restart Timer', 'timer_restart')}
+                {delay('Shutdown Timer', 'timer_shutdown')}
+                {!!program.can_trigger && (
+                  <>
+                    {delay('Trigger Repeat Timer', 'timer_trigger')}
+                    {delay('Trigger Delay', 'timer_trigger_delay')}
+                  </>
+                )}
+              </LabeledList>
+            </Section>
+          </Stack.Item>
+      </Stack>
+      {!!program.has_extra_settings && (
+        <ProgramExtraInfo extra_settings={program.extra_settings} editable />
+      )}
+    </>
   );
 }
 
@@ -110,9 +283,10 @@ function CloudStorage(props) {
             icon="upload"
             color="good"
             disabled={!has_program}
+            tooltip="Upload active program to cloud"
             onClick={() => act('upload_program')}
           >
-            Upload From Disk
+            Upload
           </Button>
           <Button
             icon="arrow-left"
@@ -140,17 +314,28 @@ function NaniteCloudBackupList(props) {
     <Stack vertical>
       {cloud_backups.map((backupNumber) => (
         <Stack.Item key={backupNumber}>
-          <Button
-            fluid
-            textAlign="center"
-            onClick={() =>
-              act('set_view', {
-                view: backupNumber,
-              })
-            }
-          >
-            {`Backup #${backupNumber}`}
-          </Button>
+          <Stack>
+            <Stack.Item grow>
+              <Button fluid onClick={() => act('set_view', { view: backupNumber })}>
+                {`Backup #${backupNumber}`}
+              </Button>
+            </Stack.Item>
+            <Stack.Item>
+              <Button
+                icon="save"
+                tooltip="Save this cloud backup to disk"
+                disabled={!data.has_disk}
+                onClick={() => act('store_backup', { backup_id: backupNumber })}
+              />
+              <Button
+                icon="download"
+                color="bad"
+                tooltip="Load the disk backup into this cloud"
+                disabled={!data.has_disk || !data.has_backup}
+                onClick={() => act('load_backup', { backup_id: backupNumber })}
+              />
+            </Stack.Item>
+          </Stack>
         </Stack.Item>
       ))}
     </Stack>
@@ -203,9 +388,21 @@ function ProgramEntry(props) {
       >
         <>
           <ProgramInfoBox program={program} />
-          {toCombine.map((id) => (
-            <Box key={id}>{id}</Box>
-          ))}
+          <Stack>
+              <Stack.Item
+                grow
+                basis={0}
+                style={{ marginRight: '6px' }}
+              >
+                <ProgramCodes {...program} />
+              </Stack.Item>
+              <Stack.Item grow basis={0}>
+                <ProgramDelays {...program} />
+              </Stack.Item>
+          </Stack>
+          {!!program.has_extra_settings && (
+            <ProgramExtraInfo extra_settings={program.extra_settings} />
+          )}
           {(can_rule || program.has_rules) && (
             <Section
               p={1}
@@ -265,15 +462,15 @@ function ProgramEntry(props) {
               {program.has_rules ? (
                 <Stack vertical>
                   {rules.map((rule) => (
-                    <Stack.Item key={rule.display}>
-                      {combineSelection && (
+                    <Stack.Item key={`${rule.id}-${rule.display}`}>
+                      {combineSelection && !!rule.combinable && (
                         <Button.Checkbox
                           checked={toCombine.includes(rule.id)}
                           onClick={() => {
                             if (toCombine.includes(rule.id)) {
-                              toCombine.splice(rule.id);
+                              setToCombine(toCombine.filter((id) => id !== rule.id));
                             } else {
-                              toCombine.push(rule.id);
+                              setToCombine([...toCombine, rule.id]);
                             }
                           }}
                         />
@@ -288,9 +485,9 @@ function ProgramEntry(props) {
                             rule_id: rule.id,
                           })
                         }
-                      >
-                        {`${rule.display} ${rule.id} ${toCombine.includes(rule.id) ? 'true' : 'false'}`}
-                      </Button>
+                        >
+                          {rule.display}
+                        </Button>
                     </Stack.Item>
                   ))}
                 </Stack>
@@ -306,7 +503,7 @@ function ProgramEntry(props) {
 }
 
 function ProgramInfoBox(props) {
-  const { program } = props;
+  const { program, editable = false } = props;
 
   const {
     desc,
@@ -315,19 +512,10 @@ function ProgramInfoBox(props) {
     can_trigger,
     trigger_cost,
     trigger_cooldown,
-    activation_code,
-    deactivation_code,
-    kill_code,
-    trigger_code,
-    timer_restart,
-    timer_shutdown,
-    timer_trigger,
-    timer_trigger_delay,
-    extra_settings = [],
   } = program;
 
   return (
-    <Stack vertical p={1}>
+    <Stack vertical p={1} mb={1}>
       <Stack.Item>
         <Stack>
           <Stack.Item>{desc}</Stack.Item>
@@ -337,6 +525,7 @@ function ProgramInfoBox(props) {
           <Stack.Item>
             <ProgramBasicInfo
               activated={activated}
+              editable={editable}
               use_rate={use_rate}
               trigger_cost={trigger_cost}
               trigger_cooldown={trigger_cooldown}
@@ -345,50 +534,39 @@ function ProgramInfoBox(props) {
           </Stack.Item>
         </Stack>
       </Stack.Item>
-
-      <br />
-
-      <Stack.Item>
-        <Stack>
-          <Stack.Item grow>
-            <ProgramCodes
-              activation_code={activation_code}
-              deactivation_code={deactivation_code}
-              kill_code={kill_code}
-              trigger_code={trigger_code}
-              can_trigger={can_trigger}
-            />
-          </Stack.Item>
-
-          <Stack.Item grow>
-            <ProgramDelays
-              timer_restart={timer_restart}
-              timer_shutdown={timer_shutdown}
-              timer_trigger={timer_trigger}
-              timer_trigger_delay={timer_trigger_delay}
-              can_trigger={can_trigger}
-            />
-          </Stack.Item>
-        </Stack>
-      </Stack.Item>
-
-      <Stack.Item>
-        <ProgramExtraInfo extra_settings={extra_settings} />
-      </Stack.Item>
     </Stack>
   );
 }
 
 function ProgramBasicInfo(props) {
-  const { activated, use_rate, trigger_cost, trigger_cooldown, can_trigger } =
-    props;
+  const { act } = useBackend<Data>();
+  const {
+    activated,
+    use_rate,
+    trigger_cost,
+    trigger_cooldown,
+    can_trigger,
+    editable,
+  } = props;
 
   return (
     <LabeledList>
       <LabeledList.Item label="Status">
-        <Box bold color={activated ? 'good' : 'bad'}>
-          {activated ? 'Activated' : 'Deactivated'}
-        </Box>
+        {editable ? (
+          <Button
+            selected={activated}
+            color={activated ? 'good' : 'bad'}
+            icon={activated ? 'power-off' : 'times'}
+            width="80px"
+            onClick={() => act('toggle_active')}
+          >
+            {activated ? 'Active' : 'Inactive'}
+          </Button>
+        ) : (
+          <Box bold color={activated ? 'good' : 'bad'}>
+            {activated ? 'Activated' : 'Deactivated'}
+          </Box>
+        )}
       </LabeledList.Item>
       <LabeledList.Item label="Use Rate">{use_rate}</LabeledList.Item>
       {!!can_trigger && (
@@ -415,7 +593,7 @@ function ProgramCodes(props) {
   } = props;
 
   return (
-    <Section title="Codes" fill mr={0.5}>
+    <Section title="Codes">
       <LabeledList>
         <LabeledList.Item label="Activation">
           {activation_code}
@@ -442,13 +620,17 @@ function ProgramDelays(props) {
   } = props;
 
   return (
-    <Section title="Delays" fill ml={0.5}>
+    <Section title="Delays">
       <LabeledList>
-        <LabeledList.Item label="Restart">{timer_restart} s</LabeledList.Item>
-        <LabeledList.Item label="Shutdown">{timer_shutdown} s</LabeledList.Item>
+        <LabeledList.Item label="Restart Timer">
+          {timer_restart} s
+        </LabeledList.Item>
+        <LabeledList.Item label="Shutdown Timer">
+          {timer_shutdown} s
+        </LabeledList.Item>
         {!!can_trigger && (
           <>
-            <LabeledList.Item label="Trigger">
+            <LabeledList.Item label="Trigger Repeat Timer">
               {timer_trigger} s
             </LabeledList.Item>
             <LabeledList.Item label="Trigger Delay">
@@ -462,7 +644,15 @@ function ProgramDelays(props) {
 }
 
 function ProgramExtraInfo(props) {
-  const { extra_settings } = props;
+  const { act } = useBackend<Data>();
+  const { extra_settings, editable = false, program_id } = props;
+
+  const updateSetting = (name, value) =>
+    act('set_extra_setting', {
+      target_setting: name,
+      value,
+      ...(program_id ? { program_id } : {}),
+    });
 
   return (
     <Section title="Extra Settings">
@@ -479,9 +669,49 @@ function ProgramExtraInfo(props) {
             type: setting.value,
             boolean: setting.value ? setting.true_text : setting.false_text,
           };
+          const control = !editable ? (
+            naniteTypesDisplayMap[setting.type]
+          ) : setting.type === 'type' ? (
+            <Dropdown
+              options={setting.types}
+              selected={setting.value}
+              onSelected={(value) =>
+                updateSetting(setting.name, value)
+              }
+            />
+          ) : setting.type === 'boolean' ? (
+            <Button
+              selected={setting.value}
+              onClick={() =>
+                updateSetting(setting.name, null)
+              }
+            >
+              {setting.value ? setting.true_text : setting.false_text}
+            </Button>
+          ) : setting.type === 'number' ? (
+            <NumberInput
+              value={setting.value}
+              step={1}
+              stepPixelSize={3}
+              minValue={setting.min}
+              maxValue={setting.max}
+              width="55px"
+              onChange={(value) =>
+                updateSetting(setting.name, value)
+              }
+            />
+          ) : setting.type === 'text' ? (
+            <Input
+              value={setting.value}
+              width="170px"
+              onChange={(event, value) => updateSetting(setting.name, value)}
+            />
+          ) : (
+            naniteTypesDisplayMap[setting.type]
+          );
           return (
             <LabeledList.Item key={setting.name} label={setting.name}>
-              {naniteTypesDisplayMap[setting.type]}
+              {control}
             </LabeledList.Item>
           );
         })}

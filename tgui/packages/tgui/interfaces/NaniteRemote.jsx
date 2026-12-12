@@ -43,13 +43,13 @@ export const NaniteRemoteContent = (props) => {
     <>
       <Section
         title="Nanite Control"
-        buttons={
+        buttons={[
           <Button
             icon="lock"
             content="Lock Interface"
             onClick={() => act('lock')}
-          />
-        }
+          />,
+        ]}
       >
         <LabeledList>
           <LabeledList.Item label="Name">
@@ -112,16 +112,16 @@ export const NaniteRemoteContent = (props) => {
           )}
           <LabeledList.Item label="Signal Mode">
             {modes.map((key) => (
-              <Button
-                key={key}
-                content={key}
-                selected={mode === key}
-                onClick={() =>
-                  act('select_mode', {
-                    mode: key,
-                  })
-                }
-              />
+                <Button
+                  key={key}
+                  content={key}
+                  selected={mode === key}
+                  onClick={() =>
+                    act('select_mode', {
+                      mode: key,
+                    })
+                  }
+                />
             ))}
           </LabeledList.Item>
         </LabeledList>

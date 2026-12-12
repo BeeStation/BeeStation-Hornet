@@ -383,7 +383,7 @@
 /datum/design/nanites/paralyzing
 	name = "Paralysis"
 	desc = "The nanites actively suppress nervous pulses, effectively paralyzing the host."
-	program_type = /datum/nanite_program/paralyzing
+	program_type = /datum/nanite_program/slow
 	category = list(RND_CATEGORY_SUPPRESSION_NANITES)
 
 /datum/design/nanites/fake_death

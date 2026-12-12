@@ -2,7 +2,7 @@
 
 /datum/nanite_program/sleepy
 	name = "Sleep Induction"
-	desc = "The nanites cause rapid narcolepsy when triggered."
+	desc = "The nanites induce rapid narcolepsy when triggered, putting the host to sleep after a random delay."
 	can_trigger = TRUE
 	trigger_cost = 15
 	trigger_cooldown = 1200
@@ -10,25 +10,27 @@
 
 /datum/nanite_program/sleepy/on_trigger(comm_message)
 	to_chat(host_mob, span_warning("You start to feel very sleepy..."))
-	host_mob.adjust_drowsiness(40 SECONDS)
+	host_mob.adjust_drowsiness(1 SECONDS)
 	addtimer(CALLBACK(host_mob, TYPE_PROC_REF(/mob/living, Sleeping), 200), rand(60,200))
 
-/datum/nanite_program/paralyzing
-	name = "Paralysis"
-	desc = "The nanites force muscle contraction, effectively paralyzing the host."
-	use_rate = 3
+/datum/nanite_program/slow
+	name = "Muscle Impairment"
+	desc = "The nanites force muscle contraction, slowing the host down."
+	use_rate = 2
 	rogue_types = list(/datum/nanite_program/nerve_decay)
 
-/datum/nanite_program/paralyzing/active_effect()
-	host_mob.Stun(40)
+/datum/movespeed_modifier/nanite_paralyze
+	multiplicative_slowdown = 1
 
-/datum/nanite_program/paralyzing/enable_passive_effect()
+/datum/nanite_program/slow/enable_passive_effect()
 	. = ..()
-	to_chat(host_mob, span_warning("Your muscles seize! You can't move!"))
+	to_chat(host_mob, span_warning("Your muscles seize! Moving becomes hard!"))
+	host_mob.add_movespeed_modifier(/datum/movespeed_modifier/nanite_paralyze)
 
-/datum/nanite_program/paralyzing/disable_passive_effect()
+/datum/nanite_program/slow/disable_passive_effect()
 	. = ..()
-	to_chat(host_mob, span_notice("Your muscles relax, and you can move again."))
+	to_chat(host_mob, span_notice("Your muscles relax, and you can move easily again."))
+	host_mob.remove_movespeed_modifier(/datum/movespeed_modifier/nanite_paralyze)
 
 /datum/nanite_program/shocking
 	name = "Electric Shock"
@@ -57,30 +59,32 @@
 /datum/nanite_program/pacifying
 	name = "Pacification"
 	desc = "The nanites suppress the aggression center of the brain, preventing the host from causing direct harm to others."
-	use_rate = 1
+	use_rate = 2
 	rogue_types = list(/datum/nanite_program/brain_misfire, /datum/nanite_program/brain_decay)
 
 /datum/nanite_program/pacifying/enable_passive_effect()
 	. = ..()
-	ADD_TRAIT(host_mob, TRAIT_PACIFISM, "nanites")
+	ADD_TRAIT(host_mob, TRAIT_PACIFISM, NANITES_TRAIT)
 
 /datum/nanite_program/pacifying/disable_passive_effect()
 	. = ..()
-	REMOVE_TRAIT(host_mob, TRAIT_PACIFISM, "nanites")
+	REMOVE_TRAIT(host_mob, TRAIT_PACIFISM, NANITES_TRAIT)
 
 /datum/nanite_program/blinding
-	name = "Blindness"
-	desc = "The nanites suppress the host's ocular nerves, blinding them while they're active."
+	name = "Optical Disruption"
+	desc = "The nanites suppress the host's ocular nerves, making them nearsighted and making it harder to aim guns."
 	use_rate = 1.5
 	rogue_types = list(/datum/nanite_program/nerve_decay)
 
 /datum/nanite_program/blinding/enable_passive_effect()
 	. = ..()
-	host_mob.become_blind("nanites")
+	host_mob.become_nearsighted(NANITES_TRAIT)
+	ADD_TRAIT(host_mob, TRAIT_POOR_AIM, NANITES_TRAIT)
 
 /datum/nanite_program/blinding/disable_passive_effect()
 	. = ..()
-	host_mob.cure_blind("nanites")
+	host_mob.cure_nearsighted(NANITES_TRAIT)
+	REMOVE_TRAIT(host_mob, TRAIT_POOR_AIM, NANITES_TRAIT)
 
 /datum/nanite_program/mute
 	name = "Mute"
@@ -90,11 +94,11 @@
 
 /datum/nanite_program/mute/enable_passive_effect()
 	. = ..()
-	ADD_TRAIT(host_mob, TRAIT_MUTE, "nanites")
+	ADD_TRAIT(host_mob, TRAIT_MUTE, NANITES_TRAIT)
 
 /datum/nanite_program/mute/disable_passive_effect()
 	. = ..()
-	REMOVE_TRAIT(host_mob, TRAIT_MUTE, "nanites")
+	REMOVE_TRAIT(host_mob, TRAIT_MUTE, NANITES_TRAIT)
 
 /datum/nanite_program/fake_death
 	name = "Death Simulation"

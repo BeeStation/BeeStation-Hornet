@@ -146,7 +146,7 @@
 		new /obj/item/disk/plantgene(src)
 
 /obj/item/storage/box/disks_nanite
-	name = "nanite program disks box"
+	name = "nanite cloud backup disk box"
 	illustration = "disk_kit"
 
 /obj/item/storage/box/disks_nanite/PopulateContents()
@@ -1461,3 +1461,9 @@
 /obj/item/storage/box/party_poppers/PopulateContents()
 	for(var/i in 1 to 5)
 		new /obj/item/reagent_containers/spray/chemsprayer/party(src)
+/obj/item/storage/box/radiomagnetic_disruptor
+	name = "box of radiomagnetic disruptor pills"
+
+/obj/item/storage/box/radiomagnetic_disruptor/PopulateContents()
+	for(var/i in 1 to 3)
+		new /obj/item/reagent_containers/applicator/pill/radiomagnetic_disruptor(src)

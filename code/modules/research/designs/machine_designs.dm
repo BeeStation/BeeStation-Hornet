@@ -306,20 +306,6 @@
 	category = list(RND_CATEGORY_RESEARCH_MACHINERY)
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
 
-/datum/design/board/nanite_programmer
-	name = "Machine Design (Nanite Programmer Board)"
-	desc = "The circuit board for a Nanite Programmer."
-	build_path = /obj/item/circuitboard/machine/nanite_programmer
-	category = list(RND_CATEGORY_RESEARCH_MACHINERY)
-	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
-
-/datum/design/board/nanite_program_hub
-	name = "Machine Design (Nanite Program Hub Board)"
-	desc = "The circuit board for a Nanite Program Hub."
-	build_path = /obj/item/circuitboard/machine/nanite_program_hub
-	category = list(RND_CATEGORY_RESEARCH_MACHINERY)
-	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE
-
 /datum/design/board/microwave
 	name = "Machine Design (Microwave Board)"
 	desc = "The circuit board for a microwave."
