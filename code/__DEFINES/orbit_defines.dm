@@ -17,10 +17,10 @@
 //Vector position updates
 #define MOVE_ORBITAL_BODY(body_to_move, new_position) \
 	do {\
-		var/previous_position = body_to_move.position;\
+		var/PREVIOUS_POSITION = body_to_move.position;\
 		body_to_move.position = new_position;\
-		var/datum/orbital_map/attached_map = SSorbits.orbital_maps[body_to_move.orbital_map_index];\
-		attached_map.on_body_move(body_to_move, previous_position);\
+		var/datum/orbital_map/ATTACHED_MAP = SSorbits.orbital_maps[body_to_move.orbital_map_index];\
+		ATTACHED_MAP.on_body_move(body_to_move, PREVIOUS_POSITION);\
 	} while (FALSE)
 
 //Collision flags
