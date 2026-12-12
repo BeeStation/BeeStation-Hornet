@@ -977,13 +977,16 @@
 /turf/open/floor/iron/dark,
 /area/station/engineering/transit_tube)
 "avB" = (
-/obj/machinery/nanite_programmer,
-/obj/effect/turf_decal/bot,
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/effect/turf_decal/stripes/line,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/obj/structure/table/reinforced,
+/obj/item/toy/plush/runtime{
+	name = Smarter than Lizards;
+	desc = "An adorable plush that resembles runtime, it seems more smart than your scientist"
+	},
+/obj/item/clothing/glasses/science{
+	pixel_y = 1;
+	pixel_x = 2
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "avF" = (
@@ -2124,9 +2127,15 @@
 /turf/open/floor/iron,
 /area/station/hallway/secondary/entry)
 "aOJ" = (
-/obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
-/obj/machinery/nanite_programmer,
+/obj/structure/table/reinforced,
+/obj/item/storage/box/disks_nanite{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/nanite_scanner{
+	pixel_x = 8
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "aOX" = (
@@ -2273,9 +2282,6 @@
 /area/station/science/xenobiology)
 "aTD" = (
 /obj/structure/cable/yellow,
-/obj/effect/turf_decal/stripes/line{
-	dir = 9
-	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/structure/chair/office/light{
 	dir = 1;
@@ -17362,25 +17368,7 @@
 /turf/open/floor/iron,
 /area/station/science/research)
 "giR" = (
-/obj/structure/table/reinforced,
-/obj/item/nanite_scanner{
-	pixel_x = -4;
-	pixel_y = -4
-	},
-/obj/item/nanite_scanner{
-	pixel_x = 4;
-	pixel_y = -4
-	},
-/obj/item/nanite_remote{
-	pixel_x = -4;
-	pixel_y = 4
-	},
-/obj/item/nanite_remote{
-	pixel_x = 4;
-	pixel_y = 4
-	},
 /obj/machinery/firealarm/directional/west,
-/obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
@@ -24995,9 +24983,6 @@
 /turf/open/floor/iron/dark,
 /area/station/ai_monitored/turret_protected/ai_upload)
 "ixn" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/structure/chair/office/light{
 	dir = 4
@@ -33822,13 +33807,12 @@
 /turf/open/floor/carpet,
 /area/station/cargo/exploration_prep)
 "ldl" = (
-/obj/machinery/nanite_program_hub,
-/obj/effect/turf_decal/bot,
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/machinery/airalarm/directional/west,
+/obj/structure/table/reinforced,
+/obj/item/storage/box/radiomagnetic_disruptor{
+	pixel_y = 6
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "ldq" = (
@@ -37168,9 +37152,6 @@
 /area/station/service/chapel)
 "mfQ" = (
 /obj/structure/cable/yellow,
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/structure/disposalpipe/segment{
 	dir = 6
@@ -38718,7 +38699,6 @@
 /obj/machinery/computer/nanite_cloud_controller,
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/stripes/line,
-/obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "mGb" = (
@@ -40524,9 +40504,6 @@
 	dir = 4
 	},
 /obj/structure/cable/yellow,
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -47794,21 +47771,11 @@
 /turf/open/floor/iron,
 /area/station/maintenance/port/fore)
 "pxf" = (
-/obj/structure/table/reinforced,
-/obj/item/storage/box/disks_nanite{
-	pixel_x = 4;
-	pixel_y = -4
-	},
-/obj/item/storage/box/disks_nanite{
-	pixel_x = -4;
-	pixel_y = 4
-	},
 /obj/machinery/camera/directional/west{
 	c_tag = "Research Division - Nanite Lab";
 	name = "science camera"
 	},
 /obj/item/radio/intercom/directional/west,
-/obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
@@ -50050,9 +50017,6 @@
 /area/station/security/checkpoint/science/research)
 "qfQ" = (
 /obj/structure/cable/yellow,
-/obj/effect/turf_decal/stripes/corner{
-	dir = 1
-	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -53816,10 +53780,9 @@
 /turf/open/floor/iron,
 /area/station/maintenance/starboard/aft)
 "rpA" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/obj/machinery/nanite_chamber,
+/obj/effect/turf_decal/bot,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "rpK" = (
@@ -55435,7 +55398,6 @@
 /turf/open/floor/iron/white,
 /area/station/medical/medbay/central)
 "rRu" = (
-/obj/effect/turf_decal/bot,
 /obj/structure/cable/yellow,
 /obj/machinery/power/apc/auto_name/directional/west{
 	pixel_x = -24
@@ -57729,9 +57691,6 @@
 /area/station/command/heads_quarters/captain/private)
 "sBi" = (
 /obj/effect/turf_decal/bot,
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/machinery/computer/nanite_chamber_control,
 /turf/open/floor/iron/dark,
@@ -60714,9 +60673,17 @@
 /turf/open/floor/wood,
 /area/station/command/meeting_room/council)
 "tyk" = (
-/obj/machinery/nanite_program_hub,
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/obj/structure/table/reinforced,
+/obj/item/nanite_remote{
+	pixel_x = 8;
+	pixel_y = -2
+	},
+/obj/item/storage/box/disks_nanite{
+	pixel_x = -5;
+	pixel_y = 10
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "tym" = (
@@ -106491,9 +106458,9 @@ mfQ
 qfQ
 rMJ
 shx
-rpA
+rMJ
 ixn
-rpA
+rMJ
 kLW
 vLR
 bQL
@@ -106742,7 +106709,7 @@ uvD
 uvD
 uvD
 aIj
-qXf
+rpA
 uwF
 nRK
 owK
