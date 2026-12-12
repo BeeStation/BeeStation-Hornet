@@ -385,10 +385,11 @@
 	return
 
 /atom/proc/ShiftClick(mob/user)
-	var/flags = SEND_SIGNAL(user, COMSIG_CLICK_SHIFT, src)
-	if(user.client && (user.client.eye == user || user.client.eye == user.loc || flags & COMPONENT_ALLOW_EXAMINATE))
+	var/shiftclick_flags = SEND_SIGNAL(user, COMSIG_CLICK_SHIFT, src)
+	if(shiftclick_flags & COMSIG_MOB_CANCEL_CLICKON)
+		return
+	if(user.client && (user.client.eye == user || user.client.eye == user.loc))
 		user.examinate(src)
-	return
 
 /mob/proc/TurfAdjacent(turf/T)
 	return T.Adjacent(src)

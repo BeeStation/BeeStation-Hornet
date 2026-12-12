@@ -121,3 +121,35 @@
   Isaacnml:
   - bugfix: Ore silo should connect itself to other machines more reliably roundstart
   - bugfix: Bee are no longer invisible
+  PatienceStPim:
+  - bugfix: You can now get food buffs from crafted sushi
+2026-12-11:
+  Baherain:
+  - rscadd: Added great kilt.
+  - rscadd: Added tam o' shanter hat.
+  - tweak: made the kilt able to be worn casually.
+  - image: added great kilt, tam o' shanter, and casual versions of the kilts.
+  - code_imp: added kilt and new items to loadout
+  PatienceStPim, Jacquerel, DATA-xPUNGED:
+  - rscadd: Added croissants
+  - rscadd: Butter can now be sliced
+  - tweak: Most recipes use butter slices instead of a stick of butter
+  VmpOS2NHSkhkejA9:
+  - bugfix: fixed mech movement, lights and equipment consuming and producing 1/10th
+      of the intended amount of cell charge.
+2026-12-12:
+  ? rkz, Profakos, strandsofivy, Jacquerel, tralezab, timothymtorres, MTandi, Wallemations,
+    StrangeWeirdKitten, BobDABuilder9001, 00-Steven, Gboster-0, lelandkemble, ArcaneMusic,
+    mrmanlikesbt
+  : - rscadd: converts slimes to basic mobs. they use basic mob ai controllers
+    - rscadd: slimes stored in a xenobio console are held in stasis
+    - refactor: slimes now leech and have their attacks as status effects, which "slime"
+        the target. Slime can be washed off to clear it, or goes away over time
+    - rscadd: adds new slime sprites. slimes now show if they have been harvested
+        from on sprite
+    - refactor: removed need for attack_slime() proc
+    - rscadd: placing a monkey into a pen through xenobio console will mark it as
+        priority "food" for slimes within
+    - bugfix: live slimes stuffed into the slime processor crawl back out instead
+        of being ground up
+    - qol: Monkey cube boxes can now be used on xenobio consoles

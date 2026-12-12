@@ -52,6 +52,7 @@
 		/obj/item/clothing/head/hats/tophat = 1,
 		/obj/item/clothing/under/costume/kilt = 1,
 		/obj/item/clothing/head/beret = 3,
+		/obj/item/clothing/head/costume/tam_o_shanter = 1,
 		/obj/item/clothing/accessory/waistcoat = 1,
 		/obj/item/clothing/glasses/monocle = 1,
 		/obj/item/clothing/head/hats/bowler = 1,
@@ -160,6 +161,7 @@
 		/obj/item/clothing/under/costume/roman = 1,
 		/obj/item/clothing/shoes/roman = 1,
 		/obj/item/shield/riot/roman/fake = 1,
+		/obj/item/clothing/under/costume/kilt_great = 1,
 		/obj/item/clothing/suit/chaplainsuit/clownpriest = 1,
 		/obj/item/clothing/head/chaplain/clownmitre = 1,
 		/obj/item/skub = 1

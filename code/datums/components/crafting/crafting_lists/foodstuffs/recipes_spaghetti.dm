@@ -63,7 +63,7 @@
 	result = /obj/item/food/spaghetti/butternoodles
 	reqs = list(
 		/obj/item/food/spaghetti/boiledspaghetti = 1,
-		/obj/item/food/butter = 1
+		/obj/item/food/butterslice = 1
 	)
 	category = CAT_SPAGHETTI
 
