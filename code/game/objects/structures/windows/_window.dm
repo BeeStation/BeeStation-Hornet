@@ -32,12 +32,6 @@
 	var/decon_speed = 3 SECONDS
 	/// Is it fulltile or a pane?
 	var/fulltile = FALSE
-	/// Does it have a border next to a wall and how many in all cardinalities?
-	var/bordWall = FALSE
-	var/list/bordWallDir = list()
-	/// Does it have a border next to a door and how many in all cardinalities?
-	var/bordDoor = FALSE
-	var/list/bordDoorDir = list()
 	/// Type of debris when it's broken
 	var/glass_type = /obj/item/stack/sheet/glass
 	/// How much material is yielded when deconstructed?
@@ -65,7 +59,8 @@
 	///For debug purposes, perhaps, it can stay...
 
 //merges adjacent full-tile windows into one
-/obj/structure/window/update_icon()
+/obj/structure/window/update_overlays()
+	. = ..()
 	if(!QDELETED(src))
 		if(!fulltile)
 			return
@@ -93,16 +88,13 @@
 	for(var/direction in GLOB.cardinals)
 		var/turf/closed/adj_turf = get_step(src, direction)
 		if(istype(adj_turf, /turf/closed/wall)) //dedicated for walls, anything else goes in the else...
-			bordWall = TRUE
 			trim_overlay = mutable_appearance(border_icon, "window_trim_[direction]")
 			add_overlay(trim_overlay)
 			continue
-		else
-			for(var/obj/machinery/door/airlock/STUCK_AIRLOCK_STUCK_PLEASE_I_BEG_YOU in adj_turf)
-				bordDoor = TRUE
-				trim_overlay = mutable_appearance(border_icon, "window_trim_[direction]")
-				add_overlay(trim_overlay)
-				continue
+		if(locate(/obj/machinery/door/airlock) in adj_turf)
+			trim_overlay = mutable_appearance(border_icon, "window_trim_[direction]")
+			add_overlay(trim_overlay)
+			continue
 
 //This proc is used to update the icons of nearby windows.
 /obj/structure/window/proc/update_nearby_icons()
@@ -407,17 +399,13 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window)
 /obj/structure/window/proc/spawnDebris(location)
 	. = list()
 	if (plasma_made)
-		. += new /obj/item/shard/plasma(location)
+		. += new /obj/item/shard/plasma(location, glass_amount)
 		. += new /obj/effect/decal/cleanable/glass/plasma(location)
-		if (fulltile)
-			. += new /obj/item/shard/plasma(location)
 	else
-		. += new /obj/item/shard(location)
+		. += new /obj/item/shard(location, glass_amount)
 		. += new /obj/effect/decal/cleanable/glass(location)
-		if (fulltile)
-			. += new /obj/item/shard(location)
 	if (reinf)
-		. += new /obj/item/stack/rods(location, (fulltile ? 2 : 1))
+		. += new /obj/item/stack/rods(location, glass_amount)
 
 /obj/structure/window/proc/post_rotation(mob/user, degrees)
 	air_update_turf(TRUE, FALSE)
@@ -452,10 +440,12 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window)
 	if(!density)
 		return TRUE
 	if(fulltile || (dir == to_dir))
-		return 0
-	return 1
+		return TRUE
+	return FALSE
 
 /obj/structure/window/GetExplosionBlock()
-	return reinf && fulltile ? real_explosion_block : 0
-
+	if(reinf && fulltile)
+		return real_explosion_block
+	else
+		return FALSE
 
