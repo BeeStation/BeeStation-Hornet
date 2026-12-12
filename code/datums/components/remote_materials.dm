@@ -15,8 +15,8 @@ handles linking back and forth.
 	var/category
 	var/allow_standalone
 	var/local_size = INFINITY
-	/// Should we connect to the roundstart ore silo?
-	var/should_connect
+	/// Callback used to connect roundstart machines after everything is initialized
+	var/datum/callback/connection
 	///Flags used when converting inserted materials into their component materials.
 	var/mat_container_flags = NONE
 
@@ -33,22 +33,27 @@ handles linking back and forth.
 	RegisterSignal(parent, COMSIG_PARENT_RECEIVE_BUFFER, PROC_REF(receive_buffer))
 
 	var/turf/T = get_turf(parent)
-	if (force_connect || (auto_connect && mapload && is_station_level(T.z)))
-		should_connect = TRUE
+	var/should_connect = force_connect || (auto_connect && mapload && is_station_level(T.z))
+	if (mapload)
+		connection = CALLBACK(src, PROC_REF(init_storage), should_connect)
+		SSticker.OnRoundstart(connection)
+	else
+		init_storage(should_connect)
 
-/datum/component/remote_materials/RegisterWithParent()
+/datum/component/remote_materials/proc/init_storage(should_connect) // We attempt to connect to the roundstart silo
+	connection = null
 	if (should_connect)
-		var/obj/machinery/ore_silo/default_silo = GLOB.ore_silo_default
-		if (!QDELETED(default_silo))
-			set_silo(default_silo)
-			if (silo)
-				silo.connected += src
-				mat_container = silo.GetComponent(/datum/component/material_container)
-		should_connect = FALSE
+		set_silo(GLOB.ore_silo_default)
+		if (silo)
+			silo.connected += src
+			mat_container = silo.GetComponent(/datum/component/material_container)
 	if (!mat_container && allow_standalone)
 		_MakeLocal()
 
 /datum/component/remote_materials/Destroy()
+	if (connection)
+		LAZYREMOVE(SSticker.round_start_events, connection)
+		connection = null
 	if (silo)
 		silo.connected -= src
 		SStgui.update_uis(silo)

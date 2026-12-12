@@ -1,0 +1,10 @@
+author: VmpOS2NHSkhkejA9
+delete-after: true
+changes:
+  - map: The engineering protolathe and circuit imprinter now has a dedicated room
+      on every map except kilo and echo, not just meta, fland and delta. The boxstation
+      engineering lobby has been reworked to make room for this.
+  - balance: The engineering protolathe and circuit imprinter rooms now require tech
+      storage access to access. This notably forbids security officers assigned to
+      the department from accessing them freely.
+  - balance: Atmospheric technicians now have tech storage access by default.

@@ -224,7 +224,7 @@
 	name = "Baklava pie"
 	result = /obj/item/food/pie/baklava
 	reqs = list(
-		/obj/item/food/butter = 2,
+		/obj/item/food/butterslice = 2,
 		/obj/item/food/tortilla = 4,	//Layers
 		/obj/item/food/grown/oat = 4
 	)
