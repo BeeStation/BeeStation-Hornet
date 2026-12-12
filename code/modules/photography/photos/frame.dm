@@ -72,6 +72,8 @@
 	var/persistence_id
 	var/can_decon = TRUE
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/picture_frame, 32)
+
 #define FRAME_DEFINE(id) /obj/structure/sign/picture_frame/##id/persistence_id = #id
 
 //Put default persistent frame defines here!

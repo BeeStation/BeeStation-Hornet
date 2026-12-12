@@ -4,9 +4,7 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "ab" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/structure/chair/stool/directional/west,
 /turf/open/floor/iron/dark,
 /area/template_noop)
@@ -53,9 +51,7 @@
 "an" = (
 /obj/structure/table,
 /obj/machinery/chem_dispenser/drinks/beer,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "ao" = (
@@ -66,9 +62,7 @@
 /turf/open/floor/carpet,
 /area/template_noop)
 "aq" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/carpet,
 /area/template_noop)
 "au" = (
@@ -76,9 +70,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "av" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/west,
 /obj/structure/chair/fancy/comfy{
 	color = "#666666";
 	dir = 4
@@ -117,9 +109,7 @@
 /obj/item/reagent_containers/cup/glass/bottle/gin{
 	pixel_y = 8
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "aB" = (
@@ -142,9 +132,7 @@
 /turf/open/floor/iron/stairs/medium,
 /area/template_noop)
 "aI" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/iron/stairs/right,
 /area/template_noop)
 "aJ" = (
@@ -156,9 +144,8 @@
 "aK" = (
 /obj/structure/closet/firecloset,
 /obj/effect/decal/cleanable/cobweb,
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
@@ -226,9 +213,7 @@
 /obj/structure/chair{
 	dir = 8
 	},
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /obj/effect/decal/cleanable/blood/oil{
 	icon_state = "floor6"
 	},
@@ -242,9 +227,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "aZ" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/west,
 /obj/effect/spawner/random/maintenance,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/wood,
@@ -254,9 +237,7 @@
 /turf/open/floor/wood,
 /area/template_noop)
 "ry" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)

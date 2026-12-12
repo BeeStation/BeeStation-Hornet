@@ -50,9 +50,7 @@
 /turf/open/floor/wood,
 /area/template_noop)
 "j" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/table_frame/wood,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -69,9 +67,7 @@
 /area/template_noop)
 "n" = (
 /obj/structure/chair/office,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "o" = (
@@ -262,7 +258,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/canvas/twentythree_twentythree,
 /obj/item/canvas/twentythree_twentythree,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "X" = (
