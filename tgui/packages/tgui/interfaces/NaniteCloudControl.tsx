@@ -463,7 +463,7 @@ function ProgramEntry(props) {
                 <Stack vertical>
                   {rules.map((rule) => (
                     <Stack.Item key={`${rule.id}-${rule.display}`}>
-                      {combineSelection && rule.combinable && (
+                      {combineSelection && !!rule.combinable && (
                         <Button.Checkbox
                           checked={toCombine.includes(rule.id)}
                           onClick={() => {
