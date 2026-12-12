@@ -138,6 +138,14 @@
   - bugfix: fixed mech movement, lights and equipment consuming and producing 1/10th
       of the intended amount of cell charge.
 2026-12-12:
+  VmpOS2NHSkhkejA9:
+  - map: The engineering protolathe and circuit imprinter now has a dedicated room
+      on every map except kilo and echo, not just meta, fland and delta. The boxstation
+      engineering lobby has been reworked to make room for this.
+  - balance: The engineering protolathe and circuit imprinter rooms now require tech
+      storage access to access. This notably forbids security officers assigned to
+      the department from accessing them freely.
+  - balance: Atmospheric technicians now have tech storage access by default.
   ? rkz, Profakos, strandsofivy, Jacquerel, tralezab, timothymtorres, MTandi, Wallemations,
     StrangeWeirdKitten, BobDABuilder9001, 00-Steven, Gboster-0, lelandkemble, ArcaneMusic,
     mrmanlikesbt
