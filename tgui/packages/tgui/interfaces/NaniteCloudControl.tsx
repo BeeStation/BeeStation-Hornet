@@ -157,6 +157,7 @@ function NaniteDiskBox(props) {
           <Section
             title="Info"
             level={2}
+            mb={1}
           >
             <ProgramInfoBox program={disk} editable />
           </Section>
@@ -202,31 +203,35 @@ function ProgramEditor(props) {
   );
   return (
     <>
-      <Stack mt={1}>
-        <Stack.Item grow basis={0}>
-          <Section title="Codes" mr={1}>
-          <LabeledList>
-            {code('Activation', 'activation_code')}
-            {code('Deactivation', 'deactivation_code')}
-            {code('Kill', 'kill_code')}
-            {!!program.can_trigger && code('Trigger', 'trigger_code')}
-          </LabeledList>
-          </Section>
-        </Stack.Item>
-        <Stack.Item grow basis={0}>
-          <Section title="Delays" ml={1}>
-          <LabeledList>
-            {delay('Restart Timer', 'timer_restart')}
-            {delay('Shutdown Timer', 'timer_shutdown')}
-            {!!program.can_trigger && (
-              <>
-                {delay('Trigger Repeat Timer', 'timer_trigger')}
-                {delay('Trigger Delay', 'timer_trigger_delay')}
-              </>
-            )}
-          </LabeledList>
-          </Section>
-        </Stack.Item>
+      <Stack>
+          <Stack.Item
+            grow
+            basis={0}
+            style={{ marginRight: '6px' }}
+          >
+            <Section title="Codes">
+              <LabeledList>
+                {code('Activation', 'activation_code')}
+                {code('Deactivation', 'deactivation_code')}
+                {code('Kill', 'kill_code')}
+                {!!program.can_trigger && code('Trigger', 'trigger_code')}
+              </LabeledList>
+            </Section>
+          </Stack.Item>
+          <Stack.Item grow basis={0}>
+            <Section title="Delays">
+              <LabeledList>
+                {delay('Restart Timer', 'timer_restart')}
+                {delay('Shutdown Timer', 'timer_shutdown')}
+                {!!program.can_trigger && (
+                  <>
+                    {delay('Trigger Repeat Timer', 'timer_trigger')}
+                    {delay('Trigger Delay', 'timer_trigger_delay')}
+                  </>
+                )}
+              </LabeledList>
+            </Section>
+          </Stack.Item>
       </Stack>
       {!!program.has_extra_settings && (
         <ProgramExtraInfo extra_settings={program.extra_settings} editable />
@@ -383,13 +388,17 @@ function ProgramEntry(props) {
       >
         <>
           <ProgramInfoBox program={program} />
-          <Stack mt={1}>
-            <Stack.Item grow basis={0}>
-              <ProgramCodes {...program} spacing />
-            </Stack.Item>
-            <Stack.Item grow basis={0}>
-              <ProgramDelays {...program} spacing />
-            </Stack.Item>
+          <Stack>
+              <Stack.Item
+                grow
+                basis={0}
+                style={{ marginRight: '6px' }}
+              >
+                <ProgramCodes {...program} />
+              </Stack.Item>
+              <Stack.Item grow basis={0}>
+                <ProgramDelays {...program} />
+              </Stack.Item>
           </Stack>
           {!!program.has_extra_settings && (
             <ProgramExtraInfo extra_settings={program.extra_settings} />
@@ -453,8 +462,8 @@ function ProgramEntry(props) {
               {program.has_rules ? (
                 <Stack vertical>
                   {rules.map((rule) => (
-                    <Stack.Item key={rule.display}>
-                      {combineSelection && (
+                    <Stack.Item key={`${rule.id}-${rule.display}`}>
+                      {combineSelection && rule.combinable && (
                         <Button.Checkbox
                           checked={toCombine.includes(rule.id)}
                           onClick={() => {
@@ -506,7 +515,7 @@ function ProgramInfoBox(props) {
   } = program;
 
   return (
-    <Stack vertical p={1}>
+    <Stack vertical p={1} mb={1}>
       <Stack.Item>
         <Stack>
           <Stack.Item>{desc}</Stack.Item>
@@ -581,11 +590,10 @@ function ProgramCodes(props) {
     kill_code,
     trigger_code,
     can_trigger,
-    spacing,
   } = props;
 
   return (
-    <Section title="Codes" mr={spacing ? 1 : 0}>
+    <Section title="Codes">
       <LabeledList>
         <LabeledList.Item label="Activation">
           {activation_code}
@@ -609,11 +617,10 @@ function ProgramDelays(props) {
     timer_trigger,
     timer_trigger_delay,
     can_trigger,
-    spacing,
   } = props;
 
   return (
-    <Section title="Delays" ml={spacing ? 1 : 0}>
+    <Section title="Delays">
       <LabeledList>
         <LabeledList.Item label="Restart Timer">
           {timer_restart} s

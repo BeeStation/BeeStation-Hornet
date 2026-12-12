@@ -161,6 +161,7 @@
 						"display" = nanite_rule.display(),
 						"program_id" = id,
 						"id" = rule_id,
+						"combinable" = nanite_rule.combinable,
 					))
 					rule_id++
 
@@ -347,7 +348,12 @@
 				playsound(src, 'sound/machines/terminal/terminal_prompt.ogg', 50, 0)
 				var/datum/component/nanites/nanites = backup.nanites
 				var/datum/nanite_program/P = nanites.programs[text2num(params["program_id"])]
-				var/datum/nanite_rule/rule = P.rules[text2num(params["rule_id"])]
+				var/rule_id = text2num(params["rule_id"])
+				if(!P || !rule_id || rule_id < 1 || rule_id > length(P.rules))
+					return
+				var/datum/nanite_rule/rule = P.rules[rule_id]
+				if(!rule)
+					return
 				rule.remove()
 				balloon_alert(usr, "removed rule")
 
@@ -359,6 +365,8 @@
 				playsound(src, 'sound/machines/terminal/terminal_prompt.ogg', 50, 0)
 				var/datum/component/nanites/nanites = backup.nanites
 				var/datum/nanite_program/program = nanites.programs[text2num(params["program_id"])]
+				if(!program)
+					return
 				if(!islist(params["rule_ids"]))
 					return
 				if(length(params["rule_ids"]) <= 1)
@@ -372,7 +380,10 @@
 				var/list/datum/nanite_rule/rules_to_copy = list()
 				var/list/rule_displays = list()
 				for(var/rule_id in params["rule_ids"])
-					var/datum/nanite_rule/rule = program.rules[text2num(rule_id)]
+					var/numeric_rule_id = text2num(rule_id)
+					if(!numeric_rule_id || numeric_rule_id < 1 || numeric_rule_id > length(program.rules))
+						continue
+					var/datum/nanite_rule/rule = program.rules[numeric_rule_id]
 					if(!rule)
 						continue
 					if(!rule.combinable)
