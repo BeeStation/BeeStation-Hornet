@@ -64,7 +64,7 @@
 /area/shuttle/arrival)
 "m" = (
 /obj/structure/grille,
-/obj/structure/window/reinforced/shuttle,
+/obj/structure/window/fulltile/reinforced/shuttle,
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "arrivy";
 	name = "ship Shutters"
