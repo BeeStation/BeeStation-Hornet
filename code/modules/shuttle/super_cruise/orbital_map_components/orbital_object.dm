@@ -11,10 +11,10 @@
 	//Position of the object (0,0) is the center of the map.
 	//Position is in kilometers
 	//If this is modified, on_body_move() MUST be called. (Really this should be a helper proc)
-	var/datum/orbital_vector/position = new()
+	var/vector/position = vector(0, 0)
 	//Velocity of the object
 	//KILOMETERS PER SECOND
-	var/datum/orbital_vector/velocity = new()
+	var/vector/velocity = vector(0, 0)
 	//Static objects don't get moved.
 	var/static_object = FALSE
 	//Does the object actively thrust to maintain a stable orbit?
@@ -58,7 +58,7 @@
 	//Add to this when you want THIS objects collision proc to be called.
 	var/collision_flags = NONE
 
-/datum/orbital_object/New(datum/orbital_vector/position, datum/orbital_vector/velocity, orbital_map_index)
+/datum/orbital_object/New(vector/position, vector/velocity, orbital_map_index)
 	if(orbital_map_index)
 		src.orbital_map_index = orbital_map_index
 	if(position)
@@ -67,7 +67,7 @@
 		src.velocity = velocity
 	var/static/created_amount = 0
 	unique_id = "ObjID[++created_amount]"
-	. = ..()
+
 	//Calculate relevant grav range
 	relevant_gravity_range = sqrt((mass * GRAVITATIONAL_CONSTANT) / MINIMUM_EFFECTIVE_GRAVITATIONAL_ACCEELRATION)
 	//Process this
@@ -112,20 +112,20 @@
 		//Find relevant gravitational bodies.
 		var/list/gravitational_bodies =parent_map.get_relevnant_bodies(src)
 		//Calculate acceleration vector
-		var/datum/orbital_vector/acceleration_per_second = new()
+		var/vector/acceleration_per_second = vector(0, 0)
 		//Calculate gravity
 		for(var/datum/orbital_object/gravitational_body as anything in gravitational_bodies)
 			//https://en.wikipedia.org/wiki/Gravitational_acceleration
-			var/distance = position.DistanceTo(gravitational_body.position)
+			var/distance = vector_distance(position, gravitational_body.position)
 			if(!distance)
 				continue
-			var/acceleration_amount = (GRAVITATIONAL_CONSTANT * gravitational_body.mass) / (distance * distance)
+			var/acceleration_amount = (GRAVITATIONAL_CONSTANT * gravitational_body.mass) / (distance**2)
 			//Calculate acceleration direction
-			var/datum/orbital_vector/direction = new (gravitational_body.position.x - position.x, gravitational_body.position.y - position.y)
-			direction.NormalizeSelf()
-			direction.ScaleSelf(acceleration_amount)
+			var/vector/direction = gravitational_body.position - position
+			direction.Normalize()
+			direction *= acceleration_amount
 			//Add on the gravitational acceleration
-			acceleration_per_second.AddSelf(direction)
+			acceleration_per_second += direction
 		//Divide acceleration per second by the tick rate
 		accelerate_towards(acceleration_per_second, delta_time)
 
@@ -135,26 +135,25 @@
 	//Some objects may automatically thrust to maintain a stable orbit
 	if(maintain_orbit && target_orbital_body)
 		//Velocity should always be perpendicular to the planet
-		var/datum/orbital_vector/perpendicular_vector = new(position.y - target_orbital_body.position.y, target_orbital_body.position.x - position.x)
+		var/vector/perpendicular_vector = vector(position.y - target_orbital_body.position.y, target_orbital_body.position.x - position.x)
 		//Calculate the relative velocity we should have
-		perpendicular_vector.NormalizeSelf()
-		perpendicular_vector.ScaleSelf(relative_velocity_required)
+		perpendicular_vector.Normalize()
+		perpendicular_vector *= relative_velocity_required
+		perpendicular_vector += target_orbital_body.velocity
 		//Set it because we are a lazy shit
-		velocity = perpendicular_vector.AddSelf(target_orbital_body.velocity)
+		velocity = perpendicular_vector
 
 	//===================================
 	// MOVEMENT
 	//===================================
 	//Remember this
-	var/prev_x = position.x
-	var/prev_y = position.y
+	var/vector/previous_position = vector(position)
 
 	//Move the gravitational body.
-	var/datum/orbital_vector/vel_new = new(velocity.x * delta_time * velocity_multiplier, velocity.y * delta_time * velocity_multiplier)
-	position.AddSelf(vel_new)
+	position += velocity * delta_time * velocity_multiplier
 
 	//Oh we moved btw
-	parent_map.on_body_move(src, prev_x, prev_y)
+	parent_map.on_body_move(src, previous_position)
 
 	//===================================
 	// COLLISION CHECKING
@@ -163,44 +162,43 @@
 	LAZYCLEARLIST(colliding_with)
 
 	//Calculate our current position
-	var/section_x = round(position.x / ORBITAL_MAP_ZONE_SIZE)
-	var/section_y = round(position.y / ORBITAL_MAP_ZONE_SIZE)
+	var/vector/section_vector = round(position / ORBITAL_MAP_ZONE_SIZE)
 
-	var/position_key = "[section_x],[section_y]"
+	var/position_key = "[section_vector.x],[section_vector.y]"
 	var/valid_side_key = "none"
 	var/valid_front_key = "none"
 	var/valid_corner_key = "none"
 
 	var/dir_flags = NONE
 
-	var/segment_x = (position.x + abs(section_x) * ORBITAL_MAP_ZONE_SIZE) % ORBITAL_MAP_ZONE_SIZE
-	var/segment_y = (position.y + abs(section_y) * ORBITAL_MAP_ZONE_SIZE) % ORBITAL_MAP_ZONE_SIZE
+	var/segment_x = (position.x + abs(section_vector.x) * ORBITAL_MAP_ZONE_SIZE) % ORBITAL_MAP_ZONE_SIZE
+	var/segment_y = (position.y + abs(section_vector.y) * ORBITAL_MAP_ZONE_SIZE) % ORBITAL_MAP_ZONE_SIZE
 
 	if(segment_x < ORBITAL_MAP_ZONE_SIZE / 3)
-		valid_side_key = "[section_x - 1],[section_y]"
+		valid_side_key = "[section_vector.x - 1],[section_vector.y]"
 		dir_flags |= WEST
 	else if(segment_x > 2 * (ORBITAL_MAP_ZONE_SIZE / 3))
-		valid_side_key = "[section_x + 1],[section_y]"
+		valid_side_key = "[section_vector.x + 1],[section_vector.y]"
 		dir_flags |= EAST
 
 	if(segment_y < ORBITAL_MAP_ZONE_SIZE / 3)
-		valid_front_key = "[section_x],[section_y - 1]"
+		valid_front_key = "[section_vector.x],[section_vector.y - 1]"
 		dir_flags |= SOUTH
 	else if(segment_y > 2 * (ORBITAL_MAP_ZONE_SIZE / 3))
-		valid_front_key = "[section_x],[section_y + 1]"
+		valid_front_key = "[section_vector.x],[section_vector.y + 1]"
 		dir_flags |= NORTH
 
 	//Check multiple zones
 	if(dir_flags & EAST)
 		if(dir_flags & NORTH)
-			valid_corner_key = "[section_x + 1],[section_y + 1]"
+			valid_corner_key = "[section_vector.x + 1],[section_vector.y + 1]"
 		else if(dir_flags & SOUTH)
-			valid_corner_key = "[section_x + 1],[section_y - 1]"
+			valid_corner_key = "[section_vector.x + 1],[section_vector.y - 1]"
 	else if(dir_flags & WEST)
 		if(dir_flags & NORTH)
-			valid_corner_key = "[section_x - 1],[section_y + 1]"
+			valid_corner_key = "[section_vector.x - 1],[section_vector.y + 1]"
 		else if(dir_flags & SOUTH)
-			valid_corner_key = "[section_x - 1],[section_y - 1]"
+			valid_corner_key = "[section_vector.x - 1],[section_vector.y - 1]"
 
 	var/list/valid_objects = list()
 
@@ -215,16 +213,13 @@
 		valid_objects += parent_map.collision_zone_bodies[valid_corner_key]
 
 	//Track our delta positional values for collision detection purposes
-	var/delta_x = position.x - prev_x
-	var/delta_y = position.y - prev_y
+	var/vector/delta_vector = position - previous_position
 
-	for(var/datum/orbital_object/object as anything in valid_objects)
-		if(object == src)
-			continue
+	for(var/datum/orbital_object/object as anything in valid_objects - src)
 		if(!(object.collision_type & collision_flags) && !(object.static_object && (collision_type & object.collision_flags)))
 			continue
-		var/distance = object.position.DistanceTo(position)
-		if(distance < radius + object.radius)
+
+		if(vector_distance(object.position, position) < radius + object.radius)
 			//Collision
 			LAZYADD(colliding_with, object)
 			collision(object)
@@ -239,33 +234,25 @@
 			//Detects collisions for when 2 objects pass each other.
 			//Get the intersection point
 			//Must be between 0 and 1
-			var/other_x
-			var/other_y
-			var/other_delta_x = object.velocity.x
-			var/other_delta_y = object.velocity.y
+			var/vector/other_vector
+			var/vector/other_delta_vector = object.velocity
 			if(object.last_update_tick == last_update_tick)
 				//They are on the same tick as us
-				other_x = object.position.x - other_delta_x
-				other_y = object.position.y - other_delta_y
+				other_vector = object.position - other_delta_vector
 			else
 				//They are still on the previous tick
-				other_x = object.position.x
-				other_y = object.position.y
+				other_vector = object.position
 			//ALRIGHT LETS DO THE CHECK
 			//Reassign variables for ease of read.
-			var/px = prev_x
-			var/py = prev_y
-			var/vx = delta_x
-			var/vy = delta_y
-			var/px2 = other_x
-			var/py2 = other_y
-			var/vx2 = other_delta_x
-			var/vy2 = other_delta_y
+			var/vector/pv = previous_position
+			var/vector/vv = delta_vector
+			var/vector/pv2 = other_vector
+			var/vector/vv2 = other_delta_vector
 			//Both must be moving
-			if((vx || vy) && (vx2 || vy2))
+			if((vv.x || vv.y) && (vv2.x || vv2.y))
 				//Collision between 2 vectors using simultaneous equations.
-				var/mu = (vx * py2 + vy * px - py * vx - vy * px2) / (vy * vx2 - vx * vy2)
-				var/lambda = (px2 + vx2 * mu - px) / vx
+				var/mu = (vv.x * pv2.y + vv.y * pv.x - pv.y * vv.x - vv.y * pv2.x) / (vv.y * vv2.x - vv.x * vv2.y)
+				var/lambda = (pv2.x + vv2.x * mu - pv.x) / vv.x
 				if(lambda >= 0 && lambda <= 1 && mu >= 0 && mu <= 1)
 					//Collision
 					LAZYADD(colliding_with, object)
@@ -275,8 +262,8 @@
 		collision_ignored = FALSE
 
 //We do a little suvatting
-/datum/orbital_object/proc/accelerate_towards(datum/orbital_vector/acceleration_vector, time)
-	velocity.AddSelf(acceleration_vector.ScaleSelf(time))
+/datum/orbital_object/proc/accelerate_towards(vector/acceleration_vector, time)
+	velocity += acceleration_vector * time
 
 //Called when we collide with another orbital object.
 //Make sure to check if(other.collision_ignored || collision_ignored)
@@ -286,37 +273,31 @@
 /datum/orbital_object/proc/set_orbitting_around_body(datum/orbital_object/target_body, orbit_radius = 10, force = FALSE)
 	if(orbitting && !force)
 		return
-	var/prev_x = position.x
-	var/prev_y = position.y
+	var/vector/previous_position = vector(position)
 	orbitting = TRUE
 	//Calculates the required velocity for the object to orbit around the target body.
 	//Hopefully the planets gravity doesn't fuck with each other too hard.
 	//Set position
-	var/delta_x = -position.x
-	var/delta_y = -position.y
-	position.x = target_body.position.x + orbit_radius
-	position.y = target_body.position.y
-	delta_x += position.x
-	delta_y += position.y
-	//Move all orbitting b()odies too.
-	if(orbitting_bodies)
-		for(var/datum/orbital_object/object in orbitting_bodies)
-			object.position.AddSelf(new /datum/orbital_vector(delta_x, delta_y))
+	var/vector/delta_vector = position * -1
+	position = vector(target_body.position.x + orbit_radius, target_body.position.y)
+	delta_vector += position
+	//Move all orbitting bodies too.
+	for(var/datum/orbital_object/object in orbitting_bodies)
+		MOVE_ORBITAL_BODY(object, object.position + delta_vector)
 	//Set velocity
 	var/relative_velocity = sqrt((GRAVITATIONAL_CONSTANT * (target_body.mass + mass)) / orbit_radius)
-	velocity.x = target_body.velocity.x
-	velocity.y = target_body.velocity.y + relative_velocity
+	velocity = vector(target_body.velocity.x, target_body.velocity.y + relative_velocity)
 	//Set random angle
 	var/random_angle = rand(0, 360)	//Is cos and sin in radians?
-	position.RotateSelf(random_angle)
-	velocity.RotateSelf(random_angle)
+	position.Turn(random_angle)
+	velocity.Turn(random_angle)
 	//Update target
 	target_orbital_body = target_body
 	LAZYADD(target_body.orbitting_bodies, src)
 	relative_velocity_required = relative_velocity
 	//We moved, make sure to update the map.
 	var/datum/orbital_map/parent_map = SSorbits.orbital_maps[orbital_map_index]
-	parent_map.on_body_move(src, prev_x, prev_y)
+	parent_map.on_body_move(src, previous_position)
 
 /datum/orbital_object/proc/post_map_setup()
 	return

@@ -175,5 +175,9 @@
 	while(length(.) < n_length)
 		. += "[rand(0, 9)]" // we directly write into the return value (.) here
 
+/proc/vector_distance(vector/vector_a, vector/vector_b)
+	var/vector/delta = vector_b - vector_a
+	return abs(delta.size)
+
 /// Value or the next integer in a positive direction: Ceil(-1.5) = -1 , Ceil(1.5) = 2
 #define Ceil(value) ( -round(-(value)) )
