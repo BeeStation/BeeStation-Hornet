@@ -61,20 +61,23 @@
 //merges adjacent full-tile windows into one
 /obj/structure/window/update_overlays()
 	. = ..()
-	if(!QDELETED(src))
-		if(!fulltile)
-			return
-		if(smoothing_flags & (SMOOTH_CORNERS|SMOOTH_BITMASK))
-			QUEUE_SMOOTH(src)
-		var/ratio = atom_integrity / max_integrity
-		ratio = ceil(ratio*4) * 25
-		cut_overlay(crack_overlay)
-		if(ratio <= 75)
-			crack_overlay = mutable_appearance('icons/obj/structures/window_damage.dmi', "damage_[damagevariant]_[ratio]", -(layer+0.1), alpha = rand(200,254) )
-			crack_overlay.color = rgb(rand(245,255), rand(245,255), rand(225,255))
-			add_overlay(crack_overlay)
-		if(trim_enabled)
-			windowSmoothLite()
+	if(QDELETED(src))
+		return
+	if(!fulltile)
+		return
+	if(smoothing_flags & (SMOOTH_CORNERS|SMOOTH_BITMASK))
+		QUEUE_SMOOTH(src)
+	var/ratio = atom_integrity / max_integrity
+	//ratio damage is now in 4 (80-60-40-20), if you wish to change that, next step is in a ratio of 10!
+	ratio = ceil(ratio * 5) * 20
+	. -= crack_overlay
+	//first break state possible to see
+	if(ratio <= 80)
+		crack_overlay = mutable_appearance('icons/obj/structures/window_damage.dmi', "damage_[damagevariant]_[ratio]", -(layer+0.1), alpha = rand(200,254) )
+		crack_overlay.color = rgb(rand(245,255), rand(245,255), rand(225,255))
+		. += crack_overlay
+	if(trim_enabled)
+		windowSmoothLite()
 
 /// Before I get eviscerated by more skilled coders saying "JUST USE 8-BIT SMOOTHING ALREADY", let me learn how to code in dm properly, and really i can't see an instance
 /// where *that* was used to append an icon on top of an already smoothing item, or any other case like that really, so...
@@ -129,11 +132,13 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window)
 	if(reinf && anchored)
 		state = WINDOW_SCREWED_TO_FRAME
 	air_update_turf(TRUE, TRUE)
+	///fulltile exclusive
 	if(fulltile)
 		setDir()
 		obj_flags &= ~BLOCKS_CONSTRUCTION_DIR
 		obj_flags &= ~IGNORE_DENSITY
-		damagevariant = rand(1,9) //it starts from 1, if you're a coder, deal with it, the array start at 1 now :^)
+		///16 window states, enough to ensure that the next one is very unlikely to use the same broken state, also once assigned, should NOT change.
+		damagevariant = rand(0,15)
 		if(trim_enabled)
 			update_appearance()
 	else
