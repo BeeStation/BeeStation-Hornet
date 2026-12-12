@@ -2,6 +2,11 @@
 @use './colors.scss';
 
 .textarea {
+  // Variables used by the tgui-core TextArea styles
+  --input-color: white;
+  --input-color-placeholder: hsla(0, 0%, 100%, 0.45);
+  --space-m: 0.5em;
+
   background-color: hsl(0, 0%, 5.9%);
   border: 1px solid hsl(0, 0%, 14.5%);
   border-radius: 2px;
@@ -13,6 +18,8 @@
   padding: 7px;
   textarea {
     resize: none;
+    scrollbar-width: thin;
+    scrollbar-color: color.scale(colors.$button, $lightness: 20%) transparent;
   }
   // This doesn't work in IE11. Oh well.
   &:focus-within {
@@ -22,9 +29,15 @@
 
 .textarea-lightMode {
   @extend .textarea;
+  --input-color: black;
+  --input-color-placeholder: hsla(0, 0%, 0%, 0.45);
+
   background-color: hsl(0, 0%, 80.8%);
   color: black;
   border-color: colors.$lightBorder;
+  textarea {
+    scrollbar-color: colors.$lightBorder transparent;
+  }
 }
 
 @each $channel, $color in colors.$restricted-channel-map {

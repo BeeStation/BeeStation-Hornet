@@ -1,6 +1,6 @@
 import { clamp } from 'common/math';
 import { createSearch } from 'common/string';
-import { useState } from 'react';
+import { type JSX, useState } from 'react';
 
 import { useBackend } from '../backend';
 import {

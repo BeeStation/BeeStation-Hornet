@@ -3,6 +3,7 @@ import { createSearch } from 'common/string';
 import { sortBy } from 'es-toolkit';
 import { filter, map } from 'es-toolkit/compat';
 import { useState } from 'react';
+import { Floating } from 'tgui-core/components';
 
 import { sendAct, useBackend, useLocalState } from '../../backend';
 import {
@@ -13,7 +14,6 @@ import {
   Icon,
   Input,
   LabeledList,
-  Popper,
   Stack,
 } from '../../components';
 import { CharacterPreview } from '../common/CharacterPreview';
@@ -100,7 +100,6 @@ const ChoicedSelection = (props: {
   selected: string;
   supplementalFeature?: string;
   supplementalValue?: unknown;
-  onClose: () => void;
   onSelect: (value: string) => void;
   searchText: string;
   setSearchText: (value: string) => void;
@@ -179,12 +178,6 @@ const ChoicedSelection = (props: {
                 >
                   Select {props.name}
                 </Box>
-              </Stack.Item>
-
-              <Stack.Item>
-                <Button color="red" onClick={props.onClose}>
-                  X
-                </Button>
               </Stack.Item>
             </Stack>
           </Stack.Item>
@@ -293,16 +286,14 @@ const GenderButton = (props: {
   handleSetGender: (gender: Gender) => void;
   gender: Gender;
 }) => {
-  const [genderMenuOpen, setGenderMenuOpen] = useState(false);
-
   return (
-    <Popper
-      isOpen={genderMenuOpen}
-      onClickOutside={() => setGenderMenuOpen(false)}
+    <Floating
+      stopChildPropagation
+      closeAfterInteract
       placement="right-end"
       content={
         <Box className="theme-generic-yellow">
-          <Stack className="PopupWindow" ml={0.5} p={0.5}>
+          <Stack className="PopupWindow" p={0.5}>
             {[Gender.Male, Gender.Female, Gender.Other].map((gender) => {
               return (
                 <Stack.Item key={gender}>
@@ -310,7 +301,6 @@ const GenderButton = (props: {
                     selected={gender === props.gender}
                     onClick={() => {
                       props.handleSetGender(gender);
-                      setGenderMenuOpen(false);
                     }}
                     fontSize="22px"
                     icon={GENDERS[gender].icon}
@@ -324,131 +314,135 @@ const GenderButton = (props: {
         </Box>
       }
     >
-      <Button
-        onClick={(event) => {
-          setGenderMenuOpen(!genderMenuOpen);
-          event.stopPropagation();
-        }}
-        fontSize="22px"
-        icon={GENDERS[props.gender].icon}
-        tooltip="Gender"
-        tooltipPosition="top"
-      />
-    </Popper>
+      <div>
+        <Button
+          fontSize="22px"
+          icon={GENDERS[props.gender].icon}
+          tooltip="Gender"
+          tooltipPosition="top"
+        />
+      </div>
+    </Floating>
   );
 };
 
-const MainFeature = (props: {
-  catalog: FeatureChoicedServerData & {
-    name: string;
-    supplemental_feature?: string;
-  };
+type CatalogItem = {
+  name: string;
+  supplemental_feature?: string;
+};
+
+type MainFeatureProps = {
+  catalog: FeatureChoicedServerData & CatalogItem;
   currentValue: string;
-  isOpen: boolean;
-  handleClose: () => void;
-  handleOpen: () => void;
   handleSelect: (newClothing: string) => void;
   randomization?: RandomSetting;
   setRandomization: (newSetting: RandomSetting) => void;
-}) => {
-  const { act, data } = useBackend<PreferencesMenuData>();
+};
 
+function MainFeature(props: MainFeatureProps) {
+  const { act, data } = useBackend<PreferencesMenuData>();
   const {
     catalog,
     currentValue,
-    isOpen,
-    handleOpen,
-    handleClose,
     handleSelect,
     randomization,
     setRandomization,
   } = props;
 
   const supplementalFeature = catalog.supplemental_feature;
+
   let [searchText, setSearchText] = useLocalState(
     catalog.name + '_choiced_search',
     '',
   );
-  const handleCloseInternal = () => {
-    handleClose();
-    setSearchText('');
-  };
+
+  const [placement, setPlacement] = useState<'right-start' | 'right-end'>(
+    'right-start',
+  );
 
   return (
-    <Popper
-      placement="bottom-start"
-      isOpen={isOpen}
-      onClickOutside={() => handleCloseInternal()}
-      content={
-        <ChoicedSelection
-          name={catalog.name}
-          catalog={catalog}
-          selected={currentValue}
-          supplementalFeature={supplementalFeature}
-          supplementalValue={
-            supplementalFeature &&
-            data.character_preferences.supplemental_features[
-              supplementalFeature
-            ]
-          }
-          onClose={handleCloseInternal}
-          onSelect={handleSelect}
-          searchText={searchText}
-          setSearchText={setSearchText}
-        />
-      }
-    >
-      <Button
-        onClick={(event) => {
-          event.stopPropagation();
-          if (isOpen) {
-            handleCloseInternal();
-          } else {
-            handleOpen();
+    <>
+      <Floating
+        stopChildPropagation
+        placement={placement}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSearchText('');
           }
         }}
-        style={{
-          height: `${CLOTHING_CELL_SIZE}px`,
-          width: `${CLOTHING_CELL_SIZE}px`,
-        }}
-        position="relative"
-        tooltip={catalog.name}
-        tooltipPosition="right"
-      >
-        <Box
-          className={classes([
-            `${catalog.icon_sheet}32x32`,
-            catalog.icons![currentValue],
-            'centered-image',
-          ])}
-          style={{
-            transform: randomization
-              ? 'translateX(-70%) translateY(-70%) scale(1.1)'
-              : 'translateX(-50%) translateY(-50%) scale(1.3)',
-          }}
-        />
-
-        {randomization && (
-          <RandomizationButton
-            dropdownProps={{
-              dropdownStyle: {
-                bottom: 0,
-                position: 'absolute',
-                right: '1px',
-              },
-
-              onOpen: (event) => {
-                // We're a button inside a button.
-                // Did you know that's against the W3C standard? :)
-                event.cancelBubble = true;
-                event.stopPropagation();
-              },
-            }}
-            value={randomization}
-            setValue={setRandomization}
+        content={
+          <ChoicedSelection
+            name={catalog.name}
+            catalog={catalog}
+            selected={currentValue}
+            supplementalFeature={supplementalFeature}
+            supplementalValue={
+              supplementalFeature &&
+              data.character_preferences.supplemental_features[
+                supplementalFeature
+              ]
+            }
+            onSelect={handleSelect}
+            searchText={searchText}
+            setSearchText={setSearchText}
           />
-        )}
-      </Button>
+        }
+      >
+        <div
+          onMouseEnter={(event) => {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const spaceBelow = window.innerHeight - rect.top;
+            const spaceAbove = rect.bottom;
+            setPlacement(
+              spaceBelow >= spaceAbove ? 'right-start' : 'right-end',
+            );
+          }}
+        >
+          <Button
+            style={{
+              height: `${CLOTHING_CELL_SIZE}px`,
+              width: `${CLOTHING_CELL_SIZE}px`,
+            }}
+            position="relative"
+            tooltip={catalog.name}
+            tooltipPosition="right"
+          >
+            <Box
+              className={classes([
+                `${catalog.icon_sheet}32x32`,
+                catalog.icons![currentValue],
+                'centered-image',
+              ])}
+              style={{
+                transform: randomization
+                  ? 'translateX(-70%) translateY(-70%) scale(1.1)'
+                  : 'translateX(-50%) translateY(-50%) scale(1.3)',
+              }}
+            />
+
+            {randomization && (
+              <RandomizationButton
+                dropdownProps={{
+                  dropdownStyle: {
+                    bottom: 0,
+                    position: 'absolute',
+                    right: '1px',
+                  },
+
+                  onOpen: (event) => {
+                    // We're a button inside a button.
+                    // Did you know that's against the W3C standard? :)
+                    event.cancelBubble = true;
+                    event.stopPropagation();
+                  },
+                }}
+                value={randomization}
+                setValue={setRandomization}
+              />
+            )}
+          </Button>
+        </div>
+      </Floating>
       <Box
         mt={-0.5}
         mb={1}
@@ -461,9 +455,9 @@ const MainFeature = (props: {
       >
         {catalog.name}
       </Box>
-    </Popper>
+    </>
   );
-};
+}
 
 const createSetRandomization =
   (act: typeof sendAct, preference: string) => (newSetting: RandomSetting) => {
@@ -547,9 +541,6 @@ const PreferenceList = (props: {
 
 export const MainPage = (props: { openSpecies: () => void }) => {
   const { act, data } = useBackend<PreferencesMenuData>();
-  const [currentClothingMenu, setCurrentClothingMenu] = useState<string | null>(
-    null,
-  );
   const [multiNameInputOpen, setMultiNameInputOpen] = useState(false);
   const [randomToggleEnabled] = useRandomToggleState();
 
@@ -678,7 +669,7 @@ export const MainPage = (props: { openSpecies: () => void }) => {
               </Stack.Item>
 
               <Stack.Item
-                width={`${CLOTHING_CELL_SIZE * 2 + 15}px`}
+                width={`calc(${CLOTHING_CELL_SIZE * 2}px + 1.75rem + 0.5em)`}
                 className="section-background"
                 p={0.75}
               >
@@ -696,13 +687,6 @@ export const MainPage = (props: { openSpecies: () => void }) => {
                           <MainFeature
                             catalog={catalog}
                             currentValue={clothing}
-                            isOpen={currentClothingMenu === clothingKey}
-                            handleClose={() => {
-                              setCurrentClothingMenu(null);
-                            }}
-                            handleOpen={() => {
-                              setCurrentClothingMenu(clothingKey);
-                            }}
                             handleSelect={createSetPreference(act, clothingKey)}
                             randomization={
                               randomizationOfMainFeatures[clothingKey]

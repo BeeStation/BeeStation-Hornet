@@ -1,39 +1,13 @@
-@use 'sass:color';
-@use 'sass:meta';
+.theme-narsie:root {
+  // Base
+  --color-base: hsl(0, 60%, 1.7%);
+  --color-primary: hsl(0, 60%, 2.9%);
+  --color-secondary: hsl(0, 60%, 2.2%);
+  --base-gradient-spread: 3;
 
-$neutral: hsl(0, 60%, 2.9%);
-$accent: hsl(0, 100%, 18.6%);
-
-@use '../colors.scss' with (
-  $primary: $neutral,
-  $fg-map-keys: (),
-  $bg-map-keys: ()
-);
-@use '../base.scss' with (
-  $color-fg: white,
-  $color-bg: color.scale($neutral, $lightness: -40%),
-  $color-bg-grad-spread: 3%
-);
-
-.theme-narsie {
   // Components
-  @include meta.load-css(
-    '../components/Button.scss',
-    $with: (
-      'color-default': $accent,
-      'color-transparent-text': rgba(227, 240, 255, 0.75)
-    )
-  );
-  @include meta.load-css('../components/ProgressBar.scss');
-  @include meta.load-css('../components/Section.scss');
-
-  // Layouts
-  @include meta.load-css('../layouts/Layout.scss');
-  @include meta.load-css('../layouts/Window.scss');
-  @include meta.load-css(
-    '../layouts/TitleBar.scss',
-    $with: ('background-color': color.scale($neutral, $lightness: -25%))
-  );
+  --button-background-default: hsl(0, 100%, 18.6%);
+  --button-color-transparent: hsla(212, 100%, 94.5%, 0.75);
 
   .Layout__content {
     background-image: none;

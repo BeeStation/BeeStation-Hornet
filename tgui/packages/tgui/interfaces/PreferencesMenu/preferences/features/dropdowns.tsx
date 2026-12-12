@@ -1,10 +1,10 @@
 import { classes } from 'common/react';
 import { capitalizeFirst } from 'common/string';
 import { ReactNode } from 'react';
-import { Dropdown } from 'tgui-core/components';
+import { Dropdown, Tooltip } from 'tgui-core/components';
 
 import { sendAct } from '../../../../backend';
-import { Box, Button, Flex, Stack, Tooltip } from '../../../../components';
+import { Box, Button, Flex, Stack } from '../../../../components';
 import { Feature, FeatureChoicedServerData, FeatureValueProps } from './base';
 
 type DropdownInputProps = FeatureValueProps<

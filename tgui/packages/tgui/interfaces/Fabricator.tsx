@@ -1,16 +1,8 @@
 import { classes } from 'common/react';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import {
-  Box,
-  Button,
-  Dimmer,
-  Flex,
-  Icon,
-  Section,
-  Stack,
-  Tooltip,
-} from '../components';
+import { Box, Button, Dimmer, Flex, Icon, Section, Stack } from '../components';
 import { Window } from '../layouts';
 import { DesignBrowser } from './Fabrication/DesignBrowser';
 import { MaterialAccessBar } from './Fabrication/MaterialAccessBar';
@@ -111,7 +103,7 @@ const ReagentBar = () => {
   );
 };
 
-const Recipe = (props: { design: Design; available: MaterialMap }, context) => {
+const Recipe = (props: { design: Design; available: MaterialMap }) => {
   const { act, data } = useBackend<FabricatorData>();
   const availableReagents = loadedReagents(data);
   const canPrint = (amount: number) =>

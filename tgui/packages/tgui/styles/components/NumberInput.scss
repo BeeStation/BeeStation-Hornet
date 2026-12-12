@@ -1,89 +1,22 @@
 /**
- * Copyright (c) 2020 Aleksej Komarov
- * SPDX-License-Identifier: MIT
+ * Base NumberInput styles come from tgui-core.
+ * This adds the disabled state used by the local NumberInput component.
  */
 
-@use 'sass:color';
-@use '../base.scss';
-@use '../functions.scss' as *;
-@use './Input.scss';
-
-$text-color: Input.$text-color !default;
-$background-color: Input.$background-color !default;
-$border-color: Input.$border-color !default;
-$border-radius: Input.$border-radius !default;
-$disabled-color: color.mix($text-color, $background-color, 50%) !default;
-
-.NumberInput {
-  position: relative;
-  display: inline-block;
-  border: base.em(1px) solid $border-color;
-  border: base.em(1px) solid rgba($border-color, 0.75);
-  border-radius: $border-radius;
-  color: $border-color;
-  background-color: $background-color;
-  padding: 0 base.em(4px);
-  margin-right: base.em(2px);
-  line-height: base.em(17px);
-  text-align: right;
-  overflow: visible;
-  cursor: n-resize;
-}
-
-.NumberInput--fluid {
-  display: block;
-}
-
-.NumberInput__content {
-  margin-left: 0.5em;
-}
-
-.NumberInput__barContainer {
-  position: absolute;
-  top: base.em(2px);
-  bottom: base.em(2px);
-  left: base.em(2px);
-}
-
-.NumberInput__bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: base.em(3px);
-  box-sizing: border-box;
-  border-bottom: base.em(1px) solid $border-color;
-  background-color: $border-color;
-}
-
-.NumberInput__input {
-  display: block;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  border: 0;
-  outline: 0;
-  width: 100%;
-  font-size: base.em(12px);
-  line-height: base.em(17px);
-  height: base.em(17px);
-  margin: 0;
-  padding: 0 0.5em;
-  font-family: Verdana, sans-serif;
-  background-color: $background-color;
-  color: $text-color;
-  text-align: right;
-}
-
 .NumberInput--disabled {
-  border-color: $disabled-color;
+  --number-input-disabled-color: color-mix(
+    in srgb,
+    var(--number-input-color) 50%,
+    var(--number-input-background)
+  );
+  border-color: var(--number-input-disabled-color);
 
   .NumberInput__bar {
-    background-color: $disabled-color;
-    border-color: $disabled-color;
+    background-color: var(--number-input-disabled-color);
+    border-color: var(--number-input-disabled-color);
   }
+
   .NumberInput__content {
-    color: $disabled-color;
+    color: var(--number-input-disabled-color);
   }
 }

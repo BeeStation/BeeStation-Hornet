@@ -1,17 +1,7 @@
-@use 'sass:color';
 @use 'sass:math';
-@use '~tgui/styles/base.scss';
-@use '~tgui/styles/colors.scss';
-@use '~tgui/styles/functions.scss';
-
-$background-color: base.$color-bg-section !default;
-$border-color: color.scale(
-  colors.fg(colors.$primary),
-  $lightness: 75%
-) !default;
 
 .StatBorder {
-  border-left: math.div(1em, 6) solid $border-color;
+  border-left: math.div(1em, 6) solid var(--stat-border-color);
   padding-left: 10px;
   padding-bottom: 6px;
 }
@@ -23,8 +13,8 @@ $border-color: color.scale(
   padding-bottom: 6px;
   background-image: linear-gradient(
     to right,
-    rgba(hsl(272.2, 100%, 70%), 0.08) 0%,
-    rgba(hsl(272.2, 100%, 70%), 0) 40%
+    hsla(272.2, 100%, 70%, 0.08) 0%,
+    hsla(272.2, 100%, 70%, 0) 40%
   );
 }
 
@@ -35,8 +25,8 @@ $border-color: color.scale(
   padding-bottom: 6px;
   background-image: linear-gradient(
     to right,
-    rgba(hsl(0, 71.2%, 53.7%), 0.08) 0%,
-    rgba(hsl(0, 71.2%, 53.7%), 0) 40%
+    hsla(0, 71.2%, 53.7%, 0.08) 0%,
+    hsla(0, 71.2%, 53.7%, 0) 40%
   );
 }
 
@@ -47,8 +37,8 @@ $border-color: color.scale(
   padding-bottom: 6px;
   background-image: linear-gradient(
     to right,
-    rgba(hsl(35.7, 76%, 59.2%), 0.08) 0%,
-    rgba(hsl(35.7, 76%, 59.2%), 0) 40%
+    hsla(35.7, 76%, 59.2%, 0.08) 0%,
+    hsla(35.7, 76%, 59.2%, 0) 40%
   );
 }
 
@@ -59,15 +49,14 @@ $border-color: color.scale(
   padding-bottom: 6px;
   background-image: linear-gradient(
     to right,
-    rgba(hsl(135, 66.1%, 48.6%), 0.08) 0%,
-    rgba(hsl(135, 66.1%, 48.6%), 0) 40%
+    hsla(135, 66.1%, 48.6%, 0.08) 0%,
+    hsla(135, 66.1%, 48.6%, 0) 40%
   );
 }
 
 .StatBackground {
   position: relative;
-  background-color: functions.fake-alpha($background-color, base.$color-bg);
-  background-color: $background-color;
+  background-color: var(--color-section);
   box-sizing: border-box;
   padding-top: 5px;
   min-height: 99%;

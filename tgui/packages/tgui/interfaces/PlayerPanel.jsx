@@ -1,5 +1,6 @@
 /* eslint-disable react/prefer-stateless-function */
 import { Component } from 'react';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../backend';
 import {
@@ -13,7 +14,6 @@ import {
   Section,
   Table,
   Tabs,
-  Tooltip,
 } from '../components';
 import { ButtonCheckbox } from '../components/Button';
 import { COLORS } from '../constants';
@@ -184,15 +184,19 @@ export const PlayerPanel = (_) => {
             content="Auto-Update Interval (0 to disable)"
             position="bottom-start"
           >
-            <NumberInput
-              unit="s"
-              width="50px"
-              value={update_interval}
-              onChange={(value) => act('set_update_interval', { value: value })}
-              minValue={0}
-              maxValue={120}
-              step={1}
-            />
+            <Box inline>
+              <NumberInput
+                unit="s"
+                width="50px"
+                value={update_interval}
+                onChange={(value) =>
+                  act('set_update_interval', { value: value })
+                }
+                minValue={0}
+                maxValue={120}
+                step={1}
+              />
+            </Box>
           </Tooltip>
           <Button
             icon="sync-alt"

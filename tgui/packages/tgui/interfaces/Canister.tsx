@@ -1,5 +1,6 @@
 import { toFixed } from 'common/math';
 import { BooleanLike } from 'common/react';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import {
@@ -12,7 +13,6 @@ import {
   LabeledControls,
   LabeledList,
   Section,
-  Tooltip,
 } from '../components';
 import { formatSiUnit } from '../format';
 import { Window } from '../layouts';

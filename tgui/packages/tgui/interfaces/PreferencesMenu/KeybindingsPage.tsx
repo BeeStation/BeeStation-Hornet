@@ -1,6 +1,7 @@
 import { isEscape, KEY } from 'common/keys';
 import { range, sortBy } from 'es-toolkit';
 import { Component } from 'react';
+import { Tooltip } from 'tgui-core/components';
 
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';
@@ -10,7 +11,6 @@ import {
   Dimmer,
   KeyListener,
   Stack,
-  Tooltip,
   TrackOutsideClicks,
 } from '../../components';
 import { KeyEvent } from '../../events';

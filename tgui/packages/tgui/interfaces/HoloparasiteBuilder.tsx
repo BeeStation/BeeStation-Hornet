@@ -7,6 +7,7 @@ import {
   RgbColor,
 } from 'common/color';
 import { BooleanLike } from 'common/react';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../backend';
 import {
@@ -26,7 +27,6 @@ import {
   Slider,
   Stack,
   Tabs,
-  Tooltip,
 } from '../components';
 import { Window } from '../layouts';
 import { ColorSelector } from './ColorPickerModal';

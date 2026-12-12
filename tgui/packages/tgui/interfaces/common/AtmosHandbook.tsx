@@ -1,4 +1,5 @@
 import { ReactNode, useState } from 'react';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../../backend';
 import {
@@ -9,7 +10,6 @@ import {
   LabeledList,
   Section,
   Stack,
-  Tooltip,
 } from '../../components';
 
 /**

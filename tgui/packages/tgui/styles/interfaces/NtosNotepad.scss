@@ -1,8 +1,5 @@
-@use '../colors.scss';
-@use 'sass:color';
-
 .options_modal {
   background-color: rgba(25, 25, 25, 0.903);
-  padding: 4px;
-  border-radius: 4px;
+  padding: var(--space-sm);
+  border-radius: var(--border-radius-medium);
 }

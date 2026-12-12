@@ -13,8 +13,8 @@ import {
   Stack,
   Tabs,
   TextArea,
-  Tooltip,
 } from 'tgui/components';
+import { Tooltip } from 'tgui-core/components';
 
 import { getSecurityRecord } from './helpers';
 import { Crime, SECURETAB, SecurityRecordsData } from './types';

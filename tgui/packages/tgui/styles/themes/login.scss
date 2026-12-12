@@ -1,131 +1,129 @@
-@use 'sass:color';
-@use 'sass:meta';
-@use '../functions.scss' as *;
+@use '../base.scss';
 
-$generic: #484455;
-$accent: #4f56a5;
-$accent-2: #ffbf00;
 $title-bar-height: 48px;
+$title-bar-shadow-core-height: 3px;
+$input-height: 30px;
 
-@use '../colors.scss' with (
-  $fg-map-keys: (),
-  $bg-map-keys: (),
-  $primary: $accent
-);
-@use '../base.scss' with (
-  $color-bg: #333333,
-  $color-bg-section: #1a1a1a,
-  $color-bg-grad-spread: 0%,
-  $border-radius: 0px
-);
+.theme-login:root {
+  // Base
+  --color-base: hsl(0, 0%, 20%);
+  --color-section: hsl(0, 0%, 10.2%);
+  --color-primary: hsl(235.1, 35.2%, 47.8%);
+  --color-secondary: var(--color-black);
+  --base-gradient-spread: 0;
+  --border-radius-unit: 0;
 
-.theme-login {
   // Components
-  @include meta.load-css(
-    '../components/Button.scss',
-    $with: (
-      'color-default': black,
-      'border-radius': 0.16em,
-      'color-transparent-text': rgba(227, 240, 255, 0.75)
-    )
-  );
+  --button-background-default: var(--color-black);
+  --button-color-transparent: hsla(212, 100%, 94.5%, 0.75);
+  --button-border-radius: 0.16em;
+  --input-background: var(--color-black);
+  --input-border-color: hsla(30, 6.7%, 5.9%, 0.75);
+  --input-border-color-focus: hsl(0, 0%, 25.1%);
+  --progress-bar-fill: hsl(44.9, 100%, 50%);
+  --progress-bar-background: var(--color-black);
+  --section-title-background: var(--color-black);
+  --section-title-color: hsl(44.9, 100%, 50%);
+
+  // Layouts
+  --titlebar-text: var(--color-white);
+  --titlebar-shadow-color: hsla(60, 100%, 50%, 0.13);
+  --titlebar-shadow-core: hsl(44.9, 100%, 50%);
+
+  // Components
   .Button--color--default {
     box-sizing: content-box;
-    border: 1px solid #100f0edd;
+    border: 1px solid hsla(30, 6.7%, 5.9%, 0.867);
   }
+
   .Button--color--default:focus {
-    border: 1px solid #404040;
+    border: 1px solid hsl(0, 0%, 25.1%);
     transition:
       color 100ms,
       background-color 100ms,
       border 100ms;
-  }
-  @include meta.load-css(
-    '../components/ColorSelectBox.scss',
-    $with: ('color-default': color.scale($generic, $lightness: -20%))
-  );
-  @include meta.load-css(
-    '../components/ProgressBar.scss',
-    $with: ('color-default-fill': $accent-2, 'background-color': black)
-  );
-  @include meta.load-css(
-    '../components/Section.scss',
-    $with: ('title-background-color': black, 'title-text-color': $accent-2)
-  );
-  .Section__title {
-    text-transform: uppercase;
-    font-weight: bold;
-    font-size: 16px;
-    border: none;
-    box-shadow: 0 0 4px #100f0eaa;
-  }
-  .Section {
-    box-shadow: 0 0 4px 4px #100f0edd;
-  }
-
-  @include meta.load-css(
-    '../components/Input.scss',
-    $with: (
-      'border-color': #100f0edd,
-      'background-color': black,
-      'input-height': 30px,
-      'font-size': 12px
-    )
-  );
-  .Input {
-    transition: border-color 0.05s linear;
-  }
-  .Input:focus-within {
-    border-color: #404040;
-  }
-
-  // Layouts
-  @include meta.load-css('../layouts/Layout.scss');
-  @include meta.load-css(
-    '../layouts/Window.scss',
-    $with: ('title-bar-height': $title-bar-height)
-  );
-  @include meta.load-css(
-    '../layouts/TitleBar.scss',
-    $with: (
-      'background-color': black,
-      'text-color': white,
-      'shadow-color': #ffff0021,
-      'shadow-color-core': $accent-2,
-      'shadow-core-height': 3px,
-      'title-bar-height': $title-bar-height
-    )
-  );
-  .TitleBar__title {
-    font-size: 24px;
-    font-weight: bold;
-  }
-
-  @include meta.load-css('../layouts/PopupWindow.scss');
-
-  .Layout__content {
-    background-image: none;
   }
 
   .Button--color--blurple {
     transition:
       color 50ms,
       background-color 50ms;
-    background-color: #5865f2;
+    background-color: hsl(234.9, 85.6%, 64.7%);
     color: white;
+
     &:hover {
       transition:
         color 0ms,
         background-color 0ms;
+      background-color: hsl(234.9, 85.6%, 94.7%);
+      color: white;
     }
+
     &:focus {
       transition:
         color 100ms,
         background-color 100ms;
     }
-    &:hover {
-      background-color: color.adjust(#5865f2, $lightness: 30%);
-      color: white;
-    }
+  }
+
+  .ColorSelectBox {
+    --color-select-box-default: hsl(254.1, 11.1%, 24%);
+  }
+
+  .Section {
+    box-shadow: 0 0 4px 4px hsla(30, 6.7%, 5.9%, 0.867);
+  }
+
+  .Section__title {
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    box-shadow: 0 0 4px hsla(30, 6.7%, 5.9%, 0.667);
+  }
+
+  .Input {
+    line-height: base.em($input-height);
+    transition: border-color 0.05s linear;
+  }
+
+  .Input__input {
+    line-height: base.em($input-height);
+    height: base.em($input-height);
+  }
+
+  // Layouts
+  .Window__rest {
+    top: base.rem($title-bar-height);
+  }
+
+  .TitleBar {
+    border-bottom-width: $title-bar-shadow-core-height;
+  }
+
+  .TitleBar__dragZone {
+    height: base.rem($title-bar-height);
+  }
+
+  .TitleBar__statusIcon {
+    line-height: base.rem($title-bar-height) !important;
+  }
+
+  .TitleBar__title {
+    line-height: base.rem($title-bar-height - 1);
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .TitleBar__statusIcon,
+  .TitleBar__close {
+    height: base.rem($title-bar-height + $title-bar-shadow-core-height);
+    line-height: base.rem(
+      $title-bar-height - 1 + $title-bar-shadow-core-height
+    );
+  }
+
+  .Layout__content {
+    background-image: none;
   }
 }

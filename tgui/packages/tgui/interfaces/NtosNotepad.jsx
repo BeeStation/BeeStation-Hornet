@@ -1,17 +1,15 @@
-import { useBackend, useLocalState } from '../backend';
-import {
-  BufferedTextArea,
-  Button,
-  Popper,
-  Section,
-  Stack,
-} from '../components';
+import { useState } from 'react';
+import { Floating } from 'tgui-core/components';
+
+import { useBackend } from '../backend';
+import { BufferedTextArea, Button, Section, Stack } from '../components';
 import { NtosWindow } from '../layouts';
 
 export const NtosNotepad = (props) => {
   const { act, data } = useBackend();
   const { note, has_paper, has_printer } = data;
-  const [showOptions, setShowOptions] = useLocalState('show_options', false);
+  const [menuKey, setMenuKey] = useState(0);
+  const closeMenu = () => setMenuKey(menuKey + 1);
 
   return (
     <NtosWindow width={400} height={600}>
@@ -19,8 +17,8 @@ export const NtosNotepad = (props) => {
         <Section
           title={'Notes'}
           buttons={
-            <Popper
-              isOpen={showOptions}
+            <Floating
+              key={menuKey}
               placement="bottom-start"
               content={
                 (
@@ -32,7 +30,7 @@ export const NtosNotepad = (props) => {
                         defaultValue="new_log"
                         onCommit={(e, value) => {
                           act('PRG_savelog', { log_name: value });
-                          setShowOptions(false);
+                          closeMenu();
                         }}
                       />
                       {!!has_paper && (
@@ -41,7 +39,7 @@ export const NtosNotepad = (props) => {
                           content="Show Scanned Paper"
                           onClick={() => {
                             act('ShowPaper');
-                            setShowOptions(false);
+                            closeMenu();
                           }}
                         />
                       )}
@@ -51,7 +49,7 @@ export const NtosNotepad = (props) => {
                           content="Print Note"
                           onClick={(e, note) => {
                             act('PrintNote', { print: note });
-                            setShowOptions(false);
+                            closeMenu();
                           }}
                         />
                       )}
@@ -60,15 +58,10 @@ export const NtosNotepad = (props) => {
                 ) || null
               }
             >
-              <Button
-                icon="cog"
-                content="File Options"
-                ml={0.5}
-                onClick={() => {
-                  setShowOptions(!showOptions);
-                }}
-              />
-            </Popper>
+              <div style={{ display: 'inline-block' }}>
+                <Button icon="cog" content="File Options" ml={0.5} />
+              </div>
+            </Floating>
           }
           fill
           fitted

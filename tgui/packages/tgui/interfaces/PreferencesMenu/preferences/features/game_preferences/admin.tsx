@@ -5,10 +5,10 @@ import {
   Flex,
   Icon,
   Input,
-  Popper,
   Section,
   Stack,
 } from 'tgui/components';
+import { Floating } from 'tgui-core/components';
 
 import {
   CheckboxInput,
@@ -49,15 +49,14 @@ export const brief_outfit: Feature<string> = {
       return null;
     }
 
-    let [isOpen, setOpen] = useLocalState('brief_outfit_pref_open', false);
     let [searchText, setSearchText] = useLocalState(
       'brief_outfit_pref_search_text',
       '',
     );
-    const handleCloseInternal = () => {
-      setOpen(false);
-      setSearchText('');
-    };
+    const [menuKey, setMenuKey] = useLocalState(
+      'brief_outfit_pref_menu_key',
+      0,
+    );
 
     const sortedChoices = serverData.choices.sort((aS, bS) => {
       const length = aS.length;
@@ -75,10 +74,14 @@ export const brief_outfit: Feature<string> = {
     });
 
     return (
-      <Popper
+      <Floating
+        key={menuKey}
         placement="bottom-start"
-        isOpen={isOpen}
-        onClickOutside={handleCloseInternal}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSearchText('');
+          }
+        }}
         content={
           <Box
             className="theme-generic-yellow"
@@ -132,7 +135,8 @@ export const brief_outfit: Feature<string> = {
                                 selected={props.value === choice}
                                 onClick={() => {
                                   props.handleSetValue(choice);
-                                  handleCloseInternal();
+                                  setSearchText('');
+                                  setMenuKey(menuKey + 1);
                                 }}
                               >
                                 Select
@@ -148,37 +152,28 @@ export const brief_outfit: Feature<string> = {
           </Box>
         }
       >
-        <Flex pr={2}>
-          <Flex.Item grow>
-            {props.value ? (
-              <>
-                <Box>{serverData.outfit_names[props.value]}</Box>
-                <Box inline textColor="label" mr={1}>
-                  {props.value?.replace('/datum/outfit/', '')}
-                </Box>{' '}
-              </>
-            ) : (
-              <Box>No outfit selected</Box>
-            )}
-          </Flex.Item>
-          <Flex.Item>
-            <Button
-              style={{ 'word-break': 'break-all' }}
-              mt={1}
-              onClick={(event) => {
-                event.stopPropagation();
-                if (isOpen) {
-                  handleCloseInternal();
-                } else {
-                  setOpen(true);
-                }
-              }}
-            >
-              Change
-            </Button>
-          </Flex.Item>
-        </Flex>
-      </Popper>
+        <div>
+          <Flex pr={2}>
+            <Flex.Item grow>
+              {props.value ? (
+                <>
+                  <Box>{serverData.outfit_names[props.value]}</Box>
+                  <Box inline textColor="label" mr={1}>
+                    {props.value?.replace('/datum/outfit/', '')}
+                  </Box>{' '}
+                </>
+              ) : (
+                <Box>No outfit selected</Box>
+              )}
+            </Flex.Item>
+            <Flex.Item>
+              <Button style={{ 'word-break': 'break-all' }} mt={1}>
+                Change
+              </Button>
+            </Flex.Item>
+          </Flex>
+        </div>
+      </Floating>
     );
   },
 };
