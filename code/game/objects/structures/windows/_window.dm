@@ -90,11 +90,9 @@
 		if(istype(adj_turf, /turf/closed/wall)) //dedicated for walls, anything else goes in the else...
 			trim_overlay = mutable_appearance(border_icon, "window_trim_[direction]")
 			add_overlay(trim_overlay)
-			continue
 		if(locate(/obj/machinery/door/airlock) in adj_turf)
 			trim_overlay = mutable_appearance(border_icon, "window_trim_[direction]")
 			add_overlay(trim_overlay)
-			continue
 
 //This proc is used to update the icons of nearby windows.
 /obj/structure/window/proc/update_nearby_icons()
