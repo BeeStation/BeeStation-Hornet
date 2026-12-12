@@ -46,7 +46,7 @@
 			for(var/datum/weakref/item_ref as anything in items_list)
 				var/obj/item/tool = item_ref.resolve()
 				if(tool)
-					tool.toolspeed = var_value
+					tool.vv_edit_var(var_name, var_value)
 
 /obj/item/organ/cyberimp/arm/vv_get_dropdown()
 	. = ..()

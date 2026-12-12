@@ -131,6 +131,8 @@
 				render_list += "<span class='alert ml-1'>Subject has been husked by severe burns.</span>\n"
 			else if (HAS_TRAIT_FROM(target, TRAIT_HUSK, CHANGELING_DRAIN))
 				render_list += "<span class='alert ml-1'>Subject has been husked by dessication.</span>\n"
+			else if(HAS_TRAIT_FROM(target, TRAIT_HUSK, SKELETON_TRAIT))
+				render_list += "<span class='alert ml-1'>Subject has been husked due to severe flesh loss.</span>\n"
 			else
 				render_list += "<span class='alert ml-1'>Subject has been husked by mysterious causes.</span>\n"
 
@@ -231,7 +233,7 @@
 
 			dmgreport += "</table></font>"
 			render_list += dmgreport // tables do not need extra linebreak
-		for(var/obj/item/bodypart/limb as anything in carbontarget.bodyparts)
+		for(var/obj/item/bodypart/limb as anything in carbontarget.get_bodyparts())
 			for(var/obj/item/embed as anything in limb.embedded_objects)
 				render_list += "<span class='alert ml-1'>Embedded object: [embed] located in \the [limb.plaintext_zone]</span>\n"
 

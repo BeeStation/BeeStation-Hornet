@@ -90,7 +90,6 @@ const SPECIAL_CONTROL_KEYS = new Set([
   'temperature_control',
   'breach_pressure',
   'scrub_gasses',
-  'sync_tech',
   'injection_amount',
 ]);
 
@@ -290,9 +289,6 @@ const ControlsGrid = (_) => {
       )}
       {'breach_pressure' in custom_controls && (
         <PressureCard value={custom_controls.breach_pressure} />
-      )}
-      {'sync_tech' in custom_controls && (
-        <SyncCard value={custom_controls.sync_tech} />
       )}
       {'line_mode' in custom_controls && (
         <DirectionCard value={custom_controls.line_mode} />
@@ -560,24 +556,6 @@ const DoseCard = (props: { value: number }) => {
         />
       </Tooltip>
     </div>
-  );
-};
-
-/** Medbot Efficency Synch */
-const SyncCard = (props: { value: number }) => {
-  const { act } = useBackend<SimpleBotContext>();
-  const efficiency = Math.round((props.value || 0) * 100);
-
-  return (
-    <Tooltip
-      content={`Synchronize surgical data with research network. Currently at: ${efficiency}% efficiency.`}
-    >
-      <div className="simplebot_card" onClick={() => act('sync_tech')}>
-        <Icon name="cloud-download-alt" size={1.6} color="purple" />
-        <Box className="simplebot_card_label">Tech Sync</Box>
-        <Box className="simplebot_card_sub">{efficiency}%</Box>
-      </div>
-    </Tooltip>
   );
 };
 

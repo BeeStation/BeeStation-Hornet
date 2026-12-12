@@ -98,12 +98,6 @@
 	var/mob/living/carbon/phantom_owner = update_owner(null) // so we can still refer to the guy who lost their limb after said limb forgets 'em
 	update_limb(dropping_limb = TRUE)
 
-	for(var/datum/surgery/surgery as anything in phantom_owner.surgeries) //if we had an ongoing surgery on that limb, we stop it.
-		if(surgery.operated_bodypart == src)
-			phantom_owner.surgeries -= surgery
-			qdel(surgery)
-			break
-
 	for(var/obj/item/embedded in embedded_objects)
 		embedded.forceMove(src) // It'll self remove via signal reaction, just need to move it
 	if(!phantom_owner.has_embedded_objects())
@@ -123,7 +117,7 @@
 	if(!special)
 		phantom_owner.hud_used?.update_locked_slots()
 
-	if(bodypart_flags & BODYPART_PSEUDOPART)
+	if(bodypart_flags & (BODYPART_PSEUDOPART|BODYPART_STUMP))
 		drop_organs(phantom_owner) //Psuedoparts shouldn't have organs, but just in case
 		qdel(src)
 		return
@@ -180,23 +174,21 @@
 	//Handle dental implants
 	for(var/datum/action/item_action/hands_free/activate_pill/AP in owner.actions)
 		AP.Remove(owner)
-		var/obj/pill = UNLINT(AP.master)
-		if(pill)
-			pill.forceMove(src)
 
 	name = owner ? "[owner.real_name]'s head" : "unknown [limb_id] head"
 	return ..()
 
-///Try to attach this bodypart to a mob, while replacing one if it exists, does nothing if it fails.
+///Try to attach this bodypart to a mob, while replacing one if it exists, does nothing if it fails. Returns TRUE on success, FALSE on failure.
 /obj/item/bodypart/proc/replace_limb(mob/living/carbon/limb_owner)
 	if(!istype(limb_owner))
-		return
+		return FALSE
 	var/obj/item/bodypart/old_limb = limb_owner.get_bodypart(body_zone)
 	old_limb?.drop_limb(TRUE)
 
-	. = try_attach_limb(limb_owner, TRUE)
-	if(!.) //If it failed to replace, re-attach their old limb as if nothing happened.
+	if(!try_attach_limb(limb_owner, TRUE)) //If it failed to replace, re-attach their old limb as if nothing happened.
 		old_limb?.try_attach_limb(limb_owner, TRUE)
+		return FALSE
+	return TRUE
 
 ///Checks if a limb qualifies as a BODYPART_IMPLANTED
 /obj/item/bodypart/proc/check_for_frankenstein(mob/living/carbon/human/monster)
@@ -227,6 +219,13 @@
 	if(!can_attach_limb(new_limb_owner, special))
 		return FALSE
 
+	var/obj/item/bodypart/existing_limb = new_limb_owner.get_bodypart(body_zone, include_stumps = TRUE)
+	if(existing_limb)
+		if(!IS_STUMP(existing_limb))
+			stack_trace("Attempted to attach a limb to [new_limb_owner] in zone [body_zone] where they already have a non-stump limb")
+		existing_limb.drop_limb(special = TRUE)
+		qdel(existing_limb)
+
 	SEND_SIGNAL(new_limb_owner, COMSIG_CARBON_ATTACH_LIMB, src, special, lazy)
 	SEND_SIGNAL(src, COMSIG_BODYPART_ATTACHED, new_limb_owner, special, lazy)
 	new_limb_owner.add_bodypart(src, special, lazy)
@@ -235,13 +234,6 @@
 		//LAZYREMOVE(new_limb_owner.body_zone_dismembered_by, body_zone)
 
 		if(special) //non conventional limb attachment
-			for(var/datum/surgery/attach_surgery as anything in new_limb_owner.surgeries) //if we had an ongoing surgery to attach a new limb, we stop it.
-				var/surgery_zone = check_zone(attach_surgery.location)
-				if(surgery_zone == body_zone)
-					new_limb_owner.surgeries -= attach_surgery
-					qdel(attach_surgery)
-					break
-
 			for(var/obj/item/organ/organ as anything in new_limb_owner.internal_organs)
 				if(deprecise_zone(organ.zone) != body_zone)
 					continue
@@ -280,7 +272,6 @@
 	//Handle dental implants
 	for(var/obj/item/reagent_containers/applicator/pill/P in src)
 		for(var/datum/action/item_action/hands_free/activate_pill/AP in P.actions)
-			P.forceMove(new_head_owner)
 			AP.Grant(new_head_owner)
 			break
 

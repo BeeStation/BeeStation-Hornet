@@ -336,11 +336,7 @@
 			if (initial(item.greyscale_config) && initial(item.greyscale_colors))
 				insert_icon(get_design_id(design_path), gags_to_universal_icon(item))
 				continue
-			if(ispath(item, /obj/item/bodypart)) // mmm snowflake limbcode as usual
-				var/obj/item/bodypart/body_part = item
-				icon_file = initial(body_part.icon_static)
-			else
-				icon_file = initial(item.icon)
+			icon_file = initial(item.icon)
 
 			icon_state = initial(item.icon_state)
 

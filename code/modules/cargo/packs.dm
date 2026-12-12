@@ -1909,6 +1909,7 @@
 		/obj/item/reagent_containers/cup/beaker/large,
 		/obj/item/reagent_containers/applicator/pill/insulin,
 		/obj/item/stack/medical/gauze,
+		/obj/item/stack/medical/bone_gel,
 		/obj/item/storage/box/beakers,
 		/obj/item/storage/box/medsprays,
 		/obj/item/storage/box/syringes,

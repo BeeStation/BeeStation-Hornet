@@ -98,8 +98,10 @@
 	description = "Anything from brainwashing to reviving the dead. Alien technology."
 	prerequisite_nodes = list(/datum/techweb_node/alien/base, /datum/techweb_node/exp_surgery)
 	unlocked_designs = list(
+		/datum/design/medibot_upgrade/tier_four,
 		/datum/design/surgery/brainwashing,
-		/datum/design/surgery/healing/combo_upgrade_2,
+		/datum/design/surgery/brainwashing/mechanic,
+		/datum/design/surgery/tend_wounds_combo/upgrade/femto,
 		/datum/design/surgery/necrotic_revival,
 	)
 	required_items_to_unlock = list(

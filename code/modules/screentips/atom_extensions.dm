@@ -241,5 +241,7 @@
 
 /// Generate context tips for when we are using this item
 /obj/item/proc/add_context_interaction(datum/screentip_context/context, mob/user, atom/target)
+	if(SEND_SIGNAL(src, COMSIG_ITEM_ADD_CONTEXT_INTERACTION, context, user, target) & ITEM_HAS_CONTEXT)
+		return
 	// We have no context interaction, inform the cache
 	GLOB.screentip_contextless_items["[type]"] = TRUE

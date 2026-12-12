@@ -233,3 +233,8 @@
 
 /// Trait added by a xenobio console
 #define XENOBIO_CONSOLE_TRAIT "xenobio_console_trait"
+/// Trait gained from bioware surgeries
+#define BIOWARE_TRAIT "bioware"
+
+/// Trait gained from skeleton "limbs", such as husking from a butchered chest
+#define SKELETON_TRAIT "skeleton"
