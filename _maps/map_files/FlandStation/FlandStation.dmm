@@ -24054,6 +24054,7 @@
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
 /obj/effect/turf_decal/stripes/closeup,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/tech_storage,
 /turf/open/floor/iron/techmaint,
 /area/station/engineering/storage_shared)
 "hwD" = (
@@ -40689,9 +40690,8 @@
 /turf/open/floor/engine/co2/light,
 /area/station/engineering/atmos)
 "mnY" = (
-/mob/living/simple_animal/slime/pet{
+/mob/living/basic/slime/pet{
 	desc = "The rare case of a friendly slime.";
-	emote_see = list("jiggles","bounces in place","wobble around");
 	name = "George"
 	},
 /turf/open/floor/carpet/purple,
@@ -51524,6 +51524,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/stripes/closeup,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/tech_storage,
 /turf/open/floor/iron/techmaint,
 /area/station/engineering/storage_shared)
 "pFE" = (
@@ -53646,8 +53647,8 @@
 /obj/machinery/door/airlock/engineering/glass{
 	name = "Shared Engineering Storage"
 	},
-/obj/effect/mapping_helpers/airlock/access/any/engineering/general,
-/obj/effect/mapping_helpers/airlock/access/any/engineering/atmos,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/tech_storage,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/construction,
 /turf/open/floor/iron/techmaint,
 /area/station/engineering/storage_shared)
 "qpK" = (
@@ -76099,7 +76100,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/central)
 "xkz" = (
-/mob/living/simple_animal/slime,
+/mob/living/basic/slime,
 /turf/open/floor/circuit/green,
 /area/station/science/xenobiology)
 "xkC" = (

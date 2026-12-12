@@ -33,15 +33,9 @@
 	compatible_camera_networks = list(CAMERA_NETWORK_STATION)
 	var/obj/item/construction/rcd/internal/RCD //Internal RCD. The computer passes user commands to this in order to avoid massive copypaste.
 	circuit = /obj/item/circuitboard/computer/base_construction
-	off_action = new/datum/action/innate/camera_off/base_construction
+	off_action = /datum/action/innate/camera_off/base_construction
 	jump_action = null
-	var/datum/action/innate/aux_base/switch_mode/switch_mode_action //Action for switching the RCD's build modes
-	var/datum/action/innate/aux_base/build/build_action //Action for using the RCD
-	var/datum/action/innate/aux_base/airlock_type/airlock_mode_action //Action for setting the airlock type
-	var/datum/action/innate/aux_base/window_type/window_action //Action for setting the window type
-	var/datum/action/innate/aux_base/place_fan/fan_action //Action for spawning fans
 	var/fans_remaining = 0 //Number of fans in stock.
-	var/datum/action/innate/aux_base/install_turret/turret_action //Action for spawning turrets
 	var/turret_stock = 0 //Turrets in stock
 	var/obj/machinery/computer/auxiliary_base/found_aux_console //Tracker for the Aux base console, so the eye can always find it.
 
@@ -52,16 +46,14 @@
 
 /obj/machinery/computer/camera_advanced/base_construction/Initialize(mapload)
 	. = ..()
-	RCD = new(src)
-	switch_mode_action = new(src)
-	build_action = new(src)
-	airlock_mode_action = new(src)
-	window_action = new(src)
-	fan_action = new(src)
-	turret_action = new(src)
+	actions += new /datum/action/innate/aux_base/switch_mode(src)
+	actions += new /datum/action/innate/aux_base/build(src)
+	actions += new /datum/action/innate/aux_base/airlock_type(src)
+	actions += new /datum/action/innate/aux_base/window_type(src)
+	actions += new /datum/action/innate/aux_base/place_fan(src)
+	actions += new /datum/action/innate/aux_base/install_turret(src)
 
-/obj/machinery/computer/camera_advanced/base_construction/Initialize(mapload)
-	. = ..()
+	RCD = new(src)
 	if(mapload) //Map spawned consoles have a filled RCD and stocked special structures
 		RCD.matter = RCD.max_matter
 		RCD.mode = RCD_FLOORWALL //Initialize To Floor And Wall Mode
@@ -99,33 +91,9 @@
 	return ..()
 
 /obj/machinery/computer/camera_advanced/base_construction/GrantActions(mob/living/user)
-	..()
-
-	if(switch_mode_action)
-		switch_mode_action.Grant(user)
-		actions += switch_mode_action
-
-	if(build_action)
-		build_action.Grant(user)
-		actions += build_action
-
-	if(airlock_mode_action)
-		airlock_mode_action.Grant(user)
-		actions += airlock_mode_action
-
-	if(window_action)
-		window_action.Grant(user)
-		actions += window_action
-
-	if(fan_action)
-		fan_action.Grant(user)
-		actions += fan_action
-
-	if(turret_action)
-		turret_action.Grant(user)
-		actions += turret_action
-
-	eyeobj.invisibility = 0 //When the eye is in use, make it visible to players so they know when someone is building.
+	. = ..()
+	// When the eye is in use, make it visible to players so they know when someone is building.
+	eyeobj.invisibility = 0
 
 /obj/machinery/computer/camera_advanced/base_construction/remove_eye_control(mob/living/user)
 	..()
