@@ -1,77 +1,15 @@
 /**
  * Copyright (c) 2020 Aleksej Komarov
  * SPDX-License-Identifier: MIT
+ *
+ * Base Button styles come from tgui-core.
+ * These are additions for the local (non tgui-core) Button component,
+ * which renders FontAwesome icons directly inside the button.
  */
 
-@use 'sass:color';
 @use '../base.scss';
-@use '../colors.scss';
-@use '../functions.scss' as *;
-
-$color-default: colors.bg(colors.$primary) !default;
-$color-disabled: hsl(0, 0%, 60%) !default;
-$color-selected: colors.bg(colors.$green) !default;
-$color-caution: colors.bg(colors.$yellow) !default;
-$color-danger: colors.bg(colors.$red) !default;
-$color-transparent-text: rgba(255, 255, 255, 0.5) !default;
-$border-radius: base.$border-radius !default;
-$bg-map: colors.$bg-map !default;
-
-@mixin button-color($color) {
-  // Adapt text color to background luminance to ensure high contast
-  $luminance: luminance($color);
-  $text-color: best-fg(base.$color-dark, base.$color-light, $color);
-
-  transition:
-    color 50ms,
-    background-color 50ms;
-  background-color: $color;
-  color: $text-color;
-
-  @if needs-bold($text-color, $color) {
-    font-weight: bold;
-  }
-
-  &:hover {
-    transition:
-      color 0ms,
-      background-color 0ms;
-  }
-
-  &:focus {
-    transition:
-      color 100ms,
-      background-color 100ms;
-  }
-
-  &:hover {
-    background-color: if(
-      $luminance > 0.6,
-      color.adjust($color, $lightness: -15%),
-      color.adjust($color, $lightness: 20%)
-    );
-  }
-}
 
 .Button {
-  position: relative;
-  display: inline-block;
-  line-height: 1.667em;
-  padding: 0 0.5em;
-  margin-right: base.em(2px);
-  white-space: nowrap;
-  outline: 0;
-  border-radius: $border-radius;
-  margin-bottom: base.em(2px);
-  // Disable selection in buttons
-  user-select: none;
-  -ms-user-select: none;
-
-  &:last-child {
-    margin-right: 0;
-    margin-bottom: 0;
-  }
-
   .fa,
   .fas,
   .far {
@@ -104,82 +42,4 @@ $bg-map: colors.$bg-map !default;
     margin-left: 0.25em;
     margin-right: 0;
   }
-}
-
-.Button--ellipsis {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.Button--fluid {
-  display: block;
-  margin-left: 0;
-  margin-right: 0;
-}
-
-.Button--circular {
-  border-radius: 50%;
-}
-
-.Button--compact {
-  padding: 0 0.25em;
-  line-height: 1.333em;
-}
-
-@each $color-name, $color-value in $bg-map {
-  .Button--color--#{$color-name} {
-    @include button-color($color-value);
-  }
-}
-
-.Button--color--default {
-  @include button-color($color-default);
-}
-
-.Button--color--caution {
-  @include button-color($color-caution);
-}
-
-.Button--color--danger {
-  @include button-color($color-danger);
-}
-
-.Button--color--transparent {
-  @include button-color(base.$color-bg);
-  background-color: rgba(base.$color-bg, 0);
-  color: $color-transparent-text;
-}
-
-.Button--disabled {
-  background-color: $color-disabled !important;
-}
-
-.Button--selected {
-  @include button-color($color-selected);
-}
-
-.Button--flex {
-  display: inline-flex; //Inline even for fluid
-  flex-direction: column;
-}
-
-.Button--flex--fluid {
-  width: 100%;
-}
-
-.Button--verticalAlignContent--top {
-  justify-content: flex-start;
-}
-
-.Button--verticalAlignContent--middle {
-  justify-content: center;
-}
-
-.Button--verticalAlignContent--bottom {
-  justify-content: flex-end;
-}
-
-.Button__content {
-  display: block;
-  align-self: stretch;
 }

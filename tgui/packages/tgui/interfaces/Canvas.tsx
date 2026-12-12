@@ -1,9 +1,10 @@
 import { Color } from 'common/color';
 import { decodeHtmlEntities } from 'common/string';
 import { Component, createRef, RefObject } from 'react';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Box, Button, Flex, Icon, Tooltip } from '../components';
+import { Box, Button, Flex, Icon } from '../components';
 import { Window } from '../layouts';
 
 const PX_PER_UNIT = 24;
@@ -39,7 +40,7 @@ const toMassPaintFormat = (data: PointData[]) => {
 };
 
 class PaintCanvas extends Component<PaintCanvasProps> {
-  canvasRef: RefObject<HTMLCanvasElement>;
+  canvasRef: RefObject<HTMLCanvasElement | null>;
   baseImageData: Color[][];
   is_grid_shown: boolean;
   modifiedElements: PointData[];

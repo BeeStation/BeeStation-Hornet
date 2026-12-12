@@ -1,11 +1,12 @@
-@use './ntos-colors.scss' with (
-  $ntos-color: hsl(0, 0%, 9.8%),
-  $ntos-primary: hsl(120, 100%, 50%),
-  $color-bg-grad-spread: 0%
-);
+@use './ntos-colors.scss';
 
-.theme-ntos-hackerman {
-  @include ntos-colors.theme-ntos;
+.theme-ntos-hackerman:root {
+  @include ntos-colors.theme-ntos(
+    $color: hsl(0, 0%, 9.8%),
+    $primary: hsl(120, 100%, 50%),
+    $gradient-spread: 0
+  );
+
   * {
     font-family:
       'Consolas', 'Courier New', monospace, 'Font Awesome 5 Free' !important;

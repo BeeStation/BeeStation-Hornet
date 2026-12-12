@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DmIcon, VirtualList } from 'tgui-core/components';
+import { DmIcon, Tooltip, VirtualList } from 'tgui-core/components';
 
 import { capitalize } from '../../common/string';
 import { useBackend } from '../backend';
@@ -13,7 +13,6 @@ import {
   Stack,
   Table,
   Tabs,
-  Tooltip,
 } from '../components';
 import { useFuzzySearch } from '../fuzzysearch';
 import { Window } from '../layouts';

@@ -3,7 +3,6 @@
  * @copyright 2023 itsmeow
  * @license MIT
  */
-
 import {
   hexToHsva,
   HsvaColor,
@@ -18,6 +17,7 @@ import { classes } from 'common/react';
 import { Component, FocusEvent, FormEvent } from 'react';
 import { Interaction, Interactive } from 'tgui/components/Interactive';
 import { logger } from 'tgui/logging';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../backend';
 import {
@@ -28,7 +28,6 @@ import {
   Pointer,
   Section,
   Stack,
-  Tooltip,
 } from '../components';
 import { Window } from '../layouts';
 import { InputButtons } from './common/InputButtons';

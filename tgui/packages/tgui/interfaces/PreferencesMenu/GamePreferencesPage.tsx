@@ -3,9 +3,10 @@ import { createSearch } from 'common/string';
 import { sortBy } from 'es-toolkit';
 import { ReactNode } from 'react';
 import { ButtonCheckbox } from 'tgui/components/Button';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../../backend';
-import { Box, Flex, Icon, Input, Section, Tooltip } from '../../components';
+import { Box, Flex, Icon, Input, Section } from '../../components';
 import { PreferencesMenuData } from './data';
 import features from './preferences/features';
 import { FeatureValueInput } from './preferences/features/base';

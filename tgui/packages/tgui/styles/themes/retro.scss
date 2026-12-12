@@ -3,83 +3,56 @@
  * SPDX-License-Identifier: MIT
  */
 
-@use 'sass:color';
-@use 'sass:meta';
-
-@use '../colors.scss' with (
-  $fg-map-keys: (),
-  $bg-map-keys: (),
-  $primary: hsl(0, 0%, 0%),
-  $label: hsl(0, 0%, 20.8%)
-);
-@use '../base.scss' with (
-  $color-bg: hsl(52.3, 40.3%, 84.9%),
-  $color-bg-grad-spread: 0%,
-  $border-radius: 0
-);
-
 // A fat warning to anyone who wants to use this: this only half works.
 // It was made almost purely for the nuke ui, and requires a good amount of manual hacks to get it working as intended.
-.theme-retro {
-  .color-label {
-    color: hsl(0, 0%, 20.8%) !important;
-  }
-  .Tab {
-    color: rgba(0, 0, 0, 0.39) !important;
-  }
-  .Tab--selected {
-    color: black !important;
-  }
-  // Components
-  @include meta.load-css(
-    '../components/Button.scss',
-    $with: (
-      'color-default': hsl(52.3, 40.3%, 84.9%),
-      'color-disabled': hsl(60, 6.7%, 29.4%),
-      'color-selected': hsl(0, 90.3%, 32.4%),
-      'color-caution': hsl(29.5, 91%, 39%),
-      'color-danger': hsl(61.1, 100%, 30.8%)
-    )
-  );
-  @include meta.load-css(
-    '../components/ProgressBar.scss',
-    $with: ('background-color': rgba(0, 0, 0, 0.5))
-  );
-  @include meta.load-css('../components/Section.scss');
+.theme-retro:root {
+  // Base
+  --color-base: hsl(52.3, 40.3%, 84.9%);
+  --color-primary: hsl(from var(--color-base) h s calc(l - 30));
+  --color-label: hsl(0, 0%, 20.8%);
+  --color-secondary: hsl(50.9, 23.1%, 28%);
+  --base-gradient-spread: 0;
+  --border-radius-unit: 0;
 
-  // Layouts
-  @include meta.load-css('../layouts/Layout.scss');
-  @include meta.load-css('../layouts/Window.scss');
-  @include meta.load-css(
-    '../layouts/TitleBar.scss',
-    $with: ('background-color': hsl(50.9, 23.1%, 28%))
-  );
+  // Components
+  --button-color: hsl(60, 7.3%, 8%);
+  --button-background-default: var(--color-base);
+  --button-background-selected: hsl(0, 90.3%, 32.4%);
+  --button-background-caution: hsl(29.5, 91%, 39%);
+  --button-background-danger: hsl(61.1, 100%, 30.8%);
+  --progress-bar-background: hsla(0, 0%, 0%, 0.5);
+  --input-background: transparent;
+  --tab-color: hsla(0, 0%, 0%, 0.39);
+  --tab-color-selected: var(--color-black);
+
+  .Layout__content {
+    background-image: none;
+  }
 
   .Button {
-    font-family: monospace;
-    color: hsl(60, 7.3%, 8%);
-    border: base.em(2px) outset hsl(52.3, 40.3%, 84.9%);
-    outline: base.em(1px) solid hsl(60, 7.3%, 8%);
+    font-family: var(--font-family-mono);
+    border: var(--border-thickness-small) outset var(--color-base);
+    outline: var(--border-thickness-tiny) solid hsl(60, 7.3%, 8%);
     box-sizing: content-box;
-  }
 
-  .Button--disabled {
-    color: hsl(60, 2.5%, 76.7%);
-    font-family: monospace;
-    border-style: inset;
-    &:hover {
-      color: hsl(60, 2.5%, 76.7%);
+    &--selected {
+      color: var(--color-white);
+      border-style: inset;
     }
-    &:focus {
+
+    &--disabled {
       color: hsl(60, 2.5%, 76.7%);
+      background-color: hsl(60, 6.7%, 29.4%);
+      border-style: inset;
+
+      &:hover,
+      &:focus {
+        color: hsl(60, 2.5%, 76.7%);
+      }
     }
   }
 
   .Dropdown__control.Button {
     box-sizing: border-box;
-  }
-
-  .Layout__content {
-    background-image: none;
   }
 }

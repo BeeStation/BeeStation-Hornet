@@ -1,18 +1,15 @@
-@use 'sass:color';
-@use '../base.scss';
-@use '../colors.scss';
-@use '../functions.scss' as *;
-
-$color-default: color.adjust(base.$color-bg, $lightness: 10%) !default;
-$color-disabled: hsl(0, 0%, 4.7%) !default;
-$color-selected: colors.bg(colors.$green) !default;
-
 .ColorSelectBox {
+  --color-select-box-default: hsl(from var(--color-base) h s calc(l + 10));
+  --color-select-box-disabled: hsl(0, 0%, 4.7%);
+  --color-select-box-selected: hsl(
+    from var(--color-green) h s calc(l - var(--adjust-color))
+  );
+
   display: inline-block;
   box-sizing: content-box;
   height: 11px;
   width: 11px;
-  border: 2px solid $color-default;
+  border: 2px solid var(--color-select-box-default);
 
   .ColorSelectBox--inner {
     box-sizing: border-box;
@@ -36,22 +33,24 @@ $color-selected: colors.bg(colors.$green) !default;
 
   &:hover,
   &:focus {
-    border-color: color.adjust($color-default, $lightness: 30%);
+    border-color: hsl(from var(--color-select-box-default) h s calc(l + 30));
   }
 }
 
 .ColorSelectBox--selected {
-  border-color: $color-selected;
+  border-color: var(--color-select-box-selected);
+
   &:hover,
   &:focus {
-    border-color: color.adjust($color-selected, $lightness: 30%);
+    border-color: hsl(from var(--color-select-box-selected) h s calc(l + 30));
   }
 }
 
 .ColorSelectBox--disabled {
-  border-color: $color-disabled;
+  border-color: var(--color-select-box-disabled);
+
   &:hover,
   &:focus {
-    border-color: $color-disabled;
+    border-color: var(--color-select-box-disabled);
   }
 }

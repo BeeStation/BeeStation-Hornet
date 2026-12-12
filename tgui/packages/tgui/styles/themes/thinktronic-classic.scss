@@ -1,22 +1,26 @@
-@use 'sass:color';
-@use 'sass:meta';
-
-@use '../base.scss' with (
-  $color-fg: black
-);
-@use '../colors.scss' with (
-  $primary: black
-);
+@use '../base.scss';
+@use '../colors.scss';
 
 $disabled-color: hsl(0, 0%, 18.8%);
 
-.theme-thinktronic-classic {
-  @include meta.load-css('../components/Tabs.scss');
-  @include meta.load-css('../components/Section.scss');
-  @include meta.load-css('../components/Button.scss');
-  @include meta.load-css('../layouts/Layout.scss');
-  @include meta.load-css('../layouts/Window.scss');
-  @include meta.load-css('../layouts/TitleBar.scss');
+.theme-thinktronic-classic:root {
+  // Base
+  --color-primary: var(--color-black);
+  --color-text: var(--color-black);
+
+  // Components
+  // Inputs and tooltips keep their dark background, so they need light text
+  --input-color: var(--color-white);
+  --tooltip-color: var(--color-white);
+
+  // Layouts
+  // The title bar keeps its dark background, so it needs light text
+  --titlebar-text: hsla(0, 0%, 100%, 0.75);
+
+  .TitleBar__close {
+    color: var(--color-white);
+  }
+
   ul,
   ol {
     list-style-type: none;
@@ -61,7 +65,7 @@ $disabled-color: hsl(0, 0%, 18.8%);
     text-decoration: underline !important;
   }
 
-  @each $color-name, $color-value in colors.$bg-map {
+  @each $color-name, $color-value in colors.$color-map {
     .Button--color--#{$color-name} {
       background-color: transparent !important;
     }
@@ -136,7 +140,7 @@ $disabled-color: hsl(0, 0%, 18.8%);
   }
 
   .Window__dimmer {
-    background-color: hsl(0, 0%, 0%) 20;
+    background-color: hsla(0, 0%, 0%, 0.2);
   }
 
   .color-label {
@@ -156,7 +160,7 @@ $disabled-color: hsl(0, 0%, 18.8%);
     }
   }
 
-  @each $color-name, $color-value in colors.$bg-map {
+  @each $color-name, $color-value in colors.$color-map {
     .ProgressBar--color--#{$color-name} {
       border: base.em(1px) solid black !important;
 

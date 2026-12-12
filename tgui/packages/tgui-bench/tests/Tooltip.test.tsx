@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { Box, Tooltip } from 'tgui/components';
+import { Box } from 'tgui/components';
 import { render } from 'tgui/renderer';
+import { Tooltip } from 'tgui-core/components';
 
 export const ListOfTooltips = () => {
   const nodes: ReactNode[] = [];

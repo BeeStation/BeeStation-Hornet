@@ -1,9 +1,12 @@
-@use './ntos-colors.scss' with (
-  $ntos-color: hsl(0, 0%, 91.8%),
-  $ntos-fg: rgb(241, 241, 241)
-);
-.theme-ntos-light {
-  @include ntos-colors.theme-ntos;
+@use './ntos-colors.scss';
+
+.theme-ntos-light:root {
+  @include ntos-colors.theme-ntos(
+    $color: hsl(0, 0%, 91.8%),
+    $text: hsl(0, 0%, 94.5%),
+    $dark-button-text: true
+  );
+
   // white progress bars need contrast!
   .ProgressBar--color--default * {
     color: black;

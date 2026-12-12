@@ -1,6 +1,3 @@
-@use '../base.scss';
-@use '../colors.scss';
-
 .Roulette {
   font-family: Palatino;
 }
@@ -9,7 +6,7 @@
   display: table;
   width: 100%;
   border-collapse: collapse;
-  border: 2px solid white;
+  border: 2px solid var(--color-white);
   margin: 0;
 }
 
@@ -22,7 +19,7 @@
   display: table-cell;
   padding: 0;
   margin: 0;
-  border: 2px solid white;
+  border: 2px solid var(--color-white);
   font-family: Palatino;
 
   &:first-child {
@@ -42,7 +39,7 @@
   border: none !important;
   margin: 0 !important;
   padding-top: 4px !important;
-  color: hsl(0, 0%, 100%) !important;
+  color: var(--color-white) !important;
 }
 
 .Roulette__lowertable {
@@ -50,12 +47,12 @@
   margin-left: 80px;
   margin-right: 80px;
   border-collapse: collapse;
-  border: 2px solid white;
+  border: 2px solid var(--color-white);
   border-spacing: 0;
 }
 
 .Roulette__lowertable--cell {
-  border: 2px solid white;
+  border: 2px solid var(--color-white);
   padding: 0px;
   margin: 0px;
 }
@@ -72,15 +69,15 @@
 }
 
 .Roulette__lowertable--spinresult-black {
-  background-color: colors.$black;
+  background-color: var(--color-black);
 }
 
 .Roulette__lowertable--spinresult-red {
-  background-color: colors.$red;
+  background-color: var(--color-red);
 }
 
 .Roulette__lowertable--spinresult-green {
-  background-color: colors.$green;
+  background-color: var(--color-green);
 }
 
 .Roulette__lowertable--spinbutton {

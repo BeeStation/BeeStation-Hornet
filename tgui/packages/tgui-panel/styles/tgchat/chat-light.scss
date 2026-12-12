@@ -12,7 +12,7 @@ body {
   padding: 0;
   margin: 0;
   height: 100%;
-  color: hsl(0, 0%, 0%);
+  color: var(--color-black);
 }
 body {
   background: #fff;
@@ -62,16 +62,20 @@ img.icon {
 }
 
 a {
-  color: hsl(240, 100%, 50%);
+  color: hsl(from var(--color-hyperlink) h s calc(l - 40));
+
+  &:hover {
+    color: hsl(from var(--color-hyperlink) h s calc(l - 20));
+  }
 }
-a.visited {
-  color: hsl(300, 100%, 50%);
-}
+
+a.visited,
 a:visited {
-  color: hsl(300, 100%, 50%);
-}
-a.popt {
-  text-decoration: none;
+  color: hsl(from var(--color-hyperlink-visited) h s calc(l - 40));
+
+  &:hover {
+    color: hsl(from var(--color-hyperlink-visited) h s calc(l - 20));
+  }
 }
 
 /*****************************************
@@ -391,7 +395,7 @@ h6 {
 }
 h1.alert,
 h2.alert {
-  color: hsl(0, 0%, 0%);
+  color: var(--color-black);
 }
 
 em {
@@ -467,7 +471,7 @@ em {
 }
 .binarysay {
   color: hsl(114, 86.5%, 40.8%);
-  background-color: hsl(0, 0%, 0%);
+  background-color: var(--color-black);
   display: block;
 }
 .binarysay a {
@@ -532,7 +536,7 @@ em {
 }
 h1.alert,
 h2.alert {
-  color: hsl(0, 0%, 0%);
+  color: var(--color-black);
 }
 
 .emote {

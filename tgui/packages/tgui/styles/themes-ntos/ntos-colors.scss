@@ -1,50 +1,56 @@
+/**
+ * NtOS device color themes.
+ *
+ * Every theme file includes this mixin inside `.theme-ntos-<color>:root`
+ * (Layout puts the theme class on <html>), so the theme is nothing more
+ * than a set of CSS variable overrides. All SASS color math below runs on
+ * the literal colors passed in, so the output is plain literal colors.
+ */
+
 @use 'sass:color';
-@use 'sass:meta';
 
-$ntos-color: hsl(212.5, 30%, 31.4%) !default;
-$ntos-color-alt: $ntos-color !default;
-$ntos-fg: hsl(0, 0%, 100%) !default;
-$ntos-primary: hsl(212, 37.6%, 45.9%) !default;
-$color-bg-grad-spread: 2% !default;
+// tgui-core renders button and progress bar fills darkened by
+// var(--adjust-color) (5). Compensate, so the rendered colors stay the
+// same as they were before the CSS variables migration.
+$_adjust-color: 5%;
 
-@use '../colors.scss' with (
-  $fg-map-keys: (),
-  $bg-map-keys: (),
-  $primary: $ntos-primary
-);
-@use '../base.scss' with (
-  $color-bg: color.scale($ntos-color, $lightness: -45%),
-  $color-fg: $ntos-fg,
-  $color-bg-grad-spread: $color-bg-grad-spread
-);
+/// @param $color            Main theme color. The window background is derived from it.
+/// @param $color-alt        Accent color for buttons, progress bars and the title bar. Defaults to $color.
+/// @param $text             Main text color.
+/// @param $primary          Primary color (section separators, input borders, labels...).
+/// @param $gradient-spread  Window background gradient spread (unitless, 2 == 2% lightness).
+/// @param $dark-button-text Use dark text on default buttons, for light accent colors.
+@mixin theme-ntos(
+  $color: hsl(212.5, 30%, 31.4%),
+  $color-alt: null,
+  $text: hsl(0, 0%, 100%),
+  $primary: hsl(212, 37.6%, 45.9%),
+  $gradient-spread: 2,
+  $dark-button-text: false
+) {
+  @if $color-alt == null {
+    $color-alt: $color;
+  }
 
-@mixin theme-ntos {
+  $base: color.scale($color, $lightness: -45%);
+  $button: color.scale($color-alt, $lightness: 5%, $saturation: 8%);
+
+  // Base
+  --color-base: #{$base};
+  --color-secondary: #{color.scale($color-alt, $lightness: -25%)};
+  --base-gradient-spread: #{$gradient-spread};
+  --color-primary: #{$primary};
+  --color-text: #{$text};
+
   // Components
-  @include meta.load-css(
-    '../components/Button.scss',
-    $with: (
-      'color-default': color.scale(
-          $ntos-color-alt,
-          $lightness: 5%,
-          $saturation: 8%
-        ),
-      'color-transparent-text': rgba(227, 240, 255, 0.75)
-    )
-  );
-  @include meta.load-css(
-    '../components/ProgressBar.scss',
-    $with: (
-      'color-default-fill': $ntos-color-alt,
-      'background-color': rgba(0, 0, 0, 0.5)
-    )
-  );
-  @include meta.load-css('../components/Section.scss');
-
-  // Layouts
-  @include meta.load-css('../layouts/Layout.scss');
-  @include meta.load-css('../layouts/Window.scss');
-  @include meta.load-css(
-    '../layouts/TitleBar.scss',
-    $with: ('background-color': color.scale($ntos-color-alt, $lightness: -25%))
-  );
+  --button-background-default: #{color.adjust(
+      $button,
+      $lightness: $_adjust-color
+    )};
+  --button-color-transparent: hsla(212, 100%, 94.5%, 0.75);
+  @if $dark-button-text {
+    --button-color: #{$base};
+  }
+  --progress-bar-fill: #{color.adjust($color-alt, $lightness: $_adjust-color)};
+  --progress-bar-background: hsla(0, 0%, 0%, 0.5);
 }

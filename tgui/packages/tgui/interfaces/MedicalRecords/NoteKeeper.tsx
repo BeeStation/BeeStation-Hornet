@@ -9,8 +9,8 @@ import {
   Section,
   Tabs,
   TextArea,
-  Tooltip,
 } from 'tgui/components';
+import { Tooltip } from 'tgui-core/components';
 
 import { getMedicalRecord } from './helpers';
 import { MedicalNote, MedicalRecordData } from './types';

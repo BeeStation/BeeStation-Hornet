@@ -1,5 +1,7 @@
+import { Tooltip } from 'tgui-core/components';
+
 import { useBackend } from '../../backend';
-import { Box, Tooltip } from '../../components';
+import { Box } from '../../components';
 import { PreferencesMenuData } from './data';
 
 export const SaveStatus = (props) => {

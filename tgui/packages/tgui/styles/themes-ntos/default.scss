@@ -1,5 +1,5 @@
 @use './ntos-colors.scss';
 
-.theme-ntos-default {
+.theme-ntos-default:root {
   @include ntos-colors.theme-ntos;
 }

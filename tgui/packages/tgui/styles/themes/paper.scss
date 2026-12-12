@@ -3,64 +3,33 @@
  * SPDX-License-Identifier: MIT
  */
 
-@use 'sass:color';
-@use 'sass:meta';
-
-@use '../colors.scss' with (
-  $primary: hsl(0, 0%, 100%),
-  $bg-lightness: 25%,
-  $fg-lightness: -10%,
-  // Commenting out color maps will adjust all colors based on the lightness
-  // settings above, but will add extra 10KB to the theme.
-  $fg-map-keys: (),
-  $bg-map-keys: ()
-);
-@use '../base.scss' with (
-  $color-fg: hsl(0, 0%, 0%),
-  $color-bg: hsl(0, 0%, 87.5%),
-  $color-bg-grad-spread: 0%
-);
-
-$font-size: 24px;
-
 // A fat warning to anyone who wants to use this: this only half works.
 // It was made almost purely for the nuke ui, and requires a good amount of manual hacks to get it working as intended.
-.theme-paper {
-  // Atomic classes
-  @include meta.load-css('../atomic/color.scss');
+.theme-paper:root {
+  // Base
+  --color-base: hsl(0, 0%, 90%);
+  --secondary-lightness-adjustment: -3;
+  --color-section: hsla(0, 0%, 0%, 0.1);
+  --color-primary: var(--color-white);
+  --color-text: var(--color-black);
+  --color-scrollbar-base: var(--color-white);
+  --color-scrollbar-thumb: var(--color-light-grey);
+  --border-primary-saturation: 0;
+  --base-gradient-spread: 0;
 
   // Components
-  @include meta.load-css('../components/Tabs.scss');
-  @include meta.load-css(
-    '../components/Section.scss',
-    $with: ('background-color': rgba(0, 0, 0, 0.1))
-  );
-  @include meta.load-css(
-    '../components/Button.scss',
-    $with: (
-      'color-default': hsl(52.3, 40.3%, 84.9%),
-      'color-disabled': hsl(0, 0%, 21.2%),
-      'color-selected': hsl(0, 90.3%, 32.4%),
-      'color-caution': hsl(29.5, 91%, 39%),
-      'color-danger': hsl(61.1, 100%, 30.8%),
-      'color-transparent-text': rgba(0, 0, 0, 0.5)
-    )
-  );
+  --button-color: var(--color-black);
+  --button-background-default: hsl(52.3, 40.3%, 84.9%);
+  --button-background-selected: hsl(0, 90.3%, 32.4%);
+  --button-background-caution: hsl(30, 90%, 40%);
+  --button-background-danger: hsl(60, 100%, 30%);
+  // Inputs and tooltips keep their dark background, so they need light text
+  --input-color: var(--color-white);
+  --tooltip-color: var(--color-white);
 
-  // Layouts
-  @include meta.load-css(
-    '../layouts/Layout.scss',
-    $with: ('scrollbar-color-multiplier': -1)
-  );
-  @include meta.load-css('../layouts/Window.scss');
-  @include meta.load-css(
-    '../layouts/TitleBar.scss',
-    $with: (
-      'text-color': rgba(0, 0, 0, 0.75),
-      'background-color': base.$color-bg,
-      'shadow-color-core': rgba(0, 0, 0, 0.25)
-    )
-  );
+  .Layout__content {
+    background-image: none;
+  }
 
   .PaperInput {
     position: relative;
@@ -68,9 +37,9 @@ $font-size: 24px;
     width: 120px;
     border: none;
     background: transparent;
-    border-bottom: 1px solid #000;
+    border-bottom: 1px solid var(--color-black);
     outline: none;
-    background-color: rgba(255, 255, 62, 0.8);
+    background-color: hsla(60, 100%, 60%, 0.8);
     padding: 0 4px;
     margin-right: 2px;
     line-height: 17px;
@@ -99,24 +68,14 @@ $font-size: 24px;
     padding: 0 6px;
     font-family: Verdana, sans-serif;
     background-color: transparent;
-    color: #fff;
+    color: hsl(0, 0%, 100%);
     color: inherit;
 
-    &::placeholder,
-    &:-ms-input-placeholder {
+    &::placeholder {
       font-style: italic;
-      color: #777;
-      color: rgba(255, 255, 255, 0.45);
+      color: hsl(0, 0%, 47%);
+      color: hsla(0, 0%, 100%, 0.45);
     }
-  }
-
-  .Layout__content {
-    background-image: none;
-  }
-
-  .Window {
-    background-image: none;
-    color: base.$color-fg;
   }
 
   .paper-text {
@@ -125,9 +84,9 @@ $font-size: 24px;
       display: inline-block;
       border: none;
       background: transparent;
-      border-bottom: 1px solid #000;
+      border-bottom: 1px solid var(--color-black);
       outline: none;
-      background-color: rgba(255, 255, 62, 0.8);
+      background-color: hsla(60, 100%, 60%, 0.8);
       padding: 0 4px;
       margin-right: 2px;
       line-height: 17px;
@@ -139,9 +98,9 @@ $font-size: 24px;
       display: inline-block;
       border: none;
       background: transparent;
-      border-bottom: 1px solid #000;
+      border-bottom: 1px solid var(--color-black);
       outline: none;
-      background-color: rgba(255, 255, 62, 0.8);
+      background-color: hsla(60, 100%, 60%, 0.8);
       padding: 0 4px;
       margin-right: 2px;
       line-height: 17px;
@@ -159,9 +118,9 @@ $font-size: 24px;
 
     border: none;
     background: transparent;
-    border-bottom: 1px solid #000;
+    border-bottom: 1px solid var(--color-black);
     outline: none;
-    background-color: rgba(255, 255, 62, 0.8);
+    background-color: hsla(60, 100%, 60%, 0.8);
     padding: 0 4px;
     margin-right: 2px;
     line-height: 17px;
@@ -173,9 +132,9 @@ $font-size: 24px;
 
       border: none;
       background: transparent;
-      border-bottom: 1px solid #000;
+      border-bottom: 1px solid var(--color-black);
       outline: none;
-      background-color: rgba(255, 255, 62, 0.8);
+      background-color: hsla(60, 100%, 60%, 0.8);
       padding: 0 4px;
       margin-right: 2px;
       line-height: 17px;

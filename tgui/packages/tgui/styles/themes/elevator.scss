@@ -1,23 +1,22 @@
-@use 'sass:color';
-@use 'sass:meta';
+$elevator-gray: hsl(0, 0%, 38.8%);
+$elevator-gray-fg: hsl(0, 0%, 56.5%);
+$elevator-label: hsl(0, 0%, 12.5%);
+$elevator-text: hsl(0, 0%, 100%);
+$elevator-selected: hsl(0, 0%, 88.6%);
 
-$elevator-gray: hsl(0, 0%, 38.8%) !default;
-$elevator-gray-fg: hsl(0, 0%, 56.5%) !default;
-$elevator-label: hsl(0, 0%, 12.5%) !default;
-$elevator-text: hsl(0, 0%, 100%) !default;
-$elevator-selected: hsl(0, 0%, 88.6%) !default;
+.theme-elevator:root {
+  // Base
+  --color-base: #{$elevator-gray};
+  --color-secondary: hsl(0, 0%, 21.2%);
+  --color-text: #{$elevator-gray-fg};
+  --base-gradient-spread: 10;
 
-@use '../colors.scss' with (
-  $fg-map-keys: (),
-  $bg-map-keys: ()
-);
-@use '../base.scss' with (
-  $color-bg: $elevator-gray,
-  $color-fg: $elevator-gray-fg,
-  $color-bg-grad-spread: 10%
-);
+  // Components
+  --button-background-default: #{$elevator-gray-fg};
 
-.theme-elevator {
+  // Layouts
+  --titlebar-text: hsla(0, 0%, 100%, 0.75);
+
   body {
     background: linear-gradient(
       to bottom,
@@ -26,11 +25,6 @@ $elevator-selected: hsl(0, 0%, 88.6%) !default;
       hsl(202.5, 13.6%, 76.9%)
     );
   }
-  // Components
-  @include meta.load-css(
-    '../components/Button.scss',
-    $with: ('color-default': $elevator-gray-fg)
-  );
 
   .button-container {
     background-color: $elevator-label;
@@ -41,6 +35,7 @@ $elevator-selected: hsl(0, 0%, 88.6%) !default;
     border-radius: 60px;
     padding: 0;
     overflow: visible;
+
     .button-label {
       vertical-align: middle;
       color: $elevator-text;
@@ -50,6 +45,7 @@ $elevator-selected: hsl(0, 0%, 88.6%) !default;
       margin-top: 5px;
       float: left;
     }
+
     .Button {
       $button-height: 65px;
       position: relative;
@@ -66,23 +62,27 @@ $elevator-selected: hsl(0, 0%, 88.6%) !default;
         hsl(200, 2.4%, 49.4%)
       );
       border: 3px solid $elevator-gray;
+      transition:
+        0.1s linear border-color,
+        0.1s ease background,
+        0.1s linear box-shadow;
+
       &.Button--disabled {
         background-color: $elevator-gray-fg !important;
       }
+
       &.Button--selected {
         border-color: $elevator-selected;
         box-shadow:
           inset 0px 0px 5px $elevator-selected,
           0px 0px 5px $elevator-selected;
+
         &:after {
           background-color: $elevator-selected;
           box-shadow: 0px 0px 5px $elevator-selected;
         }
       }
-      transition:
-        0.1s linear border-color,
-        0.1s ease background,
-        0.1s linear box-shadow;
+
       &:hover {
         background: linear-gradient(
           to bottom,
@@ -91,6 +91,7 @@ $elevator-selected: hsl(0, 0%, 88.6%) !default;
           hsl(200, 2.4%, 49.4%)
         );
       }
+
       &:after {
         content: '';
         display: inline-block;
@@ -107,13 +108,7 @@ $elevator-selected: hsl(0, 0%, 88.6%) !default;
       }
     }
   }
-  @include meta.load-css('../components/ProgressBar.scss');
-  @include meta.load-css('../components/Section.scss');
 
-  // Layouts
-  @include meta.load-css('../layouts/Layout.scss');
-  @include meta.load-css('../layouts/Window.scss');
-  @include meta.load-css('../layouts/TitleBar.scss');
   .Layout__content {
     background-image: none;
   }

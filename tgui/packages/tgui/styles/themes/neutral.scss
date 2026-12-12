@@ -3,48 +3,18 @@
  * SPDX-License-Identifier: MIT
  */
 
-@use 'sass:color';
-@use 'sass:meta';
+.theme-neutral:root {
+  // Base
+  --color-base: hsl(225.7, 19.3%, 12.8%);
+  --color-primary: hsl(0, 60.4%, 41.6%);
+  --color-secondary: hsl(225.7, 19.3%, 16.1%);
+  --base-gradient-spread: 3;
 
-$neutral: hsl(225.7, 19.3%, 21.4%);
-$neutral-accent: hsl(0, 60.4%, 41.6%);
-$accent: hsl(263, 100%, 38.4%);
-
-@use '../colors.scss' with (
-  $primary: $neutral-accent,
-  $fg-map-keys: (),
-  $bg-map-keys: ()
-);
-@use '../base.scss' with (
-  $color-bg: color.scale($neutral, $lightness: -40%),
-  $color-bg-grad-spread: 3%
-);
-
-.theme-neutral {
   // Components
-  @include meta.load-css(
-    '../components/Button.scss',
-    $with: (
-      'color-default': $accent,
-      'color-transparent-text': rgba(227, 240, 255, 0.75)
-    )
-  );
-  @include meta.load-css(
-    '../components/ProgressBar.scss',
-    $with: (
-      'color-default-fill': $accent,
-      'background-color': rgba(0, 0, 0, 0.5)
-    )
-  );
-  @include meta.load-css('../components/Section.scss');
-
-  // Layouts
-  @include meta.load-css('../layouts/Layout.scss');
-  @include meta.load-css('../layouts/Window.scss');
-  @include meta.load-css(
-    '../layouts/TitleBar.scss',
-    $with: ('background-color': color.scale($neutral, $lightness: -25%))
-  );
+  --button-background-default: hsl(263, 100%, 38.4%);
+  --button-color-transparent: hsla(212, 100%, 94.5%, 0.75);
+  --progress-bar-fill: hsl(263, 100%, 38.4%);
+  --progress-bar-background: hsla(0, 0%, 0%, 0.5);
 
   .Layout__content {
     background-image: url('../../assets/bg-neutral.svg');

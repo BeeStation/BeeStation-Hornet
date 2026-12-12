@@ -123,6 +123,7 @@ export class ObjectComponent extends Component {
     return (
       <Box
         {...rest}
+        className="ObjectComponent"
         position="absolute"
         left={`${x_pos}px`}
         top={`${y_pos}px`}

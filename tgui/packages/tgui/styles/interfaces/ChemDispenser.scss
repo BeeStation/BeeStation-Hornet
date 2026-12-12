@@ -1,6 +1,3 @@
-@use '../colors.scss';
-@use 'sass:color';
-
 .chem_dispenser {
   .root {
     display: flex;
@@ -43,12 +40,12 @@
     flex-grow: 1;
     flex-shrink: 1;
     flex-direction: column;
-    background-color: color.adjust(colors.$primary, $alpha: -0.9);
+    background-color: hsl(from var(--color-primary) h s l / 0.1);
     margin: 2px;
     padding: 4px;
     align-items: center;
     border-radius: 4px;
-    border: 1px solid colors.$primary;
+    border: 1px solid var(--color-primary);
     transition:
       background-color 0.3s,
       box-shadow 0.3s,
@@ -70,36 +67,28 @@
     }
 
     &:hover {
-      background-color: color.adjust(colors.$primary, $alpha: -0.7);
-      box-shadow: inset 0px 0px 3px colors.$primary;
+      background-color: hsl(from var(--color-primary) h s l / 0.3);
+      box-shadow: inset 0px 0px 3px var(--color-primary);
     }
 
     &.craftable {
-      background-color: color.adjust(colors.$good, $alpha: -0.9);
-      border: 1px solid colors.$good;
+      background-color: hsl(from var(--color-good) h s l / 0.1);
+      border: 1px solid var(--color-good);
 
       &:hover {
-        background-color: color.adjust(colors.$good, $alpha: -0.7);
-        box-shadow: inset 0px 0px 3px colors.$good;
+        background-color: hsl(from var(--color-good) h s l / 0.3);
+        box-shadow: inset 0px 0px 3px var(--color-good);
       }
 
       .favourite {
-        background-color: color.adjust(colors.$good, $alpha: -0.3);
+        background-color: hsl(from var(--color-good) h s l / 0.7);
 
         &.unfavourited {
-          background-color: color.adjust(
-            colors.$good,
-            $saturation: -10%,
-            $alpha: -0.3
-          );
+          background-color: hsl(from var(--color-good) h calc(s - 10) l / 0.7);
         }
 
         &:hover {
-          background-color: color.adjust(
-            colors.$good,
-            $lightness: 30%,
-            $alpha: -0.3
-          );
+          background-color: hsl(from var(--color-good) h s calc(l + 30) / 0.7);
         }
       }
     }
@@ -108,25 +97,17 @@
       position: absolute;
       top: 2px;
       right: 2px;
-      background-color: color.adjust(colors.$primary, $alpha: -0.3);
+      background-color: hsl(from var(--color-primary) h s l / 0.7);
       padding: 3px 4px;
       border-radius: 4px;
       transition: background-color 0.3s;
 
       &.unfavourited {
-        background-color: color.adjust(
-          colors.$primary,
-          $saturation: -10%,
-          $alpha: -0.3
-        );
+        background-color: hsl(from var(--color-primary) h calc(s - 10) l / 0.7);
       }
 
       &:hover {
-        background-color: color.adjust(
-          colors.$primary,
-          $lightness: 30%,
-          $alpha: -0.3
-        );
+        background-color: hsl(from var(--color-primary) h s calc(l + 30) / 0.7);
       }
     }
   }
@@ -183,13 +164,13 @@
   .beaker_chemical {
     margin-right: 3px;
     margin-bottom: 4px;
-    border: 1px solid colors.$primary;
+    border: 1px solid var(--color-primary);
     padding: 3px 5px;
     border-radius: 4px;
   }
 
   .beaker_label {
-    color: colors.$label;
+    color: var(--color-label);
   }
 
   .beaker_label_part {
