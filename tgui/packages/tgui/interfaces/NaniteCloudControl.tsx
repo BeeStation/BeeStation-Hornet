@@ -33,7 +33,7 @@ type Data = {
 
 export function NaniteCloudControl(props) {
   return (
-    <Window title="Nanite Cloud Controller" width={1300} height={700}>
+    <Window title="Nanite Cloud Backup Controller" width={1300} height={700}>
       <Window.Content>
         <Stack fill>
           <Stack.Item basis="33%" mr={1}>
@@ -55,7 +55,7 @@ function ProgramLibrary(props) {
   const { act, data } = useBackend<Data>();
   const categories = Object.entries(data.program_categories || {});
   const [selectedCategory, setSelectedCategory] = useState(categories[0]?.[0]);
-  const [detailed, setDetailed] = useState(false);
+  const [detailed, setDetailed] = useState(true);
   const activeCategory = selectedCategory || categories[0]?.[0];
   const programs = (data.program_categories || {})[activeCategory] || [];
   return (
@@ -175,6 +175,8 @@ function ProgramEditor(props) {
       <NumberInput
         value={program[key]}
         width="45px"
+        step={1}
+        stepPixelSize={3}
         minValue={0}
         maxValue={9999}
         onChange={(value) =>
@@ -188,6 +190,8 @@ function ProgramEditor(props) {
       <NumberInput
         value={program[key]}
         width="45px"
+        step={1}
+        stepPixelSize={3}
         minValue={0}
         maxValue={3600}
         onChange={(value) =>
@@ -198,9 +202,9 @@ function ProgramEditor(props) {
   );
   return (
     <>
-      <Stack>
-        <Stack.Item grow basis={0} mr={1}>
-          <Section title="Codes">
+      <Stack mt={1}>
+        <Stack.Item grow basis={0}>
+          <Section title="Codes" mr={1}>
           <LabeledList>
             {code('Activation', 'activation_code')}
             {code('Deactivation', 'deactivation_code')}
@@ -210,7 +214,7 @@ function ProgramEditor(props) {
           </Section>
         </Stack.Item>
         <Stack.Item grow basis={0}>
-          <Section title="Delays">
+          <Section title="Delays" ml={1}>
           <LabeledList>
             {delay('Restart Timer', 'timer_restart')}
             {delay('Shutdown Timer', 'timer_shutdown')}
@@ -379,20 +383,17 @@ function ProgramEntry(props) {
       >
         <>
           <ProgramInfoBox program={program} />
-          <Stack>
-            <Stack.Item grow basis={0} mr={1}>
-              <ProgramCodes {...program} />
+          <Stack mt={1}>
+            <Stack.Item grow basis={0}>
+              <ProgramCodes {...program} spacing />
             </Stack.Item>
             <Stack.Item grow basis={0}>
-              <ProgramDelays {...program} />
+              <ProgramDelays {...program} spacing />
             </Stack.Item>
           </Stack>
           {!!program.has_extra_settings && (
             <ProgramExtraInfo extra_settings={program.extra_settings} />
           )}
-          {toCombine.map((id) => (
-            <Box key={id}>{id}</Box>
-          ))}
           {(can_rule || program.has_rules) && (
             <Section
               p={1}
@@ -475,9 +476,9 @@ function ProgramEntry(props) {
                             rule_id: rule.id,
                           })
                         }
-                      >
-                        {`${rule.display} ${rule.id} ${toCombine.includes(rule.id) ? 'true' : 'false'}`}
-                      </Button>
+                        >
+                          {rule.display}
+                        </Button>
                     </Stack.Item>
                   ))}
                 </Stack>
@@ -580,10 +581,11 @@ function ProgramCodes(props) {
     kill_code,
     trigger_code,
     can_trigger,
+    spacing,
   } = props;
 
   return (
-    <Section title="Codes">
+    <Section title="Codes" mr={spacing ? 1 : 0}>
       <LabeledList>
         <LabeledList.Item label="Activation">
           {activation_code}
@@ -607,10 +609,11 @@ function ProgramDelays(props) {
     timer_trigger,
     timer_trigger_delay,
     can_trigger,
+    spacing,
   } = props;
 
   return (
-    <Section title="Delays">
+    <Section title="Delays" ml={spacing ? 1 : 0}>
       <LabeledList>
         <LabeledList.Item label="Restart Timer">
           {timer_restart} s

@@ -1,5 +1,5 @@
 /obj/machinery/computer/nanite_cloud_controller
-	name = "nanite programming and cloud console"
+	name = "nanite cloud backup controller"
 	desc = "Programs nanite disks, downloads researched programs, and stores and controls nanite cloud backups."
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "nanite_cloud_controller"
@@ -388,9 +388,14 @@
 				var/list/datum/nanite_rule/copied_rules = list()
 				for(var/R in rules_to_copy)
 					var/datum/nanite_rule/rule = R
-					copied_rules += rule.copy_to(program, FALSE)
-					rule.remove()
-				new /datum/nanite_rule/combined(program, TRUE, copied_rules, params["op"])
+					var/datum/nanite_rule/copied_rule = rule.copy_to(null, FALSE)
+					copied_rule.program = program
+					copied_rules += copied_rule
+				var/datum/nanite_rule/combined/combined_rule = new(program, TRUE, copied_rules, params["op"])
+				for(var/datum/nanite_rule/rule_to_remove as anything in rules_to_copy)
+					program.rules -= rule_to_remove
+					rule_to_remove.program = null
+					qdel(rule_to_remove)
 				balloon_alert(usr, "rules combined")
 				investigate_log("[key_name(usr)] combined rules [english_list(rule_displays)] from program [program.name] in cloud #[current_view]", INVESTIGATE_NANITES)
 				. = TRUE
