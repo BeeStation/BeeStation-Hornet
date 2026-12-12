@@ -187,10 +187,10 @@
 	. = ..()
 	if(!.)
 		return
-	for(var/obj/item/clothing/accessory/thing_accessory as anything in attached_accessories)
+	for(var/accessory_slot, accessory in attached_accessories)
 		if(prob(66))
 			continue
-		thing_accessory.add_blood_DNA(blood_DNA_to_add)
+		astype(accessory, /obj/item).add_blood_DNA(blood_DNA_to_add)
 
 /mob/living/carbon/human/add_blood_DNA(list/blood_DNA_to_add, list/datum/disease/diseases)
 	return add_blood_DNA_to_items(blood_DNA_to_add, diseases = diseases)

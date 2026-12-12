@@ -39,9 +39,7 @@
 	},
 /obj/machinery/portable_atmospherics/canister/plasma,
 /obj/effect/turf_decal/bot,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
@@ -124,7 +122,7 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/clothing/suit/space/hardsuit/skinsuit,
 /obj/item/tank/internals/emergency_oxygen,
@@ -201,9 +199,7 @@
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
 "sz" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/machinery/gear_requisition/exploration,
 /obj/machinery/button/door/directional/west{
 	pixel_y = -6;
@@ -276,9 +272,7 @@
 /area/shuttle/exploration)
 "BF" = (
 /obj/structure/table,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/machinery/microwave{
 	pixel_y = 9
 	},
@@ -313,9 +307,7 @@
 /area/shuttle/exploration)
 "Hf" = (
 /obj/structure/tank_dispenser/oxygen,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/bot,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)
@@ -409,19 +401,12 @@
 /obj/structure/chair/fancy/shuttle{
 	dir = 1
 	},
-/obj/item/radio/intercom{
-	frequency = 1453;
-	pixel_y = -30
-	},
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/item/radio/intercom/directional/south,
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/exploration)
 "NT" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/machinery/computer/rdconsole/unlocked{
 	dir = 8
 	},
@@ -519,9 +504,7 @@
 /obj/item/mining_scanner,
 /obj/item/radio/headset/headset_exploration,
 /obj/item/radio/headset/headset_exploration,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/effect/turf_decal/bot,
 /turf/open/floor/mineral/titanium,
 /area/shuttle/exploration)

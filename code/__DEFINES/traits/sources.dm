@@ -231,6 +231,8 @@
 /// Source for innate toggleable silicon HUDs
 #define SILICON_HUD_TRAIT "silicon_hud"
 
+/// Trait added by a xenobio console
+#define XENOBIO_CONSOLE_TRAIT "xenobio_console_trait"
 /// Trait gained from bioware surgeries
 #define BIOWARE_TRAIT "bioware"
 

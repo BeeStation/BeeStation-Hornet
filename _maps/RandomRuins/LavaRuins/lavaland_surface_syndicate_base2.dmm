@@ -65,9 +65,10 @@
 /turf/open/floor/grass/no_border,
 /area/ruin/syndicate_lava_base/main)
 "aN" = (
-/obj/machinery/power/apc/syndicate/directional/west{
+/obj/machinery/power/apc/directional/west{
 	name = "Port Primary Hallway APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/catwalk_floor,
 /area/ruin/syndicate_lava_base/port)
@@ -175,9 +176,7 @@
 /turf/open/floor/iron/dark/smooth_large,
 /area/ruin/syndicate_lava_base/brig)
 "bA" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/catwalk_floor,
 /area/ruin/syndicate_lava_base/port)
 "bB" = (
@@ -480,9 +479,7 @@
 /area/ruin/syndicate_lava_base/bar)
 "ei" = (
 /obj/machinery/atmospherics/miner/oxygen,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/engine/o2,
 /area/ruin/syndicate_lava_base/engineering)
 "el" = (
@@ -541,9 +538,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/cargo)
 "eH" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/machinery/atmospherics/pipe/layer_manifold{
 	dir = 4
 	},
@@ -749,21 +744,15 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/bridge)
 "gZ" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/structure/sign/warning/xeno_mining{
-	pixel_x = -32
-	},
+/obj/machinery/light/small/directional/west,
+/obj/structure/sign/warning/xeno_mining/directional/west,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/port)
 "ha" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
 	},
-/obj/structure/sign/poster/contraband/syndiemoth{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/syndiemoth/directional/south,
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/wood,
@@ -958,9 +947,10 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/cargo)
 "jd" = (
-/obj/machinery/power/apc/syndicate/directional/north{
+/obj/machinery/power/apc/directional/north{
 	name = "Genetics Lab APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/white,
 /area/ruin/syndicate_lava_base/testlab)
@@ -985,9 +975,7 @@
 /area/ruin/syndicate_lava_base/port)
 "jw" = (
 /obj/machinery/atmospherics/miner/plasma,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/engine/plasma,
 /area/ruin/syndicate_lava_base/engineering)
 "jy" = (
@@ -1040,9 +1028,7 @@
 /turf/open/floor/iron/dark/textured,
 /area/ruin/syndicate_lava_base/brig)
 "kf" = (
-/obj/structure/sign/warning/fire{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/fire/directional/east,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/main)
 "kj" = (
@@ -1052,9 +1038,7 @@
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/syndicate_lava_base/engineering)
 "kp" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/machinery/atmospherics/components/binary/pump/on{
 	target_pressure = 4500
 	},
@@ -1188,9 +1172,10 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
 	},
-/obj/machinery/power/apc/syndicate/directional/north{
+/obj/machinery/power/apc/directional/north{
 	name = "Bar APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/wood,
 /area/ruin/syndicate_lava_base/bar)
@@ -1295,9 +1280,10 @@
 /obj/item/kirbyplants/random,
 /obj/structure/cable/yellow,
 /obj/machinery/firealarm/directional/east,
-/obj/machinery/power/apc/syndicate/directional/north{
+/obj/machinery/power/apc/directional/north{
 	name = "Telecommunications APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /turf/open/floor/wood,
 /area/ruin/syndicate_lava_base/telecomms)
 "lV" = (
@@ -1490,18 +1476,20 @@
 /area/ruin/syndicate_lava_base/chemistry)
 "nz" = (
 /obj/structure/closet/crate/freezer/blood,
-/obj/machinery/power/apc/syndicate/directional/east{
+/obj/machinery/power/apc/directional/east{
 	name = "Medbay APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/white,
 /area/ruin/syndicate_lava_base/medbay)
 "nG" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/machinery/power/apc/syndicate/directional/east{
+/obj/machinery/power/apc/directional/east{
 	name = "Chemistry Lab APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/white,
 /area/ruin/syndicate_lava_base/chemistry)
@@ -1548,9 +1536,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/brig)
 "oy" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/syndicate_lava_base/main)
 "oz" = (
@@ -1610,18 +1596,17 @@
 /turf/open/floor/catwalk_floor,
 /area/ruin/syndicate_lava_base/arrivals)
 "pf" = (
-/obj/structure/sign/warning/fire{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/fire/directional/east,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/port)
 "pg" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 8
 	},
-/obj/machinery/power/apc/syndicate/directional/east{
+/obj/machinery/power/apc/directional/east{
 	name = "Dormitories APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /obj/machinery/airalarm/directional/south,
 /obj/effect/mapping_helpers/airalarm/syndicate_access,
@@ -1752,9 +1737,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/main)
 "qB" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/iron/showroomfloor,
 /area/ruin/syndicate_lava_base/main)
 "qE" = (
@@ -2051,9 +2034,10 @@
 /obj/effect/turf_decal/trimline/red/line{
 	dir = 1
 	},
-/obj/machinery/power/apc/syndicate/directional/north{
+/obj/machinery/power/apc/directional/north{
 	name = "Cargo Bay APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/dark/textured,
 /area/ruin/syndicate_lava_base/cargo)
@@ -2103,9 +2087,10 @@
 /area/ruin/syndicate_lava_base/main)
 "uP" = (
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc/syndicate/directional/east{
+/obj/machinery/power/apc/directional/east{
 	name = "Engineering APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/syndicate_lava_base/engineering)
 "uY" = (
@@ -2412,9 +2397,7 @@
 	},
 /obj/machinery/power/smes/engineering,
 /obj/structure/cable/yellow,
-/obj/structure/sign/warning/electric_shock{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/electric_shock/directional/west,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/engineering)
 "xG" = (
@@ -2486,12 +2469,8 @@
 /turf/open/floor/iron,
 /area/ruin/syndicate_lava_base/medbay)
 "yC" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/structure/sign/warning/xeno_mining{
-	pixel_x = -32
-	},
+/obj/machinery/light/small/directional/west,
+/obj/structure/sign/warning/xeno_mining/directional/west,
 /turf/open/floor/plating,
 /area/ruin/syndicate_lava_base/main)
 "yJ" = (
@@ -2667,9 +2646,10 @@
 /obj/effect/turf_decal/trimline/red/line{
 	dir = 4
 	},
-/obj/machinery/power/apc/syndicate/directional/east{
+/obj/machinery/power/apc/directional/east{
 	name = "Brig APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/dark/textured,
 /area/ruin/syndicate_lava_base/brig)
@@ -2811,9 +2791,7 @@
 /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{
 	dir = 1
 	},
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/south,
 /turf/open/floor/engine/vacuum,
 /area/ruin/syndicate_lava_base/engineering)
 "CT" = (
@@ -3142,9 +3120,7 @@
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
 /area/ruin/syndicate_lava_base/virology)
 "GR" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/circuit/red,
 /area/ruin/syndicate_lava_base/bar)
 "GS" = (
@@ -3215,9 +3191,10 @@
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/bar)
 "Hw" = (
-/obj/machinery/power/apc/syndicate/directional/east{
+/obj/machinery/power/apc/directional/east{
 	name = "Primary Hallway APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/main)
@@ -3241,9 +3218,10 @@
 /obj/effect/turf_decal/trimline/red/filled/line{
 	dir = 10
 	},
-/obj/machinery/power/apc/syndicate/directional/west{
+/obj/machinery/power/apc/directional/west{
 	name = "Bridge APC"
 	},
+/obj/effect/mapping_helpers/apc/syndicate_access,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/dark,
 /area/ruin/syndicate_lava_base/bridge)
@@ -3615,9 +3593,7 @@
 /turf/open/floor/iron/white,
 /area/ruin/syndicate_lava_base/chemistry)
 "LG" = (
-/obj/structure/sign/warning/fire{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/fire/directional/east,
 /obj/effect/turf_decal/trimline/red/filled/line{
 	dir = 4
 	},
@@ -4291,9 +4267,7 @@
 /area/ruin/syndicate_lava_base/engineering)
 "Ui" = (
 /obj/machinery/atmospherics/miner/nitrogen,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/engine/n2,
 /area/ruin/syndicate_lava_base/engineering)
 "Um" = (

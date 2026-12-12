@@ -46,10 +46,7 @@
 /turf/closed/wall/mineral/plastitanium,
 /area/shuttle/caravan/syndicate1)
 "vK" = (
-/obj/machinery/power/apc/highcap/fifteen_k{
-	dir = 8;
-	name = "Syndicate Fighter APC";
-	pixel_x = -24;
+/obj/machinery/power/apc/auto_name/directional/west{
 	req_access = null;
 	req_access_txt = "150"
 	},

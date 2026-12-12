@@ -112,9 +112,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/powered)
 "O" = (
-/obj/structure/sign/poster/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/random/directional/south,
 /turf/open/floor/iron,
 /area/ruin/powered)
 "Q" = (
