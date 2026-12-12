@@ -4,6 +4,7 @@ import {
   Button,
   Collapsible,
   Dropdown,
+  Input,
   LabeledList,
   NoticeBox,
   NumberInput,
@@ -73,22 +74,25 @@ function ProgramLibrary(props) {
         </>
       }
     >
-      <Stack fill>
-        <Stack.Item width="110px" mr={1}>
-        <Tabs vertical>
-          {categories.map(([category]) => (
-            <Tabs.Tab
-              key={category}
-              selected={category === activeCategory}
-              onClick={() => setSelectedCategory(category)}
-            >
-              {category}
-            </Tabs.Tab>
-          ))}
-        </Tabs>
-        </Stack.Item>
-        <Stack.Item grow basis={0}>
-          {detailed ? (
+      {categories.length === 0 ? (
+        <NoticeBox>No nanite programs are currently researched.</NoticeBox>
+      ) : (
+        <Stack fill>
+          <Stack.Item width="110px" mr={1}>
+            <Tabs vertical>
+              {categories.map(([category]) => (
+                <Tabs.Tab
+                  key={category}
+                  selected={category === activeCategory}
+                  onClick={() => setSelectedCategory(category)}
+                >
+                  {category}
+                </Tabs.Tab>
+              ))}
+            </Tabs>
+          </Stack.Item>
+          <Stack.Item grow basis={0}>
+            {detailed ? (
             programs.map((program) => (
               <Section
                 key={program.path}
@@ -106,29 +110,32 @@ function ProgramLibrary(props) {
                 {program.desc}
               </Section>
             ))
-          ) : (
-            <Stack vertical>
-              {programs.map((program) => (
-                <Stack.Item key={program.path}>
-                  <Stack align="center">
-                    <Stack.Item grow basis={0}>
-                      {program.name}
-                    </Stack.Item>
-                    <Stack.Item>
-                    <Button
-                      icon="download"
-                      content="Download"
-                      width="90px"
-                      onClick={() => act('download', { program_path: program.path })}
-                    />
-                    </Stack.Item>
-                  </Stack>
-                </Stack.Item>
-              ))}
-            </Stack>
-          )}
-        </Stack.Item>
-      </Stack>
+            ) : (
+              <Stack vertical>
+                {programs.map((program) => (
+                  <Stack.Item key={program.path}>
+                    <Stack align="center">
+                      <Stack.Item grow basis={0}>
+                        {program.name}
+                      </Stack.Item>
+                      <Stack.Item>
+                        <Button
+                          icon="download"
+                          content="Download"
+                          width="90px"
+                          onClick={() =>
+                            act('download', { program_path: program.path })
+                          }
+                        />
+                      </Stack.Item>
+                    </Stack>
+                  </Stack.Item>
+                ))}
+              </Stack>
+            )}
+          </Stack.Item>
+        </Stack>
+      )}
     </Section>
   );
 }
@@ -147,8 +154,11 @@ function NaniteDiskBox(props) {
         <NoticeBox>No Program Installed</NoticeBox>
       ) : (
         <>
-          <Section title="Info" level={2}>
-            <ProgramInfoBox program={disk} />
+          <Section
+            title="Info"
+            level={2}
+          >
+            <ProgramInfoBox program={disk} editable />
           </Section>
           <ProgramEditor program={disk} />
         </>
@@ -164,7 +174,7 @@ function ProgramEditor(props) {
     <LabeledList.Item label={label}>
       <NumberInput
         value={program[key]}
-        width="55px"
+        width="45px"
         minValue={0}
         maxValue={9999}
         onChange={(value) =>
@@ -177,7 +187,7 @@ function ProgramEditor(props) {
     <LabeledList.Item label={label}>
       <NumberInput
         value={program[key]}
-        width="55px"
+        width="45px"
         minValue={0}
         maxValue={3600}
         onChange={(value) =>
@@ -187,41 +197,37 @@ function ProgramEditor(props) {
     </LabeledList.Item>
   );
   return (
-    <Section
-      title="Settings"
-      buttons={
-        <Button
-          selected={program.activated}
-          color="bad"
-          onClick={() => act('toggle_active')}
-        >
-          {program.activated ? 'Active' : 'Inactive'}
-        </Button>
-      }
-    >
+    <>
       <Stack>
-        <Stack.Item grow>
+        <Stack.Item grow basis={0} mr={1}>
+          <Section title="Codes">
           <LabeledList>
             {code('Activation', 'activation_code')}
             {code('Deactivation', 'deactivation_code')}
             {code('Kill', 'kill_code')}
             {!!program.can_trigger && code('Trigger', 'trigger_code')}
           </LabeledList>
+          </Section>
         </Stack.Item>
-        <Stack.Item grow>
+        <Stack.Item grow basis={0}>
+          <Section title="Delays">
           <LabeledList>
-            {delay('Restart', 'timer_restart')}
-            {delay('Shutdown', 'timer_shutdown')}
+            {delay('Restart Timer', 'timer_restart')}
+            {delay('Shutdown Timer', 'timer_shutdown')}
             {!!program.can_trigger && (
               <>
-                {delay('Trigger', 'timer_trigger')}
+                {delay('Trigger Repeat Timer', 'timer_trigger')}
                 {delay('Trigger Delay', 'timer_trigger_delay')}
               </>
             )}
           </LabeledList>
+          </Section>
         </Stack.Item>
       </Stack>
-    </Section>
+      {!!program.has_extra_settings && (
+        <ProgramExtraInfo extra_settings={program.extra_settings} editable />
+      )}
+    </>
   );
 }
 
@@ -373,6 +379,17 @@ function ProgramEntry(props) {
       >
         <>
           <ProgramInfoBox program={program} />
+          <Stack>
+            <Stack.Item grow basis={0} mr={1}>
+              <ProgramCodes {...program} />
+            </Stack.Item>
+            <Stack.Item grow basis={0}>
+              <ProgramDelays {...program} />
+            </Stack.Item>
+          </Stack>
+          {!!program.has_extra_settings && (
+            <ProgramExtraInfo extra_settings={program.extra_settings} />
+          )}
           {toCombine.map((id) => (
             <Box key={id}>{id}</Box>
           ))}
@@ -441,9 +458,9 @@ function ProgramEntry(props) {
                           checked={toCombine.includes(rule.id)}
                           onClick={() => {
                             if (toCombine.includes(rule.id)) {
-                              toCombine.splice(rule.id);
+                              setToCombine(toCombine.filter((id) => id !== rule.id));
                             } else {
-                              toCombine.push(rule.id);
+                              setToCombine([...toCombine, rule.id]);
                             }
                           }}
                         />
@@ -476,7 +493,7 @@ function ProgramEntry(props) {
 }
 
 function ProgramInfoBox(props) {
-  const { program } = props;
+  const { program, editable = false } = props;
 
   const {
     desc,
@@ -498,6 +515,7 @@ function ProgramInfoBox(props) {
           <Stack.Item>
             <ProgramBasicInfo
               activated={activated}
+              editable={editable}
               use_rate={use_rate}
               trigger_cost={trigger_cost}
               trigger_cooldown={trigger_cooldown}
@@ -511,15 +529,34 @@ function ProgramInfoBox(props) {
 }
 
 function ProgramBasicInfo(props) {
-  const { activated, use_rate, trigger_cost, trigger_cooldown, can_trigger } =
-    props;
+  const { act } = useBackend<Data>();
+  const {
+    activated,
+    use_rate,
+    trigger_cost,
+    trigger_cooldown,
+    can_trigger,
+    editable,
+  } = props;
 
   return (
     <LabeledList>
       <LabeledList.Item label="Status">
-        <Box bold color={activated ? 'good' : 'bad'}>
-          {activated ? 'Activated' : 'Deactivated'}
-        </Box>
+        {editable ? (
+          <Button
+            selected={activated}
+            color={activated ? 'good' : 'bad'}
+            icon={activated ? 'power-off' : 'times'}
+            width="80px"
+            onClick={() => act('toggle_active')}
+          >
+            {activated ? 'Active' : 'Inactive'}
+          </Button>
+        ) : (
+          <Box bold color={activated ? 'good' : 'bad'}>
+            {activated ? 'Activated' : 'Deactivated'}
+          </Box>
+        )}
       </LabeledList.Item>
       <LabeledList.Item label="Use Rate">{use_rate}</LabeledList.Item>
       {!!can_trigger && (
@@ -546,7 +583,7 @@ function ProgramCodes(props) {
   } = props;
 
   return (
-    <Section title="Codes" fill mr={0.5}>
+    <Section title="Codes">
       <LabeledList>
         <LabeledList.Item label="Activation">
           {activation_code}
@@ -573,13 +610,17 @@ function ProgramDelays(props) {
   } = props;
 
   return (
-    <Section title="Delays" fill ml={0.5}>
+    <Section title="Delays">
       <LabeledList>
-        <LabeledList.Item label="Restart">{timer_restart} s</LabeledList.Item>
-        <LabeledList.Item label="Shutdown">{timer_shutdown} s</LabeledList.Item>
+        <LabeledList.Item label="Restart Timer">
+          {timer_restart} s
+        </LabeledList.Item>
+        <LabeledList.Item label="Shutdown Timer">
+          {timer_shutdown} s
+        </LabeledList.Item>
         {!!can_trigger && (
           <>
-            <LabeledList.Item label="Trigger">
+            <LabeledList.Item label="Trigger Repeat Timer">
               {timer_trigger} s
             </LabeledList.Item>
             <LabeledList.Item label="Trigger Delay">
@@ -593,7 +634,15 @@ function ProgramDelays(props) {
 }
 
 function ProgramExtraInfo(props) {
-  const { extra_settings } = props;
+  const { act } = useBackend<Data>();
+  const { extra_settings, editable = false, program_id } = props;
+
+  const updateSetting = (name, value) =>
+    act('set_extra_setting', {
+      target_setting: name,
+      value,
+      ...(program_id ? { program_id } : {}),
+    });
 
   return (
     <Section title="Extra Settings">
@@ -610,9 +659,49 @@ function ProgramExtraInfo(props) {
             type: setting.value,
             boolean: setting.value ? setting.true_text : setting.false_text,
           };
+          const control = !editable ? (
+            naniteTypesDisplayMap[setting.type]
+          ) : setting.type === 'type' ? (
+            <Dropdown
+              options={setting.types}
+              selected={setting.value}
+              onSelected={(value) =>
+                updateSetting(setting.name, value)
+              }
+            />
+          ) : setting.type === 'boolean' ? (
+            <Button
+              selected={setting.value}
+              onClick={() =>
+                updateSetting(setting.name, null)
+              }
+            >
+              {setting.value ? setting.true_text : setting.false_text}
+            </Button>
+          ) : setting.type === 'number' ? (
+            <NumberInput
+              value={setting.value}
+              step={1}
+              stepPixelSize={3}
+              minValue={setting.min}
+              maxValue={setting.max}
+              width="55px"
+              onChange={(value) =>
+                updateSetting(setting.name, value)
+              }
+            />
+          ) : setting.type === 'text' ? (
+            <Input
+              value={setting.value}
+              width="170px"
+              onChange={(event, value) => updateSetting(setting.name, value)}
+            />
+          ) : (
+            naniteTypesDisplayMap[setting.type]
+          );
           return (
             <LabeledList.Item key={setting.name} label={setting.name}>
-              {naniteTypesDisplayMap[setting.type]}
+              {control}
             </LabeledList.Item>
           );
         })}
