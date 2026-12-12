@@ -9,12 +9,10 @@
 	var/list/meteor_types
 	var/start_tick
 	var/end_tick
-	var/start_x
-	var/start_y
-	var/end_x
-	var/end_y
+	var/vector/start_position
+	var/vector/end_position
 
-/datum/orbital_object/meteor/New()
+/datum/orbital_object/meteor/New(vector/position, vector/velocity, orbital_map_index)
 	. = ..()
 	//Use continuous time for smoother meteors
 	start_tick = SSorbits.times_fired
@@ -28,21 +26,17 @@
 
 /datum/orbital_object/meteor/process(delta_time)
 	if(!QDELETED(target))
-		end_x = target.position.x
-		end_y = target.position.y
+		end_position = vector(target.position)
 	var/current_tick = SSorbits.times_fired
 	var/tick_proportion = min((current_tick - start_tick) / (end_tick - start_tick), 1)
 	//stop when reached the target
 	if(tick_proportion == 1)
-		velocity.x = 0
-		velocity.y = 0
-	var/current_x = (end_x * tick_proportion) + (start_x * (1 - tick_proportion))
-	var/current_y = (end_y * tick_proportion) + (start_y * (1 - tick_proportion))
+		velocity *= 0
+	var/vector/current_position = (end_position * tick_proportion) + (start_position * (1 - tick_proportion))
 	//Set the velocity for better rendering
-	velocity.x = current_x - position.x
-	velocity.y = current_y - position.y
+	velocity = current_position - position
 	. = ..()
-	MOVE_ORBITAL_BODY(src, current_x, current_y)
+	MOVE_ORBITAL_BODY(src, current_position)
 	if(abs(position.x) > 10000 || abs(position.y) > 10000)
 		qdel(src)
 
@@ -82,7 +76,7 @@
 	//Make it so meteors fall from high Z and will impact the top Z-Levels first
 	var/turf/target_turf = T
 	var/turf/next = GET_TURF_ABOVE(target_turf)
-	while (next != null)
+	while (!isnull(next))
 		target_turf = next
 		next = GET_TURF_ABOVE(target_turf)
-	new /obj/effect/falling_meteor(target_turf, meteor_types ? pick(meteor_types) : null)
+	new /obj/effect/falling_meteor(target_turf, safepick(meteor_types))

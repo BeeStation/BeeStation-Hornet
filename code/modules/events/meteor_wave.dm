@@ -15,8 +15,7 @@
 	endWhen = 151
 	var/list/wave_type
 	var/wave_name = "normal"
-	var/start_x
-	var/start_y
+	var/vector/start_position
 	var/datum/orbital_object/station_target
 	var/meteor_time = 15 MINUTES
 
@@ -24,8 +23,7 @@
 	..()
 	if(!wave_type)
 		determine_wave_type()
-	start_x = sin(rand(0, 360)) * 9000
-	start_y = cos(rand(0, 360)) * 9000
+	start_position = vector(sin(rand(0, 360)), cos(rand(0, 360))) * 9000
 	station_target = SSorbits.station_instance
 	if(!station_target)
 		CRASH("Meteor failed to locate a target.")
@@ -39,12 +37,10 @@
 		var/datum/orbital_object/meteor/meteor = new()
 		meteor.name = "Meteor ([wave_name])"
 		meteor.meteor_types = wave_type
-		meteor.start_x = start_x + rand(-600, 600)
-		meteor.start_y = start_y + rand(-600, 600)
-		MOVE_ORBITAL_BODY(meteor, meteor.start_x, meteor.start_y)
+		meteor.start_position = vector(start_position.x + rand(-600, 600), start_position.y + rand(-600, 600))
+		MOVE_ORBITAL_BODY(meteor, meteor.start_position)
 		//Calculate velocity
-		meteor.velocity.x = (station_target.position.x - meteor.start_x * 10) / meteor_time
-		meteor.velocity.y = (station_target.position.y - meteor.start_y * 10) / meteor_time
+		meteor.velocity = (station_target.position - meteor.start_position * 10) / meteor_time
 		meteor.end_tick = SSorbits.times_fired + (meteor_time / SSorbits.wait)
 		meteor.target = station_target
 
