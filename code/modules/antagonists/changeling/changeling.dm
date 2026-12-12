@@ -377,15 +377,32 @@
 		to_chat(owner.current, span_warning("We lack the energy to evolve new abilities right now!"))
 		return FALSE
 
-	var/datum/action/changeling/new_action = new sting_path()
+	var/success = give_power(sting_path)
+	if(success)
+		genetic_points -= initial(sting_path.dna_cost)
+	return success
+
+/**
+ * Gives a passed changeling power datum to the player
+ *
+ * Is passed a path to a changeling power, and applies it to the user.
+ * If successful, we return TRUE, otherwise not.
+ *
+ * Arguments:
+ * * power_path - The path of the power we will be giving to our attached player.
+ */
+
+/datum/antagonist/changeling/proc/give_power(power_path)
+	var/datum/action/changeling/new_action = new power_path()
 
 	if(!new_action)
 		to_chat(owner.current, "This is awkward. Changeling power purchase failed, please report this bug to a coder!")
-		CRASH("Changeling purchase_power was unable to create a new changeling action for path [sting_path]!")
+		stack_trace("Changeling give_power was unable to grant a new changeling action for path [power_path]!")
+		return FALSE
 
-	genetic_points -= new_action.dna_cost
-	purchased_powers[sting_path] = new_action
+	purchased_powers[power_path] = new_action
 	new_action.on_purchase(owner.current) // Grant() is ran in this proc, see changeling_powers.dm.
+
 	return TRUE
 
 /*
@@ -862,5 +879,33 @@
 /datum/mood_event/fallen_changeling
 	description = "My powers! Where are my powers?!"
 	mood_change = -4
+
+/datum/antagonist/changeling/space
+	name = "\improper Space Changeling"
+
+/datum/antagonist/changeling/space/greet()
+	owner.current.playsound_local(get_turf(owner.current), 'sound/effects/antag/ling_aler.ogg', vol = 100, vary = FALSE, channel = CHANNEL_ANTAG_GREETING, pressure_affected = FALSE, use_reverb = FALSE)
+	to_chat(src, span_changeling("Our mind stirs to life, from the depths of an endless slumber..."))
+	owner.current.client?.tgui_panel?.give_antagonist_popup("Space Changeling",
+		"After drifting across space for hundreds of years, you have finally .")
+
+	owner.current.client?.tgui_panel?.give_antagonist_popup("Changeling",
+		"You have absorbed the form of [owner.current] and have infiltrated the station. Absorb crew to unlock new changeling powers and complete your objectives.")
+
+/datum/antagonist/changeling/space/on_gain()
+	. = ..()
+	if(ishuman(owner.current))
+		var/mob/living/carbon/human/human_owner = owner.current
+		human_owner.equipOutfit(/datum/outfit/changeling_space)
+	ADD_TRAIT(owner.current, TRAIT_NOBREATH, CHANGELING_TRAIT)
+	give_power(/datum/action/changeling/suit/organic_space_suit)
+	give_power(/datum/action/changeling/weapon/arm_blade)
+
+/datum/outfit/changeling_space
+	name = "Changeling (Space)"
+
+	head = /obj/item/clothing/head/helmet/space/changeling
+	suit = /obj/item/clothing/suit/space/changeling
+	l_hand = /obj/item/melee/arm_blade
 
 #undef FORMAT_CHEM_CHARGES_TEXT

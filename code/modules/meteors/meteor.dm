@@ -33,6 +33,9 @@
 	/// Lifetime in seconds
 	var/lifetime = DEFAULT_METEOR_LIFETIME
 
+	/// Used by Stray Meteor event to indicate meteor type (the type of sensor that "detected" it) in announcement
+	var/signature = "motion"
+
 CREATION_TEST_IGNORE_SUBTYPES(/obj/effect/meteor)
 
 /obj/effect/meteor/Initialize(mapload, atom/target)

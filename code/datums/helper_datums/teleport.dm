@@ -91,6 +91,7 @@
 		/obj/effect/warp_cube = FALSE,
 		/obj/effect/extraction_holder = FALSE,
 		/obj/effect/anomaly = FALSE,
+		/obj/effect/meteor = FALSE,
 	))
 	if(delete_atoms[teleatom.type])
 		qdel(teleatom)

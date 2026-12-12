@@ -18,8 +18,6 @@ GLOBAL_DATUM_INIT(keycard_events, /datum/events, new)
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
 	layer = ABOVE_WINDOW_LAYER
 
-
-
 	var/datum/callback/ev
 	var/event = ""
 	var/obj/machinery/keycard_auth/event_source
@@ -36,9 +34,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/keycard_auth, 26)
 
 /obj/machinery/keycard_auth/Destroy()
 	GLOB.keycard_events.clearEvent("triggerEvent", ev)
-	QDEL_NULL(ev)
+	ev = null
 	return ..()
-
 
 /obj/machinery/keycard_auth/ui_state(mob/user)
 	return GLOB.physical_state

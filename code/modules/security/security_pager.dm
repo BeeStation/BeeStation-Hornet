@@ -33,7 +33,7 @@
 	if (!COOLDOWN_FINISHED(src, deathgasp_cooldown))
 		return COMSIG_MOB_CANCEL_DEATHGASP_SOUND
 	COOLDOWN_START(src, deathgasp_cooldown, 10 SECONDS)
-	playsound(source, 'sound/voice/sec_death.ogg', 200, TRUE, TRUE)
+	playsound(source, 'sound/items/sec_death.ogg', 200, TRUE, TRUE)
 	return COMSIG_MOB_CANCEL_DEATHGASP_SOUND
 
 /obj/item/clothing/accessory/security_pager/proc/on_owner_died(mob/living/source)

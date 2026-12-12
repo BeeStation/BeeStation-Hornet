@@ -4,20 +4,28 @@
 	for(var/i in 1 to number)
 		spawn_meteor(meteortypes, z)
 
-/proc/spawn_meteor(list/meteortypes, z = 0)
-	var/turf/pickedstart
-	var/turf/pickedgoal
+/proc/spawn_meteor(list/meteor_types, direction, atom/target, distance_from_edge = 0)
+	if (SSmapping.is_planetary())
+		stack_trace("Tried to spawn meteors in a map which isn't in space.")
+		return // We're not going to find any space turfs here
+	var/turf/picked_start
+	var/turf/picked_goal
 	var/max_i = 10//number of tries to spawn meteor.
-	while(!isspaceturf(pickedstart))
-		var/start_side = pick(GLOB.cardinals)
-		var/start_z = (z || pick(SSmapping.levels_by_trait(ZTRAIT_STATION)))
-		pickedstart = spaceDebrisStartLoc(start_side, start_z)
-		pickedgoal = spaceDebrisFinishLoc(start_side, start_z)
+	while(!isspaceturf(picked_start))
+		var/start_side = direction || pick(GLOB.cardinals)
+		var/start_z = pick(SSmapping.levels_by_trait(ZTRAIT_STATION))
+		picked_start = spaceDebrisStartLoc(start_side, start_z, distance_from_edge)
+		if(target)
+			if(!isturf(target))
+				target = get_turf(target)
+			picked_goal = target
+		else
+			picked_goal = spaceDebrisFinishLoc(start_side, start_z)
 		max_i--
 		if(max_i <= 0)
 			return
-	var/Me = pick_weight(meteortypes)
-	new Me(pickedstart, pickedgoal)
+	var/new_meteor = pick_weight(meteor_types)
+	new new_meteor(picked_start, picked_goal)
 
 /proc/spaceDebrisStartLoc(start_side, z)
 	var/starty

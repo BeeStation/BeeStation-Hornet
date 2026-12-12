@@ -88,12 +88,25 @@
 
 /obj/effect/decal/cleanable/greenglow/filled/Initialize(mapload)
 	decal_reagent = pick(/datum/reagent/uranium, /datum/reagent/uranium/radium)
-	. = ..()
+	return ..()
 
 /obj/effect/decal/cleanable/greenglow/ecto
 	name = "ectoplasmic puddle"
 	desc = "You know who to call."
 	light_power = 2
+
+/obj/effect/decal/cleanable/greenglow/radioactive
+	name = "radioactive goo"
+	desc = "Holy crap, stop looking at this and move away immediately! It's radioactive!"
+	light_power = 5
+	light_range = 3
+	light_color = LIGHT_COLOR_NUCLEAR
+
+/obj/effect/decal/cleanable/greenglow/radioactive/Initialize(mapload, list/datum/disease/diseases)
+	. = ..()
+	if(. == INITIALIZE_HINT_QDEL)
+		return
+	AddElement(/datum/element/radioactive, range = 4, threshold = RAD_MEDIUM_INSULATION)
 
 /obj/effect/decal/cleanable/cobweb
 	name = "cobweb"
