@@ -23,9 +23,7 @@
 /area/shuttle/exploration)
 "fg" = (
 /obj/machinery/light/directional/south,
-/obj/item/kirbyplants{
-	icon_state = "plant-10"
-	},
+/obj/item/plant_tray/pot/random,
 /obj/structure/sign/warning/vacuum/external/directional/south,
 /obj/effect/turf_decal/tile/blue/opposingcorners,
 /turf/open/floor/mineral/titanium/white,
@@ -42,9 +40,7 @@
 /turf/open/floor/plating,
 /area/shuttle/exploration)
 "hz" = (
-/obj/item/kirbyplants{
-	icon_state = "applebush"
-	},
+/obj/item/plant_tray/pot/random,
 /obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/blue/opposingcorners,
 /turf/open/floor/mineral/titanium/white,
@@ -199,9 +195,7 @@
 /turf/open/floor/mineral/titanium/white,
 /area/shuttle/exploration)
 "Ij" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-21"
-	},
+/obj/item/plant_tray/pot/random,
 /obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/blue/opposingcorners,
 /turf/open/floor/mineral/titanium/white,
@@ -231,9 +225,7 @@
 /area/shuttle/exploration)
 "Mx" = (
 /obj/machinery/light/directional/south,
-/obj/item/kirbyplants{
-	icon_state = "plant-03"
-	},
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/blue/opposingcorners,
 /turf/open/floor/mineral/titanium/white,
 /area/shuttle/exploration)

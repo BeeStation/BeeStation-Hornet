@@ -91,7 +91,7 @@
 /turf/open/floor/carpet,
 /area/shuttle/escape)
 "y" = (
-/obj/item/kirbyplants,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/shuttle/escape)
 "z" = (

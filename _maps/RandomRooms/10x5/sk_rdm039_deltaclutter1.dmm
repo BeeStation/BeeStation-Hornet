@@ -23,7 +23,7 @@
 /turf/open/floor/wood,
 /area/template_noop)
 "e" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/template_noop)
 "f" = (
@@ -50,7 +50,7 @@
 "i" = (
 /obj/machinery/status_display/evac/directional/north,
 /obj/machinery/light/small/directional/north,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/template_noop)
 "k" = (
@@ -91,7 +91,7 @@
 /turf/open/floor/wood,
 /area/template_noop)
 "s" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "t" = (
@@ -212,7 +212,7 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "Z" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/template_noop)

@@ -3,6 +3,13 @@
 /obj/structure/fence,
 /turf/open/floor/plating/dirt/planetary,
 /area/template_noop)
+"am" = (
+/obj/effect/turf_decal/siding/wideplating/terracotta{
+	dir = 1
+	},
+/obj/item/plant_tray/soil,
+/turf/open/floor/plating/grass,
+/area/template_noop)
 "an" = (
 /obj/effect/turf_decal/tile/blue/opposingcorners{
 	dir = 1
@@ -173,6 +180,10 @@
 	},
 /turf/open/floor/plating/grass,
 /area/template_noop)
+"cV" = (
+/obj/item/plant_tray/soil,
+/turf/open/floor/plating/grass,
+/area/template_noop)
 "dg" = (
 /turf/open/floor/plating/beach/water{
 	dir = 9
@@ -318,6 +329,10 @@
 /area/template_noop)
 "fw" = (
 /turf/open/floor/plating/asteroid/planetary,
+/area/template_noop)
+"fQ" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/wood,
 /area/template_noop)
 "fR" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -536,13 +551,6 @@
 	dir = 8
 	},
 /turf/open/floor/mineral/titanium,
-/area/template_noop)
-"iD" = (
-/obj/effect/turf_decal/siding/wideplating/terracotta{
-	dir = 1
-	},
-/obj/machinery/hydroponics/soil,
-/turf/open/floor/plating/grass,
 /area/template_noop)
 "iJ" = (
 /obj/effect/turf_decal/stripes/line{
@@ -1105,10 +1113,6 @@
 /obj/structure/cable,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/template_noop)
-"tb" = (
-/obj/machinery/hydroponics/soil,
-/turf/open/floor/plating/grass,
-/area/template_noop)
 "tf" = (
 /obj/structure/fireplace,
 /obj/structure/bed/dogbed,
@@ -1231,14 +1235,6 @@
 /obj/structure/flora/rock/pile,
 /turf/open/floor/plating/grass,
 /area/template_noop)
-"uX" = (
-/obj/effect/decal/cleanable/blood/gibs/robot_debris/old{
-	name = "Seamoth fragment";
-	pixel_x = -3;
-	pixel_y = 5
-	},
-/turf/open/floor/plating/beach/water,
-/area/template_noop)
 "vg" = (
 /obj/structure/girder,
 /turf/open/floor/plating/dirt/planetary,
@@ -1295,22 +1291,6 @@
 	},
 /obj/structure/sign/warning/secure_area,
 /turf/open/floor/plating/grass,
-/area/template_noop)
-"wk" = (
-/obj/effect/turf_decal/siding/wood,
-/obj/item/reagent_containers/cup/bucket{
-	pixel_x = 12;
-	pixel_y = 7
-	},
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/obj/item/seeds/carrot/parsnip,
-/turf/open/floor/wood,
 /area/template_noop)
 "wm" = (
 /obj/machinery/door/airlock{
@@ -1563,6 +1543,14 @@
 "AU" = (
 /obj/machinery/light/small/broken/directional/east,
 /turf/open/floor/plating/dirt/planetary,
+/area/template_noop)
+"AV" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old{
+	name = "Seamoth fragment";
+	pixel_x = -3;
+	pixel_y = 5
+	},
+/turf/open/floor/plating/beach/water,
 /area/template_noop)
 "AX" = (
 /obj/machinery/door/poddoor/shutters{
@@ -1921,6 +1909,22 @@
 	slowdown = 0
 	},
 /area/template_noop)
+"FS" = (
+/obj/effect/turf_decal/siding/wood,
+/obj/item/reagent_containers/cup/bucket{
+	pixel_x = 12;
+	pixel_y = 7
+	},
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/obj/item/plant_seeds/preset/whitebeet,
+/turf/open/floor/wood,
+/area/template_noop)
 "FV" = (
 /obj/effect/turf_decal/sand/plating,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -2058,11 +2062,6 @@
 /turf/open/floor/plating/beach/water{
 	dir = 6
 	},
-/area/template_noop)
-"IL" = (
-/mob/living/basic/turkey/tom,
-/obj/structure/closet/crate/critter,
-/turf/open/floor/mineral/plastitanium,
 /area/template_noop)
 "Jd" = (
 /obj/effect/decal/cleanable/dirt/dust,
@@ -2551,12 +2550,6 @@
 	},
 /obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/techmaint/planetary,
-/area/template_noop)
-"RO" = (
-/obj/item/kirbyplants{
-	pixel_x = -7
-	},
-/turf/open/floor/wood,
 /area/template_noop)
 "RW" = (
 /obj/effect/turf_decal/stripes/line{
@@ -3116,6 +3109,11 @@
 "Zw" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/dirt/planetary,
+/area/template_noop)
+"ZK" = (
+/mob/living/basic/turkey/tom,
+/obj/structure/closet/crate/critter,
+/turf/open/floor/mineral/plastitanium,
 /area/template_noop)
 "ZZ" = (
 /obj/effect/turf_decal/sand/plating,
@@ -6495,9 +6493,9 @@ gf
 gf
 gf
 Kg
-iD
-tb
-tb
+am
+cV
+cV
 Mg
 Mg
 Mg
@@ -6629,9 +6627,9 @@ gf
 bj
 PO
 FH
-iD
+am
 yW
-tb
+cV
 Mg
 Mg
 Mg
@@ -6763,9 +6761,9 @@ gf
 gf
 gf
 FH
-iD
-tb
-tb
+am
+cV
+cV
 Mg
 Mg
 Mg
@@ -6894,7 +6892,7 @@ Mg
 Mg
 gf
 bE
-RO
+fQ
 gf
 FH
 Du
@@ -7164,7 +7162,7 @@ gf
 tf
 sV
 gf
-wk
+FS
 Du
 DS
 Mg
@@ -8947,7 +8945,7 @@ LO
 pz
 Zw
 Zw
-IL
+ZK
 Gi
 MT
 iB
@@ -13945,7 +13943,7 @@ gm
 gm
 gm
 gm
-uX
+AV
 gm
 gm
 gm

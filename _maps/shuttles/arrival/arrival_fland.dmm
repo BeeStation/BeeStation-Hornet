@@ -83,7 +83,7 @@
 /area/shuttle/arrival)
 "eC" = (
 /obj/machinery/light/directional/south,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "eM" = (
@@ -123,7 +123,7 @@
 	pixel_y = 30
 	},
 /obj/machinery/light/directional/north,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "jh" = (
@@ -179,7 +179,7 @@
 /area/shuttle/arrival)
 "nj" = (
 /obj/structure/extinguisher_cabinet/directional/east,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "nn" = (
@@ -358,7 +358,7 @@
 	pixel_y = -29
 	},
 /obj/machinery/light/directional/south,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "GA" = (
@@ -376,7 +376,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "GW" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/light/directional/north,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)

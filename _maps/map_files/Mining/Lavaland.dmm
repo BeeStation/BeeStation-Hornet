@@ -31,8 +31,8 @@
 /obj/structure/railing,
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/turf_decal/bot,
-/obj/machinery/hydroponics/constructable,
-/obj/item/seeds/onion,
+/obj/item/plant_tray,
+/obj/item/plant_seeds/preset/onion,
 /obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/green/half/contrasted{
 	dir = 8
@@ -105,7 +105,7 @@
 /area/mine/atmospost)
 "aw" = (
 /obj/machinery/light/small/directional/south,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
 	dir = 1
 	},
@@ -1014,7 +1014,7 @@
 /area/mine/production)
 "gl" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron,
 /area/mine/living_quarters)
 "gm" = (
@@ -1062,7 +1062,7 @@
 	dir = 9
 	},
 /obj/effect/turf_decal/bot,
-/obj/machinery/seed_extractor,
+/obj/machinery/seeder,
 /obj/effect/turf_decal/tile/green/anticorner/contrasted{
 	dir = 1
 	},
@@ -2197,8 +2197,8 @@
 	dir = 6
 	},
 /obj/effect/turf_decal/bot,
-/obj/machinery/hydroponics/constructable,
-/obj/item/seeds/potato,
+/obj/item/plant_tray,
+/obj/item/plant_seeds/preset/potato,
 /obj/effect/turf_decal/tile/green/anticorner/contrasted,
 /turf/open/floor/iron/techmaint,
 /area/mine/laborcamp)
@@ -2665,7 +2665,7 @@
 /turf/open/floor/iron,
 /area/mine/atmospost)
 "rq" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/camera/directional/north{
 	c_tag = "Labor Camp Monitoring"
 	},
@@ -3458,8 +3458,8 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/bot,
-/obj/machinery/hydroponics/constructable,
-/obj/item/seeds/soya,
+/obj/item/plant_tray,
+/obj/item/plant_seeds/preset/soybean,
 /obj/effect/turf_decal/tile/green/half/contrasted{
 	dir = 4
 	},
@@ -3588,7 +3588,7 @@
 /turf/open/floor/iron/techmaint,
 /area/mine/production)
 "xp" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/structure/extinguisher_cabinet/directional/west,
@@ -3962,8 +3962,8 @@
 	dir = 5
 	},
 /obj/effect/turf_decal/bot,
-/obj/machinery/hydroponics/constructable,
-/obj/item/plant_analyzer,
+/obj/item/plant_tray,
+/obj/item/plant_scanner,
 /obj/machinery/camera{
 	c_tag = "Labor Camp Hydroponics";
 	dir = 9
@@ -5249,11 +5249,7 @@
 "Hg" = (
 /obj/structure/extinguisher_cabinet/directional/south,
 /obj/structure/table,
-/obj/item/kirbyplants/dead{
-	pixel_y = 12;
-	name = "Dead Potted Plant";
-	desc = "A Dead Potted Plant.."
-	},
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted{
 	dir = 8
 	},
@@ -6143,7 +6139,7 @@
 /turf/open/floor/carpet/blue,
 /area/mine/living_quarters)
 "Nq" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -6199,7 +6195,7 @@
 	c_tag = "Crew Area";
 	dir = 9
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/iron/checker,
@@ -6829,11 +6825,7 @@
 "RD" = (
 /obj/structure/table,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/item/kirbyplants/dead{
-	pixel_y = 12;
-	name = "Dead Potted Plant";
-	desc = "A Dead Potted Plant.."
-	},
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark,
 /area/mine/atmosposthallway)
 "RF" = (
@@ -7337,7 +7329,7 @@
 /turf/open/floor/plating/asteroid/basalt/lava_land_surface,
 /area/lavaland/surface/outdoors/explored)
 "Vg" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/red/anticorner/contrasted,
 /turf/open/floor/iron,
 /area/mine/laborcamp/security)
@@ -7346,8 +7338,8 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/bot,
-/obj/machinery/hydroponics/constructable,
-/obj/item/seeds/redbeet,
+/obj/item/plant_tray,
+/obj/item/plant_seeds/preset/whitebeet,
 /obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/green/half/contrasted{
 	dir = 4
@@ -7517,8 +7509,8 @@
 /obj/structure/railing,
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/turf_decal/bot,
-/obj/machinery/hydroponics/constructable,
-/obj/item/seeds/carrot,
+/obj/item/plant_tray,
+/obj/item/plant_seeds/preset/carrot,
 /obj/effect/turf_decal/tile/green/half/contrasted{
 	dir = 8
 	},

@@ -5,12 +5,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/template_noop)
-"d" = (
-/obj/effect/decal/cleanable/blood/oil,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/turf/open/floor/iron/dark,
-/area/template_noop)
 "e" = (
 /obj/machinery/light/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -122,6 +116,13 @@
 /obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/floor/iron/dark,
 /area/template_noop)
+"y" = (
+/obj/item/plant_tray/pot/random,
+/obj/item/radio/intercom{
+	pixel_x = 29
+	},
+/turf/open/floor/iron,
+/area/template_noop)
 "z" = (
 /obj/structure/chair/fancy/sofa/old/right{
 	dir = 8
@@ -140,11 +141,6 @@
 "C" = (
 /obj/structure/table,
 /obj/machinery/paystand,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/turf/open/floor/iron/dark,
-/area/template_noop)
-"F" = (
-/obj/effect/decal/cleanable/blood/oil,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/iron/dark,
 /area/template_noop)
@@ -174,19 +170,23 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/template_noop,
 /area/template_noop)
+"L" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/turf/open/floor/iron/dark,
+/area/template_noop)
+"N" = (
+/obj/effect/decal/cleanable/blood/oil,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/turf/open/floor/iron/dark,
+/area/template_noop)
 "O" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "P" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
-/turf/open/floor/iron,
-/area/template_noop)
-"R" = (
-/obj/item/kirbyplants/random,
-/obj/item/radio/intercom{
-	pixel_x = 29
-	},
 /turf/open/floor/iron,
 /area/template_noop)
 "S" = (
@@ -240,7 +240,7 @@ q
 e
 O
 A
-d
+L
 J
 "}
 (3,1,1) = {"
@@ -249,7 +249,7 @@ m
 l
 g
 C
-F
+N
 B
 b
 u
@@ -257,7 +257,7 @@ X
 "}
 (4,1,1) = {"
 U
-R
+y
 z
 G
 h

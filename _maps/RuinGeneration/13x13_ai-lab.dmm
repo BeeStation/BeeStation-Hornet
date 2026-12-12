@@ -17,9 +17,16 @@
 	},
 /turf/open/floor/circuit/red,
 /area/ruin/powered)
-"ef" = (
-/obj/effect/decal/cleanable/blood/splatter/oil,
+"cM" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
 /turf/open/floor/iron/tech/grid,
+/area/ruin/powered)
+"db" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/carpet/black,
 /area/ruin/powered)
 "er" = (
 /obj/machinery/power/smes{
@@ -48,12 +55,6 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/circuit/red,
 /area/ruin/powered)
-"hB" = (
-/obj/item/kirbyplants/photosynthetic{
-	pixel_y = 10
-	},
-/turf/open/floor/iron/tech/grid,
-/area/ruin/powered)
 "iT" = (
 /obj/structure/table/reinforced,
 /obj/item/pai_card{
@@ -74,28 +75,12 @@
 	},
 /turf/open/floor/carpet/black,
 /area/ruin/powered)
-"lX" = (
-/obj/effect/decal/cleanable/blood/gibs/robot_debris/old,
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 1
-	},
-/turf/open/floor/iron/tech/grid,
-/area/ruin/powered)
-"nN" = (
-/obj/item/kirbyplants/photosynthetic{
-	pixel_y = 10
-	},
-/turf/open/floor/carpet/black,
-/area/ruin/powered)
 "py" = (
 /obj/structure/sign/warning/electric_shock,
 /turf/closed/wall/r_wall,
 /area/ruin/powered)
-"qg" = (
-/obj/effect/decal/cleanable/blood/oil/slippery,
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 1
-	},
+"qu" = (
+/obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
 "sx" = (
@@ -143,9 +128,19 @@
 "tO" = (
 /turf/open/floor/circuit/red,
 /area/ruin/powered)
-"tV" = (
-/obj/effect/decal/cleanable/blood/gibs/robot_debris/limb,
-/turf/open/floor/iron/tech/grid,
+"ul" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/old,
+/obj/machinery/camera{
+	c_tag = "Telecomms - Server Room - Aft-Port";
+	dir = 6
+	},
+/obj/effect/decal/cleanable/blood/tracks,
+/obj/item/ammo_casing/c9mm{
+	dir = 8;
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/turf/open/floor/carpet/black,
 /area/ruin/powered)
 "uw" = (
 /turf/template_noop,
@@ -179,10 +174,8 @@
 /obj/effect/mob_spawn/human/corpse/nanotrasensoldier,
 /turf/open/floor/carpet/black,
 /area/ruin/powered)
-"za" = (
-/obj/item/kirbyplants/photosynthetic{
-	pixel_y = 10
-	},
+"yN" = (
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/stripes/red/line{
 	dir = 1
 	},
@@ -305,6 +298,13 @@
 	},
 /turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
+"PY" = (
+/obj/effect/decal/cleanable/blood/oil/slippery,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/turf/open/floor/iron/tech/grid,
+/area/ruin/powered)
 "Qa" = (
 /obj/effect/spawner/random/ruinloot/important,
 /turf/open/floor/circuit/red,
@@ -314,26 +314,20 @@
 /obj/effect/spawner/random/ruinloot/important,
 /turf/open/floor/carpet/black,
 /area/ruin/powered)
-"RT" = (
-/obj/effect/decal/cleanable/blood/oil,
+"Rq" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/iron/tech/grid,
+/area/ruin/powered)
+"Sj" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/limb,
 /turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
 "SV" = (
 /turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
-"TP" = (
-/obj/effect/decal/cleanable/blood/gibs/robot_debris/old,
-/obj/machinery/camera{
-	c_tag = "Telecomms - Server Room - Aft-Port";
-	dir = 6
-	},
-/obj/effect/decal/cleanable/blood/tracks,
-/obj/item/ammo_casing/c9mm{
-	dir = 8;
-	pixel_x = 3;
-	pixel_y = 3
-	},
-/turf/open/floor/carpet/black,
+"TT" = (
+/obj/effect/decal/cleanable/blood/splatter/oil,
+/turf/open/floor/iron/tech/grid,
 /area/ruin/powered)
 "WX" = (
 /obj/machinery/door/airlock/grunge{
@@ -400,11 +394,11 @@ er
 Kx
 MV
 JS
-hB
+Rq
 ZS
 JG
 Os
-hB
+Rq
 JS
 "}
 (3,1,1) = {"
@@ -415,10 +409,10 @@ SV
 SV
 SV
 WX
-RT
+qu
 SV
-tV
-ef
+Sj
+TT
 SV
 tD
 "}
@@ -431,7 +425,7 @@ ew
 Kp
 GZ
 SV
-ef
+TT
 SV
 SV
 SV
@@ -460,7 +454,7 @@ tO
 tO
 tO
 KU
-lX
+cM
 SV
 SV
 SV
@@ -476,7 +470,7 @@ Fw
 gf
 JS
 tL
-ef
+TT
 al
 JD
 CO
@@ -490,7 +484,7 @@ Ib
 Xd
 tO
 BT
-qg
+PY
 SV
 iT
 jp
@@ -520,11 +514,11 @@ tA
 tO
 tO
 KU
-za
+yN
 SV
 wO
-TP
-nN
+ul
+db
 JS
 "}
 (11,1,1) = {"

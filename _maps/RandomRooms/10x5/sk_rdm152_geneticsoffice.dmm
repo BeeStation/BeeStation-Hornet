@@ -6,15 +6,9 @@
 	},
 /turf/open/floor/plating,
 /area/template_noop)
-"d" = (
-/obj/item/kirbyplants/random,
-/obj/structure/noticeboard{
-	pixel_y = 32
-	},
-/obj/effect/turf_decal/tile/blue/anticorner/contrasted{
-	dir = 4
-	},
-/turf/open/floor/iron,
+"e" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "f" = (
 /obj/machinery/dna_scannernew,
@@ -54,6 +48,16 @@
 /obj/structure/reagent_dispensers/fueltank,
 /obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
+/area/template_noop)
+"t" = (
+/obj/item/plant_tray/pot/random,
+/obj/structure/noticeboard{
+	pixel_y = 32
+	},
+/obj/effect/turf_decal/tile/blue/anticorner/contrasted{
+	dir = 4
+	},
+/turf/open/floor/iron,
 /area/template_noop)
 "v" = (
 /obj/effect/landmark/blobstart,
@@ -108,6 +112,10 @@
 	},
 /turf/open/floor/iron,
 /area/template_noop)
+"O" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/template_noop)
 "P" = (
 /obj/item/radio/intercom/directional/north,
 /obj/machinery/light/directional/north,
@@ -127,20 +135,12 @@
 	},
 /turf/open/floor/iron,
 /area/template_noop)
-"T" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
-/area/template_noop)
 "V" = (
 /obj/effect/landmark/event_spawn,
 /turf/open/floor/plating,
 /area/template_noop)
 "W" = (
 /obj/machinery/light/small/directional/west,
-/turf/open/floor/plating,
-/area/template_noop)
-"X" = (
-/obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
 "Z" = (
@@ -166,7 +166,7 @@ z
 (3,1,1) = {"
 x
 Q
-d
+t
 Z
 n
 "}
@@ -178,7 +178,7 @@ D
 Q
 "}
 (5,1,1) = {"
-X
+O
 W
 H
 B
@@ -188,12 +188,12 @@ B
 M
 M
 v
-X
+O
 M
 "}
 (7,1,1) = {"
-X
-X
+O
+O
 V
 g
 M
@@ -215,7 +215,7 @@ R
 (10,1,1) = {"
 l
 M
-T
+e
 Q
 R
 "}

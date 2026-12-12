@@ -37,10 +37,6 @@
 	dir = 10
 	},
 /area/ruin/powered)
-"gn" = (
-/obj/item/kirbyplants/random,
-/turf/open/floor/carpet/royalblack,
-/area/ruin/powered)
 "hf" = (
 /turf/open/floor/iron/chapel{
 	dir = 6
@@ -80,6 +76,10 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/powered)
+"mU" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/carpet/royalblack,
+/area/ruin/powered)
 "nn" = (
 /obj/structure/table/wood,
 /obj/item/paper_bin{
@@ -98,6 +98,15 @@
 "pp" = (
 /obj/effect/decal/cleanable/blood/tracks,
 /turf/open/floor/iron/dark,
+/area/ruin/powered)
+"qa" = (
+/obj/item/stock_parts/cell/potato,
+/obj/item/bot_assembly/secbot,
+/obj/item/melee/baton,
+/obj/effect/decal/cleanable/blood/oil/slippery,
+/turf/open/floor/iron/chapel{
+	dir = 9
+	},
 /area/ruin/powered)
 "qg" = (
 /obj/structure/chair/fancy/bench/pew{
@@ -168,15 +177,6 @@
 /obj/structure/window/spawner/directional/west,
 /obj/item/toy/plush/bubbleplush,
 /turf/open/floor/grass/fakebasalt,
-/area/ruin/powered)
-"xP" = (
-/obj/item/stock_parts/cell/potato,
-/obj/item/bot_assembly/secbot,
-/obj/item/melee/baton,
-/obj/effect/decal/cleanable/blood/oil/slippery,
-/turf/open/floor/iron/chapel{
-	dir = 9
-	},
 /area/ruin/powered)
 "yP" = (
 /obj/item/cult_shift,
@@ -372,7 +372,7 @@ MF
 GC
 YV
 tQ
-gn
+mU
 bB
 qE
 qE
@@ -405,7 +405,7 @@ Ma
 yP
 VV
 Yv
-xP
+qa
 YV
 qg
 rW
@@ -562,7 +562,7 @@ qz
 Zy
 hf
 tQ
-gn
+mU
 bB
 qE
 qE

@@ -572,10 +572,8 @@
 	pixel_x = 1;
 	pixel_y = -10
 	},
-/obj/machinery/hydroponics/soil{
-	self_sustaining = 1
-	},
-/obj/item/seeds/wheat,
+/obj/item/plant_tray/soil,
+/obj/item/plant_seeds/preset/wheat,
 /obj/machinery/door/window/eastright{
 	dir = 1;
 	req_access_txt = "180"
@@ -1148,11 +1146,7 @@
 /turf/open/floor/pod/light,
 /area/shuttle/pirate)
 "Em" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-22";
-	pixel_x = -10;
-	pixel_y = 21
-	},
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
 	},
@@ -1176,7 +1170,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/arrows,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/light/directional/west,
 /obj/structure/fluff/fans{
 	pixel_x = -24

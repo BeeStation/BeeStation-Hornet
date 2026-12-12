@@ -135,7 +135,7 @@
 /turf/open/floor/iron,
 /area/ruin/powered)
 "Ap" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/purple/anticorner/contrasted{
 	dir = 8
 	},
@@ -313,7 +313,7 @@
 /turf/open/floor/iron,
 /area/ruin/powered)
 "Xy" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/purple/half/contrasted{
 	dir = 8
