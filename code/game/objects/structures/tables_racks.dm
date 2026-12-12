@@ -247,11 +247,13 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/table)
 	if(!user.combat_mode && !(I.item_flags & ABSTRACT))
 		var/x_offset = 0
 		var/y_offset = 0
-		// Items are centered by default, but we move them if click ICON_X and ICON_Y are available
-		if(LAZYACCESS(modifiers, ICON_X) && LAZYACCESS(modifiers, ICON_Y))
+		// Items are centered by default, but we move them to the click point when available.
+		// Brandish: the click is in screen axes; convert it to world axes for this viewer.
+		var/list/click_offset = camera_click_offset(modifiers, user.client?.dir || NORTH)
+		if(click_offset)
 			// Clamp it so that the icon never moves more than 16 pixels in either direction (thus leaving the table turf)
-			x_offset = clamp(text2num(LAZYACCESS(modifiers, ICON_X)) - 16, -(ICON_SIZE_X/2), ICON_SIZE_X/2)
-			y_offset = clamp(text2num(LAZYACCESS(modifiers, ICON_Y)) - 16, -(ICON_SIZE_Y/2), ICON_SIZE_Y/2)
+			x_offset = clamp(click_offset[1], -(ICON_SIZE_X/2), ICON_SIZE_X/2)
+			y_offset = clamp(click_offset[2], -(ICON_SIZE_Y/2), ICON_SIZE_Y/2)
 		if(user.transfer_item_to_turf(I, get_turf(src), x_offset, y_offset, silent = FALSE))
 			return TRUE
 	else

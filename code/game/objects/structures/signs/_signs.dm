@@ -65,6 +65,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/basic, 32)
 	new_sign.dir = dir
 	new_sign.pixel_x = pixel_x
 	new_sign.pixel_y = pixel_y
+	new_sign.pixel_w = pixel_w
+	new_sign.pixel_z = pixel_z
 	qdel(src)
 
 /obj/structure/sign/wrench_act(mob/living/user, obj/item/tool)

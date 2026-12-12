@@ -71,7 +71,7 @@
 		balloon_alert(src, "latch failed!")
 		return
 
-	add_offsets(FEEDING_OFFSET, y_add = target_mob.mob_size <= MOB_SIZE_SMALL ? 0 : 3)
+	add_offsets(FEEDING_OFFSET, z_add = target_mob.mob_size <= MOB_SIZE_SMALL ? 0 : 3)
 	layer = MOB_ABOVE_PIGGYBACK_LAYER //appear above the target mob
 	target_mob.visible_message(
 		span_danger("[name] latches onto [target_mob]!"),
