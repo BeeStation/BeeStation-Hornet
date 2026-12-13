@@ -1,4 +1,4 @@
-import { deepMerge } from 'common/collections';
+import { toMerged } from 'es-toolkit';
 import { useEffect } from 'react';
 import { Color } from 'tgui-core/color';
 import {
@@ -184,7 +184,7 @@ export function JobSelection(props) {
     return null; // Stop TGUI whitescreens with TGUI-dev!
   }
 
-  const departments: Record<string, Department> = deepMerge(
+  const departments: Record<string, Department> = toMerged(
     data.departments,
     data.departments_static,
   );

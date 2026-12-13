@@ -1,7 +1,14 @@
 import { sortBy } from 'es-toolkit';
+import {
+  Box,
+  Button,
+  Flex,
+  ProgressBar,
+  Section,
+  Table,
+} from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Box, Button, Flex, ProgressBar, Section, Table } from '../components';
 import { Window } from '../layouts';
 
 const JOB_REPORT_MENU_FAIL_REASON_TRACKING_DISABLED = 1;

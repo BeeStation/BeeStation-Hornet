@@ -6,6 +6,7 @@ import {
   Icon,
   Input,
   Section,
+  Stack,
   VirtualList,
 } from 'tgui-core/components';
 import { fetchRetry } from 'tgui-core/http';
@@ -22,7 +23,6 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
-import { Stack } from '../components';
 import { Window } from '../layouts';
 import { logger } from '../logging';
 
@@ -341,7 +341,7 @@ export function SpawnSearch() {
                     expensive
                     fluid
                     onEnter={() => handleSelect(filteredItems[selected])}
-                    onInput={(e, value) => handleSearch(value)}
+                    onChange={(value) => handleSearch(value)}
                     placeholder="Search..."
                     value={query}
                     style={{

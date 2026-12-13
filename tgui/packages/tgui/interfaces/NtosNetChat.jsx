@@ -1,4 +1,3 @@
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -7,7 +6,9 @@ import {
   Input,
   Section,
   Stack,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
 
 // byond defines for the program state
@@ -109,8 +110,8 @@ export const NtosNetChat = (props) => {
                 <Stack.Item grow>
                   <Button.Input
                     fluid
-                    content="New Channel..."
-                    onCommit={(e, value) =>
+                    buttonText="New Channel..."
+                    onCommit={(value) =>
                       act('PRG_newchannel', {
                         new_channel_name: value,
                       })
@@ -136,9 +137,9 @@ export const NtosNetChat = (props) => {
                   <Button.Input
                     fluid
                     mt={1}
-                    content={username + '...'}
-                    currentValue={username}
-                    onCommit={(e, value) =>
+                    buttonText={username + '...'}
+                    value={username}
+                    onCommit={(value) =>
                       act('PRG_changename', {
                         new_name: value,
                       })
@@ -196,7 +197,7 @@ export const NtosNetChat = (props) => {
                   fluid
                   selfClear
                   mt={1}
-                  onEnter={(e, value) =>
+                  onEnter={(value) =>
                     act('PRG_speak', {
                       message: value,
                     })
@@ -279,9 +280,8 @@ export const NtosNetChat = (props) => {
                         <>
                           <Button.Input
                             fluid
-                            content="Save log..."
-                            defaultValue="new_log"
-                            onCommit={(e, value) =>
+                            buttonText="Save log..."
+                            onCommit={(value) =>
                               act('PRG_savelog', {
                                 log_name: value,
                               })
@@ -305,8 +305,8 @@ export const NtosNetChat = (props) => {
                           <Button.Input
                             fluid
                             disabled={strong}
-                            content="Rename Channel..."
-                            onCommit={(e, value) =>
+                            buttonText="Rename Channel..."
+                            onCommit={(value) =>
                               act('PRG_renamechannel', {
                                 new_name: value,
                               })
@@ -314,8 +314,8 @@ export const NtosNetChat = (props) => {
                           />
                           <Button.Input
                             fluid
-                            content="Set Password..."
-                            onCommit={(e, value) =>
+                            buttonText="Set Password..."
+                            onCommit={(value) =>
                               act('PRG_setpassword', {
                                 new_password: value,
                               })

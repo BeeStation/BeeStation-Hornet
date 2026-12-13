@@ -1,11 +1,8 @@
 import { useState } from 'react';
-import { DmIcon, Tooltip, VirtualList } from 'tgui-core/components';
-
-import { capitalize } from '../../common/string';
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
+  DmIcon,
   Icon,
   Input,
   NoticeBox,
@@ -13,8 +10,13 @@ import {
   Stack,
   Table,
   Tabs,
-} from '../components';
-import { useFuzzySearch } from '../fuzzysearch';
+  Tooltip,
+  VirtualList,
+} from 'tgui-core/components';
+import { useFuzzySearch } from 'tgui-core/fuzzysearch';
+import { capitalize } from 'tgui-core/string';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { MaterialAccessBar } from './Fabrication/MaterialAccessBar';
 import type { Material } from './Fabrication/Types';
@@ -278,7 +280,7 @@ const LogsList = (props: LogsListProps) => {
                 autoFocus
                 placeholder="Search for names, locations and resources..."
                 value={query}
-                onChange={(_, value) => setQuery(value)}
+                onChange={(value) => setQuery(value)}
               />
             </Stack.Item>
             <Stack.Item>

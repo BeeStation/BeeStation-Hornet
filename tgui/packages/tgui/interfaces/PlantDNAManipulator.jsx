@@ -1,6 +1,3 @@
-import { Tooltip } from 'tgui-core/components';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -10,7 +7,10 @@ import {
   Section,
   Stack,
   Table,
-} from '../components';
+  Tooltip,
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 export const PlantDNAManipulator = (props) => {

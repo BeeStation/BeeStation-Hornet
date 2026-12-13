@@ -1,19 +1,19 @@
-import { exhaustiveCheck } from 'common/exhaustive';
-import { BooleanLike } from 'common/react';
-import { Dropdown } from 'tgui-core/components';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
   Chart,
   Divider,
+  Dropdown,
   Flex,
   LabeledList,
   NumberInput,
   Section,
   Tabs,
-} from '../components';
+} from 'tgui-core/components';
+import { exhaustiveCheck } from 'tgui-core/exhaustive';
+import { BooleanLike } from 'tgui-core/react';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 
 type Data = {
@@ -220,7 +220,7 @@ const GamemodePage = () => {
         buttons={
           <>
             <Button
-              disabled={has_round_started}
+              disabled={!!has_round_started}
               color={gamemode_whitelist_forced ? 'green' : 'red'}
               icon={gamemode_whitelist_forced ? 'check' : 'times'}
               tooltip="Prevent rulesets other than the ones below from being drafted"
@@ -229,7 +229,7 @@ const GamemodePage = () => {
               Force Selected
             </Button>
             <Button
-              disabled={has_round_started}
+              disabled={!!has_round_started}
               color={gamemode_blacklist_forced ? 'green' : 'red'}
               icon={gamemode_blacklist_forced ? 'check' : 'times'}
               tooltip="Prevent the rulesets below from being drafted"
@@ -245,10 +245,12 @@ const GamemodePage = () => {
         ) : (
           roundstart_ruleset_names.map((ruleset, idx) => (
             <Button.Checkbox
-              disabled={has_round_started}
-              checked={forced_gamemode_rulesets.find(
-                (forced_ruleset) => forced_ruleset.name === ruleset,
-              )}
+              disabled={!!has_round_started}
+              checked={
+                !!forced_gamemode_rulesets.find(
+                  (forced_ruleset) => forced_ruleset.name === ruleset,
+                )
+              }
               key={ruleset + idx}
               onClick={() => {
                 const selectedRuleset = valid_gamemode_rulesets.find(
@@ -337,7 +339,7 @@ const SupplementaryPage = () => {
               >
                 <NumberInput
                   value={supplementary_divergence_upper ?? 0}
-                  disabled={has_round_started}
+                  disabled={!!has_round_started}
                   animated
                   minValue={0}
                   maxValue={10}
@@ -356,7 +358,7 @@ const SupplementaryPage = () => {
               >
                 <NumberInput
                   value={supplementary_divergence_lower ?? 0}
-                  disabled={has_round_started}
+                  disabled={!!has_round_started}
                   animated
                   minValue={0}
                   maxValue={10}
@@ -372,7 +374,7 @@ const SupplementaryPage = () => {
               <LabeledList.Item label="Points per Ready" verticalAlign="middle">
                 <NumberInput
                   value={supplementary_points_per_ready ?? 0}
-                  disabled={has_round_started}
+                  disabled={!!has_round_started}
                   animated
                   minValue={0}
                   maxValue={100}
@@ -391,7 +393,7 @@ const SupplementaryPage = () => {
               >
                 <NumberInput
                   value={supplementary_points_per_unready ?? 0}
-                  disabled={has_round_started}
+                  disabled={!!has_round_started}
                   animated
                   minValue={0}
                   maxValue={100}
@@ -410,7 +412,7 @@ const SupplementaryPage = () => {
               >
                 <NumberInput
                   value={supplementary_points_per_observer ?? 0}
-                  disabled={has_round_started}
+                  disabled={!!has_round_started}
                   animated
                   minValue={0}
                   maxValue={100}
@@ -432,7 +434,7 @@ const SupplementaryPage = () => {
               title="Overrides"
               buttons={
                 <Button
-                  disabled={has_round_started}
+                  disabled={!!has_round_started}
                   color={roundstart_points_override ? 'green' : 'red'}
                   icon={roundstart_points_override ? 'check' : 'times'}
                   tooltip="Use the values below on roundstart regardless"
@@ -503,7 +505,7 @@ const SupplementaryPage = () => {
         buttons={
           <>
             <Button
-              disabled={has_round_started}
+              disabled={!!has_round_started}
               color={supplementary_whitelist_forced ? 'green' : 'red'}
               icon={supplementary_whitelist_forced ? 'check' : 'times'}
               tooltip="Prevent rulesets other than the ones below from being drafted"
@@ -512,7 +514,7 @@ const SupplementaryPage = () => {
               Force Selected
             </Button>
             <Button
-              disabled={has_round_started}
+              disabled={!!has_round_started}
               color={supplementary_blacklist_forced ? 'green' : 'red'}
               icon={supplementary_blacklist_forced ? 'check' : 'times'}
               tooltip="Prevent the rulesets below from being drafted"
@@ -528,10 +530,12 @@ const SupplementaryPage = () => {
         ) : (
           supplementary_ruleset_names.map((ruleset, idx) => (
             <Button.Checkbox
-              disabled={has_round_started}
-              checked={forced_supplementary_rulesets.find(
-                (forced_ruleset) => forced_ruleset.name === ruleset,
-              )}
+              disabled={!!has_round_started}
+              checked={
+                !!forced_supplementary_rulesets.find(
+                  (forced_ruleset) => forced_ruleset.name === ruleset,
+                )
+              }
               key={ruleset + idx}
               onClick={() => {
                 const selectedRuleset = valid_supplementary_rulesets.find(
@@ -553,7 +557,7 @@ const SupplementaryPage = () => {
       <Divider />
 
       {/* Roundstart Stats */}
-      <Section fill title="Supplementary Stats" tooltip="test">
+      <Section fill title="Supplementary Stats">
         {has_round_started ? (
           <>
             <LabeledList.Item label="Ready Count" verticalAlign="middle">

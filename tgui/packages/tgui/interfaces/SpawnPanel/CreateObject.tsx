@@ -9,9 +9,9 @@ import {
   Stack,
   VirtualList,
 } from 'tgui-core/components';
+import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 
 import { useBackend } from '../../backend';
-import { useFuzzySearch } from '../../fuzzysearch';
 import { listNames, listTypes } from './constants';
 import { CreateObjectSettings } from './CreateObjectSettings';
 import type {
@@ -400,9 +400,8 @@ export function CreateObject(props: CreateObjectProps) {
               <Input
                 placeholder="Search here..."
                 value={query}
-                updateOnPropsChange
                 expensive
-                onInput={(e, value) => updateSearchText(value)}
+                onChange={(value) => updateSearchText(value)}
                 fluid
               />
             </Stack.Item>

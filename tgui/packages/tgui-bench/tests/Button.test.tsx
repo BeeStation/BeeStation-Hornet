@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Button } from 'tgui/components';
 import { render } from 'tgui/renderer';
+import { Button } from 'tgui-core/components';
 
 export const SingleButton = () => {
   const node = <Button>Hello world!</Button>;

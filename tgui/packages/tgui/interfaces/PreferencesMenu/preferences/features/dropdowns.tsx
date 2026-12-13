@@ -1,10 +1,16 @@
-import { classes } from 'common/react';
-import { capitalizeFirst } from 'common/string';
 import { ReactNode } from 'react';
-import { Dropdown, Tooltip } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Dropdown,
+  Flex,
+  Stack,
+  Tooltip,
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+import { capitalizeFirst } from 'tgui-core/string';
 
 import { sendAct } from '../../../../backend';
-import { Box, Button, Flex, Stack } from '../../../../components';
 import { Feature, FeatureChoicedServerData, FeatureValueProps } from './base';
 
 type DropdownInputProps = FeatureValueProps<
@@ -238,7 +244,7 @@ export const StandardizedPalette = (props: {
                   ])}
                   onClick={
                     disabled
-                      ? null
+                      ? undefined
                       : () => onSetValue(hex_values ? safeHex(choice) : choice)
                   }
                   width={height + 'px'}

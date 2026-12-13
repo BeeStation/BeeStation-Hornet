@@ -1,8 +1,9 @@
-import { BooleanLike } from '../../common/react';
-import { capitalize } from '../../common/string';
+import { Box, Button, Flex, Icon, Section } from 'tgui-core/components';
+import { BooleanLike } from 'tgui-core/react';
+import { capitalize } from 'tgui-core/string';
+
 import { useBackend, useLocalState } from '../backend';
-import { Box, Button, Flex, Icon, Section } from '../components';
-import { SearchBar } from '../components/SearchBar';
+import { SearchBar } from '../components';
 import { Window } from '../layouts';
 
 type Emote = {

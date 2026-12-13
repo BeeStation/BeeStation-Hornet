@@ -686,7 +686,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@floating-ui/react@npm:^0.27.6, @floating-ui/react@npm:^0.27.7":
+"@floating-ui/react@npm:^0.27.16, @floating-ui/react@npm:^0.27.7":
   version: 0.27.20
   resolution: "@floating-ui/react@npm:0.27.20"
   dependencies:
@@ -8650,19 +8650,20 @@ __metadata:
     react: "npm:^19.1.0"
     react-dom: "npm:^19.1.0"
     tgui: "workspace:*"
-    tgui-core: "npm:2.1.1"
+    tgui-core: "npm:^6.1.1"
   languageName: unknown
   linkType: soft
 
-"tgui-core@npm:2.1.1":
-  version: 2.1.1
-  resolution: "tgui-core@npm:2.1.1"
+"tgui-core@npm:^6.1.0, tgui-core@npm:^6.1.1":
+  version: 6.1.1
+  resolution: "tgui-core@npm:6.1.1"
   dependencies:
-    "@floating-ui/react": "npm:^0.27.6"
+    "@floating-ui/react": "npm:^0.27.16"
+    "@nozbe/microfuzz": "npm:^1.0.0"
   peerDependencies:
     react: ^19.1.0
     react-dom: ^19.1.0
-  checksum: 10c0/8dce75971f53c03c71e6a1eb7a6a213f77a7024546f1fbcf506c4b8345bfbe051e738a6f2c9cdee505baba17d2a54ccd5f59a1a71a95fcb0767e9619c18015fa
+  checksum: 10c0/8abfc727776ee6a165330b986db3da8a53f13f60f679271401b953f7a4f23cff04f9584f7196ff7aa703d27c7d15d58d5488ff564e3f39d13a32f91caee4eea8
   languageName: node
   linkType: hard
 
@@ -8691,7 +8692,7 @@ __metadata:
     react: "npm:^19.1.0"
     react-dom: "npm:^19.1.0"
     tgui: "workspace:*"
-    tgui-core: "npm:2.1.1"
+    tgui-core: "npm:^6.1.0"
     tgui-dev-server: "workspace:*"
   languageName: unknown
   linkType: soft
@@ -8707,7 +8708,7 @@ __metadata:
     react: "npm:^19.1.0"
     react-dom: "npm:^19.1.0"
     tgui: "workspace:*"
-    tgui-core: "npm:2.1.1"
+    tgui-core: "npm:^6.1.1"
     tgui-dev-server: "workspace:*"
   languageName: unknown
   linkType: soft
@@ -8763,7 +8764,6 @@ __metadata:
   resolution: "tgui@workspace:packages/tgui"
   dependencies:
     "@floating-ui/react": "npm:^0.27.7"
-    "@nozbe/microfuzz": "npm:^1.0.0"
     "@types/marked": "npm:4.3.2"
     "@types/react": "npm:^19.1.0"
     common: "workspace:*"
@@ -8775,7 +8775,7 @@ __metadata:
     marked: "npm:^4.3.0"
     react: "npm:^19.1.0"
     react-dom: "npm:^19.1.0"
-    tgui-core: "npm:2.1.1"
+    tgui-core: "npm:^6.1.1"
     tgui-dev-server: "workspace:*"
   languageName: unknown
   linkType: soft

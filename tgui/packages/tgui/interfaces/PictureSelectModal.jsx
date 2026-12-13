@@ -1,5 +1,6 @@
+import { Button, Icon, Image, Section } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Box, Button, Icon, Section } from '../components';
 import { Window } from '../layouts';
 
 export const PictureSelectModal = (_) => {
@@ -25,9 +26,9 @@ export const PictureSelectModal = (_) => {
             }
             style={{ overflow: 'auto' }}
           >
-            <Box
+            <Image
+              fixBlur={false}
               mt={1}
-              as="img"
               src={picture.path}
               style={{ float: 'left', margin: '0.5em', marginTop: '0' }}
             />

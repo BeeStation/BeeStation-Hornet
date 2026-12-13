@@ -1,9 +1,15 @@
-import { isEscape, KEY } from 'common/keys';
-import { clamp } from 'common/math';
 import { useEffect, useState } from 'react';
+import {
+  Box,
+  Button,
+  RestrictedInput,
+  Section,
+  Stack,
+} from 'tgui-core/components';
+import { isEscape, KEY } from 'tgui-core/keys';
+import { clamp } from 'tgui-core/math';
 
 import { useBackend } from '../backend';
-import { Box, Button, RestrictedInput, Section, Stack } from '../components';
 import { Window } from '../layouts';
 import { InputButtons } from './common/InputButtons';
 import { Loader } from './common/Loader';
@@ -33,7 +39,7 @@ export const NumberInputModal = (_) => {
   const [input, setInput] = useState(init_value);
 
   const [clampedInput, setClampedInput] = useState(
-    clamp(input, min_value, max_value),
+    clamp(input, min_value ?? -Infinity, max_value ?? Infinity),
   );
   const setValue = (value: number) => {
     if (value === input) {
@@ -43,7 +49,9 @@ export const NumberInputModal = (_) => {
   };
 
   useEffect(() => {
-    setClampedInput(clamp(input, min_value, max_value));
+    setClampedInput(
+      clamp(input, min_value ?? -Infinity, max_value ?? Infinity),
+    );
   }, [input]);
 
   // Dynamically changes the window height based on the message.
@@ -90,7 +98,7 @@ const InputArea = (props) => {
   const { input, onClick, onChange } = props;
   const [inputValue, setInputValue] = useState(input);
   useEffect(() => {
-    onChange(clamp(inputValue, min_value, max_value));
+    onChange(clamp(inputValue, min_value ?? -Infinity, max_value ?? Infinity));
   }, [inputValue]);
 
   return (
@@ -112,12 +120,20 @@ const InputArea = (props) => {
           autoSelect
           fluid
           allowFloats={!round_value}
-          minValue={min_value}
-          maxValue={max_value}
-          onChange={(_, value) => {
+          minValue={min_value ?? undefined}
+          maxValue={max_value ?? undefined}
+          onChange={(value) => {
             setInputValue(value); // Update the input state when the user types
           }}
-          onEnter={(_, value) => act('submit', { entry: value })}
+          onEnter={(value) =>
+            act('submit', {
+              entry: clamp(
+                value,
+                min_value ?? -Infinity,
+                max_value ?? Infinity,
+              ),
+            })
+          }
           value={inputValue} // Ensure the input field reflects the current state
         />
       </Stack.Item>

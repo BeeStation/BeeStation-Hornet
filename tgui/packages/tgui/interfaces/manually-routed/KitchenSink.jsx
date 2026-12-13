@@ -1,12 +1,10 @@
-import { Tooltip } from 'tgui-core/components';
-
-import { useBackend, useLocalState } from '../../backend';
 import {
   BlockQuote,
   Box,
   Button,
   ByondUi,
   Collapsible,
+  DraggableControl,
   Flex,
   Icon,
   Input,
@@ -17,8 +15,10 @@ import {
   Section,
   Slider,
   Tabs,
-} from '../../components';
-import { DraggableControl } from '../../components/DraggableControl';
+  Tooltip,
+} from 'tgui-core/components';
+
+import { useBackend, useLocalState } from '../../backend';
 import { Window } from '../../layouts';
 
 const COLORS_ARBITRARY = [
@@ -271,11 +271,11 @@ const KitchenSinkInput = (props) => {
   return (
     <Box>
       <LabeledList>
-        <LabeledList.Item label="Input (onChange)">
-          <Input value={text} onChange={(e, value) => setText(value)} />
+        <LabeledList.Item label="Input (onBlur)">
+          <Input value={text} onBlur={(value) => setText(value)} />
         </LabeledList.Item>
-        <LabeledList.Item label="Input (onInput)">
-          <Input value={text} onInput={(e, value) => setText(value)} />
+        <LabeledList.Item label="Input (onChange)">
+          <Input value={text} onChange={(value) => setText(value)} />
         </LabeledList.Item>
         <LabeledList.Item label="NumberInput (onChange)">
           <NumberInput
@@ -289,7 +289,7 @@ const KitchenSinkInput = (props) => {
             onChange={(value) => setNumber(value)}
           />
         </LabeledList.Item>
-        <LabeledList.Item label="NumberInput (onDrag)">
+        <LabeledList.Item label="NumberInput (tickWhileDragging)">
           <NumberInput
             animated
             width="40px"
@@ -298,20 +298,22 @@ const KitchenSinkInput = (props) => {
             value={number}
             minValue={-100}
             maxValue={100}
-            onDrag={(value) => setNumber(value)}
+            tickWhileDragging
+            onChange={(value) => setNumber(value)}
           />
         </LabeledList.Item>
-        <LabeledList.Item label="Slider (onDrag)">
+        <LabeledList.Item label="Slider (tickWhileDragging)">
           <Slider
             step={1}
             stepPixelSize={5}
             value={number}
             minValue={-100}
             maxValue={100}
-            onDrag={(e, value) => setNumber(value)}
+            tickWhileDragging
+            onChange={(e, value) => setNumber(value)}
           />
         </LabeledList.Item>
-        <LabeledList.Item label="Knob (onDrag)">
+        <LabeledList.Item label="Knob (tickWhileDragging)">
           <Knob
             inline
             size={1}
@@ -320,7 +322,8 @@ const KitchenSinkInput = (props) => {
             value={number}
             minValue={-100}
             maxValue={100}
-            onDrag={(e, value) => setNumber(value)}
+            tickWhileDragging
+            onChange={(e, value) => setNumber(value)}
           />
           <Knob
             ml={1}
@@ -332,7 +335,8 @@ const KitchenSinkInput = (props) => {
             value={number}
             minValue={-100}
             maxValue={100}
-            onDrag={(e, value) => setNumber(value)}
+            tickWhileDragging
+            onChange={(e, value) => setNumber(value)}
           />
         </LabeledList.Item>
         <LabeledList.Item label="Rotating Icon">
@@ -344,7 +348,8 @@ const KitchenSinkInput = (props) => {
               dragMatrix={[0, -1]}
               step={1}
               stepPixelSize={5}
-              onDrag={(e, value) => setNumber(value)}
+              tickWhileDragging
+              onChange={(e, value) => setNumber(value)}
             >
               {(control) => (
                 <Box onMouseDown={control.handleDragStart}>
@@ -420,7 +425,7 @@ const KitchenSinkThemes = (props) => {
           <Input
             placeholder="theme_name"
             value={theme}
-            onInput={(e, value) => setTheme(value)}
+            onChange={(value) => setTheme(value)}
           />
         </LabeledList.Item>
       </LabeledList>

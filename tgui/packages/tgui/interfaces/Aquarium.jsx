@@ -1,5 +1,12 @@
+import {
+  Button,
+  Flex,
+  Knob,
+  LabeledControls,
+  Section,
+} from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Button, Flex, Knob, LabeledControls, Section } from '../components';
 import { Window } from '../layouts';
 
 export const Aquarium = (props) => {
@@ -28,7 +35,8 @@ export const Aquarium = (props) => {
                 maxValue={maxTemperature}
                 step={1}
                 stepPixelSize={1}
-                onDrag={(e, value) =>
+                tickWhileDragging
+                onChange={(e, value) =>
                   act('temperature', {
                     temperature: value,
                   })

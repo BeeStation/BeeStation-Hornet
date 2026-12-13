@@ -1,8 +1,8 @@
-import { sortBy } from 'common/collections';
-import { classes } from 'common/react';
+import { sortBy } from 'es-toolkit';
+import { AnimatedNumber, Button, Flex, Stack } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 
 import { useLocalState } from '../../backend';
-import { AnimatedNumber, Button, Flex, Stack } from '../../components';
 import { MaterialIcon } from './MaterialIcon';
 import { Design, formatSheets, Material } from './Types';
 
@@ -43,10 +43,11 @@ export const MaterialAccessBar = (props: {
 
   return (
     <Flex wrap>
-      {sortBy((material: Material) => rarity[material.name] ?? 99)(
+      {sortBy(
         props.availableMaterials.filter(
           (material) => material.amount > 0 || spendable.has(material.name),
         ),
+        [(material: Material) => rarity[material.name] ?? 99],
       ).map((material) => (
         <Flex.Item key={material.name} grow={1}>
           <MaterialCounter

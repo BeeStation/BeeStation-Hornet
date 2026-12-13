@@ -1,10 +1,16 @@
-import { classes } from 'common/react';
 import { sortBy } from 'es-toolkit';
 import { PropsWithChildren, ReactNode } from 'react';
-import { Dropdown, Tooltip } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Dropdown,
+  Flex,
+  Stack,
+  Tooltip,
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 
 import { useBackend } from '../../backend';
-import { Box, Button, Flex, Stack } from '../../components';
 import {
   createSetPreference,
   Job,
@@ -310,11 +316,7 @@ const JoblessRoleDropdown = (props) => {
 const ClearJobsButton = (_) => {
   const { act } = useBackend<PreferencesMenuData>();
   return (
-    <Button
-      content="Clear All"
-      confirm
-      onClick={() => act('clear_job_preferences')}
-    />
+    <Button content="Clear All" onClick={() => act('clear_job_preferences')} />
   );
 };
 

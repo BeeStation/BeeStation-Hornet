@@ -1,8 +1,16 @@
-import { classes } from 'common/react';
-import { Tooltip } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Dimmer,
+  Flex,
+  Icon,
+  Section,
+  Stack,
+  Tooltip,
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
-import { Box, Button, Dimmer, Flex, Icon, Section, Stack } from '../components';
 import { Window } from '../layouts';
 import { DesignBrowser } from './Fabrication/DesignBrowser';
 import { MaterialAccessBar } from './Fabrication/MaterialAccessBar';
@@ -234,8 +242,8 @@ const CustomPrint = (props: { design: Design; available: MaterialMap }) => {
     >
       <Button.Input
         color="transparent"
-        content={`×${max}`}
-        onCommit={(_event, value: string) =>
+        buttonText={`×${max}`}
+        onCommit={(value: string) =>
           act('build', { ref: props.design.path, amount: value })
         }
       />

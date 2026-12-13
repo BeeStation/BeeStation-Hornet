@@ -1,7 +1,12 @@
-import { KEY_BACKSPACE, KEY_ENTER, KEY_LEFT, KEY_RIGHT } from 'common/keycodes';
+import { Box, Button, Section } from 'tgui-core/components';
+import {
+  KEY_BACKSPACE,
+  KEY_ENTER,
+  KEY_LEFT,
+  KEY_RIGHT,
+} from 'tgui-core/keycodes';
 
 import { useBackend, useLocalState } from '../backend';
-import { Box, Button, Section } from '../components';
 import { Window } from '../layouts';
 
 const clamp = (num, min, max) => Math.min(Math.max(num, min), max);

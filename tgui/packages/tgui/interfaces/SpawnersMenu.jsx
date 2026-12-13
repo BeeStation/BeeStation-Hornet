@@ -1,5 +1,6 @@
+import { Box, Button, Section } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Box, Button, Section } from '../components';
 import { Window } from '../layouts';
 
 export const SpawnersMenu = (props) => {
@@ -13,7 +14,6 @@ export const SpawnersMenu = (props) => {
             <Section
               key={spawner.name}
               title={spawner.name + ' (' + spawner.amount_left + ' left)'}
-              level={2}
               buttons={
                 <>
                   <Button

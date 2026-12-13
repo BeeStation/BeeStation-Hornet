@@ -3,12 +3,12 @@
  * @copyright 2020 Aleksej Komarov
  * @license MIT
  */
-import { EventEmitter } from 'common/events';
-import { classes } from 'common/react';
 import { createRoot } from 'react-dom/client';
 import { RadarChart } from 'tgui/components';
 import { createLogger } from 'tgui/logging';
 import { Tooltip } from 'tgui-core/components';
+import { EventEmitter } from 'tgui-core/events';
+import { classes } from 'tgui-core/react';
 
 import {
   COMBINE_MAX_MESSAGES,

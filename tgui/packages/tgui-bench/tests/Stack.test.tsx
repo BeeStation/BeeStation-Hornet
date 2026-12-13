@@ -1,5 +1,5 @@
-import { Stack } from 'tgui/components';
 import { render } from 'tgui/renderer';
+import { Stack } from 'tgui-core/components';
 
 export const Default = () => {
   const node = (

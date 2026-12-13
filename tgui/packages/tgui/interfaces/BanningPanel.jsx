@@ -1,11 +1,9 @@
 /* eslint-disable react/prefer-stateless-function */
-import { Dropdown } from 'tgui-core/components';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
   Collapsible,
+  Dropdown,
   Flex,
   Input,
   LabeledList,
@@ -13,8 +11,10 @@ import {
   NumberInput,
   Section,
   Stack,
-  TextArea,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
+import { TextArea } from '../components';
 import { Window } from '../layouts';
 
 const KEY_REGEX =
@@ -84,9 +84,7 @@ export const BanningPanel = (props) => {
                       fluid
                       placeholder="CKEY"
                       value={key}
-                      onChange={(e) =>
-                        act('update_key', { key: e.target.value })
-                      }
+                      onBlur={(value) => act('update_key', { key: value })}
                       style={
                         key_enabled ? { display: 'block' } : { display: 'none' }
                       }
@@ -109,7 +107,7 @@ export const BanningPanel = (props) => {
                       fluid
                       placeholder="IP"
                       value={ip}
-                      onChange={(e) => act('update_ip', { ip: e.target.value })}
+                      onBlur={(value) => act('update_ip', { ip: value })}
                       style={
                         ip_enabled ? { display: 'block' } : { display: 'none' }
                       }
@@ -132,9 +130,7 @@ export const BanningPanel = (props) => {
                       fluid
                       placeholder="CID"
                       value={cid}
-                      onChange={(e) =>
-                        act('update_cid', { cid: e.target.value })
-                      }
+                      onBlur={(value) => act('update_cid', { cid: value })}
                       style={
                         cid_enabled ? { display: 'block' } : { display: 'none' }
                       }
@@ -234,7 +230,7 @@ export const BanningPanel = (props) => {
         <Section title="Ban Reason">
           <TextArea
             height="100px"
-            onChange={(e) => act('update_reason', { reason: e.target.value })}
+            onBlur={(value) => act('update_reason', { reason: value })}
           />
         </Section>
 

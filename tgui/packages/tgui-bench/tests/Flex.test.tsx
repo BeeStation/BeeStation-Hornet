@@ -1,5 +1,5 @@
-import { Flex } from 'tgui/components';
 import { render } from 'tgui/renderer';
+import { Flex } from 'tgui-core/components';
 
 export const Default = () => {
   const node = (

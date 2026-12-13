@@ -4,7 +4,6 @@
  * @license MIT
  */
 
-import { useLocalState } from '../backend';
 import {
   Box,
   DraggableControl,
@@ -15,7 +14,9 @@ import {
   NumberInput,
   Section,
   Slider,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useLocalState } from '../backend';
 
 export const meta = {
   title: 'Input',
@@ -28,11 +29,11 @@ const Story = (props) => {
   return (
     <Section>
       <LabeledList>
-        <LabeledList.Item label="Input (onChange)">
-          <Input value={text} onChange={(e, value) => setText(value)} />
+        <LabeledList.Item label="Input (onBlur)">
+          <Input value={text} onBlur={(value) => setText(value)} />
         </LabeledList.Item>
-        <LabeledList.Item label="Input (onInput)">
-          <Input value={text} onInput={(e, value) => setText(value)} />
+        <LabeledList.Item label="Input (onChange)">
+          <Input value={text} onChange={(value) => setText(value)} />
         </LabeledList.Item>
         <LabeledList.Item label="NumberInput (onChange)">
           <NumberInput
@@ -46,7 +47,7 @@ const Story = (props) => {
             onChange={(value) => setNumber(value)}
           />
         </LabeledList.Item>
-        <LabeledList.Item label="NumberInput (onDrag)">
+        <LabeledList.Item label="NumberInput (tickWhileDragging)">
           <NumberInput
             animated
             width="40px"
@@ -55,20 +56,22 @@ const Story = (props) => {
             value={number}
             minValue={-100}
             maxValue={100}
-            onDrag={(value) => setNumber(value)}
+            tickWhileDragging
+            onChange={(value) => setNumber(value)}
           />
         </LabeledList.Item>
-        <LabeledList.Item label="Slider (onDrag)">
+        <LabeledList.Item label="Slider (tickWhileDragging)">
           <Slider
             step={1}
             stepPixelSize={5}
             value={number}
             minValue={-100}
             maxValue={100}
-            onDrag={(e, value) => setNumber(value)}
+            tickWhileDragging
+            onChange={(e, value) => setNumber(value)}
           />
         </LabeledList.Item>
-        <LabeledList.Item label="Knob (onDrag)">
+        <LabeledList.Item label="Knob (tickWhileDragging)">
           <Knob
             inline
             size={1}
@@ -77,7 +80,8 @@ const Story = (props) => {
             value={number}
             minValue={-100}
             maxValue={100}
-            onDrag={(e, value) => setNumber(value)}
+            tickWhileDragging
+            onChange={(e, value) => setNumber(value)}
           />
           <Knob
             ml={1}
@@ -89,7 +93,8 @@ const Story = (props) => {
             value={number}
             minValue={-100}
             maxValue={100}
-            onDrag={(e, value) => setNumber(value)}
+            tickWhileDragging
+            onChange={(e, value) => setNumber(value)}
           />
         </LabeledList.Item>
         <LabeledList.Item label="Rotating Icon">
@@ -101,7 +106,8 @@ const Story = (props) => {
               dragMatrix={[0, -1]}
               step={1}
               stepPixelSize={5}
-              onDrag={(e, value) => setNumber(value)}
+              tickWhileDragging
+              onChange={(e, value) => setNumber(value)}
             >
               {(control) => (
                 <Box onMouseDown={control.handleDragStart}>

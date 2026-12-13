@@ -1,9 +1,9 @@
 // Adapted From NSV13
 
-import { clamp, toFixed } from 'common/math';
+import { Button, ProgressBar, Section } from 'tgui-core/components';
+import { clamp, toFixed } from 'tgui-core/math';
 
 import { useBackend, useSharedState } from '../backend';
-import { Button, ProgressBar, Section } from '../components';
 import { Window } from '../layouts';
 
 export const GenPop = (props) => {

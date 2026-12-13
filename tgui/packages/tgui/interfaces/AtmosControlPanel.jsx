@@ -1,8 +1,8 @@
 import { sortBy } from 'es-toolkit';
 import { map } from 'es-toolkit/compat';
+import { Box, Button, Flex, Section, Table } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Box, Button, Flex, Section, Table } from '../components';
 import { Window } from '../layouts';
 
 export const AtmosControlPanel = (props) => {

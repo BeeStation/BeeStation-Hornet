@@ -1,6 +1,3 @@
-import { Tooltip } from 'tgui-core/components';
-
-import { useBackend } from '../backend';
 import {
   BlockQuote,
   Box,
@@ -11,7 +8,10 @@ import {
   NumberInput,
   ProgressBar,
   Section,
-} from '../components';
+  Tooltip,
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 export const AtmosGasRig = (props) => {

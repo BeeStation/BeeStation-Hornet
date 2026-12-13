@@ -1,6 +1,6 @@
 import { Component } from 'react';
+import { Box, Section } from 'tgui-core/components';
 
-import { Box, Section } from '../components';
 import { NtosWindow } from '../layouts';
 
 // Static header always visible

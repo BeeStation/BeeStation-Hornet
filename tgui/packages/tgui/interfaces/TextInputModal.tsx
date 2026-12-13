@@ -1,8 +1,8 @@
-import { isEscape, KEY } from 'common/keys';
+import { Box, Section, Stack, TextArea } from 'tgui-core/components';
+import { isEscape, KEY } from 'tgui-core/keys';
+import { decodeHtmlEntities } from 'tgui-core/string';
 
-import { decodeHtmlEntities } from '../../common/string';
 import { useBackend, useLocalState } from '../backend';
-import { Box, Section, Stack, TextArea } from '../components';
 import { Window } from '../layouts';
 import { InputButtons } from './common/InputButtons';
 import { Loader } from './common/Loader';
@@ -104,17 +104,12 @@ const InputArea = (props) => {
     <TextArea
       autoFocus
       autoSelect
-      height={multiline || input.length >= 30 ? '100%' : '1.8rem'}
+      height={visualMultiline ? '100%' : '1.8rem'}
       maxLength={max_length}
       onEscape={() => act('cancel')}
-      onEnter={(event) => {
-        if (visualMultiline && event.shiftKey) {
-          return;
-        }
-        event.preventDefault();
-        act('submit', { entry: input });
-      }}
-      onInput={(_, value) => onType(value)}
+      // Enter (without shift) is handled by Window.Content's onKeyDown;
+      // core TextArea already prevents the newline on plain Enter.
+      onChange={(value) => onType(value)}
       placeholder="Type something..."
       value={input}
     />

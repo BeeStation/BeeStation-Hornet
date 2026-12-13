@@ -1,9 +1,9 @@
-import { KEY_A, KEY_Z } from 'common/keycodes';
-import { isEscape, KEY } from 'common/keys';
-import { capitalizeFirst, decodeHtmlEntities } from 'common/string';
+import { Button, Input, Section, Stack } from 'tgui-core/components';
+import { KEY_A, KEY_Z } from 'tgui-core/keycodes';
+import { isEscape, KEY } from 'tgui-core/keys';
+import { capitalizeFirst, decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend, useLocalState } from '../backend';
-import { Button, Input, Section, Stack } from '../components';
 import { Window } from '../layouts';
 import { InputButtons } from './common/InputButtons';
 import { Loader } from './common/Loader';
@@ -191,7 +191,7 @@ const ListDisplay = (props) => {
     props;
 
   return (
-    <Section fill scrollable tabIndex={0}>
+    <Section fill scrollable>
       {filteredItems.map((item, index) => {
         return (
           <Button
@@ -238,11 +238,11 @@ const SearchBar = (props) => {
       autoFocus
       autoSelect
       fluid
-      onEnter={(event) => {
-        event.preventDefault();
+      onEnter={(_, event) => {
+        event?.preventDefault();
         act('submit', { entry: filteredItems[selected] });
       }}
-      onInput={(_, value) => onSearch(value)}
+      onChange={(value) => onSearch(value)}
       placeholder="Search..."
       value={searchQuery}
     />
