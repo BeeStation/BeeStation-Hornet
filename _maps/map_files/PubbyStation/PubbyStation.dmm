@@ -16614,6 +16614,14 @@
 "fOg" = (
 /turf/closed/wall,
 /area/station/maintenance/department/crew_quarters/bar)
+"fOp" = (
+/obj/machinery/light{
+	dir = 1;
+	light_color = "#d1dfff"
+	},
+/obj/effect/mob_spawn/slime,
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "fOz" = (
 /obj/structure/table,
 /obj/item/hemostat,
@@ -50419,7 +50427,7 @@
 /turf/open/floor/iron/dark,
 /area/station/service/hydroponics)
 "sGH" = (
-/mob/living/simple_animal/slime,
+/obj/effect/mob_spawn/slime,
 /turf/open/floor/engine,
 /area/station/science/xenobiology)
 "sGX" = (
@@ -112432,7 +112440,7 @@ ebu
 con
 siW
 bBO
-ylW
+sGH
 ylW
 rTh
 hpj
@@ -112442,7 +112450,7 @@ hWC
 pON
 oKr
 ylW
-sGH
+ylW
 kBJ
 siW
 lXI
@@ -113459,7 +113467,7 @@ lXI
 ebu
 lXI
 siW
-bBO
+fOp
 ylW
 ylW
 tkJ
@@ -113470,7 +113478,7 @@ hWC
 quA
 pFP
 ylW
-sGH
+ylW
 kBJ
 siW
 lXI
@@ -113727,7 +113735,7 @@ jcm
 ngE
 hjn
 ylW
-ylW
+sGH
 ylW
 siW
 lXI
@@ -114756,7 +114764,7 @@ siO
 hMF
 ylW
 ylW
-ylW
+sGH
 siW
 wRY
 wRY
