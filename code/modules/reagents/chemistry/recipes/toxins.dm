@@ -109,7 +109,7 @@
 
 /datum/chemical_reaction/radiomagnetic_disruptor
 	name = "Radiomagnetic Disruptor"
-	results = list(/datum/reagent/radiomagnetic_disruptor = 2)
+	results = list(/datum/reagent/toxin/radiomagnetic_disruptor = 2)
 	required_reagents = list(/datum/reagent/thermite = 2, /datum/reagent/uranium/radium = 2, /datum/reagent/toxin/plasma = 1)
 	mix_message = span_warning("The mixture crackles ominously as the ingredients combine.")
 	reaction_tags = REACTION_TAG_DAMAGING | REACTION_TAG_OTHER

@@ -293,5 +293,5 @@
 	name = "radiomagnetic disruptor pill"
 	desc = "A small pill of nanite purging toxin."
 	icon_state = "pill_shape_capsule_red_whitelined"
-	list_reagents = list(/datum/reagent/radiomagnetic_disruptor = 10)
+	list_reagents = list(/datum/reagent/toxin/radiomagnetic_disruptor = 10)
 
