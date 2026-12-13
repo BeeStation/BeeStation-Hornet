@@ -5712,7 +5712,6 @@
 /obj/machinery/door/airlock/research/glass{
 	name = "Research Lab"
 	},
-/obj/effect/mapping_helpers/airlock/access/any/science/ordnance,
 /obj/effect/mapping_helpers/airlock/access/any/science/robotics,
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -5720,6 +5719,7 @@
 /obj/effect/turf_decal/stripes/closeup{
 	dir = 1
 	},
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/open/floor/iron/dark,
 /area/station/science/lab)
 "ctd" = (
@@ -8535,7 +8535,6 @@
 /turf/open/floor/iron,
 /area/station/security/brig)
 "dzJ" = (
-/obj/machinery/computer/nanite_cloud_controller,
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
 /turf/open/floor/iron/dark,
 /area/station/science/research)
@@ -25494,10 +25493,10 @@
 /turf/open/floor/plating,
 /area/station/cargo/warehouse)
 "jsU" = (
-/obj/machinery/computer/nanite_cloud_controller,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
+/obj/effect/landmark/event_spawn,
 /turf/open/floor/iron/dark,
 /area/station/science/research)
 "jtc" = (
@@ -31202,13 +31201,13 @@
 /obj/machinery/door/airlock/research/glass{
 	name = "Research Lab"
 	},
-/obj/effect/mapping_helpers/airlock/access/any/science/ordnance,
 /obj/effect/mapping_helpers/airlock/access/any/science/robotics,
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/yellow,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/stripes/closeup,
+/obj/effect/mapping_helpers/airlock/access/any/science/research,
 /turf/open/floor/iron/dark,
 /area/station/science/lab)
 "lqh" = (
@@ -45742,11 +45741,15 @@
 /turf/open/floor/prison,
 /area/station/security/prison)
 "quk" = (
-/obj/effect/landmark/event_spawn,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
 	},
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
+/obj/structure/table,
+/obj/item/storage/pill_bottle/radiomagnetic{
+	pixel_y = 4;
+	pixel_x = 5
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/research)
 "qut" = (
@@ -58776,8 +58779,9 @@
 /turf/open/floor/iron/dark,
 /area/station/service/library)
 "vcz" = (
-/obj/machinery/nanite_program_hub,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/obj/machinery/computer/nanite_cloud_controller,
+/obj/effect/turf_decal/bot,
 /turf/open/floor/iron/dark,
 /area/station/science/research)
 "vcK" = (
@@ -67030,8 +67034,14 @@
 /turf/open/floor/iron/dark,
 /area/station/security/checkpoint/supply)
 "xZY" = (
-/obj/machinery/nanite_programmer,
-/obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 4
+	},
+/obj/structure/table,
+/obj/item/circuitboard/machine/public_nanite_chamber,
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 6
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/research)
 "yao" = (
@@ -105787,7 +105797,7 @@ lGg
 tXO
 bHD
 cwf
-fhL
+xZY
 bhg
 hGD
 nGa
@@ -106042,7 +106052,7 @@ mni
 wsq
 wsq
 vcz
-xZY
+bHD
 bHD
 jsU
 bhg

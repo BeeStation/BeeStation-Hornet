@@ -51172,7 +51172,11 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/machinery/nanite_programmer,
+/obj/structure/table/reinforced,
+/obj/item/storage/pill_bottle/radiomagnetic{
+	pixel_y = 4;
+	pixel_x = -4
+	},
 /turf/open/floor/iron/techmaint,
 /area/station/science/nanite)
 "pzV" = (
@@ -77428,8 +77432,13 @@
 /area/station/construction/mining/aux_base)
 "xCF" = (
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/nanite_program_hub,
-/obj/effect/turf_decal/bot,
+/obj/structure/table/reinforced,
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 1
+	},
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 6
+	},
 /turf/open/floor/iron/techmaint,
 /area/station/science/nanite)
 "xCQ" = (

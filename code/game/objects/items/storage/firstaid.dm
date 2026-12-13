@@ -657,3 +657,11 @@
 /obj/item/storage/pill_bottle/salbutamol/PopulateContents()
 	for(var/i in 1 to 7)
 		new /obj/item/reagent_containers/applicator/pill/salbutamol(src)
+
+/obj/item/storage/pill_bottle/radiomagnetic
+	name = "bottle of radiomagnetic disruptor pills"
+	desc = "Contains pills to quickly purge nanites"
+
+/obj/item/storage/pill_bottle/radiomagnetic/PopulateContents()
+	for(var/i in 1 to 3)
+		new /obj/item/reagent_containers/applicator/pill/radiomagnetic(src)

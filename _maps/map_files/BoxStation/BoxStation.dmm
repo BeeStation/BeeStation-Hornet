@@ -16276,7 +16276,6 @@
 /area/station/maintenance/port/fore)
 "hep" = (
 /obj/machinery/firealarm/directional/south,
-/obj/item/kirbyplants/random,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "heM" = (
@@ -18433,10 +18432,6 @@
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron/dark,
 /area/station/medical/morgue)
-"iao" = (
-/obj/item/kirbyplants/random,
-/turf/open/floor/iron/dark,
-/area/station/science/nanite)
 "iat" = (
 /obj/effect/spawner/structure/window/reinforced/plasma,
 /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/visible,
@@ -18849,9 +18844,10 @@
 /area/station/maintenance/starboard/aft)
 "ijJ" = (
 /obj/machinery/light/small/directional/east,
-/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{
+/obj/machinery/atmospherics/pipe/smart/simple/cyan/hidden{
 	dir = 9
 	},
+/obj/machinery/portable_thermomachine,
 /turf/open/floor/iron/dark,
 /area/station/science/server)
 "ijT" = (
@@ -25510,6 +25506,7 @@
 /area/station/hallway/primary/aft)
 "kXY" = (
 /obj/machinery/airalarm/directional/east,
+/obj/item/kirbyplants/random,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "kYb" = (
@@ -35622,7 +35619,7 @@
 /area/misc/space/nearstation)
 "pjr" = (
 /obj/structure/chair/office/light,
-/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{
+/obj/machinery/atmospherics/pipe/smart/simple/cyan/hidden{
 	dir = 4
 	},
 /turf/open/floor/iron/dark,
@@ -55541,13 +55538,13 @@
 /turf/open/floor/prison,
 /area/station/security/prison)
 "xAV" = (
-/obj/structure/closet/firecloset,
 /obj/machinery/requests_console{
 	department = "Science";
 	departmentType = 2;
 	name = "Science Requests Console";
 	pixel_x = 30
 	},
+/obj/effect/turf_decal/loading_area,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "xBu" = (
@@ -56238,9 +56235,9 @@
 	pixel_y = -1;
 	pixel_x = 8
 	},
-/obj/item/storage/box/radiomagnetic_disruptor{
-	pixel_y = 11;
-	pixel_x = -4
+/obj/item/storage/pill_bottle/radiomagnetic{
+	pixel_y = 2;
+	pixel_x = -5
 	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
@@ -105333,10 +105330,10 @@ oJv
 gOx
 hBr
 yiO
-qNp
 yiO
+qNp
 hyr
-iao
+jYi
 tRx
 fOc
 lSR

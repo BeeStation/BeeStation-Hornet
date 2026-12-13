@@ -343,15 +343,17 @@
 /area/station/service/chapel/office)
 "aiA" = (
 /obj/structure/table,
-/obj/item/paper_bin{
-	pixel_x = -2;
-	pixel_y = 4
-	},
 /obj/item/radio/intercom{
 	pixel_x = -29
 	},
 /obj/machinery/camera/directional/west{
 	c_tag = "Research Division - Nanite Lab"
+	},
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 6
+	},
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 1
 	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
@@ -16770,9 +16772,6 @@
 "gvi" = (
 /obj/structure/cable/yellow,
 /obj/structure/disposalpipe/segment,
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "gvl" = (
@@ -23515,7 +23514,9 @@
 /obj/machinery/power/apc/auto_name/directional/west{
 	pixel_x = -24
 	},
-/obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "iOC" = (
@@ -30542,9 +30543,6 @@
 "ljA" = (
 /obj/structure/disposalpipe/segment,
 /obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
 /turf/open/floor/iron/dark,
@@ -33282,11 +33280,8 @@
 "miN" = (
 /obj/structure/cable/yellow,
 /obj/structure/disposalpipe/segment,
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
 /obj/effect/turf_decal/stripes/corner{
-	dir = 4
+	dir = 1
 	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
@@ -35129,9 +35124,6 @@
 "mOr" = (
 /obj/structure/cable/yellow,
 /obj/structure/disposalpipe/segment,
-/obj/effect/turf_decal/stripes/corner{
-	dir = 1
-	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 4
 	},
@@ -48127,11 +48119,6 @@
 /obj/effect/spawner/random/maintenance,
 /turf/open/floor/plating,
 /area/station/maintenance/port)
-"rhO" = (
-/obj/machinery/nanite_program_hub,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron/dark,
-/area/station/science/nanite)
 "rhU" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -50547,9 +50534,7 @@
 "sfr" = (
 /obj/structure/table,
 /obj/machinery/light/directional/east,
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
+/obj/item/storage/box/disks_nanite,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "sfV" = (
@@ -58664,6 +58649,10 @@
 /area/station/hallway/secondary/exit/departure_lounge)
 "uRS" = (
 /obj/structure/table,
+/obj/item/storage/pill_bottle/radiomagnetic{
+	pixel_y = 4;
+	pixel_x = 5
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "uRT" = (
@@ -58688,8 +58677,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/starboard)
 "uRZ" = (
-/obj/machinery/nanite_programmer,
-/obj/effect/turf_decal/bot,
+/obj/item/kirbyplants/random,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "uSi" = (
@@ -59032,8 +59020,11 @@
 /area/station/security/office)
 "uZc" = (
 /obj/structure/table,
-/obj/item/storage/box/disks_nanite,
 /obj/machinery/light/directional/south,
+/obj/item/paper_bin{
+	pixel_x = -2;
+	pixel_y = 4
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "uZg" = (
@@ -66323,10 +66314,6 @@
 /area/misc/space/nearstation)
 "xIo" = (
 /obj/machinery/airalarm/directional/west,
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/item/kirbyplants/random,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "xIq" = (
@@ -97314,7 +97301,7 @@ rbs
 mIN
 tXx
 iOB
-rhO
+wSo
 xIo
 kmn
 aiA

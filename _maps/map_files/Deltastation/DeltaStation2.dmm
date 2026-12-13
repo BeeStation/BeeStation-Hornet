@@ -979,13 +979,9 @@
 "avB" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/structure/table/reinforced,
-/obj/item/toy/plush/runtime{
-	name = Smarter than Lizards;
-	desc = "An adorable plush that resembles runtime, it seems more smart than your scientist"
-	},
-/obj/item/clothing/glasses/science{
-	pixel_y = 1;
-	pixel_x = 2
+/obj/item/circuitboard/machine/public_nanite_chamber,
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 5
 	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
@@ -33810,8 +33806,13 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/machinery/airalarm/directional/west,
 /obj/structure/table/reinforced,
-/obj/item/storage/box/radiomagnetic_disruptor{
-	pixel_y = 6
+/obj/item/storage/pill_bottle/radiomagnetic{
+	pixel_y = 2;
+	pixel_x = -2
+	},
+/obj/item/toy/plush/runtime{
+	pixel_y = 1;
+	pixel_x = 7
 	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
@@ -38699,6 +38700,7 @@
 /obj/machinery/computer/nanite_cloud_controller,
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/stripes/line,
+/obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "mGb" = (
@@ -60677,12 +60679,12 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/structure/table/reinforced,
 /obj/item/nanite_remote{
-	pixel_x = 8;
-	pixel_y = -2
+	pixel_x = 9;
+	pixel_y = 3
 	},
 /obj/item/storage/box/disks_nanite{
 	pixel_x = -5;
-	pixel_y = 10
+	pixel_y = 6
 	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)

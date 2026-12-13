@@ -27,7 +27,10 @@ type Data = {
   cloud_backups: number[];
   cloud_programs: NaniteProgram[];
   programs: { path: string; name: string; desc: string }[];
-  program_categories: Record<string, { path: string; name: string; desc: string }[]>;
+  program_categories: Record<
+    string,
+    { path: string; name: string; desc: string }[]
+  >;
   has_backup: BooleanLike;
 };
 
@@ -64,14 +67,12 @@ function ProgramLibrary(props) {
       fill
       scrollable
       buttons={
-        <>
-          <Button
-            icon={detailed ? 'list' : 'info'}
-            onClick={() => setDetailed(!detailed)}
-          >
-            {detailed ? 'Compact' : 'Detailed'}
-          </Button>
-        </>
+        <Button
+          icon={detailed ? 'list' : 'info'}
+          onClick={() => setDetailed(!detailed)}
+        >
+          {detailed ? 'Compact' : 'Detailed'}
+        </Button>
       }
     >
       {categories.length === 0 ? (
@@ -93,23 +94,24 @@ function ProgramLibrary(props) {
           </Stack.Item>
           <Stack.Item grow basis={0}>
             {detailed ? (
-            programs.map((program) => (
-              <Section
-                key={program.path}
-                title={program.name}
-                level={2}
-                buttons={
-                  <Button
-                    icon="download"
-                    onClick={() => act('download', { program_path: program.path })}
-                  >
-                    Download
-                  </Button>
-                }
-              >
-                {program.desc}
-              </Section>
-            ))
+              programs.map((program) => (
+                <Section
+                  key={program.path}
+                  title={program.name}
+                  buttons={
+                    <Button
+                      icon="download"
+                      onClick={() =>
+                        act('download', { program_path: program.path })
+                      }
+                    >
+                      Download
+                    </Button>
+                  }
+                >
+                  {program.desc}
+                </Section>
+              ))
             ) : (
               <Stack vertical>
                 {programs.map((program) => (
@@ -145,20 +147,12 @@ function NaniteDiskBox(props) {
   const { has_program, disk } = data;
 
   return (
-    <Section
-      title={has_program ? disk.name : 'Program'}
-      fill
-      scrollable
-    >
+    <Section title={has_program ? disk.name : 'Program'} fill scrollable>
       {!has_program ? (
         <NoticeBox>No Program Installed</NoticeBox>
       ) : (
         <>
-          <Section
-            title="Info"
-            level={2}
-            mb={1}
-          >
+          <Section title="Info" mb={1}>
             <ProgramInfoBox program={disk} editable />
           </Section>
           <ProgramEditor program={disk} />
@@ -181,7 +175,10 @@ function ProgramEditor(props) {
         minValue={0}
         maxValue={9999}
         onChange={(value) =>
-          act('set_code', { target_code: key.replace('_code', ''), code: value })
+          act('set_code', {
+            target_code: key.replace('_code', ''),
+            code: value,
+          })
         }
       />
     </LabeledList.Item>
@@ -196,7 +193,10 @@ function ProgramEditor(props) {
         minValue={0}
         maxValue={3600}
         onChange={(value) =>
-          act('set_delay', { target_delay: key.replace('timer_', ''), delay: value })
+          act('set_delay', {
+            target_delay: key.replace('timer_', ''),
+            delay: value,
+          })
         }
       />
     </LabeledList.Item>
@@ -204,34 +204,30 @@ function ProgramEditor(props) {
   return (
     <>
       <Stack>
-          <Stack.Item
-            grow
-            basis={0}
-            style={{ marginRight: '6px' }}
-          >
-            <Section title="Codes">
-              <LabeledList>
-                {code('Activation', 'activation_code')}
-                {code('Deactivation', 'deactivation_code')}
-                {code('Kill', 'kill_code')}
-                {!!program.can_trigger && code('Trigger', 'trigger_code')}
-              </LabeledList>
-            </Section>
-          </Stack.Item>
-          <Stack.Item grow basis={0}>
-            <Section title="Delays">
-              <LabeledList>
-                {delay('Restart Timer', 'timer_restart')}
-                {delay('Shutdown Timer', 'timer_shutdown')}
-                {!!program.can_trigger && (
-                  <>
-                    {delay('Trigger Repeat Timer', 'timer_trigger')}
-                    {delay('Trigger Delay', 'timer_trigger_delay')}
-                  </>
-                )}
-              </LabeledList>
-            </Section>
-          </Stack.Item>
+        <Stack.Item grow basis={0} style={{ marginRight: '6px' }}>
+          <Section title="Codes">
+            <LabeledList>
+              {code('Activation', 'activation_code')}
+              {code('Deactivation', 'deactivation_code')}
+              {code('Kill', 'kill_code')}
+              {!!program.can_trigger && code('Trigger', 'trigger_code')}
+            </LabeledList>
+          </Section>
+        </Stack.Item>
+        <Stack.Item grow basis={0}>
+          <Section title="Delays">
+            <LabeledList>
+              {delay('Restart Timer', 'timer_restart')}
+              {delay('Shutdown Timer', 'timer_shutdown')}
+              {!!program.can_trigger && (
+                <>
+                  {delay('Trigger Repeat Timer', 'timer_trigger')}
+                  {delay('Trigger Delay', 'timer_trigger_delay')}
+                </>
+              )}
+            </LabeledList>
+          </Section>
+        </Stack.Item>
       </Stack>
       {!!program.has_extra_settings && (
         <ProgramExtraInfo extra_settings={program.extra_settings} editable />
@@ -316,7 +312,10 @@ function NaniteCloudBackupList(props) {
         <Stack.Item key={backupNumber}>
           <Stack>
             <Stack.Item grow>
-              <Button fluid onClick={() => act('set_view', { view: backupNumber })}>
+              <Button
+                fluid
+                onClick={() => act('set_view', { view: backupNumber })}
+              >
                 {`Backup #${backupNumber}`}
               </Button>
             </Stack.Item>
@@ -389,16 +388,12 @@ function ProgramEntry(props) {
         <>
           <ProgramInfoBox program={program} />
           <Stack>
-              <Stack.Item
-                grow
-                basis={0}
-                style={{ marginRight: '6px' }}
-              >
-                <ProgramCodes {...program} />
-              </Stack.Item>
-              <Stack.Item grow basis={0}>
-                <ProgramDelays {...program} />
-              </Stack.Item>
+            <Stack.Item grow basis={0} style={{ marginRight: '6px' }}>
+              <ProgramCodes {...program} />
+            </Stack.Item>
+            <Stack.Item grow basis={0}>
+              <ProgramDelays {...program} />
+            </Stack.Item>
           </Stack>
           {!!program.has_extra_settings && (
             <ProgramExtraInfo extra_settings={program.extra_settings} />
@@ -468,7 +463,9 @@ function ProgramEntry(props) {
                           checked={toCombine.includes(rule.id)}
                           onClick={() => {
                             if (toCombine.includes(rule.id)) {
-                              setToCombine(toCombine.filter((id) => id !== rule.id));
+                              setToCombine(
+                                toCombine.filter((id) => id !== rule.id),
+                              );
                             } else {
                               setToCombine([...toCombine, rule.id]);
                             }
@@ -485,9 +482,9 @@ function ProgramEntry(props) {
                             rule_id: rule.id,
                           })
                         }
-                        >
-                          {rule.display}
-                        </Button>
+                      >
+                        {rule.display}
+                      </Button>
                     </Stack.Item>
                   ))}
                 </Stack>
@@ -675,16 +672,12 @@ function ProgramExtraInfo(props) {
             <Dropdown
               options={setting.types}
               selected={setting.value}
-              onSelected={(value) =>
-                updateSetting(setting.name, value)
-              }
+              onSelected={(value) => updateSetting(setting.name, value)}
             />
           ) : setting.type === 'boolean' ? (
             <Button
               selected={setting.value}
-              onClick={() =>
-                updateSetting(setting.name, null)
-              }
+              onClick={() => updateSetting(setting.name, null)}
             >
               {setting.value ? setting.true_text : setting.false_text}
             </Button>
@@ -696,9 +689,7 @@ function ProgramExtraInfo(props) {
               minValue={setting.min}
               maxValue={setting.max}
               width="55px"
-              onChange={(value) =>
-                updateSetting(setting.name, value)
-              }
+              onChange={(value) => updateSetting(setting.name, value)}
             />
           ) : setting.type === 'text' ? (
             <Input
