@@ -15,9 +15,9 @@
 	for(var/datum/job/current as anything in jobs)
 		if(!current.allow_bureaucratic_error)
 			continue
-		current.total_positions += rand(-1, 3)
-		current.total_positions = max(current.total_positions, 1) //Ensure this event can only reduce it to one open slot.
+		var/max_to_close = min( -(current.total_positions - 2), 0) // Calculates the maximum number of jobs to close as a NEGATIVE number. Currently set to allow the event to close down to 2 slots.
+		current.total_positions += rand(max_to_close, 3) // Add or remove jobs
 
 	var/datum/job/overflow = pick(jobs)
-	if(overflow.allow_bureaucratic_error) //Ensure that the role can have an overflow to prevent edge cases. If it doesn't, no big deal.
+	if(overflow.allow_bureaucratic_error) //Ensure that the role can have an overflow to prevent edge cases (infinite AIs/prisoners/etc). If it doesn't, no big deal.
 		overflow.total_positions = -1 // Ensures infinite slots as this role.
