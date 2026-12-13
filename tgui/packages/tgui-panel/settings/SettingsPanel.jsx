@@ -317,7 +317,7 @@ const TextHighlightSetting = (props) => {
   return (
     <Stack.Item {...rest}>
       <Stack mb={1} color="label" align="baseline">
-        <Stack.Item grow>
+        <Stack.Item grow style={{ whiteSpace: 'nowrap' }}>
           <Button.Checkbox
             checked={!!enabled}
             content="Enabled"
@@ -425,6 +425,7 @@ const TextHighlightSetting = (props) => {
         </Stack.Item>
       </Stack>
       <TextArea
+        fluid
         height="3em"
         value={highlightText}
         placeholder="Put words to highlight here. Separate terms with commas, i.e. (term1, term2, term3)"

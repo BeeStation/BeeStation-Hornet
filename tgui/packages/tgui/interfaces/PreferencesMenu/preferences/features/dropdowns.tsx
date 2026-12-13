@@ -150,17 +150,19 @@ export const StandardizedChoiceButtons = (props: {
 }) => {
   const { choices, disabled, displayNames, onSetValue, value } = props;
   return (
-    <>
+    <Stack wrap>
       {choices.map((choice) => (
-        <Button
-          key={choice}
-          content={displayNames[choice]}
-          selected={choice === value}
-          disabled={disabled}
-          onClick={() => onSetValue(choice)}
-        />
+        <Stack.Item key={choice}>
+          <Button
+            selected={choice === value}
+            disabled={disabled}
+            onClick={() => onSetValue(choice)}
+          >
+            {displayNames[choice]}
+          </Button>
+        </Stack.Item>
       ))}
-    </>
+    </Stack>
   );
 };
 

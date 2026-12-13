@@ -73,7 +73,7 @@ const FileTable = (props) => {
                 fluid
                 value={file.name}
                 tooltip="Rename"
-                onCommit={(value) => onRename(file.name, value)}
+                onCommit={(value) => value && onRename(file.name, value)}
               />
             ) : (
               file.name

@@ -16,6 +16,7 @@ import {
   type KeyboardEvent,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
@@ -56,6 +57,18 @@ export function TextArea(props: Props) {
   const textareaRef = ref ?? ourRef;
   const [innerValue, setInnerValue] = useState(value ?? '');
   const debounceId = useId();
+  // Caret position to restore after a programmatic edit (Tab, markup).
+  // Setting a controlled textarea's value moves the caret to the end.
+  const pendingCaret = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    const textarea = textareaRef.current;
+    if (pendingCaret.current !== null && textarea) {
+      textarea.selectionStart = pendingCaret.current;
+      textarea.selectionEnd = pendingCaret.current;
+      pendingCaret.current = null;
+    }
+  });
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -135,7 +148,7 @@ export function TextArea(props: Props) {
       } = event.currentTarget;
       const newValue = `${current.substring(0, selectionStart)}\t${current.substring(selectionEnd)}`;
       setInnerValue(newValue);
-      event.currentTarget.selectionEnd = selectionStart + 1;
+      pendingCaret.current = selectionStart + 1;
       emitChange(newValue, event);
       return;
     }
@@ -154,7 +167,7 @@ export function TextArea(props: Props) {
       const markup = userMarkup[event.key];
       const newValue = `${current.substring(0, selectionStart)}${markup}${current.substring(selectionStart, selectionEnd)}${markup}${current.substring(selectionEnd)}`;
       setInnerValue(newValue);
-      event.currentTarget.selectionEnd = selectionEnd + markup.length * 2;
+      pendingCaret.current = selectionEnd + markup.length * 2;
       emitChange(newValue, event);
     }
   }
