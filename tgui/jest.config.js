@@ -4,7 +4,6 @@ module.exports = {
     '<rootDir>/packages/**/__tests__/*.{js,jsx,ts,tsx}',
     '<rootDir>/packages/**/*.{spec,test}.{js,jsx,ts,tsx}',
   ],
-  testPathIgnorePatterns: ['<rootDir>/packages/tgui-bench'],
   testEnvironment: 'jsdom',
   resolver: '<rootDir>/jest.resolver.js',
   testRunner: require.resolve('jest-circus/runner'),
