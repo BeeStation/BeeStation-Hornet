@@ -402,7 +402,7 @@
 					var/datum/nanite_rule/copied_rule = rule.copy_to(null, FALSE)
 					copied_rule.program = program
 					copied_rules += copied_rule
-				var/datum/nanite_rule/combined/combined_rule = new(program, TRUE, copied_rules, params["op"])
+				new /datum/nanite_rule/combined(program, TRUE, copied_rules, params["op"])
 				for(var/datum/nanite_rule/rule_to_remove as anything in rules_to_copy)
 					program.rules -= rule_to_remove
 					rule_to_remove.program = null
