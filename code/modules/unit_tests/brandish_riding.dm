@@ -45,6 +45,23 @@
 				var/dy = rotated[2] + fit[4] - target[2]
 				TEST_ASSERT(dx ** 2 + dy ** 2 <= 4, "[component_type] must fit within two pixels at [physical_dir]/[camera_dir]")
 
+/datum/unit_test/brandish_riding_cache_and_fallback/Run()
+	var/obj/vehicle/ridden/space/speedbike/seat = allocate(/obj/vehicle/ridden/space/speedbike)
+	var/mob/living/carbon/human/consistent/rider = allocate(/mob/living/carbon/human/consistent)
+	var/datum/component/riding/component = seat.AddComponent(/datum/component/riding, rider)
+	var/list/poses = list(TEXT_NORTH = list(3, 7), TEXT_EAST = list(3, 7), TEXT_SOUTH = list(3, 7), TEXT_WEST = list(3, 7))
+	var/list/first = component.get_riding_placement(poses, NORTH, TRUE, 1, 2)
+	first[4] += 10
+	var/list/second = component.get_riding_placement(poses, NORTH, TRUE, 1, 2)
+	TEST_ASSERT_EQUAL(jointext(second, ","), "0,0,2,5", "Rider adjustments must not alter the cached seat pose")
+	var/list/other_origin = component.get_riding_placement(poses, NORTH, TRUE)
+	TEST_ASSERT_EQUAL(jointext(other_origin, ","), "0,0,3,7", "The same artwork can have different screen origins")
+	poses[TEXT_EAST] = list(3)
+	var/list/incomplete = component.get_riding_placement(poses, NORTH, TRUE, 1, 2)
+	TEST_ASSERT_EQUAL(jointext(incomplete, ","), "2,5,0,0", "An incomplete view falls back to legacy world offsets")
+	var/list/empty = component.get_riding_placement(null, NORTH, TRUE)
+	TEST_ASSERT_EQUAL(jointext(empty, ","), "0,0,0,0", "Absent pose tables need no adjustment")
+
 /datum/unit_test/brandish_riding_toggle/Run()
 	var/obj/vehicle/ridden/space/speedbike/seat = allocate(/obj/vehicle/ridden/space/speedbike)
 	var/mob/living/carbon/human/consistent/rider = allocate(/mob/living/carbon/human/consistent)
@@ -86,12 +103,24 @@
 	seat.cut_overlays()
 	seat.update_appearance()
 	var/restored_mask = component?.brandish_foreground && (component.brandish_foreground.appearance in seat.overlays)
+	seat.icon = 'icons/obj/vehicles.dmi'
+	seat.update_appearance()
+	var/lost_mask = !component?.brandish_foreground && seat.layer == legacy_layer
+	seat.layer = ABOVE_MOB_LAYER
+	seat.update_appearance()
+	var/kept_layer = seat.layer == ABOVE_MOB_LAYER
+	seat.icon = 'icons/obj/beds_chairs/chairs.dmi'
+	seat.update_appearance()
+	var/reacquired = !!component?.brandish_foreground && seat.layer == OBJ_LAYER
 	set_brandish_perspective(FALSE)
 	var/restored = !component?.brandish_foreground && seat.layer == legacy_layer
 	seat.unbuckle_mob(rider, TRUE)
 	set_brandish_perspective(saved)
 	TEST_ASSERT(buckled && enabled && has_mask, "Authored foreground replaces direction-dependent seat layering")
 	TEST_ASSERT(restored_mask, "An occupied seat restores its authored mask after overlays are cleared")
+	TEST_ASSERT(lost_mask, "Switching to art without a mask restores the directional layer")
+	TEST_ASSERT(kept_layer, "An icon refresh without a mask preserves unrelated layer changes")
+	TEST_ASSERT(reacquired, "Restoring authored artwork reapplies the mask and its layer")
 	TEST_ASSERT(restored, "Disabling Brandish removes the mask and restores the legacy layer")
 	TEST_ASSERT(QDELETED(component), "Unbuckling the last rider disposes of the signal subscriber")
 

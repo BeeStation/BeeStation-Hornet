@@ -13,6 +13,7 @@ The experimental perspective and its rendering helpers live here.
 - `brandish_image.dm`: shared upright, wall_mounted and group_rotate setup.
 - `brandish_origins.dm`: world/screen origin bookkeeping and resets.
 - `brandish_image_projector.dm`: projected world geometry.
+- `brandish_riding.dm`: four-view seat fitting, rounding, perspective changes and foreground masks. The riding component owns buckling, legacy placement and applying offsets.
 - `brandish_coordinates.dm`, `brandish_screen_placement.dm`: coordinate and attachment helpers.
 
 Special types declare `brandish_image = /datum/brandish_image/upright` (or another case).
