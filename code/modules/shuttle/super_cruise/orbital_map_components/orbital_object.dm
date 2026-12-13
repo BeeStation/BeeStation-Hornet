@@ -11,10 +11,10 @@
 	//Position of the object (0,0) is the center of the map.
 	//Position is in kilometers
 	//If this is modified, on_body_move() MUST be called. (Really this should be a helper proc)
-	var/vector/position = vector(0, 0)
+	var/vector/position
 	//Velocity of the object
 	//KILOMETERS PER SECOND
-	var/vector/velocity = vector(0, 0)
+	var/vector/velocity
 	//Static objects don't get moved.
 	var/static_object = FALSE
 	//Does the object actively thrust to maintain a stable orbit?
@@ -61,10 +61,8 @@
 /datum/orbital_object/New(vector/position, vector/velocity, orbital_map_index)
 	if(orbital_map_index)
 		src.orbital_map_index = orbital_map_index
-	if(position)
-		src.position = position
-	if(velocity)
-		src.velocity = velocity
+	src.position = position || vector(0,0)
+	src.velocity = velocity || vector(0,0)
 	var/static/created_amount = 0
 	unique_id = "ObjID[++created_amount]"
 
