@@ -211,6 +211,11 @@
 	path = /obj/item/clothing/head/costume/pirate
 	cost = 5000
 
+/datum/gear/hat/tam_o_shanter
+	display_name = "tam o' shanter"
+	path = /obj/item/clothing/head/costume/tam_o_shanter
+	cost = 2000
+
 //CHAPLAIN HATS
 
 /datum/gear/hat/blackbishop
