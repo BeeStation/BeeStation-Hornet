@@ -43,3 +43,8 @@
     margin-right: 0;
   }
 }
+
+.Button--ellipsis > .Button__content {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
