@@ -168,7 +168,7 @@
 			span_notice("You successfully break out of [src]!"))
 		open_machine()
 
-/obj/machinery/public_nanite_chamber/close_machine(mob/living/carbon/user, density_to_set = TRUE, mob/living/attacker)
+/obj/machinery/public_nanite_chamber/close_machine(mob/living/user, density_to_set = TRUE, mob/living/attacker)
 	if(!state_open)
 		return FALSE
 
@@ -186,7 +186,7 @@
 			if(nanites && nanites.cloud_id != cloud_id)
 				change_cloud(attacker)
 			return
-		if((L.mob_biotypes & MOB_ORGANIC) || (L.mob_biotypes & MOB_UNDEAD) || HAS_TRAIT(L, TRAIT_NANITECOMPATIBLE))
+		if((L.mob_biotypes & (MOB_ORGANIC | MOB_SLIME)) || (L.mob_biotypes & MOB_UNDEAD) || HAS_TRAIT(L, TRAIT_NANITECOMPATIBLE))
 			inject_nanites(attacker)
 
 /obj/machinery/public_nanite_chamber/open_machine(drop = TRUE, density_to_set = FALSE)
@@ -222,7 +222,7 @@
 	toggle_open(user)
 
 /obj/machinery/public_nanite_chamber/mouse_drop_receive(mob/target, mob/user, params)
-	if(!user.can_perform_action(src, FORBID_TELEKINESIS_REACH) || !Adjacent(target) || !user.Adjacent(target) || !iscarbon(target))
+	if(!user.can_perform_action(src, FORBID_TELEKINESIS_REACH) || !Adjacent(target) || !user.Adjacent(target) || !isliving(target))
 		return
 	if(close_machine(target, attacker = user))
 		log_combat(user, target, "inserted", null, "into [src].")
