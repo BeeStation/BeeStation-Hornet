@@ -891,5 +891,25 @@
 		/obj/item/dance_trance,
 	)
 
+/obj/item/borg/upgrade/nanite_remote
+	name = "peacekeeper cyborg nanite remote"
+	desc = "An upgrade for Peacekeeper cyborgs that installs a remote for signalling nanites in crew."
+	icon_state = "cyborg_upgrade3"
+	require_model = TRUE
+	model_type = list(/obj/item/robot_model/peacekeeper, /obj/item/robot_model/guard)
+
+/obj/item/borg/upgrade/nanite_remote/action(mob/living/silicon/robot/robot)
+	. = ..()
+	if(.)
+		var/obj/item/nanite_remote/cyborg/remote = new(robot.model)
+		robot.model.basic_modules += remote
+		robot.model.add_module(remote, FALSE, TRUE)
+
+/obj/item/borg/upgrade/nanite_remote/deactivate(mob/living/silicon/robot/robot, user = usr)
+	. = ..()
+	if(.)
+		for(var/obj/item/nanite_remote/cyborg/remote in robot.model.modules)
+			robot.model.remove_module(remote, TRUE)
+
 #undef STANDARD
 #undef CRITICAL

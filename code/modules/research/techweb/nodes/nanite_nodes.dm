@@ -12,6 +12,7 @@
 		/datum/design/nanite_disk,
 		/datum/design/nanite_remote,
 		/datum/design/nanite_comm_remote,
+		/datum/design/borg_upgrade_nanite_remote,
 		/datum/design/nanite_scanner,
 		/datum/design/board/public_nanite_chamber,
 		/datum/design/nanites/reduced_diagnostics,

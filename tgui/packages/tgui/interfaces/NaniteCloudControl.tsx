@@ -87,7 +87,7 @@ function ProgramLibrary(props) {
                   selected={category === activeCategory}
                   onClick={() => setSelectedCategory(category)}
                 >
-                  {category}
+                  {category.replace(/(?:_| )Nanites$/, '')}
                 </Tabs.Tab>
               ))}
             </Tabs>
@@ -240,7 +240,7 @@ function CloudStorage(props) {
   const { data, act } = useBackend<Data>();
   const { current_view, has_program } = data;
 
-  const [newBackupId, setNewBackupId] = useState(0);
+  const [newBackupId, setNewBackupId] = useState(1);
 
   return current_view === 0 ? (
     <Section

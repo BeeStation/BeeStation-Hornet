@@ -15,22 +15,19 @@
 
 /datum/nanite_program/slow
 	name = "Muscle Impairment"
-	desc = "The nanites force muscle contraction, slowing the host down."
+	desc = "The nanites force muscle contraction, slowing the host down." // You can atleast fight back while this one is active, paralyze? not so much
 	use_rate = 2
 	rogue_types = list(/datum/nanite_program/nerve_decay)
-
-/datum/movespeed_modifier/nanite_paralyze
-	multiplicative_slowdown = 1
 
 /datum/nanite_program/slow/enable_passive_effect()
 	. = ..()
 	to_chat(host_mob, span_warning("Your muscles seize! Moving becomes hard!"))
-	host_mob.add_movespeed_modifier(/datum/movespeed_modifier/nanite_paralyze)
+	host_mob.add_movespeed_modifier(/datum/movespeed_modifier/status_effect/nanite_paralyze)
 
 /datum/nanite_program/slow/disable_passive_effect()
 	. = ..()
 	to_chat(host_mob, span_notice("Your muscles relax, and you can move easily again."))
-	host_mob.remove_movespeed_modifier(/datum/movespeed_modifier/nanite_paralyze)
+	host_mob.remove_movespeed_modifier(/datum/movespeed_modifier/status_effect/nanite_paralyze)
 
 /datum/nanite_program/shocking
 	name = "Electric Shock"
@@ -103,7 +100,7 @@
 /datum/nanite_program/fake_death
 	name = "Death Simulation"
 	desc = "The nanites induce a death-like coma into the host, able to fool most medical scans."
-	use_rate = 3.5
+	use_rate = 4
 	rogue_types = list(/datum/nanite_program/nerve_decay, /datum/nanite_program/necrotic, /datum/nanite_program/brain_decay)
 
 /datum/nanite_program/fake_death/enable_passive_effect()

@@ -19,6 +19,7 @@
 	var/code = 0
 	var/relay_code = 0
 	var/current_program_name = "Program"
+	var/silicon = FALSE // Sillicons cant use "local" targetting, it would be pointless
 
 /obj/item/nanite_remote/examine(mob/user)
 	. = ..()
@@ -98,6 +99,7 @@
 	data["locked"] = locked
 	data["saved_settings"] = saved_settings
 	data["program_name"] = current_program_name
+	data["silicon"] = silicon
 
 	return data
 
@@ -162,13 +164,158 @@
 		if("select_mode")
 			if(locked)
 				return
+			if(silicon && params["mode"] == REMOTE_MODE_SELF)
+				return
 			mode = params["mode"]
 			. = TRUE
 		if("lock")
-			if(!(obj_flags & EMAGGED))
+			if(!(obj_flags & EMAGGED) && !silicon)
 				locked = TRUE
 				update_icon()
 			. = TRUE
+
+/obj/item/nanite_remote/cyborg
+	name = "cyborg nanite remote"
+	desc = "An integrated nanite remote that can signal nanites in crew."
+	silicon = TRUE
+	req_access = null
+
+/datum/action/innate/internal_nanite_menu
+	name = "Nanite Remote Settings"
+	desc = "Configure the AI's nanite remote."
+	button_icon = 'icons/obj/device.dmi'
+	button_icon_state = "nanite_remote"
+	var/datum/action/innate/ai/ranged/internal_nanite_remote/remote
+
+/datum/action/innate/internal_nanite_menu/New(datum/action/innate/ai/ranged/internal_nanite_remote/remote_action)
+	. = ..()
+	remote = remote_action
+
+/datum/action/innate/internal_nanite_menu/on_activate(mob/user, atom/target, trigger_flags)
+	remote.ui_interact(owner)
+	return TRUE
+
+/datum/action/innate/ai/ranged/internal_nanite_remote
+	name = "Nanite Remote"
+	desc = "Remotely trigger nanite signals in crew."
+	ranged_mousepointer = 'icons/effects/mouse_pointers/override_machine_target.dmi'
+	toggleable = FALSE
+	var/mode = REMOTE_MODE_OFF
+	var/code = 0
+	var/relay_code = 0
+	var/list/saved_settings = list()
+	var/last_save_id = 0
+	var/current_program_name = "Program"
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "NaniteRemote", "Nanite Remote Settings")
+		ui.open()
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/ui_data(mob/user)
+	return list(
+		"code" = code,
+		"relay_code" = relay_code,
+		"mode" = mode,
+		"locked" = FALSE,
+		"saved_settings" = saved_settings,
+		"program_name" = current_program_name,
+		"AI" = TRUE,
+	)
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/ui_act(action, list/params)
+	. = ..()
+	if(.)
+		return
+	if(!isAI(usr))
+		return
+	switch(action)
+		if("AItoggle")
+			trigger()
+			. = TRUE
+		if("set_code")
+			code = clamp(round(text2num(params["code"]), 1), 0, 9999)
+			. = TRUE
+		if("set_relay_code")
+			relay_code = clamp(round(text2num(params["code"]), 1), 0, 9999)
+			. = TRUE
+		if("update_name")
+			current_program_name = params["name"]
+			. = TRUE
+		if("save")
+			var/list/new_save = list(
+				"id" = last_save_id + 1,
+				"name" = current_program_name,
+				"code" = code,
+				"mode" = mode,
+				"relay_code" = relay_code,
+			)
+			last_save_id++
+			saved_settings += list(new_save)
+			. = TRUE
+		if("load")
+			var/list/loaded_setting
+			for(var/list/setting_entry in saved_settings)
+				if(setting_entry["id"] == text2num(params["save_id"]))
+					loaded_setting = setting_entry
+					break
+			if(loaded_setting)
+				current_program_name = loaded_setting["name"]
+				code = loaded_setting["code"]
+				mode = loaded_setting["mode"]
+				relay_code = loaded_setting["relay_code"]
+			. = TRUE
+		if("remove_save")
+			for(var/list/setting_entry in saved_settings)
+				if(setting_entry["id"] == text2num(params["save_id"]))
+					saved_settings -= list(setting_entry)
+					break
+			. = TRUE
+		if("select_mode")
+			if(params["mode"] != REMOTE_MODE_SELF)
+				mode = params["mode"]
+			. = TRUE
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/InterceptClickOn(mob/living/clicker, params, atom/target)
+	if(!is_available())
+		unset_click_ability(clicker, refund_cooldown = FALSE)
+		return FALSE
+	if(!target)
+		return FALSE
+	if(mode == REMOTE_MODE_TARGET && !isliving(target))
+		to_chat(clicker, span_warning("The nanite remote can only target living mobs."))
+		return TRUE
+
+	var/activation_successful = on_activate(clicker, target, 0)
+	if(activation_successful)
+		start_cooldown()
+		unset_click_ability(clicker, refund_cooldown = FALSE)
+		clicker.next_click = world.time + click_cd_override
+	return TRUE
+
+/datum/action/innate/ai/ranged/internal_nanite_remote/on_activate(mob/user, atom/target, trigger_flags)
+	. = ..()
+	switch(mode)
+		if(REMOTE_MODE_TARGET)
+			if(!isliving(target))
+				return FALSE
+			var/mob/living/living_target = target
+			SEND_SIGNAL(living_target, COMSIG_NANITE_SIGNAL, code, key_name(user))
+		if(REMOTE_MODE_AOE)
+			for(var/mob/living/host in view(target, 7))
+				SEND_SIGNAL(host, COMSIG_NANITE_SIGNAL, code, key_name(user))
+		if(REMOTE_MODE_RELAY)
+			for(var/relay_entry in SSnanites.nanite_relays)
+				var/datum/nanite_program/relay/relay = relay_entry
+				relay.relay_signal(code, relay_code, key_name(user))
+		else
+			return FALSE
+	to_chat(user, span_notice("You signal the nanites remotely."))
+	return TRUE
 
 /obj/item/nanite_remote/comm
 	name = "nanite communication remote"
