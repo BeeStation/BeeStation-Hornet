@@ -1,6 +1,6 @@
 /obj/machinery/computer/nanite_cloud_controller
 	name = "nanite cloud backup controller"
-	desc = "Programs nanite disks, downloads researched programs, and stores and controls nanite cloud backups."
+	desc = "Programs nanite disks, downloads researched programs, stores and controls nanite cloud backups."
 	icon = 'icons/obj/machines/research.dmi'
 	icon_state = "nanite_cloud_controller"
 	circuit = /obj/item/circuitboard/computer/nanite_cloud_controller
