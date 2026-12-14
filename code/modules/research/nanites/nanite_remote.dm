@@ -198,7 +198,7 @@
 /datum/action/innate/ai/ranged/internal_nanite_remote
 	name = "Nanite Remote"
 	desc = "Remotely trigger nanite signals in crew."
-	ranged_mousepointer = 'icons/effects/mouse_pointers/override_machine_target.dmi'
+	ranged_mousepointer = 'icons/effects/mouse_pointers/supplypod_target.dmi'
 	toggleable = FALSE
 	var/mode = REMOTE_MODE_OFF
 	var/code = 0
@@ -289,7 +289,6 @@
 	if(mode == REMOTE_MODE_TARGET && !isliving(target))
 		to_chat(clicker, span_warning("The nanite remote can only target living mobs."))
 		return TRUE
-
 	var/activation_successful = on_activate(clicker, target, 0)
 	if(activation_successful)
 		start_cooldown()
@@ -301,8 +300,6 @@
 	. = ..()
 	switch(mode)
 		if(REMOTE_MODE_TARGET)
-			if(!isliving(target))
-				return FALSE
 			var/mob/living/living_target = target
 			SEND_SIGNAL(living_target, COMSIG_NANITE_SIGNAL, code, key_name(user))
 		if(REMOTE_MODE_AOE)
