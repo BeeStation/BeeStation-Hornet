@@ -52,7 +52,7 @@
 			var/obj/item/organ/tail/tail = M.get_organ_by_type(/obj/item/organ/tail)
 			if(tail && !istype(tail, /obj/item/organ/tail/cat))
 				SEND_SIGNAL(M, COMSIG_ADD_MOOD_EVENT, "toxoplasmosis", /datum/mood_event/feline_dysmorphia)
-				M.adjustOrganLoss(ORGAN_SLOT_TAIL, 30, 200)
+				M.adjustOrganLoss(ORGAN_SLOT_EXTERNAL_TAIL, 30, 200)
 				M.visible_message(span_hypnophrase("This tail is disgusting! you have to get rid of it!"), span_warning("[M] pulls viciously at their own tail!"))
 				if(tail.organ_flags & ORGAN_FAILING)
 					M.visible_message(span_hypnophrase("You finally manage to rip your tail out!"), span_warning("[M] pulls their own tail out!"))
@@ -61,7 +61,7 @@
 					M.add_splatter_floor(get_turf(M))
 					M.apply_damage(5, BRUTE)
 					M.emote("laugh")
-					playsound(M, 'sound/misc/desecration-01.ogg', 50, 1)
+					playsound(M, /datum/sound_effect/desecration, 50, TRUE)
 			else if(!ears || !tail)
 				SEND_SIGNAL(M, COMSIG_ADD_MOOD_EVENT, "toxoplasmosis", /datum/mood_event/feline_dysmorphia)
 				if(dnacounter >= 5)
@@ -106,7 +106,7 @@
 			var/obj/item/organ/ears/cat/targetears = target.get_organ_by_type(/obj/item/organ/ears/cat)
 			var/obj/item/organ/tail/cat/targettail = target.get_organ_by_type(/obj/item/organ/tail/cat)
 			if(!H.get_organ_by_type(/obj/item/organ/tail/cat) && targettail)
-				target.adjustOrganLoss(ORGAN_SLOT_TAIL, 20, 200)
+				target.adjustOrganLoss(ORGAN_SLOT_EXTERNAL_TAIL, 20, 200)
 				dnacounter += 1
 				if(targettail.organ_flags & ORGAN_FAILING)
 					to_chat(target, span_userdanger("[H] rips your tail from its socket!"))
@@ -119,7 +119,7 @@
 					target.apply_damage(5, BRUTE)
 					H.put_in_hands(targettail)
 					dnacounter += 1
-					playsound(target, 'sound/misc/desecration-01.ogg', 50, 1)
+					playsound(target, /datum/sound_effect/desecration, 50, TRUE)
 				else
 					H.visible_message(span_warning("[H] pulls at [target]'s tail!"), span_hypnophrase("You bat at [target]'s tail!"))
 					to_chat(target, span_userdanger("[H] pulls at your tail!"))
@@ -137,7 +137,7 @@
 					target.add_splatter_floor(get_turf(target))
 					target.apply_damage(5, BRUTE)
 					H.put_in_hands(targetears)
-					playsound(target, 'sound/misc/desecration-01.ogg', 50, 1)
+					playsound(target, /datum/sound_effect/desecration, 50, TRUE)
 				else
 					H.visible_message(span_warning("[H] yanks on [target]'s ears!"), span_hypnophrase("You scratch behind [target]'s ears!"))
 					to_chat(target, span_userdanger("[H] yanks on your ears!"))

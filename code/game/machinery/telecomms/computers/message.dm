@@ -59,7 +59,7 @@
 /obj/machinery/computer/message_monitor/LateInitialize()
 	//If the server isn't linked to a server, and there's a server available, default it to the first one in the list.
 	if(!linked_server)
-		for(var/obj/machinery/telecomms/message_server/S in GLOB.telecomms_list)
+		for(var/obj/machinery/telecomms/message_server/S as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/message_server))
 			set_linked_server(S)
 			break
 
@@ -166,7 +166,7 @@
 		if("link")
 			var/list/message_servers = list()
 			var/obj/machinery/telecomms/message_server/last
-			for (var/obj/machinery/telecomms/message_server/M in GLOB.telecomms_list)
+			for (var/obj/machinery/telecomms/message_server/M as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/message_server))
 				var/key_base = "[M.network] - [M.name]"
 				var/key = key_base
 				var/number = 1
@@ -311,7 +311,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/paper/monitorkey)
 	update_appearance()
 
 /obj/item/paper/monitorkey/LateInitialize()
-	for (var/obj/machinery/telecomms/message_server/preset/server in GLOB.telecomms_list)
+	for (var/obj/machinery/telecomms/message_server/preset/server as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/message_server/preset))
 		if (server.decryptkey)
 			print(server)
 			break

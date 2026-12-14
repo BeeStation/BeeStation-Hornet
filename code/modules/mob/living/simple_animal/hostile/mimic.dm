@@ -16,7 +16,7 @@
 	mob_biotypes = NONE
 
 	melee_damage = 10
-	attack_sound = 'sound/weapons/punch1.ogg'
+	attack_sound = 'sound/weapons/punch/punch1.ogg'
 	emote_taunt = list("growls")
 	speak_emote = list("creaks")
 	taunt_chance = 30
@@ -68,8 +68,7 @@
 	if(spawaning_obj_type && ispath(spawaning_obj_type, /obj/structure/closet))
 		var/obj/structure/closet/crate = new spawaning_obj_type(turf_to_spawn)
 		crate.opened = TRUE
-		crate.locked = FALSE
-		crate.update_icon()
+		crate.unlock()
 	pop_out_stuff()
 	. = ..()
 

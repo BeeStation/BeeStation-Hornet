@@ -23,7 +23,7 @@
 		if(!parts.len)
 			return
 		for(var/obj/item/bodypart/L in parts)
-			if(L.heal_damage(0.5/parts.len, 0.5/parts.len, null, BODYTYPE_ORGANIC))
+			if(L.heal_damage(0.5/parts.len, 0.5/parts.len, required_bodytype = BODYTYPE_ORGANIC))
 				host_mob.update_damage_overlays()
 	else
 		host_mob.adjustBruteLoss(-0.5, TRUE)
@@ -95,7 +95,7 @@
 /datum/nanite_program/blood_restoring/check_conditions()
 	if(iscarbon(host_mob))
 		var/mob/living/carbon/C = host_mob
-		if(C.blood_volume >= BLOOD_VOLUME_SAFE)
+		if(C.get_blood_volume() >= BLOOD_VOLUME_SAFE)
 			return FALSE
 	else
 		return FALSE
@@ -104,7 +104,7 @@
 /datum/nanite_program/blood_restoring/active_effect()
 	if(iscarbon(host_mob))
 		var/mob/living/carbon/C = host_mob
-		C.blood_volume += 2
+		C.adjust_blood_volume(2)
 
 /datum/nanite_program/repairing
 	name = "Mechanical Repair"
@@ -134,7 +134,7 @@
 			return
 		var/update = FALSE
 		for(var/obj/item/bodypart/L in parts)
-			if(L.heal_damage(1.5/parts.len, 1.5/parts.len, null, BODYTYPE_ROBOTIC)) //much faster than organic healing
+			if(L.heal_damage(1.5/parts.len, 1.5/parts.len, required_bodytype = BODYTYPE_ROBOTIC)) //much faster than organic healing
 				update = TRUE
 		if(update)
 			host_mob.update_damage_overlays()
@@ -182,7 +182,7 @@
 			return
 		var/update = FALSE
 		for(var/obj/item/bodypart/L in parts)
-			if(L.heal_damage(1.5/parts.len, 1.5/parts.len, null, BODYTYPE_ORGANIC))
+			if(L.heal_damage(1.5/parts.len, 1.5/parts.len, required_bodytype = BODYTYPE_ORGANIC))
 				update = TRUE
 		if(update)
 			host_mob.update_damage_overlays()

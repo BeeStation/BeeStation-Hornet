@@ -73,7 +73,7 @@
 		return
 	--user_count
 	if(!user_count)
-		playsound(src, 'sound/machines/closet_close.ogg', 30, 1, -3)
+		playsound(src, 'sound/machines/closet/closet_close.ogg', 30, 1, -3)
 		layer = initial(layer)
 		icon_state = initial(icon_state)
 
@@ -82,7 +82,7 @@
 	if(!user.combat_mode)
 		if(closet_insert_item(I))
 			to_chat(user, span_notice("you stash \the [I.name] into \the [src.name]"))
-			playsound(src, 'sound/machines/closet_close.ogg', 30, 1, -3)
+			playsound(src, 'sound/machines/closet/closet_close.ogg', 30, 1, -3)
 		ui_update()
 		return
 	return ..()
@@ -109,7 +109,7 @@
 		if(!isliving(user))
 			return
 		if(!user_count)
-			playsound(src, 'sound/machines/closet_open.ogg', 30, 1, -3)
+			playsound(src, 'sound/machines/closet/closet_open.ogg', 30, 1, -3)
 			layer = LOW_ITEM_LAYER
 			icon_state = "[initial(icon_state)]_open"
 		++user_count

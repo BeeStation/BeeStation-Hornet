@@ -3,17 +3,15 @@
 /obj/structure/table,
 /obj/item/wirecutters,
 /obj/effect/spawner/random/maintenance,
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /turf/open/floor/plating,
 /area/template_noop)
 "c" = (
 /obj/structure/closet/emcloset,
-/turf/open/floor/plating{
-	broken = 1
-	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "d" = (
 /obj/structure/chair/fancy/comfy{

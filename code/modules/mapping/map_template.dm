@@ -173,7 +173,6 @@
 		maps_loading --
 		if (!maps_loading)
 			cached_map = keep_cached_map ? parsed : null
-		message_admins("NO PARSED BOUNDS!")
 		return
 
 	require_area_resort()

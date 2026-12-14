@@ -121,7 +121,6 @@ GLOBAL_LIST_EMPTY(bar_areas)
 
 /// Away missions
 GLOBAL_LIST_EMPTY(awaydestinations)	//a list of landmarks that the warpgate can take you to
-GLOBAL_LIST_EMPTY(vr_spawnpoints)
 
 /// Just a list of all the area objects in the game
 /// Note, areas can have duplicate types

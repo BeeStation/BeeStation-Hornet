@@ -70,9 +70,7 @@
 /obj/structure/chair/fancy/shuttle{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/bluespace,
 /area/shuttle/escape)
 "ap" = (
@@ -85,7 +83,7 @@
 /area/shuttle/escape)
 "aq" = (
 /obj/item/toy/snappop/phoenix,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/bluespace,
 /area/shuttle/escape)
 "ar" = (
@@ -109,9 +107,7 @@
 /turf/open/chasm,
 /area/shuttle/escape)
 "av" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/mineral/bananium,
 /area/shuttle/escape)
 "ay" = (
@@ -162,9 +158,7 @@
 "aG" = (
 /obj/structure/table,
 /obj/item/toy/sword,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/mineral/bananium,
 /area/shuttle/escape)
 "aH" = (
@@ -174,9 +168,7 @@
 /area/shuttle/escape)
 "aJ" = (
 /obj/item/toy/snappop/phoenix,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/bluespace,
 /area/shuttle/escape)
 "aK" = (
@@ -188,13 +180,9 @@
 /turf/open/floor/bluespace,
 /area/shuttle/escape)
 "aL" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/item/toy/snappop/phoenix,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/bluespace,
 /area/shuttle/escape)
 "aM" = (
@@ -222,13 +210,11 @@
 /area/shuttle/escape)
 "aR" = (
 /obj/item/toy/snappop/phoenix,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/bluespace,
 /area/shuttle/escape)
 "aS" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/item/toy/snappop/phoenix,
 /turf/open/floor/bluespace,
 /area/shuttle/escape)
@@ -236,9 +222,7 @@
 /turf/open/floor/mineral/bananium,
 /area/shuttle/escape)
 "aW" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/mineral/bananium,
 /area/shuttle/escape)
 "aX" = (
@@ -246,16 +230,13 @@
 /turf/open/floor/mineral/bananium,
 /area/shuttle/escape)
 "aY" = (
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /turf/open/floor/mineral/bananium,
 /area/shuttle/escape)
 "aZ" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/mineral/bananium,
 /area/shuttle/escape)
 "bb" = (
@@ -266,12 +247,8 @@
 	pixel_y = 3
 	},
 /obj/item/crowbar,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/mineral/bananium,
 /area/shuttle/escape)
 "bc" = (

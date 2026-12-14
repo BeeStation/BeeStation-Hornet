@@ -459,7 +459,7 @@
 /// Otherwise, the user mob's machine var will be reset directly.
 ///
 /proc/onclose(mob/user, windowid, atom/source = null)
-	if(!user.client)
+	if(!istype(user, /client) && !user.client)
 		return
 	var/param = "null"
 	if(source)

@@ -4,7 +4,7 @@
 /mob/living/simple_animal/hostile/gorilla
 	name = "Gorilla"
 	desc = "A ground-dwelling, predominantly herbivorous ape that inhabits the forests of central Africa."
-	icon = 'icons/mob/gorilla.dmi'
+	icon = 'icons/mob/simple/gorilla.dmi'
 	icon_state = "crawling"
 	icon_state = "crawling"
 	icon_living = "crawling"
@@ -28,7 +28,7 @@
 	environment_smash = ENVIRONMENT_SMASH_WALLS
 	attack_verb_continuous = "pummels"
 	attack_verb_simple = "pummel"
-	attack_sound = 'sound/weapons/punch1.ogg'
+	attack_sound = 'sound/weapons/punch/punch1.ogg'
 	dextrous = TRUE
 	held_items = list(null, null)
 	faction = list(FACTION_JUNGLE)

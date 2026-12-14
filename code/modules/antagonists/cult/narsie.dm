@@ -122,7 +122,7 @@ GLOBAL_DATUM(narsie, /obj/eldritch/narsie)
 					M.Knockdown(10)
 				if(DT_PROB(15, delta_time))
 					SEND_SOUND(world, 'sound/magic/clockwork/anima_fragment_death.ogg')
-					SEND_SOUND(world, 'sound/effects/explosionfar.ogg')
+					SEND_SOUND(world, 'sound/effects/explosion/explosionfar.ogg')
 					to_chat(world, span_narsie("You really thought you could best me twice?"))
 					QDEL_NULL(clashing)
 					for(var/datum/mind/M as anything in GLOB.servants_of_ratvar)
@@ -223,7 +223,7 @@ GLOBAL_DATUM(narsie, /obj/eldritch/narsie)
 		sound_to_playing_players('sound/machines/alarm.ogg')
 		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(cult_ending_helper)), 120)
 
-/obj/eldritch/narsie/Process_Spacemove()
+/obj/eldritch/narsie/Process_Spacemove(movement_dir = 0, continuous_move = FALSE)
 	return clashing
 
 /proc/ending_helper()

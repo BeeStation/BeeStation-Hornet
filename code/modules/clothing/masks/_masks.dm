@@ -31,10 +31,9 @@
 	if(body_parts_covered & HEAD)
 		if(damaged_clothes)
 			. += mutable_appearance('icons/effects/item_damage.dmi', "damagedmask", item_layer)
-		if(GET_ATOM_BLOOD_DNA_LENGTH(src))
-			var/mutable_appearance/bloody_mask = mutable_appearance('icons/effects/blood.dmi', "maskblood", item_layer)
-			bloody_mask.color = get_blood_dna_color(GET_ATOM_BLOOD_DNA(src))
-			. += bloody_mask
+		var/blood_overlay = get_blood_overlay("maskblood", item_layer)
+		if(blood_overlay)
+			. += blood_overlay
 
 /obj/item/clothing/mask/update_clothes_damaged_state(damaged_state = CLOTHING_DAMAGED)
 	..()
@@ -67,6 +66,7 @@
 	if(!istype(user))
 		return
 	if(user.wear_mask == src)
+		user.refresh_obscured()
 		user.wear_mask_update(src, toggle_off = mask_adjusted)
 	if(loc == user)
 		// Update action button icon for adjusted mask, if someone is holding it.

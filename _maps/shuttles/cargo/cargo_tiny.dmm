@@ -25,10 +25,8 @@
 	dir = 4;
 	id = "QMLoad2"
 	},
-/obj/machinery/status_display/supply{
-	pixel_y = -31
-	},
-/obj/machinery/light,
+/obj/machinery/status_display/supply/directional/south,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark,
 /area/shuttle/supply)
 "d" = (
@@ -117,15 +115,13 @@
 /area/shuttle/supply)
 "F" = (
 /obj/effect/turf_decal/bot,
-/obj/effect/decal/cleanable/oil/streak,
+/obj/effect/decal/cleanable/blood/splatter/oil,
 /turf/open/floor/iron,
 /area/shuttle/supply)
 "G" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/machinery/conveyor{
 	dir = 8;
 	id = "MailConv"

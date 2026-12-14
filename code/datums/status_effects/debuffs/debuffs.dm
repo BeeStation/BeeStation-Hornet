@@ -37,6 +37,19 @@
 	owner.remove_traits(list(TRAIT_INCAPACITATED, TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED), TRAIT_STATUS_EFFECT(id))
 	return ..()
 
+//INCAPACITATED
+/datum/status_effect/incapacitating/incapacitated
+	id = "incapacitated"
+
+/datum/status_effect/incapacitating/incapacitated/on_apply()
+	. = ..()
+	if(!.)
+		return
+	ADD_TRAIT(owner, TRAIT_INCAPACITATED, TRAIT_STATUS_EFFECT(id))
+
+/datum/status_effect/incapacitating/incapacitated/on_remove()
+	REMOVE_TRAIT(owner, TRAIT_INCAPACITATED, TRAIT_STATUS_EFFECT(id))
+	return ..()
 
 //KNOCKDOWN
 /datum/status_effect/incapacitating/knockdown
@@ -96,8 +109,8 @@
 	return ..()
 
 /datum/status_effect/incapacitating/unconscious/tick(seconds_between_ticks)
-	if(owner.getStaminaLoss())
-		owner.adjustStaminaLoss(-0.3) //reduce stamina loss by 0.3 per tick, 6 per 2 seconds
+	if(owner.stamina.loss)
+		owner.stamina.adjust(0.3) //reduce stamina loss by 0.3 per tick, 6 per 2 seconds
 
 
 //SLEEPING
@@ -153,7 +166,7 @@
 			need_mob_update += owner.adjustBruteLoss(healing, updating_health = FALSE, required_bodytype = BODYTYPE_ORGANIC)
 			need_mob_update += owner.adjustFireLoss(healing, updating_health = FALSE, required_bodytype = BODYTYPE_ORGANIC)
 			need_mob_update += owner.adjustToxLoss(healing * 0.5, updating_health = FALSE, forced = TRUE, required_biotype = MOB_ORGANIC)
-			need_mob_update += owner.adjustStaminaLoss(healing, updating_stamina = FALSE)
+			owner.stamina.adjust(-healing)
 			if(need_mob_update)
 				owner.updatehealth()
 
@@ -201,7 +214,7 @@
 	. = ..()
 	if(!.)
 		return
-	owner.add_traits(list(TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED), TRAIT_STATUS_EFFECT(id))
+	owner.add_traits(list(TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED, TRAIT_STASIS), TRAIT_STATUS_EFFECT(id))
 	owner.add_filter("stasis_status_ripple", 2, list("type" = "ripple", "flags" = WAVE_BOUNDED, "radius" = 0, "size" = 2))
 	var/filter = owner.get_filter("stasis_status_ripple")
 	animate(filter, radius = 0, time = 0.2 SECONDS, size = 2, easing = JUMP_EASING, loop = -1, flags = ANIMATION_PARALLEL)
@@ -211,7 +224,7 @@
 	update_time_of_death()
 
 /datum/status_effect/grouped/stasis/on_remove()
-	owner.remove_traits(list(TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED), TRAIT_STATUS_EFFECT(id))
+	owner.remove_traits(list(TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED, TRAIT_STASIS), TRAIT_STATUS_EFFECT(id))
 	owner.remove_filter("stasis_status_ripple")
 	update_time_of_death()
 	owner.update_incapacitated()
@@ -436,8 +449,8 @@
 	var/turf/T = get_turf(owner)
 	new /obj/effect/temp_visual/bleed/explode(T)
 	for(var/d in GLOB.alldirs)
-		new /obj/effect/temp_visual/dir_setting/bloodsplatter(T, d)
-	playsound(T, "desceration", 200, 1, -1)
+		owner.create_splatter(d)
+	playsound(T, /datum/sound_effect/desecration, 200, TRUE, -1)
 
 /datum/status_effect/neck_slice
 	id = "neck_slice"
@@ -750,8 +763,8 @@
 	var/running_toggled = FALSE
 
 /datum/status_effect/interdiction/tick()
-	if(owner.move_intent == MOVE_INTENT_RUN)
-		owner.toggle_move_intent(owner)
+	if(!MOVING_DELIBERATELY(owner))
+		owner.set_move_intent(/datum/move_intent/walk)
 		owner.adjust_confusion_up_to(10 SECONDS, max_duration = 10 SECONDS)
 		running_toggled = TRUE
 		to_chat(owner, span_warning("You know you shouldn't be running here."))
@@ -759,8 +772,8 @@
 
 /datum/status_effect/interdiction/on_remove()
 	owner.remove_movespeed_modifier(/datum/movespeed_modifier/status_effect/interdiction)
-	if(running_toggled && owner.move_intent == MOVE_INTENT_WALK)
-		owner.toggle_move_intent(owner)
+	if(running_toggled && MOVING_DELIBERATELY(owner))
+		owner.set_move_intent(/datum/move_intent/run)
 
 /atom/movable/screen/alert/status_effect/interdiction
 	name = "Interdicted"
@@ -900,7 +913,7 @@
 /datum/status_effect/heretic_mark/ash/on_effect()
 	if(iscarbon(owner))
 		var/mob/living/carbon/carbon_owner = owner
-		carbon_owner.adjustStaminaLoss(6 * repetitions)
+		carbon_owner.stamina.adjust(-6 * repetitions)
 		carbon_owner.adjustFireLoss(3 * repetitions)
 		for(var/mob/living/carbon/victim in ohearers(1,carbon_owner))
 			if(IS_HERETIC(victim))
@@ -997,8 +1010,7 @@
 
 /datum/status_effect/ghoul/get_examine_text()
 	var/mob/living/carbon/human/H = owner
-	var/obscured = H.check_obscured_slots()
-	if(!(obscured & ITEM_SLOT_EYES) && !H.glasses) //The examine text is only displayed if the ghoul's eyes are not obscured
+	if(!(H.obscured_slots & HIDEEYES) && !H.glasses) //The examine text is only displayed if the ghoul's eyes are not obscured
 		return span_warning("[owner.p_They()] has a blank, catatonic like stare.")
 
 /atom/movable/screen/alert/status_effect/ghoul
@@ -1083,8 +1095,8 @@
 /datum/status_effect/slimegrub/on_apply(mob/living/new_owner, ...)
 	. = ..()
 	if(isslime(new_owner))
-		var/mob/living/simple_animal/slime/S = new_owner
-		if(S.is_adult)
+		var/mob/living/basic/slime/S = new_owner
+		if(S.life_stage == SLIME_LIFE_STAGE_ADULT)
 			adult = TRUE
 			duration = world.time + 120 SECONDS
 			if(S.amount_grown >= 9)
@@ -1093,10 +1105,10 @@
 
 /datum/status_effect/slimegrub/tick()
 	if(isslime(owner))
-		var/mob/living/simple_animal/slime/S = owner
+		var/mob/living/basic/slime/S = owner
 		if(S.amount_grown >= 9)
 			S.amount_grown = 8
-		if((S.reagents.has_reagent(/datum/reagent/consumable/capsaicin) || S.bodytemperature > BODYTEMP_HEAT_DAMAGE_LIMIT)) //redgrubs don't like heat. heating them up for too long kills them
+		if((S.reagents?.has_reagent(/datum/reagent/consumable/capsaicin) || S.bodytemperature > BODYTEMP_HEAT_DAMAGE_LIMIT)) //redgrubs don't like heat. heating them up for too long kills them
 			if(prob(10))
 				qdel(src)
 		else //don't tick while being cured

@@ -59,6 +59,8 @@ GLOBAL_LIST_INIT(turfs_without_ground, typecacheof(list(
 
 #define isspaceturf(A) (istype(A, /turf/open/space))
 
+#define is_space_or_openspace(A) (isopenspace(A) || isspaceturf(A))
+
 #define isfloorturf(A) (istype(A, /turf/open/floor))
 
 #define isanyfloor(A) (isfloorturf(A) || isindestructiblefloor(A))
@@ -78,6 +80,8 @@ GLOBAL_LIST_INIT(turfs_without_ground, typecacheof(list(
 #define isplatingturf(A) (istype(A, /turf/open/floor/plating))
 
 #define istransparentturf(A) (TURF_IS_MIMICKING(A))
+
+#define iswaterturf(A) (istype(A, /turf/open/water))
 
 #define isopenspace(A) (istype(A, /turf/open/openspace))
 
@@ -172,7 +176,7 @@ GLOBAL_LIST_INIT(turfs_without_ground, typecacheof(list(
 
 #define ismouse(A) (istype(A, /mob/living/basic/mouse))
 
-#define isslime(A) (istype(A, /mob/living/simple_animal/slime))
+#define isslime(A) (istype(A, /mob/living/basic/slime))
 
 #define isdrone(A) (istype(A, /mob/living/simple_animal/drone))
 

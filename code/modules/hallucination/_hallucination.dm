@@ -7,10 +7,10 @@
  * See also: [the hallucination status effect][/datum/status_effect/hallucination].
  */
 /datum/hallucination
+	abstract_type = /datum/hallucination
+
 	/// What is this hallucination's weight in the random hallucination pool?
 	var/random_hallucination_weight = 0
-	/// Who's our next highest abstract parent type?
-	var/abstract_hallucination_parent = /datum/hallucination
 	/// Extra info about the hallucination displayed in the log.
 	var/feedback_details = ""
 	/// The mob we're targeting with the hallucination.
@@ -48,18 +48,23 @@
 /// Returns a random turf in a ring around the hallucinator mob.
 /// Useful for sound hallucinations.
 /datum/hallucination/proc/random_far_turf()
-	var/first_offset = pick(-8, -7, -6, -5, 5, 6, 7, 8)
-	var/second_offset = rand(-8, 8)
-	var/x_offset
-	var/y_offset
-	if(prob(50))
-		x_offset = first_offset
-		y_offset = second_offset
-	else
-		x_offset = second_offset
-		y_offset = first_offset
+	var/list/valid_turfs = list()
 
-	return locate(hallucinator.x + x_offset, hallucinator.y + y_offset, hallucinator.z)
+	var/list/used_view = getviewsize(hallucinator.client?.view || world.view)
+	used_view[1] = floor(used_view[1] / 2)
+	used_view[2] = floor(used_view[2] / 2)
+	var/turf/center_turf = get_turf(hallucinator)
+	var/list/valid_range = RECT_TURFS(used_view[1] + 2, used_view[2] + 2, center_turf) - RECT_TURFS(used_view[1], used_view[2], center_turf)
+
+	for(var/turf/out_of_view in valid_range)
+		if(!isspaceturf(out_of_view)) // Sound based hallucinations won't do anything in space
+			valid_turfs += out_of_view
+
+	if(!length(valid_turfs))
+		// But better than nothing
+		valid_turfs = valid_range
+
+	return pick(valid_turfs)
 
 /// Gets a random non-security member of the crew that is at least 8 tiles away.
 /datum/hallucination/proc/random_non_sec_crewmember()

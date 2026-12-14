@@ -13,9 +13,7 @@
 /area/ruin/powered)
 "f" = (
 /obj/structure/table,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/carpet/orange,
 /area/ruin/powered)
 "h" = (
@@ -38,16 +36,12 @@
 /area/ruin/powered)
 "n" = (
 /obj/structure/table,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/carpet/purple,
 /area/ruin/powered)
 "p" = (
 /obj/structure/table,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/carpet/blue,
 /area/ruin/powered)
 "s" = (
@@ -82,9 +76,7 @@
 /area/ruin/powered)
 "A" = (
 /obj/structure/table,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/carpet/cyan,
 /area/ruin/powered)
 "B" = (

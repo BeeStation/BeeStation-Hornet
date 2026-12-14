@@ -12,6 +12,7 @@
 	pixel_shift = 26
 
 /obj/machinery/firealarm
+	interaction_flags_click = ALLOW_SILICON_REACH
 	name = "fire alarm"
 	desc = "<i>\"Pull this in case of emergency\"</i>. Thus, keep pulling it forever."
 	icon = 'icons/obj/monitors.dmi'
@@ -219,7 +220,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/firealarm)
 	if(user)
 		balloon_alert(user, "speaker disabled")
 		user.log_message("emagged [src].", LOG_ATTACK)
-	playsound(src, "sparks", 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
+	playsound(src, /datum/sound_effect/sparks, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)
 	set_status()
 	return TRUE
 
@@ -298,14 +299,17 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/firealarm)
 			locked = FALSE
 			balloon_alert(user, "Unlocked")
 		playsound(src, 'sound/machines/beep.ogg', 50, 1)
+		user?.animate_interact(src)
 	else
 		balloon_alert(user, "Access Denied!")
-		playsound(src, 'sound/machines/terminal_error.ogg', 50, 1)
+		playsound(src, 'sound/machines/terminal/terminal_error.ogg', 50, 1)
 	update_appearance()
 
-/obj/machinery/firealarm/AltClick(mob/user)
-	if(can_interact(user))
-		try_lock(user)
+/obj/machinery/firealarm/click_alt(mob/user)
+	if(!can_interact(user))
+		return NONE
+	try_lock(user)
+	return CLICK_ACTION_SUCCESS
 
 SCREENTIP_ATTACK_HAND(/obj/machinery/firealarm, "Push")
 
@@ -313,12 +317,13 @@ SCREENTIP_ATTACK_HAND(/obj/machinery/firealarm, "Push")
 	if(buildstage != 2)
 		return ..()
 	add_fingerprint(user)
-	play_click_sound("button")
+	play_click_sound(/datum/sound_effect/button)
+	user.animate_interact(src)
 	var/area/A = get_area(src)
 	if(A.fire)
 		if(locked)
 			balloon_alert(user, "Cover is locked!")
-			playsound(loc, 'sound/effects/glassknock.ogg', 10, FALSE, frequency = 32000)
+			playsound(loc, 'sound/effects/glass/glassknock.ogg', 10, FALSE, frequency = 32000)
 			return
 		reset(user)
 	else

@@ -1,7 +1,5 @@
 GLOBAL_DATUM_INIT(news_network, /datum/feed_network, new)
-GLOBAL_LIST_EMPTY(allCasters)
 
-GLOBAL_LIST_EMPTY(allbountyboards)
 GLOBAL_LIST_EMPTY(request_list)
 
 /datum/feed_comment
@@ -228,7 +226,7 @@ GLOBAL_LIST_EMPTY(request_list)
 		var/photo_ID = "tmp_newscaster_[newMsg.parent_ID]_[newMsg.message_ID].png"
 		for(var/client/C as anything in GLOB.clients)
 			C << browse_rsc(newMsg.img, photo_ID)
-	for(var/obj/machinery/newscaster/NEWSCASTER in GLOB.allCasters)
+	for(var/obj/machinery/newscaster/NEWSCASTER as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/newscaster))
 		NEWSCASTER.news_alert(channel_name, update_alert)
 	last_action ++
 	newMsg.creation_time = last_action
@@ -246,7 +244,7 @@ GLOBAL_LIST_EMPTY(request_list)
 		wanted_issue.img = picture.picture_image
 		wanted_issue.photo_file = save_photo(picture.picture_image)
 	if(newMessage)
-		for(var/obj/machinery/newscaster/N in GLOB.allCasters)
+		for(var/obj/machinery/newscaster/N as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/newscaster))
 			N.news_alert()
 			N.update_icon()
 
@@ -256,7 +254,7 @@ GLOBAL_LIST_EMPTY(request_list)
 	wanted_issue.body = null
 	wanted_issue.scanned_user = null
 	wanted_issue.img = null
-	for(var/obj/machinery/newscaster/updated_newscaster in GLOB.allCasters)
+	for(var/obj/machinery/newscaster/updated_newscaster as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/newscaster))
 		updated_newscaster.update_icon()
 
 /datum/feed_network/proc/save_photo(icon/photo)

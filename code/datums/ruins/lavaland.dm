@@ -65,12 +65,14 @@
 	id = "lava-base"
 	description = "A secret base researching illegal bioweapons, it is closely guarded by an elite team of syndicate agents."
 	suffix = "lavaland_surface_syndicate_base1.dmm"
+	never_spawn_with = list(/datum/map_template/ruin/lavaland/syndicate/shuttle)
 
 /datum/map_template/ruin/lavaland/syndicate/shuttle
 	name = "Lava-Ruin Syndicate Lava Shuttle"
 	id = "syndicate-shuttle"
 	description = "A covert Syndicate recon shuttle scouting the planet, it is closely guarded by an elite team of syndicate agents."
 	suffix = "lavaland_surface_syndicate_base2.dmm"
+	never_spawn_with = list(/datum/map_template/ruin/lavaland/syndicate/base)
 
 /datum/map_template/ruin/lavaland/free_golem
 	name = "Lava-Ruin Free Golem Ship"

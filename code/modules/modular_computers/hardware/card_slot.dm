@@ -25,7 +25,7 @@
 /obj/item/computer_hardware/card_slot/GetAccess()
 	var/list/total_access = list()
 	if(stored_card)
-		total_access = stored_card.GetAccess()
+		total_access |= stored_card.GetAccess()
 	var/obj/item/computer_hardware/card_slot/card_slot2 = holder?.all_components[MC_CARD2] //Best of both worlds
 	if(card_slot2?.stored_card)
 		total_access |= card_slot2.stored_card.GetAccess()
@@ -74,12 +74,12 @@
 		fake_card = null
 	stored_card = attacking_item
 	to_chat(user, span_notice("You insert \the [attacking_item] into \the [expansion_hw ? "secondary":"primary"] [src]."))
-	playsound(src, 'sound/machines/terminal_insert_disc.ogg', 50, FALSE)
+	playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, FALSE)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		H.sec_hud_set_ID()
 	current_identification = stored_card.registered_name
-	current_job = stored_card.assignment
+	current_job = stored_card.get_assignment()
 	holder?.on_id_insert()
 	holder?.update_appearance()
 	return TRUE
@@ -109,7 +109,7 @@
 		if(human_wearer.wear_id == holder)
 			human_wearer.sec_hud_set_ID()
 	to_chat(user, span_notice("You remove the card from \the [src]."))
-	playsound(src, 'sound/machines/terminal_insert_disc.ogg', 50, FALSE)
+	playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, FALSE)
 	. = stored_card
 	stored_card = null
 	current_identification = null
@@ -150,10 +150,10 @@
 
 /obj/item/computer_hardware/card_slot/update_overclocking(mob/living/user, obj/item/tool)
 	if(hacked)
-		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Electronic Sensor // <font color='#e60000'>Disabled</font>")
+		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Electronic Sensor // <font color='#e60000'>Disabled</font>", show_in_chat = FALSE)
 		to_chat(user, "<span class='cfc_magenta'>Update:</span> // Electronic Sensor // <span class='cfc_red'>Disabled</span>")
 	else
-		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Electronic Sensor // <font color='#e60000'>Enabled</font>")
+		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Electronic Sensor // <font color='#e60000'>Enabled</font>", show_in_chat = FALSE)
 		to_chat(user, "<span class='cfc_magenta'>Update:</span> // Electronic Sensor // <span class='cfc_red'>Enabled</span>")
 
 /obj/item/computer_hardware/card_slot/secondary
@@ -164,18 +164,17 @@
 
 /obj/item/computer_hardware/card_slot/secondary/update_overclocking(mob/living/user, obj/item/tool)
 	if(hacked)
-		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Access Storing Malfunction // <font color='#cc00ff'>Detected</font>")
+		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Access Storing Malfunction // <font color='#cc00ff'>Detected</font>", show_in_chat = FALSE)
 		to_chat(user, "<span class='cfc_magenta'>Update:</span> // Access Storing Malfunction // <span class='cfc_violet'>Detected</span>")
 	else
-		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Access Storing Component // <font color='#00d41c'>Functional</font>")
+		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Access Storing Component // <font color='#00d41c'>Functional</font>", show_in_chat = FALSE)
 		to_chat(user, "<span class='cfc_magenta'>Update:</span> // Access Storing Component // <span class='cfc_violet'>Functional</span>")
 	if(fake_card) // IF theres a fake card inside then it stands to reason the module is being de-hacked, thus, we remove the fake card
-		qdel(fake_card)
-		fake_card = null
-		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Phantom Card protocol engaged")
+		QDEL_NULL(fake_card)
+		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Phantom Card protocol engaged", show_in_chat = FALSE)
 		to_chat(user, "<span class='cfc_magenta'>Update:</span> // Phantom Card protocol engaged")
 	else
-		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Phantom Card protocol disengaged")
+		balloon_alert(user, "<font color='#e06eb1'>Update:</font> // Phantom Card protocol disengaged", show_in_chat = FALSE)
 		to_chat(user, "<span class='cfc_magenta'>Update:</span> // Phantom Card protocol disengaged")
 
 

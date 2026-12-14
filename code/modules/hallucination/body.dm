@@ -1,6 +1,6 @@
 /// Makes a random body appear and disappear quickly.
 /datum/hallucination/body
-	abstract_hallucination_parent = /datum/hallucination/body
+	abstract_type = /datum/hallucination/body
 	/// The file to make the body image from.
 	var/body_image_file
 	/// The icon state to make the body image form.

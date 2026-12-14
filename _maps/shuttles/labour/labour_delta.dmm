@@ -62,9 +62,7 @@
 /turf/open/floor/plating,
 /area/shuttle/labor)
 "k" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/machinery/button/flasher{
 	id = "gulagshuttleflasher";
 	name = "Flash Control";
@@ -87,9 +85,7 @@
 	input_dir = 2;
 	output_dir = 1
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/mineral/plastitanium/red,
 /area/shuttle/labor)
 "n" = (

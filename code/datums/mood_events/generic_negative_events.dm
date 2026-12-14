@@ -62,6 +62,16 @@
 	mood_change = -10
 	timeout = 8 MINUTES
 
+/datum/mood_event/splattered_with_blood
+	description = span_warning("Eugh, I just got coated in blood!")
+	mood_change = -4
+	timeout = 4 MINUTES
+
+/datum/mood_event/splattered_with_blood/add_effects()
+	if(HAS_TRAIT(owner, TRAIT_CULT_HALO))
+		mood_change = 2
+		description = span_nicegreen("Blood, blood! The Geometer will be pleased.")
+
 /datum/mood_event/tased
 	description = span_warning("There's no \"z\" in \"taser\". It's in the zap.")
 	mood_change = -3
@@ -113,6 +123,11 @@
 	description = span_warning("The rattling of those bones...It still haunts me.")
 	mood_change = -4
 	timeout = 4 MINUTES
+
+/datum/mood_event/watersprayed // Let's be real, moods dont do shit right now, but hey i needed to bring them alongside my cat emotes
+	description = "I hate being sprayed with water!"
+	mood_change = -1
+	timeout = 30 SECONDS
 
 /datum/mood_event/notcreeping
 	description = span_warning("The voices are not happy, and they painfully contort my thoughts into getting back on task.")
@@ -217,3 +232,27 @@
 	description = span_warning("That loud gong noise really hurt my ears!")
 	mood_change = -3
 	timeout = 2 MINUTES
+
+/datum/mood_event/tail_lost
+	description = "My tail!! Why?!"
+	mood_change = -8
+	timeout = 10 MINUTES
+
+/datum/mood_event/tail_balance_lost
+	description = "I feel off-balance without my tail."
+	mood_change = -2
+
+/datum/mood_event/tail_regained_wrong
+	description = "Is this some kind of sick joke?! This is NOT the right tail."
+	mood_change = -12 // -8 for tail still missing + -4 bonus for being frakenstein's monster
+	timeout = 5 MINUTES
+
+/datum/mood_event/tail_regained_species
+	description = "This tail is not mine, but at least it balances me out..."
+	mood_change = -5
+	timeout = 5 MINUTES
+
+/datum/mood_event/tail_regained_right
+	description = "My tail is back, but that was traumatic..."
+	mood_change = -2
+	timeout = 5 MINUTES
