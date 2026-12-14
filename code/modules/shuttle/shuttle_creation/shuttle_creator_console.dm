@@ -10,22 +10,22 @@
 	smoothing_flags = NONE
 	smoothing_groups = null
 	canSmoothWith = null
+
 	var/obj/item/shuttle_creator/owner_rsd
-	var/datum/action/innate/shuttle_creator/designate_area/area_action
-	var/datum/action/innate/shuttle_creator/designate_turf/turf_action
-	var/datum/action/innate/shuttle_creator/clear_turf/clear_turf_action
-	var/datum/action/innate/shuttle_creator/reset/reset_action
 	var/datum/action/innate/shuttle_creator/airlock/airlock_action
 	var/datum/action/innate/shuttle_creator/modify/modify_action
 
 /obj/machinery/computer/camera_advanced/shuttle_creator/Initialize(mapload)
 	. = ..()
-	area_action = new(src)
-	turf_action = new(src)
-	clear_turf_action = new(src)
-	reset_action = new(src)
+	actions += new /datum/action/innate/shuttle_creator/designate_area(src)
+	actions += new /datum/action/innate/shuttle_creator/designate_turf(src)
+	actions += new /datum/action/innate/shuttle_creator/clear_turf(src)
+	actions += new /datum/action/innate/shuttle_creator/reset(src)
+
 	airlock_action = new(src)
 	modify_action = new(src)
+	actions += airlock_action
+	actions += modify_action
 
 /obj/machinery/computer/camera_advanced/shuttle_creator/check_eye(mob/user)
 	if(user.incapacitated)
@@ -45,25 +45,17 @@
 	return TRUE
 
 /obj/machinery/computer/camera_advanced/shuttle_creator/GrantActions(mob/living/user)
-	..(user)
 	eyeobj.invisibility = SEE_INVISIBLE_LIVING
-	if(area_action)
-		area_action.Grant(user)
-		actions += area_action
-	if(turf_action)
-		turf_action.Grant(user)
-		actions += turf_action
-	if(clear_turf_action)
-		clear_turf_action.Grant(user)
-		actions += clear_turf_action
-	if(reset_action)
-		reset_action.Grant(user)
-		actions += reset_action
-	if(!owner_rsd.linkedShuttleId && airlock_action)
-		airlock_action.Grant(user)
+
+	// this sucks. i'm sorry.
+	if(owner_rsd.linkedShuttleId)
+		actions -= airlock_action
+	else
+		actions -= modify_action
+	. = ..()
+	if(owner_rsd.linkedShuttleId)
 		actions += airlock_action
-	if(owner_rsd.linkedShuttleId && modify_action)
-		modify_action.Grant(user)
+	else
 		actions += modify_action
 
 /obj/machinery/computer/camera_advanced/shuttle_creator/remove_eye_control(mob/living/user)
