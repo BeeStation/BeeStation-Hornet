@@ -1,3 +1,5 @@
+import '../../styles/interfaces/OperatingComputer.scss';
+
 import { Section, Stack, Tabs } from 'tgui-core/components';
 
 import { useBackend, useSharedState } from '../../backend';
