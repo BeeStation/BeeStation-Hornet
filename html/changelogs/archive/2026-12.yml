@@ -138,6 +138,14 @@
   - bugfix: fixed mech movement, lights and equipment consuming and producing 1/10th
       of the intended amount of cell charge.
 2026-12-12:
+  VmpOS2NHSkhkejA9:
+  - map: The engineering protolathe and circuit imprinter now has a dedicated room
+      on every map except kilo and echo, not just meta, fland and delta. The boxstation
+      engineering lobby has been reworked to make room for this.
+  - balance: The engineering protolathe and circuit imprinter rooms now require tech
+      storage access to access. This notably forbids security officers assigned to
+      the department from accessing them freely.
+  - balance: Atmospheric technicians now have tech storage access by default.
   ? rkz, Profakos, strandsofivy, Jacquerel, tralezab, timothymtorres, MTandi, Wallemations,
     StrangeWeirdKitten, BobDABuilder9001, 00-Steven, Gboster-0, lelandkemble, ArcaneMusic,
     mrmanlikesbt
@@ -153,3 +161,34 @@
     - bugfix: live slimes stuffed into the slime processor crawl back out instead
         of being ground up
     - qol: Monkey cube boxes can now be used on xenobio consoles
+2026-12-15:
+  Fronsis:
+  - tweak: The GPS (Global Positioning System) had their size changed to TINY it can
+      now fit inside boxes!
+  Programs-The-Station:
+  - tweak: Reworked Bureaucratic Overflow event.
+  Tsar-Salat:
+  - rscdel: removes pituitary disruption symptom. no more exponentially growing mobs
+  mrmanlikesbt, Aylong:
+  - refactor: All TGUI styles have been migrated to use CSS variables. If any TGUI
+      panels look wrong, please make a bug report on GitHub.
+  - code_imp: Fixed the TGUI build throwing warnings on master.
+  - bugfix: TGUI panels should flash white less.
+  - bugfix: Fixed the tabs in the game preferences menu not working.
+  mrmanlikesbt, Rhials, tralezab, lessthnthree, Ikalpo, YesterdaysPromise, SmArtKar:
+  - rscadd: Added a new admin only event to spawn a dark matt-eor.
+  - rscadd: Added the stray meteor event. As the name implies, a single meteor will
+      hit the station as apposed to the 20 in a full wave.
+  - rscadd: 'Added five new meteor types: cluster, bananium, bluespace, carp, and
+      EMP.'
+  - rscadd: Added the Space Changeling dynamic ruleset.
+  - balance: The uranium meteor now creates radioactive goop where it hits instead
+      of just causing a one time radiation pulse.
+  - sound: Organized a few voice related sound files.
+  - image: The Halloween meteor now has its own sprite instead of just being an up-scaled
+      pumpkin.
+  - bugfix: Fixed the meteor wave events displaying an incorrect meteor arrival time
+      to the crew.
+  - bugfix: Fixed issues with falling meteors (these are admin only).
+  - bugfix: Fixed a runtime when dynamic spawned spiders.
+  - bugfix: Fixed a mod link harddel.

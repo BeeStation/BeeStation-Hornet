@@ -231,7 +231,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 				H.set_eye_blur_if_lower(2 SECONDS)
 
 			if(prob(5))
-				H.playsound_local(src,'sound/voice/cluwnelaugh2_reversed.ogg', 1)
+				H.playsound_local(src,'sound/mobs/non-humanoids/cluwne/cluwnelaugh2_reversed.ogg', 1)
 
 			if(prob(5))
 				H.playsound_local(src,'sound/misc/bikehorn_creepy.ogg', 5)
@@ -250,10 +250,10 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 				to_chat(H, span_warning("The floor shifts underneath you!"))
 
 			if(prob(5))
-				H.playsound_local(src,'sound/voice/cluwnelaugh2.ogg', 2)
+				H.playsound_local(src,'sound/mobs/non-humanoids/cluwne/cluwnelaugh2.ogg', 2)
 
 			if(prob(5))
-				H.playsound_local(src,'sound/voice/cluwnelaugh2_reversed.ogg', 2)
+				H.playsound_local(src,'sound/mobs/non-humanoids/cluwne/cluwnelaugh2_reversed.ogg', 2)
 
 			if(prob(5))
 				H.playsound_local(src,'sound/misc/bikehorn_creepy.ogg', 10)
@@ -282,10 +282,10 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 				playsound(src,pick('sound/spookoween/scary_horn.ogg', 'sound/spookoween/scary_horn2.ogg', 'sound/spookoween/scary_horn3.ogg'), 30, 1)
 
 			if(prob(3))
-				playsound(src,'sound/voice/cluwnelaugh1.ogg', 30, 1)
+				playsound(src,'sound/mobs/non-humanoids/cluwne/cluwnelaugh1.ogg', 30, 1)
 
 			if(prob(3))
-				playsound(src,'sound/voice/cluwnelaugh2_reversed.ogg', 30, 1)
+				playsound(src,'sound/mobs/non-humanoids/cluwne/cluwnelaugh2_reversed.ogg', 30, 1)
 
 			if(prob(5))
 				playsound(src,'sound/misc/bikehorn_creepy.ogg', 30, 1)
@@ -363,7 +363,7 @@ GLOBAL_VAR_INIT(floor_cluwnes, 0)
 				H.emote("scream")
 			else if(prob(25))
 				H.say(pick("HELP ME!!","IT'S GOT ME!!","DON'T LET IT TAKE ME!!",";SOMETHING'S KILLING ME!!","HOLY FUCK!!"))
-				playsound(src, pick('sound/voice/cluwnelaugh1.ogg', 'sound/voice/cluwnelaugh2.ogg', 'sound/voice/cluwnelaugh3.ogg'), 50, 1)
+				playsound(src, pick('sound/mobs/non-humanoids/cluwne/cluwnelaugh1.ogg', 'sound/mobs/non-humanoids/cluwne/cluwnelaugh2.ogg', 'sound/mobs/non-humanoids/cluwne/cluwnelaugh3.ogg'), 50, 1)
 
 	if(get_dist(src,H) <= 1)
 		visible_message(span_danger("[src] begins dragging [H] under the floor!"))

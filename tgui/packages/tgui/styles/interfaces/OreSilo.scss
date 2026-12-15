@@ -3,6 +3,6 @@
 }
 
 .OreSilo__Log {
-  padding: 0.5em;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-m);
+  border-bottom: var(--border-thickness-tiny) solid hsla(0, 0%, 100%, 0.08);
 }
