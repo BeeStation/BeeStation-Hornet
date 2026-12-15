@@ -1,0 +1,19 @@
+author: mrmanlikesbt, Rhials, tralezab, lessthnthree, Ikalpo, YesterdaysPromise, SmArtKar
+delete-after: true
+changes:
+  - rscadd: Added a new admin only event to spawn a dark matt-eor.
+  - rscadd: Added the stray meteor event. As the name implies, a single meteor will
+      hit the station as apposed to the 20 in a full wave.
+  - rscadd: 'Added five new meteor types: cluster, bananium, bluespace, carp, and
+      EMP.'
+  - rscadd: Added the Space Changeling dynamic ruleset.
+  - balance: The uranium meteor now creates radioactive goop where it hits instead
+      of just causing a one time radiation pulse.
+  - sound: Organized a few voice related sound files.
+  - image: The Halloween meteor now has its own sprite instead of just being an up-scaled
+      pumpkin.
+  - bugfix: Fixed the meteor wave events displaying an incorrect meteor arrival time
+      to the crew.
+  - bugfix: Fixed issues with falling meteors (these are admin only).
+  - bugfix: Fixed a runtime when dynamic spawned spiders.
+  - bugfix: Fixed a mod link harddel.
