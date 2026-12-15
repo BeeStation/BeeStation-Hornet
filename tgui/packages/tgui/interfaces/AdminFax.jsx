@@ -89,6 +89,7 @@ export const FaxMainPanel = (props) => {
       >
         <Box fontSize="14px">
           <Input
+            updateOnPropsChange
             mb="5px"
             placeholder="Paper name..."
             value={paperName}
@@ -116,6 +117,7 @@ export const FaxMainPanel = (props) => {
         <Box fontSize="14px" mt="5px">
           <Tooltip content="This is shown in the fax log.">
             <Input
+              updateOnPropsChange
               mb="5px"
               placeholder="From who..."
               value={fromWho}

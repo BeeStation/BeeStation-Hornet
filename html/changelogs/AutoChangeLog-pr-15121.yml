@@ -1,0 +1,5 @@
+author: Fronsis
+delete-after: true
+changes:
+  - tweak: The GPS (Global Positioning System) had their size changed to TINY it can
+      now fit inside boxes!

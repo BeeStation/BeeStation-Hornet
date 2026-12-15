@@ -2,6 +2,11 @@
 @use './colors.scss';
 
 .textarea {
+  // Variables used by the tgui-core TextArea styles
+  --input-color: white;
+  --input-color-placeholder: hsla(0, 0%, 100%, 0.45);
+  --space-m: 0.5em;
+
   background-color: hsl(0, 0%, 5.9%);
   border: 1px solid hsl(0, 0%, 14.5%);
   border-radius: 2px;

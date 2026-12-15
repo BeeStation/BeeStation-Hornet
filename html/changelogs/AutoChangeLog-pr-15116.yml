@@ -1,0 +1,8 @@
+author: mrmanlikesbt, Aylong
+delete-after: true
+changes:
+  - refactor: All TGUI styles have been migrated to use CSS variables. If any TGUI
+      panels look wrong, please make a bug report on GitHub.
+  - code_imp: Fixed the TGUI build throwing warnings on master.
+  - bugfix: TGUI panels should flash white less.
+  - bugfix: Fixed the tabs in the game preferences menu not working.
