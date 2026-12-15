@@ -34300,6 +34300,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
+/obj/machinery/cell_charger,
 /turf/open/floor/iron/dark,
 /area/station/cargo/miningdock)
 "kdy" = (
@@ -38586,6 +38587,7 @@
 	},
 /obj/effect/turf_decal/tile/red/opposingcorners,
 /obj/machinery/firealarm/directional/east,
+/obj/machinery/cell_charger,
 /turf/open/floor/iron,
 /area/station/medical/break_room)
 "lmm" = (

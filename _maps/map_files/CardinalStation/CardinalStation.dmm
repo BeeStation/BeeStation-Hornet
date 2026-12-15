@@ -16041,6 +16041,7 @@
 	},
 /obj/machinery/light_switch/directional/south,
 /obj/machinery/camera/directional/south,
+/obj/machinery/cell_charger,
 /turf/open/floor/wood,
 /area/station/medical/break_room)
 "dQm" = (
@@ -64371,6 +64372,7 @@
 	pixel_y = 2
 	},
 /obj/item/radio/intercom/directional/east,
+/obj/machinery/cell_charger,
 /turf/open/floor/iron/dark,
 /area/station/hallway/secondary/service)
 "peC" = (

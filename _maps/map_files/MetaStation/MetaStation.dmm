@@ -34370,6 +34370,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/item/book/manual/wiki/sopsupply,
+/obj/machinery/cell_charger,
 /turf/open/floor/iron,
 /area/station/cargo/storage)
 "mjR" = (
@@ -43692,6 +43693,7 @@
 "pkV" = (
 /obj/structure/table/wood,
 /obj/machinery/light/floor,
+/obj/machinery/cell_charger,
 /turf/open/floor/glass/reinforced,
 /area/station/service/bar)
 "plf" = (
@@ -46774,6 +46776,7 @@
 	pixel_x = -6;
 	pixel_y = 5
 	},
+/obj/machinery/cell_charger,
 /turf/open/floor/iron,
 /area/station/medical/break_room)
 "qni" = (
@@ -48685,6 +48688,7 @@
 	dir = 5
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/cell_charger,
 /turf/open/floor/iron,
 /area/station/engineering/break_room)
 "qVY" = (

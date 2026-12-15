@@ -28508,6 +28508,9 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
 	},
+/obj/machinery/cell_charger{
+	pixel_y = 5
+	},
 /turf/open/floor/carpet/blue,
 /area/station/medical/break_room)
 "lSc" = (
@@ -51504,6 +51507,9 @@
 	pixel_y = 26
 	},
 /obj/structure/table,
+/obj/machinery/cell_charger{
+	pixel_y = 5
+	},
 /turf/open/floor/iron/tech,
 /area/station/cargo/miningdock)
 "vmg" = (

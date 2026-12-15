@@ -4168,6 +4168,11 @@
 /obj/effect/turf_decal/tile/dark_green/anticorner/contrasted,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
+"bAT" = (
+/obj/machinery/cell_charger,
+/obj/structure/table,
+/turf/open/floor/plating,
+/area/station/hallway/secondary/service)
 "bAX" = (
 /obj/structure/table,
 /turf/open/floor/iron/dark,
@@ -50755,6 +50760,7 @@
 	dir = 1
 	},
 /mob/living/basic/cockroach,
+/obj/structure/table,
 /turf/open/floor/iron/techmaint,
 /area/station/hallway/secondary/service)
 "teS" = (
@@ -59243,6 +59249,7 @@
 	pixel_x = 1;
 	pixel_y = -35
 	},
+/obj/machinery/cell_charger,
 /turf/open/floor/iron,
 /area/station/medical/break_room)
 "wuA" = (
@@ -100971,7 +100978,7 @@ wwj
 wwj
 fDc
 bSw
-aXq
+bAT
 qLP
 oyB
 oyB

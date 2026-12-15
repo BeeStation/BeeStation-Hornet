@@ -17017,6 +17017,7 @@
 	id = "Engidesk";
 	name = "engineering Security Door"
 	},
+/obj/machinery/cell_charger,
 /turf/open/floor/iron/smooth_large,
 /area/station/engineering/main)
 "kwH" = (
