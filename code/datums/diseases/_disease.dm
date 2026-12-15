@@ -71,7 +71,7 @@
 ///Proc to process the disease and decide on whether to advance, cure or make the sympthoms appear. Returns a boolean on whether to continue acting on the symptoms or not.
 /datum/disease/proc/stage_act(delta_time, times_fired)
 	var/mob/living/L = affected_mob
-	if((HAS_TRAIT(L, TRAIT_STASIS)) || islizard(L))
+	if(HAS_TRAIT(L, TRAIT_STASIS))
 		return
 
 	if(required_organ)
@@ -85,6 +85,9 @@
 		if(disease_flags & CURABLE && DT_PROB(cure_chance, delta_time))
 			cure()
 			return FALSE
+
+	if(islizard(L))
+		return
 
 	else if(DT_PROB(stage_prob, delta_time))
 		update_stage(min(stage + 1, max_stages))
