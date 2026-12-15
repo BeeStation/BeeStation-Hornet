@@ -83,9 +83,9 @@ export const Panel = (props) => {
       </DraggableControl>
       <Stack mt={1} vertical height={number - 1 + '%'}>
         <Stack.Item>
-          <Section>
-            <Stack my={-1.25} align="center">
-              <Stack.Item grow overflowX="auto">
+          <Section fitted>
+            <Stack align="center" mr={0.5}>
+              <Stack.Item grow overflowX="auto" pt={0.5}>
                 <ChatTabs />
               </Stack.Item>
               <Stack.Item>

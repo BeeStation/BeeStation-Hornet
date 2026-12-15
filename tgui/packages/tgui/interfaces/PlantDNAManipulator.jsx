@@ -1,3 +1,5 @@
+import { Tooltip } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
 import {
   Box,
@@ -8,7 +10,6 @@ import {
   Section,
   Stack,
   Table,
-  Tooltip,
 } from '../components';
 import { Window } from '../layouts';
 

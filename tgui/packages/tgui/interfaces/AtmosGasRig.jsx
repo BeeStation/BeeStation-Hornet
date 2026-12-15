@@ -1,3 +1,5 @@
+import { Tooltip } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
 import {
   BlockQuote,
@@ -9,7 +11,6 @@ import {
   NumberInput,
   ProgressBar,
   Section,
-  Tooltip,
 } from '../components';
 import { Window } from '../layouts';
 

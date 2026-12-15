@@ -1,7 +1,7 @@
 import { BooleanLike, classes } from 'common/react';
 
 import { useBackend } from '../backend';
-import { Button, Flex, Table } from '../components';
+import { Button, Stack, Table } from '../components';
 import { Window } from '../layouts';
 
 type AlternateAction = {
@@ -225,9 +225,9 @@ const StripMenuRow = (props: StripMenuRowProps) => {
     >
       <Table.Cell pl={1.5}>{props.slotName}:</Table.Cell>
       <Table.Cell pr={1.5} position="relative">
-        <Flex direction="column">
+        <Stack vertical align="flex-start">
           {!props.unavailable && (
-            <Flex.Item>
+            <Stack.Item maxWidth="100%">
               <Button
                 compact
                 content={name}
@@ -241,20 +241,20 @@ const StripMenuRow = (props: StripMenuRowProps) => {
                 iconSpin
                 onClick={() => act('use', { key: props.slotID })}
               />
-            </Flex.Item>
+            </Stack.Item>
           )}
           {props.alternates?.map((alternate) => (
-            <Flex.Item key={alternate.text}>
+            <Stack.Item maxWidth="100%" key={alternate.text}>
               <Button
                 compact
                 content={alternate.text}
                 disabled={inaccessible}
                 onClick={() => act('alt', { key: props.slotID })}
               />
-            </Flex.Item>
+            </Stack.Item>
           ))}
           {props.extra_actions?.map((alternate) => (
-            <Flex.Item key={alternate.action_name}>
+            <Stack.Item maxWidth="100%" key={alternate.action_name}>
               <Button
                 compact
                 content={alternate.action_name}
@@ -268,9 +268,9 @@ const StripMenuRow = (props: StripMenuRowProps) => {
                   })
                 }
               />
-            </Flex.Item>
+            </Stack.Item>
           ))}
-        </Flex>
+        </Stack>
       </Table.Cell>
     </Table.Row>
   );
