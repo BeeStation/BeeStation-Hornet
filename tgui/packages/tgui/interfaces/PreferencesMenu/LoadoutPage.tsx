@@ -1,4 +1,5 @@
 import { createSearch } from 'common/string';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../../backend';
 import {
@@ -11,7 +12,6 @@ import {
   Stack,
   Table,
   Tabs,
-  Tooltip,
 } from '../../components';
 import { CharacterPreview } from '../common/CharacterPreview';
 import { LoadoutGear, PreferencesMenuData } from './data';

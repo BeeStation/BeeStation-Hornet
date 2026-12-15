@@ -1,7 +1,8 @@
-@use './ntos-colors.scss' with (
-  $ntos-color: hsl(50.9, 86.5%, 46.5%)
-);
+@use './ntos-colors.scss';
 
-.theme-ntos-yellow {
-  @include ntos-colors.theme-ntos;
+.theme-ntos-yellow:root {
+  @include ntos-colors.theme-ntos(
+    $color: hsl(50.9, 86.5%, 46.5%),
+    $dark-button-text: true
+  );
 }

@@ -1,3 +1,5 @@
+import { Tooltip } from 'tgui-core/components';
+
 import { useBackend, useLocalState } from '../../backend';
 import {
   BlockQuote,
@@ -15,7 +17,6 @@ import {
   Section,
   Slider,
   Tabs,
-  Tooltip,
 } from '../../components';
 import { DraggableControl } from '../../components/DraggableControl';
 import { Window } from '../../layouts';

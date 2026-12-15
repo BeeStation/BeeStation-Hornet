@@ -1,7 +1,4 @@
-@use 'sass:color';
 @use '../base.scss';
-@use '../colors.scss';
-@use '../functions.scss' as *;
 
 .uplink_page {
   height: calc(100% - 45px);
@@ -64,7 +61,7 @@
   }
 
   .IntroLink {
-    color: colors.$teal;
+    color: var(--color-teal);
     text-decoration: underline;
     cursor: pointer;
   }
@@ -223,17 +220,17 @@
   flex-direction: row;
   vertical-align: middle;
   padding: 5px;
-  border-top: 2px solid colors.$primary;
-  border-bottom: 2px solid colors.$primary;
+  border-top: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
   border-radius: 4px;
 }
 
 .border_section {
-  border: 2px solid colors.$primary;
+  border: 2px solid var(--color-primary);
   background: linear-gradient(
     180deg,
-    color.adjust($color: colors.$primary, $alpha: -0.85),
-    color.adjust($color: colors.$primary, $alpha: -0.75)
+    hsl(from var(--color-primary) h s l / 0.15),
+    hsl(from var(--color-primary) h s l / 0.25)
   );
   border-radius: 4px;
   padding: 8px;
@@ -331,99 +328,56 @@
   }
 }
 
+// Text colors were previously picked from the background luminance;
+// they are now chosen explicitly for each (fixed) background color.
 .reputation {
-  $luminance: luminance(#bb9b68);
-  $text-color: if($luminance > 0.35, rgba(0, 0, 0, 1), rgba(255, 255, 255, 1));
-
   width: 160px;
   text-align: center;
   margin-left: auto;
   margin-right: 5px;
   border-radius: 5px;
   font-weight: bold;
-  color: $text-color;
+  color: var(--color-text-fixed-black);
   background-image: repeating-linear-gradient(
     -45deg,
     transparent,
     transparent base.em(10px),
-    rgba(0, 0, 0, 0.1) base.em(10px),
-    rgba(0, 0, 0, 0.1) base.em(20px)
+    hsla(0, 0%, 0%, 0.1) base.em(10px),
+    hsla(0, 0%, 0%, 0.1) base.em(20px)
   );
 
   &.excommunicate {
     background-color: #b92f27; // Dark red for Ex-Communication rank
-    $luminance: luminance(#b92f27);
-    $text-color: if(
-      $luminance > 0.35,
-      rgba(0, 0, 0, 1),
-      rgba(255, 255, 255, 1)
-    );
-    color: $text-color;
+    color: var(--color-text-fixed-white);
   }
 
   &.blood-servant {
     background-color: #543219; // Saddle brown for Blood Servant rank
-    $luminance: luminance(#543219);
-    $text-color: if(
-      $luminance > 0.35,
-      rgba(0, 0, 0, 1),
-      rgba(255, 255, 255, 1)
-    );
-    color: $text-color;
+    color: var(--color-text-fixed-white);
   }
 
   &.field-agent {
     background-color: #3960aa; // Cornflower blue for Field Agent rank
-    $luminance: luminance(#3960aa);
-    $text-color: if(
-      $luminance > 0.35,
-      rgba(0, 0, 0, 1),
-      rgba(255, 255, 255, 1)
-    );
-    color: $text-color;
+    color: var(--color-text-fixed-white);
   }
 
   &.specialist {
     background-color: #6724a6; // Hot pink for Specialist rank
-    $luminance: luminance(#6724a6);
-    $text-color: if(
-      $luminance > 0.35,
-      rgba(0, 0, 0, 1),
-      rgba(255, 255, 255, 1)
-    );
-    color: $text-color;
+    color: var(--color-text-fixed-white);
   }
 
   &.operative {
     background-color: #cb2e7d; // Blue violet for Operative rank
-    $luminance: luminance(#cb2e7d);
-    $text-color: if(
-      $luminance > 0.35,
-      rgba(0, 0, 0, 1),
-      rgba(255, 255, 255, 1)
-    );
-    color: $text-color;
+    color: var(--color-text-fixed-white);
   }
 
   &.director {
     background-color: #821111; // Firebrick for Director rank
-    $luminance: luminance(#821111);
-    $text-color: if(
-      $luminance > 0.35,
-      rgba(0, 0, 0, 1),
-      rgba(255, 255, 255, 1)
-    );
-    color: $text-color;
+    color: var(--color-text-fixed-white);
   }
 
   &.archon {
     background-color: #ffd059; // Gold for Archon rank
-    $luminance: luminance(#ffd059);
-    $text-color: if(
-      $luminance > 0.35,
-      rgba(0, 0, 0, 1),
-      rgba(255, 255, 255, 1)
-    );
-    color: $text-color;
+    color: var(--color-text-fixed-black);
   }
 }

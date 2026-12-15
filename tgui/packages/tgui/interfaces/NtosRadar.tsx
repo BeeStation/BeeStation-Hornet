@@ -1,17 +1,10 @@
 import { classes } from 'common/react';
 import { useEffect, useRef } from 'react';
+import { Tooltip } from 'tgui-core/components';
 
 import { resolveAsset } from '../assets';
 import { useBackend, useLocalState } from '../backend';
-import {
-  Box,
-  Button,
-  Flex,
-  Icon,
-  NoticeBox,
-  Section,
-  Tooltip,
-} from '../components';
+import { Box, Button, Flex, Icon, NoticeBox, Section } from '../components';
 import { NtosWindow } from '../layouts';
 
 type AtomRef = string;
