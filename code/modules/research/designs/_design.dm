@@ -34,8 +34,8 @@ other types of metals and chemistry for reagents).
 	var/atom/movable/build_path
 	/// What categories this design falls under. Used for sorting in production machines.
 	var/list/category = list()
-	//Reagents produced. Format: "id" = amount. Currently only supported by the biogenerator.
-	var/list/make_reagents
+	/// Reagent produced by this design. Currently only supported by the biogenerator.
+	var/make_reagent
 	/// List of reagents required to create one unit of the product. Currently only supported by the limb grower.
 	var/list/reagents_list
 	/// How many times faster than normal is this to build on the protolathe
