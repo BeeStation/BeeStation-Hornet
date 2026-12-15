@@ -68,7 +68,6 @@
 
 /*
 	Lily
-	See her everywhere in everything, dude
 */
 /datum/plant_feature/fruit/flower/lily
 	species_name = "sol lilium"
