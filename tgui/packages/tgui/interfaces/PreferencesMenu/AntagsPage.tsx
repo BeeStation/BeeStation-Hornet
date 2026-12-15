@@ -1,6 +1,7 @@
 import { round } from 'common/math';
 import { classes } from 'common/react';
 import { createSearch } from 'common/string';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../../backend';
 import {
@@ -12,7 +13,6 @@ import {
   Input,
   Section,
   Stack,
-  Tooltip,
 } from '../../components';
 import { PreferencesMenuData } from './data';
 import { AntagonistData } from './data';

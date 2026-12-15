@@ -80,10 +80,6 @@ In my current plan for it, 'solid' will be defined as anything with density == 1
 		SSmove_manager.home_onto(src, destination)
 		previous_distance = get_dist(src, destination)
 
-/obj/effect/immovablerod/Destroy()
-	SSaugury.unregister_doom(src)
-	. = ..()
-
 /obj/effect/immovablerod/Topic(href, href_list)
 	if(href_list["orbit"])
 		var/mob/dead/observer/ghost = usr

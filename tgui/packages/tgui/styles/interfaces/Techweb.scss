@@ -1,6 +1,3 @@
-@use 'sass:color';
-
-@use '../colors.scss';
 @use '../base.scss';
 
 .Techweb__NodeProgress {
@@ -25,9 +22,9 @@
 }
 
 .Techweb__HeaderContent {
-  background-color: black;
+  background-color: var(--color-black);
   padding: 6px;
-  border: 1px solid hsl(212.4, 36.6%, 39.6%);
+  border: 1px solid var(--color-primary);
 }
 
 .Techweb__HeaderContent > * > :not(:last-child) {
@@ -36,22 +33,22 @@
 
 .Techweb__HeaderSectionTabs {
   margin-top: 2px;
-  background-color: black;
-  border: 1px solid hsl(212.4, 36.6%, 39.6%);
+  background-color: var(--color-black);
+  border: 1px solid var(--color-primary);
   padding-left: 5px;
   padding-right: 5px;
   height: 30px;
 }
 
 .Techweb__HeaderTabTitle {
-  border-right: 1px solid hsl(212.4, 36.6%, 39.6%);
+  border-right: 1px solid var(--color-primary);
   padding-right: 0.5em;
   margin-right: 0.5em;
   font-weight: bold;
 }
 
 .Techweb__HeaderSectionTabs input {
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: hsla(0, 0%, 100%, 0.05);
 }
 
 .Techweb__PointSummary {
@@ -61,12 +58,12 @@
 }
 
 .Techweb__SecProtocol {
-  color: colors.$bad;
+  color: var(--color-bad);
   margin-left: 0.2em;
 }
 
 .Techweb__SecProtocol.engaged {
-  color: colors.$good;
+  color: var(--color-good);
 }
 
 .Techweb__DesignModal > :not(:last-child) {
@@ -82,8 +79,8 @@
 }
 
 .Techweb__NodeContainer {
-  background-color: black;
-  border: 1px solid hsl(212.4, 36.6%, 39.6%);
+  background-color: var(--color-black);
+  border: 1px solid var(--color-primary);
 }
 
 .Techweb__TierDisplay {
@@ -92,5 +89,5 @@
   top: base.em(3px);
   padding: 0.3em;
   border-radius: 5px;
-  background-color: color.adjust(colors.$grey, $alpha: -0.5);
+  background-color: hsl(from var(--color-grey) h s l / 0.5);
 }

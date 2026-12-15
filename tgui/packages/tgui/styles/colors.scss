@@ -1,90 +1,88 @@
 /**
  * Copyright (c) 2020 Aleksej Komarov
  * SPDX-License-Identifier: MIT
+ *
+ * If you're looking for a color palette,
+ * see tgui-core - https://github.com/tgstation/tgui-core/tree/main/styles
+ * Files: vars-colors.scss | vars-components.scss | vars-values.scss
+ *
+ * Everything in here resolves to a CSS variable, so SASS color functions
+ * (color.adjust, color.scale, rgba($x, ...), etc) can NOT be used on them.
+ * Use relative colors instead, e.g.:
+ *   hsl(from var(--color-primary) h s calc(l + 10))
  */
 
-@use 'sass:color';
 @use 'sass:map';
-@use 'sass:meta';
 
 // Base colors
-$black: hsl(0, 0%, 0%) !default;
-$white: hsl(0, 0%, 100%) !default;
-$red: hsl(0, 71.3%, 50.8%) !default;
-$orange: hsl(23.8, 89.2%, 52.9%) !default;
-$yellow: hsl(50.9, 96.8%, 50.8%) !default;
-$olive: hsl(67.7, 78.9%, 44.7%) !default;
-$green: hsl(134.1, 69.4%, 41%) !default;
-$teal: hsl(177.3, 100%, 35.5%) !default;
-$blue: hsl(205.7, 72.6%, 47.3%) !default;
-$violet: hsl(259.1, 58.3%, 49.8%) !default;
-$purple: hsl(285.1, 59.4%, 49.2%) !default;
-$pink: hsl(326.2, 72.9%, 55.1%) !default;
-$brown: hsl(23.5, 44.7%, 44.7%) !default;
-$grey: hsl(0, 0%, 46.3%) !default;
-$light-grey: #aaa !default;
+$black: var(--color-black);
+$white: var(--color-white);
+$red: var(--color-red);
+$orange: var(--color-orange);
+$yellow: var(--color-yellow);
+$olive: var(--color-olive);
+$green: var(--color-green);
+$teal: var(--color-teal);
+$blue: var(--color-blue);
+$violet: var(--color-violet);
+$purple: var(--color-purple);
+$pink: var(--color-pink);
+$brown: var(--color-brown);
+$grey: var(--color-grey);
+$light-grey: var(--color-light-grey);
 
-$primary: hsl(212, 37.6%, 45.9%) !default;
-$good: hsl(96.2, 62.7%, 41%) !default;
-$average: hsl(33.9, 88.1%, 50.4%) !default;
-$bad: hsl(0, 71.3%, 50.8%) !default;
-$label: hsl(213.7, 18.9%, 57.5%) !default;
+$primary: var(--color-primary);
+$good: var(--color-good);
+$average: var(--color-average);
+$bad: var(--color-bad);
+$label: var(--color-label);
 
-// Background and foreground color lightness ratios
-$bg-lightness: -15% !default;
-$fg-lightness: 10% !default;
+// Mappings of color names
+$color-map: ();
+$_gen_map: (
+  'black': var(--color-black),
+  'white': var(--color-white),
+  'red': var(--color-red),
+  'orange': var(--color-orange),
+  'yellow': var(--color-yellow),
+  'olive': var(--color-olive),
+  'green': var(--color-green),
+  'teal': var(--color-teal),
+  'blue': var(--color-blue),
+  'violet': var(--color-violet),
+  'purple': var(--color-purple),
+  'pink': var(--color-pink),
+  'brown': var(--color-brown),
+  'grey': var(--color-grey),
+  'gray': var(--color-grey),
+  'light-grey': var(--color-light-grey),
+  'light-gray': var(--color-light-grey),
+  'good': var(--color-good),
+  'average': var(--color-average),
+  'bad': var(--color-bad),
+  'label': var(--color-label),
+);
+$low-contrast-color-map: ('yellow', 'white');
 
+// Color names for which to generate a color map
+$color-map-keys: map.keys($_gen_map) !default;
+@each $color-name in $color-map-keys {
+  // prettier-ignore
+  $color-map: map.merge($color-map, (
+     $color-name: map.get($_gen_map, $color-name),
+   ));
+}
+
+/**
+  * Background and foreground color lightness ratios
+  * @deprecated
+  */
 @function bg($color) {
-  @return color.scale($color, $lightness: $bg-lightness);
+  @return hsl(from $color h s calc(l - var(--adjust-color)));
 }
 
 @function fg($color) {
-  @return color.scale($color, $lightness: $fg-lightness);
-}
-
-// Mappings of color names
-
-$_gen_map: (
-  'black': $black,
-  'white': $white,
-  'red': $red,
-  'orange': $orange,
-  'yellow': $yellow,
-  'olive': $olive,
-  'green': $green,
-  'teal': $teal,
-  'blue': $blue,
-  'violet': $violet,
-  'purple': $purple,
-  'pink': $pink,
-  'brown': $brown,
-  'grey': $grey,
-  'light-grey': $light-grey,
-  'good': $good,
-  'average': $average,
-  'bad': $bad,
-  'label': $label,
-);
-
-// Foreground color names for which to generate a color map
-$fg-map-keys: map.keys($_gen_map) !default;
-// Background color names for which to generate a color map
-$bg-map-keys: map.keys($_gen_map) !default;
-
-$fg-map: ();
-@each $color-name in $fg-map-keys {
-  // prettier-ignore
-  $fg-map: map.merge($fg-map, (
-    $color-name: fg(map.get($_gen_map, $color-name)),
-  ));
-}
-
-$bg-map: ();
-@each $color-name in $bg-map-keys {
-  // prettier-ignore
-  $bg-map: map.merge($bg-map, (
-    $color-name: bg(map.get($_gen_map, $color-name)),
-  ));
+  @return hsl(from $color h s calc(l + var(--adjust-color)));
 }
 
 $departments: (

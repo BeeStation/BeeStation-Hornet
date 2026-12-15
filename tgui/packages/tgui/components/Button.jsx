@@ -3,14 +3,13 @@
  * @copyright 2020 Aleksej Komarov
  * @license MIT
  */
-
 import { isEscape, KEY } from 'common/keys';
 import { classes } from 'common/react';
 import { Component, createRef } from 'react';
+import { Tooltip } from 'tgui-core/components';
 
 import { Box, computeBoxClassName, computeBoxProps } from './Box';
 import { Icon } from './Icon';
-import { Tooltip } from './Tooltip';
 
 export const Button = (props) => {
   const {
