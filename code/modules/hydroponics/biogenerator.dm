@@ -85,6 +85,7 @@
 		. += span_notice("The status display reads: Productivity at <b>[productivity*100]%</b>.<br>Matter consumption reduced by <b>[(efficiency*25)-25]</b>%.<br>Machine can hold up to <b>[max_items]</b> pieces of produce.")
 
 /obj/machinery/biogenerator/update_icon_state()
+	. = ..()
 	if(panel_open)
 		icon_state = "biogen-empty-o"
 	else if(!beaker)
