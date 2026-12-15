@@ -44,9 +44,9 @@
 	var/obj/item/organ/tongue/user_tongue = wearer?.get_organ_slot(ORGAN_SLOT_TONGUE)
 	if(!user_tongue)
 		return
-	if(user_tongue.added_speech_span)
+	if(user_tongue::added_speech_span)
 		speech_args[SPEECH_SPANS] -= user_tongue.added_speech_span
-	speech_args[SPEECH_SPANS] |= tongue_override.added_speech_span
+	speech_args[SPEECH_SPANS] |= tongue_override::added_speech_span
 
 /obj/item/clothing/mask/proc/set_tongue_override(user, obj/item/organ/tongue/tongue)
 	if(tongue)
@@ -60,10 +60,10 @@
 	if(!user_tongue)
 		return
 
-	user_tongue.temp_say_mod = tongue_override.say_mod
-	user_tongue.temp_exclaim_mod = tongue_override.exclaim_mod
-	user_tongue.temp_yell_mod = tongue_override.yell_mod
-	user_tongue.temp_ask_mod = tongue_override.ask_mod
+	user_tongue.temp_say_mod = tongue_override::say_mod
+	user_tongue.temp_exclaim_mod = tongue_override::exclaim_mod
+	user_tongue.temp_yell_mod = tongue_override::yell_mod
+	user_tongue.temp_ask_mod = tongue_override::ask_mod
 
 /obj/item/clothing/mask/proc/clear_tongue_override(user)
 

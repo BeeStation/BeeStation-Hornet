@@ -256,6 +256,7 @@ do { \
 	gas_transfer_coefficient = 0.01
 	flags_cover = MASKCOVERSEYES | MASKCOVERSMOUTH
 	modifies_speech = TRUE //for tongue selection
+	clothing_traits = list(TRAIT_VOICE_MATCHES_ID)
 	actions_types = list(
 		/datum/action/item_action/chameleon/change/mask,
 		/datum/action/item_action/chameleon/tongue_change,
@@ -274,9 +275,9 @@ do { \
 /obj/item/clothing/mask/chameleon/attack_self(mob/user)
 	. = ..()
 	if(clothing_flags & VOICEBOX_DISABLED)
-		detach_clothing_traits(TRAIT_UNKNOWN_VOICE)
+		detach_clothing_traits(TRAIT_VOICE_MATCHES_ID)
 	else
-		attach_clothing_traits(TRAIT_UNKNOWN_VOICE)
+		attach_clothing_traits(TRAIT_VOICE_MATCHES_ID)
 
 /obj/item/clothing/mask/chameleon/examine()
 	. = ..()
@@ -285,7 +286,7 @@ do { \
 	else if(!tongue_override)
 		. += span_notice("The voice modulator is [span_bold("ON")] and could be configured to make the wearer speak like a specific species.")
 	else
-		var/sayverb_futuretense = copytext(tongue_override.say_mod, 1, -1)
+		var/sayverb_futuretense = copytext(tongue_override::say_mod, 1, -1)
 		. += span_notice("The voice modulator is [span_bold("ON")] and will make the wearer [span_bold(sayverb_futuretense)] their words.")
 
 /obj/item/clothing/mask/chameleon/broken
