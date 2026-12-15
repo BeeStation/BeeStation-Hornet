@@ -2861,6 +2861,7 @@
 #include "code\modules\brandish\brandish_observer_mirror.dm"
 #include "code\modules\brandish\brandish_origins.dm"
 #include "code\modules\brandish\brandish_perspective.dm"
+#include "code\modules\brandish\brandish_riding.dm"
 #include "code\modules\brandish\brandish_screen_placement.dm"
 #include "code\modules\buildmode\bm_mode.dm"
 #include "code\modules\buildmode\buildmode.dm"
