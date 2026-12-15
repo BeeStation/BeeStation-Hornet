@@ -1,7 +1,5 @@
-@use '../colors.scss';
-
 .simplebot {
-  --ui-tint: #{colors.$label};
+  --ui-tint: var(--color-label);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -141,15 +139,15 @@
   }
 
   &.state-on::before {
-    background-color: colors.$good;
+    background-color: var(--color-good);
   }
 
   &.state-warn::before {
-    background-color: colors.$average;
+    background-color: var(--color-average);
   }
 
   &.state-bad::before {
-    background-color: colors.$bad;
+    background-color: var(--color-bad);
   }
 
   &.ui-tint::before {

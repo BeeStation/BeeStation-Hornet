@@ -1,16 +1,8 @@
-@use 'sass:color';
-
-@use '../base.scss';
-@use '../colors.scss';
-@use '../atomic/color.scss' as atomic-color;
-
-@use '../components/Button.scss';
-
-//Colors for obscured slots, based on Button.scss
-$button-gray: color.adjust(Button.$color-default, $lightness: -20%);
-$button-gray-hover: Button.$color-default;
-$button-main: Button.$color-default;
-$button-main-hover: color.adjust(Button.$color-default, $lightness: 15%);
+//Colors for obscured slots, based on the default button background
+$button-gray: hsl(from var(--button-background-default) h s calc(l - 20));
+$button-gray-hover: var(--button-background-default);
+$button-main: var(--button-background-default);
+$button-main-hover: hsl(from var(--button-background-default) h s calc(l + 15));
 
 //Make columns have constant width, allowing buttons to cut off with ellipsis at the end
 .strip-menu-table {
@@ -23,8 +15,8 @@ $button-main-hover: color.adjust(Button.$color-default, $lightness: 15%);
   > td:first-child {
     border-image: linear-gradient(
         to right,
-        colors.$grey,
-        color.adjust(colors.$grey, $alpha: -1) 70%
+        var(--color-grey),
+        hsl(from var(--color-grey) h s l / 0) 70%
       )
       30;
     border-image-width: 1px 0 0 0;
@@ -35,8 +27,8 @@ $button-main-hover: color.adjust(Button.$color-default, $lightness: 15%);
   &.spacer + tr > td:first-child {
     border-image: linear-gradient(
         to right,
-        colors.$white,
-        color.adjust(colors.$white, $alpha: -1) 80%
+        var(--color-white),
+        hsl(from var(--color-white) h s l / 0) 80%
       )
       30;
     border-image-width: 1px 0 0 0;
@@ -59,7 +51,9 @@ $button-main-hover: color.adjust(Button.$color-default, $lightness: 15%);
 
   //Make unavailable (non-existing) slots have grayed out text
   &.unavailable > td:first-child {
-    @extend .color-grey;
+    color: hsl(
+      from var(--color-grey) h s calc(l + var(--adjust-color))
+    ) !important;
   }
 
   //Give indented slots a fancy arrow and a bit of indentation

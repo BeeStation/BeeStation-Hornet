@@ -1,10 +1,11 @@
+import { Tooltip } from 'tgui-core/components';
+
 /**
  * @file
  * @copyright 2021 Aleksej Komarov
  * @license MIT
  */
-
-import { Box, Button, Section, Tooltip } from '../components';
+import { Box, Button, Section } from '../components';
 
 export const meta = {
   title: 'Tooltip',

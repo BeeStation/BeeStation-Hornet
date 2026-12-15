@@ -1,5 +1,6 @@
 import { round } from 'common/math';
 import { BooleanLike, classes } from 'common/react';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import {
@@ -10,7 +11,6 @@ import {
   ProgressBar,
   Section,
   Stack,
-  Tooltip,
 } from '../components';
 import { Window } from '../layouts';
 import { DesignBrowser } from './Fabrication/DesignBrowser';
