@@ -1,5 +1,6 @@
 import { BooleanLike } from 'common/react';
 import { capitalizeAll } from 'common/string';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend, useSharedState } from '../backend';
 import {
@@ -13,7 +14,6 @@ import {
   Stack,
   Table,
   Tabs,
-  Tooltip,
 } from '../components';
 import { Window } from '../layouts';
 

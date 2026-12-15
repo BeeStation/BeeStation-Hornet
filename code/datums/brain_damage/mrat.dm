@@ -74,9 +74,9 @@
 		new /datum/mrat_type("Crab", 'icons/mob/simple/animal.dmi', "crab", 'sound/machines/uplinkpurchase.ogg'),
 		new /datum/mrat_type("Slime Puppy", 'icons/mob/simple/pets.dmi', "slime_puppy", 'sound/machines/uplinkpurchase.ogg'),
 		new /datum/mrat_type("Chick", 'icons/mob/simple/animal.dmi', "chick", 'sound/mobs/non-humanoids/mouse/mousesqueek.ogg'),
-		new /datum/mrat_type("Mothroach", 'icons/mob/simple/animal.dmi', "mothroach", 'sound/voice/moth/scream_moth.ogg', type_volume=25),
-		new /datum/mrat_type("Bee", 'icons/mob/simple/animal.dmi', "bee_big", 'sound/voice/moth/scream_moth.ogg', type_volume=25),
-		new /datum/mrat_type("Butterfly", 'icons/mob/simple/animal.dmi', "butterfly", 'sound/voice/moth/scream_moth.ogg', type_color="#1ABC9C", type_volume=25),
+		new /datum/mrat_type("Mothroach", 'icons/mob/simple/animal.dmi', "mothroach", 'sound/mobs/humanoids/moth/scream_moth.ogg', type_volume=25),
+		new /datum/mrat_type("Bee", 'icons/mob/simple/animal.dmi', "bee_big", 'sound/mobs/humanoids/moth/scream_moth.ogg', type_volume=25),
+		new /datum/mrat_type("Butterfly", 'icons/mob/simple/animal.dmi', "butterfly", 'sound/mobs/humanoids/moth/scream_moth.ogg', type_color="#1ABC9C", type_volume=25),
 		new /datum/mrat_type("Hologram", 'icons/mob/ai.dmi', "default", 'sound/machines/ping.ogg', type_volume=50),
 		new /datum/mrat_type("Spaceman", 'icons/mob/simple/animal.dmi', "old", 'sound/machines/buzz-sigh.ogg', type_volume=50)
 	)

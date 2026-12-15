@@ -15,11 +15,11 @@
   }
 
   &__Cell {
-    padding: 3px 0;
+    padding: var(--space-s) 0;
     vertical-align: middle;
 
     &--Rank {
-      color: colors.$label;
+      color: var(--color-label);
       text-align: right;
     }
   }
@@ -28,7 +28,7 @@
     position: relative;
 
     &:not(:last-child) {
-      margin-right: 7px;
+      margin-right: var(--space-m);
     }
 
     &--Chevron {
@@ -36,7 +36,7 @@
     }
 
     &--Command {
-      color: colors.$yellow;
+      color: var(--color-yellow);
     }
   }
 }

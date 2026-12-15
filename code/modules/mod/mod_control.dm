@@ -120,7 +120,7 @@
 	if(core)
 		QDEL_NULL(core)
 	QDEL_NULL(wires)
-	//QDEL_NULL(mod_link)
+	QDEL_NULL(mod_link)
 	for(var/datum/mod_part/part_datum as anything in get_part_datums(all = TRUE))
 		var/obj/item/part_item = part_datum.part_item
 		part_datum.part_item = null
