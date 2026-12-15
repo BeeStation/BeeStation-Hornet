@@ -203,9 +203,6 @@
 
 /datum/dynamic_ruleset/midround/ghost/wizard/get_spawn_locations()
 	spawn_locations = GLOB.wizardstart
-	for(var/obj/effect/landmark/start/wizard/spawnpoint in GLOB.wizardstart)
-		if(isturf(spawnpoint.loc))
-			spawn_locations += spawnpoint.loc
 
 /datum/dynamic_ruleset/midround/ghost/wizard/finish_setup(mob/new_character)
 	. = ..()
@@ -590,12 +587,44 @@
 	var/mob/living/simple_animal/hostile/morph/morph_body = new(pick(spawn_locations))
 	morph_body.key = chosen_mob.key
 
-	SEND_SOUND(morph_body, sound('sound/magic/mutate.ogg'))
+	morph_body.playsound_local(null, 'sound/magic/mutate.ogg', 100)
 
 	return morph_body
 
 /datum/dynamic_ruleset/midround/ghost/morph/get_spawn_locations()
 	spawn_locations = GLOB.xeno_spawn
+
+//////////////////////////////////////////////
+//                                          //
+//        SPACE CHANGELING (MEDIUM)         //
+//                                          //
+//////////////////////////////////////////////
+
+/datum/dynamic_ruleset/midround/ghost/space_changeling
+	name = "Space Changeling"
+	severity = DYNAMIC_MIDROUND_MEDIUM
+	antag_datum = /datum/antagonist/changeling/space
+	points_cost = 30
+	weight = 4
+
+/datum/dynamic_ruleset/midround/ghost/space_changeling/get_poll_icon()
+	return /obj/effect/meteor/meaty/changeling
+
+/datum/dynamic_ruleset/midround/ghost/space_changeling/finish_setup(mob/new_character)
+	. = ..()
+	var/obj/effect/meteor/meaty/changeling/changeling_meteor = new(pick(spawn_locations), get_random_station_turf())
+	new_character.forceMove(changeling_meteor)
+
+	new_character.playsound_local(null, 'sound/magic/mutate.ogg', 100)
+
+/datum/dynamic_ruleset/midround/ghost/space_changeling/get_spawn_locations()
+	if (SSmapping.is_planetary())
+		return ..() // carp spawn
+
+	// Yes, spawn_locations will only contain one element, but I don't care since it's randomly generated.
+	var/start_z = pick(SSmapping.levels_by_trait(ZTRAIT_STATION))
+	var/start_side = pick(GLOB.cardinals)
+	spawn_locations += spaceDebrisStartLoc(start_side, start_z)
 
 //////////////////////////////////////////////
 //                                          //

@@ -171,10 +171,10 @@
 		return
 
 	if(prob(1) && target_fire == null)
-		var/list/messagevoice = list("No fires detected." = 'sound/voice/firebot/nofires.ogg',
-		"Only you can prevent station fires." = 'sound/voice/firebot/onlyyou.ogg',
-		"Temperature nominal." = 'sound/voice/firebot/tempnominal.ogg',
-		"Keep it cool." = 'sound/voice/firebot/keepitcool.ogg')
+		var/list/messagevoice = list("No fires detected." = 'sound/mobs/non-humanoids/firebot/nofires.ogg',
+		"Only you can prevent station fires." = 'sound/mobs/non-humanoids/firebot/onlyyou.ogg',
+		"Temperature nominal." = 'sound/mobs/non-humanoids/firebot/tempnominal.ogg',
+		"Keep it cool." = 'sound/mobs/non-humanoids/firebot/keepitcool.ogg')
 		var/message = pick(messagevoice)
 		speak(message)
 		playsound(src, messagevoice[message], 50)
@@ -204,10 +204,10 @@
 		if((speech_cooldown + SPEECH_INTERVAL) < world.time)
 			if(ishuman(target_fire))
 				speak("Stop, drop and roll!")
-				playsound(src, 'sound/voice/firebot/stopdropnroll.ogg', 50, 0)
+				playsound(src, 'sound/mobs/non-humanoids/firebot/stopdropnroll.ogg', 50, 0)
 			else
 				speak("Extinguishing!")
-				playsound(src, 'sound/voice/firebot/extinguishing.ogg', 50, 0)
+				playsound(src, 'sound/mobs/non-humanoids/firebot/extinguishing.ogg', 50, 0)
 			speech_cooldown = world.time
 
 			z_flick("firebot1_use", src)
@@ -260,7 +260,7 @@
 	if(is_burning(scan_target))
 		if((detected_cooldown + DETECTED_VOICE_INTERVAL) < world.time)
 			speak("Fire detected!")
-			playsound(src, 'sound/voice/firebot/detected.ogg', 50, 0)
+			playsound(src, 'sound/mobs/non-humanoids/firebot/detected.ogg', 50, 0)
 			detected_cooldown = world.time
 		result = scan_target
 

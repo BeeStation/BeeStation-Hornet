@@ -35,17 +35,17 @@
 
 /obj/item/clothing/mask/animal/cluwne/proc/play_laugh1()
 	if(world.time - delay > last_sound)
-		playsound(src, 'sound/voice/cluwnelaugh1.ogg', 30, 1)
+		playsound(src, 'sound/mobs/non-humanoids/cluwne/cluwnelaugh1.ogg', 30, 1)
 		last_sound = world.time
 
 /obj/item/clothing/mask/animal/cluwne/proc/play_laugh2()
 	if(world.time - delay > last_sound)
-		playsound(src, 'sound/voice/cluwnelaugh2.ogg', 30, 1)
+		playsound(src, 'sound/mobs/non-humanoids/cluwne/cluwnelaugh2.ogg', 30, 1)
 		last_sound = world.time
 
 /obj/item/clothing/mask/animal/cluwne/proc/play_laugh3()
 	if(world.time - delay > last_sound)
-		playsound(src, 'sound/voice/cluwnelaugh3.ogg', 30, 1)
+		playsound(src, 'sound/mobs/non-humanoids/cluwne/cluwnelaugh3.ogg', 30, 1)
 		last_sound = world.time
 
 /obj/item/clothing/mask/animal/cluwne/happy_cluwne
