@@ -64,6 +64,17 @@
 	)
 	toggle_noun = "sleeves"
 
+/obj/item/clothing/suit/toggle/chef/black
+	name = "Black chef apron"
+	desc = "A black apron-jacket used by a high class chef."
+	icon_state = "chef_black"
+
+/obj/item/clothing/suit/toggle/chef/sushi
+	name = "Sushi chef kimon"
+	desc = "A kimono used by a high class sushi chef."
+	icon_state = "chef_sushi"
+
+
 //Cook
 
 /datum/armor/toggle_chef
