@@ -1,6 +1,16 @@
 .theme-plant_menu:root {
   --color-base: rgb(14, 14, 7);
 
+  --yummy-yellow: #ffff77;
+  --offensive-yellow: rgb(255, 255, 25);
+  --icky-yellow: rgb(28, 28, 14);
+  --cousin-yellow: rgb(49, 49, 25);
+  --sad-yellow: rgb(133, 133, 66);
+  --tar-yellow: rgb(20, 20, 8);
+  --dirt-yellow: rgb(59, 59, 35);
+
+  --scary-progress-color: rgba(0, 0, 0, 0.5);
+
   .color-label {
     color: #353535 !important;
   }
@@ -13,10 +23,10 @@
 
   @keyframes command_line {
     100% {
-      color: #ffff77;
+      color: var(--yummy-yellow);
     }
     50% {
-      color: #ffff77;
+      color: var(--yummy-yellow);
     }
     49% {
       color: #ff000000;
@@ -38,34 +48,34 @@
   .plant__button {
     white-space: wrap;
     font-family: monospace;
-    color: #ffff77;
+    color: var(--yummy-yellow);
     border-image: repeating-linear-gradient(
       45deg,
-      rgb(59, 59, 35),
-      rgb(59, 59, 35) 4px,
-      rgb(28, 28, 14) 4px,
-      rgb(28, 28, 14) 8px
+      var(--dirt-yellow),
+      var(--dirt-yellow) 4px,
+      var(--icky-yellow) 4px,
+      var(--icky-yellow) 8px
     );
     border-image-slice: 1 fill;
     border-image-width: auto;
     border-image-repeat: repeat repeat;
     outline: 2px solid;
-    outline-color: rgb(133, 133, 66);
+    outline-color: var(--sad-yellow);
     margin: 0px;
     border-radius: 0;
     &:hover {
-      color: #ffff77;
-      outline-color: #ffff77;
+      color: var(--yummy-yellow);
+      outline-color: var(--yummy-yellow);
       z-index: 3;
     }
     &.Button--selected {
-      color: #ffff77;
-      outline-color: #ffff77;
+      color: var(--yummy-yellow);
+      outline-color: var(--yummy-yellow);
       z-index: 3;
     }
     &.Button--disabled {
-      color: rgb(49, 49, 25);
-      outline-color: rgb(133, 133, 66);
+      color: var(--cousin-yellow);
+      outline-color: var(--sad-yellow);
       z-index: 1;
     }
   }
@@ -73,33 +83,33 @@
   .plant__button--beacon {
     white-space: wrap;
     font-family: monospace;
-    color: #ffff77;
+    color: var(--yummy-yellow);
     border-image: repeating-linear-gradient(
       45deg,
-      rgb(49, 49, 25),
-      rgb(49, 49, 25) 4px,
-      rgb(28, 28, 14) 4px,
-      rgb(28, 28, 14) 8px
+      var(--cousin-yellow),
+      var(--cousin-yellow) 4px,
+      var(--icky-yellow) 4px,
+      var(--icky-yellow) 8px
     );
     border-image-slice: 1 fill;
     border-image-width: auto;
     border-image-repeat: repeat repeat;
     outline: 2px solid;
-    outline-color: rgb(133, 133, 66);
+    outline-color: var(--sad-yellow);
     margin: 0px;
     border-radius: 0;
     z-index: 2;
     &:hover {
-      color: #ffff77;
-      outline-color: #ffff77;
+      color: var(--yummy-yellow);
+      outline-color: var(--yummy-yellow);
     }
     &.Button--selected {
-      color: #ffff77;
-      outline-color: #ffff77;
+      color: var(--yummy-yellow);
+      outline-color: var(--yummy-yellow);
     }
     &.Button--disabled {
-      color: rgb(49, 49, 25);
-      outline-color: rgb(133, 133, 66);
+      color: var(--cousin-yellow);
+      outline-color: var(--sad-yellow);
       z-index: 1;
     }
   }
@@ -108,19 +118,19 @@
     pointer-events: none;
     white-space: wrap;
     font-family: monospace;
-    color: #ffff77;
+    color: var(--yummy-yellow);
     border-image: repeating-linear-gradient(
       45deg,
-      rgb(49, 49, 25),
-      rgb(49, 49, 25) 4px,
-      rgb(28, 28, 14) 4px,
-      rgb(28, 28, 14) 8px
+      var(--cousin-yellow),
+      var(--cousin-yellow) 4px,
+      var(--icky-yellow) 4px,
+      var(--icky-yellow) 8px
     );
     border-image-slice: 1 fill;
     border-image-width: auto;
     border-image-repeat: repeat repeat;
     outline: 2px solid;
-    outline-color: rgb(133, 133, 66);
+    outline-color: var(--sad-yellow);
     margin: 0px;
     border-radius: 0;
   }
@@ -129,19 +139,19 @@
     pointer-events: none;
     white-space: wrap;
     font-family: monospace;
-    color: #ffff77;
+    color: var(--yummy-yellow);
     border-image: repeating-linear-gradient(
       45deg,
-      rgb(49, 49, 25),
-      rgb(49, 49, 25) 4px,
-      rgb(28, 28, 14) 4px,
-      rgb(28, 28, 14) 8px
+      var(--cousin-yellow),
+      var(--cousin-yellow) 4px,
+      var(--icky-yellow) 4px,
+      var(--icky-yellow) 8px
     );
     border-image-slice: 1 fill;
     border-image-width: auto;
     border-image-repeat: repeat repeat;
     outline: 2px solid;
-    outline-color: rgb(133, 133, 66);
+    outline-color: var(--sad-yellow);
     margin: 0px;
     border-radius: 0;
     z-index: 2;
@@ -151,10 +161,10 @@
     pointer-events: none;
     white-space: wrap;
     font-family: monospace;
-    color: #ffff77;
-    background: rgb(20, 20, 8);
+    color: var(--yummy-yellow);
+    background: var(--tar-yellow);
     outline: 2px solid;
-    outline-color: rgb(133, 133, 66);
+    outline-color: var(--sad-yellow);
     margin: 0px;
     border-radius: 0;
   }
@@ -163,10 +173,10 @@
     pointer-events: none;
     white-space: wrap;
     font-family: monospace;
-    color: #ffff77;
-    background: rgb(20, 20, 8);
+    color: var(--yummy-yellow);
+    background: var(--tar-yellow);
     outline: 2px solid;
-    outline-color: rgb(133, 133, 66);
+    outline-color: var(--sad-yellow);
     margin: 0px;
     border-radius: 0;
     z-index: 2;
@@ -174,9 +184,9 @@
 
   .Section {
     font-family: monospace;
-    background: #000000;
-    outline: 2px solid #858542;
-    color: #ffff77;
+    background: black;
+    outline: 2px solid var(--sad-yellow);
+    color: var(--yummy-yellow);
     position: relative;
     margin: 1px;
   }
@@ -188,10 +198,10 @@
     mix-blend-mode: lighten;
     background-image: repeating-linear-gradient(
       0deg,
-      rgb(255, 255, 25),
-      rgb(255, 255, 25) 1px,
-      rgb(28, 28, 14) 1px,
-      rgb(28, 28, 14) 3px
+      var(--offensive-yellow),
+      var(--offensive-yellow) 1px,
+      var(--icky-yellow) 1px,
+      var(--icky-yellow) 3px
     );
     position: absolute;
     inset-inline-start: 0px;
@@ -203,8 +213,8 @@
   }
 
   .Input {
-    color: #ffff77;
-    border-color: #ffff77;
+    color: var(--yummy-yellow);
+    border-color: var(--yummy-yellow);
   }
 
   .terminal {
@@ -223,7 +233,7 @@
   }
 
   .ProgressBar {
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--scary-progress-color);
   }
 
   .spinner {
