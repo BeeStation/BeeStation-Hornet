@@ -114,21 +114,16 @@
 "aQ" = (
 /obj/effect/turf_decal/bot_white/right,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 8;
-	name = "Tiny Freighter APC";
-	pixel_x = -25;
-	req_access = null;
-	start_charge = 0
+/obj/machinery/power/apc/auto_name/directional/west{
+	req_access = null
 	},
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/machinery/button/door{
 	id = "caravantrade3_cargo_port";
 	name = "Cargo Blast Door Control";
 	pixel_y = 24
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark/airless,
@@ -182,6 +177,10 @@
 /obj/item/shard,
 /turf/template_noop,
 /area/template_noop)
+"dB" = (
+/obj/structure/sign/warning/vacuum/directional/north,
+/turf/closed/wall/mineral/titanium/nodiagonal,
+/area/shuttle/caravan/freighter2)
 "dD" = (
 /turf/open/floor/plating/asteroid/airless,
 /area/ruin/unpowered)
@@ -410,16 +409,17 @@
 /turf/open/floor/iron/airless,
 /area/shuttle/caravan/freighter3)
 "hz" = (
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/tile/blue{
 	dir = 4
 	},
 /turf/open/floor/iron{
 	initial_gas_mix = "TEMP=2.7"
 	},
+/area/shuttle/caravan/freighter3)
+"hA" = (
+/obj/structure/sign/warning/vacuum/directional/south,
+/turf/closed/wall/mineral/titanium/nodiagonal,
 /area/shuttle/caravan/freighter3)
 "hB" = (
 /obj/effect/mapping_helpers/broken_floor,
@@ -440,13 +440,7 @@
 "hX" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32;
-	pixel_y = 32
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating/airless,
 /area/shuttle/caravan/freighter2)
 "hY" = (
@@ -620,10 +614,7 @@
 /turf/open/floor/iron/airless,
 /area/shuttle/caravan/freighter2)
 "iY" = (
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/tile/blue{
 	dir = 4
 	},
@@ -656,10 +647,7 @@
 /area/shuttle/caravan/freighter2)
 "jv" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = -26
-	},
+/obj/machinery/firealarm/directional/west,
 /turf/open/floor/plating/airless,
 /area/shuttle/caravan/freighter2)
 "jy" = (
@@ -853,13 +841,7 @@
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
 "pm" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32;
-	pixel_y = -32
-	},
+/obj/machinery/light/small/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter3)
@@ -930,13 +912,7 @@
 /area/shuttle/caravan/freighter3)
 "vV" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32;
-	pixel_y = -32
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
 "wA" = (
@@ -948,9 +924,13 @@
 	name = "Cargo Blast Door Control";
 	pixel_y = -24
 	},
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
+"xV" = (
+/obj/structure/sign/warning/vacuum/directional/north,
+/turf/closed/wall/mineral/titanium/nodiagonal,
+/area/shuttle/caravan/freighter3)
 "yi" = (
 /obj/structure/chair{
 	dir = 4
@@ -982,7 +962,7 @@
 	name = "Cargo Blast Door Control";
 	pixel_y = -24
 	},
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
 "Ao" = (
@@ -1112,7 +1092,7 @@
 /area/shuttle/caravan/freighter3)
 "Kw" = (
 /obj/effect/turf_decal/bot_white,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/machinery/button/door{
 	id = "caravantrade3_cargo_starboard";
 	name = "Cargo Blast Door Control";
@@ -1121,10 +1101,7 @@
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter3)
 "MQ" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = -26
-	},
+/obj/machinery/firealarm/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter3)
@@ -1140,6 +1117,10 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
+"Sb" = (
+/obj/structure/sign/warning/vacuum/directional/south,
+/turf/closed/wall/mineral/titanium/nodiagonal,
+/area/shuttle/caravan/freighter2)
 "SS" = (
 /obj/effect/turf_decal/bot_white,
 /obj/structure/closet/crate/secure/gear,
@@ -1148,9 +1129,7 @@
 	name = "Cargo Blast Door Control";
 	pixel_y = 24
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/item/ammo_box/magazine/m10mm{
 	pixel_x = -3;
 	pixel_y = 3
@@ -1168,21 +1147,16 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/yellow,
-/obj/machinery/power/apc{
-	dir = 8;
-	name = "Tiny Freighter APC";
-	pixel_x = -25;
-	req_access = null;
-	start_charge = 0
+/obj/machinery/power/apc/auto_name/directional/west{
+	req_access = null
 	},
+/obj/effect/mapping_helpers/apc/no_charge,
 /obj/machinery/button/door{
 	id = "caravantrade2_cargo_port";
 	name = "Cargo Blast Door Control";
 	pixel_y = 24
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter2)
 "Ur" = (
@@ -1193,25 +1167,12 @@
 /area/shuttle/caravan/freighter3)
 "Uv" = (
 /obj/effect/turf_decal/bot_white,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/machinery/button/door{
 	id = "caravantrade3_cargo_port";
 	name = "Cargo Blast Door Control";
 	pixel_y = 24
 	},
-/turf/open/floor/iron/dark/airless,
-/area/shuttle/caravan/freighter3)
-"YG" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/obj/structure/sign/warning/vacuum{
-	pixel_x = -32;
-	pixel_y = 32
-	},
-/obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/dark/airless,
 /area/shuttle/caravan/freighter3)
 
@@ -3789,12 +3750,12 @@ aa
 aa
 aa
 hn
-hn
+dB
 ts
 hn
 hn
 hn
-hn
+Sb
 hn
 aa
 aa
@@ -5502,12 +5463,12 @@ aa
 aa
 aa
 ga
-ga
+xV
 FK
 ga
 ga
 ga
-ga
+hA
 ga
 aa
 aa
@@ -5554,7 +5515,7 @@ aa
 aa
 aa
 gc
-YG
+pm
 Ao
 qz
 MQ

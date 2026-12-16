@@ -210,7 +210,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window)
 /obj/structure/window/attack_paw(mob/user)
 	return attack_hand(user)
 
-/obj/structure/window/attack_generic(mob/user, damage_amount = 0, damage_type = BRUTE, damage_flag = 0, sound_effect = 1)	//used by attack_alien, attack_animal, and attack_slime
+/obj/structure/window/attack_generic(mob/user, damage_amount = 0, damage_type = BRUTE, damage_flag = 0, sound_effect = 1)	//used by attack_alien, attack_animal
 	if(!can_be_reached(user))
 		return
 	..()
@@ -348,6 +348,12 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/window)
 	update_nearby_icons()
 	. = ..()
 	local_turf.air_update_turf(TRUE, FALSE)
+
+/obj/structure/window/wash(clean_types)
+	. = ..()
+	for(var/obj/effect/decal/cleanable/splatter in src)
+		if(splatter.wash(clean_types))
+			. |= COMPONENT_CLEANED
 
 
 /obj/structure/window/Move()

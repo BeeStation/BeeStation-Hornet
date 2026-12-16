@@ -22,5 +22,5 @@
 
 
 /datum/round_event/communications_blackout/start()
-	for(var/obj/machinery/telecomms/T in GLOB.telecomms_list)
+	for(var/obj/machinery/telecomms/T as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms))
 		T.emp_act(EMP_HEAVY)

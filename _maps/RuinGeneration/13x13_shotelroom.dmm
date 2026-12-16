@@ -137,9 +137,7 @@
 /area/ruin/powered)
 "C" = (
 /obj/structure/table/glass,
-/obj/structure/sign/departments/minsky/research/genetics{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/minsky/research/genetics/directional/north,
 /turf/open/floor/iron/tiled,
 /area/ruin/powered)
 "D" = (

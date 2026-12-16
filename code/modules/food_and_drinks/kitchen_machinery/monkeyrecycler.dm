@@ -12,10 +12,9 @@ GLOBAL_LIST_EMPTY(monkey_recyclers)
 	active_power_usage = 50
 	interaction_flags_mouse_drop = NEED_DEXTERITY
 	circuit = /obj/item/circuitboard/machine/monkey_recycler
+
 	var/stored_matter = 0
 	var/cube_production = 0.2
-
-	var/list/connected = list()			//Keeps track of connected xenobio consoles, for deletion in /Destroy()
 
 /obj/machinery/monkey_recycler/Initialize(mapload)
 	. = ..()
@@ -23,19 +22,16 @@ GLOBAL_LIST_EMPTY(monkey_recyclers)
 		GLOB.monkey_recyclers += src
 
 /obj/machinery/monkey_recycler/Destroy()
-	if(src in GLOB.monkey_recyclers)
-		GLOB.monkey_recyclers -= src
-	for(var/obj/machinery/computer/camera_advanced/xenobio/console in connected)
-		console.connected_recycler = null
+	GLOB.monkey_recyclers -= src
 	return ..()
 
-/obj/machinery/monkey_recycler/RefreshParts()	//Ranges from 0.2 to 0.8 per monkey recycled
+/obj/machinery/monkey_recycler/RefreshParts() //Ranges from 0.2 to 0.8 per monkey recycled
 	. = ..()
 	cube_production = 0
-	for(var/datum/stock_part/manipulator/B in component_parts)
-		cube_production += B.tier * 0.1
-	for(var/datum/stock_part/matter_bin/M in component_parts)
-		cube_production += M.tier * 0.1
+	for(var/datum/stock_part/manipulator/manipulator in component_parts)
+		cube_production += manipulator.tier * 0.1
+	for(var/datum/stock_part/matter_bin/matter_bin in component_parts)
+		cube_production += matter_bin.tier * 0.1
 
 /obj/machinery/monkey_recycler/examine(mob/user)
 	. = ..()

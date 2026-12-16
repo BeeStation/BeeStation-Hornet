@@ -552,8 +552,9 @@
 	else
 		addtimer(CALLBACK(src, PROC_REF(decay)), 15 SECONDS)
 
-/obj/structure/closet/decay/after_weld(weld_state)
-	if(weld_state)
+/obj/structure/closet/decay/welder_act(mob/living/user, obj/item/tool)
+	. = ..()
+	if(. == ITEM_INTERACT_SUCCESS && welded)
 		unmagify()
 
 /obj/structure/closet/decay/proc/decay()

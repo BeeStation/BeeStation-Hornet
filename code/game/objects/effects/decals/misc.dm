@@ -21,21 +21,21 @@
 /obj/effect/decal/chempuff/blob_act(obj/structure/blob/B)
 	return
 
-/obj/effect/decal/chempuff/proc/end_life(datum/move_loop/engine)
-	QDEL_IN(src, engine.delay) //Gotta let it stop drifting
-	animate(src, alpha = 0, time = engine.delay)
+/obj/effect/decal/chempuff/proc/end_life(delay = 0.5 SECONDS)
+	QDEL_IN(src, delay) //Gotta let it stop drifting
+	animate(src, alpha = 0, time = delay)
 
 /obj/effect/decal/chempuff/proc/loop_ended(datum/move_loop/source)
 	SIGNAL_HANDLER
 	if(QDELETED(src))
 		return
-	end_life(source)
+	end_life(source.delay)
 
 /obj/effect/decal/chempuff/proc/check_move(datum/move_loop/source, result)
 	if(QDELETED(src)) //Reasons PLEASE WORK I SWEAR TO GOD
 		return
 	if(result == MOVELOOP_FAILURE) //If we hit something
-		end_life(source)
+		end_life(source.delay)
 		return
 
 	var/puff_reagents_string = reagents?.get_reagent_log_string()

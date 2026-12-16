@@ -49,7 +49,7 @@
 	reagent_tag = PROCESS_SYNTHETIC
 	species_gibs = GIB_TYPE_ROBOTIC
 	allow_numbers_in_name = TRUE
-	deathsound = 'sound/voice/borg_deathsound.ogg'
+	deathsound = 'sound/mobs/non-humanoids/cyborg/borg_deathsound.ogg'
 	changesource_flags = MIRROR_BADMIN | WABBAJACK
 	species_language_holder = /datum/language_holder/synthetic
 	special_step_sounds = list('sound/effects/servostep.ogg')
@@ -63,7 +63,7 @@
 		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/ipc
 	)
 
-	exotic_bloodtype = "Coolant"
+	exotic_bloodtype = BLOOD_TYPE_SYNTHETIC
 	bleed_effect = /datum/status_effect/bleeding/robotic
 
 	var/saved_screen //for saving the screen when they die

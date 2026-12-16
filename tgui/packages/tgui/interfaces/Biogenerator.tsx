@@ -129,7 +129,7 @@ function Controls() {
           <ProgressBar
             value={biomass}
             minValue={0}
-            maxValue={max_visual_biomass}
+            maxValue={5000}
             color="good"
           >
             <Box

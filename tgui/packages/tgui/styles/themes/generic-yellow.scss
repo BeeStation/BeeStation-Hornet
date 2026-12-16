@@ -1,60 +1,61 @@
-@use 'sass:color';
-@use 'sass:meta';
-
-$generic: hsl(254.1, 11.1%, 30%);
-$accent: hsl(235.1, 35.2%, 47.8%);
-$accent-2: hsl(44.9, 100%, 50%);
-
-@use '../colors.scss' with (
-  $fg-map-keys: (),
-  $bg-map-keys: (),
-  $primary: $accent
-);
-@use '../base.scss' with (
-  $color-bg: color.scale($generic, $lightness: -45%),
-  $border-radius: 2px
-);
-
+// This theme is also applied to nested elements (e.g. popups in the
+// preferences menu), not only to the root element. Variables that tgui-core
+// derives from other variables are declared on :root and would not pick up
+// overrides made on a nested element, so they are re-declared here.
+.theme-generic-yellow:root,
 .theme-generic-yellow {
-  // Components
-  @include meta.load-css(
-    '../components/Button.scss',
-    $with: (
-      'color-default': $accent,
-      'color-transparent-text': rgba(227, 240, 255, 0.75)
-    )
-  );
-  @include meta.load-css(
-    '../components/ColorSelectBox.scss',
-    $with: ('color-default': color.scale($generic, $lightness: -20%))
-  );
-  @include meta.load-css(
-    '../components/ProgressBar.scss',
-    $with: (
-      'color-default-fill': $accent,
-      'background-color': rgba(0, 0, 0, 0.5)
-    )
-  );
-  @include meta.load-css('../components/Section.scss');
+  // Base
+  --color-base: hsl(254.1, 11.1%, 16.5%);
+  --color-primary: hsl(235.1, 35.2%, 47.8%);
+  --color-secondary: hsl(254.1, 11.1%, 15%);
+  --color-border-primary: hsla(235, 100%, 74.1%, 0.75);
+  --color-border-secondary: hsl(235, 100%, 74.1%);
 
-  @include meta.load-css(
-    '../components/Input.scss',
-    $with: ('border-color': hsl(235, 100%, 74.1%))
+  // Derived base variables
+  --color-base-start: hsl(
+    from var(--color-base) h s calc(l + var(--base-gradient-spread))
   );
+  --color-base-end: hsl(
+    from var(--color-base) h s calc(l - var(--base-gradient-spread))
+  );
+  --color-scrollbar-thumb: hsl(from var(--color-base) h s calc(l + 9.25));
+  --color-label: hsl(from var(--color-primary) h 17.5 57.5);
+
+  // Components
+  --button-background-default: var(--color-primary);
+  --button-color-transparent: hsla(212, 100%, 94.5%, 0.75);
+  --input-background: hsl(
+    from var(--color-base) h s var(--input-background-lightness)
+  );
+  --input-border-color: var(--color-border-primary);
+  --input-border-color-focus: var(--color-border-secondary);
+  --number-input-background: var(--input-background);
+  --number-input-border-color: var(--input-border-color);
+  --number-input-border-color-active: var(--input-border-color-focus);
+  --progress-bar-fill: var(--color-primary);
+  --progress-bar-background: hsla(0, 0%, 0%, 0.5);
+  --section-separator-color: var(--color-primary);
+  --tab-color-selected: hsl(from var(--color-primary) h s 90);
+  --tooltip-background: hsl(
+    from var(--color-base) h s var(--tooltip-background-lightness) / 0.85
+  );
+  --dropdown-menu-background: hsl(
+    from var(--color-base) h s calc(l - 5.5) / 0.85
+  );
+  --modal-background: var(--color-base);
 
   // Layouts
-  @include meta.load-css('../layouts/Layout.scss');
-  @include meta.load-css('../layouts/Window.scss');
-  @include meta.load-css(
-    '../layouts/TitleBar.scss',
-    $with: (
-      'background-color': color.scale($generic, $lightness: -50%),
-      'shadow-color': hsl(60, 100%, 50%) 21,
-      'shadow-color-core': $accent-2,
-      'shadow-core-height': 3px
-    )
-  );
-  @include meta.load-css('../layouts/PopupWindow.scss');
+  --titlebar-background: var(--color-secondary);
+  --titlebar-shadow-color: hsla(60, 100%, 50%, 0.13);
+  --titlebar-shadow-core: hsl(44.9, 100%, 50%);
+
+  .ColorSelectBox {
+    --color-select-box-default: hsl(254.1, 11.1%, 24%);
+  }
+
+  .TitleBar {
+    border-bottom-width: 3px;
+  }
 
   .Layout__content {
     background-image: url('../../assets/bg-beestation.svg');

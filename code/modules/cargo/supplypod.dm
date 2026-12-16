@@ -207,11 +207,16 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/closet/supplypod)
 		. += decal
 
 
-/obj/structure/closet/supplypod/tool_interact(obj/item/W, mob/user)
-	if(bluespace) //We dont want to worry about interacting with bluespace pods, as they are due to delete themselves soon anyways.
-		return FALSE
-	else
-		..()
+//We dont want to worry about interacting with bluespace pods, as they are due to delete themselves soon anyways.
+/obj/structure/closet/supplypod/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(bluespace)
+		return NONE
+	return ..()
+
+/obj/structure/closet/supplypod/item_interaction_secondary(mob/living/user, obj/item/tool, list/modifiers)
+	if(bluespace)
+		return NONE
+	return ..()
 
 /obj/structure/closet/supplypod/ex_act() //Explosions dont do SHIT TO US! This is because supplypods create explosions when they land.
 	return

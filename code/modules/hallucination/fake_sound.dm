@@ -1,6 +1,6 @@
 /// Hallucination that plays a fake sound somewhere nearby.
 /datum/hallucination/fake_sound
-	abstract_hallucination_parent = /datum/hallucination/fake_sound
+	abstract_type = /datum/hallucination/fake_sound
 
 	/// Volume of the fake sound
 	var/volume = 50
@@ -29,7 +29,7 @@
 	addtimer(CALLBACK(hallucinator, /mob/proc/playsound_local, source, sound_to_play, volume_override || volume, vary_override || sound_vary), delay)
 
 /datum/hallucination/fake_sound/normal
-	abstract_hallucination_parent = /datum/hallucination/fake_sound/normal
+	abstract_type = /datum/hallucination/fake_sound/normal
 	random_hallucination_weight = 5
 
 /datum/hallucination/fake_sound/normal/airlock
@@ -148,7 +148,7 @@
 	sound_type = 'sound/weapons/flash.ogg'
 
 /datum/hallucination/fake_sound/weird
-	abstract_hallucination_parent = /datum/hallucination/fake_sound/weird
+	abstract_type = /datum/hallucination/fake_sound/weird
 	random_hallucination_weight = 1
 
 	/// if FALSE, we will pass "null" in as the turf source, meaning the sound will just play without direction / etc.
@@ -218,9 +218,9 @@
 
 /datum/hallucination/fake_sound/weird/laugher
 	sound_type = list(
-		'sound/voice/human/womanlaugh.ogg',
-		'sound/voice/human/manlaugh1.ogg',
-		'sound/voice/human/manlaugh2.ogg',
+		'sound/mobs/humanoids/human/womanlaugh.ogg',
+		'sound/mobs/humanoids/human/manlaugh1.ogg',
+		'sound/mobs/humanoids/human/manlaugh2.ogg',
 	)
 
 /datum/hallucination/fake_sound/weird/phone

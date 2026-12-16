@@ -29,23 +29,21 @@
 
 //Xenobio control console
 /obj/machinery/computer/camera_advanced/xenobio
-	name = "Slime management console"
+	name = "slime management console"
 	desc = "A computer used for remotely handling slimes."
 	compatible_camera_networks = null // Will take the area's camera networks on Initialize()
 	circuit = /obj/item/circuitboard/computer/xenobiology
-	var/datum/action/innate/slime_place/slime_place_action
-	var/datum/action/innate/slime_pick_up/slime_up_action
-	var/datum/action/innate/feed_slime/feed_slime_action
-	var/datum/action/innate/monkey_recycle/monkey_recycle_action
-	var/datum/action/innate/slime_scan/scan_action
-	var/datum/action/innate/feed_potion/potion_action
-	var/datum/action/innate/hotkey_help/hotkey_help
 
-	var/obj/machinery/monkey_recycler/connected_recycler
+	/// Weakref to the monkey recycler connected to this console.
+	var/datum/weakref/connected_recycler_ref
+	/// The slimes stored inside the console
 	var/list/stored_slimes
+	/// The single slime potion stored inside the console
 	var/obj/item/slimepotion/slime/current_potion
+	/// The maximum amount of slimes that fit in the machine
 	var/max_slimes = 5
-	var/monkeys = 0
+	/// The amount of monkey cubes inside the machine
+	var/stored_monkeys = 0
 
 	icon_screen = "slime_comp"
 	icon_keyboard = "rd_key"
@@ -59,30 +57,31 @@
 
 /obj/machinery/computer/camera_advanced/xenobio/Initialize(mapload)
 	. = ..()
-	slime_place_action = new(src)
-	slime_up_action = new(src)
-	feed_slime_action = new(src)
-	monkey_recycle_action = new(src)
-	scan_action = new(src)
-	potion_action = new(src)
-	hotkey_help = new(src)
-	stored_slimes = list()
-	RegisterSignal(src, COMSIG_ATOM_CONTENTS_DEL, PROC_REF(on_contents_del))
-	for(var/obj/machinery/monkey_recycler/recycler in GLOB.monkey_recyclers)
-		if(get_area(recycler.loc) == get_area(loc))
-			connected_recycler = recycler
-			connected_recycler.connected += src
+	actions += new /datum/action/innate/slime_place(src)
+	actions += new /datum/action/innate/slime_pick_up(src)
+	actions += new /datum/action/innate/feed_slime(src)
+	actions += new /datum/action/innate/monkey_recycle(src)
+	actions += new /datum/action/innate/slime_scan(src)
+	actions += new /datum/action/innate/feed_potion(src)
+	actions += new /datum/action/innate/hotkey_help(src)
 
+	stored_slimes = list()
+
+/obj/machinery/computer/camera_advanced/xenobio/LateInitialize(mapload)
+	. = ..()
 	var/area/myarea = get_area(src)
+	for(var/obj/machinery/monkey_recycler/recycler as anything in GLOB.monkey_recyclers)
+		if(get_area(recycler) == myarea)
+			connected_recycler_ref = WEAKREF(recycler)
+			break
 	compatible_camera_networks = myarea.camera_networks.Copy()
 
 /obj/machinery/computer/camera_advanced/xenobio/Destroy()
-	stored_slimes = null
 	QDEL_NULL(current_potion)
-	for(var/i in contents)
-		var/mob/living/simple_animal/slime/S = i
-		if(istype(S))
-			S.forceMove(drop_location())
+	var/atom/drop_loc = drop_location()
+	for(var/mob/living/basic/slime/stored_slime as anything in stored_slimes)
+		stored_slime.forceMove(drop_loc)
+	stored_slimes = null
 	return ..()
 
 /obj/machinery/computer/camera_advanced/xenobio/examine(user)
@@ -90,6 +89,23 @@
 	var/area/myarea = get_area(src)
 	if(myarea.area_flags & XENOBIOLOGY_CONSOLE_DISALLOWED)
 		. += span_warning("[get_area_name(myarea)] lacks xenobiological compatibility. The console will not work here!")
+
+/obj/machinery/computer/camera_advanced/xenobio/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+	. = ..()
+	if(isslime(arrived))
+		var/mob/living/basic/slime/new_slime = arrived
+		new_slime.apply_status_effect(/datum/status_effect/grouped/stasis, XENOBIO_CONSOLE_TRAIT)
+		stored_slimes += new_slime
+
+/obj/machinery/computer/camera_advanced/xenobio/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(gone == current_potion)
+		current_potion = null
+	if(isslime(gone))
+		var/mob/living/basic/slime/leaving_slime = gone
+		leaving_slime.remove_status_effect(/datum/status_effect/grouped/stasis, XENOBIO_CONSOLE_TRAIT)
+		leaving_slime.handle_slime_stasis()
+		stored_slimes -= leaving_slime
 
 /obj/machinery/computer/camera_advanced/xenobio/CreateEye()
 	eyeobj = new /mob/camera/ai_eye/remote/xenobio(get_turf(src))
@@ -113,102 +129,178 @@
 
 /obj/machinery/computer/camera_advanced/xenobio/GrantActions(mob/living/user)
 	. = ..()
-
-	if(slime_up_action)
-		slime_up_action.Grant(user)
-		actions += slime_up_action
-
-	if(slime_place_action)
-		slime_place_action.Grant(user)
-		actions += slime_place_action
-
-	if(feed_slime_action)
-		feed_slime_action.Grant(user)
-		actions += feed_slime_action
-
-	if(monkey_recycle_action)
-		monkey_recycle_action.Grant(user)
-		actions += monkey_recycle_action
-
-	if(scan_action)
-		scan_action.Grant(user)
-		actions += scan_action
-
-	if(potion_action)
-		potion_action.Grant(user)
-		actions += potion_action
-
-	if(hotkey_help)
-		hotkey_help.Grant(user)
-		actions += hotkey_help
-
-	RegisterSignal(user, COMSIG_MOB_CTRL_CLICKED, PROC_REF(XenoClickCtrl))
-	RegisterSignal(user, COMSIG_MOB_ALTCLICKON, PROC_REF(XenoSlimeClickAlt))
-	RegisterSignal(user, COMSIG_XENO_SLIME_CLICK_SHIFT, PROC_REF(XenoSlimeClickShift))
-	RegisterSignal(user, COMSIG_XENO_TURF_CLICK_SHIFT, PROC_REF(XenoTurfClickShift))
-
-	//Checks for recycler on every interact, prevents issues with load order on certain maps.
-	if(!connected_recycler)
-		for(var/obj/machinery/monkey_recycler/recycler in GLOB.monkey_recyclers)
-			if(get_area(recycler.loc) == get_area(loc))
-				connected_recycler = recycler
-				connected_recycler.connected += src
+	RegisterSignal(user, COMSIG_MOB_CTRL_CLICKED, PROC_REF(user_ctrl_click))
+	RegisterSignal(user, COMSIG_MOB_ALTCLICKON, PROC_REF(user_alt_click))
+	RegisterSignal(user, COMSIG_CLICK_SHIFT, PROC_REF(user_shift_click))
 
 /obj/machinery/computer/camera_advanced/xenobio/remove_eye_control(mob/living/user)
 	UnregisterSignal(user, list(
 		COMSIG_MOB_CTRL_CLICKED,
 		COMSIG_MOB_ALTCLICKON,
-		COMSIG_XENO_SLIME_CLICK_SHIFT,
-		COMSIG_XENO_TURF_CLICK_SHIFT,
-		))
+		COMSIG_CLICK_SHIFT,
+	))
 	return ..()
 
-/obj/machinery/computer/camera_advanced/xenobio/proc/on_contents_del(datum/source, atom/deleted)
-	SIGNAL_HANDLER
+/obj/machinery/computer/camera_advanced/xenobio/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	// Handles inserting a slime potion into the console, potentially swapping out an existing one.
+	if(istype(tool, /obj/item/slimepotion/slime))
+		if(!user.transferItemToLoc(tool, src))
+			return ITEM_INTERACT_BLOCKING
 
-	if(current_potion == deleted)
-		current_potion = null
-	if(deleted in stored_slimes)
-		stored_slimes -= deleted
+		if(QDELETED(current_potion))
+			to_chat(user, span_notice("You load [tool] into the console's potion slot."))
+		else
+			to_chat(user, span_notice("You swap out [src]'s potion out with [tool]."))
+			try_put_in_hand(current_potion, user)
 
-/obj/machinery/computer/camera_advanced/xenobio/attackby(obj/item/O, mob/user, list/modifiers)
-	if(istype(O, /obj/item/food/monkeycube))
-		monkeys++
-		to_chat(user, span_notice("You feed [O] to [src]. It now has [monkeys] monkey cubes stored."))
-		qdel(O)
-		return
-	else if(istype(O, /obj/item/storage/bag))
-		var/obj/item/storage/P = O
-		var/loaded = FALSE
-		for(var/obj/G in P.contents)
-			if(istype(G, /obj/item/food/monkeycube))
-				loaded = TRUE
-				monkeys++
-				qdel(G)
-		if(loaded)
-			to_chat(user, span_notice("You fill [src] with the monkey cubes stored in [O]. [src] now has [monkeys] monkey cubes stored."))
-		return
-	else if(istype(O, /obj/item/slimepotion/slime))
-		var/replaced = FALSE
-		if(user && !user.transferItemToLoc(O, src))
-			return
-		if(!QDELETED(current_potion))
-			current_potion.forceMove(drop_location())
-			replaced = TRUE
-		current_potion = O
-		to_chat(user, span_notice("You load [O] in the console's potion slot[replaced ? ", replacing the one that was there before" : ""]."))
-		return
-	..()
+		current_potion = tool
+		return ITEM_INTERACT_SUCCESS
+
+	// Handles inserting a monkey cube into the console.
+	if(istype(tool, /obj/item/food/monkeycube))
+		stored_monkeys++
+		to_chat(user, span_notice("You feed [tool] to [src]. It now has [stored_monkeys] monkey cubes stored."))
+		qdel(tool)
+		return ITEM_INTERACT_SUCCESS
+
+	// Handles inserting any monkey cubes stored in the tool into the console.
+	if(istype(tool, /obj/item/storage/bag) || istype(tool, /obj/item/storage/box/monkeycubes))
+		var/loaded_any = FALSE
+		for(var/obj/item/food/monkeycube/cube in tool.contents)
+			loaded_any = TRUE
+			stored_monkeys++
+			qdel(cube)
+		if(!loaded_any)
+			return ITEM_INTERACT_BLOCKING
+		to_chat(user, span_notice("You fill [src] with the monkey cubes stored in [tool]. [src] now has [stored_monkeys] monkey cubes stored."))
+		return ITEM_INTERACT_SUCCESS
+
+	return NONE
 
 REGISTER_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 
 DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
-	if (istype(buffer,/obj/machinery/monkey_recycler) && connected_recycler != buffer)
-		to_chat(user, span_notice("You link [src] with [buffer] in [buffer_parent] buffer."))
-		connected_recycler = buffer
-		connected_recycler.connected += src
+	var/datum/weakref/buffer_weakref = WEAKREF(buffer)
+	if (istype(buffer, /obj/machinery/monkey_recycler) && connected_recycler_ref != buffer_weakref)
+		balloon_alert(user, "linked recycler")
+		connected_recycler_ref = buffer_weakref
 		return COMPONENT_BUFFER_RECEIVED
 	return NONE
+
+/// Validates whether the target turf can be interacted with.
+/obj/machinery/computer/camera_advanced/xenobio/proc/validate_turf(mob/living/user, turf/open/target_turf)
+	if(!GLOB.cameranet.checkTurfVis(target_turf))
+		target_turf.balloon_alert(user, "outside of view!")
+		return FALSE
+
+	var/area/turfarea = get_area(target_turf)
+	var/mob/camera/ai_eye/remote/xenobio/remote_eye = user.remote_control
+	if(turfarea.name != remote_eye.allowed_area && !(turfarea.area_flags & XENOBIOLOGY_COMPATIBLE))
+		target_turf.balloon_alert(user, "invalid area!")
+		return FALSE
+
+	return TRUE
+
+///Places every slime in storage on target turf
+/obj/machinery/computer/camera_advanced/xenobio/proc/slime_place(turf/open/target_turf)
+	for(var/mob/living/basic/slime/stored_slime as anything in stored_slimes)
+		stored_slime.forceMove(target_turf)
+		stored_slime.visible_message(span_notice("[stored_slime] warps in!"))
+
+///Places every slime not controlled by a player into the internal storage, respecting its limits
+///Returns TRUE to signal it hitting the limit, in case its being called from a loop and we want it to stop
+/obj/machinery/computer/camera_advanced/xenobio/proc/slime_pickup(mob/living/user, mob/living/basic/slime/target_slime)
+	if(target_slime in stored_slimes)
+		// It's possible for this proc to be called on a slime that's already being picked up,
+		// so we need to check whether we already have to avoid duplicate entries.
+		return FALSE
+	if(stored_slimes.len >= max_slimes)
+		to_chat(user, span_warning("Slime storage is full."))
+		return TRUE
+	if(target_slime.ckey)
+		to_chat(user, span_warning("The slime wiggled free!"))
+		return FALSE
+	if(target_slime.buckled)
+		target_slime.stop_feeding(silent = TRUE)
+	target_slime.visible_message(span_notice("[target_slime] vanishes in a flash of light!"))
+	target_slime.forceMove(src)
+
+	return FALSE
+
+///Places one monkey, if possible
+/obj/machinery/computer/camera_advanced/xenobio/proc/feed_slime(mob/living/user, turf/open/target_turf)
+	if(stored_monkeys < 1)
+		to_chat(user, span_warning("[src] needs to have at least 1 monkey stored. Currently has [stored_monkeys] monkeys stored."))
+		return
+
+	var/mob/living/carbon/monkey/food = new(target_turf, TRUE, user)
+	if (QDELETED(food))
+		return
+
+	food.apply_status_effect(/datum/status_effect/slime_food, user)
+	stored_monkeys--
+	stored_monkeys = round(stored_monkeys, 0.1) //Prevents rounding errors
+	to_chat(user, span_notice("[src] now has [stored_monkeys] monkeys stored."))
+
+/// Check whether we can recycle monkeys at all. Optionally, displays a balloon alert over a target atom for feedback.
+/obj/machinery/computer/camera_advanced/xenobio/proc/can_recycle_monkeys(mob/living/user, atom/target_atom)
+	PRIVATE_PROC(TRUE)
+	var/obj/machinery/monkey_recycler/connected_recycler = connected_recycler_ref?.resolve()
+	if(isnull(connected_recycler))
+		to_chat(user, span_warning("There is no connected monkey recycler. Use a multitool to link one."))
+		if(target_atom)
+			target_atom.balloon_alert(user, "no recycler linked!")
+		return FALSE
+	return TRUE
+
+/// Check whether we can recycle the target monkey. Optionally takes in a user to display errors to.
+/obj/machinery/computer/camera_advanced/xenobio/proc/can_recycle_target_monkey(mob/living/carbon/monkey/target_monkey, mob/living/user)
+	PRIVATE_PROC(TRUE)
+	if(!ismonkey(target_monkey))
+		if(user)
+			target_monkey.balloon_alert(user, "not a monkey!")
+		return FALSE
+	if(target_monkey.stat != DEAD)
+		if(user)
+			target_monkey.balloon_alert(user, "not dead!")
+		return FALSE
+	return TRUE
+
+/// Attempts to recycle any monkeys on the targeted turf.
+/obj/machinery/computer/camera_advanced/xenobio/proc/try_recycle_monkeys_on_turf(mob/living/user, turf/target_turf)
+	if(!can_recycle_monkeys(user, target_turf))
+		return FALSE
+
+	var/monkey_found = FALSE
+	for(var/mob/living/carbon/monkey/target_monkey in target_turf)
+		if(!can_recycle_target_monkey(target_monkey))
+			continue
+		recycle_monkey(target_monkey, user)
+		monkey_found = TRUE
+
+	return monkey_found
+
+/// Attempts to recycle the targeted human.
+/obj/machinery/computer/camera_advanced/xenobio/proc/try_recycle_target_monkey(mob/living/user, mob/living/carbon/monkey/target_monkey, silence_errors = FALSE)
+	if(!can_recycle_target_monkey(target_monkey, user))
+		return FALSE
+	if(!can_recycle_monkeys(user, target_monkey))
+		return FALSE
+
+	recycle_monkey(target_monkey, user)
+	return TRUE
+
+/// Recycles a given monkey.
+/obj/machinery/computer/camera_advanced/xenobio/proc/recycle_monkey(mob/living/carbon/monkey/target_monkey, mob/living/user)
+	var/obj/machinery/monkey_recycler/connected_recycler = connected_recycler_ref?.resolve()
+	if(isnull(connected_recycler))
+		return
+
+	target_monkey.visible_message(span_notice("[target_monkey] vanishes as [target_monkey.p_theyre()] reclaimed for recycling!"))
+	connected_recycler.use_power(500 WATT)
+	stored_monkeys += connected_recycler.cube_production
+	stored_monkeys = round(stored_monkeys, 0.1) //Prevents rounding errors
+	qdel(target_monkey)
 
 /datum/action/innate/slime_place
 	name = "Place Slimes"
@@ -218,17 +310,14 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 /datum/action/innate/slime_place/on_activate()
 	if(!master || !isliving(owner))
 		return
-	var/mob/living/C = owner
-	var/mob/camera/ai_eye/remote/xenobio/remote_eye = C.remote_control
-	var/obj/machinery/computer/camera_advanced/xenobio/X = master
+	var/mob/living/living_owner = owner
+	var/turf/eye_turf = get_turf(living_owner.remote_control)
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
 
-	if(GLOB.cameranet.checkTurfVis(remote_eye.loc))
-		for(var/mob/living/simple_animal/slime/S in X.stored_slimes)
-			S.forceMove(remote_eye.loc)
-			S.visible_message("[S] warps in!")
-			X.stored_slimes -= S
-	else
-		to_chat(owner, span_warning("Target is not near a camera. Cannot proceed."))
+	if(!xeno_console.validate_turf(owner, eye_turf))
+		return
+
+	xeno_console.slime_place(eye_turf)
 
 /datum/action/innate/slime_pick_up
 	name = "Pick up Slime"
@@ -238,23 +327,16 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 /datum/action/innate/slime_pick_up/on_activate()
 	if(!master || !isliving(owner))
 		return
-	var/mob/living/C = owner
-	var/mob/camera/ai_eye/remote/xenobio/remote_eye = C.remote_control
-	var/obj/machinery/computer/camera_advanced/xenobio/X = master
+	var/mob/living/living_owner = owner
+	var/turf/eye_turf = get_turf(living_owner.remote_control)
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
 
-	if(GLOB.cameranet.checkTurfVis(remote_eye.loc))
-		for(var/mob/living/simple_animal/slime/S in remote_eye.loc)
-			if(X.stored_slimes.len >= X.max_slimes)
-				break
-			if(!S.ckey)
-				if(S.buckled)
-					S.Feedstop(silent = TRUE)
-				S.visible_message("[S] vanishes in a flash of light!")
-				S.forceMove(X)
-				X.stored_slimes += S
-	else
-		to_chat(owner, span_warning("Target is not near a camera. Cannot proceed."))
+	if(!xeno_console.validate_turf(living_owner, eye_turf))
+		return
 
+	for(var/mob/living/basic/slime/target_slime in eye_turf)
+		if(xeno_console.slime_pickup(living_owner, target_slime)) ///Returns true if we hit our slime pickup limit
+			break
 
 /datum/action/innate/feed_slime
 	name = "Feed Slimes"
@@ -264,50 +346,31 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 /datum/action/innate/feed_slime/on_activate()
 	if(!master || !isliving(owner))
 		return
-	var/mob/living/C = owner
-	var/mob/camera/ai_eye/remote/xenobio/remote_eye = C.remote_control
-	var/obj/machinery/computer/camera_advanced/xenobio/X = master
+	var/mob/living/living_owner = owner
+	var/turf/eye_turf = get_turf(living_owner.remote_control)
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
 
-	if(GLOB.cameranet.checkTurfVis(remote_eye.loc))
-		if(X.monkeys >= 1)
-			var/mob/living/carbon/monkey/food = new /mob/living/carbon/monkey(remote_eye.loc, TRUE, owner)
-			if (!QDELETED(food))
-				X.monkeys--
-				X.monkeys = round(X.monkeys, 0.1)		//Prevents rounding errors
-				to_chat(owner, "[X] now has [X.monkeys] monkeys stored.")
-		else
-			to_chat(owner, "[X] needs to have at least 1 monkey stored. Currently has [X.monkeys] monkeys stored.")
-	else
-		to_chat(owner, span_notice("Target is not near a camera. Cannot proceed."))
+	if(!xeno_console.validate_turf(living_owner, eye_turf))
+		return
 
+	xeno_console.feed_slime(living_owner, eye_turf)
 
 /datum/action/innate/monkey_recycle
 	name = "Recycle Monkeys"
 	button_icon = 'icons/hud/actions/actions_silicon.dmi'
 	button_icon_state = "monkey_up"
 
-/datum/action/innate/monkey_recycle/on_activate()
+/datum/action/innate/monkey_recycle/on_activate(mob/user, atom/target)
 	if(!master || !isliving(owner))
 		return
-	var/mob/living/C = owner
-	var/mob/camera/ai_eye/remote/xenobio/remote_eye = C.remote_control
-	var/obj/machinery/computer/camera_advanced/xenobio/X = master
-	var/obj/machinery/monkey_recycler/recycler = X.connected_recycler
+	var/mob/living/living_owner = owner
+	var/turf/eye_turf = get_turf(living_owner.remote_control)
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
 
-	if(!recycler)
-		to_chat(owner, span_notice("There is no connected monkey recycler.  Use a multitool to link one."))
+	if(!xeno_console.validate_turf(living_owner, eye_turf))
 		return
-	if(GLOB.cameranet.checkTurfVis(remote_eye.loc))
-		for(var/mob/living/carbon/monkey/M in remote_eye.loc)
-			if(M.stat)
-				M.visible_message("[M] vanishes as [M.p_theyre()] reclaimed for recycling!")
-				recycler.use_power(500)
-				X.monkeys += recycler.cube_production
-				X.monkeys = round(X.monkeys, 0.1)		//Prevents rounding errors
-				qdel(M)
-				to_chat(owner, "[X] now has [X.monkeys] monkeys available.")
-	else
-		to_chat(owner, span_warning("Target is not near a camera. Cannot proceed."))
+
+	xeno_console.try_recycle_monkeys_on_turf(living_owner, eye_turf)
 
 /datum/action/innate/slime_scan
 	name = "Scan Slime"
@@ -317,14 +380,15 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 /datum/action/innate/slime_scan/on_activate()
 	if(!master || !isliving(owner))
 		return
-	var/mob/living/C = owner
-	var/mob/camera/ai_eye/remote/xenobio/remote_eye = C.remote_control
+	var/mob/living/living_owner = owner
+	var/turf/eye_turf = get_turf(living_owner.remote_control)
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
 
-	if(GLOB.cameranet.checkTurfVis(remote_eye.loc))
-		for(var/mob/living/simple_animal/slime/S in remote_eye.loc)
-			slime_scan(S, C)
-	else
-		to_chat(owner, span_warning("Target is not near a camera. Cannot proceed."))
+	if(!xeno_console.validate_turf(living_owner, eye_turf))
+		return
+
+	for(var/mob/living/basic/slime/scanned_slime in eye_turf)
+		slime_scan(scanned_slime, living_owner)
 
 /datum/action/innate/feed_potion
 	name = "Apply Potion"
@@ -335,20 +399,20 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 	if(!master || !isliving(owner))
 		return
 
-	var/mob/living/C = owner
-	var/mob/camera/ai_eye/remote/xenobio/remote_eye = C.remote_control
-	var/obj/machinery/computer/camera_advanced/xenobio/X = master
+	var/mob/living/living_owner = owner
+	var/turf/eye_turf = get_turf(living_owner.remote_control)
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
 
-	if(QDELETED(X.current_potion))
+	if(!xeno_console.validate_turf(owner, eye_turf))
+		return
+
+	if(QDELETED(xeno_console.current_potion))
 		to_chat(owner, span_warning("No potion loaded."))
 		return
 
-	if(GLOB.cameranet.checkTurfVis(remote_eye.loc))
-		for(var/mob/living/simple_animal/slime/S in remote_eye.loc)
-			X.current_potion.interact_with_atom(S, C)
-			break
-	else
-		to_chat(owner, span_warning("Target is not near a camera. Cannot proceed."))
+	for(var/mob/living/basic/slime/potioned_slime in eye_turf)
+		xeno_console.current_potion.interact_with_atom(potioned_slime, living_owner)
+		break
 
 /datum/action/innate/hotkey_help
 	name = "Hotkey Help"
@@ -358,170 +422,75 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 /datum/action/innate/hotkey_help/on_activate()
 	if(!master || !isliving(owner))
 		return
-	to_chat(owner, "<b>Click shortcuts:</b>")
-	to_chat(owner, "Shift-click a slime to pick it up, or the floor to drop all held slimes.")
-	to_chat(owner, "Ctrl-click a slime to scan it.")
-	to_chat(owner, "Alt-click a slime to feed it a potion.")
-	to_chat(owner, "Ctrl-click or a dead monkey to recycle it, or the floor to place a new monkey.")
 
-//
-// Alternate clicks for slime, monkey and open turf if using a xenobio console
+	var/static/assembled_text
+	if(!assembled_text)
+		var/list/render_list = list(
+			"<b>Click shortcuts:</b>",
+			"&bull; Shift-click a slime to pick it up, or the floor to drop all held slimes.",
+			"&bull; Ctrl-click a slime to scan it.",
+			"&bull; Alt-click a slime to feed it a potion.",
+			"&bull; Ctrl-click a dead monkey to recycle it, or the floor to place a new monkey.",
+		)
+		assembled_text = examine_block(jointext(render_list, "\n"))
 
-//Picks up slime
-/mob/living/simple_animal/slime/ShiftClick(mob/user)
-	SEND_SIGNAL(user, COMSIG_XENO_SLIME_CLICK_SHIFT, src)
-	..()
+	to_chat(owner, assembled_text)
 
-//Place slimes
-/turf/open/ShiftClick(mob/user)
-	SEND_SIGNAL(user, COMSIG_XENO_TURF_CLICK_SHIFT, src)
-	..()
-
-//Feeds a potion to slime
-/obj/machinery/computer/camera_advanced/xenobio/proc/XenoSlimeClickAlt(mob/living/user, mob/living/simple_animal/slime/S)
+/// Feeds a stored potion to a slime
+/obj/machinery/computer/camera_advanced/xenobio/proc/user_alt_click(mob/living/user, atom/target)
 	SIGNAL_HANDLER
 
-	. = COMSIG_MOB_CANCEL_CLICKON
-	if(!isslime(S))
-		return
+	if(!isslime(target))
+		return NONE
 
-	if(!GLOB.cameranet.checkTurfVis(S.loc))
-		to_chat(user, span_warning("Target is not near a camera. Cannot proceed."))
-		return
-	var/mob/living/C = user
-	var/mob/camera/ai_eye/remote/xenobio/E = C.remote_control
-	var/obj/machinery/computer/camera_advanced/xenobio/X = E.origin
-	var/area/mobarea = get_area(S.loc)
-	if(mobarea.area_flags & XENOBIOLOGY_CONSOLE_DISALLOWED)
-		to_chat(C, span_warning("This area does not support xenobiological manipulation."))
-		return
-	if(QDELETED(X.current_potion))
-		to_chat(C, span_warning("No potion loaded."))
-		return
-	if(mobarea.name == E.allowed_area || (mobarea.area_flags & XENOBIOLOGY_COMPATIBLE))
-		X.current_potion.interact_with_atom(S, C)
+	var/turf/slime_turf = get_turf(target)
+	if(!validate_turf(user, slime_turf))
+		return COMSIG_MOB_CANCEL_CLICKON
 
-//Picks up slime
-/obj/machinery/computer/camera_advanced/xenobio/proc/XenoSlimeClickShift(mob/living/user, mob/living/simple_animal/slime/S)
-	SIGNAL_HANDLER
+	if(QDELETED(current_potion))
+		to_chat(user, span_warning("No potion loaded."))
+		return COMSIG_MOB_CANCEL_CLICKON
 
-	if(!GLOB.cameranet.checkTurfVis(S.loc))
-		to_chat(user, span_warning("Target is not near a camera. Cannot proceed."))
-		return
-	var/mob/living/C = user
-	var/mob/camera/ai_eye/remote/xenobio/E = C.remote_control
-	var/obj/machinery/computer/camera_advanced/xenobio/X = E.origin
-	var/area/mobarea = get_area(S.loc)
-	if(mobarea.area_flags & XENOBIOLOGY_CONSOLE_DISALLOWED)
-		to_chat(C, span_warning("This area does not support xenobiological manipulation."))
-		return
-	if(mobarea.name == E.allowed_area || (mobarea.area_flags & XENOBIOLOGY_COMPATIBLE))
-		if(X.stored_slimes.len >= X.max_slimes)
-			to_chat(C, span_warning("Slime storage is full."))
-			return
-		if(S.ckey)
-			to_chat(C, span_warning("The slime wiggled free!"))
-			return
-		if(S.buckled)
-			S.Feedstop(silent = TRUE)
-		S.visible_message("[S] vanishes in a flash of light!")
-		S.forceMove(X)
-		X.stored_slimes += S
-
-//Place slimes
-/obj/machinery/computer/camera_advanced/xenobio/proc/XenoTurfClickShift(mob/living/user, turf/open/T)
-	SIGNAL_HANDLER
-
-	if(!GLOB.cameranet.checkTurfVis(T))
-		to_chat(user, span_warning("Target is not near a camera. Cannot proceed."))
-		return
-	var/mob/living/C = user
-	var/mob/camera/ai_eye/remote/xenobio/E = C.remote_control
-	var/obj/machinery/computer/camera_advanced/xenobio/X = E.origin
-	var/area/turfarea = get_area(T)
-	if(turfarea.area_flags & XENOBIOLOGY_CONSOLE_DISALLOWED)
-		to_chat(C, span_warning("This area does not support xenobiological manipulation."))
-		return
-	if(turfarea.name == E.allowed_area || (turfarea.area_flags & XENOBIOLOGY_COMPATIBLE))
-		for(var/mob/living/simple_animal/slime/S in X.stored_slimes)
-			S.forceMove(T)
-			S.visible_message("[S] warps in!")
-			X.stored_slimes -= S
-
-/obj/machinery/computer/camera_advanced/xenobio/proc/XenoClickCtrl(mob/living/user, atom/target)
-	SIGNAL_HANDLER
-
-	if(isopenturf(target))
-		XenoTurfClickCtrl(user, target)
-	else if(ismonkey(target))
-		XenoMonkeyClickCtrl(user, target)
-	else if(isslime(target))
-		XenoSlimeClickCtrl(user, target)
-
+	INVOKE_ASYNC(current_potion, TYPE_PROC_REF(/obj/item/slimepotion/slime, interact_with_atom), target, user)
 	return COMSIG_MOB_CANCEL_CLICKON
 
-//Place monkey
-/obj/machinery/computer/camera_advanced/xenobio/proc/XenoTurfClickCtrl(mob/living/user, turf/open/T)
-	if(!isopenturf(T))
-		return
+/// Handles console user shift-clicking
+/obj/machinery/computer/camera_advanced/xenobio/proc/user_shift_click(mob/living/user, atom/target)
+	SIGNAL_HANDLER
 
-	if(!GLOB.cameranet.checkTurfVis(T))
-		to_chat(user, span_warning("Target is not near a camera. Cannot proceed."))
-		return
-	var/mob/living/C = user
-	var/mob/camera/ai_eye/remote/xenobio/E = C.remote_control
-	var/obj/machinery/computer/camera_advanced/xenobio/X = E.origin
-	var/area/turfarea = get_area(T)
-	if(turfarea.area_flags & XENOBIOLOGY_CONSOLE_DISALLOWED)
-		to_chat(C, span_warning("This area does not support xenobiological manipulation."))
-		return
-	if(turfarea.name == E.allowed_area || (turfarea.area_flags & XENOBIOLOGY_COMPATIBLE))
-		if(X.monkeys >= 1)
-			var/mob/living/carbon/monkey/food = new /mob/living/carbon/monkey(T, TRUE, C)
-			if (!QDELETED(food))
-				X.monkeys--
-				X.monkeys = round(X.monkeys, 0.1)		//Prevents rounding errors
-				to_chat(C, "[X] now has [X.monkeys] monkeys stored.")
-		else
-			to_chat(C, "[X] needs to have at least 1 monkey stored. Currently has [X.monkeys] monkeys stored.")
+	// Picks up a slime, and places them in the internal storage.
+	if(isslime(target))
+		if(validate_turf(user, get_turf(target)))
+			slime_pickup(user, target)
+		return COMSIG_MOB_CANCEL_CLICKON
 
-//Pick up monkey
-/obj/machinery/computer/camera_advanced/xenobio/proc/XenoMonkeyClickCtrl(mob/living/user, mob/living/carbon/monkey/M)
-	if(!ismonkey(M))
-		return
+	// Places all slimes from the internal storage.
+	if(isopenturf(target))
+		if(validate_turf(user, target))
+			slime_place(target)
+		return COMSIG_MOB_CANCEL_CLICKON
+	return NONE
 
-	if(!GLOB.cameranet.checkTurfVis(M.loc))
-		to_chat(user, span_warning("Target is not near a camera. Cannot proceed."))
-		return
-	var/mob/living/C = user
-	var/mob/camera/ai_eye/remote/xenobio/E = C.remote_control
-	var/obj/machinery/computer/camera_advanced/xenobio/X = E.origin
-	var/area/mobarea = get_area(M.loc)
-	if(mobarea.area_flags & XENOBIOLOGY_CONSOLE_DISALLOWED)
-		to_chat(C, span_warning("This area does not support xenobiological manipulation."))
-		return
-	if(!X.connected_recycler)
-		to_chat(C, span_notice("There is no connected monkey recycler.  Use a multitool to link one."))
-		return
-	if(mobarea.name == E.allowed_area || (mobarea.area_flags & XENOBIOLOGY_COMPATIBLE))
-		if(!M.stat)
-			return
-		M.visible_message("[M] vanishes as [p_theyre()] reclaimed for recycling!")
-		X.connected_recycler.use_power(500)
-		X.monkeys += connected_recycler.cube_production
-		X.monkeys = round(X.monkeys, 0.1)		//Prevents rounding errors
-		qdel(M)
-		to_chat(C, "[X] now has [X.monkeys] monkeys available.")
+/// Handles console user ctrl-clicking, forwards to other procs based on target type.
+/obj/machinery/computer/camera_advanced/xenobio/proc/user_ctrl_click(mob/living/user, atom/target)
+	SIGNAL_HANDLER
 
-// Scans slime
-/obj/machinery/computer/camera_advanced/xenobio/proc/XenoSlimeClickCtrl(mob/living/user, mob/living/simple_animal/slime/S)
-	if(!GLOB.cameranet.checkTurfVis(S.loc))
-		to_chat(user, span_warning("Target is not near a camera. Cannot proceed."))
-		return
-	var/mob/camera/ai_eye/remote/xenobio/E = user.remote_control
-	var/area/mobarea = get_area(S.loc)
-	if(mobarea.area_flags & XENOBIOLOGY_CONSOLE_DISALLOWED)
-		to_chat(user, span_warning("This area does not support xenobiological manipulation."))
-		return
-	if(mobarea.name == E.allowed_area || (mobarea.area_flags & XENOBIOLOGY_COMPATIBLE))
-		slime_scan(S, user)
+	// Attempts to recycle all monkeys on the turf, otherwise places a monkey from the internal storage.
+	if(isopenturf(target))
+		// Attempt to recycle any monkeys on the turf first.
+		if(validate_turf(user, target) && !try_recycle_monkeys_on_turf(user, target))
+			feed_slime(user, target)
+		return COMSIG_MOB_CANCEL_CLICKON
+
+	// Picks up a dead monkey for recycling.
+	if(ismonkey(target))
+		if(validate_turf(user, get_turf(target)))
+			try_recycle_target_monkey(user, target)
+		return COMSIG_MOB_CANCEL_CLICKON
+
+	// Scans the target slime.
+	if(isslime(target))
+		if(validate_turf(user, get_turf(target)))
+			slime_scan(target, user)
+		return COMSIG_MOB_CANCEL_CLICKON
+	return NONE

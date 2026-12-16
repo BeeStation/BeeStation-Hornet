@@ -3,19 +3,13 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "b" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/rack,
 /obj/item/storage/toolbox/mechanical,
 /turf/open/floor/plating,
 /area/template_noop)
 "e" = (
 /obj/effect/decal/cleanable/glass,
-/turf/open/floor/plating,
-/area/template_noop)
-"f" = (
-/obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
 "g" = (
@@ -36,15 +30,11 @@
 	pixel_y = 2
 	},
 /obj/item/reagent_containers/cup/soda_cans/space_up,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/iron,
 /area/template_noop)
 "j" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/structure/grille/broken,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -58,9 +48,7 @@
 /area/template_noop)
 "m" = (
 /obj/structure/curtain,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "n" = (
@@ -72,11 +60,6 @@
 	dir = 4
 	},
 /obj/structure/cable,
-/turf/open/floor/plating,
-/area/template_noop)
-"q" = (
-/obj/effect/spawner/random/trash/grille_or_waste,
-/obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
 "r" = (
@@ -93,6 +76,10 @@
 /obj/item/wirerod,
 /turf/open/floor/carpet,
 /area/template_noop)
+"v" = (
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/plating,
+/area/template_noop)
 "w" = (
 /obj/structure/table,
 /obj/item/reagent_containers/cup/soda_cans/shamblers{
@@ -100,9 +87,7 @@
 	pixel_y = 7
 	},
 /obj/item/reagent_containers/cup/soda_cans/space_up,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "x" = (
@@ -123,9 +108,7 @@
 "B" = (
 /obj/structure/table,
 /obj/effect/spawner/random/maintenance/two,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/iron,
 /area/template_noop)
 "C" = (
@@ -148,9 +131,16 @@
 /area/template_noop)
 "G" = (
 /obj/structure/reagent_dispensers/watertank,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
+/turf/open/floor/plating,
+/area/template_noop)
+"I" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/template_noop)
+"K" = (
+/obj/effect/spawner/random/trash/grille_or_waste,
+/obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
 "M" = (
@@ -166,7 +156,7 @@
 /turf/open/floor/carpet,
 /area/template_noop)
 "P" = (
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "Q" = (
@@ -181,9 +171,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "R" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "S" = (
@@ -202,9 +190,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "V" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/structure/closet,
 /obj/effect/spawner/random/maintenance/eight,
 /turf/open/floor/plating,
@@ -213,16 +199,12 @@
 /obj/structure/grille/broken,
 /turf/open/floor/plating,
 /area/template_noop)
-"X" = (
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/plating,
-/area/template_noop)
 
 (1,1,1) = {"
 a
 a
 e
-f
+I
 R
 a
 a
@@ -239,7 +221,7 @@ g
 g
 g
 g
-q
+K
 W
 "}
 (3,1,1) = {"
@@ -259,12 +241,12 @@ a
 g
 i
 A
-X
+v
 x
 p
 g
 j
-q
+K
 "}
 (5,1,1) = {"
 z
@@ -300,7 +282,7 @@ k
 F
 C
 a
-f
+I
 "}
 (8,1,1) = {"
 a

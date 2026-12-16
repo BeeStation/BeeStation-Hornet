@@ -76,6 +76,8 @@
 
 	switch (action)
 		if ("print")
+			if (materials.silo && !materials.silo.can_user_access(usr))
+				return TRUE
 			var/design_id = text2num(params["designId"])
 
 			if (design_id < 1 || design_id > length(scanned_designs))
@@ -93,9 +95,11 @@
 
 			balloon_alert_to_viewers("printed [design["name"]]")
 			materials.mat_container?.use_materials(design["materials"])
-			materials.silo_log(src, "printed", -1, design["name"], design["materials"])
+			materials.silo_log(src, "printed", -1, design["name"], design["materials"], usr)
 			print_module(design)
 		if ("remove_mat")
+			if (materials.silo && !materials.silo.can_user_access(usr))
+				return TRUE
 			var/datum/material/material = locate(params["ref"])
 			var/amount = text2num(params["amount"])
 

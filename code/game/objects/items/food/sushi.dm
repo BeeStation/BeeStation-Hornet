@@ -10,6 +10,7 @@
 		)
 	tastes = list("sushi" = 1)
 	w_class = WEIGHT_CLASS_NORMAL
+	crafting_complexity = FOOD_COMPLEXITY_2
 	var/obj/item/food/sushi_slice/slice_type /// type is spawned 4 at a time and replaces this cake when processed by cutting tool
 	var/yield = 4 /// yield of sliced sushi, default is 4
 
@@ -29,6 +30,7 @@
 		)
 	tastes = list("sushi" = 1)
 	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_2
 
 /obj/item/food/seaweed_sheet
 	name = "seaweed sheet"
@@ -89,6 +91,7 @@
 		)
 	tastes = list("boiled rice" = 4, "fish" = 2, "spicyness" = 2)
 	foodtypes = MEAT
+	crafting_complexity = FOOD_COMPLEXITY_3
 	slice_type = /obj/item/food/sushi_slice/spicyfilet
 
 /obj/item/food/sushi_slice/spicyfilet
@@ -103,6 +106,7 @@
 		)
 	tastes = list("boiled rice" = 4, "fish" = 2, "spicyness" = 2)
 	foodtypes = MEAT
+	crafting_complexity = FOOD_COMPLEXITY_3
 
 /obj/item/food/sushi_roll/futomaki
 	name = "futomaki sushi roll"
@@ -115,6 +119,7 @@
 	)
 	tastes = list("boiled rice" = 4, "fish" = 5, "egg" = 3, "dried seaweed" = 2)
 	foodtypes = MEAT
+	crafting_complexity = FOOD_COMPLEXITY_3
 	slice_type = /obj/item/food/sushi_slice/futomaki
 
 /obj/item/food/sushi_slice/futomaki
@@ -128,6 +133,7 @@
 	)
 	tastes = list("boiled rice" = 4, "fish" = 5, "egg" = 3, "dried seaweed" = 2, "cabbage" = 2)
 	foodtypes = MEAT
+	crafting_complexity = FOOD_COMPLEXITY_3
 
 /obj/item/food/sushi_roll/philadelphia
 	name = "Philadelphia sushi roll"
@@ -140,6 +146,7 @@
 	)
 	tastes = list("boiled rice" = 4, "fish" = 5, "creamy cheese" = 3, "dried seaweed" = 2, "cabbage" = 2)
 	foodtypes = MEAT | DAIRY
+	crafting_complexity = FOOD_COMPLEXITY_3
 	slice_type = /obj/item/food/sushi_slice/philadelphia
 
 /obj/item/food/sushi_slice/philadelphia
@@ -153,6 +160,7 @@
 	)
 	tastes = list("boiled rice" = 4, "fish" = 5, "creamy cheese" = 3, "dried seaweed" = 2, "cabbage" = 2)
 	foodtypes = MEAT | DAIRY
+	crafting_complexity = FOOD_COMPLEXITY_3
 
 /obj/item/food/nigiri_sushi
 	name = "nigiri sushi"
@@ -167,4 +175,5 @@
 	tastes = list("boiled rice" = 4, "fish filet" = 2, "soy sauce" = 2)
 	foodtypes = MEAT | RAW
 	w_class = WEIGHT_CLASS_SMALL
+	crafting_complexity = FOOD_COMPLEXITY_2
 

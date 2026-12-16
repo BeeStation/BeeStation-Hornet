@@ -510,7 +510,7 @@
 
 /obj/item/card/id/attack_self(mob/user)
 	if(Adjacent(user))
-		var/id_href = "<a href='byond://?src=[REF(user)];see_id=1;id_ref=[REF(src)];id_name=[registered_name];examine_time=[world.time]'>[src.name]</a>"
+		var/id_href = "<a href='byond://?src=[REF(user)];see_id=1;id_ref=[REF(src)];id_name=[url_encode(registered_name)];examine_time=[world.time]'>[src.name]</a>"
 		user.visible_message(
 			span_notice("[user] shows you [id_href]"),
 			span_notice("You show \the [id_href]."),

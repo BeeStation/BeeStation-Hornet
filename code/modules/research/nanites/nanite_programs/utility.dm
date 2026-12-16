@@ -331,7 +331,7 @@
 	var/datum/nanite_extra_setting/bn_icon = extra_settings[NES_ICON]
 	if(!button)
 		var/datum/nanite_extra_setting/bn_color = extra_settings[NES_COLOR]
-		button = new(src, bn_name.get_value(), bn_icon.get_value(), bn_color?.get_value() || "red")
+		button = new(src, html_encode(bn_name.get_value()), bn_icon.get_value(), bn_color?.get_value() || "red")
 	button.Grant(host_mob)
 
 /datum/nanite_program/dermal_button/copy_extra_settings_to(datum/nanite_program/dermal_button/target)
@@ -433,7 +433,7 @@
 		return FALSE
 	if(!iscarbon(host_mob))
 		return FALSE
-	if(host_mob.blood_volume <= 0)
+	if(host_mob.get_blood_volume() <= 0)
 		return FALSE
 	if(ishuman(host_mob))
 		var/mob/living/carbon/human/host_human = host_mob
@@ -441,4 +441,4 @@
 			return FALSE
 
 /datum/nanite_program/vampire/active_effect()
-	host_mob.blood_volume = max(host_mob.blood_volume - 1.5, 0)
+	host_mob.adjust_blood_volume(-1.5)

@@ -96,7 +96,11 @@
 		return 1
 	return ..()
 
-/mob/living/simple_animal/hostile/blob/say(message, bubble_type, list/spans, sanitize, datum/language/language, ignore_spam, forced, filterproof, message_range, datum/saymode/saymode, list/message_mods)
+/mob/living/simple_animal/hostile/blob/say(message, bubble_type, list/spans, sanitize = TRUE, datum/language/language, ignore_spam, forced, filterproof, message_range, datum/saymode/saymode, list/message_mods)
+	if(sanitize)
+		message = trim(copytext_char(sanitize(message), 1, MAX_MESSAGE_LEN))
+	if(!message)
+		return
 	INVOKE_ASYNC(src, PROC_REF(send_blob_telepathy), message)
 
 /mob/living/simple_animal/hostile/blob/proc/send_blob_telepathy(message)

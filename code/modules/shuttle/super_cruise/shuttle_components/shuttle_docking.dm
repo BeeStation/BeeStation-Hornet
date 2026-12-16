@@ -2,10 +2,6 @@
 /obj/machinery/computer/shuttle_flight
 	var/mob/camera/ai_eye/remote/eyeobj
 	var/mob/living/current_user = null
-	var/list/actions = list()
-	var/datum/action/innate/camera_off/off_action = new
-	var/datum/action/innate/shuttledocker_rotate/rotate_action = new
-	var/datum/action/innate/shuttledocker_place/place_action = new
 	var/shuttlePortId = ""
 	var/shuttlePortName = "custom location"
 	var/obj/docking_port/stationary/my_port //the custom docking port placed by this console
@@ -24,13 +20,10 @@
 		/turf/open/floor/plating/beach,
 
 	)
-	var/designate_time = 50
+	var/designate_time = 5 SECONDS
 	var/turf/designating_target_loc
-	var/datum/action/innate/camera_jump/shuttle_docker/docker_action = new
-	///Camera action button to move up a Z level
-	var/datum/action/innate/camera_multiz_up/move_up_action = new
-	///Camera action button to move down a Z level
-	var/datum/action/innate/camera_multiz_down/move_down_action = new
+
+	var/list/actions = list()
 
 CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/computer/shuttle_flight)
 
@@ -38,30 +31,16 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/computer/shuttle_flight)
 	. = ..()
 	whitelist_turfs = typecacheof(whitelist_turfs)
 
+	actions += new /datum/action/innate/camera_off(src)
+	actions += new /datum/action/innate/shuttledocker_rotate(src)
+	actions += new /datum/action/innate/shuttledocker_place(src)
+	actions += new /datum/action/innate/camera_jump/shuttle_docker(src)
+	actions += new /datum/action/innate/camera_multiz_up(src)
+	actions += new /datum/action/innate/camera_multiz_down(src)
+
 /obj/machinery/computer/shuttle_flight/proc/GrantActions(mob/living/user)
-	if(off_action)
-		off_action.Grant(user)
-		actions += off_action
-
-	if(rotate_action)
-		rotate_action.Grant(user)
-		actions += rotate_action
-
-	if(place_action)
-		place_action.Grant(user)
-		actions += place_action
-
-	if(docker_action)
-		docker_action.Grant(user)
-		actions += docker_action
-
-	if(move_up_action)
-		move_up_action.Grant(user)
-		actions += move_up_action
-
-	if(move_down_action)
-		move_down_action.Grant(user)
-		actions += move_down_action
+	for(var/datum/action/to_grant as anything in actions)
+		to_grant.Grant(user)
 
 /obj/machinery/computer/shuttle_flight/proc/CreateEye()
 	shuttle_port = SSshuttle.getShuttle(shuttleId)
@@ -126,10 +105,10 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/computer/shuttle_flight)
 /obj/machinery/computer/shuttle_flight/remove_eye_control(mob/user)
 	if(!user)
 		return
-	for(var/V in actions)
-		var/datum/action/A = V
-		A.Remove(user)
-	actions.Cut()
+
+	for(var/datum/action/to_remove as anything in actions)
+		to_remove.Remove(user)
+
 	for(var/V in eyeobj.visibleCameraChunks)
 		var/datum/camerachunk/C = V
 		C.remove(eyeobj)

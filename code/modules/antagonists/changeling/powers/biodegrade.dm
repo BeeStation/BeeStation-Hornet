@@ -77,7 +77,7 @@
 		C.visible_message(span_warning("[C]'s door breaks and opens!"))
 		new /obj/effect/decal/cleanable/greenglow(C.drop_location())
 		C.welded = FALSE
-		C.locked = FALSE
+		C.unlock()
 		C.broken = TRUE
 		C.open()
 		to_chat(user, span_warning("We open the container restraining us!"))

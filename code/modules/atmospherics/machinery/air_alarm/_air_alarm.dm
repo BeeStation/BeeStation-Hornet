@@ -85,8 +85,6 @@
 	/// Default mode for the alarm, defaults based on the area setting if null
 	var/default_mode = null
 
-GLOBAL_LIST_EMPTY_TYPED(air_alarms, /obj/machinery/airalarm)
-
 /datum/armor/machinery_airalarm
 	energy = 100
 	fire = 90
@@ -132,7 +130,6 @@ GLOBAL_LIST_EMPTY_TYPED(air_alarms, /obj/machinery/airalarm)
 		/obj/item/circuit_component/air_alarm_vents
 	))
 
-	GLOB.air_alarms += src
 	check_enviroment()
 
 /obj/machinery/airalarm/proc/select_default_mode()
@@ -173,7 +170,6 @@ GLOBAL_LIST_EMPTY_TYPED(air_alarms, /obj/machinery/airalarm)
 		connected_sensor = null
 
 	QDEL_NULL(alarm_manager)
-	GLOB.air_alarms -= src
 	return ..()
 
 /obj/machinery/airalarm/proc/check_enviroment()
@@ -518,7 +514,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/airalarm)
 			var/threshold_type = params["threshold_type"]
 			var/value = params["value"]
 			tlv.set_value(threshold_type, value)
-			investigate_log("threshold value for [threshold]:[threshold_type] was set to [html_encode(value)] by [key_name(user)]", INVESTIGATE_ATMOS)
+			investigate_log("threshold value for [threshold]:[html_encode(threshold_type)] was set to [html_encode(value)] by [key_name(user)]", INVESTIGATE_ATMOS)
 
 			check_enviroment()
 
@@ -529,7 +525,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/airalarm)
 				return
 			var/threshold_type = params["threshold_type"]
 			tlv.reset_value(threshold_type)
-			investigate_log("threshold value for [threshold]:[threshold_type] was reset by [key_name(user)]", INVESTIGATE_ATMOS)
+			investigate_log("threshold value for [threshold]:[html_encode(threshold_type)] was reset by [key_name(user)]", INVESTIGATE_ATMOS)
 
 			check_enviroment()
 

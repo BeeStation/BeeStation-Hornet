@@ -2,9 +2,7 @@
 "bM" = (
 /obj/structure/closet,
 /obj/item/picket_sign,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "ce" = (
@@ -15,44 +13,35 @@
 /obj/machinery/shower{
 	dir = 1
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "dC" = (
 /obj/structure/rack,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
+"dY" = (
+/obj/effect/decal/cleanable/glass,
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
+/area/template_noop)
 "eF" = (
 /obj/machinery/shower{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/random/directional/south,
 /turf/open/floor/monotile/steel,
-/area/template_noop)
-"fb" = (
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/iron,
 /area/template_noop)
 "fy" = (
 /obj/machinery/shower,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "hp" = (
 /obj/structure/table,
 /obj/effect/spawner/random/maintenance,
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "iC" = (
@@ -61,25 +50,24 @@
 /obj/effect/spawner/random/maintenance,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
-"kk" = (
-/obj/item/trash/cheesie,
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/burnt_floor,
+"iO" = (
+/obj/item/trash/popcorn,
+/obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
 "kn" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron,
+/area/template_noop)
+"kI" = (
+/obj/item/trash/cheesie,
+/obj/machinery/light/directional/east,
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "lo" = (
 /obj/structure/reagent_dispensers/water_cooler,
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "mb" = (
@@ -113,18 +101,13 @@
 /obj/effect/decal/cleanable/vomit/old,
 /turf/open/floor/iron,
 /area/template_noop)
-"oZ" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
-/turf/open/floor/monotile/steel,
+"oN" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
 /area/template_noop)
-"qz" = (
-/obj/effect/decal/cleanable/oil{
-	icon_state = "floor5"
-	},
-/obj/structure/curtain,
-/turf/open/floor/iron,
+"oZ" = (
+/obj/machinery/light/small/directional/west,
+/turf/open/floor/monotile/steel,
 /area/template_noop)
 "qP" = (
 /obj/structure/table,
@@ -140,21 +123,12 @@
 "rx" = (
 /turf/open/floor/plating,
 /area/template_noop)
-"sh" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating,
-/area/template_noop)
 "sZ" = (
 /obj/structure/curtain,
 /turf/open/floor/iron,
 /area/template_noop)
 "th" = (
 /obj/structure/chair/stool,
-/turf/open/floor/plating,
-/area/template_noop)
-"uF" = (
-/obj/item/trash/popcorn,
-/obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/template_noop)
 "xe" = (
@@ -164,11 +138,16 @@
 "xL" = (
 /turf/closed/wall,
 /area/template_noop)
+"yj" = (
+/obj/effect/decal/cleanable/blood/oil{
+	icon_state = "floor5"
+	},
+/obj/structure/curtain,
+/turf/open/floor/iron,
+/area/template_noop)
 "yL" = (
 /obj/structure/chair/stool,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron,
 /area/template_noop)
 "AU" = (
@@ -177,9 +156,7 @@
 	pixel_x = -4;
 	pixel_y = 5
 	},
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "Bg" = (
@@ -189,9 +166,7 @@
 "BL" = (
 /obj/structure/closet,
 /obj/item/food/popcorn,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
 "GN" = (
@@ -203,18 +178,9 @@
 /obj/item/stack/spacecash/c20,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
-"HU" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
-/area/template_noop)
 "HZ" = (
 /obj/item/chair/stool,
 /turf/open/floor/iron,
-/area/template_noop)
-"Ig" = (
-/obj/effect/decal/cleanable/glass,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/floor/plating,
 /area/template_noop)
 "Jb" = (
 /obj/structure/table,
@@ -227,14 +193,16 @@
 "JJ" = (
 /turf/open/floor/iron,
 /area/template_noop)
+"Kx" = (
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/iron,
+/area/template_noop)
 "Mj" = (
 /obj/effect/decal/cleanable/blood/old,
 /turf/open/floor/iron,
 /area/template_noop)
 "NQ" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "NR" = (
@@ -249,6 +217,10 @@
 "Pg" = (
 /obj/structure/chair/stool,
 /turf/open/floor/iron,
+/area/template_noop)
+"Pn" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "Qx" = (
 /obj/structure/closet,
@@ -271,9 +243,7 @@
 /area/template_noop)
 "UJ" = (
 /obj/structure/closet,
-/obj/structure/sign/poster/contraband/random{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/north,
 /obj/effect/spawner/random/maintenance/two,
 /turf/open/floor/monotile/steel,
 /area/template_noop)
@@ -325,7 +295,7 @@ JJ
 yL
 ce
 re
-Ig
+dY
 JJ
 JJ
 JJ
@@ -363,7 +333,7 @@ YW
 TC
 xL
 sZ
-qz
+yj
 Wc
 xL
 "}
@@ -371,12 +341,12 @@ xL
 re
 rx
 HZ
-uF
+iO
 GN
 AU
 JJ
 JJ
-HU
+oN
 oZ
 "}
 (6,1,1) = {"
@@ -394,10 +364,10 @@ re
 (7,1,1) = {"
 mb
 rx
-kk
+kI
 JJ
 JJ
-sh
+Pn
 HZ
 rx
 th
@@ -411,7 +381,7 @@ kn
 YL
 xe
 JJ
-sh
+Pn
 JJ
 UQ
 "}
@@ -421,7 +391,7 @@ nT
 Pf
 JJ
 JJ
-fb
+Kx
 rx
 os
 QK

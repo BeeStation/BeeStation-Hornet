@@ -1,5 +1,6 @@
 import { capitalize } from 'common/string';
 import { sortBy } from 'es-toolkit';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../backend';
 import {
@@ -15,7 +16,6 @@ import {
   Stack,
   Tabs,
   TextArea,
-  Tooltip,
 } from '../components';
 import { Window } from '../layouts';
 import { sanitizeText } from '../sanitize';

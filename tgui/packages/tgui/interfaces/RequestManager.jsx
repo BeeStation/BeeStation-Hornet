@@ -5,9 +5,10 @@
  */
 
 import { decodeHtmlEntities } from 'common/string';
+import { Floating } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../backend';
-import { Button, Input, Popper, Section, Table } from '../components';
+import { Button, Input, Section, Table } from '../components';
 import { Window } from '../layouts';
 
 export const RequestManager = (props) => {
@@ -126,10 +127,6 @@ const RequestControls = (props) => {
 };
 
 const FilterPanel = (_) => {
-  const [filterVisible, setFilterVisible] = useLocalState(
-    'filterVisible',
-    false,
-  );
   const [filteredTypes, setFilteredTypes] = useLocalState(
     'filteredTypes',
     Object.fromEntries(
@@ -138,9 +135,8 @@ const FilterPanel = (_) => {
   );
 
   return (
-    <Popper
+    <Floating
       placement="bottom-end"
-      isOpen={filterVisible}
       content={
         <div className="RequestManager__filterPanel">
           <Table width="0">
@@ -168,10 +164,8 @@ const FilterPanel = (_) => {
       }
     >
       <div>
-        <Button icon="cog" onClick={() => setFilterVisible(!filterVisible)}>
-          Type Filter
-        </Button>
+        <Button icon="cog">Type Filter</Button>
       </div>
-    </Popper>
+    </Floating>
   );
 };

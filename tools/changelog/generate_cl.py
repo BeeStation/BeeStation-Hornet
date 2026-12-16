@@ -29,7 +29,7 @@ from pathlib import Path
 from github import Github, InputGitAuthor
 from ruamel import yaml
 
-CL_BODY = re.compile(r":cl:(.+)?\r\n((.|\n|\r)+?)\r\n\/:cl:", re.MULTILINE)
+CL_BODY = re.compile(r":cl:([^\n]*)\n(.+?)\n[ \t]*/[ \t]*:cl:", re.DOTALL)
 CL_SPLIT = re.compile(r"(^\w+):\s+(\w.+)", re.MULTILINE)
 
 git_email = os.getenv("GIT_EMAIL")
@@ -51,7 +51,7 @@ if not pr_list.totalCount:
 
 pr = pr_list[0]
 
-pr_body = pr.body
+pr_body = (pr.body or "").replace("\r\n", "\n").replace("\r", "\n")
 pr_number = pr.number
 pr_author = pr.user.login
 
@@ -64,8 +64,8 @@ except AttributeError:
     exit(1)  # Change to '0' if you do not want the action to fail when no CL is provided
 
 
-if cl.group(1) is not None:
-    write_cl["author"] = cl.group(1).lstrip()
+if cl.group(1).strip():
+    write_cl["author"] = cl.group(1).strip()
 else:
     write_cl["author"] = pr_author
 

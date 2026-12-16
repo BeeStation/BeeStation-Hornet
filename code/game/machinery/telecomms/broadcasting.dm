@@ -46,9 +46,9 @@
  * Handles sending this signal to every available receiver and mainframe.
  */
 /datum/signal/subspace/proc/send_to_receivers()
-	for(var/obj/machinery/telecomms/receiver/receiver in GLOB.telecomms_list)
+	for(var/obj/machinery/telecomms/receiver/receiver as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/receiver))
 		receiver.receive_signal(src)
-	for(var/obj/machinery/telecomms/allinone/all_in_one_receiver in GLOB.telecomms_list)
+	for(var/obj/machinery/telecomms/allinone/all_in_one_receiver as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/allinone))
 		all_in_one_receiver.receive_signal(src)
 
 /// Handles broadcasting this signal out, to be implemented by subtypes.

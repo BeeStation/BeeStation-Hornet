@@ -30,13 +30,18 @@
 #define BLEED_HEAL_RATE_MINOR 0.02 	/// How quickly minor bleeds will stop bleeding (0.05/sec)
 #define MAX_BLEED_RATE 3			/// Mobs can get more bleed than this, but won't actually bleed faster than this value
 
+// Blood bled per floor decal from the bleeding status effect
+#define BLEED_DRIP_COST 1
+#define BLEED_TRAIL_COST 2
+#define BLEED_FLOOR_BLOOD_MAX 10	/// Cap on bled blood held back for decals
+
 // Bleed damage values
 #define BLEED_TINY 0.1
 #define BLEED_SCRATCH 0.8
 #define BLEED_SURFACE 1.5			// 560 > 506 blood in 75 seconds
 #define BLEED_CUT 2.3				// 560 > 442 blood in 115 seconds
-#define BLEED_DEEP_WOUND 2.4		// Crit in 285 seconds, Death in 356 seconds
-#define BLEED_CRITICAL 3.6			// Crit in 190 seconds, Death in 238 seconds
+#define BLEED_DEEP_WOUND 2.4		// Out cold in 145 seconds, Death in 210 seconds
+#define BLEED_CRITICAL 3.6			// Out cold in 115 seconds, Death in 180 seconds
 
 #define BLEED_RATE_MULTIPLIER 1				/// How quickly do we bleed out? A value of 1 means that if we have a bleed rate of 10, then we lose 5 blood per second.
 #define BLEED_RATE_MULTIPLIER_NO_HEART 0.4 	/// If we have no heart, then we will bleed slower. This multiplies by our bleeding rate if that is the case.
@@ -47,6 +52,7 @@
 #define BLOOD_VOLUME_NORMAL			560
 #define BLOOD_VOLUME_SAFE			475
 #define BLOOD_VOLUME_OKAY			336
+#define BLOOD_VOLUME_RISKY			280
 #define BLOOD_VOLUME_BAD			224
 #define BLOOD_VOLUME_SURVIVE		122
 
@@ -89,6 +95,8 @@
 #define MOB_SPIRIT (1 << 9)
 ///The mob is a plant-based species, benefitting from light but suffering from darkness and plantkillers.
 #define MOB_PLANT (1 << 10)
+///The mob is a goopy creature, probably coming from xenobiology.
+#define MOB_SLIME (1 << 11)
 
 #define DEFAULT_BODYPART_ICON_ORGANIC 'icons/mob/human/bodyparts_greyscale.dmi'
 #define DEFAULT_BODYPART_ICON_ROBOTIC 'icons/mob/augmentation/augments.dmi'
@@ -160,6 +168,7 @@
 // Health/damage defines for carbon mobs
 #define HUMAN_MAX_OXYLOSS 3
 #define HUMAN_CRIT_MAX_OXYLOSS (SSMOBS_DT/3)
+#define OXYLOSS_PASSOUT_THRESHOLD 50
 
 #define HEAT_DAMAGE_LEVEL_1 1 //Amount of damage applied when your body temperature just passes the 360.15k safety point
 #define HEAT_DAMAGE_LEVEL_2 1.5 //Amount of damage applied when your body temperature passes the 400K point
@@ -314,23 +323,17 @@ GLOBAL_LIST_INIT(available_random_trauma_list, list(
 // Charge gained per unit of liquid electricity ingested.
 #define ETHEREAL_LIQUID_ELECTRICITY_GAIN (0.03 * STANDARD_ETHEREAL_CHARGE)
 
-//Base nutrition value used for newly initialized slimes
-#define SLIME_DEFAULT_NUTRITION 700
-
 //Slime evolution threshold. Controls how fast slimes can split/grow
 #define SLIME_EVOLUTION_THRESHOLD 10
+
+//Slime evolution cost in nutrition
+#define SLIME_EVOLUTION_COST 200
 
 //Slime extract crossing. Controls how many extracts is required to feed to a slime to core-cross.
 #define SLIME_EXTRACT_CROSSING_REQUIRED 10
 
-//Slime commands defines
-#define SLIME_FRIENDSHIP_FOLLOW 			3 //! Min friendship to order it to follow
-#define SLIME_FRIENDSHIP_STOPEAT 			5 //! Min friendship to order it to stop eating someone
-#define SLIME_FRIENDSHIP_STOPEAT_NOANGRY	7 //! Min friendship to order it to stop eating someone without it losing friendship
-#define SLIME_FRIENDSHIP_STOPCHASE			4 //! Min friendship to order it to stop chasing someone (their target)
-#define SLIME_FRIENDSHIP_STOPCHASE_NOANGRY	6 //! Min friendship to order it to stop chasing someone (their target) without it losing friendship
-#define SLIME_FRIENDSHIP_STAY				3 //! Min friendship to order it to stay
-#define SLIME_FRIENDSHIP_ATTACK				8 //! Min friendship to order it to attack
+//How many slimes can be on the same tile before it can no longer reproduce.
+#define SLIME_OVERCROWD_AMOUNT 2
 
 //Slime transformative extract effects
 #define SLIME_EFFECT_DEFAULT		(1<<0)

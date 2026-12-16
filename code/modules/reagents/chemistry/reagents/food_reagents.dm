@@ -313,7 +313,7 @@
 /datum/reagent/consumable/frostoil/expose_turf(turf/exposed_turf, reac_volume)
 	. = ..()
 	if(reac_volume >= 5)
-		for(var/mob/living/simple_animal/slime/slime_animal in exposed_turf)
+		for(var/mob/living/basic/slime/slime_animal in exposed_turf)
 			slime_animal.adjustToxLoss(rand(15,30))
 	if(reac_volume >= 1) // Make Freezy Foam and anti-fire grenades!
 		if(isopenturf(exposed_turf))
@@ -805,7 +805,7 @@
 /datum/reagent/consumable/liquidelectricity/on_mob_life(mob/living/carbon/affected_mob, delta_time, times_fired)
 	. = ..()
 	if(isethereal(affected_mob))
-		affected_mob.blood_volume += 1 * delta_time
+		affected_mob.adjust_blood_volume(1 * delta_time)
 	else if(DT_PROB(10, delta_time)) //lmao at the newbs who eat energy bars
 		affected_mob.electrocute_act(rand(5,10), "Liquid Electricity in their body", 1, SHOCK_NOGLOVES) //the shock is coming from inside the house
 		playsound(affected_mob, /datum/sound_effect/sparks, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE)

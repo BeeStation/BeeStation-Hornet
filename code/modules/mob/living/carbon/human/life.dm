@@ -92,7 +92,7 @@
 			// Failed a breath for one reason or another.
 			set_eye_blur(6 SECONDS)
 			if(prob(20))
-				spawn(-1)
+				spawn(MAKE_SPAWN_ACT_LIKE_WAITFOR)
 					emote("gasp")
 
 /// Environment handlers for species

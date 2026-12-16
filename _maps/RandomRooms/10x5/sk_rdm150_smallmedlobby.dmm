@@ -23,7 +23,7 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "m" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/structure/closet/crate,
 /obj/effect/spawner/random/maintenance/three,
 /obj/effect/turf_decal/tile/blue/half/contrasted{
@@ -45,9 +45,7 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "u" = (
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/effect/turf_decal/tile/blue/half/contrasted,
 /turf/open/floor/iron,
 /area/template_noop)
@@ -64,9 +62,7 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "A" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron,
 /area/template_noop)
 "D" = (
@@ -96,15 +92,11 @@
 /obj/structure/table,
 /obj/item/folder/white,
 /obj/item/wrench/medical,
-/obj/structure/sign/poster/official/moth4{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/moth4/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "L" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/chair/fancy/comfy{
 	color = "#66b266"
 	},
@@ -136,24 +128,18 @@
 /obj/structure/chair/fancy/comfy{
 	color = "#66b266"
 	},
-/obj/item/radio/intercom{
-	pixel_y = 26
-	},
+/obj/item/radio/intercom/directional/north,
 /obj/effect/turf_decal/tile/blue/half/contrasted{
 	dir = 4
 	},
 /turf/open/floor/iron,
 /area/template_noop)
 "V" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "W" = (
-/obj/structure/sign/nanotrasen{
-	pixel_y = 32
-	},
+/obj/structure/sign/nanotrasen/directional/north,
 /obj/structure/chair/fancy/comfy{
 	color = "#66b266"
 	},
