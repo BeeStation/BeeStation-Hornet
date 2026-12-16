@@ -1,6 +1,7 @@
 import '../styles/interfaces/Uplink.scss';
 
 import { capitalize, createSearch, decodeHtmlEntities } from 'common/string';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend, useLocalState, useSharedState } from '../backend';
 import {
@@ -14,7 +15,6 @@ import {
   Stack,
   Table,
   Tabs,
-  Tooltip,
 } from '../components';
 import { formatMoney } from '../format';
 import { Window } from '../layouts';
@@ -343,7 +343,7 @@ const HomePage = (props) => {
   );
 };
 
-const RankCard = (props, contxt) => {
+const RankCard = (props) => {
   const {
     relation,
     name,

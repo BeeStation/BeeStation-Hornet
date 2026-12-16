@@ -3,6 +3,7 @@ import { createSearch } from 'common/string';
 import { sortBy } from 'es-toolkit';
 import { filter } from 'es-toolkit/compat';
 import { useState } from 'react';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import {
@@ -15,7 +16,6 @@ import {
   Section,
   Stack,
   Tabs,
-  Tooltip,
 } from '../components';
 import { Window } from '../layouts';
 import { Food } from './PreferencesMenu/data';

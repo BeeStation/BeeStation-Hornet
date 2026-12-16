@@ -6,8 +6,8 @@
  * @author Changes Sovexe (https://github.com/Sovexe)
  * @license MIT
  */
-
 import { toFixed } from 'common/math';
+import { Input, Tooltip } from 'tgui-core/components';
 
 import { numberOfDecimalDigits } from '../../common/math';
 import { useBackend, useLocalState } from '../backend';
@@ -17,12 +17,10 @@ import {
   Collapsible,
   ColorBox,
   Flex,
-  Input,
   LabeledList,
   NoticeBox,
   NumberInput,
   Section,
-  Tooltip,
 } from '../components';
 import { Window } from '../layouts';
 import { logger } from '../logging';
@@ -32,23 +30,25 @@ const ParticleIntegerEntry = (props) => {
   const { act } = useBackend();
   return (
     <Tooltip position="bottom" content={tooltip}>
-      <NumberInput
-        value={value}
-        minValue={-Infinity}
-        maxValue={Infinity}
-        stepPixelSize={5}
-        width="39px"
-        step={1}
-        onDrag={(value) =>
-          act('modify_particle_value', {
-            new_data: {
-              name: name,
-              value: value,
-              type: 'int',
-            },
-          })
-        }
-      />
+      <Box inline>
+        <NumberInput
+          value={value}
+          minValue={-Infinity}
+          maxValue={Infinity}
+          stepPixelSize={5}
+          width="39px"
+          step={1}
+          onDrag={(value) =>
+            act('modify_particle_value', {
+              new_data: {
+                name: name,
+                value: value,
+                type: 'int',
+              },
+            })
+          }
+        />
+      </Box>
     </Tooltip>
   );
 };
@@ -131,24 +131,26 @@ const ParticleFloatNonGenEntry = (props) => {
   const [step, _] = useLocalState('particleFloatStep', 0.01);
   return (
     <Tooltip position="bottom" content={tooltip}>
-      <NumberInput
-        value={value}
-        minValue={-Infinity}
-        maxValue={Infinity}
-        stepPixelSize={4}
-        step={step}
-        format={(value) => toFixed(value, numberOfDecimalDigits(step))}
-        width="80px"
-        onDrag={(value) =>
-          act('modify_particle_value', {
-            new_data: {
-              name: name,
-              value: value,
-              type: 'float',
-            },
-          })
-        }
-      />
+      <Box inline>
+        <NumberInput
+          value={value}
+          minValue={-Infinity}
+          maxValue={Infinity}
+          stepPixelSize={4}
+          step={step}
+          format={(value) => toFixed(value, numberOfDecimalDigits(step))}
+          width="80px"
+          onDrag={(value) =>
+            act('modify_particle_value', {
+              new_data: {
+                name: name,
+                value: value,
+                type: 'float',
+              },
+            })
+          }
+        />
+      </Box>
     </Tooltip>
   );
 };
@@ -349,18 +351,34 @@ const ParticleGeneratorEntry = (props) => {
         <LabeledList>
           <LabeledList.Item label="type">
             <Tooltip position="bottom" content={`${generatorTypes.join(', ')}`}>
-              <Input value={genType} onInput={(e, val) => setGenType(val)} />
+              <Input
+                updateOnPropsChange
+                value={genType}
+                onInput={(e, val) => setGenType(val)}
+              />
             </Tooltip>
           </LabeledList.Item>
           <LabeledList.Item label="A">
-            <Input value={a} onInput={(e, val) => setA(val)} />
+            <Input
+              updateOnPropsChange
+              value={a}
+              onInput={(e, val) => setA(val)}
+            />
           </LabeledList.Item>
           <LabeledList.Item label="B">
-            <Input value={b} onInput={(e, val) => setB(val)} />
+            <Input
+              updateOnPropsChange
+              value={b}
+              onInput={(e, val) => setB(val)}
+            />
           </LabeledList.Item>
           <LabeledList.Item label="Rand Type">
             <Tooltip position="bottom" content={`${randTypes.join(', ')}`}>
-              <Input value={rand} onInput={(e, val) => setRand(val)} />
+              <Input
+                updateOnPropsChange
+                value={rand}
+                onInput={(e, val) => setRand(val)}
+              />
             </Tooltip>
           </LabeledList.Item>
         </LabeledList>
@@ -377,6 +395,7 @@ const ParticleTextEntry = (props) => {
   return (
     <Tooltip position="bottom" content={tooltip}>
       <Input
+        updateOnPropsChange
         value={value}
         width="250px"
         onInput={(e, value) =>
@@ -402,6 +421,7 @@ const ParticleNumListEntry = (props) => {
   return (
     <Tooltip position="bottom" content={tooltip}>
       <Input
+        updateOnPropsChange
         value={valArr.join(',')}
         width="250px"
         onInput={(e, val) =>
@@ -427,6 +447,7 @@ const ParticleListEntry = (props) => {
   return (
     <Tooltip position="bottom" content={tooltip}>
       <Input
+        updateOnPropsChange
         value={valArr.join(',')}
         width="250px"
         onInput={(e, val) =>
@@ -451,6 +472,7 @@ const ParticleColorNonGenEntry = (props) => {
       <Button icon="pencil-alt" onClick={() => act('modify_color_value')} />
       <ColorBox color={value} mr={0.5} />
       <Input
+        updateOnPropsChange
         value={value}
         width="90px"
         onInput={(e, value) =>
