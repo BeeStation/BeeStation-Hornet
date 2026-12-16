@@ -94,8 +94,6 @@ GLOBAL_LIST_EMPTY(tgui_panels)
  * Callback for handling incoming tgui messages.
  */
 /datum/tgui_panel/proc/on_message(type, payload)
-	if(!client.holder)
-		payload = scrub_angle_brackets(payload)
 	if(type == "ready")
 		broken = FALSE
 		window.send_message("update", list(

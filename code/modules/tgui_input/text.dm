@@ -39,8 +39,6 @@
 				entry = input(user, message, title, default) as text|null
 			if(isnull(entry))
 				return
-			if(!user.client.holder)
-				entry = scrub_angle_brackets(entry)
 			return max_length ? copytext_char(entry, 1, max_length + 1) : entry
 	var/datum/tgui_input_text/text_input = new(user, message, title, default, max_length, multiline, encode, timeout)
 	text_input.ui_interact(user)
@@ -87,8 +85,6 @@
 				entry = input(user, message, title, default) as text|null
 			if(isnull(entry))
 				return
-			if(!user.client.holder)
-				entry = scrub_angle_brackets(entry)
 			return max_length ? copytext_char(entry, 1, max_length + 1) : entry
 	var/datum/tgui_input_text/async/text_input = new(user, message, title, default, max_length, multiline, encode, callback, timeout)
 	text_input.ui_interact(user)

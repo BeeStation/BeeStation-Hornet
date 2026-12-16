@@ -161,7 +161,7 @@
 			. = TRUE
 		if("select_color")
 			var/obj/item/painting_implement = user.get_active_held_item()
-			painting_implement?.set_painting_tool_color(params["selected_color"])
+			painting_implement?.set_painting_tool_color(sanitize_hexcolor(params["selected_color"]))
 			. = TRUE
 		if("select_color_from_coords")
 			var/obj/item/painting_implement = user.get_active_held_item()
@@ -572,6 +572,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/sign/painting)
 
 /obj/item/paint_palette/set_painting_tool_color(chosen_color)
 	. = ..()
-	current_color = chosen_color
+	current_color = sanitize_hexcolor(chosen_color)
 
 #undef AVAILABLE_PALETTE_SPACE

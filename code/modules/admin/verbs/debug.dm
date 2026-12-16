@@ -107,7 +107,9 @@ But you can call procs that are of type /mob/living/carbon/human/proc/ for that 
 			return 0
 	var/obj/item/pai_card/card = new(T)
 	var/mob/living/silicon/pai/pai = new(card)
-	pai.name = tgui_input_text(choice, "Enter your pAI name:", "pAI Name", "Personal AI", MAX_NAME_LEN, encode = FALSE)
+	// The player picks this name, so validate it like any other character name
+	var/chosen_name = tgui_input_text(choice, "Enter your pAI name:", "pAI Name", "Personal AI", MAX_NAME_LEN, encode = FALSE)
+	pai.name = reject_bad_name(chosen_name, allow_numbers = TRUE, cap_after_symbols = FALSE) || "Personal AI"
 	pai.real_name = pai.name
 	pai.ckey = choice.ckey
 	card.set_personality(pai)

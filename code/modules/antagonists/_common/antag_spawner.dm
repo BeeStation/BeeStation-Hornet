@@ -59,7 +59,8 @@
 
 	if(loc == H || (in_range(src, H) && isturf(loc)))
 		H.set_machine(src)
-		if(href_list["school"])
+		var/static/list/valid_schools = list(APPRENTICE_DESTRUCTION, APPRENTICE_BLUESPACE, APPRENTICE_ROBELESS, APPRENTICE_HEALING, APPRENTICE_WILDMAGIC)
+		if(href_list["school"] in valid_schools)
 			if(currently_polling_ghosts)
 				to_chat(H, "Already requesting support!")
 				return

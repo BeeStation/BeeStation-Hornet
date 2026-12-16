@@ -35,9 +35,10 @@ const SCROLL_TRACKING_TOLERANCE = 24;
 
 const CHAT_PURIFY_CONFIG = {
   FORBID_TAGS: ['iframe', 'link', 'video', 'object', 'embed', 'form'],
-  // DOMPurify's default URI allow-list with byond: added, for admin/topic links
+  // DOMPurify's default URI allow-list plus byond:// Topic links. A byond://winset link runs a
+  // command for whoever clicks it, so only the three the server sends itself are allowed.
   ALLOWED_URI_REGEXP:
-    /^(?:(?:(?:f|ht)tps?|mailto|byond):|[^a-z]|[a-z+.-]+(?:[^a-z+.:-]|$))/i,
+    /^(?:(?:(?:f|ht)tps?|mailto):|byond:\/\/\?|byond:\/\/winset\?command=(?:\.reconnect|vote|report-issue)$|[^a-z]|[a-z+.-]+(?:[^a-z+.:-]|$))/i,
 };
 
 // List of injectable component names to the actual type

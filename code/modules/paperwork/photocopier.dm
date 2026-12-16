@@ -115,9 +115,6 @@
 
 	return data
 
-/obj/machinery/photocopier/ui_allows_angle_brackets()
-	return TRUE // blanks are paper HTML, sanitized client-side
-
 /obj/machinery/photocopier/ui_act(action, params)
 	. = ..()
 	if(.)

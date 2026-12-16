@@ -212,7 +212,10 @@
 					to_chat(usr, span_warning("The console flashes a message: 'NOTICE: Decryption key too short!'"))
 				else if(length(newkey) > 16)
 					to_chat(usr, span_warning("The console flashes a message: 'NOTICE: Decryption key too long!'"))
-				else if(newkey)
+				// The key is printed raw on the key paper and when the console is emagged
+				else if(!reject_bad_text(newkey))
+					to_chat(usr, span_warning("The console flashes a message: 'NOTICE: Decryption key contains invalid characters!'"))
+				else
 					linked_server.decryptkey = newkey
 					to_chat(usr, span_notice("The console flashes a message: 'NOTICE: Decryption key set.'"))
 			else
