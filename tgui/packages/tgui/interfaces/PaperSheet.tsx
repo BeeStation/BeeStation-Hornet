@@ -678,7 +678,13 @@ export class PreviewView extends Component<PreviewViewProps> {
     color: string,
     bold: boolean = false,
   ): string => {
-    return `<span style="color:${color};font-family:${font};${bold ? 'font-weight: bold;' : ''}">${text}</span>`;
+    // These go into an attribute after sanitizeText has run, so only accept a
+    // hex or named colour and a plain font name.
+    const safeColor = /^(#[0-9a-f]{3,8}|[a-z]+)$/i.test(color)
+      ? color
+      : 'black';
+    const safeFont = /^[\w ,'-]+$/.test(font) ? font : 'Verdana';
+    return `<span style="color:${safeColor};font-family:${safeFont};${bold ? 'font-weight: bold;' : ''}">${text}</span>`;
   };
 
   // Parses the given raw text through marked for applying markdown.
