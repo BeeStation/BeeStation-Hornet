@@ -41,6 +41,7 @@
 /obj/projectile/bullet/incendiary/shotgun/dragonsbreath
 	name = "dragonsbreath pellet"
 	damage = 4
+	leaves_fire_trail = TRUE
 
 /obj/projectile/bullet/shotgun_stunslug
 	name = "stunslug"
@@ -54,8 +55,8 @@
 	color = COLOR_YELLOW
 
 /obj/projectile/bullet/pellet
-	var/tile_dropoff = 0.75
-	var/tile_dropoff_s = 0.5
+	damage_falloff_tile = -0.75
+	stamina_falloff_tile = -0.5
 	ricochets_max = 1
 	ricochet_chance = 50
 	ricochet_decay_chance = 0.9
@@ -64,13 +65,13 @@
 /obj/projectile/bullet/pellet/shotgun_buckshot/armour_piercing
 	name = "armour-piercing buckshot pellet"
 	damage = 6
-	tile_dropoff = 0.5
+	damage_falloff_tile = -0.5
 	armour_penetration = 60
 
 /obj/projectile/bullet/pellet/shotgun_buckshot // Seperated to AP and normal buckshot
 	name = "buckshot pellet"
 	damage = 8
-	tile_dropoff = 0.5
+	damage_falloff_tile = -0.5
 	armour_penetration = 20
 
 /obj/projectile/bullet/pellet/shotgun_rubbershot
@@ -80,8 +81,8 @@
 	disorient_damage = 12
 	disorient_status_length = 4 SECONDS
 	disorient_stack_status = FALSE
-	tile_dropoff = 0.5
-	tile_dropoff_s = 0
+	damage_falloff_tile = -0.5
+	stamina_falloff_tile = 0
 	ricochets_max = 2
 	ricochet_chance = 80
 	ricochet_incidence_leeway = 60
@@ -90,10 +91,10 @@
 	bleed_force = BLEED_TINY
 
 /obj/projectile/bullet/pellet/shotgun_rubbershot/Range()
-	if(damage <= 0 && tile_dropoff_s == 0)
+	if(damage <= 0 && stamina_falloff_tile == 0)
 		damage = 0
-		tile_dropoff = 0
-		tile_dropoff_s = 0.5
+		damage_falloff_tile = 0
+		stamina_falloff_tile = -0.5
 	..()
 
 /obj/projectile/bullet/pellet/shotgun_incapacitate
@@ -106,24 +107,20 @@
 
 /obj/projectile/bullet/pellet/Range()
 	..()
-	if(damage > 0)
-		damage -= tile_dropoff
-	if(stamina > 0)
-		stamina -= tile_dropoff_s
 	if(disorient_damage > 0)
-		disorient_damage -= tile_dropoff_s
-	if(damage < 0 && stamina < 0)
+		disorient_damage = max(0, disorient_damage - 0.5)
+	if(damage <= 0 && stamina <= 0 && disorient_damage <= 0)
 		qdel(src)
 
 /obj/projectile/bullet/pellet/shotgun_metal
-	tile_dropoff = 0.75
+	damage_falloff_tile = -0.75
 	damage = 8
 	range = 6
 	ricochets_max = 0
 	shrapnel_type = /obj/item/shrapnel/bullet/shotgun
 
 /obj/projectile/bullet/pellet/shotgun_glass
-	tile_dropoff = 0.5
+	damage_falloff_tile = -0.5
 	damage = 6
 	range = 8
 	ricochets_max = 0

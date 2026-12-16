@@ -50,9 +50,6 @@
 /obj/projectile/beam/cyborg
 	damage = 15
 
-/obj/projectile/beam/weak/shotgun
-	damage = 18
-
 /obj/projectile/beam/weak/penetrator //laser gatling and centcom shuttle turret
 	damage = 15
 	armour_penetration = 50
@@ -66,7 +63,16 @@
 /obj/projectile/beam/scatter
 	name = "laser pellet"
 	icon_state = "scatterlaser"
-	damage = 5
+	damage = 8 // Roughly 48 burn damage at point blank
+	damage_falloff_tile = -0.45
+
+/obj/projectile/beam/scatter/pathetic
+	name = "extremely weak laser pellet"
+	damage = 1
+	damage_falloff_tile = -0.1
+	color = "#dbc11d"
+	hitsound = 'sound/items/bikehorn.ogg'
+	hitsound_wall = 'sound/items/bikehorn.ogg'
 
 /obj/projectile/beam/xray
 	name = "\improper X-ray beam"

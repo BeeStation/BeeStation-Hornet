@@ -109,8 +109,7 @@
 		BB = new projectile_type(src, src)
 
 /obj/item/ammo_casing/attackby(obj/item/I, mob/user, list/modifiers)
-	//Regular boxes of ammo can sweep shells up from the floor, magazines that get insert into guns do not though
-	if(istype(I, /obj/item/ammo_box) && !istype(I, /obj/item/ammo_box/magazine))
+	if(istype(I, /obj/item/ammo_box))
 		var/obj/item/ammo_box/box = I
 		if(isturf(loc))
 			var/boolets = 0
@@ -118,6 +117,8 @@
 				if (box.stored_ammo.len >= box.max_ammo)
 					break
 				if (bullet.BB)
+					if (istype(box, /obj/item/ammo_box/magazine) && !do_after(user, 4, box))
+						break
 					if (box.give_round(bullet, 0))
 						boolets++
 				else
@@ -127,6 +128,8 @@
 				to_chat(user, span_notice("You collect [boolets] shell\s. [box] now contains [box.stored_ammo.len] shell\s."))
 			else
 				to_chat(user, span_warning("You fail to collect anything!"))
+		else if(istype(box, /obj/item/ammo_box/magazine))
+			return box.attackby(src, user, modifiers)
 	else
 		return ..()
 

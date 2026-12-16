@@ -67,19 +67,6 @@
 	category = CAT_WEAPON_AMMO
 	dangerous_craft = TRUE
 
-/datum/crafting_recipe/laserslug
-	name = "Scatter Laser Shell"
-	result = /obj/item/ammo_casing/shotgun/laserslug
-	time = 0.5 SECONDS
-	tool_behaviors = list(TOOL_SCREWDRIVER)
-	reqs = list(
-		/obj/item/ammo_casing/shotgun/techshell = 1,
-		/obj/item/stock_parts/capacitor/adv = 1,
-		/obj/item/stock_parts/micro_laser/high = 1
-	)
-	category = CAT_WEAPON_AMMO
-	dangerous_craft = TRUE
-
 /datum/crafting_recipe/a762improv
 	name = "Improvised 7.62 Cartridge"
 	result = /obj/item/ammo_casing/a762/improv

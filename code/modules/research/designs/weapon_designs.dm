@@ -333,6 +333,15 @@
 	category = list(RND_CATEGORY_AMMO)
 	departmental_flags = DEPARTMENTAL_FLAG_SECURITY | DEPARTMENTAL_FLAG_SCIENCE
 
+/datum/design/lasershell
+	name = "Scatter Laser Shotgun Shell"
+	desc = "A high-tech shotgun shell containing an internal capacitor and laser-focusing crystal."
+	build_type = PROTOLATHE
+	materials = list(/datum/material/iron = 2000, /datum/material/gold = 500, /datum/material/bluespace = 500)
+	build_path = /obj/item/ammo_casing/shotgun/scatterlaser
+	category = list(RND_CATEGORY_AMMO)
+	departmental_flags = DEPARTMENTAL_FLAG_SECURITY
+
 /datum/design/suppressor
 	name = "Suppressor"
 	desc = "A reverse-engineered suppressor that fits on most small arms with threaded barrels."

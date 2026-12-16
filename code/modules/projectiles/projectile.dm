@@ -131,6 +131,10 @@
 	var/homing_offset_y = 0
 
 	var/damage = 10
+	/// How much damage is lost per tile travelled
+	var/damage_falloff_tile = 0
+	/// How much stamina damage is lost per tile travelled
+	var/stamina_falloff_tile = 0
 	var/damage_type = BRUTE //BRUTE, BURN, TOX, OXY, CLONE are the only things that should be in here
 	var/nodamage = FALSE //Determines if the projectile will skip any damage inflictions
 	var/armor_flag = BULLET //Defines what armor to use when it hits things.  Must be set to bullet, laser, energy,or bomb
@@ -196,7 +200,13 @@
 
 /obj/projectile/proc/Range()
 	range--
+	if(damage_falloff_tile && damage > 0)
+		damage += damage_falloff_tile
+	if(stamina_falloff_tile && stamina > 0)
+		stamina += stamina_falloff_tile
 	if(range <= 0 && loc)
+		on_range()
+	else if((damage_falloff_tile && damage <= 0) || (stamina_falloff_tile && stamina <= 0))
 		on_range()
 
 /obj/projectile/proc/on_range() //if we want there to be effects when they reach the end of their range

@@ -115,13 +115,20 @@
 	pellets = 4
 	variance = 35
 
-/obj/item/ammo_casing/shotgun/laserslug
+/obj/item/ammo_casing/shotgun/scatterlaser
 	name = "scatter laser shell"
 	desc = "A gold-tipped advanced shotgun shell that uses a micro laser to replicate the effects of a scatter laser weapon in a ballistic package."
 	icon_state = "lshell"
-	projectile_type = /obj/projectile/beam/weak/shotgun
+	projectile_type = /obj/projectile/beam/scatter
 	pellets = 6
 	variance = 35
+
+/obj/item/ammo_casing/shotgun/scatterlaser/emp_act(severity)
+	. = ..()
+	if(!prob(40 / severity))
+		return
+	name = "malfunctioning laser shell"
+	projectile_type = /obj/projectile/beam/scatter/pathetic
 
 /obj/item/ammo_casing/shotgun/techshell
 	name = "unloaded bluespace shell"
