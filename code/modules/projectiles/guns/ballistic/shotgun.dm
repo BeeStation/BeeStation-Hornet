@@ -51,12 +51,6 @@
 			return FALSE
 	return ..()
 
-/// Pump-action shotguns retain the spent casing until the pump is racked.
-/obj/item/gun/ballistic/shotgun/on_chamber_fired()
-	if(semi_auto)
-		return ..()
-	postfire_empty_checks()
-
 /obj/item/gun/ballistic/shotgun/lethal
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/lethal
 
@@ -69,7 +63,6 @@
 	inhand_icon_state = "shotgun"
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/riot
 	can_sawoff = TRUE
-	casing_ejector = TRUE // Sure, the empty shell is kept inside, but without this it's just deleted upon ejecting
 	sawn_desc = "Come with me if you want to live."
 
 // Automatic Shotguns//
@@ -364,7 +357,6 @@
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/bounty
 	weapon_weight = WEAPON_MEDIUM
 	semi_auto = TRUE
-	casing_ejector = TRUE
 	force = 18 //it has a hook on it
 	sharpness = SHARP //it does in fact, have a hook on it
 	attack_verb_continuous = list("slashes", "hooks", "stabs")
@@ -404,7 +396,6 @@
 	fire_sound = 'sound/weapons/leveractionshot.ogg'
 	vary_fire_sound = FALSE
 	rack_sound_vary = FALSE
-	casing_ejector = TRUE
 	recoil = 1
 	mag_type = /obj/item/ammo_box/magazine/internal/shot/lever
 	pb_knockback = 5
