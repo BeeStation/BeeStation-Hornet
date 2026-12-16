@@ -408,7 +408,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/mineral/processing_unit)
 	amount_already_smelted += amount
 
 /obj/machinery/mineral/processing_unit/proc/can_smelt(datum/design/D, delta_time = 2)
-	if(LAZYLEN(D.make_reagents))
+	if(D.make_reagent)
 		return FALSE
 
 	var/build_amount = auto_shutdown ? min(smelt_amount * delta_time, smelt_amount_limit - amount_already_smelted) : smelt_amount * delta_time

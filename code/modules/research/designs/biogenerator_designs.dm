@@ -3,17 +3,17 @@
 ///////////////////////////////////
 
 /datum/design/milk
-	name = "10 Milk"
+	name = "Synthetic Milk"
 	build_type = BIOGENERATOR
-	materials = list(/datum/material/biomass= 20)
-	make_reagents = list(/datum/reagent/consumable/milk = 10)
+	materials = list(/datum/material/biomass = 2)
+	make_reagent = /datum/reagent/consumable/milk
 	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_FOOD)
 
 /datum/design/cream
-	name = "10 Cream"
+	name = "Synthetic Cream"
 	build_type = BIOGENERATOR
-	materials = list(/datum/material/biomass= 30)
-	make_reagents = list(/datum/reagent/consumable/cream = 10)
+	materials = list(/datum/material/biomass = 3)
+	make_reagent = /datum/reagent/consumable/cream
 	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_FOOD)
 
 /datum/design/milk_carton
@@ -31,10 +31,10 @@
 	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_FOOD)
 
 /datum/design/black_pepper
-	name = "10u Black Pepper"
+	name = "Synthetic Black Pepper"
 	build_type = BIOGENERATOR
-	materials = list(/datum/material/biomass= 25)
-	make_reagents = list(/datum/reagent/consumable/blackpepper = 10)
+	materials = list(/datum/material/biomass = 2.5)
+	make_reagent = /datum/reagent/consumable/blackpepper
 	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_FOOD)
 
 /datum/design/pepper_mill
@@ -45,10 +45,10 @@
 	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_FOOD)
 
 /datum/design/enzyme
-	name = "10u Universal Enzyme"
+	name = "Synthetic Enzyme"
 	build_type = BIOGENERATOR
-	materials = list(/datum/material/biomass= 30)
-	make_reagents = list(/datum/reagent/consumable/enzyme = 10)
+	materials = list(/datum/material/biomass = 3)
+	make_reagent = /datum/reagent/consumable/enzyme
 	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_FOOD)
 
 

@@ -1,0 +1,6 @@
+author: mrmanlikesbt
+delete-after: true
+changes:
+  - bugfix: Fixed the biogenerator UI
+  - qol: Biogenerators can now print reagents in quantities of 1u instead of 10u at
+      a time.
