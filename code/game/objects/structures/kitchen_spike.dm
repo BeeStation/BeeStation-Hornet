@@ -84,8 +84,6 @@
 			L.add_splatter_floor()
 			L.adjustBruteLoss(30)
 			buckle_mob(L, force = TRUE)
-			// So you can butcher people too
-			L.AddComponent(/datum/component/free_operation)
 			if(!L.rotate_on_lying)
 				var/matrix/m180 = matrix(L.transform)
 				m180.Turn(180)
@@ -98,6 +96,14 @@
 		..()
 
 
+
+/obj/structure/kitchenspike/post_buckle_mob(mob/living/M)
+	// So you can butcher people too
+	if(iscarbon(M))
+		M.AddComponent(/datum/component/free_operation)
+
+/obj/structure/kitchenspike/post_unbuckle_mob(mob/living/M)
+	qdel(M.GetComponent(/datum/component/free_operation))
 
 /obj/structure/kitchenspike/user_buckle_mob(mob/living/M, mob/user, check_loc = TRUE) //Don't want them getting put on the rack other than by spiking
 	return
@@ -137,7 +143,6 @@
 		m180.Turn(180)
 		animate(M, transform = m180, time = 3)
 		M.remove_offsets(type, animate = FALSE)
-	qdel(M.GetComponent(/datum/component/free_operation))
 	M.adjustBruteLoss(30)
 	src.visible_message(span_danger("[M] falls free of [src]!"))
 	unbuckle_mob(M,force=1)

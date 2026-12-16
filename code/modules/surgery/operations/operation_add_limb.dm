@@ -99,15 +99,24 @@
 	if(!surgeon.temporarilyRemoveItemFromInventory(tool))
 		return // should never happen
 	var/mob/living/carbon/patient = limb.owner
+	if(isbodypart(tool))
+		if(!handle_bodypart(patient, surgeon, tool))
+			return
+	else
+		handle_arbitrary_prosthetic(patient, surgeon, tool, operation_args[OPERATION_TARGET_ZONE])
 	if(operation_args[OPERATION_REJECTION_DAMAGE] > 0)
 		patient.apply_damage(operation_args[OPERATION_REJECTION_DAMAGE], TOX)
-	if(isbodypart(tool))
-		handle_bodypart(patient, surgeon, tool)
-		return
-	handle_arbitrary_prosthetic(patient, surgeon, tool, operation_args[OPERATION_TARGET_ZONE])
 
 /datum/surgery_operation/limb/prosthetic_replacement/proc/handle_bodypart(mob/living/carbon/patient, mob/living/surgeon, obj/item/bodypart/bodypart_to_attach)
-	bodypart_to_attach.try_attach_limb(patient)
+	if(!bodypart_to_attach.try_attach_limb(patient))
+		display_results(
+			surgeon, patient,
+			span_warning("You can't seem to fit [bodypart_to_attach] onto [patient]'s body!"),
+			span_warning("[surgeon] can't seem to fit [bodypart_to_attach] onto [patient]'s body!"),
+			span_warning("[surgeon] can't seem to fit [bodypart_to_attach] onto [patient]'s body!"),
+		)
+		bodypart_to_attach.forceMove(patient.drop_location())
+		return FALSE
 	if(bodypart_to_attach.check_for_frankenstein(patient))
 		bodypart_to_attach.bodypart_flags |= BODYPART_IMPLANTED
 	display_results(
@@ -117,6 +126,7 @@
 		span_notice("[surgeon] successfully replaces [patient]'s [bodypart_to_attach.plaintext_zone]!"),
 	)
 	display_pain(patient, "You feel synthetic sensation wash from your [bodypart_to_attach.plaintext_zone], which you can feel again!", TRUE)
+	return TRUE
 
 /datum/surgery_operation/limb/prosthetic_replacement/proc/handle_arbitrary_prosthetic(mob/living/carbon/patient, mob/living/surgeon, obj/item/thing_to_attach, target_zone)
 	SSblackbox.record_feedback("tally", "arbitrary_prosthetic", 1, initial(thing_to_attach.name))

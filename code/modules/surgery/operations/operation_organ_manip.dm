@@ -28,6 +28,8 @@
 		TOOL_CROWBAR = 1.8,
 		/obj/item/kitchen/fork = 2.85,
 	)
+	/// Movement flags passed to inserted organs
+	var/insert_movement_flags
 
 /datum/surgery_operation/limb/organ_manipulation/New()
 	. = ..()
@@ -192,9 +194,9 @@
 /datum/surgery_operation/limb/organ_manipulation/proc/on_success_insert_organ(obj/item/bodypart/limb, mob/living/surgeon, obj/item/organ/organ)
 	surgeon.temporarilyRemoveItemFromInventory(organ, TRUE)
 	if (limb.owner)
-		organ.Insert(limb.owner)
+		organ.Insert(limb.owner, movement_flags = insert_movement_flags)
 	else
-		organ.bodypart_insert(limb)
+		organ.bodypart_insert(limb, movement_flags = insert_movement_flags)
 	organ.on_surgical_insertion(surgeon, limb)
 	display_results(
 		surgeon,
@@ -245,6 +247,7 @@
 	all_surgery_states_required = SURGERY_SKIN_OPEN
 	any_surgery_states_blocked = SURGERY_VESSELS_UNCLAMPED
 	bone_locked_organs = "the brain or any chest organs EXCLUDING the heart"
+	insert_movement_flags = FROM_ABDUCTOR_SURGERY
 
 /datum/surgery_operation/limb/organ_manipulation/internal/abductor/organ_check(obj/item/bodypart/limb, obj/item/organ/organ)
 	return (organ.slot == ORGAN_SLOT_HEART) || ..() // Hearts can always be removed, it doesn't check for bone state
@@ -277,5 +280,6 @@
 	operation_flags = parent_type::operation_flags | OPERATION_IGNORE_CLOTHES | OPERATION_LOCKED | OPERATION_NO_WIKI
 	all_surgery_states_required = SURGERY_SKIN_OPEN
 	any_surgery_states_blocked = SURGERY_VESSELS_UNCLAMPED
+	insert_movement_flags = FROM_ABDUCTOR_SURGERY
 
 #undef OPERATION_REMOVED_ORGAN

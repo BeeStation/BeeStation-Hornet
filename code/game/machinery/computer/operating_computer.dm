@@ -91,6 +91,8 @@
 /obj/machinery/computer/operating/proc/link_techweb(datum/techweb/new_techweb)
 	if(linked_techweb)
 		UnregisterSignal(linked_techweb, list(COMSIG_TECHWEB_ADD_DESIGN, COMSIG_TECHWEB_REMOVE_DESIGN))
+		for(var/datum/design/surgery/design in linked_techweb.get_researched_design_datums())
+			advanced_surgeries -= design.surgery
 	linked_techweb = new_techweb
 	RegisterSignal(linked_techweb, COMSIG_TECHWEB_ADD_DESIGN, PROC_REF(on_techweb_research))
 	RegisterSignal(linked_techweb, COMSIG_TECHWEB_REMOVE_DESIGN, PROC_REF(on_techweb_unresearch))
