@@ -275,6 +275,8 @@
 /datum/can_pass_info
 	/// If we have no id, public airlocks are walls
 	var/no_id = FALSE
+	/// Whether the requester can pry airlocks.
+	var/can_pry_airlocks = FALSE
 
 	/// What we can pass through. Mirrors /atom/movable/pass_flags
 	var/pass_flags = NONE
