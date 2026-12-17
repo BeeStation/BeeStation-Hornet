@@ -10,58 +10,43 @@
 	gender = NEUTER
 	combat_mode = TRUE
 	mob_biotypes = MOB_MINERAL | MOB_HUMANOID
-
 	response_help_continuous = "touches"
 	response_help_simple = "touch"
 	response_disarm_continuous = "pushes"
 	response_disarm_simple = "push"
-
-	// Match the AI's one-tick chase at 20 FPS with the default run and simple animal delays.
 	speed = -2.8
 	maxHealth = 50000
 	health = 50000
 	healable = 0
-
 	obj_damage = 100
 	melee_damage = 70
 	attack_verb_continuous = "claws"
 	attack_verb_simple = "claw"
 	attack_sound = 'sound/hallucinations/growl1.ogg'
 	attack_vis_effect = ATTACK_EFFECT_CLAW
-
 	atmos_requirements = list("min_oxy" = 0, "max_oxy" = 0, "min_plas" = 0, "max_tox" = 0, "min_co2" = 0, "max_co2" = 0, "min_n2" = 0, "max_n2" = 0)
 	minbodytemp = 0
-
 	faction = list(FACTION_STATUE)
 	move_to_delay = 0 // Very fast
-
 	animate_movement = NO_STEPS // Do not animate movement, you jump around as you're a scary statue.
-
 	see_in_dark = 13
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	vision_range = 12
 	aggro_vision_range = 12
-
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	lose_patience_timeout = 0
-
 	sight = SEE_SELF|SEE_MOBS|SEE_OBJS|SEE_TURFS
-
 	move_resist = MOVE_FORCE_EXTREMELY_STRONG
 	pull_force = MOVE_FORCE_EXTREMELY_STRONG
 	hardattacks = TRUE
-
 	discovery_points = TECHWEB_TIER_5_POINTS
-
 	var/cannot_be_seen = 1
 	var/mob/living/creator = null
-
 	var/turf/observed_step
 	var/last_seen_at
 	var/standoff_started
 	var/crossing_started
 	var/list/camera_exposure = list()
-
 	var/turf/blocked_step
 	var/turf/avoid_step
 	var/prying_airlock = FALSE
@@ -70,15 +55,12 @@
 	COOLDOWN_DECLARE(retry_target)
 	COOLDOWN_DECLARE(stalking_pause)
 	COOLDOWN_DECLARE(next_stalk)
-
 	COOLDOWN_DECLARE(idle_relocation)
 	COOLDOWN_DECLARE(relocation_attempt)
-
 	var/list/sightings = list()
 	var/list/last_sighting = list()
 	var/mob/living/ambush_target
 	var/flicker_attack_pending = FALSE
-
 	var/list/exposure = list()
 	var/list/dread_progress = list()
 	var/group_delay = 0
@@ -100,7 +82,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	var/datum/action/statue_relocate/relocate = new(src)
 	relocate.Grant(src)
 	COOLDOWN_START(src, idle_relocation, 3 MINUTES)
-
 	// Set creator
 	if(creator)
 		src.creator = creator
@@ -112,12 +93,10 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	return //we're a statue we're invincible
 
 // Cannot talk
-
 /mob/living/simple_animal/hostile/statue/say(message, bubble_type, list/spans, sanitize, datum/language/language, ignore_spam, forced, filterproof, message_range, datum/saymode/saymode, list/message_mods)
 	return
 
 // Turn to dust when gibbed
-
 /mob/living/simple_animal/hostile/statue/gib()
 	dust()
 
@@ -176,8 +155,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	COOLDOWN_START(src, relocation_attempt, 5 SECONDS)
 	var/datum/action/statue_relocate/relocate = locate() in actions
 	relocate?.trigger()
-
-// Observation and cameras
 
 // Cameras can observe the statue, but the AI must follow it manually.
 /mob/living/simple_animal/hostile/statue/can_track(mob/living/user)
@@ -249,7 +226,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		if(isnull(witnesses))
 			return operator
 		witnesses |= operator
-
 	for(var/atom/movable/screen/map_view/camera/feed as anything in GLOB.active_camera_feeds)
 		if(!(place in feed.vis_contents))
 			continue
@@ -322,7 +298,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	return ..()
 
 // Target selection
-
 /mob/living/simple_animal/hostile/statue/CanAttack(atom/the_target)
 	if(the_target == creator)
 		return FALSE
@@ -378,18 +353,15 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	return ..()
 
 // Movement and airlocks
-
 /mob/living/simple_animal/hostile/statue/MoveToTarget(list/possible_targets)
 	if(client || !isturf(loc))
 		return ..()
-
 	var/atom/prey = PickTarget(possible_targets)
 	if(prey != target)
 		LoseTarget()
 		GiveTarget(prey)
 	if(!target)
 		return ..()
-
 	if(prying_airlock)
 		return TRUE
 	if(observed_step || can_be_seen(get_turf(src)))
@@ -482,7 +454,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		return FALSE
 	return Adjacent(door) && !can_be_seen(get_turf(src))
 
-/// Pries open an airlock.
 /mob/living/simple_animal/hostile/statue/proc/pry_airlock(obj/machinery/door/airlock/door, atom/prey)
 	set waitfor = FALSE
 	prying_airlock = TRUE
@@ -495,8 +466,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	prying_airlock = FALSE
 	blocked_step = null
 	stalled_since = world.time
-
-// Relocation
 
 /datum/action/statue_relocate
 	name = "Relocate"
@@ -537,8 +506,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		start_cooldown()
 		return
 	to_chat(statue, span_warning("You fail to find a way out."))
-
-// Attacks and ambushes
 
 /mob/living/simple_animal/hostile/statue/AttackingTarget(atom/attacked_target)
 	if(!target || target == creator || attacked_target != target)
@@ -595,8 +562,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	if(ambush_target == prey && can_ambush(prey, FALSE) && Process_Spacemove(0))
 		Goto(prey, move_to_delay, minimum_distance)
 
-// Flicker Lights and Blindness
-
 /mob/living/simple_animal/hostile/statue/proc/start_flicker_attack()
 	var/datum/action/spell/aoe/flicker_lights/flicker = locate() in actions
 	if(flicker?.is_available() && length(flicker.get_things_to_cast_on(src)))
@@ -635,7 +600,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 /datum/action/spell/aoe/flicker_lights
 	name = "Flicker Lights"
 	desc = "You will trigger a large amount of lights around you to flicker."
-
 	cooldown_time = 45 SECONDS
 	spell_requirements = NONE
 	aoe_radius = 14
@@ -645,9 +609,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	for(var/obj/machinery/light/nearby_light in range(aoe_radius, center))
 		if(!nearby_light.on || nearby_light.flickering)
 			continue
-
 		things += nearby_light
-
 	return things
 
 /datum/action/spell/aoe/flicker_lights/cast_on_thing_in_aoe(obj/machinery/light/victim, atom/caster)
@@ -656,7 +618,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 /datum/action/spell/aoe/blindness
 	name = "Blindness"
 	desc = "Blind nearby prey and interrupt watching cameras and optical sensors for eight seconds."
-
 	cooldown_time = 1 MINUTES
 	spell_requirements = NONE
 	aoe_radius = 14
@@ -677,9 +638,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	for(var/mob/living/nearby_mob in range(aoe_radius, center))
 		if(nearby_mob == owner || nearby_mob == center || nearby_mob == immune_creator)
 			continue
-
 		things |= nearby_mob
-
 	return things
 
 /datum/action/spell/aoe/blindness/cast_on_thing_in_aoe(mob/living/victim, atom/caster)
@@ -688,8 +647,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		return
 	to_chat(victim, span_warning("You've stared too long trying to make out every tiny chisel mark in the marble. Your eyes itch and sting, then everything goes dark!"))
 	victim.adjust_temp_blindness(8 SECONDS)
-
-// Dread
 
 /// Tracks dread and exposure.
 /mob/living/simple_animal/hostile/statue/proc/update_dread(list/witnesses, delta_time, list/operators)
@@ -707,7 +664,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 				sightings[witness_ref] = (sightings[witness_ref] || 0) + 1
 				if(sightings[witness_ref] >= 3 && length(witnesses) == 1 && !length(operators) && prob(25))
 					warn_ambush(witness)
-
 	var/observer_count = length(operators) ? length(current | operators) : length(current)
 	group_delay = clamp((observer_count - 1) * 10, 0, 60)
 	var/list/progress = list()
@@ -750,9 +706,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	mood_change = -5
 	timeout = 20 SECONDS
 
-// Hauntings
-
-/// Checks for delayed hauntings.
 /mob/living/simple_animal/hostile/statue/proc/check_pending_hauntings(list/operators)
 	for(var/datum/weakref/witness_ref as anything in pending_hauntings)
 		var/mob/living/witness = witness_ref.resolve()
