@@ -420,7 +420,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			observed_step = null
 			if(!client && target)
 				blocked_step = NewLoc
-			door.Bumped(src)
+			INVOKE_ASYNC(door, TYPE_PROC_REF(/obj/machinery/door, Bumped), src)
 			return FALSE
 		if(client)
 			to_chat(src, span_warning("You cannot move, there are eyes on you!"))
