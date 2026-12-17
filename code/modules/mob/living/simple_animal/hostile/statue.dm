@@ -1,3 +1,5 @@
+#define STATUE_RELOCATE_BLINDS 4
+
 // A mob which only moves when it isn't being watched by living beings.
 
 /mob/living/simple_animal/hostile/statue
@@ -41,9 +43,8 @@
 	hardattacks = TRUE
 	discovery_points = TECHWEB_TIER_5_POINTS
 	var/cannot_be_seen = 1
-	var/mob/living/creator = null
+	var/datum/weakref/creator
 	var/turf/observed_step
-	var/last_seen_at
 	var/standoff_started
 	var/crossing_started
 	var/list/camera_exposure = list()
@@ -51,16 +52,20 @@
 	var/turf/avoid_step
 	var/prying_airlock = FALSE
 	var/stalled_since
-	var/datum/weakref/unreachable_target
+	var/list/unreachable_targets = list()
 	COOLDOWN_DECLARE(retry_target)
 	COOLDOWN_DECLARE(stalking_pause)
 	COOLDOWN_DECLARE(next_stalk)
 	COOLDOWN_DECLARE(idle_relocation)
+	COOLDOWN_DECLARE(observed_relocation)
 	COOLDOWN_DECLARE(relocation_attempt)
+	COOLDOWN_DECLARE(witness_cleanup)
 	var/list/sightings = list()
 	var/list/last_sighting = list()
-	var/mob/living/ambush_target
+	var/datum/weakref/ambush_target
 	var/flicker_attack_pending = FALSE
+	var/datum/weakref/blinded_target
+	var/blinds_without_reaching = 0
 	var/list/exposure = list()
 	var/list/dread_progress = list()
 	var/group_delay = 0
@@ -71,6 +76,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 
 /mob/living/simple_animal/hostile/statue/Initialize(mapload, mob/living/creator)
 	. = ..()
+	ADD_TRAIT(src, TRAIT_ASTAR_IGNORE_AIRLOCKS, INNATE_TRAIT)
 	// Give spells
 	var/datum/action/spell/aoe/flicker_lights/flicker = new(src)
 	flicker.Grant(src)
@@ -84,7 +90,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	COOLDOWN_START(src, idle_relocation, 3 MINUTES)
 	// Set creator
 	if(creator)
-		src.creator = creator
+		src.creator = WEAKREF(creator)
 
 /mob/living/simple_animal/hostile/statue/med_hud_set_health()
 	return //we're a statue we're invincible
@@ -104,31 +110,44 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	. = ..()
 	if(!.)
 		return
+	if(COOLDOWN_FINISHED(src, witness_cleanup))
+		COOLDOWN_START(src, witness_cleanup, 1 MINUTES)
+		prune_witness_history()
 	var/list/witnesses = list()
-	var/list/operators = list()
+	var/list/camviewers = list()
 	if(isturf(loc))
-		can_be_seen(loc, witnesses, operators)
-	update_dread(witnesses, delta_time, operators)
-	var/disrupted = update_camera_interference(operators, delta_time)
-	witnesses |= operators
-	if(length(witnesses))
-		last_seen_at = world.time
+		can_be_seen(loc, witnesses, camviewers)
+	update_dread(witnesses, delta_time, camviewers)
+	witnesses |= camviewers
+	var/watched_here = length(witnesses)
+	if(watched_here)
+		COOLDOWN_START(src, observed_relocation, 45 SECONDS)
 		if(!standoff_started)
 			standoff_started = world.time
 	else
 		standoff_started = null
+	var/turf/crossing_step
+	if(!client && AIStatus != AI_OFF && target && observed_step && isturf(loc) && observed_step.z == z && get_dist(src, observed_step) <= 1)
+		crossing_step = observed_step
+		if(watched_here)
+			camera_observers(crossing_step, camviewers)
+		else if(can_be_seen(crossing_step, witnesses, camviewers))
+			witnesses |= camviewers
+		else
+			crossing_step = null
+	var/disrupted = update_camera_interference(camviewers, delta_time, crossing_step)
 	if(client || AIStatus == AI_OFF)
 		return
 	if(disrupted && !target && !can_be_seen(loc) && !length(ListTargets()))
 		var/datum/action/statue_relocate/escape = locate() in actions
 		escape?.trigger()
 		return
-	if(length(witnesses))
+	if(watched_here)
 		crossing_started = null
 		if(world.time >= standoff_started + (135 + group_delay) SECONDS)
 			start_flicker_attack()
 		return
-	if(target && observed_step && isturf(loc) && observed_step.z == z && get_dist(src, observed_step) <= 1 && can_be_seen(observed_step, witnesses))
+	if(crossing_step)
 		if(isnull(crossing_started))
 			crossing_started = world.time
 		var/crossing_delay = clamp((length(witnesses) - 1) * 10, 0, 60)
@@ -139,20 +158,20 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	observed_step = null
 	if(!COOLDOWN_FINISHED(src, relocation_attempt))
 		return
-	if(!istype(loc, /obj/structure/closet))
-		if(!isturf(loc) || AIStatus == AI_Z_OFF || length(witnesses))
+	var/in_closet = istype(loc, /obj/structure/closet)
+	if(!in_closet)
+		if(!isturf(loc) || AIStatus == AI_Z_OFF)
 			return
 		if(target)
 			return
-		if(last_seen_at)
-			if(world.time < last_seen_at + 45 SECONDS)
+		if(observed_relocation)
+			if(COOLDOWN_TIMELEFT(src, observed_relocation))
 				return
 		else if(!COOLDOWN_FINISHED(src, idle_relocation))
 			return
-		if(length(ListTargets()))
-			COOLDOWN_START(src, idle_relocation, 3 MINUTES)
-			return
 	COOLDOWN_START(src, relocation_attempt, 5 SECONDS)
+	if(!in_closet && length(ListTargets()))
+		return
 	var/datum/action/statue_relocate/relocate = locate() in actions
 	relocate?.trigger()
 
@@ -160,47 +179,43 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 /mob/living/simple_animal/hostile/statue/can_track(mob/living/user)
 	return FALSE
 
-/mob/living/simple_animal/hostile/statue/proc/can_be_seen(turf/destination, list/witnesses, list/operators)
+/mob/living/simple_animal/hostile/statue/proc/can_be_seen(turf/destination, list/witnesses, list/camviewers)
 	if(!cannot_be_seen)
-		return null
+		return FALSE
 	// Check for darkness
 	var/turf/T = get_turf(loc)
 	var/dark = T && destination && T.lighting_object && T.get_lumcount() < 0.1 && destination.get_lumcount() < 0.1
 	if(T == destination)
 		destination = null
 
-	var/list/check_list = list(src)
-	if(destination)
-		check_list += destination
-
-	// This loop will, at most, loop twice.
-	for(var/atom/check in check_list)
-		var/mob/watcher = find_observer(check, witnesses, dark, operators)
-		if(watcher && isnull(witnesses))
-			return watcher
-	return length(witnesses) ? witnesses[1] : (length(operators) ? operators[1] : null)
+	if(find_observer(src, witnesses, dark, camviewers))
+		return TRUE
+	if(destination && find_observer(destination, witnesses, dark, camviewers))
+		return TRUE
+	return length(witnesses) > 0 || length(camviewers) > 0
 
 /// Checks for observers at a location.
-/mob/living/simple_animal/hostile/statue/proc/find_observer(atom/check, list/witnesses, dark = FALSE, list/operators)
-	for(var/mob/living/M in oviewers(getexpandedview(world.view, 1, 1), check))
+/mob/living/simple_animal/hostile/statue/proc/find_observer(atom/check, list/witnesses, dark = FALSE, list/camviewers)
+	var/view_range = getexpandedview(world.view, 1, 1)
+	var/list/observers = check == src ? oviewers(view_range, src) : viewers(view_range, check) - src
+	for(var/mob/living/M in observers)
 		if(dark && !issilicon(M) && !(M.mob_biotypes & MOB_ROBOTIC))
 			continue
 		if(istype(M.client?.eye, /mob/camera/ai_eye))
 			continue
-		if(M != creator && M.client && CanAttack(M) && !M.is_blind())
+		if(M.client && CanAttack(M) && !M.is_blind())
 			if(isnull(witnesses))
 				return M
 			witnesses |= M
-	var/mob/remote = camera_observers(get_turf(check), operators || witnesses)
+	var/mob/remote = camera_observers(get_turf(check), camviewers || witnesses)
 	if(remote || dark)
 		return remote
-	for(var/obj/vehicle/sealed/mecha/M in view(getexpandedview(world.view, 1, 1), check))
+	for(var/obj/vehicle/sealed/mecha/M in view(view_range, check))
 		for(var/mob/living/mechamob in M.occupants)
-			if(mechamob != creator && mechamob.client && mechamob.stat == CONSCIOUS && !mechamob.is_blind())
+			if(!IS_WEAKREF_OF(mechamob, creator) && mechamob.client && mechamob.stat == CONSCIOUS && !mechamob.is_blind())
 				if(isnull(witnesses))
 					return mechamob
 				witnesses |= mechamob
-	return length(witnesses) ? witnesses[1] : null
 
 /// Checks active camera views.
 /mob/living/simple_animal/hostile/statue/proc/camera_observers(turf/place, list/witnesses, disrupt = FALSE, list/affected)
@@ -211,13 +226,13 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		if(eye.get_virtual_z_level() != turf_virtual_z || !eye.use_static)
 			continue
 		var/client/viewer = eye.GetViewerClient()
-		var/mob/living/operator = viewer?.mob
-		if(affected && !(operator in affected))
+		var/mob/living/L = viewer?.mob
+		if(affected && !(L in affected))
 			continue
-		if(!istype(operator) || operator == src || operator == creator || operator.stat != CONSCIOUS || operator.is_blind())
+		if(!istype(L) || L == src || IS_WEAKREF_OF(L, creator) || L.stat != CONSCIOUS || L.is_blind())
 			continue
 		if(istype(eye, /mob/camera/ai_eye/pic_in_pic))
-			var/mob/living/silicon/ai/ai = operator
+			var/mob/living/silicon/ai/ai = L
 			if(!istype(ai) || !ai.multicam_on || !(eye in ai.all_eyes))
 				continue
 		else if(viewer.eye != eye)
@@ -225,59 +240,66 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		if(!(place in eye.get_visible_turfs()) || !GLOB.cameranet?.checkTurfVis(place))
 			continue
 		if(isnull(witnesses))
-			return operator
-		witnesses |= operator
+			return L
+		witnesses |= L
 	for(var/atom/movable/screen/map_view/camera/feed as anything in GLOB.active_camera_feeds)
 		if(!(place in feed.vis_contents))
 			continue
 		for(var/datum/weakref/client_ref as anything in feed.viewers_to_huds)
 			var/client/viewer = client_ref.resolve()
-			if(!viewer || !(feed in viewer.screen))
+			if(!viewer || (client_ref in feed.interrupted_viewers) || !(feed in viewer.screen))
 				continue
-			var/mob/living/operator = viewer.mob
-			if(affected && !(operator in affected))
+			var/mob/living/L = viewer.mob
+			if(affected && !(L in affected))
 				continue
-			if(!istype(operator) || operator == src || operator == creator || operator.stat != CONSCIOUS || operator.is_blind())
+			if(!istype(L) || L == src || IS_WEAKREF_OF(L, creator) || L.stat != CONSCIOUS || L.is_blind())
 				continue
 			if(isnull(witnesses))
-				return operator
+				return L
 			if(disrupt)
+				LAZYADD(feed.interrupted_viewers, client_ref)
 				viewer.screen -= feed
 				addtimer(CALLBACK(feed, TYPE_PROC_REF(/atom/movable/screen/map_view/camera, restore_statue_feed), client_ref), 8 SECONDS)
-				to_chat(operator, span_warning("The camera feed cuts out."))
+				to_chat(L, span_warning("The camera feed cuts out."))
 			else
-				witnesses |= operator
+				witnesses |= L
 
 /// Tracks camera interference.
-/mob/living/simple_animal/hostile/statue/proc/update_camera_interference(list/operators, delta_time)
+/mob/living/simple_animal/hostile/statue/proc/update_camera_interference(list/camviewers, delta_time, turf/crossing_step)
 	var/list/current = list()
 	var/list/overloaded = list()
-	for(var/mob/living/operator as anything in operators)
-		var/previous = camera_exposure[operator] || 0
+	for(var/mob/living/L as anything in camviewers)
+		var/datum/weakref/viewer_ref = WEAKREF(L)
+		if(!viewer_ref)
+			continue
+		var/previous = camera_exposure[viewer_ref] || 0
 		var/elapsed = previous + delta_time
 		if(elapsed >= 50)
-			overloaded += operator
+			overloaded += L
 			continue
-		current[operator] = elapsed
+		current[viewer_ref] = elapsed
 		if(previous < 10 && elapsed >= 10)
-			to_chat(operator, span_notice("A few pixels flicker along the statue's outline."))
+			to_chat(L, span_notice("A few pixels flicker along the statue's outline."))
 		if(previous < 20 && elapsed >= 20)
-			to_chat(operator, span_warning("Motion detected. The last two frames are identical."))
-			operator.playsound_local(get_turf(operator), 'sound/machines/scanbuzz.ogg', 30, TRUE)
+			to_chat(L, span_warning("Motion detected. The last two frames are identical."))
+			L.playsound_local(get_turf(L), 'sound/machines/scanbuzz.ogg', 30, TRUE)
 		if(previous < 35 && elapsed >= 35)
-			to_chat(operator, span_boldwarning("Visual buffer overflow. Every frame contains the same marble face."))
-			operator.playsound_local(get_turf(operator), 'sound/machines/scanbuzz.ogg', 50, TRUE)
+			to_chat(L, span_boldwarning("Visual buffer overflow. Every frame contains the same marble face."))
+			L.playsound_local(get_turf(L), 'sound/machines/scanbuzz.ogg', 50, TRUE)
 	camera_exposure = current
 	if(!length(overloaded))
 		return FALSE
 	var/list/eyes = list()
 	camera_observers(get_turf(src), eyes, disrupt = TRUE, affected = overloaded)
-	for(var/mob/living/operator as anything in eyes)
-		operator.apply_status_effect(/datum/status_effect/statue_interference)
+	if(crossing_step)
+		camera_observers(crossing_step, eyes, disrupt = TRUE, affected = overloaded)
+	for(var/mob/living/L as anything in eyes)
+		L.apply_status_effect(/datum/status_effect/statue_interference)
 	return TRUE
 
 /// Restores an interrupted camera feed.
 /atom/movable/screen/map_view/camera/proc/restore_statue_feed(datum/weakref/client_ref)
+	LAZYREMOVE(interrupted_viewers, client_ref)
 	var/client/viewer = client_ref.resolve()
 	if(viewer && (client_ref in viewers_to_huds) && (src in viewer.screen_maps[assigned_map]))
 		viewer.screen |= src
@@ -300,7 +322,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 
 // Target selection
 /mob/living/simple_animal/hostile/statue/CanAttack(atom/the_target)
-	if(the_target == creator)
+	if(IS_WEAKREF_OF(the_target, creator))
 		return FALSE
 	if(isliving(the_target))
 		var/mob/living/L = the_target
@@ -310,16 +332,19 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 
 /mob/living/simple_animal/hostile/statue/ListTargets()
 	if(client)
-		return ..() - creator
+		return ..() - creator?.resolve()
 	. = list()
 	for(var/atom/movable/candidate in range(vision_range, src))
 		if((isliving(candidate) || ismecha(candidate)) && isturf(candidate.loc) && candidate != src && CanAttack(candidate))
 			. += candidate
 	if(target && isturf(loc) && isturf(target.loc) && target.z == z && get_dist(src, target) <= 2 * vision_range && CanAttack(target))
 		. |= target
-	. -= creator
-	if(!COOLDOWN_FINISHED(src, retry_target))
-		. -= unreachable_target?.resolve()
+	if(length(unreachable_targets))
+		if(COOLDOWN_FINISHED(src, retry_target))
+			unreachable_targets.Cut()
+		else
+			for(var/datum/weakref/target_ref as anything in unreachable_targets)
+				. -= target_ref.resolve()
 
 /mob/living/simple_animal/hostile/statue/ListTargetsLazy(_Z)
 	return ListTargets()
@@ -330,7 +355,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	var/atom/closest
 	var/closest_distance = INFINITY
 	for(var/atom/candidate as anything in Targets)
-		if(candidate == creator)
+		if(IS_WEAKREF_OF(candidate, creator))
 			continue
 		var/distance = get_dist(src, candidate)
 		if(distance < closest_distance || (distance == closest_distance && candidate == target))
@@ -338,20 +363,27 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			closest_distance = distance
 	return closest
 
-/mob/living/simple_animal/hostile/statue/GiveTarget(new_target)
+/mob/living/simple_animal/hostile/statue/GiveTarget(atom/new_target)
 	if(new_target != target || (!new_target && approaching_target))
 		ambush_target = null
 		COOLDOWN_RESET(src, stalking_pause)
-		if(!new_target)
+		if(new_target && !IS_WEAKREF_OF(new_target, blinded_target))
+			reset_blind_count()
+		if(!new_target && !(WEAKREF(target) in unreachable_targets))
+			reset_blind_count()
 			COOLDOWN_START(src, idle_relocation, 3 MINUTES)
-			if(last_seen_at)
-				last_seen_at = world.time
+			if(observed_relocation)
+				COOLDOWN_START(src, observed_relocation, 45 SECONDS)
 		stalled_since = world.time
 		blocked_step = null
 		avoid_step = null
 		observed_step = null
 		crossing_started = null
 	return ..()
+
+/mob/living/simple_animal/hostile/statue/proc/reset_blind_count()
+	blinded_target = null
+	blinds_without_reaching = 0
 
 // Movement and airlocks
 /mob/living/simple_animal/hostile/statue/MoveToTarget(list/possible_targets)
@@ -365,17 +397,18 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		return ..()
 	if(prying_airlock)
 		return TRUE
-	if(observed_step || can_be_seen(get_turf(src)))
+	if(target.Adjacent(src))
+		reset_blind_count()
 		stalled_since = world.time
-	else if(!COOLDOWN_FINISHED(src, stalking_pause) && !target.Adjacent(src))
+	else if(observed_step || can_be_seen(get_turf(src)))
+		stalled_since = world.time
+	else if(!COOLDOWN_FINISHED(src, stalking_pause))
 		stalled_since = world.time
 		stop_automated_movement = TRUE
 		SSmove_manager.stop_looping(src)
 		return TRUE
-	else if(target.Adjacent(src))
-		stalled_since = world.time
 	else if(world.time >= stalled_since + 6 SECONDS)
-		unreachable_target = WEAKREF(target)
+		unreachable_targets |= WEAKREF(target)
 		COOLDOWN_START(src, retry_target, 10 SECONDS)
 		possible_targets -= target
 		LoseTarget()
@@ -437,7 +470,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	if(.)
 		stalled_since = world.time
 		blocked_step = null
-		if(!ambush_target && isliving(target) && get_dist(src, target) == 3 && COOLDOWN_FINISHED(src, next_stalk))
+		if(!ambush_target?.resolve() && isliving(target) && get_dist(src, target) == 3 && COOLDOWN_FINISHED(src, next_stalk))
 			COOLDOWN_START(src, next_stalk, 45 SECONDS)
 			if(prob(35))
 				COOLDOWN_START(src, stalking_pause, rand(2, 4) SECONDS)
@@ -448,17 +481,21 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	if(!can_be_seen(get_turf(loc)))
 		..()
 
-/mob/living/simple_animal/hostile/statue/proc/can_pry(obj/machinery/door/airlock/door, atom/prey)
-	if(client || AIStatus != AI_ON || target != prey || QDELETED(prey))
+/mob/living/simple_animal/hostile/statue/proc/can_pry(obj/machinery/door/airlock/door, atom/prey = null)
+	if(isnull(prey))
+		if(!client)
+			return FALSE
+	else if(client || AIStatus != AI_ON || target != prey || QDELETED(prey))
 		return FALSE
 	if(QDELETED(door) || !door.density || door.operating || door.locked || door.welded || door.protected_door)
 		return FALSE
 	return Adjacent(door) && !can_be_seen(get_turf(src))
 
-/mob/living/simple_animal/hostile/statue/proc/pry_airlock(obj/machinery/door/airlock/door, atom/prey)
+/mob/living/simple_animal/hostile/statue/proc/pry_airlock(obj/machinery/door/airlock/door, atom/prey = null)
 	set waitfor = FALSE
 	prying_airlock = TRUE
-	SSmove_manager.stop_looping(src)
+	if(!client)
+		SSmove_manager.stop_looping(src)
 	visible_message(span_warning("[src] wedges its fingers between the panels of [door]."))
 	playsound(door, 'sound/machines/airlock_alien_prying.ogg', 75, TRUE)
 	var/delay = door.hasPower() ? 5 SECONDS : 0.5 SECONDS
@@ -498,18 +535,39 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			continue
 		if(!do_teleport(statue, destination, channel = TELEPORT_CHANNEL_MAGIC_SELF))
 			break
+		var/datum/weakref/abandoned_target
+		if(!statue.client && statue.blinds_without_reaching >= STATUE_RELOCATE_BLINDS)
+			abandoned_target = statue.blinded_target
 		statue.LoseTarget()
-		statue.last_seen_at = null
+		statue.reset_blind_count()
+		statue.unreachable_targets.Cut()
+		COOLDOWN_RESET(statue, observed_relocation)
 		statue.standoff_started = null
 		statue.update_dread(list(), 0)
 		statue.camera_exposure.Cut()
 		COOLDOWN_START(statue, idle_relocation, 3 MINUTES)
 		start_cooldown()
+		if(abandoned_target)
+			statue.unreachable_targets |= abandoned_target
+			COOLDOWN_START(statue, retry_target, 10 SECONDS)
+			statue.FindTarget()
 		return
 	to_chat(statue, span_warning("You fail to find a way out."))
 
+/mob/living/simple_animal/hostile/statue/resolve_unarmed_attack(atom/attack_target, list/modifiers)
+	if(QDELETED(attack_target) || IS_WEAKREF_OF(attack_target, creator))
+		return
+	if(client && istype(attack_target, /obj/machinery/door/airlock) && can_pry(attack_target))
+		if(!prying_airlock)
+			pry_airlock(attack_target)
+		return
+	add_target(attack_target)
+	AttackingTarget(attack_target)
+	if(target == attack_target)
+		add_target(null)
+
 /mob/living/simple_animal/hostile/statue/AttackingTarget(atom/attacked_target)
-	if(!target || target == creator || attacked_target != target)
+	if(!target || IS_WEAKREF_OF(target, creator) || attacked_target != target)
 		return FALSE
 	if(can_be_seen(get_turf(loc)))
 		if(client)
@@ -522,7 +580,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 
 /// Checks whether the target is alone.
 /mob/living/simple_animal/hostile/statue/proc/can_ambush(mob/living/prey, require_sight)
-	if(client || AIStatus != AI_ON || stat || !isturf(loc) || QDELETED(prey) || prey != target || prey == creator)
+	if(client || AIStatus != AI_ON || stat || !isturf(loc) || QDELETED(prey) || prey != target || IS_WEAKREF_OF(prey, creator))
 		return FALSE
 	if(!prey.client || !isturf(prey.loc) || prey.z != z || !CanAttack(prey) || get_dist(src, prey) > vision_range)
 		return FALSE
@@ -541,15 +599,16 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 /mob/living/simple_animal/hostile/statue/proc/warn_ambush(mob/living/prey)
 	var/datum/action/spell/aoe/blindness/blind = locate() in actions
 	var/datum/action/spell/aoe/flicker_lights/flicker = locate() in actions
-	if(ambush_target || !can_ambush(prey, TRUE) || !blind?.is_available() || !flicker?.is_available() || !length(flicker.get_things_to_cast_on(src)))
+	if(ambush_target?.resolve() || !can_ambush(prey, TRUE) || !blind?.is_available() || !flicker?.is_available() || !length(flicker.get_things_to_cast_on(src)))
 		return
-	ambush_target = prey
+	ambush_target = WEAKREF(prey)
 	to_chat(prey, span_boldwarning("You recognize the chip in its cheek. This time, its fingers are spread wide. You hear stone strain against stone."))
-	addtimer(CALLBACK(src, PROC_REF(begin_ambush), prey), 4 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(begin_ambush), ambush_target), 4 SECONDS)
 
-/mob/living/simple_animal/hostile/statue/proc/begin_ambush(mob/living/prey)
-	if(ambush_target != prey)
+/mob/living/simple_animal/hostile/statue/proc/begin_ambush(datum/weakref/prey_ref)
+	if(ambush_target != prey_ref)
 		return
+	var/mob/living/prey = prey_ref.resolve()
 	var/datum/action/spell/aoe/blindness/blind = locate() in actions
 	if(!can_ambush(prey, TRUE) || !blind?.is_available())
 		ambush_target = null
@@ -559,8 +618,11 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	if(!flicker_attack_pending)
 		ambush_target = null
 
-/mob/living/simple_animal/hostile/statue/proc/advance_ambush(mob/living/prey)
-	if(ambush_target == prey && can_ambush(prey, FALSE) && Process_Spacemove(0))
+/mob/living/simple_animal/hostile/statue/proc/advance_ambush(datum/weakref/prey_ref)
+	if(ambush_target != prey_ref)
+		return
+	var/mob/living/prey = prey_ref.resolve()
+	if(can_ambush(prey, FALSE) && Process_Spacemove(0))
 		Goto(prey, move_to_delay, minimum_distance)
 
 /mob/living/simple_animal/hostile/statue/proc/start_flicker_attack()
@@ -581,7 +643,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	if(!flicker_attack_pending)
 		return
 	flicker_attack_pending = FALSE
-	var/mob/living/prey = ambush_target
+	var/mob/living/prey = ambush_target?.resolve()
 	ambush_target = null
 	if(client || AIStatus == AI_OFF || stat || !isturf(loc))
 		return
@@ -592,11 +654,23 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	var/datum/action/spell/aoe/blindness/blind = locate() in actions
 	if(!blind?.is_available())
 		return
+	var/mob/living/victim = target
+	var/count_blind = isliving(victim) && !victim.Adjacent(src) && !victim.is_blind()
 	blind.trigger()
 	observed_step = null
-	if(!target && !can_be_seen(loc) && !length(ListTargets()))
-		var/datum/action/statue_relocate/escape = locate() in actions
-		escape?.trigger()
+	if(target)
+		if(!count_blind || victim != target || !victim.is_blind())
+			return
+		blinded_target = WEAKREF(victim)
+		blinds_without_reaching++
+		if(blinds_without_reaching < STATUE_RELOCATE_BLINDS)
+			return
+	else if(length(ListTargets()))
+		return
+	var/datum/action/statue_relocate/escape = locate() in actions
+	escape?.trigger()
+
+#undef STATUE_RELOCATE_BLINDS
 
 /datum/action/spell/aoe/flicker_lights
 	name = "Flicker Lights"
@@ -630,14 +704,14 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 /datum/action/spell/aoe/blindness/get_things_to_cast_on(atom/center)
 	var/list/things = list()
 	var/mob/living/simple_animal/hostile/statue/statue = owner
-	var/mob/living/immune_creator
+	var/datum/weakref/creator_ref
 	if(istype(statue))
-		immune_creator = statue.creator
+		creator_ref = statue.creator
 		statue.camera_observers(get_turf(statue), things, disrupt = TRUE)
 		if(statue.observed_step)
 			statue.camera_observers(statue.observed_step, things, disrupt = TRUE)
 	for(var/mob/living/nearby_mob in range(aoe_radius, center))
-		if(nearby_mob == owner || nearby_mob == center || nearby_mob == immune_creator)
+		if(nearby_mob == owner || nearby_mob == center || IS_WEAKREF_OF(nearby_mob, creator_ref))
 			continue
 		things |= nearby_mob
 	return things
@@ -649,30 +723,46 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	to_chat(victim, span_warning("You've stared too long trying to make out every tiny chisel mark in the marble. Your eyes itch and sting, then everything goes dark!"))
 	victim.adjust_temp_blindness(8 SECONDS)
 
+/mob/living/simple_animal/hostile/statue/proc/prune_witness_history()
+	for(var/datum/weakref/witness_ref as anything in (sightings | last_sighting | haunting_exposure))
+		if(witness_ref.resolve())
+			continue
+		sightings -= witness_ref
+		last_sighting -= witness_ref
+		haunting_exposure -= witness_ref
+
 /// Tracks dread and exposure.
-/mob/living/simple_animal/hostile/statue/proc/update_dread(list/witnesses, delta_time, list/operators)
+/mob/living/simple_animal/hostile/statue/proc/update_dread(list/witnesses, delta_time, list/camviewers)
 	var/list/current = list()
 	for(var/mob/living/witness in witnesses)
 		if(witness.stat != CONSCIOUS || !(iscarbon(witness) || issilicon(witness) || (witness.mob_biotypes & MOB_ROBOTIC)))
 			continue
-		current[witness] = (exposure[witness] || 0) + delta_time
 		var/datum/weakref/witness_ref = WEAKREF(witness)
+		if(!witness_ref)
+			continue
+		current[witness_ref] = (exposure[witness_ref] || 0) + delta_time
 		haunting_exposure[witness_ref] = (haunting_exposure[witness_ref] || 0) + delta_time
 		if(haunting_exposure[witness_ref] >= 60)
 			pending_hauntings[witness_ref] = world.time
-		if(!client && AIStatus != AI_OFF && exposure[witness] < 5 && current[witness] >= 5)
-			if(!last_sighting[witness_ref] || world.time - (current[witness] SECONDS) >= last_sighting[witness_ref] + 15 SECONDS)
+		if(!client && AIStatus != AI_OFF && exposure[witness_ref] < 5 && current[witness_ref] >= 5)
+			if(!last_sighting[witness_ref] || world.time - (current[witness_ref] SECONDS) >= last_sighting[witness_ref] + 15 SECONDS)
 				sightings[witness_ref] = (sightings[witness_ref] || 0) + 1
-				if(sightings[witness_ref] >= 3 && length(witnesses) == 1 && !length(operators) && prob(25))
+				if(sightings[witness_ref] >= 3 && length(witnesses) == 1 && !length(camviewers) && prob(25))
 					warn_ambush(witness)
-	var/observer_count = length(operators) ? length(current | operators) : length(current)
+	var/observer_count = length(current)
+	for(var/mob/living/L as anything in camviewers)
+		if(!(WEAKREF(L) in current))
+			observer_count++
 	group_delay = clamp((observer_count - 1) * 10, 0, 60)
 	var/list/progress = list()
-	for(var/mob/living/witness as anything in current)
+	for(var/datum/weakref/witness_ref as anything in current)
+		var/mob/living/witness = witness_ref.resolve()
+		if(!witness)
+			continue
 		var/synthetic = issilicon(witness) || (witness.mob_biotypes & MOB_ROBOTIC)
-		var/previous = dread_progress[witness] || 0
-		var/elapsed = max(previous, current[witness] - group_delay)
-		progress[witness] = elapsed
+		var/previous = dread_progress[witness_ref] || 0
+		var/elapsed = max(previous, current[witness_ref] - group_delay)
+		progress[witness_ref] = elapsed
 		if(previous < 15 && elapsed >= 15)
 			to_chat(witness, span_notice(synthetic ? "A few pixels flicker along the statue's outline." : "A bead of cold sweat creeps down your neck."))
 		if(previous < 45 && elapsed >= 45)
@@ -681,17 +771,18 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		if(elapsed >= 90)
 			if(previous < 90)
 				to_chat(witness, span_boldwarning(synthetic ? "Visual buffer overflow. Every frame contains the same marble face." : "Your pulse is pounding in your ears. You can't remember the last time you took a breath."))
-			if(previous < 90 || round(current[witness] / 15) != round(exposure[witness] / 15))
+			if(previous < 90 || round(current[witness_ref] / 15) != round(exposure[witness_ref] / 15))
 				play_dread_pulse(witness, synthetic, 50)
 				if(!synthetic)
 					SEND_SIGNAL(witness, COMSIG_ADD_MOOD_EVENT, "statue_dread", /datum/mood_event/statue_dread)
-	for(var/mob/living/survivor as anything in exposure)
-		if(QDELETED(survivor) || survivor == creator || !survivor.client || survivor.stat != CONSCIOUS || current[survivor])
+	for(var/datum/weakref/survivor_ref as anything in exposure)
+		var/mob/living/survivor = survivor_ref.resolve()
+		if(!survivor || survivor_ref == creator || !survivor.client || survivor.stat != CONSCIOUS || current[survivor_ref])
 			continue
-		last_sighting[WEAKREF(survivor)] = world.time
+		last_sighting[survivor_ref] = world.time
 	exposure = current
 	dread_progress = progress
-	check_pending_hauntings(operators)
+	check_pending_hauntings(camviewers)
 
 /mob/living/simple_animal/hostile/statue/proc/play_dread_pulse(mob/living/witness, synthetic, volume)
 	if(!witness.client)
@@ -707,13 +798,13 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	mood_change = -5
 	timeout = 20 SECONDS
 
-/mob/living/simple_animal/hostile/statue/proc/check_pending_hauntings(list/operators)
+/mob/living/simple_animal/hostile/statue/proc/check_pending_hauntings(list/camviewers)
 	for(var/datum/weakref/witness_ref as anything in pending_hauntings)
 		var/mob/living/witness = witness_ref.resolve()
-		if(!witness || witness == creator || witness.stat == DEAD)
+		if(!witness || witness_ref == creator || witness.stat == DEAD)
 			pending_hauntings -= witness_ref
 			continue
-		if(exposure[witness] || (witness in operators))
+		if(exposure[witness_ref] || (witness in camviewers))
 			pending_hauntings[witness_ref] = world.time
 			continue
 		if(witness.stat != CONSCIOUS || world.time <= pending_hauntings[witness_ref] + 1 MINUTES)
@@ -753,26 +844,26 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	var/prolonged_exposure
 	var/datum/weakref/source_statue
 	var/echoes = 0
-	var/next_echo
+	COOLDOWN_DECLARE(next_echo)
 	var/last_was_flicker = FALSE
 
 /datum/status_effect/statue_haunting/on_creation(mob/living/new_owner, mob/living/simple_animal/hostile/statue/statue)
 	source_statue = WEAKREF(statue)
-	next_echo = world.time + 8 SECONDS
+	COOLDOWN_START(src, next_echo, 8 SECONDS)
 	return ..()
 
 /datum/status_effect/statue_haunting/tick(seconds_between_ticks)
 	if(!owner.client || owner.stat != CONSCIOUS)
 		qdel(src)
 		return
-	if(world.time < next_echo)
+	if(COOLDOWN_TIMELEFT(src, next_echo))
 		return
 	echoes++
 	if(echoes > 3)
-		next_echo = world.time + (prolonged_exposure ? rand(30, 55) : rand(55, 80)) SECONDS
+		COOLDOWN_START(src, next_echo, (prolonged_exposure ? rand(30, 55) : rand(55, 80)) SECONDS)
 		delayed_scare()
 		return
-	next_echo = world.time + (echoes == 3 ? rand(45, 80) : 8) SECONDS
+	COOLDOWN_START(src, next_echo, (echoes == 3 ? rand(45, 80) : 8) SECONDS)
 	var/turf/behind = get_ranged_target_turf(owner, turn(owner.dir, 180), 4 - echoes)
 	if(!behind)
 		return

@@ -182,6 +182,7 @@ GLOBAL_LIST_EMPTY(active_camera_feeds)
 /atom/movable/screen/map_view/camera
 	/// All the plane masters that need to be applied.
 	var/atom/movable/screen/background/cam_background
+	var/list/interrupted_viewers
 
 /atom/movable/screen/map_view/camera/Destroy()
 	GLOB.active_camera_feeds -= src
@@ -197,6 +198,8 @@ GLOBAL_LIST_EMPTY(active_camera_feeds)
 /atom/movable/screen/map_view/camera/display_to_client(client/show_to)
 	show_to.register_map_obj(cam_background)
 	. = ..()
+	if(WEAKREF(show_to) in interrupted_viewers)
+		show_to.screen -= src
 	GLOB.active_camera_feeds |= src
 
 /atom/movable/screen/map_view/camera/remove_viewer(datum/weakref/client_ref)
