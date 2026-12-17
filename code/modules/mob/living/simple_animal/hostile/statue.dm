@@ -504,7 +504,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	button_icon = 'icons/hud/actions/actions_spells.dmi'
 	button_icon_state = "teleport"
 	check_flags = AB_CHECK_CONSCIOUS
-	cooldown_time = 180 SECONDS
+	cooldown_time = 80 SECONDS
 
 /datum/action/statue_relocate/on_activate(mob/user, atom/target, trigger_flags)
 	var/mob/living/simple_animal/hostile/statue/statue = owner
