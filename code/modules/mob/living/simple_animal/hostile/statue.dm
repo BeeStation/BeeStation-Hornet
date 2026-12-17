@@ -206,8 +206,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 /mob/living/simple_animal/hostile/statue/proc/camera_observers(turf/place, list/witnesses, disrupt = FALSE, list/affected)
 	if(!place)
 		return
+	var/turf_virtual_z = place.get_virtual_z_level()
 	for(var/mob/camera/ai_eye/eye as anything in GLOB.ai_eyes)
-		if(eye.z != place.z || !eye.use_static)
+		if(eye.get_virtual_z_level() != turf_virtual_z || !eye.use_static)
 			continue
 		var/client/viewer = eye.GetViewerClient()
 		var/mob/living/operator = viewer?.mob
