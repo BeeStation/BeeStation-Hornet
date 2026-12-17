@@ -176,11 +176,15 @@
 		camlist["[cam.c_tag]"] = cam
 	return camlist
 
+/// Camera feeds with active viewers.
+GLOBAL_LIST_EMPTY(active_camera_feeds)
+
 /atom/movable/screen/map_view/camera
 	/// All the plane masters that need to be applied.
 	var/atom/movable/screen/background/cam_background
 
 /atom/movable/screen/map_view/camera/Destroy()
+	GLOB.active_camera_feeds -= src
 	QDEL_NULL(cam_background)
 	return ..()
 
