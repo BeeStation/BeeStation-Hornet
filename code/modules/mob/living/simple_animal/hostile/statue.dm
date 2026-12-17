@@ -16,7 +16,8 @@
 	response_disarm_continuous = "pushes"
 	response_disarm_simple = "push"
 
-	speed = -1
+	// Match the AI's one-tick chase at 20 FPS with the default run and simple animal delays.
+	speed = -2.8
 	maxHealth = 50000
 	health = 50000
 	healable = 0
@@ -495,11 +496,11 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 
 /datum/action/statue_relocate
 	name = "Relocate"
-	desc = "Disappear to a random unseen floor on this level. You can escape a locker, but cannot vanish in plain sight."
+	desc = "Disappear to a random unseen floor on this level. You can even escape a locker! Does not work if you're actively being watched."
 	button_icon = 'icons/hud/actions/actions_spells.dmi'
 	button_icon_state = "teleport"
 	check_flags = AB_CHECK_CONSCIOUS
-	cooldown_time = 30 SECONDS
+	cooldown_time = 180 SECONDS
 
 /datum/action/statue_relocate/on_activate(mob/user, atom/target, trigger_flags)
 	var/mob/living/simple_animal/hostile/statue/statue = owner
