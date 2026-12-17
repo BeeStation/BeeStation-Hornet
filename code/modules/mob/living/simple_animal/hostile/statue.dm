@@ -179,6 +179,10 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 
 // Observation and cameras
 
+// Cameras can observe the statue, but the AI must follow it manually.
+/mob/living/simple_animal/hostile/statue/can_track(mob/living/user)
+	return FALSE
+
 /mob/living/simple_animal/hostile/statue/proc/can_be_seen(turf/destination, list/witnesses, list/operators)
 	if(!cannot_be_seen)
 		return null
