@@ -74,6 +74,14 @@ module.exports = (env = {}, argv) => {
           ],
         },
         {
+          test: /\.m?js$/,
+          include: /[\\/]node_modules[\\/]tgui-core[\\/]/,
+          type: 'javascript/auto',
+          resolve: {
+            fullySpecified: false,
+          },
+        },
+        {
           test: /\.(s)?css$/,
           use: [
             {
