@@ -9,9 +9,6 @@
 	if(loc)
 		loc.on_log(FALSE)
 
-	for (var/datum/component/comp in GetComponents(/datum/component/moved_relay))
-		qdel(comp)
-
 	// Unset the click abilities when logging out
 	for (var/datum/action/action in actions)
 		if (click_intercept == action)
