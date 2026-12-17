@@ -197,3 +197,15 @@
   - bugfix: Fixed the biogenerator UI
   - qol: Biogenerators can now print reagents in quantities of 1u instead of 10u at
       a time.
+  rkz:
+  - bugfix: Fixed various HTML exploits
+2026-12-17:
+  mrmanlikesbt, kugamo, Time-Green, LemonInTheDark, Holoo-1, Maia-J, SmArtKar:
+  - rscadd: Added an option for rendering space parallax with old space sprites (the
+      ones from before we invented parallax).
+  - image: The lavaland and icemoon parallax background have a new sprite.
+  - bugfix: Parallax should be considerably smoother now.
+  - bugfix: Fixed various small issues with parallax.
+  - refactor: Cleaned up parallax code.
+  - config: Since parallax has been greatly optimized, the parallax pop performance
+      config settings have been disabled.
