@@ -96,7 +96,8 @@
 
 /obj/item/toy/crayon/set_painting_tool_color(chosen_color)
 	. = ..()
-	paint_color = chosen_color
+	// Ends up in paper style attributes, so never trust it to be a colour
+	paint_color = sanitize_hexcolor(chosen_color)
 	update_appearance()
 
 /obj/item/toy/crayon/proc/refill()

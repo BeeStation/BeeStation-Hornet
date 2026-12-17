@@ -74,7 +74,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/circuit_component/equipment_action)
 		update_action()
 
 /obj/item/circuit_component/equipment_action/bci/update_action()
-	bci_action.name = button_name.value
+	// Circuit strings are raw player text, and this becomes an atom name
+	bci_action.name = strip_html_simple(button_name.value, MAX_NAME_LEN)
 	bci_action.button_icon_state = "[replacetextEx(LOWER_TEXT(icon_options.value), " ", "_")]"
 	bci_action.update_buttons()
 

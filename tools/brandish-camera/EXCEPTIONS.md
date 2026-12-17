@@ -63,7 +63,7 @@ space. Each entry states which part belongs to which.
 | Progress bar, cogbar, data HUD | none | Height and oversized-icon centring | `datums/progressbar.dm`, `cogbar.dm`, `game/data_huds.dm` |
 | Starlight overlay | none | 96x96 centring | `lighting/static_lighting_area.dm` |
 | Near-darkness HUD light | not applicable | `screen_loc` objects ignore pixel offsets; the view-sized `transform` is translated | `_onclick/hud/fullscreen.dm` |
-| Parallax | not applicable | Layer offsets are reprojected when only the heading changes | `_onclick/hud/parallax.dm` |
+| Parallax | not applicable | Layer offsets are reprojected when only the heading changes | `_onclick/hud/parallax/parallax.dm` |
 | Camera zoom (binoculars, auspex, beam rifle, view zoom) | Zoom look-ahead in a world direction | Two Brandish look-ahead tiles, shake, dizziness | `code/modules/brandish/brandish_camera_state.dm` |
 | Mob base sprite origin | Runtime placement, base deltas and riding offsets | The declared `base_pixel_x/y` origin, migrated once for every mob; independent of image policies | `mob/mob.dm`, `brandish/brandish_origins.dm` |
 | Mob base values after follow-up | Public `base_pixel_x/y` keep their original values; `get_world_base_pixel_x/y()` subtract the migrated origin when composing world placement | The migrated origin is stored separately, preserving setter, serialization and NORTH/off behavior | `mob/mob.dm`, `living_update_icons.dm` |

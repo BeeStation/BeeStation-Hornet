@@ -96,9 +96,9 @@
 					dat += "<font color=red><b>ERROR</b>: Unable to retrieve book listings. Please contact your system administrator for assistance.</font><BR>"
 				else
 					while(query_library_list_books.NextRow())
-						var/author = query_library_list_books.item[1]
-						var/title = query_library_list_books.item[2]
-						var/category = query_library_list_books.item[3]
+						var/author = html_encode(html_decode("[query_library_list_books.item[1]]"))
+						var/title = html_encode(html_decode("[query_library_list_books.item[2]]"))
+						var/category = html_encode(html_decode("[query_library_list_books.item[3]]"))
 						var/id = query_library_list_books.item[4]
 						dat += "<tr><td>[author]</td><td>[title]</td><td>[category]</td><td>[id]</td></tr>"
 				qdel(query_library_list_books)
@@ -182,9 +182,9 @@ GLOBAL_LIST(cachedbooks) // List of our cached book datums
 	while(query_library_cache.NextRow())
 		var/datum/cachedbook/newbook = new()
 		newbook.id = query_library_cache.item[1]
-		newbook.author = query_library_cache.item[2]
-		newbook.title = query_library_cache.item[3]
-		newbook.category = query_library_cache.item[4]
+		newbook.author = html_encode(html_decode("[query_library_cache.item[2]]"))
+		newbook.title = html_encode(html_decode("[query_library_cache.item[3]]"))
+		newbook.category = html_encode(html_decode("[query_library_cache.item[4]]"))
 		GLOB.cachedbooks += newbook
 	qdel(query_library_cache)
 
@@ -517,8 +517,8 @@ GLOBAL_LIST(cachedbooks) // List of our cached book datums
 				say("PRINTER ERROR! Failed to print document (0x0000000F)")
 				return
 			while(query_library_print.NextRow())
-				var/author = query_library_print.item[2]
-				var/title = query_library_print.item[3]
+				var/author = html_encode(html_decode("[query_library_print.item[2]]"))
+				var/title = html_encode(html_decode("[query_library_print.item[3]]"))
 				var/content = query_library_print.item[4]
 				if(!QDELETED(src))
 					var/obj/item/book/B = new(get_turf(src))

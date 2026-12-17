@@ -59,17 +59,20 @@ Notes:
 
 	showing = 1
 
-	if (title && content)
-		title = "<h1>[title]</h1>"
-		content = "<p>[content]</p>"
-	else if (title && !content)
-		title = "<p>[title]</p>"
-	else if (!title && content)
-		content = "<p>[content]</p>"
+	// The title is always a name, and the tooltip window renders HTML with no sanitizer.
+	// Names can come from players (circuit action buttons, for one), so never send it raw.
+	if (title)
+		title = replacetext(title, "\proper", "")
+		title = replacetext(title, "\improper", "")
+		title = html_encode(html_decode(title))
 
-	// Strip macros from item names
-	title = replacetext(title, "\proper", "")
-	title = replacetext(title, "\improper", "")
+		if(content)
+			title = "<h1>[title]</h1>"
+			content = "<p>[content]</p>"
+		else
+			title = "<p>[title]</p>"
+	else if (content)
+		content = "<p>[content]</p>"
 
 	//Make our dumb param object
 	params = {"{ "cursor": "[params]", "screenLoc": "[thing.screen_loc]" }"}

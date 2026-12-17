@@ -298,7 +298,7 @@
 
 /datum/nanite_program/good_mood/enable_passive_effect()
 	. = ..()
-	SEND_SIGNAL(host_mob, COMSIG_ADD_MOOD_EVENT, "nanite_happy", /datum/mood_event/nanite_happiness, get_extra_setting_value(NES_MOOD_MESSAGE))
+	SEND_SIGNAL(host_mob, COMSIG_ADD_MOOD_EVENT, "nanite_happy", /datum/mood_event/nanite_happiness, html_encode(get_extra_setting_value(NES_MOOD_MESSAGE)))
 
 /datum/nanite_program/good_mood/disable_passive_effect()
 	. = ..()
@@ -316,7 +316,7 @@
 
 /datum/nanite_program/bad_mood/enable_passive_effect()
 	. = ..()
-	SEND_SIGNAL(host_mob, COMSIG_ADD_MOOD_EVENT, "nanite_sadness", /datum/mood_event/nanite_sadness, get_extra_setting_value(NES_MOOD_MESSAGE))
+	SEND_SIGNAL(host_mob, COMSIG_ADD_MOOD_EVENT, "nanite_sadness", /datum/mood_event/nanite_sadness, html_encode(get_extra_setting_value(NES_MOOD_MESSAGE)))
 
 /datum/nanite_program/bad_mood/disable_passive_effect()
 	. = ..()
