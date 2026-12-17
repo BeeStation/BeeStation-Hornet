@@ -533,8 +533,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	watchers -= prey
 	if(length(watchers))
 		return FALSE
-	for(var/mob/living/other in range(7, prey))
-		if(other != prey && other != src && other.client && other.stat == CONSCIOUS)
+	for(var/mob/living/other in orange(7, prey))
+		if(other != prey && other.client && other.stat == CONSCIOUS)
 			return FALSE
 	return TRUE
 
