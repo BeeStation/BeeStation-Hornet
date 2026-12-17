@@ -182,12 +182,12 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 
 /// Checks for observers at a location.
 /mob/living/simple_animal/hostile/statue/proc/find_observer(atom/check, list/witnesses, dark = FALSE, list/operators)
-	for(var/mob/living/M in viewers(getexpandedview(world.view, 1, 1), check))
+	for(var/mob/living/M in oviewers(getexpandedview(world.view, 1, 1), check))
 		if(dark && !issilicon(M) && !(M.mob_biotypes & MOB_ROBOTIC))
 			continue
 		if(istype(M.client?.eye, /mob/camera/ai_eye))
 			continue
-		if(M != src && M != creator && M.client && CanAttack(M) && !M.is_blind())
+		if(M != creator && M.client && CanAttack(M) && !M.is_blind())
 			if(isnull(witnesses))
 				return M
 			witnesses |= M
