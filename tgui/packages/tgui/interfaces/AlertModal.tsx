@@ -57,7 +57,7 @@ export const AlertModal = (_) => {
       height={windowHeight}
       title={title}
       width={windowWidth}
-      theme="generic"
+      theme="generic-yellow"
     >
       {!!timeout && <Loader value={timeout} />}
       <Window.Content

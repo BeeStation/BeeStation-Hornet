@@ -33,7 +33,7 @@ export const Interview = (props) => {
   };
 
   return (
-    <Window theme="generic" width={500} height={600} noClose={!is_admin}>
+    <Window theme="generic-yellow" width={500} height={600} noClose={!is_admin}>
       <Window.Content scrollable>
         {(!read_only && (
           <Section title="Welcome!">

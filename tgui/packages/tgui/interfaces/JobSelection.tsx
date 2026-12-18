@@ -193,7 +193,7 @@ export function JobSelection(props) {
 
   return (
     <Window
-      theme="generic"
+      theme="generic-yellow"
       width={1012}
       height={shuttle_status ? 690 : 666 /* Hahahahahaha */}
     >

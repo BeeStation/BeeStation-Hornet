@@ -23,7 +23,7 @@ export const ColorMatrixEditor = (props) => {
   ] = currentColor;
   const prefixes = ['r', 'g', 'b', 'a', 'c'];
   return (
-    <Window title="Color Matrix Editor" width={600} height={220}>
+    <Window theme="admin" title="Color Matrix Editor" width={600} height={220}>
       <Window.Content>
         <Stack fill>
           <Stack.Item align="center">

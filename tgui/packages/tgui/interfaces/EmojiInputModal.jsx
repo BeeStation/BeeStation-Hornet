@@ -37,7 +37,7 @@ export const EmojiInputModal = (_) => {
   const left = () => setCursorPos(clamp(cursor_pos - 1, 0, emojis.length));
   const right = () => setCursorPos(clamp(cursor_pos + 1, 0, emojis.length));
   return (
-    <Window title={title} width={400} height={500}>
+    <Window theme="generic-yellow" title={title} width={400} height={500}>
       <style>
         {`@keyframes flickerAnimation {
           0%   { opacity: 1; }

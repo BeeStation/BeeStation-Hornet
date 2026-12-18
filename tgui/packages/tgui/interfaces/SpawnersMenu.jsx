@@ -7,7 +7,7 @@ export const SpawnersMenu = (props) => {
   const { act, data } = useBackend();
   const spawners = data.spawners || [];
   return (
-    <Window theme="generic" width={700} height={600}>
+    <Window theme="generic-yellow" width={700} height={600}>
       <Window.Content scrollable>
         <Section>
           {spawners.map((spawner) => (

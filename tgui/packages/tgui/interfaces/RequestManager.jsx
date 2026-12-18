@@ -37,7 +37,7 @@ export const RequestManager = (props) => {
   }
 
   return (
-    <Window title="Request Manager" width={575} height={600}>
+    <Window theme="admin" title="Request Manager" width={575} height={600}>
       <Window.Content scrollable>
         <Section
           title="Requests"

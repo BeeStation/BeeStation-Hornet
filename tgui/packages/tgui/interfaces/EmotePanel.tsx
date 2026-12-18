@@ -270,7 +270,7 @@ const EmoteIcons = (props) => {
 
 export const EmotePanel = () => {
   return (
-    <Window width={630} height={500} theme="generic">
+    <Window width={630} height={500} theme="generic-yellow">
       <Window.Content scrollable>
         <EmotePanelContent />
       </Window.Content>

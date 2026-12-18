@@ -45,7 +45,12 @@ export const PaiSubmit = (_) => {
   });
 
   return (
-    <Window width={400} height={460} title="pAI Candidacy Menu">
+    <Window
+      theme="generic-yellow"
+      width={400}
+      height={460}
+      title="pAI Candidacy Menu"
+    >
       <Window.Content>
         <Stack fill vertical>
           <Stack.Item grow>

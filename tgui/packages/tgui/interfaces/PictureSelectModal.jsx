@@ -7,7 +7,7 @@ export const PictureSelectModal = (_) => {
   const { data, act } = useBackend();
   const { title, pictures = [], button_text } = data;
   return (
-    <Window title={title} width={400} height={500}>
+    <Window theme="generic-yellow" title={title} width={400} height={500}>
       <Window.Content scrollable>
         {pictures.map((picture) => (
           <Section

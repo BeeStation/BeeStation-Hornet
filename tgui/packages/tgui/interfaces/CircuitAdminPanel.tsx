@@ -17,7 +17,7 @@ export const CircuitAdminPanel = (props) => {
   const { act, data } = useBackend<CircuitAdminPanelData>();
 
   return (
-    <Window title="Circuit Admin Panel" width={1200} height={500}>
+    <Window theme="admin" title="Circuit Admin Panel" width={1200} height={500}>
       <Window.Content>
         <Table>
           <Table.Row header>

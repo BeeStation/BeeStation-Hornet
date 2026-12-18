@@ -746,7 +746,7 @@ export const Particool = (props) => {
 
   const [hiddenSecret, setHiddenSecret] = useLocalState('hidden', false);
   return (
-    <Window title="Particool" width={700} height={500}>
+    <Window theme="admin" title="Particool" width={700} height={500}>
       <Window.Content scrollable>
         {!!hiddenSecret && (
           <NoticeBox danger>

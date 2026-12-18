@@ -60,7 +60,7 @@ export const ColorPickerModal = (_) => {
   );
 
   return (
-    <Window height={400} title={title} width={600} theme="generic">
+    <Window height={400} title={title} width={600} theme="generic-yellow">
       {!!timeout && <Loader value={timeout} />}
       <Window.Content>
         <Stack fill vertical>

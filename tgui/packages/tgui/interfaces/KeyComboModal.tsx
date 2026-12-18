@@ -123,7 +123,7 @@ export function KeyComboModal(props) {
     (message.length && large_buttons ? 5 : 0);
 
   return (
-    <Window title={title} width={240} height={windowHeight} theme="generic">
+    <Window title={title} width={240} height={windowHeight} theme="generic-yellow">
       {timeout && <Loader value={timeout} />}
       <Window.Content onKeyDown={handleKeyDown}>
         <Section fill>

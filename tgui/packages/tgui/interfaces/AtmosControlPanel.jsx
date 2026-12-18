@@ -16,7 +16,13 @@ export const AtmosControlPanel = (props) => {
     [(group) => group.id],
   );
   return (
-    <Window title="SSAir Control Panel" width={900} height={500} resizable>
+    <Window
+      theme="admin"
+      title="SSAir Control Panel"
+      width={900}
+      height={500}
+      resizable
+    >
       <Section m={1}>
         <Flex justify="space-between" align="baseline">
           <Flex.Item>
