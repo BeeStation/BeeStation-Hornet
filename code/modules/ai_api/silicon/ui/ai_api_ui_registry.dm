@@ -44,7 +44,7 @@ GLOBAL_PROTECT(ai_api_ui_registry)
 	return info
 
 /// A modular computer forwards ui_act to its active program, so the program's actions are available too.
-/datum/ai_api_ui_registry/proc/merge_hosted_programs(datum/target, datum/ai_api_ui_info info)
+/datum/ai_api_ui_registry/proc/merge_hosted_programs(datum/target, datum/ai_api_ui_info/info)
 	if(!istype(target, /obj/item/modular_computer))
 		return
 	var/obj/item/modular_computer/computer = target

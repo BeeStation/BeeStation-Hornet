@@ -16,6 +16,7 @@
 #include "ai_api_bots.dm"
 #include "ai_api_memory.dm"
 #include "ai_api_silicon.dm"
+#include "ai_api_ui_bridge.dm"
 #include "ai_api_brain.dm"
 #include "ai_api_malf.dm"
 #include "ai_api_skills.dm"
