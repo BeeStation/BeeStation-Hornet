@@ -17,8 +17,8 @@
  */
 /proc/ai_api_json_encode(list/body)
 	var/static/list/replacements = list(
-		"\"input\":[]" = "\"input\":{}",
-		"\"properties\":[]" = "\"properties\":{}",
+		"\"input\":\[]" = "\"input\":{}", // \[ because [] in a DM string is an embedded expression.
+		"\"properties\":\[]" = "\"properties\":{}",
 		"\"is_error\":1" = "\"is_error\":true",
 		"\"is_error\":0" = "\"is_error\":false",
 	)

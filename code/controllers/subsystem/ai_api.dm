@@ -29,7 +29,7 @@ SUBSYSTEM_DEF(ai_api)
 	/// Events combined into one request by the brain.
 	var/max_batch = 5
 	/// Default max_tokens.
-	var/max_tokens = 2048
+	var/max_tokens = AI_API_DEFAULT_MAX_TOKENS
 	/// Most requests in flight.
 	var/max_concurrent = 3
 	/// Token count of one response above which brains compact their history.

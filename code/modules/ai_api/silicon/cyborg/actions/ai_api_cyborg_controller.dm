@@ -79,7 +79,7 @@
 	if(problem)
 		return problem
 	if(task_deadline && world.time > task_deadline)
-		return "Gave up: it took too long."
+		return "Gave up: it took too long. Try again, break the job into shorter steps, or pick something nearer."
 	return null
 
 /// Matches the controller's step delay to the cyborg's current speed.
@@ -97,6 +97,20 @@
 			return BB_API_BORG_FOLLOW_TARGET
 		if(AI_API_BORG_TASK_USE)
 			return BB_API_BORG_USE_TARGET
+		if(AI_API_BORG_TASK_ENGAGE)
+			return BB_API_BORG_ENGAGE_TARGET
+		if(AI_API_BORG_TASK_FIRE_AT)
+			return BB_API_BORG_FIRE_TARGET
+		if(AI_API_BORG_TASK_USE_ALL)
+			return BB_API_BORG_USE_ALL_TARGET
+		if(AI_API_BORG_TASK_PULL)
+			return BB_API_BORG_PULL_TARGET
+		if(AI_API_BORG_TASK_FLEE)
+			return BB_API_BORG_FLEE_TARGET
+		if(AI_API_BORG_TASK_RECHARGE)
+			return BB_API_BORG_RECHARGE_TARGET
+		if(AI_API_BORG_TASK_WAIT)
+			return BB_API_BORG_WAIT_TARGET
 	return null
 
 /// Starts a task, replacing the running one without reporting it. Returns FALSE if the target is gone.
@@ -130,7 +144,7 @@
 /datum/ai_controller/ai_api_cyborg/proc/finish_task(kind, result_text)
 	if(!task_kind || task_kind != kind)
 		return
-	last_result = copytext(result_text, 1, AI_API_BORG_MAX_RESULT_LENGTH)
+	last_result = copytext("[result_text][get_pull_note(kind)]", 1, AI_API_BORG_MAX_RESULT_LENGTH)
 	clear_task()
 	ai_api_cyborg_task_finished(get_borg(), last_result)
 
@@ -147,18 +161,51 @@
 /datum/ai_controller/ai_api_cyborg/proc/fail_task(reason)
 	finish_task(task_kind, "Failed: [blackboard[BB_API_BORG_TASK_STATUS]]. [reason]")
 
-/// Returns the result text of a task that did not complete.
+/// Returns the result text of a task that did not complete: what failed, why, and what to do next.
 /datum/ai_controller/ai_api_cyborg/proc/get_failure_text()
-	var/reason = get_planning_failure() || "The way is blocked or the target is gone."
+	var/reason = get_planning_failure() || get_blocked_reason(task_kind)
 	return "Failed: [blackboard[BB_API_BORG_TASK_STATUS]]. [reason]"
+
+/// Returns the name of the target of the running task for results, or a generic word if it has none that is worth naming.
+/datum/ai_controller/ai_api_cyborg/proc/get_target_name()
+	var/target_key = get_target_key(task_kind)
+	var/atom/target = target_key ? blackboard[target_key] : null
+	if(QDELETED(target) || isturf(target))
+		return "the target"
+	return strip_html_simple(target.name, AI_API_BORG_MAX_QUERY_LENGTH)
+
+/// Returns why a task of this kind most likely failed without a stated reason, and what the model can do about it.
+/datum/ai_controller/ai_api_cyborg/proc/get_blocked_reason(kind)
+	var/target_name = get_target_name()
+	switch(kind)
+		if(AI_API_BORG_TASK_MOVE)
+			return "The way is blocked: no path to there. [get_move_blockage_text()]Plan it with cyborg_route, try another destination, or open the door in the way with cyborg_door_control."
+		if(AI_API_BORG_TASK_FOLLOW)
+			return "Lost [target_name]: they are gone or out of reach. Use cyborg_search to find them, then cyborg_follow."
+		if(AI_API_BORG_TASK_USE, AI_API_BORG_TASK_USE_ALL)
+			return "Could not reach [target_name] or use the item on it. Check it with cyborg_look, open doors in the way with cyborg_door_control, or pick another target."
+		if(AI_API_BORG_TASK_ENGAGE, AI_API_BORG_TASK_FIRE_AT)
+			return "Could not get to [target_name]. Find them with cyborg_search, then try again, or call for help."
+		if(AI_API_BORG_TASK_PULL)
+			return "Could not reach [target_name] to pull it. Check it with cyborg_look, or open the way with cyborg_door_control."
+		if(AI_API_BORG_TASK_FLEE)
+			return "Could not get away: the route is blocked. Try cyborg_move_to a different area, or open a door with cyborg_door_control."
+		if(AI_API_BORG_TASK_RECHARGE)
+			return "Could not reach the recharging station: the way is blocked or it was taken. Try cyborg_recharge again, or open doors with cyborg_door_control."
+		if(AI_API_BORG_TASK_WAIT)
+			return "Could not stay in place: you were moved and could not walk back. Use cyborg_wait again."
+	return "The way is blocked or the target is gone. Look around with cyborg_look and choose a new task."
 
 /// Drops the task and its targets without stopping behaviours or telling anyone.
 /datum/ai_controller/ai_api_cyborg/proc/forget_task()
 	task_kind = null
 	task_success_text = null
 	task_deadline = 0
-	for(var/kind in list(AI_API_BORG_TASK_MOVE, AI_API_BORG_TASK_FOLLOW, AI_API_BORG_TASK_USE))
+	for(var/kind in AI_API_BORG_ALL_TASK_KINDS)
 		clear_blackboard_key(get_target_key(kind))
+	clear_blackboard_key(BB_API_BORG_WAIT_UNTIL)
+	reset_extra_task_state()
+	reset_move_state()
 	set_blackboard_key(BB_API_BORG_TASK_STATUS, AI_API_BORG_IDLE_TEXT)
 
 /// Drops the task, stops what the cyborg is doing and switches the controller off.

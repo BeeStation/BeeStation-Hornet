@@ -8,11 +8,13 @@
 	if(!ai)
 		return error("You have no AI body.")
 	var/problem = get_control_problem(ai)
+	if(!problem && !ai.aicamera)
+		problem = "You have no AI camera."
 	if(!problem && world.time <= ai.next_move)
 		problem = "You are acting too fast. Try again in a moment."
 	var/turf/target = get_turf(ai.eyeobj)
-	if(!problem && !GLOB.cameranet.checkTurfVis(target))
-		problem = "Your eye is on a tile the cameras do not show."
+	if(!problem && (!target || !GLOB.cameranet.checkTurfVis(target)))
+		problem = "Your eye is on a tile the cameras do not show. Move it with camera_goto to a camera-covered tile."
 	if(!problem && ai.aicamera.blending)
 		problem = "Your camera is still processing the last photo."
 	if(problem)
@@ -25,7 +27,7 @@
 	usr = ai
 	camera.captureimage(target, ai, null, camera.picture_size_x - 1, camera.picture_size_y - 1)
 	if(length(camera.stored) <= stored_before)
-		return error("The camera took no photo.")
+		return error("The camera took no photo. Its storage may be full; try again in a moment.")
 	return success("Photo [length(camera.stored)] taken. [describe_photo(camera.stored[length(camera.stored)])]")
 
 /// Returns the text the model gets about a picture: what it says it shows, and who is in it.
@@ -47,6 +49,8 @@
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
+	if(!ai.aicamera)
+		return error("You have no AI camera.")
 	var/list/stored = ai.aicamera.stored
 	if(!length(stored))
 		return success("No photos saved.")

@@ -52,7 +52,10 @@
  */
 /datum/ai_api_brain/cyborg/proc/ensure_ai_private_channel(mob/living/silicon/robot/robot_pawn)
 	var/obj/item/radio/borg_radio = robot_pawn.radio
-	if(!borg_radio || borg_radio.channels[RADIO_CHANNEL_AI_PRIVATE])
+	if(!borg_radio)
+		return
+	LAZYINITLIST(borg_radio.channels)
+	if(borg_radio.channels[RADIO_CHANNEL_AI_PRIVATE])
 		return
 	borg_radio.channels[RADIO_CHANNEL_AI_PRIVATE] = TRUE
 	borg_radio.secure_radio_connections[RADIO_CHANNEL_AI_PRIVATE] = add_radio(borg_radio, GLOB.radiochannels[RADIO_CHANNEL_AI_PRIVATE])
@@ -91,6 +94,37 @@
 		/datum/ai_api_tool/borg_action/follow,
 		/datum/ai_api_tool/borg_action/stop,
 		/datum/ai_api_tool/borg_action/use_tool_on,
+		/datum/ai_api_tool/borg_action/engage,
+		/datum/ai_api_tool/borg_action/fire_at,
+		/datum/ai_api_tool/borg_action/use_on_all,
+		/datum/ai_api_tool/borg_action/pull,
+		/datum/ai_api_tool/borg_action/stop_pulling,
+		/datum/ai_api_tool/borg_action/flee,
+		/datum/ai_api_tool/borg_action/recharge,
+		/datum/ai_api_tool/borg_action/leave_station,
+		/datum/ai_api_tool/borg_action/use_tool_self,
+		/datum/ai_api_tool/borg_action/toggle_headlamp,
+		/datum/ai_api_tool/borg_action/wait,
+		// Module item options (hypospray reagent, RCD mode, gun mode)
+		/datum/ai_api_tool/borg_action/item_option/list_options,
+		/datum/ai_api_tool/borg_action/item_option/set_option,
+		/datum/ai_api_tool/borg_action/choose_model,
+		/datum/ai_api_tool/borg_action/surgery/list_available,
+		/datum/ai_api_tool/borg_action/surgery/start,
+		/datum/ai_api_tool/borg_action/deconstruct,
+		/datum/ai_api_tool/borg_action/route,
+		/datum/ai_api_tool/borg_action/drag_to,
+		/datum/ai_api_tool/borg_action/carry,
+		/datum/ai_api_tool/borg_action/drop_rider,
+		/datum/ai_api_tool/borg_action/spin,
+		/datum/ai_api_tool/awareness/control/machine_click/cyborg_click,
+		// Engineering and power, read-only
+		/datum/ai_api_tool/awareness/engineering/atmos_scan/cyborg,
+		/datum/ai_api_tool/awareness/engineering/pipe_trace/cyborg,
+		/datum/ai_api_tool/awareness/engineering/supermatter_status/cyborg,
+		/datum/ai_api_tool/awareness/power/trace/cyborg,
+		/datum/ai_api_tool/awareness/power/cable_scan/cyborg,
+		/datum/ai_api_tool/awareness/power/solar_status/cyborg,
 		// Sight
 		/datum/ai_api_tool/awareness/sight/look/cyborg,
 		/datum/ai_api_tool/awareness/sight/search_view/cyborg,

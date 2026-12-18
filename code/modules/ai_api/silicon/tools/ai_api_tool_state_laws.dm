@@ -16,11 +16,11 @@
 /datum/ai_api_tool/silicon_speech/state_laws/execute(datum/ai_api_brain/brain, list/input)
 	var/datum/ai_api_brain/silicon/silicon_brain = get_silicon_brain(brain)
 	if(!silicon_brain)
-		return error("You have no body to speak with.")
+		return error("You are not playing a silicon body, so you cannot state laws over the radio.")
 	var/list/channel_keys = silicon_brain.get_channel_keys()
 	var/channel = get_choice_arg(input, "channel", assoc_to_keys(channel_keys))
 	if(!channel)
-		return error("Unknown channel \"[input?["channel"]]\". Available channels: [english_list(assoc_to_keys(channel_keys))].")
+		return error("No radio channel named [echo_text(input?["channel"])] (names must match exactly). Channels you can use: [english_list(assoc_to_keys(channel_keys))].")
 	var/mob/living/silicon/speaker = silicon_brain.pawn
 	var/problem = get_speech_problem(speaker) || get_radio_problem(speaker)
 	if(problem)

@@ -19,7 +19,11 @@
 	. = ..()
 	var/datum/ai_controller/ai_api_cyborg/borg_controller = controller
 	if(istype(borg_controller))
-		borg_controller.on_behavior_finished(task_kind, succeeded)
+		report_finished(borg_controller, succeeded)
+
+/// Tells the controller how the behaviour ended. Subtypes that work through several steps override this.
+/datum/ai_behavior/ai_api_borg_task/proc/report_finished(datum/ai_controller/ai_api_cyborg/borg_controller, succeeded)
+	borg_controller.on_behavior_finished(task_kind, succeeded)
 
 /// Walks onto the target tile.
 /datum/ai_behavior/ai_api_borg_task/move
@@ -27,6 +31,12 @@
 
 /datum/ai_behavior/ai_api_borg_task/move/perform(seconds_per_tick, datum/ai_controller/controller, target_key)
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+
+/// Walks to the current hop of a move that is too long for one path. Reaching it or failing it is the controller's business, not the end of the move.
+/datum/ai_behavior/ai_api_borg_task/move/hop
+
+/datum/ai_behavior/ai_api_borg_task/move/hop/report_finished(datum/ai_controller/ai_api_cyborg/borg_controller, succeeded)
+	borg_controller.hop_finished(succeeded)
 
 /// Walks up beside the target, for something that cannot be stood on.
 /datum/ai_behavior/ai_api_borg_task/move/adjacent

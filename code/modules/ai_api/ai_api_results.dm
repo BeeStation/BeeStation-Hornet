@@ -55,12 +55,14 @@
 	total_cache_write_tokens += pricing.count_tokens(usage, "cache_creation_input_tokens")
 	total_cache_read_tokens += pricing.count_tokens(usage, "cache_read_input_tokens")
 
-/// Tells the owner, if online, what a response cost.
+/// Logs what a response cost and how much came from the prompt cache, and tells the owner if online.
 /datum/controller/subsystem/ai_api/proc/show_cost_line(datum/ai_api_request/request)
+	var/list/usage = request.usage
+	log_activity(request.source_name || AI_API_ACTIVITY_SOURCE_SYSTEM, AI_API_ACTIVITY_USAGE, "$[round(request.cost, 0.0001)], input [pricing.count_tokens(usage, "input_tokens")], output [pricing.count_tokens(usage, "output_tokens")], \
+		cache read [pricing.count_tokens(usage, "cache_read_input_tokens")], cache write [pricing.count_tokens(usage, "cache_creation_input_tokens")]")
 	if(!show_cost_to_owner)
 		return
-	var/list/usage = request.usage
 	var/line = "\[AI API] [request.source_name || "request"]: $[round(request.cost, 0.0001)] \
 		(in [pricing.count_tokens(usage, "input_tokens")], out [pricing.count_tokens(usage, "output_tokens")], \
-		cache r [pricing.count_tokens(usage, "cache_read_input_tokens")]) - total $[round(total_cost, 0.01)]"
+		cache read [pricing.count_tokens(usage, "cache_read_input_tokens")], cache write [pricing.count_tokens(usage, "cache_creation_input_tokens")]) - total $[round(total_cost, 0.01)]"
 	notify_owner(span_notice(line))

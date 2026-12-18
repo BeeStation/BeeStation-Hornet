@@ -25,7 +25,7 @@
 	for(var/turf/seen as anything in RANGE_TURFS(AI_API_AWARE_LOOK_MAX_RANGE, center))
 		if(!can_see_turf(viewer, seen))
 			continue
-		var/ring = min(get_dist(center, seen), AI_API_AWARE_LOOK_MAX_RANGE) + 1
+		var/ring = ring_index(seen, AI_API_AWARE_LOOK_MAX_RANGE)
 		scan_turf(viewer, seen, ring, mobs_by_distance, objects_by_distance)
 	for(var/list/ring_mobs in mobs_by_distance) // Not as anything: empty rings are null, and list += null adds a null.
 		mobs += ring_mobs
@@ -46,9 +46,25 @@
 		if(thing == viewer || thing.invisibility > viewer.see_invisible)
 			continue
 		if(isliving(thing))
-			LAZYADD(mobs_by_distance[ring], thing)
+			add_to_ring(mobs_by_distance, ring, thing)
 		else if(is_notable_object(thing))
-			LAZYADD(objects_by_distance[ring], thing)
+			add_to_ring(objects_by_distance, ring, thing)
+
+/// Returns the 1-based distance ring of a turf from the scan center, always within 1 to max_range + 1. get_dist gives -1 for turfs it cannot measure (off the map, other z) and a huge value across z levels, so it is clamped.
+/datum/ai_api_scan/proc/ring_index(turf/seen, max_range)
+	var/distance = get_dist(center, seen)
+	return clamp(isnum(distance) ? round(distance) : max_range, 0, max_range) + 1
+
+/// Adds the thing to the list for its ring. A ring outside the list goes in the nearest ring instead of runtiming.
+/datum/ai_api_scan/proc/add_to_ring(list/by_distance, ring, atom/movable/thing)
+	var/index = clamp(ring, 1, length(by_distance))
+	if(!length(by_distance))
+		return
+	var/list/in_ring = by_distance[index]
+	if(!in_ring)
+		in_ring = list()
+		by_distance[index] = in_ring
+	in_ring += thing
 
 /// Returns TRUE if the viewer can see the turf: the camera net shows it to the AI. A cyborg's scan overrides this.
 /datum/ai_api_scan/proc/can_see_turf(mob/living/silicon/viewer, turf/seen)

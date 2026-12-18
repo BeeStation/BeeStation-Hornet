@@ -43,7 +43,7 @@
 	protection = CONFIG_ENTRY_LOCKED
 
 /datum/config_entry/number/ai_api_max_tokens
-	config_entry_value = 2048
+	config_entry_value = AI_API_DEFAULT_MAX_TOKENS
 	min_val = 1
 	max_val = AI_API_MAX_TOKENS_LIMIT
 	protection = CONFIG_ENTRY_LOCKED

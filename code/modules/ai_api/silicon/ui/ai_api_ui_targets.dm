@@ -41,7 +41,7 @@
 		return list(own[matches[1]], null)
 	matches = matcher.find_matches(assoc_to_keys(seen), query)
 	if(!length(matches))
-		return list(null, "Nothing called \"[query]\" with an interface is in view. Use list_interfaces.")
+		return list(null, "Nothing called \"[query]\" with an interface is in view or among your own. Call list_interfaces for valid names (yours: [english_list(assoc_to_keys(own))]), or move your eye closer.")
 	if(length(matches) > 1)
 		return list(null, "\"[query]\" matches several things: [matcher.describe_candidates(matches)]. Use a longer name.")
 	return list(seen[matches[1]], null)

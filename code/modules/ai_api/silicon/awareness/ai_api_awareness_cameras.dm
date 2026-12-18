@@ -28,7 +28,7 @@
 		LAZYADD(tags_by_area[area_name], tag)
 		shown++
 	if(!shown)
-		return error("No working cameras match.")
+		return error(area_filter ? "No working camera is in an area containing \"[area_filter]\". Call camera_list without area_filter to see all areas." : "You have no working cameras to view. The camera network may be down.")
 	var/list/lines = list()
 	for(var/area_name in sort_list(assoc_to_keys(tags_by_area)))
 		lines += "[area_name]: [tags_by_area[area_name].Join("; ")]"
@@ -53,13 +53,13 @@
 		return error(problem)
 	var/target = get_text_arg(input, "target", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!target)
-		return error("Give a camera id or an area name as target.")
+		return error("No target was given. Set target to a camera id or area name from camera_list.")
 	var/list/cameras = get_usable_cameras(ai)
 	var/list/matches = find_matches(assoc_to_keys(cameras), target)
 	if(!length(matches))
 		return go_to_area(ai, cameras, target)
 	if(length(matches) > 1)
-		return error("\"[target]\" matches several cameras: [describe_candidates(matches)]. Use a longer id.")
+		return error("\"[target]\" matches several cameras: [describe_candidates(matches)]. Use a longer or exact id.")
 	return move_to(ai, cameras[matches[1]])
 
 /// Moves the eye to the first camera of the area that best matches the name.
@@ -71,13 +71,13 @@
 			cameras_by_area[area_name] = cameras[tag]
 	var/list/matches = find_matches(assoc_to_keys(cameras_by_area), area_query)
 	if(!length(matches))
-		return error("No working camera or area is called \"[area_query]\". Use camera_list.")
+		return error("No working camera or area is called \"[area_query]\". Call camera_list for valid names[length(cameras) ? ", for example [describe_candidates(assoc_to_keys(cameras))]" : ""].")
 	if(length(matches) > 1)
-		return error("\"[area_query]\" matches several areas: [describe_candidates(matches)].")
+		return error("\"[area_query]\" matches several areas: [describe_candidates(matches)]. Use a longer or exact area name.")
 	return move_to(ai, cameras_by_area[matches[1]])
 
 /// Switches the AI to the camera and reports where it is looking.
 /datum/ai_api_tool/awareness/camera_goto/proc/move_to(mob/living/silicon/ai/ai, obj/machinery/camera/camera)
 	if(!ai.switchCamera(camera))
-		return error("The camera did not respond.")
+		return error("Could not move your eye to [camera.c_tag]: the camera is not usable right now (broken, off or on a network you cannot reach). Pick another from camera_list.")
 	return success("Now viewing [camera.c_tag] in [get_eye_area_name(ai)].")

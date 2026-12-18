@@ -37,6 +37,11 @@
 /// File extensions memory files may have.
 #define AI_API_MEMORY_EXTENSIONS list("md", "txt")
 
+/// Commands of the memory tool.
+#define AI_API_MEMORY_COMMANDS list("view", "create", "str_replace", "insert", "delete", "rename")
+/// Longest piece of model input repeated in a memory error message, in characters.
+#define AI_API_MEMORY_ERROR_ECHO_LENGTH 60
+
 // Indices into the list returned by ai_api_memory_parse_path()
 #define AI_API_MEMORY_PATH_TEXT 1
 #define AI_API_MEMORY_PATH_IS_FILE 2

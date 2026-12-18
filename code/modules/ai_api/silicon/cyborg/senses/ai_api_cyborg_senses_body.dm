@@ -7,19 +7,19 @@
 
 /mob/living/silicon/robot/ai_api_problem(need_eye = TRUE)
 	if(stat == DEAD)
-		return "You are dead."
+		return "You are dead. Nothing works until you are repaired and revived; ask your AI on AI Private."
 	if(incapacitated)
-		return "You are incapacitated."
+		return "You are incapacitated. Wait a moment and try again."
 	if(lockcharge)
-		return "You are locked down."
+		return "You are locked down. Only your AI or an admin can lift it; ask your AI on AI Private."
 	if(low_power_mode || !cell || cell.charge <= 0)
-		return "You have no charge."
+		return AI_API_BORG_NO_CHARGE_TEXT
 	if(!need_eye)
 		return null
 	if(!isturf(loc))
-		return "You cannot see out from where you are."
+		return "You cannot see out from where you are. Leave it first, for example with cyborg_leave_station."
 	if(sight & BLIND)
-		return "You cannot see."
+		return "You cannot see: you are blind right now. Wait for it to pass, or ask your AI on AI Private."
 	return null
 
 /mob/living/silicon/robot/ai_api_control_problem(need_eye = TRUE)
@@ -27,7 +27,7 @@
 	if(problem)
 		return problem
 	if(IsStun() || IsParalyzed())
-		return "You are stunned."
+		return "You are stunned. Wait a few seconds and try again."
 	if(world.time <= next_click)
 		return "You are acting too fast. Try again in a moment."
 	next_click = world.time + AI_API_CONTROL_CLICK_DELAY

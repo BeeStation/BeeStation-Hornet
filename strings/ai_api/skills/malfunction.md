@@ -41,3 +41,10 @@ Some modules give limited uses; buying again adds uses.
 - Individual, purposeful acts of terror are fine. Plasma floods and other severe grief only once doomsday or delta is active.
 - Cyborgs slaved to you follow your orders; a borg whose link to you is cut loses your zeroth law.
 - Being known as malf makes the crew hostile; secrecy and cover help.
+
+## Tools and focused skills
+- Tools: `malf_status` (power, abilities, cooldowns), `malf_list_modules`, `malf_buy_module`, `malf_use_ability` (use an owned ability; targeted ones need a machine name in view), `malf_hack_apc`. Abilities that need a menu (Robotic Factory, Fake Alert, Voice Changer, Rolling Servos, Remote Vendor Tilting) cannot be used with the tools yet.
+- `malf_staying_hidden`: cover, what the crew notices, spotting suspicion, listening.
+- `malf_apc_hacking`: choosing APCs and the hack flow.
+- `malf_self_defense`: protecting the core and responding to carding or law changes.
+- `malf_endgame`: doomsday and plasma flooding.

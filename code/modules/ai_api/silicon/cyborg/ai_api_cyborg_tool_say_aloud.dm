@@ -10,14 +10,17 @@
 /datum/ai_api_tool/silicon_speech/say_aloud/execute(datum/ai_api_brain/brain, list/input)
 	var/datum/ai_api_brain/silicon/silicon_brain = get_silicon_brain(brain)
 	if(!silicon_brain)
-		return error("You have no body to speak with.")
+		return error("You are not playing a silicon body, so you cannot speak aloud.")
+	var/mob/living/silicon/speaker = silicon_brain.pawn
+	var/mob/living/silicon/robot/borg = speaker
+	if(istype(borg) && (!borg.cell || borg.cell.charge <= 0))
+		return error(AI_API_BORG_NO_CHARGE_TEXT)
 	var/message = clean_message(get_text_arg(input, "message", MAX_MESSAGE_LEN))
 	if(!length(message))
-		return error("The message is missing, empty or longer than [MAX_MESSAGE_LEN] characters.")
-	var/mob/living/silicon/speaker = silicon_brain.pawn
+		return error("Nothing was said: the \"message\" argument is missing, empty or longer than [MAX_MESSAGE_LEN] characters. Give a short sentence.")
 	var/problem = get_speech_problem(speaker)
 	if(!problem && CHAT_FILTER_CHECK(message))
-		problem = "Your message contains forbidden words."
+		problem = "Nothing was said: your message contains words the server filters. Reword it without them."
 	if(problem)
 		return error(problem)
 	speaker.say(message)

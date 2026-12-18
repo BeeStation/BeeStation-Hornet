@@ -42,9 +42,9 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 /// Returns why the silicon cannot be a tgui user at all right now, or null.
 /datum/ai_api_ui_bridge/proc/get_user_problem(mob/living/silicon/user)
 	if(!istype(user) || QDELETED(user))
-		return "You have no body."
+		return "You have no body to use interfaces with."
 	if(user.client)
-		return "A player controls this body."
+		return "A player controls this body, so you cannot use interfaces through it."
 	return user.ai_api_ui_problem()
 
 /// Returns why the interface cannot be open, for objects whose ui_interact refuses to open it. Null if nothing is known to stop it.
@@ -53,7 +53,7 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 		return null
 	var/obj/item/modular_computer/computer = target
 	if(!computer.enabled)
-		return "That computer is switched off."
+		return "That computer is switched off. Switch it on first if you can reach its power control."
 	return null
 
 /// Returns why a machine refuses the AI by the rules a player AI's click goes through (power, panel, silicon access, vetoes), or null.
@@ -62,7 +62,7 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 		return null
 	var/obj/machinery/machine = target
 	if(!machine.can_interact(user))
-		return "The [machine.name] will not let you use it: it is unpowered, broken, has its panel open or does not accept silicon control."
+		return "The [machine.name] will not let you use it: it is unpowered, broken, has its panel open or does not accept silicon control. Try another machine, or restore its power."
 	return null
 
 /**
@@ -73,12 +73,12 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
  */
 /datum/ai_api_ui_bridge/proc/get_refusal(mob/living/silicon/user, datum/target)
 	if(QDELETED(target))
-		return "That no longer exists."
+		return "That no longer exists. Call list_interfaces for current targets."
 	var/datum/ai_api_ui_info/info = GLOB.ai_api_ui_registry.get_info(target)
 	if(info.restricted)
-		return "That interface belongs to the administration and is not available to you."
+		return "That interface is administrator-only and cannot be used by you. Choose a different target from list_interfaces."
 	if(!info.has_actions())
-		return "No usable interface is known for that."
+		return "No usable interface is known for that. Choose a target from list_interfaces."
 	var/user_problem = get_user_problem(user)
 	if(user_problem)
 		return user_problem
@@ -87,13 +87,13 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 		return precondition_problem
 	var/datum/ui_state/state = target.ui_state(user)
 	if(!state || is_type_in_typecache(state, get_blocked_states()))
-		return "That interface is restricted and is not available to you."
+		return "That interface is restricted and cannot be used by you. Choose a different target from list_interfaces."
 	var/machine_problem = get_machine_problem(user, target)
 	if(machine_problem)
 		return machine_problem
 	prepare_user(user)
 	if(target.ui_status(user, state) != UI_INTERACTIVE)
-		return "You cannot reach that right now: it is out of your reach or switched off."
+		return "You cannot reach that right now: it is out of your reach or switched off. Move your eye near it and make sure it has power, then retry."
 	return null
 
 /// Returns a tgui datum for the AI and target that was never opened, with its status processed, or null if the target is refused.
@@ -124,18 +124,24 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 /datum/ai_api_ui_bridge/proc/run_action(mob/living/silicon/user, datum/target, action, list/params)
 	var/datum/tgui/ui = create_ui(user, target)
 	if(!ui)
-		return list("refused" = get_refusal(user, target) || "That interface cannot be opened.")
+		return list("refused" = get_refusal(user, target) || "That interface cannot be opened right now. Call list_interfaces to check it.")
 	if(ui.status != UI_INTERACTIVE)
 		qdel(ui)
-		return list("refused" = "You cannot reach that right now.")
+		return list("refused" = "You cannot reach that right now. Move your eye near it, make sure it has power, then retry.")
 	var/mob/previous_usr = usr
 	usr = user
 	var/result = FALSE
+	var/failed = FALSE
 	try
 		result = target.ui_act(action, params, ui, ui.state)
 	catch(var/exception/failure)
 		stack_trace("AI API ui_act [action] failed for [target.type]: [failure]")
+		failed = TRUE
 	usr = previous_usr
+	if(failed)
+		if(!QDELETED(ui))
+			qdel(ui)
+		return list("refused" = "The machine hit an internal error running [action], so nothing was done. Retry with different params, or use another approach.")
 	if(result && !QDELETED(target))
 		SStgui.update_uis(target)
 	if(!QDELETED(ui))

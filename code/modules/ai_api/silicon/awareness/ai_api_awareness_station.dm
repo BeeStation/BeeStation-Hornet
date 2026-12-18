@@ -69,13 +69,13 @@
 		return error(problem)
 	var/query = get_text_arg(input, "area_name", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!query)
-		return error("Give an area name.")
+		return error("No area name was given. Set area_name to an area such as [describe_candidates(assoc_to_keys(get_known_areas()))].")
 	var/list/areas = get_known_areas()
 	var/list/matches = find_matches(assoc_to_keys(areas), query)
 	if(!length(matches))
-		return error("No station area is called \"[query]\".")
+		return error("No station area is called \"[query]\". Use the exact name of an area with an APC or camera, for example [describe_candidates(assoc_to_keys(areas))]; camera_list also shows area names.")
 	if(length(matches) > 1)
-		return error("\"[query]\" matches several areas: [describe_candidates(matches)].")
+		return error("\"[query]\" matches several areas: [describe_candidates(matches)]. Use a longer or exact area name.")
 	var/area/found = areas[matches[1]]
 	return success("[matches[1]]\n[get_power_text(found)]\n[get_air_text(found)]\n[get_camera_text(found)]")
 

@@ -26,16 +26,16 @@
 	var/channel = get_choice_arg(input, "channel", channel_names)
 	if(!channel)
 		if(input?["channel"])
-			return error("Channel must be one of: [english_list(channel_names)].")
+			return error("\"channel\" is not one of your channels. Use one of: [english_list(channel_names)], or leave it out to list their states.")
 		return success(describe_channels(ai, radio))
 	var/enabled = get_number_arg(input, "enabled", FALSE, TRUE)
 	if(isnull(enabled))
-		return error("Say whether to turn [channel] on (true) or off (false).")
+		return error("\"enabled\" is missing or not a boolean. Set it to true to listen on [channel] or false to stop.")
 	if(is_listening(ai, radio, channel) != !!enabled)
 		// Same flip as the radio's "channel" interface action, which has no checks of its own.
 		radio.channels[channel] ^= RADIO_CHANNEL_LISTENING_BIT
 	if(is_listening(ai, radio, channel) != !!enabled)
-		return error("The channel did not change.")
+		return error("The [channel] channel did not change. Call radio_settings without arguments to see its state.")
 	return success("[channel] is now [enabled ? "on" : "off"].")
 
 /// Returns the on or off state of every channel of the radio.
@@ -48,5 +48,6 @@
 /// Returns whether the radio listens on the channel, as the settings window shows it.
 /datum/ai_api_tool/awareness/control/radio_settings/proc/is_listening(mob/living/silicon/ai/ai, obj/item/radio/radio, channel)
 	var/list/data = radio.ui_data(ai)
-	return !!data["channels"][channel]
+	var/list/states = data?["channels"]
+	return !!states?[channel]
 #undef RADIO_CHANNEL_LISTENING_BIT

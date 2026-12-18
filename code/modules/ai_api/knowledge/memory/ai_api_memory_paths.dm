@@ -65,7 +65,12 @@ GLOBAL_LIST_INIT(ai_api_memory_reserved_names, list("con", "prn", "aux", "nul", 
 			return TRUE
 	return FALSE
 
-/// Text sent back for a path that is invalid or does not exist. The raw input is cut short before it is echoed.
+/// Text sent back for a path that is not an allowed memory path. Says what the allowed form is.
+/proc/ai_api_memory_invalid_path_text(raw_path)
+	var/shown = istext(raw_path) ? replacetext(copytext(raw_path, 1, AI_API_MEMORY_ERROR_ECHO_LENGTH + 1), "\n", " ") : "(not text)"
+	return "Error: the path \"[shown]\" is not allowed. Paths must start with /memories, use only letters, digits, - and _ in names, go at most [AI_API_MEMORY_MAX_FOLDER_DEPTH] folders deep and end files in .md or .txt, for example /memories/notes/crew.md. View /memories to see what exists."
+
+/// Text sent back for a path that is valid but does not exist. The raw input is cut short before it is echoed.
 /proc/ai_api_memory_missing_path_text(raw_path)
-	var/shown = istext(raw_path) ? copytext(raw_path, 1, AI_API_MEMORY_MAX_PATH_LENGTH + 1) : ""
+	var/shown = istext(raw_path) ? replacetext(copytext(raw_path, 1, AI_API_MEMORY_MAX_PATH_LENGTH + 1), "\n", " ") : ""
 	return "The path [shown] does not exist. Please provide a valid path."

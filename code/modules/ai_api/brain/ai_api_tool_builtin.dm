@@ -22,11 +22,13 @@
 
 /datum/ai_api_tool/set_reminder/execute(datum/ai_api_brain/brain, list/input)
 	var/seconds = get_number_arg(input, "seconds", AI_API_MIN_REMINDER_SECONDS, AI_API_MAX_REMINDER_SECONDS)
+	if(isnull(seconds))
+		return error("Reminder not set: [describe_number_arg_problem(input, "seconds", AI_API_MIN_REMINDER_SECONDS, AI_API_MAX_REMINDER_SECONDS)]")
 	var/note = get_text_arg(input, "note", AI_API_MAX_REMINDER_NOTE_LENGTH)
-	if(isnull(seconds) || !note)
-		return error("seconds must be a number from [AI_API_MIN_REMINDER_SECONDS] to [AI_API_MAX_REMINDER_SECONDS] and note must be text of at most [AI_API_MAX_REMINDER_NOTE_LENGTH] characters.")
+	if(!note)
+		return error("Reminder not set: [describe_text_arg_problem(input, "note", AI_API_MAX_REMINDER_NOTE_LENGTH)]")
 	if(brain.active_reminders >= AI_API_MAX_REMINDERS)
-		return error("You already have [AI_API_MAX_REMINDERS] reminders pending.")
+		return error("You already have [AI_API_MAX_REMINDERS] reminders pending, which is the most allowed. Wait for one to fire, then set this one again.")
 	brain.active_reminders++
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(ai_api_fire_reminder), WEAKREF(brain), note), seconds SECONDS)
 	return success("Reminder set for [seconds] seconds from now.")

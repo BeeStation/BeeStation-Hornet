@@ -16,18 +16,18 @@
 /datum/ai_api_tool/silicon_speech/say_radio/execute(datum/ai_api_brain/brain, list/input)
 	var/datum/ai_api_brain/silicon/silicon_brain = get_silicon_brain(brain)
 	if(!silicon_brain)
-		return error("You have no body to speak with.")
+		return error("You are not playing a silicon body, so you cannot use the radio.")
 	var/list/channel_keys = silicon_brain.get_channel_keys()
 	var/channel = get_choice_arg(input, "channel", assoc_to_keys(channel_keys))
 	if(!channel)
-		return error("Unknown channel \"[input?["channel"]]\". Available channels: [english_list(assoc_to_keys(channel_keys))].")
+		return error("No radio channel named [echo_text(input?["channel"])] (names must match exactly). Channels you can use: [english_list(assoc_to_keys(channel_keys))].")
 	var/message = clean_message(get_text_arg(input, "message", MAX_MESSAGE_LEN))
 	if(!length(message))
-		return error("The message is missing, empty or longer than [MAX_MESSAGE_LEN] characters.")
+		return error("Nothing was said: [describe_text_arg_problem(input, "message", MAX_MESSAGE_LEN)] Leading channel or language prefix characters are stripped, so the message must have words after them.")
 	var/mob/living/silicon/speaker = silicon_brain.pawn
 	var/problem = get_speech_problem(speaker) || get_radio_problem(speaker)
 	if(!problem && CHAT_FILTER_CHECK(message))
-		problem = "Your message contains forbidden words."
+		problem = "Nothing was said: your message contains words the server filters. Reword it without them."
 	if(problem)
 		return error(problem)
 	speaker.say("[channel_keys[channel]] [message]")

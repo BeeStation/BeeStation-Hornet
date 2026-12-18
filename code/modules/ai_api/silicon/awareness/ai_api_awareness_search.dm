@@ -26,7 +26,7 @@
 	var/query = lowertext(get_text_arg(input, "query", AI_API_AWARE_MAX_QUERY_LENGTH) || "")
 	var/kind = get_choice_arg(input, "kind", AI_API_AWARE_SEARCH_KINDS) || AI_API_AWARE_SEARCH_KIND_ANY
 	if(!query && kind == AI_API_AWARE_SEARCH_KIND_ANY)
-		return error("Give a query, a kind, or both. Use look for a general overview.")
+		return error("Neither query nor kind was given. Set query to a name or type fragment, set kind, or call look for an overview.")
 	var/range = round(get_number_arg(input, "range", 1, AI_API_AWARE_SEARCH_MAX_RANGE) || AI_API_AWARE_SEARCH_DEFAULT_RANGE)
 	var/datum/ai_api_scan/scan = viewer.ai_api_new_scan()
 	var/list/labelled = scan.label(scan.collect_all(viewer, range))
@@ -81,10 +81,10 @@
 	for(var/turf/seen as anything in RANGE_TURFS(range, center))
 		if(!can_see_turf(viewer, seen))
 			continue
-		var/ring = min(get_dist(center, seen), range) + 1
+		var/ring = ring_index(seen, range)
 		for(var/atom/movable/thing as anything in seen)
 			if(is_searchable(viewer, thing))
-				LAZYADD(things_by_distance[ring], thing)
+				add_to_ring(things_by_distance, ring, thing)
 	var/list/things = list()
 	for(var/list/ring_things in things_by_distance) // Not as anything: empty rings are null.
 		things += ring_things

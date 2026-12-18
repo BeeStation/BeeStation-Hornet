@@ -28,8 +28,8 @@
 ## How many queued events are combined into a single request.
 #AI_API_MAX_BATCH 5
 
-## max_tokens sent with each request.
-#AI_API_MAX_TOKENS 2048
+## max_tokens sent with each request. Thinking tokens count toward it, so keep it generous.
+#AI_API_MAX_TOKENS 8000
 
 ## Most requests in flight at once.
 #AI_API_MAX_CONCURRENT 3

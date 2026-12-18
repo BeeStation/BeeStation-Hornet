@@ -26,6 +26,14 @@
 		return
 	if(!html && !text)
 		CRASH("Empty or null string in to_chat proc call.")
+	// Claude-played mobs have no client, so their chat would be lost. Everything else costs one type check.
+	if(ismob(target))
+		var/mob/chat_mob = target
+		if(!chat_mob.client)
+			chat_mob.get_ai_api_brain()?.note_feedback(html || text)
+	else if(islist(target))
+		ai_api_note_chat_targets(target, html || text)
+
 	if(target == world)
 		target = GLOB.clients
 
@@ -73,6 +81,14 @@
 		return
 	if(!html && !text)
 		CRASH("Empty or null string in to_chat proc call.")
+	// Claude-played mobs have no client, so their chat would be lost. Everything else costs one type check.
+	if(ismob(target))
+		var/mob/chat_mob = target
+		if(!chat_mob.client)
+			chat_mob.get_ai_api_brain()?.note_feedback(html || text)
+	else if(islist(target))
+		ai_api_note_chat_targets(target, html || text)
+
 	if(target == world)
 		target = GLOB.clients
 

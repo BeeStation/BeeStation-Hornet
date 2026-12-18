@@ -107,7 +107,7 @@
 		return error(problem)
 	var/query = get_text_arg(input, "name", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!query)
-		return error("Give the name of something from look.")
+		return error("No name was given. Set name to a name shown by look or search_view.")
 	var/list/labelled = see(viewer)[2]
 	var/list/matches = find_matches(assoc_to_keys(labelled), query)
 	if(!length(matches))
@@ -116,9 +116,9 @@
 		labelled = wide_scan.label(wide_scan.collect_all(viewer, AI_API_AWARE_SEARCH_MAX_RANGE))
 		matches = find_matches(assoc_to_keys(labelled), query)
 	if(!length(matches))
-		return error("Nothing called \"[query]\" is in view. Use look or search_view.")
+		return error("Nothing called \"[query]\" is in view of your cameras. Call look or search_view for exact names, or move your eye with camera_goto.")
 	if(length(matches) > 1)
-		return error("\"[query]\" matches several things: [describe_candidates(matches)]. Use a longer name.")
+		return error("\"[query]\" matches several things: [describe_candidates(matches)]. Use a longer or exact name.")
 	var/atom/thing = labelled[matches[1]]
 	var/text = strip_markup(jointext(thing.examine(viewer), "\n"))
 	return success(copytext(text, 1, AI_API_AWARE_MAX_EXAMINE_LENGTH + 1))

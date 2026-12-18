@@ -17,3 +17,12 @@
 		TEST_ASSERT_EQUAL(schema["type"], "object", "[tool_type] must have an object input schema.")
 		// json_encode writes an empty list as [], and the API rejects the whole request for it.
 		TEST_ASSERT(!findtext(encoded, "\"properties\":\[]"), "[tool_type] encodes its properties as an empty array: [encoded]")
+
+/// Checks that the request encoder turns the values BYOND cannot express into what the API expects.
+/datum/unit_test/ai_api_json_encode
+
+/datum/unit_test/ai_api_json_encode/Run()
+	var/list/tool_use = list("type" = "tool_use", "input" = list())
+	TEST_ASSERT_EQUAL(ai_api_json_encode(tool_use), "{\"type\":\"tool_use\",\"input\":{}}", "A tool call without arguments must encode its input as an object.")
+	var/list/tool_result = list("is_error" = TRUE)
+	TEST_ASSERT_EQUAL(ai_api_json_encode(tool_result), "{\"is_error\":true}", "is_error must encode as a JSON boolean.")

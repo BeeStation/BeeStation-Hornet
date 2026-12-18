@@ -85,3 +85,38 @@
 	if(!isnum(value) || isnan(value) || isinf(value) || value < min_value || value > max_value)
 		return null
 	return value
+
+/// Longest piece of model input an error message repeats back.
+#define AI_API_ERROR_ECHO_LENGTH 40
+
+/// Returns untrusted input in a form that is safe to put in an error message: quoted, on one line and cut short.
+/datum/ai_api_tool/proc/echo_text(value)
+	if(isnum(value))
+		return "[value]"
+	if(!istext(value))
+		return "(nothing)"
+	var/text = replacetext(replacetext(value, "\n", " "), "\t", " ")
+	if(length(text) > AI_API_ERROR_ECHO_LENGTH)
+		text = "[copytext(text, 1, AI_API_ERROR_ECHO_LENGTH + 1)]..."
+	return "\"[text]\""
+
+/// Returns why get_text_arg() rejected an argument, as a sentence the model can act on.
+/datum/ai_api_tool/proc/describe_text_arg_problem(list/input, key, max_length)
+	var/value = input?[key]
+	if(isnull(value))
+		return "[key] is missing."
+	if(!istext(value))
+		return "[key] must be text, not [isnum(value) ? "a number" : "a list or other value"]."
+	var/trimmed_length = length(trim(value))
+	if(!trimmed_length)
+		return "[key] is empty."
+	return "[key] is [trimmed_length] characters long, over the limit of [max_length]. Shorten it."
+
+/// Returns why get_number_arg() rejected an argument, as a sentence the model can act on.
+/datum/ai_api_tool/proc/describe_number_arg_problem(list/input, key, min_value, max_value)
+	var/value = input?[key]
+	if(isnull(value))
+		return "[key] is missing. Give a number from [min_value] to [max_value]."
+	if(!isnum(value) || isnan(value) || isinf(value))
+		return "[key] must be a plain number from [min_value] to [max_value], not [echo_text(value)]."
+	return "[key] is [value], outside the allowed range of [min_value] to [max_value]."

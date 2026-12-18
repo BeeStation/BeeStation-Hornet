@@ -23,13 +23,13 @@
 	if(borg.client)
 		return "A player has taken control of you."
 	if(borg.stat == DEAD)
-		return "You are dead."
+		return "You are dead. Nothing works until you are repaired and revived; ask your AI on AI Private."
 	if(borg.stat != CONSCIOUS)
-		return "You are unconscious."
+		return "You are unconscious. Wait to recover, or ask your AI on AI Private for help."
 	if(borg.lockcharge)
-		return "You are locked down."
+		return "You are locked down. Only your AI or an admin can lift it; ask your AI on AI Private."
 	if(!borg.cell || borg.cell.charge <= 0)
-		return "You are out of charge."
+		return AI_API_BORG_NO_CHARGE_TEXT
 	return null
 
 /// Tells the cyborg's brain, if it has one, that its task finished. The brain reads it as an AI_API_EVENT_TOOL_DONE event.

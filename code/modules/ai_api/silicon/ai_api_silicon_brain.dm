@@ -20,11 +20,14 @@
 	rename_pawn(ai_pawn)
 	source_name = ai_pawn.real_name
 	register_pawn_signals(ai_pawn)
+	register_crew_watch()
 
 /datum/ai_api_brain/ai/detach(reason)
 	var/mob/living/silicon/ai/ai_pawn = pawn
 	if(istype(ai_pawn))
 		unregister_pawn_signals(ai_pawn)
+		unregister_crew_watch()
+		clear_intercom_taps() // Puts tapped intercoms back as they were.
 		REMOVE_TRAIT(ai_pawn, TRAIT_PRESERVE_UI_WITHOUT_CLIENT, AI_API_UI_TRAIT_SOURCE)
 		ai_pawn.ai_api_brain = null
 	return ..()
@@ -112,11 +115,23 @@
 		/datum/ai_api_tool/awareness/sight/examine,
 		/datum/ai_api_tool/awareness/sight/search_view,
 		/datum/ai_api_tool/awareness/crew_manifest,
+		/datum/ai_api_tool/awareness/records/crew_record,
+		/datum/ai_api_tool/awareness/records/find_records,
+		// Engineering and power, read-only
+		/datum/ai_api_tool/awareness/engineering/atmos_scan,
+		/datum/ai_api_tool/awareness/engineering/pipe_trace,
+		/datum/ai_api_tool/awareness/engineering/supermatter_status,
+		/datum/ai_api_tool/awareness/power/trace,
+		/datum/ai_api_tool/awareness/power/cable_scan,
+		/datum/ai_api_tool/awareness/power/solar_status,
 		/datum/ai_api_tool/awareness/crew_monitor,
 		/datum/ai_api_tool/awareness/station_status,
 		/datum/ai_api_tool/awareness/area_info,
 		// AI controls: clicks, HUD buttons and verbs
 		/datum/ai_api_tool/awareness/control/door_control,
+		/datum/ai_api_tool/awareness/control/listen_intercom,
+		/datum/ai_api_tool/awareness/control/list_listening,
+		/datum/ai_api_tool/awareness/control/machine_click/ai_click,
 		/datum/ai_api_tool/awareness/control/holopad_project,
 		/datum/ai_api_tool/awareness/control/holopad_end,
 		/datum/ai_api_tool/awareness/control/call_shuttle,

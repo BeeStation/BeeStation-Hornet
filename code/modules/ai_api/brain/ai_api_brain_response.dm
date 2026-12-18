@@ -10,7 +10,9 @@
 		return
 	consecutive_failures = 0
 	note_usage(request.usage)
-	process_response(request.response)
+	// Tools may sleep (pathfinding, do_after, interface handlers), and this callback runs inside the subsystem's fire.
+	// The brain stays in_turn until process_response() ends or continues the turn, so no other turn can start meanwhile.
+	INVOKE_ASYNC(src, PROC_REF(process_response), request.response)
 
 /// Stores the total token count of a response, which decides when to compact.
 /datum/ai_api_brain/proc/note_usage(list/usage)
@@ -33,6 +35,8 @@
 		SSai_api.log_activity(source_name, AI_API_ACTIVITY_ERROR, "The tool iteration limit ([AI_API_MAX_TOOL_ITERATIONS]) was reached, ending the turn.")
 		continuing = FALSE
 	var/list/results = build_tool_results(content, continuing && stop_reason == AI_API_STOP_TOOL_USE && can_act())
+	if(QDELETED(src))
+		return // Detached while a tool slept.
 	if(length(results))
 		history += list(list("role" = "user", "content" = results))
 	if(!in_turn)
@@ -57,11 +61,13 @@
 	tool_iterations = 0
 	compaction_cooldown = max(0, compaction_cooldown - 1)
 
-/// Logs every text block the model wrote.
+/// Logs every text block the model wrote, and the summary of every thinking block. Both go only to the activity log.
 /datum/ai_api_brain/proc/log_text_blocks(list/content)
 	for(var/list/block in content)
 		if(block["type"] == "text")
 			SSai_api.log_activity(source_name, AI_API_ACTIVITY_MODEL_TEXT, block["text"])
+		else if(block["type"] == "thinking" && length(block["thinking"]))
+			SSai_api.log_activity(source_name, AI_API_ACTIVITY_THINKING, copytext("[block["thinking"]]", 1, AI_API_MAX_LOGGED_THINKING + 1))
 
 /// Returns a tool_result block for every tool_use block. Tools are only run if execute is TRUE, otherwise each gets an error.
 /datum/ai_api_brain/proc/build_tool_results(list/content, execute)
@@ -84,12 +90,16 @@
 	if(!tool)
 		return new /datum/ai_api_tool_result("Unknown tool.", TRUE)
 	var/datum/ai_api_tool_result/result
+	begin_tool_feedback()
 	try
 		result = tool.execute(src, input)
 	catch(var/exception/caught)
 		SSai_api.log_activity(source_name, AI_API_ACTIVITY_ERROR, "Tool [tool_name] runtimed: [caught.name] ([caught.file]:[caught.line])")
-		return new /datum/ai_api_tool_result("The tool failed with an internal error.", TRUE)
-	return result || new /datum/ai_api_tool_result("The tool returned nothing.", TRUE)
+		world.Error(caught) // Puts the runtime and its call stack in the runtime log, where the bug can be found.
+		result = new /datum/ai_api_tool_result("[tool_name] failed because of a bug in the game, not because of your input. Calling it again the same way will fail again: use a different tool or approach, and tell an admin with admin_help if you are stuck.", TRUE)
+	result ||= new /datum/ai_api_tool_result("The tool returned nothing.", TRUE)
+	end_tool_feedback(result)
+	return result
 
 /// Returns the tool_result content block for a result.
 /datum/ai_api_brain/proc/make_tool_result_block(tool_use_id, datum/ai_api_tool_result/result)

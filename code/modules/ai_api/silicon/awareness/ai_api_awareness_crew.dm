@@ -10,6 +10,8 @@
 	var/problem = get_problem(ai, need_eye = FALSE)
 	if(problem)
 		return error(problem)
+	if(!GLOB.manifest)
+		return error("The crew manifest is not available yet. Try again after the round has started.")
 	var/list/manifest = GLOB.manifest.get_manifest()
 	var/list/lines = list()
 	var/listed = 0
@@ -43,6 +45,8 @@
 	if(problem)
 		return error(problem)
 	var/filter = lowertext(get_text_arg(input, "filter", AI_API_AWARE_MAX_QUERY_LENGTH))
+	if(!GLOB.crewmonitor)
+		return error("The crew monitor is not available right now. Try crew_manifest instead.")
 	var/list/data = GLOB.crewmonitor.ui_data(ai)
 	var/list/lines = list()
 	var/matched = 0

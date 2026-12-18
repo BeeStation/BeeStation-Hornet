@@ -24,3 +24,12 @@
 // Modes of the AI's sensor augmentation button, which has only two states.
 #define AI_API_SENSORS_ON "on"
 #define AI_API_SENSORS_OFF "off"
+
+// Click kinds of ai_click, as the AI's own modifier clicks.
+#define AI_API_CLICK_PLAIN "click"
+#define AI_API_CLICK_SHIFT "shift"
+#define AI_API_CLICK_CTRL "ctrl"
+#define AI_API_CLICK_ALT "alt"
+#define AI_API_CLICK_CTRL_SHIFT "ctrl_shift"
+/// Longest changed value shown in a click result, in characters.
+#define AI_API_CLICK_MAX_VALUE_LENGTH 40

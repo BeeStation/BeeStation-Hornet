@@ -48,14 +48,14 @@
 		return error("You have no AI body.")
 	var/mode = get_choice_arg(input, "mode", modes)
 	if(!mode)
-		return error("Mode must be one of: [english_list(modes)].")
+		return error("\"mode\" is missing or not valid. Use one of: [english_list(modes)].")
 	var/problem = get_problem(ai, FALSE)
 	if(problem)
 		return error(problem)
 	if(ai_api_get_sensor_mode(ai) != mode)
 		ai.toggle_sensors()
 	if(ai_api_get_sensor_mode(ai) != mode)
-		return error("The sensor augmentation did not change.")
+		return error("The sensor augmentation did not switch [mode]. Try again in a moment.")
 	return success("Sensor augmentation is [mode].")
 
 /// Bolts or unbolts the AI core to the floor, with the Toggle Floor Bolts verb.
@@ -68,12 +68,12 @@
 	if(!ai)
 		return error("You have no AI body.")
 	if(!isturf(ai.loc))
-		return error("You are not in a core that can be bolted.")
+		return error("You are not in a core that can be bolted: you are carded or shunted. Return to a core first.")
 	if(ai.stat == DEAD)
-		return error("You are dead.")
+		return error("You are dead and cannot move the bolts.")
 	var/was_anchored = ai.move_resist == MOVE_FORCE_VERY_STRONG
 	ai.toggle_anchor()
 	var/anchored = ai.move_resist == MOVE_FORCE_VERY_STRONG
 	if(anchored == was_anchored)
-		return error("Nothing changed. You may lack the backup power to move the bolts.")
+		return error("The bolts did not move. Your core may lack the power to do it; try again once power is restored.")
 	return success("You are now [anchored ? "anchored" : "unanchored"].")

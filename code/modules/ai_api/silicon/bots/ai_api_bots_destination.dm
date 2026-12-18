@@ -15,6 +15,8 @@
 		return check_waypoint(ai, get_turf(ai.eyeobj), "Your eye's tile")
 	var/datum/ai_api_scan/scan = new
 	scan.scan(ai)
+	if(!scan.center)
+		return error("You have no view to pick a destination from. Move your eye with camera_goto first.")
 	var/list/labelled = scan.label(scan.mobs + scan.objects)
 	var/list/matches = find_matches(assoc_to_keys(labelled), destination)
 	if(length(matches) > 1)
@@ -51,7 +53,7 @@
 /// Returns the turf if a bot can be sent to it, or an error result saying why not.
 /datum/ai_api_tool/awareness/bots/bot_command/proc/check_waypoint(mob/living/silicon/ai/ai, turf/target, label)
 	if(!is_valid_waypoint(ai, target))
-		return error("[label] is not a visible open tile with nothing in the way.")
+		return error("[label] is not a visible open tile with nothing in the way. Pick an open floor tile on camera, or move your eye there with camera_goto.")
 	return target
 
 /// Returns whether the turf is open, unobstructed, and passes the player's waypoint test: near the core or on camera.

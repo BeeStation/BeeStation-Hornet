@@ -6,7 +6,7 @@
 /datum/ai_api_tool/cyborg_list/execute(datum/ai_api_brain/brain, list/input)
 	var/datum/ai_api_brain/ai/ai_brain = brain
 	if(!istype(ai_brain) || !istype(ai_brain.pawn, /mob/living/silicon/ai))
-		return error("You have no AI body.")
+		return error("This tool is only for AIs; you are not playing an AI body. Cyborgs cannot list other cyborgs.")
 	var/mob/living/silicon/ai/ai = ai_brain.pawn
 	if(!length(ai.connected_robots))
 		return success("You have no connected cyborgs.")

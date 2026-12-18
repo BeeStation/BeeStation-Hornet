@@ -60,21 +60,27 @@
 	return prefixed
 
 /// Returns the matches as text, capped, for an error the model can act on.
-/datum/ai_api_tool/borg_action/proc/describe_candidates(list/matches)
+/datum/ai_api_tool/borg_action/proc/describe_candidates(list/matches, limit = AI_API_BORG_MAX_CANDIDATES)
 	var/list/shown = list()
-	for(var/i in 1 to min(length(matches), AI_API_BORG_MAX_CANDIDATES))
+	for(var/i in 1 to min(length(matches), limit))
 		shown += matches[i]
 	var/more = length(matches) - length(shown)
 	return "[english_list(shown)][more > 0 ? " and [more] more" : ""]"
+
+/// Returns a sentence listing a few of the names, to help the model pick a valid one after a name matched nothing.
+/datum/ai_api_tool/borg_action/proc/describe_suggestions(list/names, nothing_text = "You can see nothing around you.")
+	if(!length(names))
+		return nothing_text
+	return "Visible near you: [describe_candidates(names, AI_API_BORG_MAX_SUGGESTIONS)]."
 
 /// Returns the thing the cyborg sees that the name matches as list(atom, name), or an error result. Check with istype(, /datum/ai_api_tool_result).
 /datum/ai_api_tool/borg_action/proc/resolve_visible(mob/living/silicon/robot/borg, query)
 	var/list/visible = get_visible(borg)
 	var/list/matches = find_matches(assoc_to_keys(visible), query)
 	if(!length(matches))
-		return error("You can't see anything called \"[query]\". Use look or search to find names.")
+		return error("Nothing you can see is called \"[strip_html_simple(query, AI_API_BORG_MAX_QUERY_LENGTH)]\". [describe_suggestions(assoc_to_keys(visible))] Use cyborg_look or cyborg_search for more names.")
 	if(length(matches) > 1)
-		return error("\"[query]\" matches several things you see: [describe_candidates(matches)]. Use a longer name.")
+		return error("\"[strip_html_simple(query, AI_API_BORG_MAX_QUERY_LENGTH)]\" matches several things you see: [describe_candidates(matches)]. Repeat it with a longer, exact name.")
 	var/atom/found = visible[matches[1]]
 	return list(found, matches[1])
 
@@ -84,3 +90,29 @@
 	if(!place)
 		return "nowhere"
 	return "[strip_html_simple(get_area_name(thing, TRUE), AI_API_BORG_MAX_QUERY_LENGTH)] ([place.x],[place.y])"
+
+/// Returns the cyborg the brain plays if it can act now, or an error result. Check with istype(, /datum/ai_api_tool_result).
+/datum/ai_api_tool/borg_action/proc/get_ready_borg(datum/ai_api_brain/brain)
+	var/mob/living/silicon/robot/borg = get_borg(brain)
+	if(!borg)
+		return error("You have no cyborg body, so you cannot use cyborg tools.")
+	var/problem = ai_api_cyborg_get_problem(borg)
+	if(problem)
+		return error(problem)
+	return borg
+
+/// Returns the cyborg the brain plays if it has charge, or an error result. For tools that work even when the cyborg is otherwise hindered.
+/datum/ai_api_tool/borg_action/proc/get_charged_borg(datum/ai_api_brain/brain)
+	var/mob/living/silicon/robot/borg = get_borg(brain)
+	if(!borg)
+		return error("You have no cyborg body.")
+	if(!borg.cell || borg.cell.charge <= 0)
+		return error(AI_API_BORG_NO_CHARGE_TEXT)
+	return borg
+
+/// Returns list(target, label) of the thing or creature the named query matches among what the cyborg sees, or an error result.
+/datum/ai_api_tool/borg_action/proc/resolve_named_target(mob/living/silicon/robot/borg, list/input, key, missing_text)
+	var/query = get_text_arg(input, key, AI_API_BORG_MAX_QUERY_LENGTH)
+	if(!query)
+		return error("[describe_text_arg_problem(input, key, AI_API_BORG_MAX_QUERY_LENGTH)] [missing_text] Use a name from cyborg_look or cyborg_search.")
+	return resolve_visible(borg, query)

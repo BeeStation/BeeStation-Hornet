@@ -369,6 +369,9 @@ SUBSYSTEM_DEF(ticker)
 	send2tgs("Server", "Round [GLOB.round_id ? "#[GLOB.round_id]:" : ""] has started[allmins.len ? "." : " with no active admins online!"]")
 	setup_done = TRUE
 
+	// Before the landmarks below place latejoin AI cores, so the AI core Claude takes is not offered to a player.
+	ai_api_spawn_roundstart_ai()
+
 	for(var/obj/effect/landmark/start/S as anything in GLOB.start_landmarks_list)
 		if(istype(S)) //we can not runtime here. not in this important of a proc.
 			S.after_round_start()

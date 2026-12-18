@@ -5,7 +5,7 @@
 /datum/ai_api_tool/ticket/proc/open_ticket(datum/ai_api_brain/brain, ticket_type, kind, text)
 	var/problem = GLOB.ai_api_tickets.get_creation_problem(brain, ticket_type)
 	if(problem)
-		return error(problem)
+		return error("Ticket not opened: [problem] Use check_help_tickets to see its state and any reply.")
 	var/datum/ai_api_ticket/ticket = GLOB.ai_api_tickets.create(brain, ticket_type, kind, text)
 	var/staff_count = ticket.notify_staff(brain)
 	SSai_api.log_activity(brain.source_name, AI_API_ACTIVITY_CONTROL, "Opened [ticket.get_type_name()] ticket #[ticket.id][kind ? " ([kind])" : ""]: [text]")
@@ -25,7 +25,7 @@
 /datum/ai_api_tool/ticket/mentor_help/execute(datum/ai_api_brain/brain, list/input)
 	var/question = get_text_arg(input, "question", AI_API_TICKET_MAX_LENGTH)
 	if(!question)
-		return error("The question is missing, empty or longer than [AI_API_TICKET_MAX_LENGTH] characters.")
+		return error("Ticket not opened: [describe_text_arg_problem(input, "question", AI_API_TICKET_MAX_LENGTH)]")
 	return open_ticket(brain, AI_API_TICKET_MENTOR, null, question)
 
 /// Reports a player or an unresolvable bug to the admins.
@@ -46,10 +46,10 @@
 /datum/ai_api_tool/ticket/admin_help/execute(datum/ai_api_brain/brain, list/input)
 	var/kind = get_choice_arg(input, "kind", AI_API_TICKET_KINDS)
 	if(!kind)
-		return error("kind must be one of: [english_list(AI_API_TICKET_KINDS)].")
+		return error("kind [echo_text(input?["kind"])] is not valid. Use exactly one of: [english_list(AI_API_TICKET_KINDS)].")
 	var/message = get_text_arg(input, "message", AI_API_TICKET_MAX_LENGTH)
 	if(!message)
-		return error("The message is missing, empty or longer than [AI_API_TICKET_MAX_LENGTH] characters.")
+		return error("Ticket not opened: [describe_text_arg_problem(input, "message", AI_API_TICKET_MAX_LENGTH)]")
 	return open_ticket(brain, AI_API_TICKET_ADMIN, kind, message)
 
 /// Lists the AI's tickets and the replies it has not been shown yet.

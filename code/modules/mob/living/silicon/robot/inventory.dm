@@ -25,13 +25,13 @@
 	if(module_active == O)
 		module_active = null
 	if(held_items[1] == O)
-		inv1.icon_state = "inv1"
+		inv1?.icon_state = "inv1"
 		held_items[1] = null
 	else if(held_items[2] == O)
-		inv2.icon_state = "inv2"
+		inv2?.icon_state = "inv2"
 		held_items[2] = null
 	else if(held_items[3] == O)
-		inv3.icon_state = "inv3"
+		inv3?.icon_state = "inv3"
 		held_items[3] = null
 
 	if(O.item_flags & DROPDEL)
@@ -40,7 +40,7 @@
 	O.forceMove(model) //Return item to module so it appears in its contents, so it can be taken out again.
 	O.cyborg_unequip(src)
 
-	hud_used.update_robot_modules_display()
+	hud_used?.update_robot_modules_display() // A robot played by the AI API has no HUD.
 	return 1
 
 /mob/living/silicon/robot/proc/activate_module(obj/item/O)
@@ -52,15 +52,15 @@
 		return
 	if(!held_items[1])
 		held_items[1] = O
-		O.screen_loc = inv1.screen_loc
+		O.screen_loc = inv1?.screen_loc // Null for a robot that never had a HUD, such as one played by the AI API.
 		. = TRUE
 	else if(!held_items[2])
 		held_items[2] = O
-		O.screen_loc = inv2.screen_loc
+		O.screen_loc = inv2?.screen_loc
 		. = TRUE
 	else if(!held_items[3])
 		held_items[3] = O
-		O.screen_loc = inv3.screen_loc
+		O.screen_loc = inv3?.screen_loc
 		. = TRUE
 	else
 		to_chat(src, span_warning("You need to disable a module first!"))
@@ -139,19 +139,19 @@
 	switch(module)
 		if(1)
 			if(module_active != held_items[module])
-				inv1.icon_state = "inv1 +a"
-				inv2.icon_state = "inv2"
-				inv3.icon_state = "inv3"
+				inv1?.icon_state = "inv1 +a"
+				inv2?.icon_state = "inv2"
+				inv3?.icon_state = "inv3"
 		if(2)
 			if(module_active != held_items[module])
-				inv1.icon_state = "inv1"
-				inv2.icon_state = "inv2 +a"
-				inv3.icon_state = "inv3"
+				inv1?.icon_state = "inv1"
+				inv2?.icon_state = "inv2 +a"
+				inv3?.icon_state = "inv3"
 		if(3)
 			if(module_active != held_items[module])
-				inv1.icon_state = "inv1"
-				inv2.icon_state = "inv2"
-				inv3.icon_state = "inv3 +a"
+				inv1?.icon_state = "inv1"
+				inv2?.icon_state = "inv2"
+				inv3?.icon_state = "inv3 +a"
 	module_active = held_items[module]
 
 //deselect_module(module) - Deselects the module slot specified by "module"
@@ -165,13 +165,13 @@
 	switch(module)
 		if(1)
 			if(module_active == held_items[module])
-				inv1.icon_state = "inv1"
+				inv1?.icon_state = "inv1"
 		if(2)
 			if(module_active == held_items[module])
-				inv2.icon_state = "inv2"
+				inv2?.icon_state = "inv2"
 		if(3)
 			if(module_active == held_items[module])
-				inv3.icon_state = "inv3"
+				inv3?.icon_state = "inv3"
 	module_active = null
 
 //toggle_module(module) - Toggles the selection of the module slot specified by "module".

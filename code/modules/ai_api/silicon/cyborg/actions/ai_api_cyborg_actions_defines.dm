@@ -30,7 +30,7 @@
 /// Fastest the controller moves the cyborg, in deciseconds per step.
 #define AI_API_BORG_MIN_MOVE_DELAY 1
 /// Longest finished-task result kept and told to the model, in characters.
-#define AI_API_BORG_MAX_RESULT_LENGTH 200
+#define AI_API_BORG_MAX_RESULT_LENGTH 400
 
 // Tool input and output limits
 /// How far the cyborg can see things to name them, in tiles.
@@ -47,5 +47,9 @@
 #define AI_API_BORG_DEST_AI_EYE "ai_eye"
 /// How far from the AI's eye turf a free tile is looked for, in tiles.
 #define AI_API_BORG_EYE_SEARCH_RANGE 2
+/// Most names of nearby things listed when a name matches nothing.
+#define AI_API_BORG_MAX_SUGGESTIONS 6
+/// Why a cyborg with an empty battery cannot do anything, and what to do about it.
+#define AI_API_BORG_NO_CHARGE_TEXT "You are out of charge, so you cannot use any tool, not even cyborg_recharge. Someone else must recharge you or carry you to a recharging station, so wait for help and ask your AI on AI Private."
 /// Number of module slots a cyborg holds items in.
 #define AI_API_BORG_SLOT_COUNT 3

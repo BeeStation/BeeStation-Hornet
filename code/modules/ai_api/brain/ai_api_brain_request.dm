@@ -47,7 +47,12 @@
 		"tools" = tool_definitions,
 		"system" = get_system_prompt(),
 		"messages" = build_messages(message_count, breakpoint_counts),
+		"thinking" = get_thinking_config(),
 	)
+
+/// Returns the thinking setting of every request: adaptive thinking, with the reasoning summary returned so it can be logged.
+/datum/ai_api_brain/proc/get_thinking_config()
+	return list("type" = AI_API_THINKING_TYPE, "display" = AI_API_THINKING_DISPLAY)
 
 /// Returns the beta headers needed when a compaction block is, or may be, in the request.
 /datum/ai_api_brain/proc/get_beta_headers()

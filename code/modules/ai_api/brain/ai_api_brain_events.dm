@@ -37,6 +37,7 @@
 
 /// Takes up to SSai_api.max_batch events and returns them as one user message.
 /datum/ai_api_brain/proc/build_event_message()
+	queue_feedback_event()
 	var/list/blocks = list()
 	if(dropped_events)
 		blocks += list(make_text_block("[dropped_events] older events were dropped."))

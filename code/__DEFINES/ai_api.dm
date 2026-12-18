@@ -53,6 +53,11 @@
 #define AI_API_MAX_POLL_INTERVAL 600
 #define AI_API_MAX_BATCH_LIMIT 50
 #define AI_API_MAX_TOKENS_LIMIT 64000
+/// Default max_tokens. Thinking tokens count toward it, so it must leave room for reasoning and then the tool call.
+#define AI_API_DEFAULT_MAX_TOKENS 8000
+/// Thinking setting of every turn and compaction request: adaptive, with the reasoning summary returned.
+#define AI_API_THINKING_TYPE "adaptive"
+#define AI_API_THINKING_DISPLAY "summarized"
 #define AI_API_MAX_CONCURRENT_LIMIT 20
 #define AI_API_MAX_PRICE 1000
 #define AI_API_MAX_MODEL_LENGTH 80
@@ -108,6 +113,8 @@
 #define AI_API_ACTIVITY_SAY "say"
 /// Text the model wrote without calling a tool.
 #define AI_API_ACTIVITY_MODEL_TEXT "model text"
+/// A summary of the reasoning the model did before answering. Only ever shown in the activity log.
+#define AI_API_ACTIVITY_THINKING "thinking"
 /// Something the AI was told, such as a heard radio message.
 #define AI_API_ACTIVITY_EVENT "event"
 #define AI_API_ACTIVITY_LAW_CHANGE "law change"
@@ -116,6 +123,8 @@
 #define AI_API_ACTIVITY_ERROR "error"
 /// Enable, disable, kill, settings and test requests.
 #define AI_API_ACTIVITY_CONTROL "control"
+/// Token use and cost of a response, including prompt cache reads and writes.
+#define AI_API_ACTIVITY_USAGE "usage"
 
 // Brain events
 #define AI_API_EVENT_RADIO "radio"
@@ -130,6 +139,8 @@
 #define AI_API_EVENT_STAFF "staff"
 /// The brain's own body took damage.
 #define AI_API_EVENT_DAMAGE "damage"
+/// A crew member died (per suit sensors) or left the crew manifest. Reported once per person.
+#define AI_API_EVENT_CREW "crew"
 /// Most events a brain keeps waiting. When full the oldest is dropped.
 #define AI_API_MAX_EVENTS 50
 
@@ -144,6 +155,8 @@
 #define AI_API_MAX_TOOL_RESULT_LENGTH 8000
 /// Longest tool input recorded in the activity log, in characters.
 #define AI_API_MAX_LOGGED_INPUT 300
+/// Most characters of one thinking summary written to the activity log.
+#define AI_API_MAX_LOGGED_THINKING 1500
 
 // Stop reasons the brain reacts to
 #define AI_API_STOP_END_TURN "end_turn"
@@ -337,3 +350,13 @@
 // Compaction backoff
 /// Finished turns to wait after a failed compaction before trying again.
 #define AI_API_COMPACTION_RETRY_TURNS 3
+
+// Game chat given to the model (see ai_api_brain_feedback.dm)
+/// Chat the game sent to the mob outside a tool call, delivered with the next request.
+#define AI_API_EVENT_FEEDBACK "feedback"
+/// Most chat lines kept per buffer.
+#define AI_API_FEEDBACK_MAX_LINES 15
+/// Most characters kept per buffer.
+#define AI_API_FEEDBACK_MAX_CHARS 1500
+/// Longest single chat line kept, in characters.
+#define AI_API_FEEDBACK_MAX_LINE_LENGTH 400

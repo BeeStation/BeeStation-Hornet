@@ -219,6 +219,17 @@
 		return FALSE
 	return TRUE
 
+/**
+ * Returns the skin the cyborg picks from a radial menu of icons (name to image).
+ *
+ * A cyborg played by an AI API brain has no client to answer the menu, which would fail the transform,
+ * so it gets the first skin. A cyborg with a client, or nobody, still gets the radial.
+ */
+/obj/item/robot_model/proc/pick_skin(mob/living/silicon/robot/cyborg, list/icons, obj/item/robot_model/old_module)
+	if(!cyborg.client && cyborg.get_ai_api_brain())
+		return icons[1]
+	return show_radial_menu(cyborg, cyborg, icons, custom_check = CALLBACK(src, PROC_REF(check_menu), cyborg, old_module), radius = 42, require_near = TRUE)
+
 // ------------------------------------------ Setting base model modules
 // --------------------- Standard
 /obj/item/robot_model/standard
@@ -461,7 +472,7 @@
 		"Qualified Doctor" = image(icon = 'icons/mob/robots.dmi', icon_state = "qualified_doctor"),
 		"Machinified Doctor" = image(icon = 'icons/mob/robots.dmi', icon_state = "medical")
 	)
-	var/medical_robot_icon = show_radial_menu(cyborg, cyborg, medical_icons, custom_check = CALLBACK(src, PROC_REF(check_menu), cyborg, old_model), radius = 42, require_near = TRUE)
+	var/medical_robot_icon = pick_skin(cyborg, medical_icons, old_model)
 	switch(medical_robot_icon)
 		if("Machinified Doctor")
 			cyborg_base_icon = "medical"
@@ -512,7 +523,7 @@
 		"Asteroid Miner" = image(icon = 'icons/mob/robots.dmi', icon_state = "minerOLD"),
 		"Spider Miner" = image(icon = 'icons/mob/robots.dmi', icon_state = "spidermin")
 	)
-	var/miner_robot_icon = show_radial_menu(cyborg, cyborg, miner_icons, custom_check = CALLBACK(src, PROC_REF(check_menu), cyborg, old_module), radius = 42, require_near = TRUE)
+	var/miner_robot_icon = pick_skin(cyborg, miner_icons, old_module)
 	switch(miner_robot_icon)
 		if("Lavaland Miner")
 			cyborg_base_icon = "miner"
@@ -614,7 +625,7 @@
 		"Kent" = image(icon = 'icons/mob/robots.dmi', icon_state = "kent"),
 		"Tophat" = image(icon = 'icons/mob/robots.dmi', icon_state = "tophat")
 	)
-	var/service_robot_icon = show_radial_menu(cyborg, cyborg, service_icons, custom_check = CALLBACK(src, PROC_REF(check_menu), cyborg, old_module), radius = 42, require_near = TRUE)
+	var/service_robot_icon = pick_skin(cyborg, service_icons, old_module)
 	switch(service_robot_icon)
 		if("Waitress")
 			cyborg_base_icon = "service_f"
@@ -683,7 +694,7 @@
 		"Treaded" = image(icon = 'icons/mob/robots.dmi', icon_state = "guard_tread"),
 		"Borgi" = image(icon = 'icons/mob/robots.dmi', icon_state = "guard_alt")
 	)
-	var/service_robot_icon = show_radial_menu(cyborg, cyborg, guard_icons, custom_check = CALLBACK(src, PROC_REF(check_menu), cyborg, old_module), radius = 42, require_near = TRUE)
+	var/service_robot_icon = pick_skin(cyborg, guard_icons, old_module)
 	switch(service_robot_icon)
 		if("Traditional")
 			cyborg_base_icon = "guard"

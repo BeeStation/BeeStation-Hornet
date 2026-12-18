@@ -20,7 +20,7 @@
 		return list(null, null, problem)
 	var/query = get_text_arg(input, "target", AI_API_UI_MAX_TARGET_LENGTH)
 	if(!query)
-		return list(null, null, "Give the name of an interface as target. Use list_interfaces.")
+		return list(null, null, "No target was given. Set target to a name from list_interfaces.")
 	var/datum/ai_api_ui_targets/targets = new
 	var/list/found = targets.collect(viewer, need_eye = isnull(get_problem(viewer))).find(query, src)
 	var/datum/target = found[1]
@@ -110,7 +110,7 @@
 	session.open(target)
 	var/list/read = GLOB.ai_api_ui_bridge.read_data(viewer, target)
 	if(!read)
-		return error("You cannot read that interface right now.")
+		return error("You cannot read that interface right now. Check that it is still in view, powered and in reach, or call list_interfaces.")
 	var/datum/ai_api_ui_info/info = GLOB.ai_api_ui_registry.get_info(target)
 	var/list/lines = list("Interface [info.interface || "unknown"] of [target].")
 	lines += describe_data(brain, read, session, new /datum/ai_api_ui_pruner)
@@ -152,15 +152,17 @@
 	var/mob/living/silicon/viewer = resolved[1]
 	var/datum/target = resolved[2]
 	var/datum/ai_api_ui_info/info = GLOB.ai_api_ui_registry.get_info(target)
-	var/action = info.find_action(get_text_arg(input, "action", AI_API_UI_MAX_ACTION_LENGTH))
+	var/requested = get_text_arg(input, "action", AI_API_UI_MAX_ACTION_LENGTH)
+	var/action = info.find_action(requested)
 	if(!action)
-		return error("That is not an action of this interface. Use open_interface to see them.")
+		var/problem = requested ? "\"[requested]\" is not an action" : "No action was given"
+		return error("[problem] of this interface (names must match exactly). Actions: [describe_candidates(assoc_to_keys(info.actions))]. Call open_interface to see them with their params.")
 	var/datum/ai_api_ui_session/session = get_session(brain)
 	var/list/params = check_params(input, info, action, session, viewer, target)
 	if(!islist(params))
 		return error(params)
 	if(session.is_rate_limited())
-		return error("You are acting too fast. Wait a moment.")
+		return error("You are acting too fast: at most [AI_API_UI_MAX_ACTIONS_PER_WINDOW] interface actions per short window. Wait a few seconds, then retry.")
 	return perform_action(viewer, target, action, params, session)
 
 /// Prepares the session and checks the params. Returns the clean params as a list, or the reason as text.
@@ -194,7 +196,7 @@
 /datum/ai_api_tool/awareness/interface/interface_action/proc/describe_changes(mob/living/silicon/viewer, datum/target, datum/ai_api_ui_session/session)
 	var/list/read = GLOB.ai_api_ui_bridge.read_data(viewer, target)
 	if(!read)
-		return list("The interface is no longer reachable.")
+		return list("The interface is no longer reachable, so its changes cannot be shown. Call list_interfaces to check it is still in view.")
 	session.note_refs(read["data"])
 	var/datum/ai_api_ui_pruner/pruner = new
 	pruner.render(read["data"], AI_API_UI_MAX_DATA_CHARS)

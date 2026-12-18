@@ -5,13 +5,13 @@
 /datum/ai_api_tool/reference/proc/find_reference(datum/ai_api_brain/brain, list/input)
 	var/id = lowertext(get_text_arg(input, "ref", AI_API_REFERENCE_MAX_ID_LENGTH) || "")
 	if(!id)
-		return "Give the reference id, such as ref-1."
+		return "ref is missing or not text. Give a reference id such as ref-1, as shown in the tool result that mentioned it."
 	var/datum/ai_api_reference_store/store = brain.get_reference_store()
 	var/datum/ai_api_reference/reference = store.get(id)
 	if(reference)
 		return reference
 	var/list/ids = store.get_ids()
-	return "No reference [id]. References expire after [DisplayTimeText(AI_API_REFERENCE_LIFETIME)]. Live ones: [length(ids) ? ids.Join(", ") : "none"]. Fetch the data again if you need it."
+	return "No reference [echo_text(id)] exists: it never did or it expired (references last [DisplayTimeText(AI_API_REFERENCE_LIFETIME)]). Live ones: [length(ids) ? ids.Join(", ") : "none"]. To get the data again, call the tool that produced it again (for example open_interface)."
 
 /// Returns a numbered line, cut to the line length cap.
 /datum/ai_api_tool/reference/proc/format_line(datum/ai_api_reference/reference, line_number)
@@ -35,7 +35,7 @@
 		return error(reference)
 	var/query = get_text_arg(input, "query", AI_API_REFERENCE_MAX_QUERY_LENGTH)
 	if(!query)
-		return error("Give the text to look for.")
+		return error("[describe_text_arg_problem(input, "query", AI_API_REFERENCE_MAX_QUERY_LENGTH)] Give the text to look for.")
 	var/list/found = list()
 	var/match_count = 0
 	for(var/line_number in 1 to length(reference.lines))
@@ -67,10 +67,20 @@
 	if(istext(reference))
 		return error(reference)
 	var/total = length(reference.lines)
-	var/start_line = round(get_number_arg(input, "start_line", 1, AI_API_REFERENCE_MAX_LINES) || 1)
+	var/start_line = 1
+	if(!isnull(input?["start_line"]))
+		start_line = get_number_arg(input, "start_line", 1, AI_API_REFERENCE_MAX_LINES)
+		if(isnull(start_line))
+			return error(describe_number_arg_problem(input, "start_line", 1, AI_API_REFERENCE_MAX_LINES))
+		start_line = round(start_line)
 	if(start_line > total)
-		return error("[reference.id] has only [total] lines.")
-	var/line_count = round(get_number_arg(input, "line_count", 1, AI_API_REFERENCE_MAX_READ_LINES) || AI_API_REFERENCE_MAX_READ_LINES)
+		return error("start_line [start_line] is past the end: [reference.id] has [total] lines. [total ? "Use a start_line from 1 to [total]." : "It is empty."]")
+	var/line_count = AI_API_REFERENCE_MAX_READ_LINES
+	if(!isnull(input?["line_count"]))
+		line_count = get_number_arg(input, "line_count", 1, AI_API_REFERENCE_MAX_READ_LINES)
+		if(isnull(line_count))
+			return error(describe_number_arg_problem(input, "line_count", 1, AI_API_REFERENCE_MAX_READ_LINES))
+		line_count = round(line_count)
 	var/end_line = min(start_line + line_count - 1, total)
 	var/list/lines = list("[reference.id] ([reference.title]), lines [start_line]-[end_line] of [total]:")
 	for(var/line_number in start_line to end_line)

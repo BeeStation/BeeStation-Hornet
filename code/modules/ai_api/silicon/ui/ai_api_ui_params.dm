@@ -13,10 +13,10 @@
 	if(isnull(raw))
 		return null
 	if(!islist(raw))
-		return "params must be an object of names and values."
+		return "params must be an object of names and values, for example {\"amount\": 5}."
 	var/list/source = raw
 	if(length(source) > AI_API_UI_MAX_PARAMS)
-		return "Too many params: at most [AI_API_UI_MAX_PARAMS]."
+		return "Too many params: at most [AI_API_UI_MAX_PARAMS] are allowed. Send only the ones the action lists."
 	for(var/key in source)
 		var/problem = check_pair(key, source[key], allowed_keys, dynamic, session)
 		if(problem)
@@ -50,7 +50,7 @@
 		return check_number(key, value)
 	if(istext(value))
 		return check_text(key, value, session)
-	return "Param \"[key]\" must be a text or a number."
+	return "Param \"[key]\" must be a text or a number, not a list, object or boolean. Send 1 or 0 for a toggle."
 
 /// Numbers must be finite, not negative and not huge.
 /datum/ai_api_ui_params/proc/check_number(key, value)
@@ -62,9 +62,9 @@
 /datum/ai_api_ui_params/proc/check_text(key, value, datum/ai_api_ui_session/session)
 	var/static/regex/bad_text_regex = regex("\[<>\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]")
 	if(length(value) > AI_API_UI_MAX_VALUE_LENGTH)
-		return "Param \"[key]\" is longer than [AI_API_UI_MAX_VALUE_LENGTH] characters."
+		return "Param \"[key]\" is longer than [AI_API_UI_MAX_VALUE_LENGTH] characters. Shorten it."
 	if(bad_text_regex.Find(value))
 		return "Param \"[key]\" may not contain < or > or control characters."
 	if(session.has_unknown_ref(value))
-		return "Param \"[key]\" holds a ref that the open interface never showed. Only use refs from its data."
+		return "Param \"[key]\" holds a ref that the open interface never showed. Call open_interface and copy a ref exactly as it appears in the data."
 	return null

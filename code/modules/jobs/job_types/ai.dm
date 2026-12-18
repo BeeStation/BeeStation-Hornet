@@ -73,6 +73,8 @@
 	return ..()
 
 /datum/job/ai/special_check_latejoin(client/C)
+	if(ai_api_blocks_ai_latejoin(SSai_api.is_active())) // Claude plays the AI while the AI API is active
+		return FALSE
 	if(!do_special_check)
 		return TRUE
 	for(var/i in GLOB.latejoin_ai_cores)
