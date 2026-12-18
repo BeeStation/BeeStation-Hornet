@@ -33,7 +33,7 @@ const ParticleIntegerEntry = (props) => {
     <Tooltip position="bottom" content={tooltip}>
       <Box inline>
         <NumberInput
-          value={value}
+          value={value ?? 0}
           minValue={-Infinity}
           maxValue={Infinity}
           stepPixelSize={5}
@@ -66,7 +66,7 @@ const ParticleMatrixEntry = (props) => {
       <Flex.Item>
         {value.map((val, i) => (
           <NumberInput
-            value={val}
+            value={val ?? 0}
             minValue={-Infinity}
             maxValue={Infinity}
             key={i}
@@ -136,7 +136,7 @@ const ParticleFloatNonGenEntry = (props) => {
     <Tooltip position="bottom" content={tooltip}>
       <Box inline>
         <NumberInput
-          value={value}
+          value={value ?? 0}
           minValue={-Infinity}
           maxValue={Infinity}
           stepPixelSize={4}
@@ -213,7 +213,7 @@ const ParticleVectorNonGenEntryVarLen = (len) => {
         <Flex.Item>
           {value.map((val, i) => (
             <NumberInput
-              value={val}
+              value={val ?? 0}
               minValue={-Infinity}
               maxValue={Infinity}
               key={i}
