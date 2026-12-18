@@ -15,18 +15,18 @@
 	/// The turf the eye is on.
 	var/turf/center
 
-/// Scans around the AI's eye. Returns the scan.
-/datum/ai_api_scan/proc/scan(mob/living/silicon/ai/ai)
-	center = get_turf(ai.eyeobj)
+/// Scans around the viewer's eye (an AI) or body (a cyborg). Returns the scan.
+/datum/ai_api_scan/proc/scan(mob/living/silicon/viewer)
+	center = get_turf(viewer.ai_api_view_origin())
 	if(!center)
 		return src
 	var/list/mobs_by_distance = new /list(AI_API_AWARE_LOOK_MAX_RANGE + 1)
 	var/list/objects_by_distance = new /list(AI_API_AWARE_LOOK_MAX_RANGE + 1)
 	for(var/turf/seen as anything in RANGE_TURFS(AI_API_AWARE_LOOK_MAX_RANGE, center))
-		if(!GLOB.cameranet.checkTurfVis(seen))
+		if(!can_see_turf(viewer, seen))
 			continue
 		var/ring = min(get_dist(center, seen), AI_API_AWARE_LOOK_MAX_RANGE) + 1
-		scan_turf(ai, seen, ring, mobs_by_distance, objects_by_distance)
+		scan_turf(viewer, seen, ring, mobs_by_distance, objects_by_distance)
 	for(var/list/ring_mobs in mobs_by_distance) // Not as anything: empty rings are null, and list += null adds a null.
 		mobs += ring_mobs
 	for(var/list/ring_objects in objects_by_distance)
@@ -34,7 +34,7 @@
 	return src
 
 /// Sorts what is on one visible turf into the distance rings and counts hazards.
-/datum/ai_api_scan/proc/scan_turf(mob/living/silicon/ai/ai, turf/seen, ring, list/mobs_by_distance, list/objects_by_distance)
+/datum/ai_api_scan/proc/scan_turf(mob/living/silicon/viewer, turf/seen, ring, list/mobs_by_distance, list/objects_by_distance)
 	if(isopenturf(seen))
 		var/turf/open/open_turf = seen
 		if(open_turf.active_hotspot)
@@ -43,12 +43,16 @@
 	if(air && air.moles[/datum/gas/plasma] >= MOLES_GAS_VISIBLE)
 		plasma_tiles++
 	for(var/atom/movable/thing as anything in seen)
-		if(thing == ai || thing.invisibility > ai.see_invisible)
+		if(thing == viewer || thing.invisibility > viewer.see_invisible)
 			continue
 		if(isliving(thing))
 			LAZYADD(mobs_by_distance[ring], thing)
 		else if(is_notable_object(thing))
 			LAZYADD(objects_by_distance[ring], thing)
+
+/// Returns TRUE if the viewer can see the turf: the camera net shows it to the AI. A cyborg's scan overrides this.
+/datum/ai_api_scan/proc/can_see_turf(mob/living/silicon/viewer, turf/seen)
+	return GLOB.cameranet.checkTurfVis(seen)
 
 /// Returns TRUE for objects worth telling the AI about: machines, and doors that are open.
 /datum/ai_api_scan/proc/is_notable_object(atom/movable/thing)

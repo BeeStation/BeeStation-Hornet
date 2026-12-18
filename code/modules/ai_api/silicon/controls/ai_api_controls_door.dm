@@ -15,55 +15,55 @@
 	), list("door", "action"))
 
 /datum/ai_api_tool/awareness/control/door_control/execute(datum/ai_api_brain/brain, list/input)
-	var/mob/living/silicon/ai/ai = get_ai(brain)
-	if(!ai)
-		return error("You have no AI body.")
+	var/mob/living/silicon/viewer = get_viewer(brain)
+	if(!viewer)
+		return error(missing_body_text)
 	var/action = get_choice_arg(input, "action", actions)
 	if(!action)
 		return error("Action must be one of: [english_list(actions)].")
 	var/query = get_text_arg(input, "door", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!query)
 		return error("Give the name of an airlock in view.")
-	var/problem = get_control_problem(ai)
+	var/problem = get_control_problem(viewer)
 	if(problem)
 		return error(problem)
-	var/obj/machinery/door/airlock/door = find_visible(ai, /obj/machinery/door/airlock, query, "airlock")
+	var/obj/machinery/door/airlock/door = find_visible(viewer, /obj/machinery/door/airlock, query, "airlock")
 	if(istext(door))
 		return error(door)
-	problem = get_door_problem(ai, door)
+	problem = get_door_problem(viewer, door)
 	if(problem)
 		return error(problem)
-	usr = ai
-	return apply_action(ai, door, action)
+	usr = viewer
+	return apply_action(viewer, door, action)
 
 /// Returns why the AI's clicks do nothing to the door, or null.
-/datum/ai_api_tool/awareness/control/door_control/proc/get_door_problem(mob/living/silicon/ai/ai, obj/machinery/door/airlock/door)
+/datum/ai_api_tool/awareness/control/door_control/proc/get_door_problem(mob/living/silicon/user, obj/machinery/door/airlock/door)
 	if(door.obj_flags & EMAGGED)
 		return "The [door.name] does not answer your commands."
-	if(!door.canAIControl(ai))
+	if(!door.canAIControl(user))
 		return "AI control is disabled on the [door.name]: its wires, power or an interference field cut you off.[door.aiControlDisabled == 1 ? " It would have to be hacked back." : ""]"
-	if(!door.allowed(ai))
+	if(!door.allowed(user))
 		return "You do not have access to the [door.name]."
 	return null
 
 /// Does the action as the matching click and returns the tool result. Checks the door really changed.
-/datum/ai_api_tool/awareness/control/door_control/proc/apply_action(mob/living/silicon/ai/ai, obj/machinery/door/airlock/door, action)
+/datum/ai_api_tool/awareness/control/door_control/proc/apply_action(mob/living/silicon/user, obj/machinery/door/airlock/door, action)
 	switch(action)
 		if(AI_API_DOOR_OPEN, AI_API_DOOR_CLOSE)
-			return open_or_close(ai, door, action == AI_API_DOOR_OPEN)
+			return open_or_close(user, door, action == AI_API_DOOR_OPEN)
 		if(AI_API_DOOR_BOLT, AI_API_DOOR_UNBOLT)
-			return bolt_or_unbolt(ai, door, action == AI_API_DOOR_BOLT)
+			return bolt_or_unbolt(user, door, action == AI_API_DOOR_BOLT)
 		if(AI_API_DOOR_ELECTRIFY, AI_API_DOOR_UNELECTRIFY)
-			return set_electrified(ai, door, action == AI_API_DOOR_ELECTRIFY)
+			return set_electrified(user, door, action == AI_API_DOOR_ELECTRIFY)
 		if(AI_API_DOOR_EMERGENCY)
-			door.AICtrlShiftClick(ai)
+			press_ctrl_shift(user, door)
 			return success("Emergency access on the [door.name] is now [door.emergency ? "on: anyone can pass" : "off"].")
 		if(AI_API_DOOR_LIGHTS)
-			return toggle_lights(door)
+			return toggle_lights(user, door)
 	return error("Unknown action.")
 
 /// Toggles the bolt lights as the airlock's light-toggle interface action does, and checks they changed.
-/datum/ai_api_tool/awareness/control/door_control/proc/toggle_lights(obj/machinery/door/airlock/door)
+/datum/ai_api_tool/awareness/control/door_control/proc/toggle_lights(mob/living/silicon/user, obj/machinery/door/airlock/door)
 	var/was_on = door.lights
 	door.lights = !door.lights
 	door.update_appearance()
@@ -72,38 +72,54 @@
 	return success("Bolt lights on the [door.name] are now [door.lights ? "on" : "off"].")
 
 /// Shift-clicks the door to open or close it.
-/datum/ai_api_tool/awareness/control/door_control/proc/open_or_close(mob/living/silicon/ai/ai, obj/machinery/door/airlock/door, open)
+/datum/ai_api_tool/awareness/control/door_control/proc/open_or_close(mob/living/silicon/user, obj/machinery/door/airlock/door, open)
 	if(open != door.density)
 		return success("The [door.name] is already [open ? "open" : "closed"].")
 	if(door.welded)
 		return error("The [door.name] is welded shut.")
 	if(door.locked)
 		return error("The [door.name]'s bolts are down.")
-	door.AIShiftClick(ai)
+	press_shift(user, door)
 	if(open == door.density)
 		return error("The [door.name] did not [open ? "open" : "close"].")
 	return success("The [door.name] is now [open ? "open" : "closed"].")
 
 /// Control-clicks the door to toggle its bolts.
-/datum/ai_api_tool/awareness/control/door_control/proc/bolt_or_unbolt(mob/living/silicon/ai/ai, obj/machinery/door/airlock/door, bolt)
+/datum/ai_api_tool/awareness/control/door_control/proc/bolt_or_unbolt(mob/living/silicon/user, obj/machinery/door/airlock/door, bolt)
 	if(bolt == door.locked)
 		return success("The [door.name] is already [bolt ? "bolted" : "unbolted"].")
 	if(door.wires.is_cut(WIRE_BOLTS))
 		return error("The [door.name]'s bolt wire is cut, so its bolts cannot be toggled.")
 	if(!bolt && !door.hasPower())
 		return error("The [door.name] has no power, so its bolts cannot be raised.")
-	door.AICtrlClick(ai)
+	press_ctrl(user, door)
 	if(bolt != door.locked)
 		return error("The [door.name]'s bolts did not change.")
 	return success("The [door.name] is now [bolt ? "bolted" : "unbolted"].")
 
 /// Alt-clicks the door to toggle its electrification.
-/datum/ai_api_tool/awareness/control/door_control/proc/set_electrified(mob/living/silicon/ai/ai, obj/machinery/door/airlock/door, electrify)
+/datum/ai_api_tool/awareness/control/door_control/proc/set_electrified(mob/living/silicon/user, obj/machinery/door/airlock/door, electrify)
 	if(electrify == door.isElectrified())
 		return success("The [door.name] is already [electrify ? "electrified" : "not electrified"].")
 	if(door.wires.is_cut(WIRE_SHOCK))
 		return error("The [door.name]'s electrification wire is cut.")
-	door.ai_click_alt(ai)
+	press_alt(user, door)
 	if(electrify != door.isElectrified())
 		return error("The [door.name]'s electrification did not change.")
 	return success("The [door.name] is now [electrify ? "electrified" : "not electrified"].")
+
+/// Shift-clicks the door as the user's own click handler would. A cyborg's tool overrides these four with the cyborg's click procs.
+/datum/ai_api_tool/awareness/control/door_control/proc/press_shift(mob/living/silicon/user, obj/machinery/door/airlock/door)
+	door.AIShiftClick(user)
+
+/// Control-clicks the door.
+/datum/ai_api_tool/awareness/control/door_control/proc/press_ctrl(mob/living/silicon/user, obj/machinery/door/airlock/door)
+	door.AICtrlClick(user)
+
+/// Alt-clicks the door.
+/datum/ai_api_tool/awareness/control/door_control/proc/press_alt(mob/living/silicon/user, obj/machinery/door/airlock/door)
+	door.ai_click_alt(user)
+
+/// Control-shift-clicks the door.
+/datum/ai_api_tool/awareness/control/door_control/proc/press_ctrl_shift(mob/living/silicon/user, obj/machinery/door/airlock/door)
+	door.AICtrlShiftClick(user)

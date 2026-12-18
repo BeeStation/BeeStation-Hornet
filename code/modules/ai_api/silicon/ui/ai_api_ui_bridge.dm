@@ -28,25 +28,24 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 	))
 	return blocked_states
 
-/// Lets the clientless AI be judged by tgui states as if it had a client. Only tgui's own checks look at the trait.
-/datum/ai_api_ui_bridge/proc/prepare_user(mob/living/silicon/ai/ai)
-	ADD_TRAIT(ai, TRAIT_PRESERVE_UI_WITHOUT_CLIENT, AI_API_UI_TRAIT_SOURCE)
+/**
+ * Lets the clientless silicon be judged by tgui states as if it had a client. Only tgui's own checks look at the trait.
+ * The trait stays until release_user() removes it: a brain that lets go of its pawn (a detach) must call that.
+ */
+/datum/ai_api_ui_bridge/proc/prepare_user(mob/living/silicon/user)
+	ADD_TRAIT(user, TRAIT_PRESERVE_UI_WITHOUT_CLIENT, AI_API_UI_TRAIT_SOURCE)
 
-/// Returns why the AI cannot be a tgui user at all right now, or null.
-/datum/ai_api_ui_bridge/proc/get_user_problem(mob/living/silicon/ai/ai)
-	if(!istype(ai) || QDELETED(ai))
-		return "You have no AI body."
-	if(ai.client)
-		return "A player controls this AI."
-	if(ai.stat == DEAD)
-		return "You are dead."
-	if(ai.incapacitated)
-		return "You are incapacitated."
-	if(ai.control_disabled)
-		return "Your wireless control is disabled, so you cannot use remote interfaces."
-	if(ai.lacks_power())
-		return "Your core has no power."
-	return null
+/// Removes what prepare_user() gave the silicon, so a player who takes the body over is judged by their own client.
+/datum/ai_api_ui_bridge/proc/release_user(mob/living/silicon/user)
+	REMOVE_TRAIT(user, TRAIT_PRESERVE_UI_WITHOUT_CLIENT, AI_API_UI_TRAIT_SOURCE)
+
+/// Returns why the silicon cannot be a tgui user at all right now, or null.
+/datum/ai_api_ui_bridge/proc/get_user_problem(mob/living/silicon/user)
+	if(!istype(user) || QDELETED(user))
+		return "You have no body."
+	if(user.client)
+		return "A player controls this body."
+	return user.ai_api_ui_problem()
 
 /// Returns why the interface cannot be open, for objects whose ui_interact refuses to open it. Null if nothing is known to stop it.
 /datum/ai_api_ui_bridge/proc/get_precondition_problem(datum/target)
@@ -58,11 +57,11 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 	return null
 
 /// Returns why a machine refuses the AI by the rules a player AI's click goes through (power, panel, silicon access, vetoes), or null.
-/datum/ai_api_ui_bridge/proc/get_machine_problem(mob/living/silicon/ai/ai, datum/target)
+/datum/ai_api_ui_bridge/proc/get_machine_problem(mob/living/silicon/user, datum/target)
 	if(!istype(target, /obj/machinery))
 		return null
 	var/obj/machinery/machine = target
-	if(!machine.can_interact(ai))
+	if(!machine.can_interact(user))
 		return "The [machine.name] will not let you use it: it is unpowered, broken, has its panel open or does not accept silicon control."
 	return null
 
@@ -72,7 +71,7 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
  * Checks in order: the registry knows the object and it is not admin-only, its own ui_state is not a blocked state,
  * the AI can be a tgui user, a machine's own can_interact allows the AI, and the object's own ui_status for that state is UI_INTERACTIVE.
  */
-/datum/ai_api_ui_bridge/proc/get_refusal(mob/living/silicon/ai/ai, datum/target)
+/datum/ai_api_ui_bridge/proc/get_refusal(mob/living/silicon/user, datum/target)
 	if(QDELETED(target))
 		return "That no longer exists."
 	var/datum/ai_api_ui_info/info = GLOB.ai_api_ui_registry.get_info(target)
@@ -80,40 +79,40 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 		return "That interface belongs to the administration and is not available to you."
 	if(!info.has_actions())
 		return "No usable interface is known for that."
-	var/user_problem = get_user_problem(ai)
+	var/user_problem = get_user_problem(user)
 	if(user_problem)
 		return user_problem
 	var/precondition_problem = get_precondition_problem(target)
 	if(precondition_problem)
 		return precondition_problem
-	var/datum/ui_state/state = target.ui_state(ai)
+	var/datum/ui_state/state = target.ui_state(user)
 	if(!state || is_type_in_typecache(state, get_blocked_states()))
 		return "That interface is restricted and is not available to you."
-	var/machine_problem = get_machine_problem(ai, target)
+	var/machine_problem = get_machine_problem(user, target)
 	if(machine_problem)
 		return machine_problem
-	prepare_user(ai)
-	if(target.ui_status(ai, state) != UI_INTERACTIVE)
+	prepare_user(user)
+	if(target.ui_status(user, state) != UI_INTERACTIVE)
 		return "You cannot reach that right now: it is out of your reach or switched off."
 	return null
 
 /// Returns a tgui datum for the AI and target that was never opened, with its status processed, or null if the target is refused.
-/datum/ai_api_ui_bridge/proc/create_ui(mob/living/silicon/ai/ai, datum/target)
-	if(get_refusal(ai, target))
+/datum/ai_api_ui_bridge/proc/create_ui(mob/living/silicon/user, datum/target)
+	if(get_refusal(user, target))
 		return null
 	var/datum/ai_api_ui_info/info = GLOB.ai_api_ui_registry.get_info(target)
-	var/datum/tgui/ui = new(ai, target, info.interface || "unknown")
+	var/datum/tgui/ui = new(user, target, info.interface || "unknown")
 	ui.process_status()
 	return ui
 
 /// Returns list("data", "static_data") as the interface would send them to the AI, or null if the AI may not read them.
-/datum/ai_api_ui_bridge/proc/read_data(mob/living/silicon/ai/ai, datum/target)
-	if(get_refusal(ai, target))
+/datum/ai_api_ui_bridge/proc/read_data(mob/living/silicon/user, datum/target)
+	if(get_refusal(user, target))
 		return null
 	var/list/result = list("data" = null, "static_data" = null)
 	try
-		result["data"] = target.ui_data(ai)
-		result["static_data"] = target.ui_static_data(ai)
+		result["data"] = target.ui_data(user)
+		result["static_data"] = target.ui_static_data(user)
 	catch(var/exception/failure)
 		stack_trace("AI API ui read failed for [target.type]: [failure]")
 	return result
@@ -122,15 +121,15 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
  * Runs ui_act of target as the AI, the way tgui's on_message does. Returns list("refused" = reason) if it was not
  * run, else list("result" = what ui_act returned, "ran" = TRUE). The action must already be in the registry.
  */
-/datum/ai_api_ui_bridge/proc/run_action(mob/living/silicon/ai/ai, datum/target, action, list/params)
-	var/datum/tgui/ui = create_ui(ai, target)
+/datum/ai_api_ui_bridge/proc/run_action(mob/living/silicon/user, datum/target, action, list/params)
+	var/datum/tgui/ui = create_ui(user, target)
 	if(!ui)
-		return list("refused" = get_refusal(ai, target) || "That interface cannot be opened.")
+		return list("refused" = get_refusal(user, target) || "That interface cannot be opened.")
 	if(ui.status != UI_INTERACTIVE)
 		qdel(ui)
 		return list("refused" = "You cannot reach that right now.")
 	var/mob/previous_usr = usr
-	usr = ai
+	usr = user
 	var/result = FALSE
 	try
 		result = target.ui_act(action, params, ui, ui.state)

@@ -10,29 +10,23 @@
 	/// Interfaces in view by unique label, nearest first. Assoc list of label to object.
 	var/list/seen = list()
 	/// The scan the seen list came from.
-	var/datum/ai_api_scan/interactable/scan
+	var/datum/ai_api_scan/scan
 
 /// Collects the AI's own interfaces and what its eye sees. Returns the datum.
-/datum/ai_api_ui_targets/proc/collect(mob/living/silicon/ai/ai, need_eye = TRUE)
-	collect_own(ai)
+/datum/ai_api_ui_targets/proc/collect(mob/living/silicon/viewer, need_eye = TRUE)
+	collect_own(viewer)
 	if(need_eye)
-		collect_seen(ai)
+		collect_seen(viewer)
 	return src
 
-/// Collects the interfaces every AI has: bot control, the modular tablet and the crew monitor.
-/datum/ai_api_ui_targets/proc/collect_own(mob/living/silicon/ai/ai)
-	if(!ai.robot_control)
-		ai.robot_control = new /datum/robot_control(ai)
-	own[AI_API_UI_OWN_BOTS] = ai.robot_control
-	if(ai.modularInterface)
-		own[AI_API_UI_OWN_TABLET] = ai.modularInterface
-	if(GLOB.crewmonitor)
-		own[AI_API_UI_OWN_CREW] = GLOB.crewmonitor
+/// Collects the interfaces the viewer has of its own: an AI's bot control, tablet and crew monitor, a cyborg's tablet.
+/datum/ai_api_ui_targets/proc/collect_own(mob/living/silicon/viewer)
+	own = viewer.ai_api_own_interfaces()
 
 /// Collects the machines and creatures in view that have an interface.
-/datum/ai_api_ui_targets/proc/collect_seen(mob/living/silicon/ai/ai)
-	scan = new
-	scan.scan(ai)
+/datum/ai_api_ui_targets/proc/collect_seen(mob/living/silicon/viewer)
+	scan = viewer.ai_api_new_scan(interactable = TRUE)
+	scan.scan(viewer)
 	var/list/usable = list()
 	for(var/atom/thing as anything in scan.mobs + scan.objects)
 		var/datum/ai_api_ui_info/info = GLOB.ai_api_ui_registry.get_info(thing)

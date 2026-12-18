@@ -17,10 +17,10 @@
 	return make_schema(properties)
 
 /datum/ai_api_tool/awareness/sight/search_view/execute(datum/ai_api_brain/brain, list/input)
-	var/mob/living/silicon/ai/ai = get_ai(brain)
-	if(!ai)
-		return error("You have no AI body.")
-	var/problem = get_problem(ai)
+	var/mob/living/silicon/viewer = get_viewer(brain)
+	if(!viewer)
+		return error(missing_body_text)
+	var/problem = get_problem(viewer)
 	if(problem)
 		return error(problem)
 	var/query = lowertext(get_text_arg(input, "query", AI_API_AWARE_MAX_QUERY_LENGTH) || "")
@@ -28,8 +28,8 @@
 	if(!query && kind == AI_API_AWARE_SEARCH_KIND_ANY)
 		return error("Give a query, a kind, or both. Use look for a general overview.")
 	var/range = round(get_number_arg(input, "range", 1, AI_API_AWARE_SEARCH_MAX_RANGE) || AI_API_AWARE_SEARCH_DEFAULT_RANGE)
-	var/datum/ai_api_scan/scan = new
-	var/list/labelled = scan.label(scan.collect_all(ai, range))
+	var/datum/ai_api_scan/scan = viewer.ai_api_new_scan()
+	var/list/labelled = scan.label(scan.collect_all(viewer, range))
 	var/list/lines = list()
 	var/found = 0
 	for(var/label in labelled)
@@ -42,7 +42,7 @@
 		return success("Nothing visible within [range] tiles matches.")
 	if(found > AI_API_AWARE_SEARCH_MAX_RESULTS)
 		lines += "...and [found - AI_API_AWARE_SEARCH_MAX_RESULTS] more. Narrow the query or range."
-	return success("Eye in [get_eye_area_name(ai)]. [found] match[found == 1 ? "" : "es"]:\n[lines.Join("\n")]")
+	return success("[location_prefix] [get_eye_area_name(viewer)]. [found] match[found == 1 ? "" : "es"]:\n[lines.Join("\n")]")
 
 /// Returns TRUE if the thing's name or type path contains the query. An empty query matches everything.
 /datum/ai_api_tool/awareness/sight/search_view/proc/matches_query(atom/movable/thing, query)
@@ -72,18 +72,18 @@
 		return "at the eye"
 	return "[distance] tile[distance == 1 ? "" : "s"] [dir2text(get_dir(center, thing))]"
 
-/// Returns every visible, named thing on the turfs the cameras show within range of the eye, nearest first.
-/datum/ai_api_scan/proc/collect_all(mob/living/silicon/ai/ai, range)
-	center = get_turf(ai.eyeobj)
+/// Returns every visible, named thing on the turfs the viewer sees within range of its eye or body, nearest first.
+/datum/ai_api_scan/proc/collect_all(mob/living/silicon/viewer, range)
+	center = get_turf(viewer.ai_api_view_origin())
 	if(!center)
 		return list()
 	var/list/things_by_distance = new /list(range + 1)
 	for(var/turf/seen as anything in RANGE_TURFS(range, center))
-		if(!GLOB.cameranet.checkTurfVis(seen))
+		if(!can_see_turf(viewer, seen))
 			continue
 		var/ring = min(get_dist(center, seen), range) + 1
 		for(var/atom/movable/thing as anything in seen)
-			if(is_searchable(ai, thing))
+			if(is_searchable(viewer, thing))
 				LAZYADD(things_by_distance[ring], thing)
 	var/list/things = list()
 	for(var/list/ring_things in things_by_distance) // Not as anything: empty rings are null.
@@ -91,9 +91,9 @@
 	return things
 
 /// Returns TRUE for things a player AI could see and click: not hidden, not abstract effects, and named.
-/datum/ai_api_scan/proc/is_searchable(mob/living/silicon/ai/ai, atom/movable/thing)
-	if(thing == ai || thing == ai.eyeobj || !thing.name)
+/datum/ai_api_scan/proc/is_searchable(mob/living/silicon/viewer, atom/movable/thing)
+	if(thing == viewer || thing == viewer.ai_api_view_origin() || !thing.name)
 		return FALSE
-	if(thing.invisibility > ai.see_invisible || thing.mouse_opacity == MOUSE_OPACITY_TRANSPARENT)
+	if(thing.invisibility > viewer.see_invisible || thing.mouse_opacity == MOUSE_OPACITY_TRANSPARENT)
 		return FALSE
 	return !iseffect(thing)

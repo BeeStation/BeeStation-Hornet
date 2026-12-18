@@ -47,4 +47,5 @@
 
 /// Returns a text content block.
 /datum/ai_api_brain/proc/make_text_block(text)
-	return list("type" = "text", "text" = text)
+	// The API rejects a request with an empty text block.
+	return list("type" = "text", "text" = length(text) ? text : AI_API_EMPTY_TEXT)

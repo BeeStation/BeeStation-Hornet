@@ -18,7 +18,7 @@
 /datum/ai_api_control_menu/proc/attach_brain(client/user)
 	var/list/choices = list_ais(FALSE)
 	if(!length(choices))
-		to_chat(user, span_warning("There is no unplayed AI without a Claude brain."), confidential = TRUE)
+		to_chat(user, span_warning("There is no unplayed AI without a Claude brain."))
 		return
 	var/choice = tgui_input_list(user, "Which AI should Claude play?", AI_API_CONTROL_TITLE, assoc_to_keys(choices))
 	user = get_controller()
@@ -26,18 +26,18 @@
 		return
 	var/mob/living/silicon/ai/ai = choices[choice]
 	if(QDELETED(ai) || ai.client || ai.ai_api_brain)
-		to_chat(user, span_warning("That AI is no longer available."), confidential = TRUE)
+		to_chat(user, span_warning("That AI is no longer available."))
 		return
 	var/datum/ai_api_brain/ai/brain = new
 	brain.attach(ai)
 	SSai_api.log_activity(AI_API_ACTIVITY_SOURCE_SYSTEM, AI_API_ACTIVITY_CONTROL, "[user.ckey] attached Claude to [ai.real_name].")
-	to_chat(user, span_notice("Claude now controls [ai.real_name].[SSai_api.is_active() ? "" : " The AI API is not active yet, so it will not act until it is enabled."]"), confidential = TRUE)
+	to_chat(user, span_notice("Claude now controls [ai.real_name].[SSai_api.is_active() ? "" : " The AI API is not active yet, so it will not act until it is enabled."]"))
 
 /// Asks which Claude-controlled AI to release, then detaches its brain.
 /datum/ai_api_control_menu/proc/detach_brain(client/user)
 	var/list/choices = list_ais(TRUE)
 	if(!length(choices))
-		to_chat(user, span_warning("Claude does not control any AI."), confidential = TRUE)
+		to_chat(user, span_warning("Claude does not control any AI."))
 		return
 	var/choice = tgui_input_list(user, "Which AI should Claude stop playing?", AI_API_CONTROL_TITLE, assoc_to_keys(choices))
 	user = get_controller()
@@ -45,10 +45,10 @@
 		return
 	var/mob/living/silicon/ai/ai = choices[choice]
 	if(QDELETED(ai) || !ai.ai_api_brain)
-		to_chat(user, span_warning("Claude no longer controls that AI."), confidential = TRUE)
+		to_chat(user, span_warning("Claude no longer controls that AI."))
 		return
 	var/datum/ai_api_brain/ai/brain = ai.ai_api_brain
 	brain.detach("detached by [user.ckey]")
 	qdel(brain)
 	SSai_api.log_activity(AI_API_ACTIVITY_SOURCE_SYSTEM, AI_API_ACTIVITY_CONTROL, "[user.ckey] detached Claude from [ai.real_name].")
-	to_chat(user, span_notice("Claude no longer controls [ai.real_name]."), confidential = TRUE)
+	to_chat(user, span_notice("Claude no longer controls [ai.real_name]."))

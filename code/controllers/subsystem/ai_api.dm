@@ -20,6 +20,8 @@ SUBSYSTEM_DEF(ai_api)
 	var/killed = FALSE
 	/// Model id used when a request does not name one.
 	var/model = AI_API_DEFAULT_MODEL
+	/// Model id used by cyborg brains.
+	var/cyborg_model = AI_API_MODEL_HAIKU
 	/// Messages API URL.
 	var/endpoint = AI_API_DEFAULT_ENDPOINT
 	/// Minimum deciseconds between request starts.
@@ -141,6 +143,7 @@ SUBSYSTEM_DEF(ai_api)
 	enabled = CONFIG_GET(flag/ai_api_enabled)
 	owner_ckey = ckey(CONFIG_GET(string/ai_api_owner))
 	model = CONFIG_GET(string/ai_api_model) || AI_API_DEFAULT_MODEL
+	load_cyborg_model(CONFIG_GET(string/ai_api_cyborg_model))
 	endpoint = CONFIG_GET(string/ai_api_endpoint) || AI_API_DEFAULT_ENDPOINT
 	poll_interval = CONFIG_GET(number/ai_api_poll_interval)
 	wait = poll_interval
@@ -252,6 +255,7 @@ SUBSYSTEM_DEF(ai_api)
 		NAMEOF_STATIC(src, enabled),
 		NAMEOF_STATIC(src, killed),
 		NAMEOF_STATIC(src, model),
+		NAMEOF_STATIC(src, cyborg_model),
 		NAMEOF_STATIC(src, poll_interval),
 		NAMEOF_STATIC(src, max_batch),
 		NAMEOF_STATIC(src, max_tokens),

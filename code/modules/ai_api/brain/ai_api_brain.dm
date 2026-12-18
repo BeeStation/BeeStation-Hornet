@@ -108,6 +108,10 @@
 /datum/ai_api_brain/proc/can_act()
 	return pawn && !pawn.client
 
+/// Returns the model id this brain's requests use. Subtypes override it to use a different model.
+/datum/ai_api_brain/proc/get_model()
+	return SSai_api.model
+
 /// Returns the static system prompt. Subtypes append to the base text.
 /datum/ai_api_brain/proc/get_system_prompt()
 	return get_base_system_prompt()

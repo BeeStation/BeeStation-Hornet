@@ -88,5 +88,5 @@
 	action_times += world.time
 	return FALSE
 
-/// Absolute var path so the brain files do not need editing. What this brain has open in the interface tools.
-/datum/ai_api_brain/ai/var/datum/ai_api_ui_session/ui_session
+/// Absolute var path so the brain files do not need editing, on the base brain so a cyborg brain has it too. What this brain has open in the interface tools.
+/datum/ai_api_brain/var/datum/ai_api_ui_session/ui_session

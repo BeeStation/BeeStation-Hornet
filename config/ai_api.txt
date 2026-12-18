@@ -19,6 +19,9 @@
 ## Model id. The AI is named after the model.
 #AI_API_MODEL claude-sonnet-5-5
 
+## Model id used by Claude-controlled cyborgs. Defaults to Haiku, which is much cheaper than the AI's model.
+#AI_API_CYBORG_MODEL claude-haiku-5-5
+
 ## Minimum time between request starts, in deciseconds (10 = once per second). Minimum 5.
 #AI_API_POLL_INTERVAL 10
 

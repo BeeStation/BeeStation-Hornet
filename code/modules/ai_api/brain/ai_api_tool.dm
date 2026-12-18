@@ -39,7 +39,10 @@
 
 /// Returns an object schema. properties is an assoc list of name to property schema, required a list of names.
 /datum/ai_api_tool/proc/make_schema(list/properties, list/required)
-	var/list/schema = list("type" = "object", "properties" = properties || list())
+	var/list/schema = list("type" = "object")
+	// json_encode writes an empty list as [], which the API rejects as properties, so a tool without arguments leaves it out.
+	if(length(properties))
+		schema["properties"] = properties
 	if(length(required))
 		schema["required"] = required
 	return schema

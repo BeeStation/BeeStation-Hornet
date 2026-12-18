@@ -1,4 +1,4 @@
-/// Lets the AI state its laws over a channel, as a player AI does.
+/// Lets the silicon state its laws over a channel, as a player AI does.
 /datum/ai_api_tool/silicon_speech/state_laws
 	name = "state_laws"
 	description = "State your current laws, one line at a time, over a radio channel. You decide whether to include law 0, which may be secret."
@@ -14,23 +14,21 @@
 	)
 
 /datum/ai_api_tool/silicon_speech/state_laws/execute(datum/ai_api_brain/brain, list/input)
-	var/datum/ai_api_brain/ai/ai_brain = get_ai_brain(brain)
-	if(!ai_brain)
-		return error("You have no AI body to speak with.")
-	var/list/channel_keys = ai_brain.get_channel_keys()
+	var/datum/ai_api_brain/silicon/silicon_brain = get_silicon_brain(brain)
+	if(!silicon_brain)
+		return error("You have no body to speak with.")
+	var/list/channel_keys = silicon_brain.get_channel_keys()
 	var/channel = get_choice_arg(input, "channel", assoc_to_keys(channel_keys))
 	if(!channel)
 		return error("Unknown channel \"[input?["channel"]]\". Available channels: [english_list(assoc_to_keys(channel_keys))].")
-	var/mob/living/silicon/ai/ai = ai_brain.pawn
-	var/problem = get_speech_problem(ai)
-	if(!problem && !ai.radio_enabled)
-		problem = "Your radio transmitter is offline."
+	var/mob/living/silicon/speaker = silicon_brain.pawn
+	var/problem = get_speech_problem(speaker) || get_radio_problem(speaker)
 	if(problem)
 		return error(problem)
 	var/include_zeroth = !(isnum(input?["include_zeroth"]) && !input["include_zeroth"])
-	ai.laws_sanity_check()
-	var/list/lines = list("Current Active Laws:") + ai.laws.get_law_list(include_zeroth = include_zeroth, show_numbers = TRUE, render_html = FALSE)
+	speaker.laws_sanity_check()
+	var/list/lines = list("Current Active Laws:") + speaker.laws.get_law_list(include_zeroth = include_zeroth, show_numbers = TRUE, render_html = FALSE)
 	for(var/i in 1 to min(length(lines), AI_API_SILICON_MAX_STATED_LINES))
-		addtimer(CALLBACK(ai_brain, TYPE_PROC_REF(/datum/ai_api_brain/ai, say_line), channel_keys[channel], lines[i]), AI_API_SILICON_LAW_LINE_DELAY * (i - 1))
-	log_say(ai_brain, "radio ([channel]) laws", lines.Join(" | "))
+		addtimer(CALLBACK(silicon_brain, TYPE_PROC_REF(/datum/ai_api_brain/silicon, say_line), channel_keys[channel], lines[i]), AI_API_SILICON_LAW_LINE_DELAY * (i - 1))
+	log_say(silicon_brain, "radio ([channel]) laws", lines.Join(" | "))
 	return success("Stating your laws on [channel] over the next [length(lines)] seconds.")

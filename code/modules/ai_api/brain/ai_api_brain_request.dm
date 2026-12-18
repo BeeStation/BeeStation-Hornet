@@ -43,6 +43,7 @@
 /// Returns a request body with the first message_count history messages. A breakpoint goes on the last block of each count in breakpoint_counts.
 /datum/ai_api_brain/proc/build_request_body(message_count, list/breakpoint_counts)
 	return list(
+		"model" = get_model(),
 		"tools" = tool_definitions,
 		"system" = get_system_prompt(),
 		"messages" = build_messages(message_count, breakpoint_counts),

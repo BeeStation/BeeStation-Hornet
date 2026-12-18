@@ -28,7 +28,7 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 	set desc = "Status, settings and kill switch for the Claude-controlled AI."
 
 	if(!SSai_api || !SSai_api.can_control(src))
-		to_chat(src, span_warning("You do not have access to the AI API controls."), confidential = TRUE)
+		to_chat(src, span_warning("You do not have access to the AI API controls."))
 		return
 	var/datum/ai_api_control_menu/menu = new(ckey)
 	menu.open()
@@ -70,11 +70,12 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 		options += AI_API_MENU_DISABLE
 	else if(is_owner)
 		options += AI_API_MENU_ENABLE
-	options += list(AI_API_MENU_ACTIVITY_LOG, AI_API_MENU_ATTACH_AI, AI_API_MENU_DETACH_AI, AI_API_MENU_VIEW_MEMORIES, AI_API_MENU_WIPE_MEMORIES)
+	options += list(AI_API_MENU_ACTIVITY_LOG, AI_API_MENU_ATTACH_AI, AI_API_MENU_DETACH_AI, AI_API_MENU_ATTACH_CYBORG, AI_API_MENU_DETACH_CYBORG, AI_API_MENU_VIEW_MEMORIES, AI_API_MENU_WIPE_MEMORIES)
 	options += AI_API_MENU_KILL
 	if(is_owner)
 		options += list(
 			AI_API_MENU_MODEL,
+			AI_API_MENU_CYBORG_MODEL,
 			AI_API_MENU_POLL,
 			AI_API_MENU_BATCH,
 			AI_API_MENU_TOKENS,
@@ -114,6 +115,10 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 			attach_brain(user)
 		if(AI_API_MENU_DETACH_AI)
 			detach_brain(user)
+		if(AI_API_MENU_ATTACH_CYBORG)
+			attach_cyborg_brain(user)
+		if(AI_API_MENU_DETACH_CYBORG)
+			detach_cyborg_brain(user)
 		if(AI_API_MENU_VIEW_MEMORIES)
 			view_memories(user)
 		if(AI_API_MENU_WIPE_MEMORIES)
@@ -124,7 +129,7 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 			report(user, SSai_api.set_enabled(user, FALSE))
 		else
 			if(!SSai_api.is_owner(user))
-				to_chat(user, span_warning("Only the API key owner can do that."), confidential = TRUE)
+				to_chat(user, span_warning("Only the API key owner can do that."))
 				return
 			run_owner_action(user, choice)
 
@@ -135,6 +140,8 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 			report(user, SSai_api.set_enabled(user, TRUE))
 		if(AI_API_MENU_MODEL)
 			set_model()
+		if(AI_API_MENU_CYBORG_MODEL)
+			set_cyborg_model()
 		if(AI_API_MENU_POLL)
 			set_number_setting(AI_API_SETTING_POLL_INTERVAL, "Minimum time between requests, in deciseconds (10 = 1 second).", SSai_api.poll_interval, AI_API_MIN_POLL_INTERVAL, AI_API_MAX_POLL_INTERVAL)
 		if(AI_API_MENU_BATCH)
@@ -159,14 +166,14 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 /// Prints the result of a settings call. A null result means success, otherwise it is error text.
 /datum/ai_api_control_menu/proc/report(client/user, error)
 	if(error)
-		to_chat(user, span_warning("[error]"), confidential = TRUE)
+		to_chat(user, span_warning("[error]"))
 	else
-		to_chat(user, span_notice("Done."), confidential = TRUE)
+		to_chat(user, span_notice("Done."))
 
 /// Prints the status lines of the subsystem.
 /datum/ai_api_control_menu/proc/show_status(client/user)
 	for(var/line in SSai_api.get_status_lines())
-		to_chat(user, span_notice("[line]"), confidential = TRUE)
+		to_chat(user, span_notice("[line]"))
 
 /// Asks for confirmation, then kills the API. Available to the owner and to admins.
 /datum/ai_api_control_menu/proc/kill_switch(client/user)
@@ -188,27 +195,30 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 	if(!user || !isnum(value))
 		return
 	if(value < min_value || value > max_value)
-		to_chat(user, span_warning("That value is out of range."), confidential = TRUE)
+		to_chat(user, span_warning("That value is out of range."))
 		return
 	report(user, SSai_api.set_setting(user, setting, value))
 
 /// Lets the owner pick a known model or type a custom id.
 /datum/ai_api_control_menu/proc/set_model()
+	var/new_model = ask_model_id(SSai_api.model)
+	var/client/user = get_owner()
+	if(user && new_model)
+		report(user, SSai_api.set_setting(user, AI_API_SETTING_MODEL, new_model))
+
+/// Lets the owner pick a known model or type a custom id. Returns the id, or null if cancelled or the owner lost their rights.
+/datum/ai_api_control_menu/proc/ask_model_id(current_model)
 	var/client/user = get_owner()
 	if(!user)
-		return
-	var/list/models = GLOB.ai_api_known_models.Copy()
-	models += AI_API_MENU_CUSTOM_MODEL
-	var/new_model = tgui_input_list(user, "Current model: [SSai_api.model]", AI_API_CONTROL_TITLE, models)
-	user = get_owner()
-	if(!user || !(new_model in models))
-		return
-	if(new_model == AI_API_MENU_CUSTOM_MODEL)
-		new_model = trim(tgui_input_text(user, "Enter the model id.", AI_API_CONTROL_TITLE, SSai_api.model, max_length = AI_API_CONTROL_MAX_TEXT_LENGTH))
-		user = get_owner()
-		if(!user || !length(new_model))
-			return
-	report(user, SSai_api.set_setting(user, AI_API_SETTING_MODEL, new_model))
+		return null
+	var/list/models = GLOB.ai_api_known_models.Copy() + AI_API_MENU_CUSTOM_MODEL
+	var/new_model = tgui_input_list(user, "Current model: [current_model]", AI_API_CONTROL_TITLE, models)
+	if(!get_owner() || !(new_model in models))
+		return null
+	if(new_model != AI_API_MENU_CUSTOM_MODEL)
+		return new_model
+	new_model = trim(tgui_input_text(user, "Enter the model id.", AI_API_CONTROL_TITLE, current_model, max_length = AI_API_CONTROL_MAX_TEXT_LENGTH))
+	return get_owner() && length(new_model) ? new_model : null
 
 /// Prompts for the four per-million-token prices of the current model and applies them.
 /datum/ai_api_control_menu/proc/set_prices()
@@ -228,9 +238,9 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 	for(var/i in 1 to length(price_settings))
 		var/error = SSai_api.set_setting(user, price_settings[i], new_prices[i])
 		if(error)
-			to_chat(user, span_warning("[error]"), confidential = TRUE)
+			to_chat(user, span_warning("[error]"))
 			return
-	to_chat(user, span_notice("Prices updated."), confidential = TRUE)
+	to_chat(user, span_notice("Prices updated."))
 
 /// Flips whether cost lines are shown to the owner.
 /datum/ai_api_control_menu/proc/toggle_cost_lines(client/user)
@@ -238,7 +248,7 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 	var/error = SSai_api.set_setting(user, AI_API_SETTING_SHOW_COST, new_value)
 	report(user, error)
 	if(!error)
-		to_chat(user, span_notice("Cost lines are now [new_value ? "shown" : "hidden"]."), confidential = TRUE)
+		to_chat(user, span_notice("Cost lines are now [new_value ? "shown" : "hidden"]."))
 
 /// Lets the owner choose how long prompt cache entries live. Longer costs more per cache write but survives quiet periods.
 /datum/ai_api_control_menu/proc/set_cache_ttl()

@@ -5,6 +5,12 @@
  * Not offered to the model itself, only its subtypes are.
  */
 /datum/ai_api_tool/awareness
+	/// The kind of silicon this tool serves. The cyborg's tools override it.
+	var/viewer_type = /mob/living/silicon/ai
+	/// What the model is told when the brain has no body of viewer_type.
+	var/missing_body_text = "You have no AI body."
+	/// Words before the area name that say where the viewer is looking from.
+	var/location_prefix = "Eye in"
 
 /// Returns the AI the brain plays, or null if it does not play one.
 /datum/ai_api_tool/awareness/proc/get_ai(datum/ai_api_brain/brain)
@@ -15,21 +21,16 @@
 		return null
 	return ai_brain.pawn
 
-/// Returns why the AI cannot use the station's systems right now, or null if it can. need_eye is also true for tools that use the camera eye.
-/datum/ai_api_tool/awareness/proc/get_problem(mob/living/silicon/ai/ai, need_eye = TRUE)
-	if(ai.stat == DEAD)
-		return "You are dead."
-	if(ai.incapacitated)
-		return "You are incapacitated."
-	if(!need_eye)
+/// Returns the silicon the brain plays if it is of the type this tool serves (the AI for the AI's tools, a cyborg for the cyborg's), or null.
+/datum/ai_api_tool/awareness/proc/get_viewer(datum/ai_api_brain/brain)
+	var/mob/living/silicon/viewer = brain.pawn
+	if(!istype(viewer, viewer_type))
 		return null
-	if(!isturf(ai.loc))
-		return "You are not in your core, so you cannot reach the camera network."
-	if(ai.aiRestorePowerRoutine)
-		return "Your core has no power and you are on backup battery, so the camera network is offline."
-	if(QDELETED(ai.eyeobj))
-		return "You have no camera eye right now."
-	return null
+	return viewer
+
+/// Returns why the silicon cannot use the station's systems right now, or null if it can. need_eye is also true for tools that use the camera eye or the cyborg's sight.
+/datum/ai_api_tool/awareness/proc/get_problem(mob/living/silicon/viewer, need_eye = TRUE)
+	return viewer.ai_api_problem(need_eye)
 
 /// Returns the cameras the AI can use, as an assoc list of c_tag to camera sorted by c_tag. The first camera wins a repeated c_tag.
 /datum/ai_api_tool/awareness/proc/get_usable_cameras(mob/living/silicon/ai/ai)
@@ -72,6 +73,6 @@
 	var/static/regex/tag_regex = regex("<\[^>]*>", "g")
 	return trim(html_decode(tag_regex.Replace("[text]", "")))
 
-/// Returns the name of the area the AI's eye is in.
-/datum/ai_api_tool/awareness/proc/get_eye_area_name(mob/living/silicon/ai/ai)
-	return get_area_name(ai.eyeobj, TRUE) || "nowhere"
+/// Returns the name of the area the silicon sees from: the AI's eye, or the cyborg itself.
+/datum/ai_api_tool/awareness/proc/get_eye_area_name(mob/living/silicon/viewer)
+	return get_area_name(viewer.ai_api_view_origin(), TRUE) || "nowhere"

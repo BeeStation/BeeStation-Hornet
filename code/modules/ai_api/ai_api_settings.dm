@@ -24,6 +24,8 @@
 	switch(setting)
 		if(AI_API_SETTING_MODEL)
 			return set_model(value)
+		if(AI_API_SETTING_CYBORG_MODEL)
+			return set_cyborg_model(value)
 		if(AI_API_SETTING_ENDPOINT)
 			return set_endpoint(value)
 		if(AI_API_SETTING_CACHE_TTL)
@@ -91,11 +93,31 @@
 /datum/controller/subsystem/ai_api/proc/set_model(value)
 	if(IsAdminAdvancedProcCall())
 		return "Not permitted."
-	var/static/regex/model_regex = regex(@"^[A-Za-z0-9._:-]+$")
-	if(!istext(value) || length(value) > AI_API_MAX_MODEL_LENGTH || !model_regex.Find(value))
+	if(!is_valid_model_id(value))
 		return "That is not a valid model id."
 	model = value
 	return null
+
+/// Sets the model id used by cyborg brains. Returns null or an error string.
+/datum/controller/subsystem/ai_api/proc/set_cyborg_model(value)
+	if(IsAdminAdvancedProcCall())
+		return "Not permitted."
+	if(!is_valid_model_id(value))
+		return "That is not a valid model id."
+	cyborg_model = value
+	return null
+
+/// Returns TRUE if the value looks like a model id: short text of letters, digits and . _ : -
+/datum/controller/subsystem/ai_api/proc/is_valid_model_id(value)
+	var/static/regex/model_regex = regex(@"^[A-Za-z0-9._:-]+$")
+	return istext(value) && length(value) <= AI_API_MAX_MODEL_LENGTH && model_regex.Find(value)
+
+/// Applies the cyborg model from config, keeping the default when the configured value is not a valid id.
+/datum/controller/subsystem/ai_api/proc/load_cyborg_model(value)
+	if(IsAdminAdvancedProcCall())
+		return
+	if(is_valid_model_id(value))
+		cyborg_model = value
 
 /// Sets the endpoint. Only https, or plain http to the local machine for a mock server. Returns null or an error string.
 /datum/controller/subsystem/ai_api/proc/set_endpoint(value)

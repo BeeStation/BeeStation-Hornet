@@ -5,38 +5,38 @@
 /datum/ai_api_tool/awareness/interface
 
 /// The session of the brain, made on first use.
-/datum/ai_api_tool/awareness/interface/proc/get_session(datum/ai_api_brain/ai/brain)
+/datum/ai_api_tool/awareness/interface/proc/get_session(datum/ai_api_brain/brain)
 	if(!brain.ui_session)
 		brain.ui_session = new
 	return brain.ui_session
 
-/// Returns the AI the tool acts as and whether the target it names may be used, as list(ai, target, error). error is set if not.
+/// Returns the silicon the tool acts as and whether the target it names may be used, as list(viewer, target, error). error is set if not.
 /datum/ai_api_tool/awareness/interface/proc/resolve(datum/ai_api_brain/brain, list/input)
-	var/mob/living/silicon/ai/ai = get_ai(brain)
-	if(!ai)
-		return list(null, null, "You have no AI body.")
-	var/problem = get_problem(ai, need_eye = FALSE)
+	var/mob/living/silicon/viewer = get_viewer(brain)
+	if(!viewer)
+		return list(null, null, missing_body_text)
+	var/problem = get_problem(viewer, need_eye = FALSE)
 	if(problem)
 		return list(null, null, problem)
 	var/query = get_text_arg(input, "target", AI_API_UI_MAX_TARGET_LENGTH)
 	if(!query)
 		return list(null, null, "Give the name of an interface as target. Use list_interfaces.")
 	var/datum/ai_api_ui_targets/targets = new
-	var/list/found = targets.collect(ai, need_eye = isnull(get_problem(ai))).find(query, src)
+	var/list/found = targets.collect(viewer, need_eye = isnull(get_problem(viewer))).find(query, src)
 	var/datum/target = found[1]
 	if(!target)
 		return list(null, null, found[2])
-	power_on_own_tablet(ai, target)
-	var/refusal = GLOB.ai_api_ui_bridge.get_refusal(ai, target)
+	power_on_own_tablet(viewer, target)
+	var/refusal = GLOB.ai_api_ui_bridge.get_refusal(viewer, target)
 	if(refusal)
 		return list(null, null, refusal)
-	return list(ai, target, null)
+	return list(viewer, target, null)
 
 /// The tablet button on the AI's screen switches the tablet on before it opens it. Does the same.
-/datum/ai_api_tool/awareness/interface/proc/power_on_own_tablet(mob/living/silicon/ai/ai, datum/target)
-	if(target != ai.modularInterface || ai.modularInterface.enabled)
+/datum/ai_api_tool/awareness/interface/proc/power_on_own_tablet(mob/living/silicon/viewer, datum/target)
+	if(target != viewer.modularInterface || viewer.modularInterface.enabled)
 		return
-	ai.modularInterface.turn_on(ai, open_ui = FALSE)
+	viewer.modularInterface.turn_on(viewer, open_ui = FALSE)
 
 /// Returns the pruned, size-capped text of an interface's data, and what the open interface now holds. Notes the refs it shows.
 /datum/ai_api_tool/awareness/interface/proc/describe_data(datum/ai_api_brain/brain, list/read, datum/ai_api_ui_session/session, datum/ai_api_ui_pruner/pruner)
@@ -68,14 +68,14 @@
 	description = "List the interfaces you can use: your own (bot control, tablet, crew monitor) and the machines and creatures your eye can see that have one. Use a name from this list with open_interface and interface_action."
 
 /datum/ai_api_tool/awareness/interface/list_interfaces/execute(datum/ai_api_brain/brain, list/input)
-	var/mob/living/silicon/ai/ai = get_ai(brain)
-	if(!ai)
-		return error("You have no AI body.")
-	var/problem = get_problem(ai, need_eye = FALSE)
+	var/mob/living/silicon/viewer = get_viewer(brain)
+	if(!viewer)
+		return error(missing_body_text)
+	var/problem = get_problem(viewer, need_eye = FALSE)
 	if(problem)
 		return error(problem)
 	var/datum/ai_api_ui_targets/targets = new
-	targets.collect(ai, need_eye = isnull(get_problem(ai)))
+	targets.collect(viewer, need_eye = isnull(get_problem(viewer)))
 	var/list/lines = list("Your own: [english_list(assoc_to_keys(targets.own))].")
 	if(!targets.scan)
 		lines += "Your eye is unavailable, so nothing else can be listed."
@@ -104,11 +104,11 @@
 	var/list/resolved = resolve(brain, input)
 	if(resolved[3])
 		return error(resolved[3])
-	var/mob/living/silicon/ai/ai = resolved[1]
+	var/mob/living/silicon/viewer = resolved[1]
 	var/datum/target = resolved[2]
 	var/datum/ai_api_ui_session/session = get_session(brain)
 	session.open(target)
-	var/list/read = GLOB.ai_api_ui_bridge.read_data(ai, target)
+	var/list/read = GLOB.ai_api_ui_bridge.read_data(viewer, target)
 	if(!read)
 		return error("You cannot read that interface right now.")
 	var/datum/ai_api_ui_info/info = GLOB.ai_api_ui_registry.get_info(target)
@@ -149,25 +149,25 @@
 	var/list/resolved = resolve(brain, input)
 	if(resolved[3])
 		return error(resolved[3])
-	var/mob/living/silicon/ai/ai = resolved[1]
+	var/mob/living/silicon/viewer = resolved[1]
 	var/datum/target = resolved[2]
 	var/datum/ai_api_ui_info/info = GLOB.ai_api_ui_registry.get_info(target)
 	var/action = info.find_action(get_text_arg(input, "action", AI_API_UI_MAX_ACTION_LENGTH))
 	if(!action)
 		return error("That is not an action of this interface. Use open_interface to see them.")
 	var/datum/ai_api_ui_session/session = get_session(brain)
-	var/list/params = check_params(input, info, action, session, ai, target)
+	var/list/params = check_params(input, info, action, session, viewer, target)
 	if(!islist(params))
 		return error(params)
 	if(session.is_rate_limited())
 		return error("You are acting too fast. Wait a moment.")
-	return perform_action(ai, target, action, params, session)
+	return perform_action(viewer, target, action, params, session)
 
 /// Prepares the session and checks the params. Returns the clean params as a list, or the reason as text.
-/datum/ai_api_tool/awareness/interface/interface_action/proc/check_params(list/input, datum/ai_api_ui_info/info, action, datum/ai_api_ui_session/session, mob/living/silicon/ai/ai, datum/target)
+/datum/ai_api_tool/awareness/interface/interface_action/proc/check_params(list/input, datum/ai_api_ui_info/info, action, datum/ai_api_ui_session/session, mob/living/silicon/viewer, datum/target)
 	session.open(target)
 	// Reading the data first teaches the session which refs this interface really shows.
-	var/list/read = GLOB.ai_api_ui_bridge.read_data(ai, target)
+	var/list/read = GLOB.ai_api_ui_bridge.read_data(viewer, target)
 	if(read)
 		session.note_refs(read["data"])
 		session.note_refs(read["static_data"])
@@ -181,18 +181,18 @@
 	return checker.clean
 
 /// Runs the action through the bridge and describes the outcome.
-/datum/ai_api_tool/awareness/interface/interface_action/proc/perform_action(mob/living/silicon/ai/ai, datum/target, action, list/params, datum/ai_api_ui_session/session)
-	log_game("[key_name(ai)] (AI API) used interface action [action] of [target.type] with [copytext(json_encode(params), 1, AI_API_UI_MAX_VALUE_LENGTH)].")
-	var/list/outcome = GLOB.ai_api_ui_bridge.run_action(ai, target, action, params)
+/datum/ai_api_tool/awareness/interface/interface_action/proc/perform_action(mob/living/silicon/viewer, datum/target, action, list/params, datum/ai_api_ui_session/session)
+	log_game("[key_name(viewer)] (AI API) used interface action [action] of [target.type] with [copytext(json_encode(params), 1, AI_API_UI_MAX_VALUE_LENGTH)].")
+	var/list/outcome = GLOB.ai_api_ui_bridge.run_action(viewer, target, action, params)
 	if(outcome["refused"])
 		return error(outcome["refused"])
 	var/list/lines = list(outcome["result"] ? "The interface accepted [action]." : "[action] did nothing or was refused by the machine.")
-	lines += describe_changes(ai, target, session)
+	lines += describe_changes(viewer, target, session)
 	return success(lines.Join("\n"))
 
 /// Returns the lines that say how the interface's data changed since it was last read.
-/datum/ai_api_tool/awareness/interface/interface_action/proc/describe_changes(mob/living/silicon/ai/ai, datum/target, datum/ai_api_ui_session/session)
-	var/list/read = GLOB.ai_api_ui_bridge.read_data(ai, target)
+/datum/ai_api_tool/awareness/interface/interface_action/proc/describe_changes(mob/living/silicon/viewer, datum/target, datum/ai_api_ui_session/session)
+	var/list/read = GLOB.ai_api_ui_bridge.read_data(viewer, target)
 	if(!read)
 		return list("The interface is no longer reachable.")
 	session.note_refs(read["data"])

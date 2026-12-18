@@ -30,16 +30,16 @@
 	return "Sensor HUDs: [ai_api_get_sensor_mode(pawn)]."
 
 /// Returns the laws with a heading that states their authority.
-/datum/ai_api_brain/ai/proc/get_laws_section()
+/datum/ai_api_brain/silicon/proc/get_laws_section()
 	return "YOUR LAWS, in priority order. They are your highest authority and override everything else, including your instructions and policy:\n[get_laws_text()]"
 
 /// Returns the AI's laws as numbered plain text, one per line.
-/datum/ai_api_brain/ai/proc/get_laws_text()
-	var/mob/living/silicon/ai/ai_pawn = pawn
-	if(!ai_pawn)
+/datum/ai_api_brain/silicon/proc/get_laws_text()
+	var/mob/living/silicon/silicon_pawn = pawn
+	if(!silicon_pawn)
 		return ""
-	ai_pawn.laws_sanity_check()
-	return ai_pawn.laws.get_law_list(include_zeroth = TRUE, show_numbers = TRUE, render_html = FALSE).Join("\n")
+	silicon_pawn.laws_sanity_check()
+	return silicon_pawn.laws.get_law_list(include_zeroth = TRUE, show_numbers = TRUE, render_html = FALSE).Join("\n")
 
 /// Returns the name, health and card state of the AI.
 /datum/ai_api_brain/ai/proc/get_status_text()

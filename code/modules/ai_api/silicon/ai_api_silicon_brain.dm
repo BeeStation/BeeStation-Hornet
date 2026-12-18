@@ -6,6 +6,7 @@
  * the tools in the tools folder.
  */
 /datum/ai_api_brain/ai
+	parent_type = /datum/ai_api_brain/silicon
 
 /// Absolute var path so the AI mob file does not need editing. The brain playing this AI, if any.
 /mob/living/silicon/ai/var/datum/ai_api_brain/ai/ai_api_brain
@@ -30,27 +31,27 @@
 
 /// Gives the AI the display name of the configured model.
 /datum/ai_api_brain/ai/proc/rename_pawn(mob/living/silicon/ai/ai_pawn)
-	var/new_name = SSai_api.get_model_display_name(SSai_api.model)
+	var/new_name = SSai_api.get_model_display_name(get_model())
 	ai_pawn.fully_replace_character_name(ai_pawn.real_name, new_name)
 
 /// Starts listening for law changes and a player taking over.
-/datum/ai_api_brain/ai/proc/register_pawn_signals(mob/living/silicon/ai/ai_pawn)
-	RegisterSignal(ai_pawn, COMSIG_SILICON_LAWS_CHANGED, PROC_REF(on_laws_changed))
-	RegisterSignal(ai_pawn, COMSIG_MOB_LOGIN, PROC_REF(on_pawn_login))
+/datum/ai_api_brain/silicon/proc/register_pawn_signals(mob/living/silicon/silicon_pawn)
+	RegisterSignal(silicon_pawn, COMSIG_SILICON_LAWS_CHANGED, PROC_REF(on_laws_changed))
+	RegisterSignal(silicon_pawn, COMSIG_MOB_LOGIN, PROC_REF(on_pawn_login))
 
 /// Stops listening to everything register_pawn_signals() listens to.
-/datum/ai_api_brain/ai/proc/unregister_pawn_signals(mob/living/silicon/ai/ai_pawn)
-	UnregisterSignal(ai_pawn, list(COMSIG_SILICON_LAWS_CHANGED, COMSIG_MOB_LOGIN))
+/datum/ai_api_brain/silicon/proc/unregister_pawn_signals(mob/living/silicon/silicon_pawn)
+	UnregisterSignal(silicon_pawn, list(COMSIG_SILICON_LAWS_CHANGED, COMSIG_MOB_LOGIN))
 
 /// Humans have priority: a player logging into the AI ends the API's control.
-/datum/ai_api_brain/ai/proc/on_pawn_login(datum/source)
+/datum/ai_api_brain/silicon/proc/on_pawn_login(datum/source)
 	SIGNAL_HANDLER
-	detach("a player took control of the AI")
+	detach("a player took control of the body")
 	qdel(src)
 
 
 /// Tells the model the laws changed and records the new laws in the activity log.
-/datum/ai_api_brain/ai/proc/on_laws_changed(datum/source, announce)
+/datum/ai_api_brain/silicon/proc/on_laws_changed(datum/source, announce)
 	SIGNAL_HANDLER
 	queue_event(AI_API_EVENT_LAW_CHANGE, AI_API_SILICON_LAW_CHANGE_TEXT)
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_LAW_CHANGE, get_laws_text())
@@ -71,10 +72,11 @@
 		get_skills_prompt(),
 		AI_API_SILICON_MEMORY_PROMPT,
 		ai_api_get_ticket_prompt(),
+		get_cyborg_prompt(),
 	)
 
 /// Returns the index of skills the model can read with read_skill. Sorted, so the cached prefix stays stable.
-/datum/ai_api_brain/ai/proc/get_skills_prompt()
+/datum/ai_api_brain/silicon/proc/get_skills_prompt()
 	return "Skills you can read with read_skill (name: when to read it):\n[GLOB.ai_api_skill_library.get_index_text()]"
 
 /// Returns the role, behaviour and tool guidance text. Loaded once.
@@ -85,7 +87,7 @@
 	return role_prompt
 
 /// Returns the silicon policy text. Loaded once.
-/datum/ai_api_brain/ai/proc/get_policy_prompt()
+/datum/ai_api_brain/silicon/proc/get_policy_prompt()
 	var/static/policy_prompt
 	if(!policy_prompt)
 		policy_prompt = file2text(AI_API_SILICON_POLICY_FILE)
@@ -153,4 +155,6 @@
 		/datum/ai_api_tool/ticket/mentor_help,
 		/datum/ai_api_tool/ticket/admin_help,
 		/datum/ai_api_tool/ticket/check_tickets,
+		// Cyborgs
+		/datum/ai_api_tool/cyborg_list,
 	)

@@ -22,7 +22,7 @@ GLOBAL_LIST_INIT(ai_api_activity_kinds, list(
 	set desc = "View what the Claude-controlled AI has done."
 
 	if(!SSai_api || !SSai_api.can_control(src))
-		to_chat(src, span_warning("You do not have access to the AI API activity log."), confidential = TRUE)
+		to_chat(src, span_warning("You do not have access to the AI API activity log."))
 		return
 	show_ai_api_activity_log()
 

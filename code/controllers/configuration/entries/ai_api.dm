@@ -23,6 +23,11 @@
 	config_entry_value = AI_API_DEFAULT_MODEL
 	protection = CONFIG_ENTRY_LOCKED
 
+/// Model used by Claude-controlled cyborgs. A cheaper model than the AI's keeps the cost of many cyborgs down.
+/datum/config_entry/string/ai_api_cyborg_model
+	config_entry_value = AI_API_MODEL_HAIKU
+	protection = CONFIG_ENTRY_LOCKED
+
 /// Minimum time between request starts, in deciseconds.
 /datum/config_entry/number/ai_api_poll_interval
 	config_entry_value = 10

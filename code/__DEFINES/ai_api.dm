@@ -2,6 +2,8 @@
 
 /// Value of the anthropic-version header. Versions from 2026-10-21 reject temperature, top_p and top_k.
 #define AI_API_VERSION "2026-10-21"
+/// Sent in place of empty text, because the API rejects empty text blocks.
+#define AI_API_EMPTY_TEXT "(empty)"
 /// Endpoint used when none is configured.
 #define AI_API_DEFAULT_ENDPOINT "https://api.anthropic.com/v1/messages"
 /// Model used when none is configured.
@@ -115,6 +117,8 @@
 #define AI_API_EVENT_SYSTEM "system"
 #define AI_API_EVENT_REMINDER "reminder"
 #define AI_API_EVENT_BORG_REPORT "borg_report"
+/// A task the cyborg controller was running has finished: a move arrived, an item was used, or it gave up.
+#define AI_API_EVENT_TOOL_DONE "task"
 /// A reply from a mentor or admin to one of the AI's help tickets. Out-of-character guidance from server staff.
 #define AI_API_EVENT_STAFF "staff"
 /// Most events a brain keeps waiting. When full the oldest is dropped.

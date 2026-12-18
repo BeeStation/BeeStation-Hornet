@@ -1,10 +1,10 @@
 /// Shared code of look and examine: what the eye can see, and names for it.
 /datum/ai_api_tool/awareness/sight
 
-/// Returns the scan of what the eye sees and the labelled things in it, as list(scan, labelled). Mobs come before objects, nearest first.
-/datum/ai_api_tool/awareness/sight/proc/see(mob/living/silicon/ai/ai)
-	var/datum/ai_api_scan/scan = new
-	scan.scan(ai)
+/// Returns the scan of what the viewer sees and the labelled things in it, as list(scan, labelled). Mobs come before objects, nearest first.
+/datum/ai_api_tool/awareness/sight/proc/see(mob/living/silicon/viewer)
+	var/datum/ai_api_scan/scan = viewer.ai_api_new_scan()
+	scan.scan(viewer)
 	return list(scan, scan.label(scan.mobs + scan.objects))
 
 /// Describes what the eye sees.
@@ -16,17 +16,17 @@
 	return make_schema(list("range" = number_property("How many tiles around the eye to look. Default [AI_API_AWARE_LOOK_DEFAULT_RANGE].", 1, AI_API_AWARE_LOOK_MAX_RANGE)))
 
 /datum/ai_api_tool/awareness/sight/look/execute(datum/ai_api_brain/brain, list/input)
-	var/mob/living/silicon/ai/ai = get_ai(brain)
-	if(!ai)
-		return error("You have no AI body.")
-	var/problem = get_problem(ai)
+	var/mob/living/silicon/viewer = get_viewer(brain)
+	if(!viewer)
+		return error(missing_body_text)
+	var/problem = get_problem(viewer)
 	if(problem)
 		return error(problem)
 	var/range = round(get_number_arg(input, "range", 1, AI_API_AWARE_LOOK_MAX_RANGE) || AI_API_AWARE_LOOK_DEFAULT_RANGE)
-	var/list/seen = see(ai)
+	var/list/seen = see(viewer)
 	var/datum/ai_api_scan/scan = seen[1]
 	var/list/labelled = seen[2]
-	var/list/lines = list("Eye in [get_eye_area_name(ai)].")
+	var/list/lines = list("[location_prefix] [get_eye_area_name(viewer)].")
 	var/mob_count = 0
 	var/object_count = 0
 	for(var/label in labelled)
@@ -99,26 +99,26 @@
 	return make_schema(list("name" = text_property("Name as shown by look, matched exactly or by a unique start of the name.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("name"))
 
 /datum/ai_api_tool/awareness/sight/examine/execute(datum/ai_api_brain/brain, list/input)
-	var/mob/living/silicon/ai/ai = get_ai(brain)
-	if(!ai)
-		return error("You have no AI body.")
-	var/problem = get_problem(ai)
+	var/mob/living/silicon/viewer = get_viewer(brain)
+	if(!viewer)
+		return error(missing_body_text)
+	var/problem = get_problem(viewer)
 	if(problem)
 		return error(problem)
 	var/query = get_text_arg(input, "name", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!query)
 		return error("Give the name of something from look.")
-	var/list/labelled = see(ai)[2]
+	var/list/labelled = see(viewer)[2]
 	var/list/matches = find_matches(assoc_to_keys(labelled), query)
 	if(!length(matches))
 		// Not a look name: try the wider set search_view names things from.
-		var/datum/ai_api_scan/wide_scan = new
-		labelled = wide_scan.label(wide_scan.collect_all(ai, AI_API_AWARE_SEARCH_MAX_RANGE))
+		var/datum/ai_api_scan/wide_scan = viewer.ai_api_new_scan()
+		labelled = wide_scan.label(wide_scan.collect_all(viewer, AI_API_AWARE_SEARCH_MAX_RANGE))
 		matches = find_matches(assoc_to_keys(labelled), query)
 	if(!length(matches))
 		return error("Nothing called \"[query]\" is in view. Use look or search_view.")
 	if(length(matches) > 1)
 		return error("\"[query]\" matches several things: [describe_candidates(matches)]. Use a longer name.")
 	var/atom/thing = labelled[matches[1]]
-	var/text = strip_markup(jointext(thing.examine(ai), "\n"))
+	var/text = strip_markup(jointext(thing.examine(viewer), "\n"))
 	return success(copytext(text, 1, AI_API_AWARE_MAX_EXAMINE_LENGTH + 1))

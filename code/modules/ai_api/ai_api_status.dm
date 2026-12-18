@@ -7,6 +7,7 @@
 	lines += "Killed: [killed ? "YES, owner must re-enable" : "no"]"
 	lines += "API key set: [has_api_key() ? "yes" : "no"]"
 	lines += "Model: [model] ([get_model_display_name(model)])"
+	lines += "Cyborg model: [cyborg_model] ([get_model_display_name(cyborg_model)])"
 	lines += "Endpoint: [endpoint]"
 	lines += "Poll interval: [poll_interval / 10]s, max batch [max_batch], max tokens [max_tokens], max concurrent [max_concurrent], timeout [request_timeout]s, cache TTL [cache_ttl]"
 	lines += "Cost limit: [cost_limit > 0 ? "$[cost_limit]" : "none"], show cost to owner: [show_cost_to_owner ? "yes" : "no"]"

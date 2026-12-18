@@ -6,7 +6,7 @@
 /// Sends a tiny request to the configured endpoint and reports the outcome back through a callback.
 /datum/ai_api_control_menu/proc/send_test_request(client/user)
 	if(!SSai_api.has_api_key())
-		to_chat(user, span_warning("No API key is set."), confidential = TRUE)
+		to_chat(user, span_warning("No API key is set."))
 		return
 	var/list/body = list(
 		"model" = SSai_api.model,
@@ -15,10 +15,10 @@
 	)
 	var/datum/callback/on_complete = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(ai_api_test_request_done), user_ckey)
 	if(!SSai_api.send_request(body, on_complete, AI_API_CONTROL_TEST_SOURCE))
-		to_chat(user, span_warning("The request was not sent (the API is disabled, killed, or has no key)."), confidential = TRUE)
+		to_chat(user, span_warning("The request was not sent (the API is disabled, killed, or has no key)."))
 		return
 	SSai_api.log_activity(AI_API_ACTIVITY_SOURCE_SYSTEM, AI_API_ACTIVITY_CONTROL, "[key_name(user)] sent a test request.")
-	to_chat(user, span_notice("Test request sent, waiting for a response."), confidential = TRUE)
+	to_chat(user, span_notice("Test request sent, waiting for a response."))
 
 /// Callback for the test request. Looks the client up by ckey so a disconnect is harmless.
 /proc/ai_api_test_request_done(target_ckey, datum/ai_api_request/request)
@@ -29,7 +29,7 @@
 	if(!target)
 		return
 	if(request.error)
-		to_chat(target, span_warning("Test request failed (status [request.status_code || "none"]): [html_encode(request.error)]"), confidential = TRUE)
+		to_chat(target, span_warning("Test request failed (status [request.status_code || "none"]): [html_encode(request.error)]"))
 		return
 	var/reply = ""
 	var/list/response = request.response
@@ -37,7 +37,7 @@
 		for(var/list/block in response["content"])
 			if(block["type"] == "text")
 				reply += "[block["text"]]"
-	to_chat(target, span_notice("Test request succeeded (status [request.status_code]). Reply: \"[html_encode(reply)]\". Cost: $[round(request.cost, 0.000001)]"), confidential = TRUE)
+	to_chat(target, span_notice("Test request succeeded (status [request.status_code]). Reply: \"[html_encode(reply)]\". Cost: $[round(request.cost, 0.000001)]"))
 
 #undef AI_API_CONTROL_TEST_MAX_TOKENS
 #undef AI_API_CONTROL_TEST_PROMPT

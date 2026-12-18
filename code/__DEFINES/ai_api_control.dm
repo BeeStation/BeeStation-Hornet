@@ -15,3 +15,6 @@
 #define AI_API_MEMORY_WIPE_ROUND "Wipe this round's notes"
 #define AI_API_MEMORY_WIPE_ALL "Wipe everything"
 #define AI_API_MEMORY_WIPE_CANCEL "Cancel"
+#define AI_API_MENU_CYBORG_MODEL "Set cyborg model"
+#define AI_API_MENU_ATTACH_CYBORG "Attach Claude to a cyborg"
+#define AI_API_MENU_DETACH_CYBORG "Detach Claude from a cyborg"
