@@ -17,6 +17,7 @@
 /datum/ai_api_brain/ai/proc/get_context_sections()
 	return list(
 		get_laws_section(),
+		get_cyborg_state_section(),
 		get_status_text(),
 		get_radio_text(),
 		get_location_text(),
@@ -25,6 +26,8 @@
 		get_station_text(),
 		ai_api_get_antag_context(pawn),
 		task_list?.get_context_text(),
+		get_watch_section(),
+		get_reflex_section(),
 		get_opinion_text(),
 		ai_api_memory_get_store().get_summary_line(),
 	)

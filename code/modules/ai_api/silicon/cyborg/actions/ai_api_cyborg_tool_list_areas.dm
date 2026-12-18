@@ -42,14 +42,16 @@
 
 /// Returns one page of the entries as lines of "Name (x,y), N tiles", with the page position.
 /datum/ai_api_tool/borg_action/list_areas/proc/describe_page(list/entries, page, filter)
-	var/pages = CEILING(length(entries) / AI_API_BORG_AREA_PAGE_SIZE, 1)
+	var/page_size = result_cap(AI_API_BORG_AREA_PAGE_SIZE)
+	var/pages = CEILING(length(entries) / page_size, 1)
 	page = min(page, pages)
-	var/first = (page - 1) * AI_API_BORG_AREA_PAGE_SIZE + 1
-	var/last = min(first + AI_API_BORG_AREA_PAGE_SIZE - 1, length(entries))
+	var/first = (page - 1) * page_size + 1
+	var/last = min(first + page_size - 1, length(entries))
 	var/list/lines = list("[length(entries)] area\s[filter ? " matching \"[strip_html_simple(filter, AI_API_BORG_MAX_QUERY_LENGTH)]\"" : ""] on your level, nearest first, page [page] of [pages]. Use a name or the (x,y) as a destination.")
 	for(var/i in first to last)
 		var/datum/ai_api_cyborg_area_entry/entry = entries[i]
 		lines += "[entry.describe()], [entry.distance] tiles"
 	if(page < pages)
 		lines += "More: call again with page [page + 1]."
+		add_large_search_hint(lines, "areas", length(entries) - last)
 	return lines.Join("\n")

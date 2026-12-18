@@ -1,21 +1,22 @@
-/// Opens, bolts, electrifies and otherwise controls an airlock the eye can see, with the AI's click and airlock controls.
+/// Opens, bolts, electrifies and otherwise controls airlocks the eye can see, with the AI's click and airlock controls.
 /datum/ai_api_tool/awareness/control/door_control
 	parent_type = /datum/ai_api_tool/awareness/control/door_base
 	door_type = /obj/machinery/door/airlock
 	noun = "airlock"
 	name = "door_control"
-	description = "Control an airlock in view by name or \"x,y\". Fails if AI control is off, or it is welded, bolted, unpowered or you lack access."
+	description = "Open, close, bolt or electrify (shock) airlocks in view, by name, \"x,y\" or #handle. doors does up to 12 at once. Needs AI control, power and access."
 	/// The actions the tool accepts.
 	var/static/list/actions = list(
 		AI_API_DOOR_OPEN, AI_API_DOOR_CLOSE, AI_API_DOOR_BOLT, AI_API_DOOR_UNBOLT,
-		AI_API_DOOR_ELECTRIFY, AI_API_DOOR_UNELECTRIFY, AI_API_DOOR_EMERGENCY, AI_API_DOOR_LIGHTS,
+		AI_API_DOOR_ELECTRIFY, AI_API_DOOR_SHOCK_TIMED, AI_API_DOOR_UNELECTRIFY, AI_API_DOOR_EMERGENCY, AI_API_DOOR_LIGHTS,
 	)
 
 /datum/ai_api_tool/awareness/control/door_control/build_input_schema()
 	return make_schema(list(
-		"door" = text_property("Airlock name from look, or \"x,y\" on your eye's level.", AI_API_AWARE_MAX_QUERY_LENGTH),
-		"action" = choice_property("What to do.", actions),
-	), list("door", "action"))
+		"door" = text_property("Airlock name from look, \"x,y\" or #handle.", AI_API_AWARE_MAX_QUERY_LENGTH),
+		"doors" = list("type" = "array", "items" = list("type" = "string"), "maxItems" = AI_API_DOOR_MAX_BATCH, "description" = "Several airlocks, all given the same action. Replaces door."),
+		"action" = choice_property("electrify is permanent, shock_timed lasts 30s, unelectrify ends both.", actions),
+	), list("action"))
 
 /datum/ai_api_tool/awareness/control/door_control/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/viewer = get_viewer(brain)
@@ -24,9 +25,31 @@
 	var/action = get_choice_arg(input, "action", actions)
 	if(!action)
 		return error("\"action\" is missing or not valid. Use one of: [english_list(actions)].")
+	if(islist(input["doors"]))
+		return control_many(viewer, input["doors"], action)
 	var/query = get_text_arg(input, "door", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!query)
-		return error("\"door\" is missing, empty or too long. Give the name of an airlock in view, as shown by look, or its coordinates as \"x,y\".")
+		return error("\"door\" is missing, empty or too long. Give the name of an airlock in view, as shown by look, its #handle or its coordinates as \"x,y\". Or give doors, a list of up to [AI_API_DOOR_MAX_BATCH].")
+	return control_one(viewer, query, action)
+
+/// Does the action to each airlock and reports one line for each, so an area is locked down in one call.
+/datum/ai_api_tool/awareness/control/door_control/proc/control_many(mob/living/silicon/viewer, list/queries, action)
+	if(!length(queries))
+		return error("doors is empty. List names, #handles or \"x,y\" of airlocks in view, or give a single door.")
+	var/list/lines = list()
+	for(var/i in 1 to min(length(queries), AI_API_DOOR_MAX_BATCH))
+		var/entry = queries[i]
+		if(!istext(entry) || !length(trim(entry)) || length(entry) > AI_API_AWARE_MAX_QUERY_LENGTH)
+			lines += "(entry [i]): not usable. Use a name, #handle or \"x,y\"."
+			continue
+		var/datum/ai_api_tool_result/result = control_one(viewer, trim(entry), action)
+		lines += "[echo_text(entry)]: [result.is_error ? "ERROR " : ""][replacetext(result.text, "\n", "; ")]"
+	if(length(queries) > AI_API_DOOR_MAX_BATCH)
+		lines += "...[length(queries) - AI_API_DOOR_MAX_BATCH] more were not done: at most [AI_API_DOOR_MAX_BATCH] per call."
+	return success(lines.Join("\n"))
+
+/// Finds the airlock the query names and does the action to it. Returns the tool result.
+/datum/ai_api_tool/awareness/control/door_control/proc/control_one(mob/living/silicon/viewer, query, action)
 	var/problem = get_control_problem(viewer)
 	if(problem)
 		return error(problem)
@@ -65,6 +88,8 @@
 			return bolt_or_unbolt(user, door, action == AI_API_DOOR_BOLT)
 		if(AI_API_DOOR_ELECTRIFY, AI_API_DOOR_UNELECTRIFY)
 			return set_electrified(user, door, action == AI_API_DOOR_ELECTRIFY)
+		if(AI_API_DOOR_SHOCK_TIMED)
+			return shock_timed(user, door)
 		if(AI_API_DOOR_EMERGENCY)
 			var/was_emergency = door.emergency
 			press_ctrl_shift(user, door)
@@ -122,6 +147,17 @@
 	if(electrify != door.isElectrified())
 		return error("The [describe_door(door)]'s electrification did not change.")
 	return success("The [describe_door(door)] is now [electrify ? "electrified" : "not electrified"].")
+
+/// Runs the airlock's own "shock-temp" interface action, which shocks it for a short time, and checks it did.
+/datum/ai_api_tool/awareness/control/door_control/proc/shock_timed(mob/living/silicon/user, obj/machinery/door/airlock/door)
+	if(door.wires.is_cut(WIRE_SHOCK))
+		return error("The [describe_door(door)]'s electrification wire is cut.")
+	var/list/outcome = GLOB.ai_api_ui_bridge.run_action(user, door, AI_API_DOOR_SHOCK_UI_ACTION, list())
+	if(outcome["refused"])
+		return error(outcome["refused"])
+	if(!door.isElectrified())
+		return error("The [describe_door(door)] was not electrified. It may be unpowered or refusing commands.")
+	return success("The [describe_door(door)] is shocking anyone who touches it for [door.secondsElectrified] seconds. unelectrify ends it.")
 
 /// Shift-clicks the door as the user's own click handler would. A cyborg's tool overrides these four with the cyborg's click procs.
 /datum/ai_api_tool/awareness/control/door_control/proc/press_shift(mob/living/silicon/user, obj/machinery/door/airlock/door)

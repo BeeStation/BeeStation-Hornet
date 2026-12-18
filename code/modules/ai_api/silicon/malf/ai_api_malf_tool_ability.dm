@@ -1,12 +1,13 @@
 /// Uses an owned malf ability through its action, as a click on its button does.
 /datum/ai_api_tool/malf/use_ability
 	name = "malf_use_ability"
-	description = "Malfunctioning AI only. Use an owned ability (see malf_status). Targeted ones need target, a machine in view. 'Doomsday Device' destroys ALL organic life after 7.5 minutes, irreversibly."
+	description = "Malfunctioning AI only. Use an owned ability (malf_status). target: machine in view, direction, event or x,y. Doomsday kills all organic life in 7.5 min."
 
 /datum/ai_api_tool/malf/use_ability/build_input_schema()
 	return make_schema(list(
 		"name" = text_property("Owned ability name.", AI_API_MALF_MAX_NAME_LENGTH),
-		"target" = text_property("Targeted abilities: machine name in view.", AI_API_MALF_MAX_NAME_LENGTH),
+		"target" = text_property("Machine in view, direction, event name or \"x,y\" (factory).", AI_API_MALF_MAX_NAME_LENGTH),
+		"confirm" = list("type" = "boolean", "description" = "Robotic Factory: true to accept losing shunting."),
 	), list("name"))
 
 /datum/ai_api_tool/malf/use_ability/execute_malf(datum/ai_api_brain/brain, mob/living/silicon/ai/ai, list/input)
@@ -25,6 +26,12 @@
 	var/datum/ai_api_tool_result/result
 	if(istype(ability, /datum/action/innate/ai/nuke_station))
 		result = start_doomsday(ai, ability)
+	else if(istype(ability, /datum/action/innate/ai/place_transformer))
+		result = use_factory(ai, ability, get_text_arg(input, "target", AI_API_MALF_MAX_NAME_LENGTH), get_bool_arg(input, "confirm", FALSE))
+	else if(istype(ability, /datum/action/innate/ai/fake_alert))
+		result = use_fake_alert(ai, ability, get_text_arg(input, "target", AI_API_MALF_MAX_NAME_LENGTH))
+	else if(istype(ability, /datum/action/innate/ai/ranged/core_tilt))
+		result = use_roll(ai, ability, get_text_arg(input, "target", AI_API_MALF_MAX_NAME_LENGTH))
 	else if(istype(ability, /datum/action/innate/ai/ranged))
 		result = use_ranged(ai, ability, get_text_arg(input, "target", AI_API_MALF_MAX_NAME_LENGTH))
 	else
@@ -35,10 +42,7 @@
 /// Returns why the ability cannot be used now, or null. Abilities that need a menu a bot cannot answer are refused here.
 /datum/ai_api_tool/malf/use_ability/proc/get_ability_problem(mob/living/silicon/ai/ai, datum/action/innate/ai/ability)
 	var/static/list/needs_menu = list(
-		/datum/action/innate/ai/place_transformer,
-		/datum/action/innate/ai/fake_alert,
 		/datum/action/innate/ai/voice_changer,
-		/datum/action/innate/ai/ranged/core_tilt,
 		/datum/action/innate/ai/ranged/remote_vendor_tilt,
 	)
 	if(is_type_in_list(ability, needs_menu))

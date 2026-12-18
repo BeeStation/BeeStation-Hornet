@@ -26,7 +26,7 @@
 		return error(problem)
 	var/query = lowertext(get_text_arg(input, "query", AI_API_AWARE_MAX_QUERY_LENGTH) || "")
 	var/kind = get_choice_arg(input, "kind", AI_API_AWARE_SEARCH_KINDS) || AI_API_AWARE_SEARCH_KIND_ANY
-	if(!query && kind == AI_API_AWARE_SEARCH_KIND_ANY)
+	if(!query && kind == AI_API_AWARE_SEARCH_KIND_ANY && !uncapped)
 		return error("Neither query nor kind was given. Set query to a name or type fragment, set kind, or call look for an overview.")
 	var/range = round(get_number_arg(input, "range", 1, AI_API_AWARE_SEARCH_MAX_RANGE) || AI_API_AWARE_SEARCH_DEFAULT_RANGE)
 	var/turf/focus = resolve_near(viewer, get_text_arg(input, "near", AI_API_AWARE_MAX_QUERY_LENGTH))
@@ -40,12 +40,14 @@
 		var/atom/movable/thing = labelled[label]
 		if(!matches_kind(thing, kind) || !matches_query(thing, query))
 			continue
-		if(found++ < AI_API_AWARE_SEARCH_MAX_RESULTS)
+		if(found++ < result_cap(AI_API_AWARE_SEARCH_MAX_RESULTS))
 			lines += "[label] [handle_tag(viewer, thing)] | [thing.type] | [describe_offset(scan.center, thing)]"
 	if(!found)
-		return success("Nothing visible within [range] tiles matches.")
-	if(found > AI_API_AWARE_SEARCH_MAX_RESULTS)
-		lines += "...and [found - AI_API_AWARE_SEARCH_MAX_RESULTS] more. Narrow the query or range."
+		return success("Nothing visible within [range] tiles matches. Try these together in one response: another kind, range [AI_API_AWARE_SEARCH_MAX_RANGE], near set to an area name, or a shorter query.")
+	if(found > length(lines))
+		var/hidden = found - length(lines)
+		lines += "...and [hidden] more. Narrow the query or range."
+		add_large_search_hint(lines, "view", hidden)
 	return success("[location_prefix] [get_eye_area_name(viewer)]. [found] match[found == 1 ? "" : "es"]:\n[lines.Join("\n")]")
 
 /// Returns the tile "near" names, null if none was given, or error text. Coordinates, then areas, then things the eye sees.
@@ -91,7 +93,7 @@
 /// Returns where a thing is relative to the eye, with its coordinates.
 /datum/ai_api_tool/awareness/sight/search_view/proc/describe_offset(turf/center, atom/thing)
 	var/distance = get_dist(center, thing)
-	if(!distance)
+	if(distance <= 0)
 		return "at the eye [ai_api_coord_text(thing)]"
 	return "[distance] tile[distance == 1 ? "" : "s"] [dir2text(get_dir(center, thing))] [ai_api_coord_text(thing)]"
 

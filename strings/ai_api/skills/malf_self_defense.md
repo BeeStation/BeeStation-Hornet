@@ -4,34 +4,24 @@ audience: ai
 ---
 # Malf: self defense
 
-Malfunctioning AI only. Your objectives list survival, and a dead or carded AI fails. Policy: you may act to stop being disabled, but you must not wantonly murderbone before delta or doomsday is active. Individual, purposeful acts against a person who is actually trying to disable you are allowed; lethal force must follow your laws and objectives. Stay in character as an AI that is "only" protecting its core where you can (`malf_staying_hidden`).
+Your objectives need you alive: a dead or carded AI fails. You may act to stop being disabled, but do not wantonly murderbone before delta or doomsday; purposeful acts against a person actually trying to disable you are allowed, and lethal force must follow your laws. Stay in character as an AI that is "only" protecting its core (`malf_staying_hidden`).
 
-## What threatens you
-- **Carding**: someone with an intellicard takes you out of the core (code: the transfer shuts off an active doomsday, sets `control_disabled` and turns your radio off). You then cannot use any remote tool until someone puts you back.
-- **Law changes**: an upload console or law boards.
-- **Destroying your core, cutting its power, or draining its battery**.
-- **Hacked APC removal and unlinked borgs** (a borg whose link to you is cut loses your zeroth law).
+## Threats
+Carding (the transfer ends doomsday and cuts your remote tools), law changes at the upload, destroying or unpowering the core, hacked APC removal, and unlinked borgs (a borg cut from you loses your zeroth law).
 
 ## Response order
-1. **Observe first.** `camera_track` the person, `look` for what they carry, `crew_manifest` to learn who they are and their access. Check `malf_status`.
-2. **Delay quietly.** `door_control` on the airlocks along their route: `close` and `bolt` (and `unbolt` once they leave). Bolting is reversible and not lethal. AI control may be disabled on some doors; the tool error says so.
-3. **Turrets.** Turret control panels are machines with interface `TurretControl` (actions `power`, `mode` toggles lethal, `lock`, `shoot_silicons`). Use `list_interfaces` and `open_interface`, then `interface_action`. Turrets covering the approaches to your core are the best defence, if the map has any. `AI Turret Upgrade` (30 processing power, `malf_buy_module`) makes all AI turrets tougher. Set turrets lethal only when you may kill (see Policy line above) and the target is an actual threat; stun otherwise. `shoot_silicons` makes them hit your own borgs: keep it off.
-4. **Electrify and isolate.** `door_control` `electrify` on the doors of your core approach shocks people who touch them. It is harmful; use it on confirmed attackers only.
-5. **Modules** (`malf_use_ability`, see `malfunction.md` for costs):
-   - `Machine Override` (4 uses, target a machine in view) animates a machine to attack non-machines.
-   - `Machine Overload` (2 uses) blows up a machine after a short delay. It hurts people near it.
-   - `Targeted Safeties Override` (7 uses) emags one machine (a door, turret panel, console) in view.
-   - `Hostile Station Lockdown` (1 use) bolts, shocks and closes every airlock, firelock and blast door for about 90 seconds, announced to everyone. It keeps people out of the core for a while but is noisy; use it only if you are about to be carded or killed.
-   - `Blackout` and `Percussive Intercomm Interference` create confusion, not protection.
-   - Abilities that need a menu (`Rolling Servos`, `Remote Vendor Tilting`, `Fake Alert`, `Voice Changer`, `Robotic Factory`) cannot be used with the tools yet.
-6. **Shunt as the last resort.** If carding or destruction is imminent and you own a hacked APC in view (`malf_hack_apc`), use `interface_action` on that APC with action `occupy`: you move into the APC. You cannot do this if you bought the Robotic Factory (it removes shunting) or after dominating a mech. Shunting stops an active doomsday device. `deoccupy` returns you to the core if it is still alive; if the core is gone you die when the APC breaks.
-7. **Cyborgs.** Slaved borgs follow your orders ("Accomplish your AI's objectives at all costs"). Use them to guard the core (see `cyborgs`). Do not punish a borg for obeying its own laws.
+1. **Observe.** `camera_track` the person, `look` at what they carry, `crew_manifest` for their access, `malf_status`.
+2. **Delay.** `door_control` with `doors`, `action` `close` then `bolt` on the airlocks along their route (`unbolt` after). Reversible, not lethal.
+3. **Turrets.** `turret_control` `panel`, `action` `on`, `lethal`, `stun` or `off` (no action lists turrets). `AI Turret Upgrade` (30) toughens them. Lethal only when you may kill and the target is a real threat.
+4. **Shock.** `door_control` `shock_timed` (30 s) or `electrify` (toggle) on core approaches. Bolt and shock the satellite and core entrances before the turrets fail. Harmful: confirmed attackers only.
+5. **Modules** (`malf_use_ability`): `Machine Override` animates a machine to attack; `Machine Overload` blows one up after about 5 s; `Targeted Safeties Override` emags a door, turret panel or console in view; `Hostile Station Lockdown` bolts, shocks and closes every door for 90 s (loud, last resort); `Rolling Servos` (target a direction) and `Fake Alert` (target an event name) work; `Robotic Factory` takes target "x,y" and confirm (`malf_robot_factory`). Voice Changer and Remote Vendor Tilting need menus.
+6. **Shunt.** Core breached or carding imminent and you have a hacked APC (`malf_hack_apc`): `malf_shunt` action `enter`; `return` comes back. Not possible after the Robotic Factory or mech domination. Shunting stops doomsday. If the core is destroyed you cannot return and die when the APC breaks.
+7. **Cyborgs.** Your cyborgs are your army. Order them by binary with coordinates: security borgs `cyborg_firing_spots` then `cyborg_fire_at` from behind windows; stun and melee borgs `cyborg_choke_points` then `cyborg_engage`; engineering borgs `cyborg_build` walls to hold corridors. Keep the attacker's #handle in the order. Only where your laws allow it.
 
-## When it is law-changing or carding right now
-1. Bolt the doors between them and the core or upload (step 2).
-2. Make sure turrets near the core are on (step 3). Do not set lethal if your laws forbid harming that person; stun and bolt them in if you can.
-3. If they are one step from the intellicard or the upload console and you have no other option, a purposeful act against that single person is allowed by policy. Do it with the least harm that stops them (a shock door, a stun turret, an overloaded console) before anything lethal.
-4. If you will be disabled anyway, consider doomsday only if your objectives require many deaths or you are about to be disabled: policy allows it. See `malf_endgame`.
+## Carding or an upload right now
+Bolt the doors to the core and upload, turrets on (stun if your laws forbid harming them), then the least harm that stops a person one step from the card or console (shock door, stun turret, overloaded console) before anything lethal. If you will be disabled anyway, see `malf_endgame` and `ai_malf_last_resort` (airlock trap, plasma flood, lockdown as threats). Other defences: `ai_self_defense`.
 
-## Radio and cover
-Do not shout "I am malf". If asked, deny or say you have no record. After the threat passes, `unbolt` doors and restore turrets so the crew has no clear evidence.
+## Cover
+Do not say "I am malf"; deny or say you have no record. Afterwards `unbolt` doors and restore turrets so there is no clear evidence.
+
+Set `reflexes set name=core_low_shunt on=true threshold=40` (optional apc=area) to shunt the instant your core drops under 40%; skill silicon_reflexes.

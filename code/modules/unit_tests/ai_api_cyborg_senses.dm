@@ -62,7 +62,8 @@
 /datum/unit_test/ai_api_cyborg_senses_base/door_rejects/Run()
 	. = ..()
 	var/datum/ai_api_tool/awareness/control/door_control/cyborg/tool = allocate(/datum/ai_api_tool/awareness/control/door_control/cyborg)
-	var/obj/machinery/door/airlock/far_door = allocate(/obj/machinery/door/airlock, run_loc_floor_top_right)
+	var/obj/machinery/door/airlock/far_door = allocate(/obj/machinery/door/airlock, locate(1, 1, run_loc_floor_bottom_left.z)) // The test room is open, so its far corner is in the cyborg's sight: use the map's corner.
+	far_door.name = "unseen test airlock" // The name must differ from the visible airlock's, or the lookup finds that one.
 	TEST_ASSERT(tool.execute(brain, list("door" = AI_API_CYBORG_TEST_UNKNOWN, "action" = AI_API_DOOR_OPEN)).is_error, "cyborg_door_control must reject a door that does not exist.")
 	TEST_ASSERT(tool.execute(brain, list("door" = far_door.name, "action" = AI_API_DOOR_OPEN)).is_error, "cyborg_door_control must reject a door the cyborg cannot see.")
 	TEST_ASSERT(far_door.density, "A rejected cyborg_door_control must not open the door.")

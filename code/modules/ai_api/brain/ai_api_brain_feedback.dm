@@ -49,6 +49,8 @@
 		"AI signal lost, unable to sync laws",
 		"No AI selected to sync laws",
 	)
+	if(findtext(text, "--- ") == 1 && findtext(text, " alarms cleared. - ")) // The alarm summary of cleared alarms; a new alarm is never dropped.
+		return TRUE
 	for(var/prefix in noise_prefixes)
 		if(findtext(text, prefix) == 1)
 			return TRUE

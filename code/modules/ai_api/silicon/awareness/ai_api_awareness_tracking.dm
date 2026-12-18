@@ -27,7 +27,8 @@
 		return error("[matches[1]] no longer exists. Call camera_track again with a current name.")
 	ai.attempt_track(target)
 	if(ai.ai_tracking_target == target)
-		return success("Now tracking [matches[1]]. Your eye is in [get_eye_area_name(ai)].")
+		var/gear = describe_gear(target)
+		return success("Now tracking [matches[1]]. Your eye is in [get_eye_area_name(ai)].[gear ? " [gear]" : ""]")
 	return success("Acquiring [matches[1]]. If they do not hold still and the track does not start, try again.")
 
 /// Returns the mobs the AI can track as an assoc list of unique name to mob, humans first. Uses the same can_track check as the player's track list.

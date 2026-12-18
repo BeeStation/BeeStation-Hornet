@@ -23,6 +23,8 @@
 		return
 	// Whoever builds the text escapes speech, but a closing tag must never be able to end the event early.
 	text = replacetext(ai_api_strip_control_chars(text), "</event", "&lt;/event")
+	if(!length(events))
+		gather_started = REALTIMEOFDAY
 	events += new /datum/ai_api_event(kind, text)
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_EVENT, "[kind]: [text]")
 	if(length(events) > AI_API_MAX_EVENTS)

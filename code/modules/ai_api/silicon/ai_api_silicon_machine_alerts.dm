@@ -88,10 +88,12 @@
 
 // Station-wide announcements (priority_announce, minor_announce, level_announce) are only sent to the player list, which holds no clientless AI.
 
-/// Gives every Claude AI brain a station-wide announcement. Called by the announcement procs.
+/// Gives every Claude AI brain a station-wide announcement, and every cyborg brain the security level and shuttle ones. Called by the announcement procs.
 /proc/ai_api_relay_announcement(title, text)
 	for(var/datum/ai_api_brain/ai/brain in SSai_api.brains)
 		brain.hear_announcement(title, text)
+	for(var/datum/ai_api_brain/cyborg/borg_brain in SSai_api.brains)
+		borg_brain.hear_station_news(title, text) // Level and shuttle news only.
 
 /// Queues a station announcement, for example: <announcement title="Priority Announcement">Text</announcement>
 /datum/ai_api_brain/ai/proc/hear_announcement(title, text)

@@ -4,7 +4,7 @@ audience: both
 ---
 # Supermatter basics (numbers from the code)
 
-Every station map (Box, Meta, Kilo, Delta, Cardinal, Flan, Rad, Echo) has exactly one main crystal, `supermatter crystal` (a shard on some variants), in the area `Supermatter Engine` (Flan: `Supermatter Engine Room`), inside the airlocked `Supermatter Chamber`. Other skills: `supermatter_startup_*` (one per map group, find them with list_skills), `supermatter_monitoring`, `supermatter_emergency`. For pumps, filters and gas basics see `atmospherics_basics`.
+Every station map (Box, Meta, Kilo, Delta, Cardinal, Flan, Rad, Echo) has exactly one main crystal, `supermatter crystal` (a shard on some variants), in the area `Supermatter Engine` (Flan: `Supermatter Engine Room`), inside the airlocked `Supermatter Chamber`. Other skills: `supermatter_startup_*` (one per map group, see your skill index), `supermatter_monitoring`, `supermatter_emergency`. For pumps, filters and gas basics see `atmospherics_basics`.
 
 ## Integrity and alerts
 - Integrity % = 100 minus damage. The crystal delaminates when damage goes above 100 (integrity 0).

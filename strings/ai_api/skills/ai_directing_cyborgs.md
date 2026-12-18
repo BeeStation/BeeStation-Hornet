@@ -26,6 +26,9 @@ Send it on binary (`say_radio`, channel "Binary", start with the cyborg's name).
 Template:
 `<Borg name>: rescue Myriam Russell (crit) at 159,150 in Engineering. Drag her to Medbay Central at 122,88 with cyborg_drag_to "122,88". Route checked: 3 doors, all open now. Fire at 150,148, stay east of it. Report when you arrive or if blocked.`
 
+## Standing jobs
+Your state block lists every cyborg and what it does. Give an idle one a standing job, not a single errand ("keep Engineering's APCs and cables repaired; report when done"). A Default cyborg has no tools: tell it to choose a model (engineering first). Idle cyborgs also look for work themselves after a few minutes, but your order replaces that.
+
 ## While it works
 - Do not poll. Its arrival, failure and blockers come to you as events. Use `set_reminder` only as a safety net (a minute or more).
 - When it reports a blocker ("door at 140,120 is bolted", "no route"), re-run `cyborg_route_check` from where it stands, open the door with `door_control` or give a new destination, and answer with new coordinates.

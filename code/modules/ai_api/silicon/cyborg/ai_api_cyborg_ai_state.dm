@@ -1,0 +1,50 @@
+/**
+ * The AI's view of its cyborgs, one short line each, in the state block next to the laws.
+ *
+ * The AI forgot its cyborgs between turns, so each request reminds it who they are and what they do. A cyborg with no
+ * Claude brain is shown as player-controlled.
+ */
+
+/// Returns one line per linked cyborg, or "" when the AI has none.
+/datum/ai_api_brain/ai/proc/get_cyborg_state_section()
+	var/mob/living/silicon/ai/ai_pawn = pawn
+	if(!length(ai_pawn?.connected_robots))
+		return ""
+	var/list/lines = list()
+	var/any_idle = FALSE
+	var/any_order = FALSE
+	for(var/mob/living/silicon/robot/cyborg as anything in ai_pawn.connected_robots)
+		var/datum/ai_api_brain/cyborg/cyborg_brain = cyborg.ai_api_brain
+		if(cyborg_brain?.last_order_time)
+			any_order = TRUE
+		if(cyborg_brain?.idle_since)
+			any_idle = TRUE
+		if(length(lines) < AI_API_CYBORG_STATE_MAX_LISTED)
+			lines += describe_cyborg_state(cyborg, cyborg_brain)
+	if(any_idle && !any_order)
+		lines += AI_API_CYBORG_NUDGE_TEXT
+	return "Your cyborgs:\n[lines.Join("\n")]"
+
+/// Returns the state line of one cyborg: name, model, area, health if hurt, and what it does.
+/datum/ai_api_brain/ai/proc/describe_cyborg_state(mob/living/silicon/robot/cyborg, datum/ai_api_brain/cyborg/cyborg_brain)
+	var/list/parts = list(
+		cyborg.model ? escape_untrusted_text(cyborg.model.name, AI_API_SILICON_MAX_NAME_LENGTH) : "no model",
+		escape_untrusted_text(get_area_name(cyborg, TRUE), AI_API_SILICON_MAX_NAME_LENGTH),
+	)
+	var/health_percent = cyborg.maxHealth ? round(100 * cyborg.health / cyborg.maxHealth) : 0
+	if(health_percent < AI_API_CYBORG_STATE_HEALTHY_PERCENT)
+		parts += "health [health_percent]%"
+	if(cyborg.lockcharge)
+		parts += "locked down"
+	parts += get_cyborg_activity(cyborg, cyborg_brain)
+	return "[escape_untrusted_text(cyborg.real_name, AI_API_SILICON_MAX_NAME_LENGTH)]: [parts.Join(", ")]"
+
+/// Returns what the cyborg is doing, in words for the AI.
+/datum/ai_api_brain/ai/proc/get_cyborg_activity(mob/living/silicon/robot/cyborg, datum/ai_api_brain/cyborg/cyborg_brain)
+	if(cyborg.stat == DEAD)
+		return "DEAD"
+	if(cyborg.client)
+		return "player-controlled"
+	if(!cyborg_brain)
+		return "no brain"
+	return escape_untrusted_text(cyborg_brain.get_activity_text(), AI_API_CYBORG_STATE_MAX_TASK_LENGTH)

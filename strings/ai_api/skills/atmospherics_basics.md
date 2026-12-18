@@ -4,7 +4,7 @@ audience: both
 ---
 # Atmospherics basics
 
-For fixing a breach or bad air see `air_alarms`. For fire and breach events see `fire_and_breach_response`. For engines see the supermatter skills (written separately; use list_skills).
+For fixing a breach or bad air see `air_alarms`. For fire and breach events see `fire_and_breach_response`. For engines see the supermatter skills (see your skill index).
 
 ## Safe numbers (from the code)
 - One atmosphere is 101.325 kPa. Air alarms warn below 50 kPa or above 325 kPa and call it a hazard below 20 kPa or above 550 kPa.

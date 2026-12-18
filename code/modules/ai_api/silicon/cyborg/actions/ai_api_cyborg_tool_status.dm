@@ -21,6 +21,7 @@
 	lines += "Charge: [borg.cell ? "[round(borg.cell.percent())]%" : "no cell"]"
 	lines += "Hand: [describe_hand(borg)]"
 	lines += "Module items: [describe_modules(borg)]"
+	lines += "Weapons: [ai_api_cyborg_describe_weapons(borg)]"
 	return success(jointext(lines, "\n"))
 
 /// Returns what the cyborg holds in each of its module slots.

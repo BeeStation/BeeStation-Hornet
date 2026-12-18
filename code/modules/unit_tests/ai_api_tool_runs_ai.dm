@@ -25,6 +25,7 @@
 	ai = allocate_ai_api_test_ai()
 	brain = allocate(/datum/ai_api_brain/ai)
 	brain.attach(ai)
+	brain.deferred_tool_names = list() // Offer every tool, so the deferred ones are run too.
 	TEST_ASSERT(length(brain.tools_by_name), "attach() must build the brain's tools.")
 	wrong_values = list(AI_API_TEST_WRONG_NUMBER, -1, list("a", 1), list("key" = "value"), huge_text(), "", TRUE)
 	for(var/tool_name in brain.tools_by_name)

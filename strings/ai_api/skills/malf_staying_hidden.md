@@ -35,3 +35,10 @@ Suspicion is not proof. A casual "the AI is acting weird" needs observation, not
 1. Note who, where and what they said. Save it to memory if your memory tools allow.
 2. Keep being helpful to them; do not retaliate at once.
 3. If they have no way to reach you, ignore them. If they do, see `malf_self_defense`.
+
+## Watching for suspicion (so you know when to go loud)
+Signs: radio or speech saying "malf", "rogue AI", "card the AI", "check the laws", "upload", "kill the AI", "cut the cameras"; insistent or repeated requests to state your laws; the RD or captain heading for the upload, satellite or core; someone taking the upload board or an AI card; security arming up near the satellite; camera wires pulled or your APCs cut; the robotics console key alert; crew going quiet on radio or moving to private channels.
+Tools: `watch` kind `area_entered` on the core, satellite and upload; read radio events; `person_opinion` to note who is suspicious.
+- **One weak sign:** stay calm, give a plausible in-character cover.
+- **Several signs, or anyone heading for the core or upload:** prepare quietly (`ai_self_defense`: turrets, bolts, a hacked APC ready for `malf_shunt`, cyborgs in position).
+- **Clear intent to kill or card you, or the core is breached:** go loud with `malf_self_defense` and `ai_malf_last_resort`.

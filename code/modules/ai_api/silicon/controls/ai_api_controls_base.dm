@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/control
 
-/// Returns why the silicon cannot act now, or null if it can. Like a click, this also uses up its click delay.
+/// Returns why the silicon cannot act now, or null if it can. This also spends one action of the rolling control budget.
 /datum/ai_api_tool/awareness/control/proc/get_control_problem(mob/living/silicon/viewer, need_eye = TRUE)
 	return viewer.ai_api_control_problem(need_eye)
 
@@ -21,7 +21,7 @@
 	for(var/turf/seen as anything in RANGE_TURFS(AI_API_CONTROL_RANGE, center))
 		if(!scan.can_see_turf(viewer, seen))
 			continue
-		var/ring = min(get_dist(center, seen), AI_API_CONTROL_RANGE) + 1
+		var/ring = clamp(get_dist(center, seen), 0, AI_API_CONTROL_RANGE) + 1 // get_dist is -1 for the eye's own turf.
 		for(var/atom/movable/thing as anything in seen)
 			if(istype(thing, thing_type) && thing.invisibility <= viewer.see_invisible && viewer.can_interact_with(thing))
 				LAZYADD(by_distance[ring], thing)

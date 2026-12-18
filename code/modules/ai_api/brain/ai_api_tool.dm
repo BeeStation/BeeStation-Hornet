@@ -25,6 +25,9 @@
 
 /// Returns the definition sent to the API.
 /datum/ai_api_tool/proc/get_definition()
+	var/compact_description = get_compact_description()
+	if(compact_description)
+		return list("name" = name, "description" = compact_description, "input_schema" = ai_api_strip_property_descriptions(input_schema))
 	return list("name" = name, "description" = description, "input_schema" = input_schema)
 
 /// Runs the tool for a brain and returns a /datum/ai_api_tool_result. input is the model's arguments: untrusted.
@@ -51,6 +54,8 @@
 /datum/ai_api_tool/proc/get_usage_line()
 	if(!islist(input_schema))
 		return ""
+	if(get_compact_description())
+		return get_full_usage_line()
 	var/list/properties = input_schema["properties"]
 	var/list/required = input_schema["required"]
 	var/list/arguments = list()

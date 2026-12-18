@@ -23,6 +23,8 @@
 		get_location_text(),
 		get_task_text(),
 		task_list?.get_context_text(),
+		get_watch_section(),
+		get_reflex_section(),
 	)
 
 /**
@@ -45,6 +47,8 @@
 /// Returns the cyborg's name, module and the items it has equipped.
 /datum/ai_api_brain/cyborg/proc/get_model_text()
 	var/mob/living/silicon/robot/robot_pawn = pawn
+	if(robot_pawn.model?.type == /obj/item/robot_model)
+		return "You are [escape_untrusted_text(robot_pawn.real_name, AI_API_SILICON_MAX_NAME_LENGTH)]. [AI_API_CYBORG_DEFAULT_MODEL_TEXT]"
 	var/model_name = robot_pawn.model ? escape_untrusted_text(robot_pawn.model.name, AI_API_SILICON_MAX_NAME_LENGTH) : "none"
 	var/list/item_names = list()
 	for(var/obj/item/held_item in robot_pawn.held_items)

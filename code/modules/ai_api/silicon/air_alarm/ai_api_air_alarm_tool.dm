@@ -24,7 +24,7 @@
 		"external_target" = number_property("kPa of the room at which the vent stops.", 0, ATMOS_PUMP_MAX_PRESSURE),
 	)
 	var/list/properties = list(
-		"target" = text_property("Alarm name, \"x,y\" or #handle. The eye follows if cameras cover it.", AI_API_UI_MAX_TARGET_LENGTH),
+		"target" = text_property("Area name (\"Engineering\"), alarm name, \"x,y\" or #handle.", AI_API_UI_MAX_TARGET_LENGTH),
 		"devices" = list("type" = "array", "items" = list("type" = "string"), "maxItems" = AI_API_AIR_ALARM_MAX_DEVICES, "description" = "#handles of vents or scrubbers to change. Default: all of the alarm's."),
 		"scrubbers" = list("type" = "object", "properties" = scrubber_properties, "description" = "Scrubber settings."),
 		"vents" = list("type" = "object", "properties" = vent_properties, "description" = "Vent settings."),
@@ -33,7 +33,7 @@
 	return make_schema(properties, list("target"))
 
 /datum/ai_api_tool/awareness/interface/air_alarm/execute(datum/ai_api_brain/brain, list/input)
-	var/list/resolved = resolve(brain, input)
+	var/list/resolved = resolve_by_area(brain, input) || resolve(brain, input)
 	if(resolved[3])
 		return error(resolved[3])
 	var/mob/living/silicon/viewer = resolved[1]

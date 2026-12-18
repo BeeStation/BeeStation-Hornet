@@ -50,6 +50,7 @@
 	brain = allocate(/datum/ai_api_brain/cyborg)
 	brain.attach(robot)
 	TEST_ASSERT(brain.is_attached(), "The brain must attach to the cyborg.")
+	brain.deferred_tool_names = list() // Offer every tool, so the deferred ones are run too.
 	TEST_ASSERT_EQUAL(length(brain.tools_by_name), length(brain.get_tool_types()), "Every tool of the brain must have a unique name.")
 	apply_state()
 	run_every_tool()

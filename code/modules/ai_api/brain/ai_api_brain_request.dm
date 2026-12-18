@@ -11,6 +11,8 @@
 
 /// Sends the current history to the model as part of a turn.
 /datum/ai_api_brain/proc/send_turn_request()
+	refresh_tools()
+	offer_tools()
 	last_request_time = REALTIMEOFDAY
 	var/message_count = length(history)
 	var/list/body = build_request_body(message_count, list(message_count, last_sent_count))
@@ -50,9 +52,14 @@
 /datum/ai_api_brain/proc/get_thinking_config()
 	return list("type" = AI_API_THINKING_TYPE, "display" = AI_API_THINKING_DISPLAY)
 
-/// Returns the beta headers needed when a compaction block is, or may be, in the request.
-/datum/ai_api_brain/proc/get_beta_headers()
-	return compaction_block ? list(AI_API_BETA_COMPACTION) : null
+/// Returns the beta headers the request needs: compaction when a block is or may be in it, and inline tools when tools are deferred.
+/datum/ai_api_brain/proc/get_beta_headers(compacting = FALSE)
+	var/list/headers = list()
+	if(compacting || compaction_block)
+		headers += AI_API_BETA_COMPACTION
+	if(defer_tools)
+		headers += AI_API_BETA_INLINE_TOOLS
+	return length(headers) ? headers : null
 
 /// Returns the compaction block, then the first message_count history messages. At most three breakpoints are added.
 /datum/ai_api_brain/proc/build_messages(message_count, list/breakpoint_counts)
@@ -63,7 +70,10 @@
 		messages += list(list("role" = "assistant", "content" = list(block)))
 	for(var/i in 1 to min(message_count, length(history)))
 		var/list/message = history[i]
-		if(i in breakpoint_counts)
+		if((i in breakpoint_counts) && i > 1 && message["role"] == "system")
+			// A tool offer message is not documented to take cache_control: the breakpoint goes on the user message before it.
+			messages[length(messages)] = with_cache_breakpoint(history[i - 1])
+		else if(i in breakpoint_counts)
 			message = with_cache_breakpoint(message)
 		messages += list(message)
 	return messages

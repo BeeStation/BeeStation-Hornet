@@ -1,0 +1,237 @@
+/// Spawns a cyborg that watches, a brain for it and a human to watch. A cyborg sees without cameras, and the tools only read the pawn and its handles, so the AI brain type serves.
+/datum/unit_test/ai_api_watch_base
+	abstract_type = /datum/unit_test/ai_api_watch_base
+	/// The cyborg whose eyes the watches use.
+	var/mob/living/silicon/robot/cyborg
+	/// The brain that plays it.
+	var/datum/ai_api_brain/ai/brain
+	/// The watch tool.
+	var/datum/ai_api_tool/watch/tool
+	/// A person the watches are about.
+	var/mob/living/carbon/human/person
+
+/datum/unit_test/ai_api_watch_base/Run()
+	cyborg = allocate(/mob/living/silicon/robot, run_loc_floor_bottom_left)
+	brain = new
+	brain.pawn = cyborg
+	cyborg.ai_api_brain = brain
+	tool = allocate(/datum/ai_api_tool/watch)
+	person = allocate(/mob/living/carbon/human/consistent, locate(world.maxx - 1, world.maxy - 1, run_loc_floor_bottom_left.z)) // Far from the cyborg, beyond any view.
+	person.real_name = "Testy Watchee"
+	person.name = "Testy Watchee"
+	TEST_ASSERT(get_dist(cyborg, person) > AI_API_CYBORG_SIGHT_RANGE, "The person must start out of the cyborg's sight.")
+
+/datum/unit_test/ai_api_watch_base/Destroy()
+	cyborg?.ai_api_brain = null
+	if(brain)
+		brain.pawn = null
+		qdel(brain)
+	return ..()
+
+/// Starts a watch through the tool and returns the result.
+/datum/unit_test/ai_api_watch_base/proc/start(kind, list/extra)
+	var/list/input = list("action" = "start", "kind" = kind)
+	if(extra)
+		input += extra
+	return tool.execute(brain, input)
+
+/// Moves the person next to the cyborg.
+/datum/unit_test/ai_api_watch_base/proc/bring_person_near()
+	person.forceMove(get_step(run_loc_floor_bottom_left, EAST))
+
+/// Runs the shared timer's pass for the brain's watches.
+/datum/unit_test/ai_api_watch_base/proc/run_pass()
+	brain.get_watches().run_pass(AI_API_WATCH_SLOW_TICKS * AI_API_WATCH_QUICK_TICKS) // Divisible by every check interval.
+
+/// Checks every kind has a name and a help line, and the tool offers them all.
+/datum/unit_test/ai_api_watch_base/kinds_are_complete
+
+/datum/unit_test/ai_api_watch_base/kinds_are_complete/Run()
+	. = ..()
+	var/list/kinds = ai_api_watch_kinds()
+	for(var/kind in list("person_seen", "person_lost", "person_health", "person_area", "area_entered", "door_opened", "area_air", "apc_power", "person_down", "radio_phrase", "item_carried", "crew_manifest_change", "supermatter_threshold", "borg_damaged", "canister_or_pump_state"))
+		TEST_ASSERT(kinds[kind], "Kind [kind] is missing.")
+		var/watch_type = kinds[kind]
+		var/datum/ai_api_watch/watch = new watch_type()
+		TEST_ASSERT(length(watch.help), "Kind [kind] has no help line.")
+		qdel(watch)
+	var/list/offered = tool.input_schema["properties"]["kind"]["enum"]
+	TEST_ASSERT_EQUAL(length(offered), length(kinds), "The tool must offer every kind.")
+
+/// Checks bad input gives an error that says what was wrong and the usage of the kind.
+/datum/unit_test/ai_api_watch_base/bad_input_errors
+
+/datum/unit_test/ai_api_watch_base/bad_input_errors/Run()
+	. = ..()
+	var/datum/ai_api_tool_result/result = start("person_seen")
+	TEST_ASSERT(result.is_error && findtext(result.text, "target is missing") && findtext(result.text, "Usage for person_seen"), "A missing target must say so with the usage: [result.text]")
+	result = start("person_seen", list("target" = "Nobody Atall"))
+	TEST_ASSERT(result.is_error && findtext(result.text, "Nobody is called"), "An unknown name must say so: [result.text]")
+	result = start("door_opened", list("target" = "[person.name]"))
+	TEST_ASSERT(result.is_error && findtext(result.text, "not a handle"), "A door needs a handle: [result.text]")
+	result = start("nonsense")
+	TEST_ASSERT(result.is_error && findtext(result.text, "kind is missing or unknown"), "An unknown kind must list the kinds: [result.text]")
+	result = start("person_seen", list("target" = "Testy Watchee", "minutes" = 99))
+	TEST_ASSERT(result.is_error && findtext(result.text, "minutes"), "A too long watch must be refused: [result.text]")
+	TEST_ASSERT(!length(brain.get_watches().watches), "No failed start may leave a watch behind.")
+
+/// Checks person_seen fires once when the person comes into view, and then is gone.
+/datum/unit_test/ai_api_watch_base/person_seen_fires_once
+
+/datum/unit_test/ai_api_watch_base/person_seen_fires_once/Run()
+	. = ..()
+	var/datum/ai_api_tool_result/result = start("person_seen", list("target" = "Testy Watchee"))
+	TEST_ASSERT(!result.is_error, "Starting person_seen must work: [result.text]")
+	TEST_ASSERT(findtext(brain.get_watch_section(), "person_seen Testy Watchee (10m left)"), "The state line must list the watch: [brain.get_watch_section()]")
+	run_pass()
+	TEST_ASSERT_EQUAL(length(brain.events), 0, "Nothing may fire while the person is out of sight.")
+	bring_person_near()
+	run_pass()
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "The watch must fire when the person is in view.")
+	var/datum/ai_api_event/event = brain.events[1]
+	TEST_ASSERT(findtext(event.text, "Watch #1 person_seen") && findtext(event.text, "visible now"), "The event must say what happened: [event.text]")
+	TEST_ASSERT_EQUAL(brain.get_watch_section(), "", "A fired one-shot watch must be gone from the state line.")
+	result = start("person_seen", list("target" = "Testy Watchee"))
+	TEST_ASSERT(result.is_error && findtext(result.text, "visible now"), "Watching someone already in view must be refused: [result.text]")
+
+/// Checks the limit, cancelling, listing and expiry.
+/datum/unit_test/ai_api_watch_base/limit_cancel_expiry
+
+/datum/unit_test/ai_api_watch_base/limit_cancel_expiry/Run()
+	. = ..()
+	for(var/i in 1 to AI_API_WATCH_MAX)
+		var/datum/ai_api_tool_result/started = start("person_seen", list("target" = "Testy Watchee"))
+		TEST_ASSERT(!started.is_error, "Watch [i] must start: [started.text]")
+	var/datum/ai_api_tool_result/result = start("person_seen", list("target" = "Testy Watchee"))
+	TEST_ASSERT(result.is_error && findtext(result.text, "most allowed"), "An eleventh watch must be refused: [result.text]")
+	result = tool.execute(brain, list("action" = "cancel", "id" = 1))
+	TEST_ASSERT(!result.is_error, "Cancelling a watch must work: [result.text]")
+	result = tool.execute(brain, list("action" = "cancel", "id" = 1))
+	TEST_ASSERT(result.is_error && findtext(result.text, "no watch #1"), "Cancelling twice must say so: [result.text]")
+	result = tool.execute(brain, list("action" = "list"))
+	TEST_ASSERT(!result.is_error && !findtext(result.text, "#1 ") && findtext(result.text, "#2 "), "The list must show the rest: [result.text]")
+	var/datum/ai_api_watch_set/watch_set = brain.get_watches()
+	for(var/datum/ai_api_watch/watch as anything in watch_set.watches)
+		watch.expires_at = world.time - 1
+	run_pass()
+	TEST_ASSERT_EQUAL(length(watch_set.watches), 0, "Expired watches must be dropped.")
+	TEST_ASSERT(!(watch_set in GLOB.ai_api_watch_sets), "A set without watches must leave the shared timer.")
+
+/// Checks a door watch repeats on open and on bolts, and takes handles only.
+/datum/unit_test/ai_api_watch_base/door_opened_repeats
+
+/datum/unit_test/ai_api_watch_base/door_opened_repeats/Run()
+	. = ..()
+	var/obj/machinery/door/airlock/airlock = allocate(/obj/machinery/door/airlock, get_step(run_loc_floor_bottom_left, NORTH))
+	var/handle = brain.get_handles().issue(airlock)
+	var/datum/ai_api_tool_result/result = start("door_opened", list("target" = handle))
+	TEST_ASSERT(!result.is_error, "Watching a door by handle must work: [result.text]")
+	SEND_SIGNAL(airlock, COMSIG_AIRLOCK_OPEN, FALSE)
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "Opening the door must fire the watch.")
+	TEST_ASSERT(length(brain.get_watch_section()), "A repeating watch must stay after it fired.")
+	qdel(airlock)
+	TEST_ASSERT_EQUAL(length(brain.get_watch_section()), 0, "A watch must end when its door is deleted.")
+	TEST_ASSERT_EQUAL(length(brain.events), 2, "The brain must be told that the watch ended.")
+
+/// Checks person_health fires when the person falls under the threshold.
+/datum/unit_test/ai_api_watch_base/person_health_fires
+
+/datum/unit_test/ai_api_watch_base/person_health_fires/Run()
+	. = ..()
+	bring_person_near()
+	var/datum/ai_api_tool_result/result = start("person_health", list("target" = "Testy Watchee", "threshold" = 50))
+	TEST_ASSERT(!result.is_error, "Starting person_health must work: [result.text]")
+	person.adjustToxLoss(60, forced = TRUE) // Brute needs a body type the dummy test call does not give.
+	person.updatehealth()
+	TEST_ASSERT(person.health < 50, "The test damage must lower health under 50, was [person.health].")
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "Falling under the threshold must fire the watch.")
+	var/datum/ai_api_event/event = brain.events[1]
+	TEST_ASSERT(findtext(event.text, "health fell to"), "The event must say the health: [event.text]")
+
+/// Checks that deleting the brain removes its watches from the shared timer.
+/datum/unit_test/ai_api_watch_base/brain_deletion_cleans_up
+
+/datum/unit_test/ai_api_watch_base/brain_deletion_cleans_up/Run()
+	. = ..()
+	start("person_seen", list("target" = "Testy Watchee"))
+	var/datum/ai_api_watch_set/watch_set = brain.get_watches()
+	TEST_ASSERT(watch_set in GLOB.ai_api_watch_sets, "A set with a watch must be on the shared timer.")
+	var/datum/ai_api_brain/ai/doomed = brain
+	brain = null
+	cyborg.ai_api_brain = null
+	doomed.pawn = null
+	qdel(doomed)
+	TEST_ASSERT(!(watch_set in GLOB.ai_api_watch_sets), "A deleted brain's watches must leave the shared timer.")
+	TEST_ASSERT_EQUAL(GLOB.ai_api_watch_timer, null, "The shared timer must stop when nothing is watched.")
+
+/// Checks radio_phrase matches whole words, case-insensitively, on the right channel only.
+/datum/unit_test/ai_api_watch_base/radio_phrase_matches_words
+
+/datum/unit_test/ai_api_watch_base/radio_phrase_matches_words/Run()
+	. = ..()
+	var/datum/ai_api_tool_result/result = start("radio_phrase", list("target" = "Malf, card the AI", "channel" = "Science"))
+	TEST_ASSERT(!result.is_error, "Starting radio_phrase must work: [result.text]")
+	brain.queue_event(AI_API_EVENT_RADIO, "<radio channel=\"Science\" speaker=\"Bob\" job=\"x\">The malfunctioning AI is cardinal!</radio>")
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "A word that only contains the phrase must not fire.")
+	brain.queue_event(AI_API_EVENT_RADIO, "<radio channel=\"Common\" speaker=\"Bob\" job=\"x\">malf!</radio>")
+	TEST_ASSERT_EQUAL(length(brain.events), 2, "Another channel must not fire.")
+	brain.queue_event(AI_API_EVENT_RADIO, "<radio channel=\"Science\" speaker=\"Bob\" job=\"x\">We should CARD the ai now.</radio>")
+	TEST_ASSERT_EQUAL(length(brain.events), 4, "The phrase must fire the watch, after the radio line itself.")
+	var/datum/ai_api_event/event = brain.events[4]
+	TEST_ASSERT(findtext(event.text, "radio_phrase") && findtext(event.text, "Bob"), "The event must say who: [event.text]")
+	result = start("radio_phrase", list("target" = "a, b, c, d, e, f"))
+	TEST_ASSERT(result.is_error && findtext(result.text, "1 to [AI_API_WATCH_MAX_PHRASES]"), "Too many phrases must be refused: [result.text]")
+
+/// Checks item_carried reports someone holding an item kind once, and refuses an unknown kind.
+/datum/unit_test/ai_api_watch_base/item_carried_reports_holder
+
+/datum/unit_test/ai_api_watch_base/item_carried_reports_holder/Run()
+	. = ..()
+	var/datum/ai_api_tool_result/result = start("item_carried", list("item" = "bogus"))
+	TEST_ASSERT(result.is_error && findtext(result.text, "unknown"), "An unknown item kind must be refused: [result.text]")
+	result = start("item_carried", list("item" = "emag"))
+	TEST_ASSERT(!result.is_error, "Starting item_carried must work: [result.text]")
+	bring_person_near()
+	var/obj/item/card/emag/card = allocate(/obj/item/card/emag)
+	person.put_in_hands(card)
+	run_pass()
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "Holding the item in view must fire the watch.")
+	run_pass()
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "The same holder must not be reported twice.")
+
+/// Checks person_down fires when the person is stunned, and recover fires when they get up.
+/datum/unit_test/ai_api_watch_base/person_down_both_ways
+
+/datum/unit_test/ai_api_watch_base/person_down_both_ways/Run()
+	. = ..()
+	bring_person_near()
+	var/datum/ai_api_tool_result/result = start("person_down", list("target" = "Testy Watchee"))
+	TEST_ASSERT(!result.is_error, "Starting person_down must work: [result.text]")
+	person.Stun(10 SECONDS)
+	run_pass()
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "Being stunned must fire the watch.")
+	result = start("person_down", list("target" = "Testy Watchee"))
+	TEST_ASSERT(result.is_error && findtext(result.text, "already stunned"), "Watching someone already down must say so: [result.text]")
+	result = start("person_down", list("target" = "Testy Watchee", "recover" = TRUE))
+	TEST_ASSERT(!result.is_error, "Waiting for recovery must work: [result.text]")
+	person.SetStun(0)
+	run_pass()
+	TEST_ASSERT_EQUAL(length(brain.events), 2, "Getting up must fire the recover watch.")
+
+/// Checks canister_or_pump_state fires when the device is switched, and refuses anything else.
+/datum/unit_test/ai_api_watch_base/device_state_changes
+
+/datum/unit_test/ai_api_watch_base/device_state_changes/Run()
+	. = ..()
+	var/obj/machinery/atmospherics/components/binary/pump/pump = allocate(/obj/machinery/atmospherics/components/binary/pump, get_step(run_loc_floor_bottom_left, NORTH))
+	pump.set_machine_stat(pump.machine_stat & ~NOPOWER)
+	pump.set_is_operational(TRUE)
+	SSair.stop_processing_machine(pump)
+	pump.on = FALSE
+	var/datum/ai_api_tool_result/result = start("canister_or_pump_state", list("target" = brain.get_handles().issue(person)))
+	TEST_ASSERT(result.is_error && findtext(result.text, "not a pump"), "A person is not a device: [result.text]")
+	result = start("canister_or_pump_state", list("target" = brain.get_handles().issue(pump)))
+	TEST_ASSERT(!result.is_error, "Watching a pump by handle must work: [result.text]")
+	pump.on = TRUE
+	run_pass()
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "Switching the pump must fire the watch.")

@@ -9,9 +9,25 @@
 /mob/living/silicon/proc/ai_api_problem(need_eye = TRUE)
 	return "You cannot use that kind of sense."
 
-/// Returns why this silicon cannot click things now, or null if it can. Like a click, this also uses up the click delay.
+/// Returns why this silicon cannot click things now, or null if it can. A refusal that is only about speed says how long to wait.
 /mob/living/silicon/proc/ai_api_control_problem(need_eye = TRUE)
 	return "You cannot use that kind of sense."
+
+/// When this silicon made its recent control actions, oldest first. Only the last AI_API_CONTROL_BUDGET_WINDOW is kept.
+/mob/living/silicon/var/list/ai_api_control_times
+
+/// Uses one control action of the rolling budget and returns null, or returns the refusal with the seconds to wait if the budget is spent.
+/mob/living/silicon/proc/ai_api_spend_control_action()
+	if(!ai_api_control_times)
+		ai_api_control_times = list()
+	var/oldest_allowed = world.time - AI_API_CONTROL_BUDGET_WINDOW
+	while(length(ai_api_control_times) && ai_api_control_times[1] <= oldest_allowed)
+		ai_api_control_times.Cut(1, 2)
+	if(length(ai_api_control_times) >= AI_API_CONTROL_BUDGET)
+		var/wait_seconds = round((ai_api_control_times[1] + AI_API_CONTROL_BUDGET_WINDOW - world.time) / (1 SECONDS), 0.1)
+		return "You have made [AI_API_CONTROL_BUDGET] control actions in the last [AI_API_CONTROL_BUDGET_WINDOW / (1 SECONDS)] seconds, as many as a player could. Wait [max(wait_seconds, 0.1)] seconds, then try again."
+	ai_api_control_times += world.time
+	return null
 
 /// Returns why this silicon cannot use interfaces now, or null if it can.
 /mob/living/silicon/proc/ai_api_ui_problem()
@@ -50,10 +66,7 @@
 		return problem
 	if(control_disabled)
 		return "Your wireless control is disabled."
-	if(world.time <= next_click)
-		return "You are acting too fast. Try again in a moment."
-	next_click = world.time + AI_API_CONTROL_CLICK_DELAY
-	return null
+	return ai_api_spend_control_action()
 
 /mob/living/silicon/ai/ai_api_ui_problem()
 	if(stat == DEAD)

@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/control/door_control/cyborg
 	name = "cyborg_door_control"
-	description = "Control an airlock you can see via your wireless interface: open, close, bolt, unbolt, electrify, unelectrify, emergency access or bolt lights. Fails if AI control is off, or it is welded, bolted, unpowered, no access or out of range."
+	description = "Open, close, bolt or electrify (shock) airlocks you can see, by name, \"x,y\" or #handle. doors does up to 12 at once. Needs power, access and range."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 

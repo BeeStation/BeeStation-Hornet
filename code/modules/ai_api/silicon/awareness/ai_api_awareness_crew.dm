@@ -54,12 +54,14 @@
 		var/line = describe_sensor(sensor)
 		if(filter && !findtext(lowertext(line), filter))
 			continue
-		if(matched++ < AI_API_AWARE_MAX_CREW)
+		if(matched++ < result_cap(AI_API_AWARE_MAX_CREW))
 			lines += line
 	if(!matched)
 		return success("No crew sensors match.")
-	if(matched > AI_API_AWARE_MAX_CREW)
-		lines += "...and [matched - AI_API_AWARE_MAX_CREW] more. Use filter."
+	if(matched > length(lines))
+		var/hidden = matched - length(lines)
+		lines += "...and [hidden] more. Use filter."
+		add_large_search_hint(lines, "crew", hidden)
 	return success(lines.Join("\n"))
 
 /// Returns the one-line text for a crew monitor entry. Fields the sensor level hides are left out.

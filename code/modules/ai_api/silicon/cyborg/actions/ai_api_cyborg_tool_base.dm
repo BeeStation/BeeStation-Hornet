@@ -26,7 +26,7 @@
 			continue
 		if(is_type_in_typecache(thing, ignored_types))
 			continue
-		LAZYADD(by_distance[min(get_dist(borg, thing), AI_API_BORG_VIEW_RANGE) + 1], thing)
+		LAZYADD(by_distance[clamp(get_dist(borg, thing), 0, AI_API_BORG_VIEW_RANGE) + 1], thing)
 	var/list/sorted = list()
 	for(var/list/ring in by_distance) // Not as anything: empty rings are null, and list += null adds a null.
 		sorted += ring

@@ -34,7 +34,7 @@
  */
 /datum/ai_api_brain/silicon/proc/on_pawn_damaged(mob/living/silicon/source, damage_type, amount, forced)
 	SIGNAL_HANDLER
-	if(amount <= 0 || !COOLDOWN_FINISHED(src, damage_event_cooldown) || !can_act())
+	if(amount <= 0 || !COOLDOWN_FINISHED(src, damage_event_cooldown) || !can_act() || reflex_set?.covers_damage())
 		return
 	COOLDOWN_START(src, damage_event_cooldown, AI_API_SILICON_DAMAGE_EVENT_COOLDOWN)
 	var/health_percent = source.maxHealth ? round(100 * source.health / source.maxHealth) : 0
@@ -45,7 +45,15 @@
 	return "You are being damaged."
 
 /datum/ai_api_brain/ai/get_damage_hint()
-	return "Your core is being damaged. Use view_core and look to see who or what is doing it."
+	var/hint = "Your core is being damaged. Use view_core and look to see who or what is doing it, then defend it"
+	var/mob/living/silicon/ai/ai_pawn = pawn
+	if(!istype(ai_pawn) || !ai_api_get_malf_datum(ai_pawn))
+		return "[hint] (skill ai_self_defense)."
+	hint = malf_defense_sent ? "[hint] (skill malf_self_defense)." : get_first_malf_defense_hint(hint)
+	var/health_percent = ai_pawn.maxHealth ? round(100 * ai_pawn.health / ai_pawn.maxHealth) : 0
+	if(health_percent > AI_API_MALF_CORE_LOW_PERCENT || !length(ai_api_get_hacked_apcs(ai_pawn)) || !ai_pawn.can_shunt)
+		return hint
+	return "[hint] Core at [health_percent]%: shunt with malf_shunt to survive."
 
 /datum/ai_api_brain/cyborg/get_damage_hint()
 	return "Your body is being damaged. Use cyborg_look to see who or what is doing it."

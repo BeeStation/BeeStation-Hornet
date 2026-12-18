@@ -57,6 +57,10 @@
 	if(job)
 		details += job
 	details += get_state_text(creature)
+	if(ishuman(creature))
+		var/gear = describe_gear(creature)
+		if(gear)
+			details += gear
 	return "[label] ([details.Join(", ")]) [describe_position(center, creature)]"
 
 /// Returns the job on the ID the creature wears in plain sight, or null.
@@ -86,7 +90,7 @@
 /// Returns where a thing is relative to the eye, with its coordinates.
 /datum/ai_api_tool/awareness/sight/look/proc/describe_position(turf/center, atom/thing)
 	var/distance = get_dist(center, thing)
-	if(!distance)
+	if(distance <= 0)
 		return "at the eye [ai_api_coord_text(thing)]"
 	return "[distance] tile[distance == 1 ? "" : "s"] [dir2text(get_dir(center, thing))] [ai_api_coord_text(thing)]"
 
@@ -137,4 +141,7 @@
 /// Returns the examine text of a thing without markup, capped.
 /datum/ai_api_tool/awareness/sight/examine/proc/examine_text(mob/living/silicon/viewer, atom/thing)
 	var/text = strip_markup(jointext(thing.examine(viewer), "\n"))
+	var/gear = describe_gear(thing)
+	if(gear)
+		text += "\n[gear]"
 	return copytext(text, 1, AI_API_AWARE_MAX_EXAMINE_LENGTH + 1)

@@ -22,7 +22,7 @@
 		var/area_name = get_area_name(cameras[tag], TRUE)
 		if(area_filter && !findtext(lowertext(area_name), area_filter))
 			continue
-		if(shown >= AI_API_AWARE_MAX_CAMERAS)
+		if(shown >= result_cap(AI_API_AWARE_MAX_CAMERAS))
 			skipped++
 			continue
 		LAZYADD(tags_by_area[area_name], tag)
@@ -34,6 +34,7 @@
 		lines += "[area_name]: [tags_by_area[area_name].Join("; ")]"
 	if(skipped)
 		lines += "...and [skipped] more cameras. Use area_filter to see them."
+		add_large_search_hint(lines, "cameras", skipped)
 	return success(lines.Join("\n"))
 
 /// Moves the AI's eye to a camera, as clicking it in the camera list does.

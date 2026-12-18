@@ -44,8 +44,9 @@ Some modules give limited uses; buying again adds uses.
 - Being known as malf makes the crew hostile; secrecy and cover help.
 
 ## Tools and focused skills
-- Tools: `malf_status` (power, abilities, cooldowns), `malf_list_modules`, `malf_buy_module`, `malf_use_ability` (use an owned ability; targeted ones need a machine name in view), `malf_hack_apc`. Abilities that need a menu (Robotic Factory, Fake Alert, Voice Changer, Rolling Servos, Remote Vendor Tilting) cannot be used with the tools yet.
-- `malf_staying_hidden`: cover, what the crew notices, spotting suspicion, listening.
+- Tools: `malf_status`, `malf_list_modules`, `malf_buy_module`, `malf_use_ability` (targeted ones need a machine name in view; Rolling Servos a direction; Fake Alert an event name), `malf_hack_apc`, `malf_shunt` (list, enter, return; shunt when the core is breached). Abilities that need a menu (Voice Changer, Remote Vendor Tilting) cannot be used with the tools yet.
+- `malf_robot_factory`: placing the Robotic Factory and converting crew into cyborgs.
+- `malf_staying_hidden`: cover, what the crew notices, watching for suspicion so you know when to go loud, listening.
 - `malf_apc_hacking`: choosing APCs and the hack flow.
 - `malf_self_defense`: protecting the core and responding to carding or law changes.
 - `malf_endgame`: doomsday and plasma flooding.

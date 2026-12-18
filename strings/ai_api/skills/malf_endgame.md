@@ -32,3 +32,6 @@ Only after step 3 above or any delta alert. Purpose: kill or drive off crew usin
 - Do not flood before doomsday or delta.
 - Do not use the flood against a crew member your zeroth law or visible law still protects.
 - Do not announce your plan; the crew learns by the effects.
+
+## See also
+`ai_malf_last_resort`: the options as bargaining threats with timings, including the airlock trap and spacing a room.

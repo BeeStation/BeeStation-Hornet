@@ -27,9 +27,9 @@
 /// Largest magnitude of a number param. Negative numbers are refused: they are a classic exploit (audit 3.4).
 #define AI_API_UI_MAX_NUMBER 1000000
 /// Actions one brain may run per AI_API_UI_RATE_WINDOW.
-#define AI_API_UI_MAX_ACTIONS_PER_WINDOW 30
+#define AI_API_UI_MAX_ACTIONS_PER_WINDOW 60
 /// Length of the action rate window.
-#define AI_API_UI_RATE_WINDOW (1 MINUTES)
+#define AI_API_UI_RATE_WINDOW (10 SECONDS)
 
 /// Refs remembered per open interface. Refs in params must have been seen in the interface's data.
 #define AI_API_UI_MAX_TRACKED_REFS 2000

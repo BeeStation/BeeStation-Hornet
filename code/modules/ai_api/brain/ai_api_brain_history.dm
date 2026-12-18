@@ -9,12 +9,12 @@
 		return FALSE
 	return compact_requested || last_total_tokens > SSai_api.compact_threshold
 
-/// Returns TRUE if the messages of the last request can be summarised: no backoff, no open tool call, ending on a user message.
+/// Returns TRUE if the messages of the last request can be summarised: no backoff, no open tool call, ending on a user or system message.
 /datum/ai_api_brain/proc/can_compact()
 	if(compaction_cooldown > 0 || last_sent_count <= 0 || last_sent_count > length(history) || has_unanswered_tool_use())
 		return FALSE
 	var/list/last_sent_message = history[last_sent_count]
-	return last_sent_message["role"] == "user"
+	return last_sent_message["role"] != "assistant"
 
 /// Asks for a compaction after the current turn. Used by the compact_history tool.
 /datum/ai_api_brain/proc/request_compaction()
@@ -29,7 +29,7 @@
 	body["max_tokens"] = AI_API_COMPACTION_MAX_TOKENS
 	body["compaction"] = list("type" = "summarize", "instructions" = AI_API_COMPACTION_INSTRUCTIONS)
 	var/datum/callback/on_complete = CALLBACK(src, PROC_REF(on_compaction_response))
-	pending_request = SSai_api.send_request(body, on_complete, "[source_name] (compaction)", FALSE, list(AI_API_BETA_COMPACTION))
+	pending_request = SSai_api.send_request(body, on_complete, "[source_name] (compaction)", FALSE, get_beta_headers(TRUE))
 	if(!pending_request)
 		compaction_cooldown = AI_API_COMPACTION_RETRY_TURNS
 
@@ -63,5 +63,6 @@
 	last_sent_count = 0
 	prior_sent_count = 0
 	last_total_tokens = 0
+	forget_offered_tools()
 	last_compaction_time = world.time
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_COMPACTION, summary["content"])

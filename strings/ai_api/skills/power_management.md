@@ -4,7 +4,7 @@ audience: both
 ---
 # Power management
 
-Engines are covered in the supermatter skills (use list_skills) and solar wiring in `solar_wiring`. This skill is about the grid, SMES and APCs.
+Engines are covered in the supermatter skills (see your skill index) and solar wiring in `solar_wiring`. This skill is about the grid, SMES and APCs.
 
 ## Layout
 - Engineering has `SMES` units; the area `Engineering SMES` is the engineering SMES room (BoxStation, MetaStation and KiloStation all have `smes/engineering` entries on the map, plus other SMES elsewhere). Each room also has an APC. Solars are in the `Fore`, `Aft`, `Port` and `Starboard` solar areas.

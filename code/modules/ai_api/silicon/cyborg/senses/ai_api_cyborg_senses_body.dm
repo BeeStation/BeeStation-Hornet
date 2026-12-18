@@ -28,10 +28,7 @@
 		return problem
 	if(IsStun() || IsParalyzed())
 		return "You are stunned. Wait a few seconds and try again."
-	if(world.time <= next_click)
-		return "You are acting too fast. Try again in a moment."
-	next_click = world.time + AI_API_CONTROL_CLICK_DELAY
-	return null
+	return ai_api_spend_control_action()
 
 /mob/living/silicon/robot/ai_api_ui_problem()
 	return ai_api_problem(need_eye = FALSE)

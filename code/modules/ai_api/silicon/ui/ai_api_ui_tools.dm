@@ -120,8 +120,10 @@
 	lines += "In view:"
 	var/listed = 0
 	for(var/label in targets.seen)
-		if(listed++ >= AI_API_UI_MAX_LISTED_TARGETS)
-			lines += "...and [length(targets.seen) - AI_API_UI_MAX_LISTED_TARGETS] more. Move your eye to see others."
+		if(listed++ >= result_cap(AI_API_UI_MAX_LISTED_TARGETS))
+			var/hidden = length(targets.seen) - listed + 1
+			lines += "...and [hidden] more. Move your eye to see others."
+			add_large_search_hint(lines, "interfaces", hidden)
 			break
 		var/atom/thing = targets.seen[label]
 		lines += "[label] [handle_tag(viewer, thing)], [targets.describe_position(thing)]"

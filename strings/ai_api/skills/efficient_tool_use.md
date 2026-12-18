@@ -18,6 +18,7 @@ Every call is paid for and its result stays in your history. The playtest used 1
 
 ## Search once
 - One `search_view` with a good query and `range` beats many `camera_goto` and `camera_list` hops. Use `camera_list` with a tight `area_filter` once, then go to the camera you need.
+- Use `large_search` (a cheap model reads the whole list and returns the best 10 for your `goal`) when a source has many items: a crowded area, a long crew list, any list a tool said it cut. It costs a little and takes a few seconds, so use the normal tool for small searches.
 - Prefer coordinates and `area_info`/`cyborg_list_areas` over guessing names.
 - For multi-step procedures, call `supermatter_checklist` or `task_list` once and follow it, rather than rediscovering the steps.
 

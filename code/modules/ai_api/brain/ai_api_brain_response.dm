@@ -6,6 +6,10 @@
 		return
 	pending_request = null
 	if(request.error)
+		if(inline_tools_refused(request))
+			fall_back_to_plain_tools()
+			send_turn_request()
+			return
 		handle_request_failure(request.error)
 		return
 	consecutive_failures = 0
@@ -75,6 +79,7 @@
 
 /// Finishes the turn. The next one starts when there are events again.
 /datum/ai_api_brain/proc/end_turn()
+	drop_dangling_tool_message()
 	in_turn = FALSE
 	tool_iterations = 0
 	wrapping_up = FALSE
@@ -107,9 +112,10 @@
 	if(!islist(input))
 		input = list()
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_TOOL_CALL, "[tool_name] [copytext(json_encode(input), 1, AI_API_MAX_LOGGED_INPUT + 1)]")
+	refresh_tools()
 	var/datum/ai_api_tool/tool = istext(tool_name) ? tools_by_name[tool_name] : null
-	if(!tool)
-		return new /datum/ai_api_tool_result("Unknown tool.", TRUE)
+	if(!tool || !is_tool_available(tool_name))
+		return new /datum/ai_api_tool_result(describe_missing_tool(tool_name), TRUE)
 	var/datum/ai_api_tool_result/result
 	begin_tool_feedback()
 	try
