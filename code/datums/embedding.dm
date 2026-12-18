@@ -493,7 +493,7 @@
 	if (self_pluck)
 		pluck_time *= 1.5
 	// Wirecutters are harder to use for this
-	if (safe_pluck)
+	if (!safe_pluck)
 		pluck_time *= 1.5
 
 	if (self_pluck)
