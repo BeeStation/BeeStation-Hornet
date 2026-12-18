@@ -88,7 +88,7 @@
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/flora/ausbushes/sunnybush,
-/obj/structure/window/reinforced/shuttle,
+/obj/structure/window/fulltile/reinforced/shuttle,
 /turf/open/floor/grass,
 /area/shuttle/escape)
 "aH" = (
@@ -176,7 +176,7 @@
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/flora/ausbushes/ywflowers,
 /obj/structure/flora/ausbushes/fernybush,
-/obj/structure/window/reinforced/shuttle,
+/obj/structure/window/fulltile/reinforced/shuttle,
 /turf/open/floor/grass,
 /area/shuttle/escape)
 "aJ" = (
@@ -509,7 +509,7 @@
 /turf/open/floor/iron/dark,
 /area/shuttle/escape)
 "Dr" = (
-/obj/structure/window/reinforced/shuttle,
+/obj/structure/window/fulltile/reinforced/shuttle,
 /obj/structure/grille,
 /turf/open/floor/plating,
 /area/shuttle/escape)
