@@ -1087,22 +1087,6 @@
 		if(health_check || bleeding_check)
 			make_blood_trail(newloc, old_loc, old_direction, direct)
 
-/**
- * Called by mob/living attackby()
- * Checks if there's active surgery on the mob that can be continued with the item
- */
-/mob/living/proc/can_perform_surgery(mob/living/user, list/modifiers)
-	for(var/datum/surgery/operations as anything in surgeries)
-		if(user.combat_mode)
-			break
-		if(IS_IN_INVALID_SURGICAL_POSITION(src, operations))
-			continue
-		if(!(operations.surgery_flags & SURGERY_SELF_OPERABLE) && (user == src))
-			continue
-		if(operations.next_step(user, modifiers))
-			return TRUE
-	return FALSE
-
 ///Called by mob Move() when the lying_angle is different than zero, to better visually simulate crawling.
 /mob/living/proc/lying_angle_on_movement(direct)
 	if(buckled && buckled.buckle_lying != NO_BUCKLE_LYING)
@@ -1896,6 +1880,8 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 			var/atom/movable/old_buckled = .
 			if(old_buckled.buckle_lying == 0 && (resting || HAS_TRAIT(src, TRAIT_FLOORED))) // The buckle forced us to stay up (like a chair)
 				set_lying_down() // We want to rest or are otherwise floored, so let's drop on the ground.
+			else if(old_buckled.buckle_lying == 180)
+				set_lying_angle(pick(LYING_ANGLE_EAST, LYING_ANGLE_WEST))
 
 
 /mob/living/set_pulledby(new_pulledby)
@@ -2255,6 +2241,9 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 /mob/living/proc/set_usable_hands(new_value)
 	if(usable_hands == new_value)
 		return
+	if(new_value < 0) // Sanity check
+		stack_trace("[src] had set_usable_hands() called on them with a negative value!")
+		new_value = 0
 	. = usable_hands
 	usable_hands = new_value
 

@@ -272,6 +272,7 @@ GLOBAL_LIST_EMPTY(radial_menus)
 			E.add_overlay(choices_icons[choice_id])
 		if (choice_datum?.info)
 			var/obj/effect/abstract/info/info_button = new(E, choice_datum.info)
+			info_button.name = "Info: [E.name]"
 			info_button.plane = ABOVE_HUD_PLANE
 			info_button.layer = RADIAL_CONTENT_LAYER
 			E.vis_contents += info_button
@@ -426,7 +427,7 @@ GLOBAL_LIST_EMPTY(radial_menus)
 /// Can be provided to choices in radial menus if you want to provide more information
 /datum/radial_menu_choice
 	/// Required -- what to display for this button
-	var/image
+	var/image/image
 
 	/// If provided, this will be the name the radial slice hud button. This has priority over everything else.
 	var/name

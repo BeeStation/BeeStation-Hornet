@@ -77,6 +77,17 @@
 	conferred_embed = EMBED_POINTY_SUPERIOR
 	merge_type = /obj/item/stack/sticky_tape/pointy/super
 
+/obj/item/stack/sticky_tape/surgical
+	name = "surgical tape"
+	singular_name = "surgical tape"
+	desc = "Made for patching broken bones back together alongside bone gel, not for playing pranks."
+	icon_state = "tape_surgical"
+	w_class = WEIGHT_CLASS_TINY
+	full_w_class = WEIGHT_CLASS_TINY
+	prefix = "surgical"
+	conferred_embed = list("pain_mult" = 0, "jostle_pain_mult" = 0, "ignore_throwspeed_threshold" = TRUE, "embed_chance" = 30)
+	merge_type = /obj/item/stack/sticky_tape/surgical
+
 /obj/item/stack/sticky_tape/duct
 	name = "duct tape"
 	singular_name = "duct tape"

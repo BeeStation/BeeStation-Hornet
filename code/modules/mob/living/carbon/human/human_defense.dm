@@ -431,7 +431,7 @@
 	. = ..()
 	if(. & EMP_PROTECT_CONTENTS)
 		return
-	for(var/obj/item/bodypart/bodypart in src.bodyparts)
+	for(var/obj/item/bodypart/bodypart in get_bodyparts())
 		if(!IS_ORGANIC_LIMB(bodypart))
 			bodypart.emp_act(severity)
 			if(HAS_TRAIT(bodypart, TRAIT_EASYDISMEMBER) && bodypart.body_zone != "chest")

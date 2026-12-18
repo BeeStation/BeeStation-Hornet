@@ -6,7 +6,7 @@
 	spark_system.set_up(5, 0, src)
 	spark_system.attach(src)
 
-	add_traits(list(TRAIT_CAN_STRIP, TRAIT_FORCED_STANDING), INNATE_TRAIT)
+	add_traits(list(TRAIT_CAN_STRIP, TRAIT_FORCED_STANDING, TRAIT_IGNORE_SURGERY_MODIFIERS), INNATE_TRAIT)
 	LoadComponent(/datum/component/bloodysoles/bot)
 	AddComponent(/datum/component/tippable, \
 		tip_time = 3 SECONDS, \

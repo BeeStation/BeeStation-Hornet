@@ -92,6 +92,17 @@
 	for(var/i in 1 to created_volume)
 		new /obj/item/stack/sheet/mineral/adamantine(location)
 
+/datum/chemical_reaction/bone_gel
+	name = "Bone Gel"
+	required_reagents = list(/datum/reagent/bone_dust = 10, /datum/reagent/carbon = 10)
+	required_temp = 630
+	mob_react = FALSE
+	reaction_tags = REACTION_TAG_OTHER
+	mix_message = "The solution clarifies, leaving an ashy gel."
+
+/datum/chemical_reaction/bone_gel/on_reaction(datum/reagents/holder, created_volume)
+	new /obj/item/stack/medical/bone_gel/one(get_turf(holder.my_atom), round(created_volume))
+
 /datum/chemical_reaction/capsaicincondensation
 	name = "Capsaicincondensation"
 	results = list(/datum/reagent/consumable/condensedcapsaicin = 5)
