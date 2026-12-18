@@ -95976,6 +95976,16 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 8
 	},
+/obj/structure/table/reinforced,
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = -2
+	},
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 7
+	},
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 2
+	},
 /turf/open/floor/vault/rock,
 /area/station/science/nanite)
 "wLm" = (
