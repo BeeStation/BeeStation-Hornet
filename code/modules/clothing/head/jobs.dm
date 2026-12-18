@@ -15,6 +15,16 @@
 
 	dog_fashion = /datum/dog_fashion/head/chef
 
+/obj/item/clothing/head/utility/chefhat/black
+	name = "Black chef hat"
+	icon_state = "chef_black"
+	desc = "The commander in chef's head wear."
+
+/obj/item/clothing/head/utility/chefhat/sushi
+	name = "Hachimaki"
+	icon_state = "chef_sushi"
+	desc = "The sushi master's head wear."
+
 /obj/item/clothing/head/utility/chefhat/suicide_act(mob/living/user)
 	user.visible_message(span_suicide("[user] is donning [src]! It looks like [user.p_theyre()] trying to become a chef."))
 	user.say("Bork Bork Bork!", forced = "chef hat suicide")
