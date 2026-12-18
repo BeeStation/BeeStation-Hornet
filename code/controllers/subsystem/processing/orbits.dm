@@ -209,8 +209,8 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 	data["map_objects"] = list()
 	//Fetch the active single instances
 	//Get the objects
-	for(var/zone in showing_map.collision_zone_bodies)
-		for(var/datum/orbital_object/object as anything in showing_map.collision_zone_bodies[zone])
+	for(var/zone, zone_objects in showing_map.collision_zone_bodies)
+		for(var/datum/orbital_object/object as anything in zone_objects)
 			if(!object)
 				continue
 			//we can't see it, unless we are stealth too

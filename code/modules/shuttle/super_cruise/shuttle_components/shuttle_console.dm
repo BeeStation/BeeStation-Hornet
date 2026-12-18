@@ -168,8 +168,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/computer/shuttle_flight)
 	data["shuttleThrust"] = shuttleObject.thrust
 	data["autopilot_enabled"] = shuttleObject.autopilot
 	if(shuttleObject?.shuttleTarget)
-		data["shuttleVelX"] = shuttleObject.velocity.x - shuttleObject.shuttleTarget.velocity.x
-		data["shuttleVelY"] = shuttleObject.velocity.y - shuttleObject.shuttleTarget.velocity.y
+		var/vector/velocity_delta = shuttleObject.velocity - shuttleObject.shuttleTarget.velocity
+		data["shuttleVelX"] = velocity_delta.x
+		data["shuttleVelY"] = velocity_delta.y
 	else
 		data["shuttleVelX"] = shuttleObject.velocity.x
 		data["shuttleVelY"] = shuttleObject.velocity.y
@@ -311,7 +312,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/computer/shuttle_flight)
 				shuttleObject.shuttleTargetPos = null
 				return
 			if(!shuttleObject.shuttleTargetPos)
-				shuttleObject.shuttleTargetPos = new(x, y)
+				shuttleObject.shuttleTargetPos = vector(x, y)
 			else
 				shuttleObject.shuttleTargetPos.x = x
 				shuttleObject.shuttleTargetPos.y = y
@@ -333,16 +334,14 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/computer/shuttle_flight)
 				//Do this last
 				if(other_shuttle == shuttleObject)
 					continue
-				if(other_shuttle?.position?.DistanceTo(shuttleObject.position) <= interdiction_range && !other_shuttle.stealth)
+				if(vector_distance(other_shuttle.position, shuttleObject.position) <= interdiction_range && !other_shuttle.stealth)
 					interdicted_shuttles += other_shuttle
 			if(!length(interdicted_shuttles))
 				say("No targets to interdict in range.")
 				return
 			say("Interdictor activated, shuttle throttling down...")
 			//Create the site of interdiction
-			var/datum/orbital_object/z_linked/beacon/z_linked = new /datum/orbital_object/z_linked/beacon/ruin/interdiction(
-				new /datum/orbital_vector(shuttleObject.position.x, shuttleObject.position.y)
-			)
+			var/datum/orbital_object/z_linked/beacon/ruin/interdiction/z_linked = new(vector(shuttleObject.position))
 			z_linked.name = "Interdiction Site"
 			//Lets tell everyone about it
 			priority_announce("Supercruise interdiction detected, interdicted shuttles have been registered onto local GPS units. Source: [shuttleObject.name]")
