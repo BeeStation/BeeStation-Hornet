@@ -175,7 +175,7 @@
 /obj/item/gun/ballistic/on_chamber_fired()
 	if (casing_ejector)
 		eject_chamber()
-	else
+	else if (bolt_type != BOLT_TYPE_PUMP)
 		chambered = null
 	if (!semi_auto)
 		return

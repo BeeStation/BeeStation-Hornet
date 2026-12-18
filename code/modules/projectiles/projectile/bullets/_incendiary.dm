@@ -1,6 +1,8 @@
 /obj/projectile/bullet/incendiary
 	damage = 20
 	var/fire_stacks = 4
+	/// If TRUE, the projectile leaves hotspots as it travels.
+	var/leaves_fire_trail = FALSE
 
 /obj/projectile/bullet/incendiary/on_hit(atom/target, blocked = FALSE)
 	. = ..()
@@ -11,6 +13,8 @@
 
 /obj/projectile/bullet/incendiary/Move()
 	. = ..()
+	if(!leaves_fire_trail)
+		return
 	var/turf/location = get_turf(src)
 	if(location)
 		new /obj/effect/hotspot(location)

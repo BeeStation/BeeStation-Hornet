@@ -57,6 +57,7 @@
 	unlocked_designs = list(
 		/datum/design/pin_testing,
 		/datum/design/tele_shield,
+		/datum/design/lasershell,
 	)
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = TECHWEB_TIER_2_POINTS)
 	announce_channels = list(RADIO_CHANNEL_SECURITY)

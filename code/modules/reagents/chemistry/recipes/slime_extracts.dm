@@ -673,7 +673,7 @@
 		/obj/item/ammo_casing/shotgun/dragonsbreath,
 		/obj/item/ammo_casing/shotgun/pulseslug,
 		/obj/item/ammo_casing/shotgun/ion,
-		/obj/item/ammo_casing/shotgun/laserslug
+		/obj/item/ammo_casing/shotgun/scatterlaser
 	)
 	var/chosen = pick(techshells)
 	new chosen(T)
