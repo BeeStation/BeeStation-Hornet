@@ -1,19 +1,19 @@
+import { Box, Button, Section } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Box, Button, Section } from '../components';
 import { Window } from '../layouts';
 
 export const SpawnersMenu = (props) => {
   const { act, data } = useBackend();
   const spawners = data.spawners || [];
   return (
-    <Window theme="generic" width={700} height={600}>
+    <Window theme="generic-yellow" width={700} height={600}>
       <Window.Content scrollable>
         <Section>
           {spawners.map((spawner) => (
             <Section
               key={spawner.name}
               title={spawner.name + ' (' + spawner.amount_left + ' left)'}
-              level={2}
               buttons={
                 <>
                   <Button

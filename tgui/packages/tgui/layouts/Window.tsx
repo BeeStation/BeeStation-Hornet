@@ -4,13 +4,13 @@
  * @license MIT
  */
 
-import { BooleanLike, classes } from 'common/react';
-import { decodeHtmlEntities } from 'common/string';
-import { PropsWithChildren, ReactNode, useEffect } from 'react';
+import { ComponentProps, PropsWithChildren, ReactNode, useEffect } from 'react';
+import { Box } from 'tgui-core/components';
+import { BooleanLike, classes } from 'tgui-core/react';
+import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { backendSuspendStart, useBackend } from '../backend';
 import { globalStore } from '../backend';
-import { BoxProps } from '../components/Box';
 import { UI_DISABLED, UI_INTERACTIVE } from '../constants';
 import { useDebug } from '../debug';
 import {
@@ -22,6 +22,8 @@ import {
 import { createLogger } from '../logging';
 import { Layout } from './Layout';
 import { TitleBar } from './TitleBar';
+
+type BoxProps = ComponentProps<typeof Box>;
 
 const logger = createLogger('Window');
 

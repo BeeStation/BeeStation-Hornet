@@ -1,5 +1,6 @@
+import { Box, Flex, Icon, Table, Tabs } from 'tgui-core/components';
+
 import { useBackend, useLocalState } from '../backend';
-import { Box, Flex, Icon, Table, Tabs } from '../components';
 import { Window } from '../layouts';
 
 export const Achievements = (props) => {
@@ -13,7 +14,12 @@ export const Achievements = (props) => {
     (x) => x.category === selectedCategory,
   );
   return (
-    <Window theme="generic" title="Achievements" width={540} height={680}>
+    <Window
+      theme="generic-yellow"
+      title="Achievements"
+      width={540}
+      height={680}
+    >
       <Window.Content scrollable>
         <Tabs>
           {categories.map((category) => (

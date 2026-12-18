@@ -1,4 +1,5 @@
-import { Icon, Input, Stack } from '.';
+import { CSSProperties } from 'react';
+import { Icon, Input, Stack } from 'tgui-core/components';
 
 type RequiredProps = {
   /** The state variable. */
@@ -15,7 +16,7 @@ type OptionalProps = Partial<{
   /** The placeholder text. */
   placeholder: string;
   /** Override styles of the search bar. */
-  style: Partial<CSSStyleDeclaration>;
+  style: CSSProperties;
 }>;
 
 type Props = RequiredProps & OptionalProps;
@@ -41,7 +42,7 @@ export const SearchBar = (props: Props) => {
         <Input
           autoFocus={autoFocus}
           fluid
-          onInput={(e, value) => onSearch(value)}
+          onChange={onSearch}
           placeholder={placeholder}
           value={query}
         />

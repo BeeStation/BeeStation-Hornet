@@ -3,12 +3,12 @@ import {
   Box,
   Button,
   Flex,
+  Floating,
   Icon,
   Input,
   Section,
   Stack,
-} from 'tgui/components';
-import { Floating } from 'tgui-core/components';
+} from 'tgui-core/components';
 
 import {
   CheckboxInput,
@@ -104,7 +104,7 @@ export const brief_outfit: Feature<string> = {
                     width="350px"
                     placeholder="Search outfits"
                     value={searchText}
-                    onInput={(_, value) => setSearchText(value)}
+                    onChange={(value) => setSearchText(value)}
                   />
                 </Box>
               </Section>
@@ -167,7 +167,7 @@ export const brief_outfit: Feature<string> = {
               )}
             </Flex.Item>
             <Flex.Item>
-              <Button style={{ 'word-break': 'break-all' }} mt={1}>
+              <Button style={{ wordBreak: 'break-all' }} mt={1}>
                 Change
               </Button>
             </Flex.Item>

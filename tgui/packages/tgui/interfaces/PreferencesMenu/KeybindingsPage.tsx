@@ -1,19 +1,19 @@
-import { isEscape, KEY } from 'common/keys';
 import { range, sortBy } from 'es-toolkit';
 import { Component } from 'react';
-import { Tooltip } from 'tgui-core/components';
-
-import { resolveAsset } from '../../assets';
-import { useBackend } from '../../backend';
 import {
   Box,
   Button,
   Dimmer,
-  KeyListener,
   Stack,
+  Tooltip,
   TrackOutsideClicks,
-} from '../../components';
-import { KeyEvent } from '../../events';
+} from 'tgui-core/components';
+import { KeyEvent } from 'tgui-core/events';
+import { isEscape, KEY } from 'tgui-core/keys';
+
+import { resolveAsset } from '../../assets';
+import { useBackend } from '../../backend';
+import { KeyListener } from '../../components';
 import { fetchRetry } from '../../http';
 import { PreferencesMenuData } from './data';
 import { TabbedMenu } from './TabbedMenu';
@@ -167,7 +167,7 @@ class KeybindingButton extends Component<{
     if (typingHotkey && onClick) {
       return (
         // onClick will cancel it
-        <TrackOutsideClicks onOutsideClick={onClick} removeOnOutsideClick>
+        <TrackOutsideClicks onOutsideClick={onClick}>
           {child}
         </TrackOutsideClicks>
       );

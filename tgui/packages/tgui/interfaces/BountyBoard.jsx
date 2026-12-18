@@ -1,4 +1,3 @@
-import { useBackend } from '../backend';
 import {
   BlockQuote,
   Box,
@@ -8,8 +7,10 @@ import {
   Icon,
   NumberInput,
   Section,
-  TextArea,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
+import { TextArea } from '../components';
 import { formatMoney } from '../format';
 import { Window } from '../layouts';
 import { UserDetails } from './Newscaster';
@@ -159,7 +160,7 @@ const NewBountyMenu = (_) => {
         height="60px"
         backgroundColor="black"
         textColor="white"
-        onChange={(e, value) =>
+        onBlur={(value) =>
           act('bountyText', {
             bountytext: value,
           })

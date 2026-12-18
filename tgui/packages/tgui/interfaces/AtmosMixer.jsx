@@ -1,5 +1,11 @@
+import {
+  Button,
+  LabeledList,
+  NumberInput,
+  Section,
+} from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Button, LabeledList, NumberInput, Section } from '../components';
 import { Window } from '../layouts';
 
 export const AtmosMixer = (props) => {
@@ -54,7 +60,8 @@ export const AtmosMixer = (props) => {
                 maxValue={100}
                 stepPixelSize={2}
                 step={1}
-                onDrag={(value) =>
+                tickWhileDragging
+                onChange={(value) =>
                   act('node1', {
                     concentration: value,
                   })
@@ -71,7 +78,8 @@ export const AtmosMixer = (props) => {
                 maxValue={100}
                 stepPixelSize={2}
                 step={1}
-                onDrag={(value) =>
+                tickWhileDragging
+                onChange={(value) =>
                   act('node2', {
                     concentration: value,
                   })

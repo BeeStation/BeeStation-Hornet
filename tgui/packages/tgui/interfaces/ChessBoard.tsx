@@ -1,7 +1,6 @@
-import { DmIcon } from 'tgui-core/components';
+import { Box, DmIcon, Flex, Icon } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Box, Flex, Icon } from '../components';
 import { Window } from '../layouts';
 
 type ChessBoardData = {

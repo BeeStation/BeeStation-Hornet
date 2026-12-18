@@ -196,7 +196,7 @@ const ProductDisplay = (props: ProductDisplayProps) => {
           )}
           <Stack.Item>
             <Input
-              onInput={(_, value: string) => setStockSearch(value)}
+              onChange={(value: string) => setStockSearch(value)}
               placeholder="Search equipment..."
               value={stockSearch}
             />

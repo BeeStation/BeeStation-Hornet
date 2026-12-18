@@ -1,9 +1,5 @@
-import { flow } from 'common/fp';
-import { toFixed } from 'common/math';
 import { sortBy } from 'es-toolkit';
 import { map } from 'es-toolkit/compat';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
@@ -15,7 +11,11 @@ import {
   ProgressBar,
   Section,
   Table,
-} from '../components';
+} from 'tgui-core/components';
+import { flow } from 'tgui-core/fp';
+import { toFixed } from 'tgui-core/math';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 
 const PEAK_DRAW = 500000;
