@@ -10,6 +10,7 @@
 
 #include "aas_configs.dm"
 #include "achievement_validation.dm"
+#include "ai_api.dm"
 #include "anchored_mobs.dm"
 #include "antag_datums.dm"
 #include "antimagic_test.dm"

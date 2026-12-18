@@ -1,0 +1,103 @@
+/// Master switch. The subsystem still does nothing without a key.
+/datum/config_entry/flag/ai_api_enabled
+	protection = CONFIG_ENTRY_LOCKED
+
+/// Anthropic API key. Put it in config/dev_overrides.txt or a private config, never in a committed file.
+/datum/config_entry/string/ai_api_key
+	protection = CONFIG_ENTRY_HIDDEN | CONFIG_ENTRY_LOCKED
+
+/// Ckey of the person paying for the API. They get the control verbs and the kill switch.
+/datum/config_entry/string/ai_api_owner
+	protection = CONFIG_ENTRY_LOCKED
+
+/datum/config_entry/string/ai_api_owner/ValidateAndSet(str_val)
+	. = ..()
+	if(.)
+		config_entry_value = ckey(config_entry_value)
+
+/datum/config_entry/string/ai_api_endpoint
+	config_entry_value = AI_API_DEFAULT_ENDPOINT
+	protection = CONFIG_ENTRY_LOCKED
+
+/datum/config_entry/string/ai_api_model
+	config_entry_value = AI_API_DEFAULT_MODEL
+	protection = CONFIG_ENTRY_LOCKED
+
+/// Minimum time between request starts, in deciseconds.
+/datum/config_entry/number/ai_api_poll_interval
+	config_entry_value = 10
+	min_val = AI_API_MIN_POLL_INTERVAL
+	max_val = AI_API_MAX_POLL_INTERVAL
+	protection = CONFIG_ENTRY_LOCKED
+
+/// How many queued events are combined into one request.
+/datum/config_entry/number/ai_api_max_batch
+	config_entry_value = 5
+	min_val = 1
+	max_val = AI_API_MAX_BATCH_LIMIT
+	protection = CONFIG_ENTRY_LOCKED
+
+/datum/config_entry/number/ai_api_max_tokens
+	config_entry_value = 2048
+	min_val = 1
+	max_val = AI_API_MAX_TOKENS_LIMIT
+	protection = CONFIG_ENTRY_LOCKED
+
+/// Most requests in flight at once.
+/datum/config_entry/number/ai_api_max_concurrent
+	config_entry_value = 3
+	min_val = 1
+	max_val = AI_API_MAX_CONCURRENT_LIMIT
+	protection = CONFIG_ENTRY_LOCKED
+
+/// Seconds before a request is abandoned.
+/datum/config_entry/number/ai_api_request_timeout
+	config_entry_value = 60
+	min_val = 1
+	protection = CONFIG_ENTRY_LOCKED
+
+/// USD. When the total reaches this the system shuts itself off. 0 disables the limit.
+/datum/config_entry/number/ai_api_cost_limit
+	config_entry_value = 0
+	integer = FALSE
+	min_val = 0
+	protection = CONFIG_ENTRY_LOCKED
+
+// Price overrides, USD per million tokens. 0 means use the built-in table.
+/datum/config_entry/number/ai_api_price_input
+	config_entry_value = 0
+	integer = FALSE
+	min_val = 0
+	max_val = AI_API_MAX_PRICE
+	protection = CONFIG_ENTRY_LOCKED
+
+/datum/config_entry/number/ai_api_price_output
+	config_entry_value = 0
+	integer = FALSE
+	min_val = 0
+	max_val = AI_API_MAX_PRICE
+	protection = CONFIG_ENTRY_LOCKED
+
+/datum/config_entry/number/ai_api_price_cache_write
+	config_entry_value = 0
+	integer = FALSE
+	min_val = 0
+	max_val = AI_API_MAX_PRICE
+	protection = CONFIG_ENTRY_LOCKED
+
+/datum/config_entry/number/ai_api_price_cache_read
+	config_entry_value = 0
+	integer = FALSE
+	min_val = 0
+	max_val = AI_API_MAX_PRICE
+	protection = CONFIG_ENTRY_LOCKED
+
+/// Prompt cache lifetime, "5m" or "1h".
+/datum/config_entry/string/ai_api_cache_ttl
+	config_entry_value = AI_API_CACHE_TTL_5M
+	protection = CONFIG_ENTRY_LOCKED
+
+/datum/config_entry/string/ai_api_cache_ttl/ValidateAndSet(str_val)
+	if(!(trim(str_val) in list(AI_API_CACHE_TTL_5M, AI_API_CACHE_TTL_1H)))
+		return FALSE
+	return ..()
