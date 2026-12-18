@@ -132,6 +132,7 @@
 	name = "pine tree"
 	icon = 'icons/obj/hydroponics/features/body_tall.dmi'
 	icon_state = "jolly"
+	growth_prefix = "jolly"
 	overlay_positions = list(list(17, 17), list(16, 22), list(15, 26), list(18, 30), list(16, 34), list(18, 38), list(17, 45), list(19, 52), list(11, 50), list(10, 45), list(8, 39), list(6, 32), list(4, 26), list(2, 19),
 	list(19, 50), list(20, 45), list(22, 39), list(24, 32), list(26, 26), list(28, 19))
 	mutations = list(/datum/plant_feature/body/tree)
