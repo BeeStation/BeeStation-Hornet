@@ -486,7 +486,7 @@
 /datum/embedding/proc/try_pluck(obj/item/tool, mob/user)
 	var/pluck_time = rip_time * (parent.w_class * 0.3) * tool.toolspeed
 	var/self_pluck = (user == owner)
-	var/safe_pluck = tool.tool_behaviour != TOOL_HEMOSTAT
+	var/safe_pluck = tool.tool_behaviour == TOOL_HEMOSTAT
 	// Don't harm ourselves if we're just stuck
 	if (is_harmless())
 		safe_pluck = TRUE
