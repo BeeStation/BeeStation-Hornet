@@ -26,7 +26,7 @@
 		var/mob/living/carbon/C = user
 		C.dna.add_mutation(/datum/mutation/cluwne)
 
-/obj/item/clothing/mask/animal/cluwne/handle_speech(datum/source, list/speech_args)
+/obj/item/clothing/mask/animal/cluwne/modify_speech(datum/source, list/speech_args)
 	if(prob(animal_sounds_alt_probability) && LAZYLEN(animal_sounds_alt))
 		play_laugh3()
 	else
