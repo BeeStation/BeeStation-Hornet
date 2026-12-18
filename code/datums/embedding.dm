@@ -374,7 +374,7 @@
 		return
 	parent.forceMove(stored_owner.drop_location())
 	if (!isnull(to_hands))
-		to_hands.put_in_hands(parent)
+		INVOKE_ASYNC(to_hands, TYPE_PROC_REF(/mob, put_in_hands), parent)
 
 /// When owner moves around, attempt to jostle the item
 /datum/embedding/proc/owner_moved(mob/living/carbon/source, atom/old_loc, dir, forced, list/old_locs)
@@ -484,7 +484,7 @@
 
 /// Attempt to pluck out the embedded item using tweezers of some kind
 /datum/embedding/proc/try_pluck(obj/item/tool, mob/user)
-	var/pluck_time = rip_time * (parent.w_class * 0.3) * tool.toolspeed
+	var/pluck_time = rip_time * (parent.w_class * 0.3) * tool.get_toolspeed(user)
 	var/self_pluck = (user == owner)
 	var/safe_pluck = tool.tool_behaviour == TOOL_HEMOSTAT
 	// Don't harm ourselves if we're just stuck

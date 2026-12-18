@@ -432,7 +432,7 @@
 			bolt_locked = TRUE
 			update_icon()
 
-/obj/item/gun/ballistic/pull_trigger(atom/target, mob/living/user, flag, list/modifiers, aimed)
+/obj/item/gun/ballistic/pull_trigger(atom/target, mob/living/user, list/modifiers, aimed)
 	prefire_empty_checks()
 	return ..()
 
