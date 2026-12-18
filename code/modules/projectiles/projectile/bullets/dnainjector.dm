@@ -1,4 +1,6 @@
 /obj/projectile/bullet/dnainjector
+	shrapnel_type = null
+	embed_type = null
 	name = "\improper DNA injector"
 	icon_state = "syringeproj"
 	bleed_force = BLEED_SURFACE

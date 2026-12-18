@@ -656,7 +656,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/porta_turret)
 
 
 	//Shooting Code:
-	fired_projectile.preparePixelProjectile(target, T)
+	fired_projectile.aim_projectile(target, T)
 	fired_projectile.firer = src
 	fired_projectile.fired_from = bullet_source
 	if(ignore_faction)

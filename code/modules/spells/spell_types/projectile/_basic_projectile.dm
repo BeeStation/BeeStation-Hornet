@@ -26,5 +26,5 @@
 
 /datum/action/spell/basic_projectile/proc/fire_projectile(atom/target, atom/caster)
 	var/obj/projectile/to_fire = new projectile_type()
-	to_fire.preparePixelProjectile(target, caster)
+	to_fire.aim_projectile(target, caster)
 	to_fire.fire()

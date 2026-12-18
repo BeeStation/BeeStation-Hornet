@@ -89,6 +89,12 @@
 	hitsound = 'sound/weapons/bladeslice.ogg'
 	sharpness = SHARP_DISMEMBER
 	bleed_force = BLEED_CUT
+	embed_type = /datum/embedding/hatchet
+
+/datum/embedding/hatchet
+	pain_mult = 4
+	embed_chance = 35
+	fall_chance = 10
 
 /obj/item/hatchet/Initialize(mapload)
 	. = ..()

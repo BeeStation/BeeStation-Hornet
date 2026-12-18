@@ -43,7 +43,7 @@
 		return
 	to_chat(loc, span_warning("You hear a click as [src] synthesizes a new dart."))
 	syringes_left++
-	if(chambered && !chambered.BB)
+	if(chambered && !chambered.loaded_projectile)
 		chambered.newshot()
 	last_synth = world.time
 

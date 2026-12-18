@@ -249,7 +249,7 @@ Difficulty: Very Hard
 		return
 	var/turf/startloc = get_turf(src)
 	var/obj/projectile/P = new /obj/projectile/colossus(startloc)
-	P.preparePixelProjectile(marker, startloc)
+	P.aim_projectile(marker, startloc)
 	P.firer = src
 	if(target)
 		P.original = target

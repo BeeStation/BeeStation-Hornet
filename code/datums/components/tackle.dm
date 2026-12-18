@@ -600,7 +600,14 @@
 	if(windscreen_casualty.type in list(/obj/structure/window, /obj/structure/window/fulltile, /obj/structure/window/unanchored, /obj/structure/window/fulltile/unanchored)) // boring unreinforced windows
 		for(var/i in 1 to 2)
 			var/obj/item/shard/shard = new /obj/item/shard(get_turf(user))
-			shard.tryEmbed(user)
+			var/datum/embedding/embed = shard.get_embed()
+			embed.embed_chance = 100
+			embed.ignore_throwspeed_threshold = TRUE
+			embed.impact_pain_mult = 1
+			user.hitby(shard, skipcatch = TRUE, hitpush = FALSE)
+			embed.embed_chance = initial(embed.embed_chance)
+			embed.ignore_throwspeed_threshold = initial(embed.ignore_throwspeed_threshold)
+			embed.impact_pain_mult = initial(embed.impact_pain_mult)
 		playsound(user, /datum/sound_effect/shatter, 140, TRUE)
 		qdel(windscreen_casualty)
 		user.stamina.adjust(-10 * speed)

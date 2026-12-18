@@ -19,11 +19,14 @@
 	hitsound = 'sound/weapons/gun/general/grenade_launch.ogg'
 	pickup_sound = 'sound/items/handling/materials/iron_rod_pick_up.ogg'
 	drop_sound = 'sound/items/handling/materials/metal_drop.ogg'
-	embedding = list()
+	embed_type = /datum/embedding/rods
 	novariants = TRUE
 	matter_amount = 2
 	cost = 250
 	source = /datum/robot_energy_storage/metal
+
+/datum/embedding/rods
+	embed_chance = 50
 
 /obj/item/stack/rods/suicide_act(mob/living/carbon/user)
 	user.visible_message(span_suicide("[user] begins to stuff \the [src] down [user.p_their()] throat! It looks like [user.p_theyre()] trying to commit suicide!"))//it looks like theyre ur mum

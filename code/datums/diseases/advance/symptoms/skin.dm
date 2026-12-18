@@ -367,10 +367,10 @@ Thresholds
 
 /obj/item/ammo_casing/caseless/pimple/ready_proj(atom/target, mob/living/user, quiet, zone_override, atom/fired_from)
 	. = ..()
-	if(!BB)
+	if(!loaded_projectile)
 		return
-	if(istype(BB, /obj/projectile/pimple))
-		var/obj/projectile/pimple/P = BB
+	if(istype(loaded_projectile, /obj/projectile/pimple))
+		var/obj/projectile/pimple/P = loaded_projectile
 		P.diseases = diseases
 
 

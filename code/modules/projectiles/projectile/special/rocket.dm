@@ -1,4 +1,6 @@
 /obj/projectile/bullet/gyro
+	shrapnel_type = null
+	embed_type = null
 	name ="explosive bolt"
 	icon_state= "bolter"
 	damage = 50
@@ -15,6 +17,7 @@
 	icon_state= "missile"
 	damage = 50
 	shrapnel_type = null
+	embed_type = null
 	ricochets_max = 0
 	/// Whether we do extra damage when hitting a mech or silicon
 	var/anti_armour_damage = 0
