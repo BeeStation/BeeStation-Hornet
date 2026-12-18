@@ -1,0 +1,145 @@
+/// Shown in place of a value that is not plain data.
+#define AI_API_UI_OBJECT_PLACEHOLDER "(object)"
+/// Shown in place of image data.
+#define AI_API_UI_IMAGE_PLACEHOLDER "(image)"
+
+/**
+ * Cuts ui_data down to what the model needs: no icons, no image data, no markup, bounded depth, list length and size.
+ *
+ * Text in ui_data can come from players, so the result is untrusted text for the model.
+ */
+/datum/ai_api_ui_pruner
+	/// TRUE if the last render left something out.
+	var/truncated = FALSE
+	/// The pruned structure of the last render.
+	var/list/last_structure
+	/// Deepest nesting kept in the current pass.
+	var/depth_limit = AI_API_UI_PRUNE_DEPTH
+	/// Most list entries kept in the current pass.
+	var/list_limit = AI_API_UI_PRUNE_LIST
+
+/// Returns data as compact JSON text of at most max_chars characters, halving the limits until it fits. Sets truncated.
+/datum/ai_api_ui_pruner/proc/render(list/data, max_chars)
+	var/depth = AI_API_UI_PRUNE_DEPTH
+	var/list_cap = AI_API_UI_PRUNE_LIST
+	var/text = ""
+	for(var/attempt in 0 to AI_API_UI_PRUNE_RETRIES)
+		truncated = FALSE
+		depth_limit = max(depth, 2)
+		list_limit = max(list_cap, 2)
+		last_structure = prune_value(data, 1)
+		text = json_encode(last_structure)
+		if(length(text) <= max_chars)
+			return text
+		depth--
+		list_cap = round(list_cap / 2)
+	truncated = TRUE
+	return "[copytext(text, 1, max_chars + 1)]...(cut)"
+
+/// Returns the pruned copy of a value.
+/datum/ai_api_ui_pruner/proc/prune_value(value, depth)
+	if(isnull(value) || isnum(value))
+		return value
+	if(istext(value))
+		return prune_text(value)
+	if(!islist(value))
+		return AI_API_UI_OBJECT_PLACEHOLDER
+	var/list/source = value
+	if(depth > depth_limit)
+		truncated = TRUE
+		return "([length(source)] entries)"
+	if(is_assoc(source))
+		return prune_assoc(source, depth)
+	return prune_list(source, depth)
+
+/// Returns TRUE if the list is keyed by text.
+/datum/ai_api_ui_pruner/proc/is_assoc(list/source)
+	for(var/i in 1 to min(length(source), 5))
+		var/key = source[i]
+		if(istext(key) && !isnull(source[key]))
+			return TRUE
+	return FALSE
+
+/// Prunes an assoc list.
+/datum/ai_api_ui_pruner/proc/prune_assoc(list/source, depth)
+	var/list/result = list()
+	var/kept = 0
+	for(var/key in source)
+		if(is_dropped_key(key))
+			continue
+		if(kept >= AI_API_UI_PRUNE_KEYS)
+			truncated = TRUE
+			break
+		kept++
+		result["[key]"] = prune_value(source[key], depth + 1)
+	return result
+
+/// Prunes a plain list.
+/datum/ai_api_ui_pruner/proc/prune_list(list/source, depth)
+	var/list/result = list()
+	for(var/i in 1 to min(length(source), list_limit))
+		result += list(prune_value(source[i], depth + 1))
+	if(length(source) > list_limit)
+		truncated = TRUE
+		result += "...+[length(source) - list_limit] more"
+	return result
+
+/// Returns TRUE for keys that hold pictures, which the model cannot use.
+/datum/ai_api_ui_pruner/proc/is_dropped_key(key)
+	var/static/list/dropped_words = list("icon", "sprite", "image", "img", "base64", "asset")
+	var/lowered = lowertext("[key]")
+	for(var/word in dropped_words)
+		if(findtext(lowered, word))
+			return TRUE
+	return FALSE
+
+/// Returns the text without markup, image data or excess length.
+/datum/ai_api_ui_pruner/proc/prune_text(text)
+	var/static/regex/tag_regex = regex("<\[^>]*>", "g")
+	if(findtext(text, "base64") || copytext(text, 1, 6) == "data:")
+		return AI_API_UI_IMAGE_PLACEHOLDER
+	text = tag_regex.Replace(text, "")
+	if(length(text) > AI_API_UI_PRUNE_TEXT)
+		truncated = TRUE
+		return "[copytext(text, 1, AI_API_UI_PRUNE_TEXT + 1)]..."
+	return text
+
+/// Returns the pruned structure as an assoc list of path to short value text, for comparing two reads. Capped.
+/datum/ai_api_ui_pruner/proc/flatten(structure)
+	var/list/leaves = list()
+	flatten_into(structure, "", leaves)
+	return leaves
+
+/// Adds the leaves of a value to the list.
+/datum/ai_api_ui_pruner/proc/flatten_into(value, path, list/leaves)
+	if(length(leaves) >= AI_API_UI_MAX_SNAPSHOT_LEAVES)
+		return
+	if(!islist(value))
+		leaves[path || "value"] = copytext("[value]", 1, AI_API_UI_DIFF_VALUE_LENGTH + 1)
+		return
+	var/list/source = value
+	if(is_assoc(source))
+		for(var/key in source)
+			flatten_into(source[key], path ? "[path].[key]" : "[key]", leaves)
+		return
+	for(var/i in 1 to length(source))
+		flatten_into(source[i], "[path]\[[i]]", leaves)
+
+/// Returns the lines that describe what changed between two flatten() results. Capped.
+/datum/ai_api_ui_pruner/proc/diff(list/before, list/after)
+	var/list/changes = list()
+	for(var/path in after)
+		if(before[path] != after[path])
+			changes += "[path]: [isnull(before[path]) ? "(new)" : before[path]] -> [after[path]]"
+	for(var/path in before)
+		if(isnull(after[path]))
+			changes += "[path]: removed"
+	var/list/lines = list()
+	for(var/i in 1 to min(length(changes), AI_API_UI_MAX_DIFF_LINES))
+		lines += changes[i]
+	if(length(changes) > length(lines))
+		lines += "...and [length(changes) - length(lines)] more changes."
+	return lines
+
+#undef AI_API_UI_OBJECT_PLACEHOLDER
+#undef AI_API_UI_IMAGE_PLACEHOLDER

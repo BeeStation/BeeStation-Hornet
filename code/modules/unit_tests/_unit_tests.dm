@@ -12,6 +12,7 @@
 #include "achievement_validation.dm"
 #include "ai_api.dm"
 #include "ai_api_awareness.dm"
+#include "ai_api_controls.dm"
 #include "ai_api_bots.dm"
 #include "ai_api_memory.dm"
 #include "ai_api_silicon.dm"

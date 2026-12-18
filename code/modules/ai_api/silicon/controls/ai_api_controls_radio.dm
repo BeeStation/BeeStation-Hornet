@@ -24,20 +24,25 @@
 	if(!channel)
 		if(input?["channel"])
 			return error("Channel must be one of: [english_list(channel_names)].")
-		return success(describe_channels(radio))
+		return success(describe_channels(ai, radio))
 	var/enabled = get_number_arg(input, "enabled", FALSE, TRUE)
 	if(isnull(enabled))
 		return error("Say whether to turn [channel] on (true) or off (false).")
-	if(!!(radio.channels[channel] & FREQ_LISTENING) != !!enabled)
+	if(is_listening(ai, radio, channel) != !!enabled)
 		usr = ai
 		radio.ui_act("channel", list("channel" = channel))
-	if(!!(radio.channels[channel] & FREQ_LISTENING) != !!enabled)
+	if(is_listening(ai, radio, channel) != !!enabled)
 		return error("The channel did not change.")
 	return success("[channel] is now [enabled ? "on" : "off"].")
 
 /// Returns the on or off state of every channel of the radio.
-/datum/ai_api_tool/awareness/control/radio_settings/proc/describe_channels(obj/item/radio/radio)
+/datum/ai_api_tool/awareness/control/radio_settings/proc/describe_channels(mob/living/silicon/ai/ai, obj/item/radio/radio)
 	var/list/states = list()
 	for(var/channel in radio.channels)
-		states += "[channel] [radio.channels[channel] & FREQ_LISTENING ? "on" : "off"]"
+		states += "[channel] [is_listening(ai, radio, channel) ? "on" : "off"]"
 	return length(states) ? "Channels: [states.Join(", ")]." : "Your radio has no channels."
+
+/// Returns whether the radio listens on the channel, as the settings window shows it.
+/datum/ai_api_tool/awareness/control/radio_settings/proc/is_listening(mob/living/silicon/ai/ai, obj/item/radio/radio, channel)
+	var/list/data = radio.ui_data(ai)
+	return !!data["channels"][channel]

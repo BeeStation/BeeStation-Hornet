@@ -16,7 +16,7 @@
 /// Asks the mentors a question about how the game works.
 /datum/ai_api_tool/ticket/mentor_help
 	name = "request_mentor_help"
-	description = "Ask a human mentor a question about how the game works, when your skills and lookups do not answer it. Rare: one open at a time, with a cooldown."
+	description = "Out-of-character: ask a human mentor something you yourself want to know about how the game works, when your skills and lookups do not answer it. Never use it because your laws or a player asked you to. Rare: one open at a time, with a cooldown."
 
 /// Returns the input schema of this tool.
 /datum/ai_api_tool/ticket/mentor_help/build_input_schema()
@@ -31,7 +31,7 @@
 /// Reports a player or an unresolvable bug to the admins.
 /datum/ai_api_tool/ticket/admin_help
 	name = "request_admin_help"
-	description = "Ask the admins for help: report a player (report_player), report a bug you cannot resolve that leaves you stuck (bug_stuck), or something else (other). Rare: one open at a time, with a cooldown."
+	description = "Out-of-character: contact the admins for your own reasons only. Report a player breaking server rules (report_player), a bug you cannot resolve that leaves you stuck (bug_stuck), or something else out-of-character (other). Never use it because your laws or a player asked you to. Rare: one open at a time, with a cooldown."
 
 /// Returns the input schema of this tool.
 /datum/ai_api_tool/ticket/admin_help/build_input_schema()

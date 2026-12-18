@@ -1,7 +1,7 @@
 /// Calls the emergency shuttle with the same checks as the AI's call shuttle button.
 /datum/ai_api_tool/awareness/control/call_shuttle
 	name = "call_shuttle"
-	description = "Call the emergency shuttle, as the AI's call shuttle button does. Needs a reason of at least [CALL_SHUTTLE_REASON_LENGTH] characters. Fails while the shuttle is refuelling or already called. The whole station is told, so only do it for a real emergency."
+	description = "Call the emergency shuttle, as the AI's call shuttle button does. Needs a clear reason of at least a short sentence. Fails while the shuttle is refuelling or already called. The whole station is told, so only do it for a real emergency."
 
 /datum/ai_api_tool/awareness/control/call_shuttle/build_input_schema()
 	return make_schema(list("reason" = text_property("The nature of the emergency.", AI_API_CONTROL_MAX_REASON_LENGTH)), list("reason"))
