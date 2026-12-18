@@ -17,9 +17,9 @@
 /obj/structure/easel/attackby(obj/item/I, mob/user, list/modifiers)
 	if(istype(I, /obj/item/canvas))
 		var/obj/item/canvas/canvas = I
-		user.dropItemToGround(canvas)
+		if(!user.transfer_item_to_turf(canvas, get_turf(src), silent = FALSE))
+			return
 		painting = canvas
-		canvas.forceMove(get_turf(src))
 		canvas.layer = layer+0.1
 		user.visible_message(
 			"<span class='notice'>[user] puts \the [canvas] on \the [src].</span>",
@@ -161,7 +161,7 @@
 			. = TRUE
 		if("select_color")
 			var/obj/item/painting_implement = user.get_active_held_item()
-			painting_implement?.set_painting_tool_color(params["selected_color"])
+			painting_implement?.set_painting_tool_color(sanitize_hexcolor(params["selected_color"]))
 			. = TRUE
 		if("select_color_from_coords")
 			var/obj/item/painting_implement = user.get_active_held_item()
@@ -222,7 +222,7 @@
 	var/offer_amount = tgui_input_number(user, "How much do you want to offer?", "Patronage Amount", (painting_metadata.credit_value + 1), account.account_balance, painting_metadata.credit_value)
 	if(isnull(offer_amount))
 		return
-	if(offer_amount <= 0 || sniped_amount != painting_metadata.credit_value || offer_amount < painting_metadata.credit_value+1 || !user.canUseTopic(src))
+	if(offer_amount <= 0 || sniped_amount != painting_metadata.credit_value || offer_amount < painting_metadata.credit_value+1 || !user.can_perform_action(loc, FORBID_TELEKINESIS_REACH))
 		return
 	if(!account.adjust_money(-offer_amount))
 		to_chat(user, "<span class='warning'>Transaction failure. Please try again.</span>")
@@ -312,7 +312,7 @@
 	if(painting_metadata.loaded_from_json) // No renaming old paintings
 		return
 	var/new_name = tgui_input_text(user, "What do you want to name the painting?", "Title Your Masterpiece")
-	if(new_name != painting_metadata.title && new_name && user.canUseTopic(src, BE_CLOSE))
+	if(new_name != painting_metadata.title && new_name && user.can_perform_action(src))
 		painting_metadata.title = new_name
 		name = "painting - [new_name]" //give the canvas its new name immediately
 	var/sign_choice = tgui_alert(user, "Do you want to sign it or remain anonymous?", "Sign painting?", list("Yes", "No"))
@@ -385,6 +385,8 @@
 	///Description set when canvas is added.
 	var/desc_with_canvas
 	var/persistence_id
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/painting, 32)
 
 CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/sign/painting)
 
@@ -535,17 +537,23 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/sign/painting)
 	desc_with_canvas = "A piece of art (or \"art\"). Anyone could've hung it."
 	persistence_id = "library"
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/painting/library, 32)
+
 /obj/structure/sign/painting/library_secure
 	name = "\improper Curated Painting Exhibit mounting"
 	desc = "For masterpieces hand-picked by the curator."
 	desc_with_canvas = "A masterpiece hand-picked by the curator, supposedly."
 	persistence_id = "library_secure"
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/painting/library_secure, 32)
+
 /obj/structure/sign/painting/library_private // keep your smut away from prying eyes, or non-librarians at least
 	name = "\improper Private Painting Exhibit mounting"
 	desc = "For art pieces deemed too subversive or too illegal to be shared outside of curators."
 	desc_with_canvas = "A painting hung away from lesser minds."
 	persistence_id = "library_private"
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/painting/library_private, 32)
 
 #define AVAILABLE_PALETTE_SPACE 14 // Enough to fill two radial menu pages
 
@@ -572,6 +580,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/sign/painting)
 
 /obj/item/paint_palette/set_painting_tool_color(chosen_color)
 	. = ..()
-	current_color = chosen_color
+	current_color = sanitize_hexcolor(chosen_color)
 
 #undef AVAILABLE_PALETTE_SPACE

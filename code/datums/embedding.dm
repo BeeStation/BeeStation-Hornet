@@ -315,7 +315,7 @@
 	if (!owner.IsReachableBy(jack_the_ripper))
 		return
 
-	if (!jack_the_ripper.canUseTopic(owner, BE_CLOSE, NO_DEXTERITY, NO_TK, need_hands = TRUE, floor_okay = TRUE))
+	if (!jack_the_ripper.can_perform_action(owner, FORBID_TELEKINESIS_REACH | NEED_HANDS | ALLOW_RESTING))
 		return
 
 	var/time_taken = rip_time * parent.w_class

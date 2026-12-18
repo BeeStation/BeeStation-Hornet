@@ -69,13 +69,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/newscaster)
 
 /obj/machinery/newscaster/Initialize(mapload, ndir, building)
 	. = ..()
-	GLOB.allCasters += src
-	GLOB.allbountyboards += src
 	update_icon()
 
 /obj/machinery/newscaster/Destroy()
-	GLOB.allCasters -= src
-	GLOB.allbountyboards -= src
 	current_channel = null
 	current_image = null
 	active_request = null
@@ -494,9 +490,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/newscaster)
 					say("ERROR: Unauthorized request.")
 					return TRUE
 			clear_wanted_issue(user = usr)
-			for(var/obj/machinery/newscaster/other_newscaster in GLOB.allCasters)
+			for(var/obj/machinery/newscaster/other_newscaster as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/newscaster))
 				other_newscaster.update_icon()
-				return TRUE
+				. = TRUE
 
 		if("printNewspaper")
 			print_paper()
@@ -579,7 +575,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/newscaster)
 			if(machine_stat & BROKEN)
 				playsound(loc, 'sound/effects/hit_on_shattered_glass.ogg', 100, TRUE)
 			else
-				playsound(loc, 'sound/effects/glasshit.ogg', 90, TRUE)
+				playsound(loc, 'sound/effects/glass/glasshit.ogg', 90, TRUE)
 		if(BURN)
 			playsound(src.loc, 'sound/items/welder.ogg', 100, TRUE)
 
@@ -594,7 +590,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/newscaster)
 /obj/machinery/newscaster/atom_break(damage_flag)
 	. = ..()
 	if(.)
-		playsound(loc, 'sound/effects/glassbr3.ogg', 100, TRUE)
+		playsound(loc, 'sound/effects/glass/glassbr3.ogg', 100, TRUE)
 
 
 /obj/machinery/newscaster/attack_paw(mob/living/user, list/modifiers)
@@ -850,7 +846,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/newscaster)
 			wanted_image = !!current_image
 		if(current_image)
 			balloon_alert(usr, "photo selected.")
-			playsound(src, 'sound/machines/terminal_success.ogg', 15, TRUE)
+			playsound(src, 'sound/machines/terminal/terminal_success.ogg', 15, TRUE)
 		else
 			balloon_alert(usr, "no photo identified.")
 
@@ -889,7 +885,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/newscaster)
 		playsound(src, 'sound/machines/buzz-sigh.ogg', 20, TRUE)
 		return TRUE
 	say("Deleted current request.")
-	GLOB.request_list.Remove(active_request)
+	GLOB.request_list -= active_request
 
 /**
  * This creates a new bounty to the global list of bounty requests, alongisde the provided value of the request, and the owner of the request.
@@ -911,9 +907,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/newscaster)
 		if(iterated_station_request.req_number == account.account_id)
 			say("ERROR: Account already has active bounty.")
 			return TRUE
-	var/datum/station_request/curr_request = new /datum/station_request(account.account_holder, bounty_value,bounty_text, account.account_id, account)
-	GLOB.request_list += list(curr_request)
-	for(var/obj/iterated_bounty_board as anything in GLOB.allbountyboards)
+	GLOB.request_list += new /datum/station_request(account.account_holder, bounty_value,bounty_text, account.account_id, account)
+	for(var/obj/machinery/newscaster/iterated_bounty_board as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/newscaster))
 		iterated_bounty_board.say("New bounty added!")
 		playsound(iterated_bounty_board.loc, 'sound/effects/cashregister.ogg', 30, TRUE)
 /**
@@ -955,7 +950,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/newscaster)
 		return TRUE
 	payment_target.transfer_money(account, active_request.value)
 	say("Paid out [active_request.value] credits.")
-	GLOB.request_list.Remove(active_request)
+	GLOB.request_list -= active_request
 	qdel(active_request)
 
 /obj/item/wallframe/newscaster

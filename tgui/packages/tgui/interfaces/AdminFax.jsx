@@ -1,17 +1,15 @@
 import { useState } from 'react';
-import { Dropdown } from 'tgui-core/components';
+import { Dropdown, Input, Tooltip } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import {
   Box,
   Button,
   Divider,
-  Input,
   Knob,
   NumberInput,
   Section,
   TextArea,
-  Tooltip,
 } from '../components';
 import { Window } from '../layouts';
 
@@ -89,6 +87,7 @@ export const FaxMainPanel = (props) => {
       >
         <Box fontSize="14px">
           <Input
+            updateOnPropsChange
             mb="5px"
             placeholder="Paper name..."
             value={paperName}
@@ -116,6 +115,7 @@ export const FaxMainPanel = (props) => {
         <Box fontSize="14px" mt="5px">
           <Tooltip content="This is shown in the fax log.">
             <Input
+              updateOnPropsChange
               mb="5px"
               placeholder="From who..."
               value={fromWho}

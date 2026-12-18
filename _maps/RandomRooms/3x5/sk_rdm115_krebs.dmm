@@ -14,16 +14,13 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "d" = (
-/obj/machinery/light/small/built{
-	icon_state = "bulb-empty";
-	dir = 8
-	},
-/mob/living/simple_animal/crab,
+/obj/machinery/light/small/built/directional/west,
+/mob/living/basic/crab,
 /turf/open/floor/plating,
 /area/template_noop)
 "e" = (
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/crab,
+/mob/living/basic/crab,
 /turf/open/floor/plating,
 /area/template_noop)
 "f" = (
@@ -31,7 +28,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "g" = (
-/mob/living/simple_animal/crab/evil,
+/mob/living/basic/crab/evil,
 /turf/open/floor/plating,
 /area/template_noop)
 "h" = (
@@ -40,15 +37,13 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "i" = (
-/mob/living/simple_animal/crab,
+/mob/living/basic/crab,
 /turf/open/floor/plating,
 /area/template_noop)
 "j" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/effect/decal/cleanable/dirt,
-/mob/living/simple_animal/crab,
+/mob/living/basic/crab,
 /turf/open/floor/plating,
 /area/template_noop)
 "k" = (

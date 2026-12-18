@@ -138,13 +138,6 @@
 /obj/item/assembly/flash/handheld,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
-"aau" = (
-/obj/effect/turf_decal/siding/wood{
-	dir = 6
-	},
-/obj/effect/decal/cleanable/oil/streak,
-/turf/open/floor/carpet/red,
-/area/centcom/syndicate_mothership/control)
 "aav" = (
 /obj/structure/table/reinforced,
 /obj/item/clipboard,
@@ -153,9 +146,7 @@
 /turf/open/floor/iron/dark/side,
 /area/centcom/central_command_areas/control)
 "aaw" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/machinery/button/door/indestructible{
 	id = "XCCFerry";
 	name = "Hanger Bay Shutters";
@@ -212,9 +203,7 @@
 	},
 /area/centcom/central_command_areas/ferry)
 "aaA" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -24
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 8
 	},
@@ -238,9 +227,7 @@
 	pixel_x = 5;
 	pixel_y = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/grid/steel{
 	color = "#808080"
 	},
@@ -299,9 +286,7 @@
 /area/centcom/central_command_areas/evacuation/ship)
 "aaM" = (
 /obj/structure/frame/machine,
-/obj/structure/sign/poster/contraband/syndicate_recruitment{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/syndicate_recruitment/directional/north,
 /turf/open/floor/iron/tech/grid,
 /area/centcom/syndicate_mothership/control)
 "aaN" = (
@@ -321,9 +306,7 @@
 	},
 /obj/effect/turf_decal/siding/dark,
 /obj/effect/turf_decal/trimline/neutral/warning,
-/obj/structure/sign/poster/contraband/syndicate{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/syndicate/directional/north,
 /obj/effect/turf_decal/arrows/red{
 	dir = 4
 	},
@@ -341,9 +324,7 @@
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/control)
 "aaR" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/green/half/contrasted,
 /turf/open/floor/iron/edge{
 	dir = 8
@@ -381,12 +362,8 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/cobweb,
 /obj/effect/decal/cleanable/blood/old,
-/obj/structure/sign/warning/no_smoking{
-	pixel_y = 32
-	},
-/obj/structure/sign/warning/fire{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/no_smoking/directional/north,
+/obj/structure/sign/warning/fire/directional/west,
 /turf/open/floor/iron/smooth_large,
 /area/centcom/central_command_areas/evacuation/ship)
 "aaX" = (
@@ -428,9 +405,7 @@
 	},
 /area/centcom/syndicate_mothership/control)
 "abd" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 1
 	},
@@ -457,9 +432,7 @@
 /area/centcom/syndicate_mothership/control)
 "abg" = (
 /obj/item/kirbyplants/random,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -24
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tile/red/anticorner/contrasted{
 	dir = 8
 	},
@@ -487,9 +460,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/ferry)
 "abk" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/green/half/contrasted{
 	dir = 1
 	},
@@ -556,15 +527,11 @@
 /turf/open/floor/plating/dirt/jungle,
 /area/centcom/syndicate_mothership/control)
 "abs" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/centcom/central_command_areas/evacuation/ship)
 "abt" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/control)
 "abu" = (
@@ -754,9 +721,7 @@
 /obj/structure/chair{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/edge{
 	dir = 4
 	},
@@ -884,7 +849,7 @@
 	req_access_txt = "102"
 	},
 /obj/structure/table/reinforced,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
@@ -1008,18 +973,6 @@
 	},
 /turf/open/water/air,
 /area/centcom/syndicate_mothership/control)
-"aco" = (
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/effect/turf_decal/trimline/neutral/corner{
-	dir = 1
-	},
-/obj/structure/sign/poster/contraband/space_cola{
-	pixel_x = -32
-	},
-/turf/open/floor/iron/dark/textured_corner{
-	dir = 1
-	},
-/area/centcom/syndicate_mothership/control)
 "acp" = (
 /obj/structure/closet/secure_closet/hydroponics{
 	locked = 0
@@ -1056,9 +1009,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/bot,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/edge{
 	dir = 4
 	},
@@ -1088,21 +1039,6 @@
 	},
 /turf/open/floor/catwalk_floor/iron,
 /area/centcom/central_command_areas/control)
-"acy" = (
-/obj/effect/turf_decal/trimline/red/line,
-/obj/effect/turf_decal/siding/thinplating_new/dark,
-/obj/item/clothing/head/cone{
-	pixel_x = -2;
-	pixel_y = -22
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/item/trash/popcorn{
-	pixel_x = 16;
-	pixel_y = -4
-	},
-/turf/open/floor/iron/dark,
-/area/centcom/syndicate_mothership/control)
 "acz" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/trimline/neutral,
@@ -1146,9 +1082,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
 "acC" = (
-/obj/structure/sign/barsign{
-	pixel_y = -32
-	},
+/obj/structure/sign/barsign/directional/south,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
@@ -1214,10 +1148,8 @@
 /obj/structure/chair/fancy/comfy{
 	dir = 1
 	},
-/obj/machinery/light,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/light/directional/south,
+/obj/machinery/status_display/evac/directional/south,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/control)
 "acL" = (
@@ -1248,11 +1180,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/ctf)
-"acR" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/wood/big,
-/area/centcom/syndicate_mothership/control)
 "acS" = (
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 8
@@ -1431,9 +1358,7 @@
 /obj/machinery/newscaster{
 	pixel_x = 32
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/green{
 	dir = 1
 	},
@@ -1460,9 +1385,7 @@
 /area/centcom/central_command_areas/control)
 "adp" = (
 /obj/structure/dresser,
-/obj/structure/sign/plaques/golden/captain{
-	pixel_x = 32
-	},
+/obj/structure/sign/plaques/golden/captain/directional/east,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "adq" = (
@@ -1523,7 +1446,7 @@
 /obj/machinery/computer/records/security{
 	dir = 1
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark/side,
 /area/centcom/central_command_areas/control)
 "ady" = (
@@ -1541,12 +1464,6 @@
 	},
 /turf/open/floor/iron/dark/smooth_edge,
 /area/centcom/tdome/administration)
-"adz" = (
-/obj/effect/decal/cleanable/oil/streak,
-/turf/open/floor/mech_bay_recharge_floor{
-	color = "#808080"
-	},
-/area/centcom/syndicate_mothership/control)
 "adA" = (
 /obj/structure/fence{
 	dir = 4
@@ -1564,16 +1481,12 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/blood/old,
-/obj/structure/sign/poster/official/cohiba_robusto_ad{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/cohiba_robusto_ad/directional/east,
 /obj/item/reagent_containers/cup/glass/shaker{
 	pixel_x = -10;
 	pixel_y = 1
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/wood/big,
 /area/centcom/central_command_areas/evacuation/ship)
 "adC" = (
@@ -1623,7 +1536,7 @@
 /obj/item/reagent_containers/cup/glass/bottle/whiskey{
 	pixel_y = 5
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/siding/thinplating_new{
 	dir = 1
 	},
@@ -1738,9 +1651,7 @@
 /obj/effect/turf_decal/weather/dirt,
 /obj/effect/spawner/random/food_or_drink/donkpockets,
 /obj/effect/spawner/random/food_or_drink/donkpockets,
-/obj/structure/sign/poster/contraband/cc64k_ad{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/cc64k_ad/directional/south,
 /obj/structure/closet/crate/large{
 	pixel_x = -6
 	},
@@ -1767,9 +1678,7 @@
 	},
 /area/centcom/central_command_areas/supplypod/loading/ert)
 "aed" = (
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/ai/directional/north,
 /obj/item/kirbyplants/random,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
@@ -1841,10 +1750,7 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/evacuation/ship)
 "ael" = (
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = -24
-	},
+/obj/machinery/firealarm/directional/west,
 /obj/machinery/door/window/brigdoor{
 	base_state = "rightsecure";
 	name = "CentCom Stand";
@@ -1873,9 +1779,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
-/obj/structure/sign/picture_frame{
-	pixel_x = 32
-	},
+/obj/structure/sign/picture_frame/directional/east,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
 "aeo" = (
@@ -1900,17 +1804,6 @@
 /obj/effect/turf_decal/tile/red/opposingcorners,
 /turf/open/floor/iron/white/textured,
 /area/centcom/ctf)
-"aer" = (
-/obj/effect/turf_decal/siding/thinplating_new/dark,
-/obj/effect/turf_decal/siding/dark{
-	dir = 1
-	},
-/obj/effect/turf_decal/trimline/neutral/warning{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/iron/dark/textured_large,
-/area/centcom/syndicate_mothership/control)
 "aes" = (
 /turf/open/floor/plating/rust,
 /area/centcom/syndicate_mothership/control)
@@ -1986,10 +1879,7 @@
 /obj/structure/table/wood,
 /obj/item/folder/red,
 /obj/item/lighter,
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -24
-	},
+/obj/machinery/firealarm/directional/south,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "aeA" = (
@@ -2046,22 +1936,15 @@
 "aeG" = (
 /obj/machinery/power/port_gen/pacman,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/warning/electric_shock{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/electric_shock/directional/north,
 /obj/effect/turf_decal/bot_white,
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/smooth_large,
 /area/centcom/central_command_areas/evacuation/ship)
 "aeH" = (
 /obj/machinery/hydroponics/constructable,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/holding)
@@ -2073,9 +1956,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/syndicate_mothership/control)
 "aeJ" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/green{
 	dir = 1
 	},
@@ -2083,20 +1964,8 @@
 	dir = 4
 	},
 /area/centcom/central_command_areas/ferry)
-"aeK" = (
-/obj/machinery/power/terminal{
-	dir = 1
-	},
-/obj/structure/cable,
-/obj/effect/decal/cleanable/oil,
-/obj/machinery/airalarm/directional/west,
-/obj/structure/cable/yellow,
-/turf/open/floor/iron/smooth_large,
-/area/centcom/central_command_areas/evacuation/ship)
 "aeL" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/green/half/contrasted,
 /turf/open/floor/iron/edge{
 	dir = 8
@@ -2200,9 +2069,7 @@
 /obj/structure/railing/corner{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/corner{
 	dir = 8
 	},
@@ -2336,9 +2203,7 @@
 	pixel_x = 12;
 	pixel_y = -8
 	},
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/plating/dirt/jungle,
 /area/centcom/syndicate_mothership/control)
 "afk" = (
@@ -2356,9 +2221,7 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supply)
 "afm" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/centcom/central_command_areas/control)
 "afn" = (
@@ -2379,16 +2242,12 @@
 /area/centcom/central_command_areas/ferry)
 "afq" = (
 /obj/structure/fluff/hedge,
-/obj/structure/sign/poster/contraband/syndicate{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/syndicate/directional/west,
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "afr" = (
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/item/kirbyplants/random,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supply)
@@ -2405,7 +2264,7 @@
 /turf/open/floor/carpet/red,
 /area/centcom/central_command_areas/control)
 "afu" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/structure/filingcabinet/chestdrawer,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 1
@@ -2467,9 +2326,7 @@
 /turf/open/floor/iron,
 /area/centcom/tdome/arena_source)
 "afG" = (
-/obj/structure/sign/warning/docking{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/docking/directional/west,
 /obj/structure/fluff/hedge,
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
@@ -2483,14 +2340,6 @@
 /obj/structure/flora/rock,
 /turf/open/floor/grass/snow,
 /area/centcom/syndicate_mothership)
-"afJ" = (
-/obj/effect/turf_decal/siding/thinplating_new/dark{
-	dir = 10
-	},
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/effect/turf_decal/trimline/red/filled/warning,
-/turf/open/floor/iron/dark,
-/area/centcom/syndicate_mothership/control)
 "afL" = (
 /obj/effect/turf_decal/tile/red{
 	dir = 1
@@ -2740,11 +2589,6 @@
 	},
 /turf/open/floor/iron/tech,
 /area/centcom/central_command_areas/ferry)
-"agA" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/lattice/catwalk,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "agB" = (
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
@@ -2770,9 +2614,7 @@
 "agF" = (
 /obj/structure/table,
 /obj/structure/bedsheetbin,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/green/half/contrasted,
 /turf/open/floor/iron/showroomfloor,
 /area/centcom/tdome/observation)
@@ -2784,9 +2626,7 @@
 /area/centcom/central_command_areas/evacuation/ship)
 "agH" = (
 /obj/structure/table/wood,
-/obj/structure/sign/plaques/thunderdome{
-	pixel_y = -32
-	},
+/obj/structure/sign/plaques/thunderdome/directional/south,
 /obj/item/clothing/accessory/medal{
 	pixel_y = 5
 	},
@@ -2866,10 +2706,8 @@
 /turf/open/floor/iron/white/textured,
 /area/centcom/ctf)
 "agW" = (
-/obj/machinery/power/apc{
-	dir = 4;
-	name = "Briefing Area APC";
-	pixel_x = 24
+/obj/machinery/power/apc/directional/east{
+	name = "Briefing Area APC"
 	},
 /obj/structure/cable/pink,
 /obj/effect/turf_decal/tile/steelgrid{
@@ -2972,9 +2810,7 @@
 	desc = "Used to grind things up into raw materials and liquids.";
 	pixel_y = 5
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 4
@@ -3070,9 +2906,7 @@
 /obj/effect/turf_decal/weather/dirt{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/syndicate{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/syndicate/directional/north,
 /obj/item/toy/plush/ian,
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/syndicate_mothership/control)
@@ -3106,30 +2940,12 @@
 /obj/machinery/recharger,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
-"ahA" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/effect/turf_decal/caution/white{
-	dir = 4
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/oil{
-	pixel_x = 10;
-	pixel_y = 18
-	},
-/turf/open/floor/iron/dark/side{
-	dir = 8
-	},
-/area/centcom/syndicate_mothership/control)
 "ahB" = (
 /turf/open/floor/circuit/red,
 /area/centcom/ctf)
 "ahC" = (
 /obj/structure/railing/corner,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
 "ahD" = (
@@ -3157,17 +2973,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
-"ahG" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/chair/wood,
-/obj/effect/decal/cleanable/cobweb/cobweb2,
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 4
-	},
-/obj/machinery/airalarm/directional/north,
-/turf/open/floor/wood/big,
-/area/centcom/syndicate_mothership/control)
 "ahH" = (
 /turf/open/floor/holofloor/hyperspace,
 /area/misc/space)
@@ -3289,17 +3094,12 @@
 	icon_state = "plant-10"
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/warning/secure_area{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/secure_area/directional/north,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
 "aia" = (
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -24
-	},
+/obj/machinery/firealarm/directional/south,
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted{
 	dir = 8
 	},
@@ -3316,7 +3116,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/ctf)
 "aid" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
@@ -3328,12 +3128,8 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/bot_white,
-/obj/structure/sign/poster/contraband/revolver{
-	pixel_y = 32
-	},
-/obj/structure/sign/poster/contraband/free_key{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/revolver/directional/north,
+/obj/structure/sign/poster/contraband/free_key/directional/west,
 /turf/open/floor/iron/ridged/steel{
 	color = "#808080"
 	},
@@ -3353,15 +3149,6 @@
 /turf/open/floor/iron/grid/steel{
 	color = "#808080"
 	},
-/area/centcom/syndicate_mothership/control)
-"aig" = (
-/obj/effect/turf_decal/siding/thinplating_new/dark{
-	dir = 1
-	},
-/obj/effect/turf_decal/siding/dark,
-/obj/effect/turf_decal/trimline/neutral/warning,
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/control)
 "aih" = (
 /obj/structure/closet/lawcloset,
@@ -3412,9 +3199,7 @@
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/machinery/vending/cigarette,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
-/obj/structure/sign/picture_frame{
-	pixel_x = 32
-	},
+/obj/structure/sign/picture_frame/directional/east,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
 "air" = (
@@ -3447,9 +3232,7 @@
 "aiw" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/lockbox/loyalty,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
@@ -3556,9 +3339,7 @@
 	},
 /area/centcom/central_command_areas/control)
 "aiM" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
@@ -3645,10 +3426,7 @@
 /turf/open/floor/plating,
 /area/centcom/central_command_areas/supply)
 "aiZ" = (
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -24
-	},
+/obj/machinery/firealarm/directional/south,
 /obj/item/kirbyplants/random,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/control)
@@ -3702,9 +3480,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/red/half/contrasted,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 8
@@ -3723,20 +3499,15 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
 "ajj" = (
-/obj/structure/extinguisher_cabinet{
-	dir = 4;
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 1
 	},
@@ -3787,10 +3558,7 @@
 /turf/open/floor/iron/half,
 /area/centcom/central_command_areas/supply)
 "ajq" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /turf/open/floor/catwalk_floor/iron,
 /area/centcom/central_command_areas/supply)
 "ajr" = (
@@ -3888,9 +3656,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
 	},
@@ -3977,9 +3743,7 @@
 	},
 /area/centcom/central_command_areas/control)
 "ajN" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/structure/table,
 /obj/item/stack/package_wrap{
 	pixel_x = 2;
@@ -4025,9 +3789,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/red/half/contrasted,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 8
@@ -4043,9 +3805,7 @@
 "ajT" = (
 /obj/machinery/computer/security,
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/edge{
 	dir = 1
 	},
@@ -4058,16 +3818,11 @@
 	},
 /area/centcom/central_command_areas/control)
 "ajV" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 1
 	},
@@ -4101,13 +3856,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
-"ajZ" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 4
-	},
-/obj/effect/turf_decal/sand,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aka" = (
 /obj/structure/railing/corner{
 	dir = 4
@@ -4161,16 +3909,14 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 4
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark/textured_corner{
 	dir = 1
 	},
 /area/centcom/syndicate_mothership/control)
 "akj" = (
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/dark/textured_corner,
 /area/centcom/syndicate_mothership/control)
 "akk" = (
@@ -4323,19 +4069,6 @@
 /obj/effect/turf_decal/trimline/neutral,
 /turf/open/floor/iron/dark/textured,
 /area/centcom/central_command_areas/evacuation/ship)
-"akI" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 1
-	},
-/obj/effect/turf_decal/weather/dirt{
-	dir = 5
-	},
-/obj/structure/flora/grass/jungle/b{
-	pixel_x = 14;
-	pixel_y = 9
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "akJ" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 4
@@ -4343,9 +4076,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/structure/sign/poster/official/soft_cap_pop_art{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/soft_cap_pop_art/directional/west,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -4391,9 +4122,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 8
@@ -4424,9 +4153,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
 	},
@@ -4434,17 +4161,6 @@
 	dir = 4
 	},
 /area/centcom/central_command_areas/control)
-"akW" = (
-/obj/effect/turf_decal/siding/thinplating_new/dark,
-/obj/effect/turf_decal/siding/dark/corner{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/iron/dark/textured_corner{
-	dir = 1
-	},
-/area/centcom/syndicate_mothership/control)
 "akX" = (
 /obj/structure/trap/ctf/blue,
 /obj/effect/turf_decal/siding/blue{
@@ -4512,7 +4228,7 @@
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/structure/flora/ausbushes/brflowers,
 /obj/structure/flora/ausbushes/genericbush,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/grass/no_border,
 /area/centcom/central_command_areas/evacuation/ship)
 "alg" = (
@@ -4820,9 +4536,7 @@
 /area/centcom/syndicate_mothership/control)
 "alW" = (
 /obj/structure/chair/wood,
-/obj/structure/sign/poster/contraband/c20r{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/c20r/directional/north,
 /turf/open/floor/wood/big,
 /area/centcom/syndicate_mothership/control)
 "alX" = (
@@ -4866,15 +4580,6 @@
 /obj/item/pen/red,
 /turf/open/floor/iron/dark/smooth_edge,
 /area/centcom/central_command_areas/supply)
-"amf" = (
-/obj/structure/closet/crate/trashcart,
-/obj/item/trash/waffles,
-/obj/item/trash/boritos,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 9
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "amg" = (
 /obj/effect/turf_decal/tile/red{
 	dir = 1
@@ -5173,7 +4878,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/ctf)
 "amZ" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/effect/spawner/random/vending/colavend,
 /turf/open/floor/iron/dark,
@@ -5216,9 +4921,7 @@
 /obj/structure/toilet{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/showroomfloor,
 /area/centcom/central_command_areas/ferry)
 "anl" = (
@@ -5269,9 +4972,7 @@
 /obj/structure/fluff/empty_sleeper/syndicate{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/busty_backdoor_xeno_babes_6{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/busty_backdoor_xeno_babes_6/directional/west,
 /turf/open/floor/iron/tech/grid,
 /area/centcom/syndicate_mothership/control)
 "anu" = (
@@ -5387,9 +5088,7 @@
 /obj/effect/turf_decal/weather/dirt{
 	dir = 10
 	},
-/obj/structure/sign/barsign{
-	pixel_y = 32
-	},
+/obj/structure/sign/barsign/directional/north,
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "anM" = (
@@ -5530,12 +5229,8 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/glass,
 /obj/effect/turf_decal/bot_white,
-/obj/structure/sign/warning/no_smoking{
-	pixel_x = 32
-	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/structure/sign/warning/no_smoking/directional/east,
+/obj/machinery/light/small/directional/east,
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/smooth_edge,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -5662,9 +5357,7 @@
 /obj/item/stack/package_wrap,
 /obj/item/hand_labeler,
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/half,
 /area/centcom/central_command_areas/supply)
 "aot" = (
@@ -5688,23 +5381,11 @@
 	dir = 1
 	},
 /area/centcom/central_command_areas/supply)
-"aow" = (
-/obj/structure/reagent_dispensers/watertank,
-/obj/effect/turf_decal/stripes/line{
-	dir = 6
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/oil,
-/obj/machinery/airalarm/directional/west,
-/turf/open/floor/iron/smooth_large,
-/area/centcom/central_command_areas/evacuation/ship)
 "aox" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/edge{
 	dir = 8
 	},
@@ -5880,22 +5561,9 @@
 /obj/item/clothing/mask/gas,
 /obj/item/clothing/mask/gas,
 /obj/effect/turf_decal/delivery,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/ferry)
-"aoV" = (
-/obj/item/cardboard_cutout{
-	pixel_y = 26;
-	pixel_x = -6
-	},
-/obj/item/cardboard_cutout{
-	icon_state = "cutout_fluke";
-	pixel_x = -16;
-	pixel_y = 20
-	},
-/obj/structure/lattice,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aoX" = (
 /obj/effect/turf_decal/tile/steelgrid{
 	dir = 4
@@ -5945,9 +5613,7 @@
 	pixel_y = 5;
 	pixel_x = -3
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/evacuation/ship)
 "apd" = (
@@ -5982,18 +5648,6 @@
 	},
 /turf/open/floor/plating/snowed,
 /area/centcom/syndicate_mothership)
-"apg" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 4
-	},
-/obj/structure/lattice,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/item/cigbutt{
-	pixel_x = 6;
-	pixel_y = 17
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aph" = (
 /obj/structure/chair/fancy/comfy{
 	buildstackamount = 0;
@@ -6051,7 +5705,7 @@
 /area/centcom/central_command_areas/supply)
 "apm" = (
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/edge,
 /area/centcom/central_command_areas/control)
 "apn" = (
@@ -6076,15 +5730,6 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
-"apq" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 6
-	},
-/obj/effect/turf_decal/weather/dirt{
-	dir = 9
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "apr" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
@@ -6133,9 +5778,7 @@
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/control)
 "apw" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/table/reinforced,
 /obj/item/crowbar/red,
 /obj/item/wrench,
@@ -6152,13 +5795,11 @@
 /obj/machinery/computer/security/telescreen/entertainment{
 	pixel_y = -28
 	},
-/obj/structure/sign/warning/secure_area{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/secure_area/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 6
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/edge{
 	dir = 8
 	},
@@ -6303,9 +5944,7 @@
 /turf/closed/indestructible/syndicate,
 /area/centcom/syndicate_mothership/control)
 "apV" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/cafeteria,
 /area/centcom/central_command_areas/holding)
 "apW" = (
@@ -6361,7 +6000,7 @@
 /area/centcom/central_command_areas/ferry)
 "aqf" = (
 /obj/structure/closet/crate/bin,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "aqg" = (
@@ -6397,9 +6036,7 @@
 	pixel_x = -4;
 	pixel_y = 14
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/grid/steel{
 	color = "#808080"
 	},
@@ -6461,7 +6098,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/half,
 /area/centcom/central_command_areas/supply)
 "aqp" = (
@@ -6473,15 +6110,9 @@
 	},
 /obj/structure/closet/emcloset,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
-/obj/structure/sign/picture_frame{
-	pixel_x = -32
-	},
+/obj/structure/sign/picture_frame/directional/west,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
-"aqq" = (
-/obj/structure/girder,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aqr" = (
 /turf/open/floor/iron/stairs/right{
 	dir = 8
@@ -6538,9 +6169,7 @@
 /obj/structure/flora/ausbushes/grassybush,
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/flora/ausbushes/pointybush,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/grass/no_border,
 /area/centcom/central_command_areas/evacuation/ship)
 "aqB" = (
@@ -6552,9 +6181,7 @@
 /obj/structure/flora/ausbushes/ywflowers,
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/flora/ausbushes/brflowers,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/grass/no_border,
 /area/centcom/central_command_areas/evacuation/ship)
 "aqD" = (
@@ -6764,14 +6391,6 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
-"arr" = (
-/obj/structure/reagent_dispensers/fueltank,
-/obj/item/weldingtool/experimental,
-/obj/effect/decal/cleanable/oil,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/turf_decal/stripes/line,
-/turf/open/floor/iron/dark/smooth_edge,
-/area/centcom/central_command_areas/ferry)
 "ars" = (
 /obj/structure/table/reinforced,
 /obj/item/stack/sheet/iron/fifty,
@@ -6807,9 +6426,7 @@
 /area/centcom/central_command_areas/ferry)
 "arv" = (
 /obj/item/kirbyplants/random,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "arw" = (
@@ -6839,19 +6456,15 @@
 /area/centcom/central_command_areas/ferry)
 "arA" = (
 /obj/machinery/power/smes/magical,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable/pink,
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/iron/dark/smooth_edge,
 /area/centcom/central_command_areas/ferry)
 "arB" = (
-/obj/machinery/power/apc{
-	dir = 4;
-	name = "Commander's Office APC";
-	pixel_x = 24
+/obj/machinery/power/apc/directional/east{
+	name = "Commander's Office APC"
 	},
 /obj/structure/table/reinforced,
 /obj/item/stack/sheet/iron/fifty,
@@ -6918,9 +6531,7 @@
 /obj/structure/flora/ausbushes/sparsegrass,
 /obj/structure/flora/ausbushes/lavendergrass,
 /obj/structure/flora/ausbushes/fernybush,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron{
 	icon_state = "asteroid5";
 	name = "plating"
@@ -6939,9 +6550,7 @@
 /obj/structure/flora/ausbushes/fullgrass,
 /obj/structure/flora/ausbushes/brflowers,
 /obj/structure/flora/ausbushes/genericbush,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/grass/no_border,
 /area/centcom/central_command_areas/control)
 "arK" = (
@@ -6987,10 +6596,6 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/catwalk_floor/iron_smooth,
 /area/centcom/central_command_areas/evacuation/ship)
-"arQ" = (
-/obj/machinery/door/airlock/maintenance_hatch,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "arR" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark/corner{
 	dir = 1
@@ -7011,15 +6616,11 @@
 /turf/closed/indestructible/riveted,
 /area/centcom/central_command_areas/evacuation/ship)
 "arW" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
 "arX" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
 "arY" = (
@@ -7165,19 +6766,10 @@
 	pixel_x = -26;
 	pixel_y = 1
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
-"asy" = (
-/obj/effect/decal/cleanable/robot_debris,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/iron/grid/steel{
-	color = "#808080"
-	},
-/area/centcom/syndicate_mothership/control)
 "asz" = (
 /obj/machinery/atmospherics/pipe/smart/simple/supply/hidden{
 	dir = 4
@@ -7237,7 +6829,7 @@
 	},
 /area/centcom/syndicate_mothership/control)
 "asG" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/stairs{
 	dir = 4
 	},
@@ -7269,9 +6861,7 @@
 /obj/effect/turf_decal/trimline/neutral/warning{
 	dir = 8
 	},
-/obj/structure/sign/map/left{
-	pixel_y = -32
-	},
+/obj/structure/sign/map/left/directional/south,
 /turf/open/floor/iron/grid/steel{
 	color = "#808080"
 	},
@@ -7329,9 +6919,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/evacuation/ship)
 "asS" = (
@@ -7347,9 +6935,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/evacuation/ship)
 "asU" = (
@@ -7568,13 +7154,6 @@
 	},
 /turf/open/floor/iron,
 /area/centcom/tdome/observation)
-"atC" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/effect/turf_decal/trimline/neutral,
-/obj/machinery/light/floor,
-/turf/open/floor/iron/dark,
-/area/centcom/syndicate_mothership/control)
 "atD" = (
 /obj/effect/turf_decal/tile/dark_blue{
 	dir = 1
@@ -7607,10 +7186,7 @@
 /obj/machinery/atmospherics/components/tank/air{
 	dir = 1
 	},
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -24
-	},
+/obj/machinery/firealarm/directional/south,
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -7654,15 +7230,6 @@
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron/techmaint,
 /area/centcom/central_command_areas/control)
-"atM" = (
-/obj/structure/lattice,
-/obj/structure/fluff/paper/stack{
-	dir = 5;
-	pixel_x = 10;
-	pixel_y = 9
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "atN" = (
 /obj/effect/turf_decal/tile/green/half{
 	dir = 4
@@ -7688,10 +7255,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
 	},
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/machinery/airalarm/directional/south,
 /turf/open/floor/wood/big,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -7704,9 +7268,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/edge{
 	dir = 8
 	},
@@ -7743,11 +7305,6 @@
 	},
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
-"atY" = (
-/obj/effect/turf_decal/sand/plating,
-/obj/effect/turf_decal/trimline/white,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "atZ" = (
 /obj/effect/turf_decal/siding/red{
 	dir = 1
@@ -7771,10 +7328,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
 "auc" = (
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = -24
-	},
+/obj/machinery/firealarm/directional/west,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "auf" = (
@@ -7940,10 +7494,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/ctf)
-"auv" = (
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/wood/big,
-/area/centcom/syndicate_mothership/control)
 "auw" = (
 /obj/structure/table/wood,
 /obj/item/paper_bin,
@@ -7975,7 +7525,7 @@
 /obj/structure/flora/ausbushes/ywflowers,
 /obj/structure/flora/ausbushes/grassybush,
 /obj/structure/flora/ausbushes/palebush,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/plating/asteroid,
 /area/centcom/central_command_areas/evacuation/ship)
 "auA" = (
@@ -8015,23 +7565,17 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/structure/sign/poster/official/moth9{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/moth9/directional/west,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
 "auH" = (
 /obj/structure/bookcase/random,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "auI" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
 	},
@@ -8043,9 +7587,7 @@
 /area/centcom/central_command_areas/control)
 "auK" = (
 /obj/structure/table/survival_pod,
-/obj/structure/sign/poster/official/moth7{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/moth7/directional/north,
 /obj/item/storage/fancy/cigarettes/cigpack_uplift{
 	pixel_x = 6;
 	pixel_y = 7
@@ -8058,7 +7600,7 @@
 	pixel_x = 8;
 	pixel_y = 1
 	},
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "auL" = (
@@ -8112,9 +7654,7 @@
 	icon_state = "palm2";
 	pixel_x = 1
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/evacuation/ship)
 "auS" = (
@@ -8140,14 +7680,6 @@
 	},
 /turf/open/floor/iron/dark/smooth_edge,
 /area/centcom/central_command_areas/ferry)
-"auU" = (
-/obj/effect/turf_decal/weather/dirt/corner{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/monotile/dark,
-/area/centcom/syndicate_mothership/control)
 "auV" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 10
@@ -8329,9 +7861,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/structure/sign/poster/official/fruit_bowl{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/fruit_bowl/directional/south,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -8381,9 +7911,7 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/ferry)
 "avC" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
 	},
@@ -8398,15 +7926,11 @@
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/ferry)
 "avE" = (
-/obj/machinery/firealarm{
-	pixel_y = 24
-	},
+/obj/machinery/firealarm/directional/north,
 /obj/structure/chair{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
@@ -8464,9 +7988,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/structure/sign/poster/official/moth5{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/moth5/directional/east,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -8479,9 +8001,7 @@
 "avM" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/closet/crate/freezer,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/item/storage/fancy/heart_box,
 /turf/open/floor/plating/rust,
 /area/centcom/syndicate_mothership/control)
@@ -8553,9 +8073,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/edge{
 	dir = 8
 	},
@@ -8693,10 +8211,7 @@
 	},
 /area/centcom/central_command_areas/ferry)
 "aws" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 8
 	},
@@ -8764,9 +8279,7 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/ferry)
 "awA" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/green{
 	dir = 4
 	},
@@ -8861,16 +8374,13 @@
 /turf/open/floor/wood,
 /area/centcom/wizard_station)
 "awN" = (
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
 "awO" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
 "awP" = (
@@ -8926,7 +8436,7 @@
 /turf/open/floor/iron/edge,
 /area/centcom/central_command_areas/supply)
 "awZ" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron/dark,
 /area/centcom/tdome/observation)
@@ -9009,19 +8519,6 @@
 /obj/structure/barricade/wooden/crude,
 /turf/open/floor/iron/dark,
 /area/centcom/syndicate_mothership/control)
-"axk" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/lattice/catwalk,
-/obj/item/reagent_containers/cup/glass/bottle/beer/syndicate{
-	pixel_x = 9;
-	pixel_y = 19
-	},
-/obj/item/reagent_containers/cup/glass/bottle/beer/syndicate{
-	pixel_x = 5;
-	pixel_y = 15
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "axl" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark,
 /obj/effect/turf_decal/trimline/neutral,
@@ -9032,10 +8529,6 @@
 /turf/open/floor/iron/dark/textured_corner{
 	dir = 4
 	},
-/area/centcom/syndicate_mothership/control)
-"axm" = (
-/obj/effect/turf_decal/sand,
-/turf/open/floor/plating/broken,
 /area/centcom/syndicate_mothership/control)
 "axn" = (
 /obj/effect/turf_decal/tile/blue/fourcorners/contrasted,
@@ -9095,7 +8588,7 @@
 	},
 /area/centcom/syndicate_mothership/control)
 "axu" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/wood,
 /area/centcom/wizard_station)
 "axv" = (
@@ -9123,16 +8616,11 @@
 "axz" = (
 /obj/structure/table/wood/fancy,
 /obj/item/storage/photo_album,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/carpet,
 /area/centcom/wizard_station)
 "axA" = (
 /turf/open/floor/plating/elevatorshaft,
-/area/centcom/syndicate_mothership/control)
-"axC" = (
-/obj/structure/girder/reinforced,
-/obj/structure/barricade/wooden/crude,
-/turf/open/floor/plating/broken,
 /area/centcom/syndicate_mothership/control)
 "axD" = (
 /obj/effect/turf_decal/tile/red/half/contrasted{
@@ -9166,7 +8654,7 @@
 /area/centcom/central_command_areas/holding)
 "axQ" = (
 /obj/effect/turf_decal/delivery,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/structure/cable/pink,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/ferry)
@@ -9201,9 +8689,7 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "axV" = (
@@ -9260,9 +8746,7 @@
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/flora/ausbushes/palebush,
 /obj/structure/window/reinforced/fulltile,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/holding)
 "aye" = (
@@ -9276,7 +8760,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 1
 	},
@@ -9293,14 +8777,12 @@
 /turf/open/floor/plating/ice/smooth,
 /area/centcom/syndicate_mothership)
 "ayh" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -24
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tile/red,
 /turf/open/floor/iron/dark/smooth_corner,
 /area/centcom/central_command_areas/control)
 "ayi" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
 	},
@@ -9326,9 +8808,7 @@
 /area/centcom/central_command_areas/ferry)
 "ayo" = (
 /obj/structure/table/wood,
-/obj/structure/sign/plaques/thunderdome{
-	pixel_y = -32
-	},
+/obj/structure/sign/plaques/thunderdome/directional/south,
 /obj/item/clothing/accessory/medal/gold{
 	pixel_x = 3;
 	pixel_y = 5
@@ -9349,9 +8829,7 @@
 /turf/open/floor/iron/techmaint,
 /area/centcom/central_command_areas/ferry)
 "ays" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/edge{
 	dir = 8
 	},
@@ -9387,9 +8865,7 @@
 /turf/open/floor/iron/white/textured,
 /area/centcom/ctf)
 "ayy" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/edge{
 	dir = 4
 	},
@@ -9425,9 +8901,7 @@
 "ayE" = (
 /obj/structure/table/wood,
 /obj/item/retractor,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
 "ayF" = (
@@ -9436,9 +8910,7 @@
 /obj/item/clothing/head/wizard/magus,
 /obj/item/staff,
 /obj/structure/mirror/magic/directional/north,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
 "ayG" = (
@@ -9489,13 +8961,6 @@
 	color = "#808080"
 	},
 /area/centcom/syndicate_mothership/control)
-"ayP" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/monotile/dark,
-/area/centcom/syndicate_mothership/control)
 "ayQ" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/mapping_helpers/airlock/cyclelink_helper,
@@ -9515,10 +8980,6 @@
 	dir = 4
 	},
 /turf/open/floor/monotile/dark,
-/area/centcom/syndicate_mothership/control)
-"ayT" = (
-/obj/effect/turf_decal/sand/plating,
-/turf/open/floor/plating/broken,
 /area/centcom/syndicate_mothership/control)
 "ayU" = (
 /obj/effect/turf_decal/stripes/closeup{
@@ -9557,19 +9018,6 @@
 	dir = 4
 	},
 /area/centcom/central_command_areas/control)
-"ayY" = (
-/obj/structure/tubes,
-/obj/structure/fans{
-	pixel_y = 32;
-	density = 0
-	},
-/obj/effect/turf_decal/delivery,
-/obj/item/trash/boritos{
-	pixel_x = -5;
-	pixel_y = -7
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "ayZ" = (
 /obj/structure/railing{
 	dir = 8
@@ -9633,9 +9081,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/syndicate_mothership/control)
 "azi" = (
-/obj/structure/sign/nanotrasen{
-	pixel_y = 32
-	},
+/obj/structure/sign/nanotrasen/directional/north,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -9668,19 +9114,6 @@
 	dir = 1
 	},
 /area/centcom/central_command_areas/evacuation/ship)
-"azm" = (
-/obj/effect/turf_decal/trimline/red/line{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/thinplating_new/dark{
-	dir = 8
-	},
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/effect/turf_decal/siding/dark/corner{
-	dir = 4
-	},
-/turf/open/floor/iron/dark,
-/area/centcom/syndicate_mothership/control)
 "azn" = (
 /obj/structure/barricade/security/ctf,
 /obj/effect/turf_decal/siding/red{
@@ -9782,9 +9215,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/bot_white,
-/obj/structure/sign/poster/contraband/m90{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/m90/directional/west,
 /obj/effect/decal/cleanable/glass,
 /turf/open/floor/iron/ridged/steel{
 	color = "#808080"
@@ -9849,9 +9280,7 @@
 /obj/structure/flora/ausbushes/ywflowers,
 /obj/structure/flora/ausbushes/grassybush,
 /obj/structure/flora/ausbushes/palebush,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/plating/asteroid,
 /area/centcom/central_command_areas/evacuation/ship)
 "azM" = (
@@ -9918,9 +9347,7 @@
 /turf/open/floor/iron/white/textured,
 /area/centcom/ctf)
 "azX" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/machinery/oven,
 /turf/open/floor/iron/cafeteria,
 /area/centcom/central_command_areas/holding)
@@ -9928,9 +9355,7 @@
 /turf/closed/indestructible/riveted,
 /area/tear_in_reality)
 "azZ" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/cafeteria,
 /area/centcom/central_command_areas/holding)
 "aAa" = (
@@ -9960,9 +9385,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "aAd" = (
@@ -9973,15 +9396,6 @@
 /obj/structure/flora/ausbushes/fernybush,
 /turf/open/floor/plating/asteroid,
 /area/centcom/central_command_areas/control)
-"aAe" = (
-/obj/structure/lattice/catwalk,
-/obj/item/cigbutt{
-	pixel_x = 8;
-	pixel_y = -3
-	},
-/obj/effect/turf_decal/weather/dirt,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aAf" = (
 /obj/effect/turf_decal/siding/red{
 	dir = 1
@@ -10053,7 +9467,7 @@
 	},
 /area/centcom/central_command_areas/control)
 "aAn" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/edge,
 /area/centcom/central_command_areas/control)
 "aAo" = (
@@ -10231,9 +9645,7 @@
 /obj/machinery/sleeper{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/white/textured,
 /area/centcom/central_command_areas/evacuation/ship)
 "aAQ" = (
@@ -10254,9 +9666,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/ferry)
 "aAS" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/railing{
 	dir = 8
 	},
@@ -10305,7 +9715,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/evacuation/ship)
 "aBa" = (
@@ -10322,7 +9732,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 6
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/evacuation/ship)
 "aBd" = (
@@ -10349,7 +9759,7 @@
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
 "aBh" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
 "aBi" = (
@@ -10368,10 +9778,7 @@
 /turf/open/water/air,
 /area/centcom/syndicate_mothership/control)
 "aBk" = (
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -24
-	},
+/obj/machinery/firealarm/directional/south,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/centcom/central_command_areas/control)
 "aBl" = (
@@ -10585,7 +9992,7 @@
 /turf/open/floor/iron/white/smooth_edge,
 /area/centcom/central_command_areas/control)
 "aBI" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/structure/noticeboard{
 	dir = 1;
 	pixel_y = -32
@@ -10669,9 +10076,7 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/evacuation/ship)
 "aBP" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/green/half/contrasted{
 	dir = 4
 	},
@@ -10808,9 +10213,7 @@
 /turf/open/floor/iron/white,
 /area/centcom/ctf)
 "aCi" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
 "aCj" = (
@@ -10856,9 +10259,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/bot_white,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/ridged/steel{
 	color = "#808080"
 	},
@@ -10867,13 +10268,8 @@
 /obj/machinery/computer/records/medical{
 	dir = 8
 	},
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/firealarm/directional/east,
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -10887,9 +10283,7 @@
 /obj/effect/turf_decal/stripes/white/line{
 	dir = 9
 	},
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/iron/smooth_large,
 /area/centcom/central_command_areas/evacuation/ship)
 "aCs" = (
@@ -10906,7 +10300,7 @@
 	},
 /area/centcom/ctf)
 "aCu" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
 	},
@@ -10931,20 +10325,6 @@
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/carpet/red,
 /area/centcom/central_command_areas/control)
-"aCy" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/railing/corner{
-	dir = 4
-	},
-/obj/item/clothing/head/cone{
-	pixel_y = 21
-	},
-/obj/item/reagent_containers/cup/glass/bottle/beer/syndicate{
-	pixel_x = -5;
-	pixel_y = 19
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aCz" = (
 /obj/structure/railing,
 /obj/structure/table,
@@ -11045,26 +10425,6 @@
 	},
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
-"aCL" = (
-/obj/effect/turf_decal/trimline/red/line{
-	dir = 1
-	},
-/obj/effect/turf_decal/siding/thinplating_new/dark{
-	dir = 1
-	},
-/obj/item/clothing/head/cone{
-	pixel_x = -15;
-	pixel_y = 10
-	},
-/obj/effect/decal/cleanable/oil{
-	icon_state = "gib7"
-	},
-/obj/structure/closet/body_bag{
-	pixel_x = 11;
-	pixel_y = 12
-	},
-/turf/open/floor/iron/dark,
-/area/centcom/syndicate_mothership/control)
 "aCM" = (
 /obj/structure/table/reinforced{
 	color = "#c1b6a5"
@@ -11095,10 +10455,6 @@
 /obj/item/surgical_drapes,
 /turf/open/floor/iron/white/textured,
 /area/centcom/central_command_areas/control)
-"aCR" = (
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/monotile/dark,
-/area/centcom/syndicate_mothership/control)
 "aCU" = (
 /obj/structure/table/reinforced,
 /obj/item/clipboard,
@@ -11175,9 +10531,7 @@
 /turf/open/floor/iron/white,
 /area/centcom/ctf)
 "aDd" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/catwalk_floor/iron,
 /area/centcom/central_command_areas/supply)
 "aDe" = (
@@ -11293,13 +10647,6 @@
 "aDq" = (
 /turf/open/floor/catwalk_floor/iron,
 /area/centcom/central_command_areas/evacuation/ship)
-"aDr" = (
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/effect/turf_decal/weather/dirt/corner{
-	dir = 1
-	},
-/turf/open/floor/wood/big,
-/area/centcom/syndicate_mothership/control)
 "aDs" = (
 /obj/structure/table/wood,
 /obj/item/clipboard,
@@ -11424,13 +10771,6 @@
 	},
 /turf/open/water/air,
 /area/centcom/syndicate_mothership/control)
-"aDJ" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aDK" = (
 /obj/effect/turf_decal/weather/dirt/corner{
 	dir = 1
@@ -11509,9 +10849,7 @@
 /turf/open/floor/pod/light,
 /area/centcom/syndicate_mothership/control)
 "aDY" = (
-/obj/structure/sign/warning/pods{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/pods/directional/south,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/evacuation/ship)
 "aDZ" = (
@@ -11525,9 +10863,8 @@
 /turf/open/floor/iron,
 /area/centcom/wizard_station)
 "aEb" = (
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /turf/open/floor/carpet,
 /area/centcom/wizard_station)
@@ -11537,23 +10874,18 @@
 /turf/open/floor/carpet,
 /area/centcom/wizard_station)
 "aEd" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/carpet,
 /area/centcom/wizard_station)
 "aEe" = (
 /obj/item/soap/homemade,
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /turf/open/floor/iron/white,
 /area/centcom/wizard_station)
 "aEf" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/iron/white,
 /area/centcom/wizard_station)
 "aEg" = (
@@ -11578,7 +10910,7 @@
 	dir = 4
 	},
 /obj/effect/turf_decal/stripes/line,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron,
 /area/centcom/wizard_station)
 "aEk" = (
@@ -11821,9 +11153,7 @@
 /turf/open/floor/carpet/black,
 /area/centcom/central_command_areas/holding)
 "aFc" = (
-/obj/structure/sign/barsign{
-	pixel_y = 32
-	},
+/obj/structure/sign/barsign/directional/north,
 /obj/structure/chair/stool,
 /turf/open/floor/carpet/black,
 /area/centcom/central_command_areas/holding)
@@ -11871,9 +11201,7 @@
 /obj/structure/chair/wood/wings{
 	dir = 3
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aFj" = (
@@ -11914,22 +11242,6 @@
 	},
 /turf/open/floor/iron/techmaint,
 /area/centcom/ctf)
-"aFp" = (
-/obj/effect/turf_decal/trimline/red/line{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/thinplating_new/dark{
-	dir = 8
-	},
-/obj/effect/decal/cleanable/oil{
-	pixel_x = 17;
-	pixel_y = 18
-	},
-/obj/effect/turf_decal/siding/dark{
-	dir = 4
-	},
-/turf/open/floor/iron/dark,
-/area/centcom/syndicate_mothership/control)
 "aFq" = (
 /obj/structure/closet/secure_closet/freezer/meat/open,
 /obj/item/food/meat/slab/bear,
@@ -12019,19 +11331,11 @@
 /obj/effect/turf_decal/tile/red/opposingcorners,
 /turf/open/floor/iron/white/textured,
 /area/centcom/ctf)
-"aFz" = (
-/obj/structure/lattice,
-/obj/structure/girder,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aFA" = (
 /obj/machinery/computer/security/telescreen/entertainment{
 	pixel_y = -32
 	},
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/ferry)
 "aFB" = (
@@ -12044,9 +11348,7 @@
 /obj/item/gun/ballistic/automatic/wt550,
 /obj/item/clothing/head/helmet/swat/nanotrasen,
 /obj/item/crowbar/red,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/red/anticorner/contrasted,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
@@ -12261,14 +11563,8 @@
 	dir = 4
 	},
 /area/centcom/central_command_areas/supply)
-"aGj" = (
-/obj/structure/girder/reinforced,
-/obj/structure/barricade/wooden,
-/obj/structure/barricade/wooden/crude,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aGk" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/effect/spawner/random/vending/snackvend,
 /turf/open/floor/iron/dark,
@@ -12308,15 +11604,11 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/iron/tech,
 /area/centcom/syndicate_mothership/control)
 "aGs" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aGt" = (
@@ -12391,7 +11683,7 @@
 /obj/item/reagent_containers/cup/glass/drinkingglass{
 	pixel_x = -9
 	},
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/control)
 "aGE" = (
@@ -12432,19 +11724,13 @@
 	},
 /turf/open/floor/iron,
 /area/centcom/tdome/observation)
-"aGI" = (
-/obj/structure/grille,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aGJ" = (
 /obj/machinery/iv_drip,
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
 /obj/structure/bed/roller,
-/obj/structure/sign/poster/official/bless_this_spess{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/bless_this_spess/directional/north,
 /turf/open/floor/iron/white/textured,
 /area/centcom/central_command_areas/evacuation/ship)
 "aGK" = (
@@ -12552,9 +11838,7 @@
 /area/centcom/central_command_areas/holding)
 "aGZ" = (
 /obj/structure/flora/ausbushes/sparsegrass,
-/obj/structure/sign/warning/no_smoking{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/no_smoking/directional/east,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/evacuation/ship)
 "aHa" = (
@@ -12654,10 +11938,8 @@
 /obj/item/food/burger{
 	pixel_y = 3
 	},
-/obj/structure/sign/poster/contraband/red_rum{
-	pixel_x = -32
-	},
-/obj/machinery/light/small,
+/obj/structure/sign/poster/contraband/red_rum/directional/west,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/wood/big,
 /area/centcom/syndicate_mothership/control)
 "aHm" = (
@@ -12665,9 +11947,7 @@
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/flora/ausbushes/palebush,
 /obj/structure/window/reinforced/fulltile,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/holding)
 "aHn" = (
@@ -12689,10 +11969,7 @@
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/centcom/syndicate_mothership/control)
 "aHq" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /obj/effect/decal/cleanable/food/flour,
 /turf/open/floor/iron/cafeteria,
@@ -12840,9 +12117,7 @@
 	dir = 4
 	},
 /obj/structure/closet/crate/freezer/blood,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/evacuation/ship)
 "aHK" = (
@@ -13158,9 +12433,7 @@
 /obj/structure/flora/ausbushes/ywflowers,
 /obj/structure/flora/ausbushes/grassybush,
 /obj/structure/flora/ausbushes/palebush,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/plating/asteroid,
 /area/centcom/tdome/administration)
 "aIx" = (
@@ -13231,15 +12504,6 @@
 /obj/item/reagent_containers/cup/bucket,
 /turf/closed/indestructible/riveted,
 /area/centcom/ctf)
-"aIH" = (
-/obj/effect/turf_decal/arrows,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/machinery/airalarm/directional/east,
-/turf/open/floor/iron/grid/steel{
-	color = "#808080"
-	},
-/area/centcom/syndicate_mothership/control)
 "aII" = (
 /obj/effect/turf_decal/trimline/red/line{
 	dir = 1
@@ -13296,9 +12560,7 @@
 /obj/structure/flora/ausbushes/sparsegrass,
 /obj/structure/flora/ausbushes/grassybush,
 /obj/structure/flora/ausbushes/fernybush,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron{
 	dir = 6;
 	icon_state = "asteroid8";
@@ -13424,9 +12686,7 @@
 /area/centcom/tdome/administration)
 "aJg" = (
 /obj/structure/flora/ausbushes/sparsegrass,
-/obj/structure/sign/warning/pods{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/pods/directional/south,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/evacuation/ship)
 "aJh" = (
@@ -13659,20 +12919,14 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/directions/command{
-	pixel_x = 32;
-	pixel_y = 10;
-	dir = 1
+/obj/structure/sign/directions/command/directional/east{
+	pixel_y = 10
 	},
-/obj/structure/sign/directions/engineering{
-	pixel_x = 32;
-	pixel_y = 4;
-	dir = 1
+/obj/structure/sign/directions/engineering/directional/east{
+	pixel_y = 4
 	},
-/obj/structure/sign/directions/medical{
-	pixel_x = 32;
-	pixel_y = -2;
-	dir = 1
+/obj/structure/sign/directions/medical/directional/east{
+	pixel_y = -2
 	},
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark/textured_large,
@@ -13704,9 +12958,7 @@
 	pixel_x = 11;
 	pixel_y = -2
 	},
-/obj/structure/sign/barsign{
-	pixel_y = 32
-	},
+/obj/structure/sign/barsign/directional/north,
 /obj/item/reagent_containers/condiment/saltshaker{
 	pixel_x = 12;
 	pixel_y = 15
@@ -13723,13 +12975,6 @@
 	},
 /turf/open/floor/iron,
 /area/centcom/tdome/administration)
-"aJT" = (
-/obj/effect/turf_decal/siding/thinplating_new/dark{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/iron/dark,
-/area/centcom/syndicate_mothership/control)
 "aJU" = (
 /obj/structure/chair/fancy/comfy{
 	color = "#66b266";
@@ -13884,9 +13129,7 @@
 /turf/open/floor/carpet/red,
 /area/centcom/central_command_areas/control)
 "aKm" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/holding)
@@ -13934,9 +13177,7 @@
 "aKr" = (
 /obj/structure/fluff/hedge,
 /obj/structure/grille/broken,
-/obj/structure/sign/poster/contraband/syndicate{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/syndicate/directional/east,
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "aKs" = (
@@ -13963,9 +13204,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
 "aKu" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/machinery/light_switch{
 	pixel_x = 24
 	},
@@ -13974,13 +13213,6 @@
 	},
 /turf/open/floor/carpet/green,
 /area/centcom/central_command_areas/ferry)
-"aKv" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt/corner{
-	dir = 1
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aKw" = (
 /obj/structure/bookcase/manuals,
 /obj/item/clothing/mask/balaclava,
@@ -14018,7 +13250,7 @@
 /obj/structure/flora/ausbushes/grassybush,
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/flora/ausbushes/pointybush,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/grass/no_border,
 /area/centcom/tdome/administration)
 "aKC" = (
@@ -14054,11 +13286,6 @@
 /obj/structure/flora/ausbushes/pointybush,
 /turf/open/floor/grass/no_border,
 /area/centcom/tdome/administration)
-"aKH" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aKI" = (
 /turf/closed/wall/mineral/titanium/nodiagonal,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -14127,16 +13354,8 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
-"aKR" = (
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/iron/grid/steel{
-	color = "#808080"
-	},
-/area/centcom/syndicate_mothership/control)
 "aKS" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 4
 	},
@@ -14338,15 +13557,9 @@
 /turf/closed/wall/mineral/titanium,
 /area/centcom/central_command_areas/evacuation/ship)
 "aLt" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 32
-	},
+/obj/machinery/status_display/evac/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
-"aLu" = (
-/obj/structure/lattice,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aLv" = (
 /turf/open/floor/plating,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -14373,25 +13586,6 @@
 	dir = 1
 	},
 /area/centcom/tdome/observation)
-"aLy" = (
-/obj/effect/turf_decal/weather/dirt,
-/obj/item/reagent_containers/cup/glass/bottle/beer{
-	pixel_x = 9;
-	pixel_y = 22
-	},
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/glass,
-/obj/effect/decal/cleanable/ash{
-	pixel_x = 1;
-	pixel_y = 14
-	},
-/obj/effect/decal/cleanable/robot_debris/up{
-	pixel_x = 5;
-	pixel_y = 5
-	},
-/obj/machinery/firealarm/directional/east,
-/turf/open/floor/monotile/dark,
-/area/centcom/syndicate_mothership/control)
 "aLz" = (
 /obj/effect/turf_decal/tile/red/fourcorners/contrasted,
 /obj/effect/turf_decal/siding/red{
@@ -14696,9 +13890,7 @@
 	},
 /area/centcom/syndicate_mothership/control)
 "aMx" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/structure/rack,
 /obj/item/nullrod/claymore/saber/red{
 	damtype = "stamina";
@@ -14732,9 +13924,7 @@
 /turf/open/floor/plating/snowed,
 /area/centcom/syndicate_mothership)
 "aMC" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/blue/half/contrasted{
 	dir = 4
 	},
@@ -14759,9 +13949,7 @@
 /area/centcom/central_command_areas/control)
 "aMH" = (
 /obj/machinery/vending/boozeomat,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 8
 	},
@@ -14792,19 +13980,8 @@
 	},
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
-"aML" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 9
-	},
-/obj/effect/turf_decal/weather/dirt{
-	dir = 6
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aMN" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 26
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/effect/turf_decal/tile/steelgrid{
 	dir = 8
 	},
@@ -14833,19 +14010,14 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
 "aMR" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/carpet/black,
 /area/centcom/central_command_areas/holding)
 "aMS" = (
 /obj/structure/table/reinforced,
 /obj/item/book/manual/wiki/security_space_law,
 /obj/item/taperecorder,
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 1
 	},
@@ -14903,10 +14075,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/syndicate_mothership/control)
-"aMZ" = (
-/obj/machinery/light/small,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aNa" = (
 /obj/effect/turf_decal/tile/blue/half/contrasted{
 	dir = 1
@@ -14939,10 +14107,7 @@
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/control)
 "aNf" = (
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -24
-	},
+/obj/machinery/firealarm/directional/south,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
 	},
@@ -15028,10 +14193,6 @@
 	},
 /turf/open/floor/iron/dark/textured,
 /area/centcom/central_command_areas/evacuation/ship)
-"aNp" = (
-/obj/effect/turf_decal/weather/dirt,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aNq" = (
 /obj/effect/turf_decal/tile/red/half/contrasted,
 /turf/open/floor/iron/edge{
@@ -15043,10 +14204,7 @@
 /area/centcom/tdome/administration)
 "aNs" = (
 /obj/structure/flora/grass/jungle,
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/evacuation/ship)
 "aNt" = (
@@ -15087,9 +14245,7 @@
 /area/centcom/syndicate_mothership/control)
 "aNy" = (
 /obj/machinery/modular_computer/console/preset/research,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aNz" = (
@@ -15152,9 +14308,7 @@
 /obj/structure/table/reinforced,
 /obj/item/paper_bin,
 /obj/item/pen,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/blue/anticorner/contrasted{
 	dir = 8
 	},
@@ -15164,9 +14318,7 @@
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/supplypod/podStorage)
 "aNF" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/red/half/contrasted,
 /turf/open/floor/iron/edge{
 	dir = 8
@@ -15224,9 +14376,7 @@
 	pixel_y = 5
 	},
 /obj/structure/table/wood,
-/obj/structure/sign/barsign{
-	pixel_y = -32
-	},
+/obj/structure/sign/barsign/directional/south,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
 	},
@@ -15243,10 +14393,6 @@
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/iron/tech,
 /area/centcom/central_command_areas/ferry)
-"aNN" = (
-/obj/structure/lattice/catwalk,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aNO" = (
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/supplypod)
@@ -15298,7 +14444,7 @@
 /turf/open/floor/iron/techmaint,
 /area/centcom/central_command_areas/control)
 "aNV" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/holding)
@@ -15381,7 +14527,7 @@
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 1
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark/textured_corner{
 	dir = 4
 	},
@@ -15468,9 +14614,7 @@
 /turf/open/floor/iron/tech,
 /area/centcom/central_command_areas/ferry)
 "aOs" = (
-/obj/structure/sign/poster/contraband/grey_tide{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/grey_tide/directional/south,
 /obj/structure/chair/wood{
 	dir = 1
 	},
@@ -15519,7 +14663,7 @@
 /obj/effect/turf_decal/weather/dirt/corner{
 	dir = 8
 	},
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/wood/big,
 /area/centcom/syndicate_mothership/control)
 "aOy" = (
@@ -15539,10 +14683,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/ferry)
 "aOC" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/machinery/door/window/brigdoor{
 	base_state = "rightsecure";
 	name = "CentCom Stand";
@@ -15552,31 +14693,18 @@
 /turf/open/floor/iron/techmaint,
 /area/centcom/central_command_areas/control)
 "aOD" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/table/reinforced,
 /obj/item/taperecorder,
-/obj/structure/sign/nanotrasen{
-	pixel_y = 32
-	},
+/obj/structure/sign/nanotrasen/directional/north,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 8
 	},
 /turf/open/floor/iron/dark/smooth_edge,
 /area/centcom/central_command_areas/supplypod)
-"aOE" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/iron/grid/steel{
-	color = "#808080"
-	},
-/area/centcom/syndicate_mothership/control)
 "aOG" = (
 /obj/structure/dresser,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aOH" = (
@@ -15614,18 +14742,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
-"aOL" = (
-/obj/effect/turf_decal/stripes/corner{
-	dir = 5
-	},
-/obj/effect/decal/cleanable/oil/streak,
-/obj/effect/turf_decal/trimline/neutral/warning{
-	dir = 4
-	},
-/turf/open/floor/iron/dark/side{
-	dir = 4
-	},
-/area/centcom/syndicate_mothership/control)
 "aOM" = (
 /obj/structure/table/wood,
 /obj/effect/turf_decal/siding/wood{
@@ -15645,9 +14761,7 @@
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
 "aOO" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/brown/half/contrasted,
 /obj/structure/noticeboard{
 	dir = 8;
@@ -15673,13 +14787,6 @@
 	},
 /turf/open/floor/iron/dark/smooth_edge,
 /area/centcom/central_command_areas/control)
-"aOR" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 8
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aOS" = (
 /obj/structure/bookcase/random,
 /obj/effect/turf_decal/siding/thinplating_new{
@@ -15804,9 +14911,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/warning/no_smoking{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/no_smoking/directional/east,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -15832,7 +14937,7 @@
 /obj/machinery/mech_bay_recharge_port{
 	dir = 1
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/circuit/red/anim,
 /area/centcom/syndicate_mothership/control)
 "aPm" = (
@@ -15925,9 +15030,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/syndicate_mothership/control)
 "aPx" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 8
 	},
@@ -15948,9 +15051,7 @@
 "aPz" = (
 /obj/structure/table/reinforced,
 /obj/item/paper/pamphlet/centcom/visitor_info,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supplypod)
@@ -15969,7 +15070,7 @@
 /obj/structure/railing{
 	dir = 8
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
 "aPD" = (
@@ -15977,12 +15078,8 @@
 /obj/effect/turf_decal/tile/yellow/opposingcorners{
 	dir = 1
 	},
-/obj/machinery/status_display/ai{
-	pixel_y = 32
-	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/status_display/ai/directional/north,
+/obj/machinery/light/directional/north,
 /obj/structure/railing/corner,
 /obj/structure/railing/corner{
 	dir = 8
@@ -15997,9 +15094,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/ctf)
 "aPF" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/machinery/pdapainter,
 /turf/open/floor/iron/dark/side{
 	dir = 1
@@ -16043,9 +15138,7 @@
 /area/centcom/central_command_areas/holding)
 "aPM" = (
 /obj/structure/bookcase/random,
-/obj/machinery/status_display/evac{
-	pixel_y = -32
-	},
+/obj/machinery/status_display/evac/directional/south,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
 	},
@@ -16132,9 +15225,7 @@
 	},
 /area/centcom/central_command_areas/ferry)
 "aPV" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 4
 	},
@@ -16164,9 +15255,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 8
@@ -16225,9 +15314,7 @@
 /area/centcom/tdome/administration)
 "aQi" = (
 /obj/effect/turf_decal/weather/dirt/corner,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "aQj" = (
@@ -16321,10 +15408,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -16413,7 +15497,7 @@
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/evacuation/ship)
 "aQF" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 8
@@ -16434,16 +15518,8 @@
 	},
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/holding)
-"aQJ" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 9
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aQK" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /obj/effect/decal/cleanable/food/flour,
 /turf/open/floor/iron/cafeteria,
@@ -16492,14 +15568,6 @@
 /obj/structure/table/wood,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
-"aQU" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/table/reinforced{
-	color = "#c1b6a5"
-	},
-/obj/item/wirebrush,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aQV" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 1
@@ -16551,9 +15619,7 @@
 /obj/effect/turf_decal/weather/dirt/corner{
 	dir = 4
 	},
-/obj/structure/sign/poster/contraband/shamblers_juice{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/shamblers_juice/directional/west,
 /turf/open/floor/wood/big,
 /area/centcom/syndicate_mothership/control)
 "aRd" = (
@@ -16609,10 +15675,7 @@
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aRn" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -16653,14 +15716,11 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supplypod)
 "aRv" = (
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = -24
-	},
+/obj/machinery/firealarm/directional/west,
 /turf/open/floor/wood/big,
 /area/centcom/central_command_areas/control)
 "aRw" = (
@@ -16671,9 +15731,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 5
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/edge{
 	dir = 4
 	},
@@ -16696,9 +15754,7 @@
 /area/centcom/syndicate_mothership/control)
 "aRA" = (
 /obj/structure/table/wood,
-/obj/structure/sign/plaques/golden{
-	pixel_y = 32
-	},
+/obj/structure/sign/plaques/golden/directional/north,
 /obj/item/clothing/accessory/lawyers_badge{
 	desc = "A badge of upmost glory.";
 	name = "thunderdome badge"
@@ -16746,17 +15802,6 @@
 "aRF" = (
 /obj/structure/girder/displaced,
 /turf/open/floor/iron/tech/grid,
-/area/centcom/syndicate_mothership/control)
-"aRG" = (
-/obj/structure/lattice/catwalk,
-/obj/item/trash/syndi_cakes{
-	pixel_x = -7;
-	pixel_y = -2
-	},
-/obj/effect/turf_decal/weather/dirt{
-	dir = 6
-	},
-/turf/open/floor/plating/broken,
 /area/centcom/syndicate_mothership/control)
 "aRH" = (
 /obj/effect/turf_decal/tile/red/half/contrasted{
@@ -16835,7 +15880,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/control)
 "aRP" = (
@@ -16854,10 +15899,7 @@
 /obj/effect/turf_decal/stripes/white/line{
 	dir = 5
 	},
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /turf/open/floor/iron/smooth_large,
 /area/centcom/central_command_areas/evacuation/ship)
 "aRR" = (
@@ -16868,9 +15910,7 @@
 /turf/open/floor/iron/corner,
 /area/centcom/central_command_areas/ferry)
 "aRS" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/structure/rack,
 /obj/item/nullrod/claymore/glowing{
 	damtype = "stamina";
@@ -16890,17 +15930,12 @@
 	},
 /area/centcom/tdome/administration)
 "aRU" = (
-/obj/machinery/firealarm{
-	dir = 8;
-	pixel_x = 24
-	},
+/obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supply)
 "aRV" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/table/reinforced,
 /obj/item/clipboard,
 /obj/item/radio/headset/headset_cent,
@@ -16935,25 +15970,17 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/structure/sign/directions/medical{
-	pixel_x = 32;
-	pixel_y = -2;
-	dir = 1
+/obj/structure/sign/directions/medical/directional/east{
+	pixel_y = -2
 	},
-/obj/structure/sign/directions/command{
-	pixel_x = 32;
-	pixel_y = 10;
-	dir = 1
+/obj/structure/sign/directions/command/directional/east{
+	pixel_y = 10
 	},
-/obj/structure/sign/directions/engineering{
-	pixel_x = 32;
-	pixel_y = 4;
-	dir = 1
+/obj/structure/sign/directions/engineering/directional/east{
+	pixel_y = 4
 	},
 /obj/structure/closet/firecloset,
-/obj/structure/sign/poster/official/anniversary_vintage_reprint{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/anniversary_vintage_reprint/directional/south,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -17113,9 +16140,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supplypod)
 "aSw" = (
@@ -17198,7 +16223,7 @@
 /obj/effect/turf_decal/tile/green{
 	dir = 1
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/corner{
 	dir = 1
 	},
@@ -17287,9 +16312,7 @@
 /obj/machinery/porta_turret/syndicate/pod{
 	dir = 5
 	},
-/obj/structure/sign/poster/contraband/syndicate{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/syndicate/directional/west,
 /turf/open/floor/iron/tech/grid,
 /area/centcom/syndicate_mothership/control)
 "aST" = (
@@ -17379,15 +16402,11 @@
 /turf/open/floor/iron/techmaint,
 /area/centcom/ctf)
 "aTd" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
 "aTe" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/machinery/newscaster{
 	pixel_x = 32
 	},
@@ -17410,9 +16429,7 @@
 	},
 /obj/item/stamp,
 /obj/structure/table/reinforced,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/structure/railing{
 	dir = 1
 	},
@@ -17515,32 +16532,11 @@
 /obj/structure/closet/chefcloset,
 /turf/open/floor/iron/cafeteria,
 /area/centcom/central_command_areas/holding)
-"aTs" = (
-/obj/effect/turf_decal/trimline/red/line{
-	dir = 8
-	},
-/obj/effect/turf_decal/trimline/red/line{
-	dir = 4
-	},
-/obj/effect/turf_decal/siding/thinplating_new/dark{
-	dir = 8
-	},
-/obj/effect/turf_decal/siding/thinplating_new/dark{
-	dir = 4
-	},
-/obj/effect/turf_decal/weather/dirt{
-	dir = 8
-	},
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/iron/dark,
-/area/centcom/syndicate_mothership/control)
 "aTt" = (
 /obj/effect/turf_decal/tile/brown/half{
 	dir = 1
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/edge{
 	dir = 8
 	},
@@ -17611,9 +16607,7 @@
 /turf/open/floor/carpet/black,
 /area/centcom/central_command_areas/holding)
 "aTD" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/red,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 8
@@ -17669,9 +16663,7 @@
 /area/centcom/central_command_areas/ferry)
 "aTM" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/official/ian{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/ian/directional/south,
 /obj/effect/turf_decal/trimline/dark_blue/line{
 	dir = 8
 	},
@@ -17700,10 +16692,7 @@
 	},
 /area/centcom/central_command_areas/supplypod/loading/four)
 "aTQ" = (
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -26
-	},
+/obj/machinery/firealarm/directional/south,
 /obj/item/kirbyplants/random,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 1
@@ -17751,11 +16740,6 @@
 	dir = 8
 	},
 /area/centcom/tdome/observation)
-"aTY" = (
-/obj/structure/lattice,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aTZ" = (
 /obj/effect/turf_decal/tile/brown/half/contrasted{
 	dir = 1
@@ -17775,9 +16759,7 @@
 /turf/open/floor/pod/light,
 /area/centcom/syndicate_mothership/control)
 "aUb" = (
-/obj/structure/sign/warning/docking{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/docking/directional/west,
 /obj/structure/fluff/hedge,
 /obj/effect/turf_decal/weather/dirt{
 	dir = 1
@@ -17822,7 +16804,7 @@
 "aUg" = (
 /obj/structure/table/wood,
 /obj/item/storage/fancy/donut_box,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
 	},
@@ -17832,9 +16814,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
 "aUh" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/structure/rack,
 /obj/item/nullrod/claymore/darkblade{
 	damtype = "stamina";
@@ -17873,7 +16853,7 @@
 /obj/machinery/computer/prisoner/management{
 	dir = 1
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark/side,
 /area/centcom/central_command_areas/control)
 "aUm" = (
@@ -17929,20 +16909,10 @@
 	},
 /area/centcom/central_command_areas/control)
 "aUr" = (
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = -24
-	},
+/obj/machinery/firealarm/directional/west,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron/dark,
 /area/centcom/tdome/observation)
-"aUs" = (
-/obj/effect/turf_decal/sand/plating,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 5
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aUt" = (
 /obj/structure/trap/ctf/red,
 /obj/effect/turf_decal/siding/red{
@@ -17965,7 +16935,7 @@
 /area/centcom/central_command_areas/supplypod/podStorage)
 "aUw" = (
 /obj/structure/table/reinforced,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -18046,9 +17016,7 @@
 /turf/open/floor/iron/white,
 /area/centcom/ctf)
 "aUH" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/structure/closet/secure_closet/personal,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/supplypod)
@@ -18060,9 +17028,7 @@
 /turf/open/floor/sepia,
 /area/centcom/central_command_areas/evacuation/ship)
 "aUJ" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aUK" = (
@@ -18138,9 +17104,7 @@
 /obj/structure/filingcabinet{
 	pixel_x = -8
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/ferry)
 "aUT" = (
@@ -18164,7 +17128,7 @@
 	},
 /area/centcom/central_command_areas/supplypod/loading/ert)
 "aUW" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/structure/filingcabinet/chestdrawer,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 1
@@ -18174,9 +17138,7 @@
 /obj/effect/turf_decal/trimline/neutral/warning{
 	dir = 4
 	},
-/obj/structure/sign/map/right{
-	pixel_y = -32
-	},
+/obj/structure/sign/map/right/directional/south,
 /turf/open/floor/iron/grid/steel{
 	color = "#808080"
 	},
@@ -18324,9 +17286,7 @@
 "aVq" = (
 /obj/structure/table,
 /obj/structure/bedsheetbin,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 1
 	},
@@ -18339,9 +17299,7 @@
 /obj/effect/turf_decal/trimline/dark_blue/filled/line{
 	dir = 6
 	},
-/obj/structure/sign/poster/official/enlist{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/enlist/directional/south,
 /mob/living/simple_animal/bot/medbot/filled,
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -18359,7 +17317,7 @@
 /obj/structure/flora/ausbushes/ppflowers,
 /obj/structure/flora/ausbushes/palebush,
 /obj/structure/window/reinforced/fulltile,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/holding)
 "aVw" = (
@@ -18395,9 +17353,7 @@
 /turf/open/floor/iron/cafeteria,
 /area/centcom/central_command_areas/holding)
 "aVA" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/holding)
 "aVB" = (
@@ -18667,9 +17623,7 @@
 /area/centcom/tdome/arena)
 "aWo" = (
 /obj/structure/bookcase/random,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/control)
 "aWp" = (
@@ -18771,9 +17725,6 @@
 	dir = 8
 	},
 /area/centcom/central_command_areas/control)
-"aWy" = (
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aWA" = (
 /obj/structure/railing{
 	dir = 8
@@ -18817,16 +17768,6 @@
 	},
 /turf/open/floor/carpet/blue,
 /area/centcom/central_command_areas/control)
-"aWH" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/effect/turf_decal/trimline/neutral,
-/obj/machinery/light/floor,
-/obj/effect/turf_decal/siding/dark,
-/turf/open/floor/iron/dark,
-/area/centcom/syndicate_mothership/control)
 "aWI" = (
 /obj/structure/barricade/security/ctf,
 /obj/effect/turf_decal/siding/red{
@@ -18942,17 +17883,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood/big,
 /area/centcom/syndicate_mothership/control)
-"aWX" = (
-/obj/structure/lattice/catwalk,
-/obj/item/storage/bag/trash{
-	pixel_x = 12;
-	pixel_y = 22
-	},
-/obj/effect/turf_decal/weather/dirt{
-	dir = 1
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aWY" = (
 /obj/structure/mineral_door/paperframe{
 	name = "Arcade"
@@ -19003,10 +17933,7 @@
 /area/centcom/syndicate_mothership/control)
 "aXg" = (
 /obj/structure/filingcabinet/medical,
-/obj/machinery/firealarm{
-	dir = 4;
-	pixel_x = -24
-	},
+/obj/machinery/firealarm/directional/west,
 /obj/effect/turf_decal/tile/blue/half/contrasted,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 8
@@ -19017,7 +17944,7 @@
 	dir = 4
 	},
 /obj/item/kirbyplants/random,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/edge{
 	dir = 4
 	},
@@ -19072,7 +17999,7 @@
 /obj/structure/table/wood,
 /obj/item/paper_bin,
 /obj/item/pen/fourcolor,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/siding/thinplating_new{
 	dir = 1
 	},
@@ -19082,9 +18009,7 @@
 /turf/open/floor/iron/dark/smooth_edge,
 /area/centcom/tdome/administration)
 "aXq" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/railing{
 	dir = 4
 	},
@@ -19096,9 +18021,7 @@
 /obj/effect/turf_decal/tile/yellow/opposingcorners{
 	dir = 1
 	},
-/obj/structure/sign/barsign{
-	pixel_y = 32
-	},
+/obj/structure/sign/barsign/directional/north,
 /obj/structure/railing,
 /turf/open/floor/iron,
 /area/centcom/tdome/observation)
@@ -19140,9 +18063,7 @@
 	},
 /area/centcom/tdome/administration)
 "aXx" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aXy" = (
@@ -19157,12 +18078,6 @@
 	},
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/ferry)
-"aXz" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 6
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aXA" = (
 /obj/structure/flora/ausbushes/sparsegrass,
 /obj/structure/flora/ausbushes/lavendergrass,
@@ -19270,9 +18185,7 @@
 /area/centcom/ctf)
 "aXP" = (
 /obj/structure/table/wood,
-/obj/structure/sign/plaques/golden{
-	pixel_y = 32
-	},
+/obj/structure/sign/plaques/golden/directional/north,
 /obj/item/clothing/accessory/medal/silver{
 	pixel_y = 5
 	},
@@ -19280,9 +18193,7 @@
 /area/centcom/tdome/observation)
 "aXQ" = (
 /obj/structure/closet/crate/bin,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 8
 	},
@@ -19296,9 +18207,7 @@
 	},
 /area/centcom/central_command_areas/supplypod/loading/one)
 "aXS" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 1
 	},
@@ -19309,9 +18218,7 @@
 "aXT" = (
 /obj/machinery/suit_storage_unit/syndicate,
 /obj/effect/turf_decal/bot_white/left,
-/obj/structure/sign/poster/contraband/hacking_guide{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/hacking_guide/directional/east,
 /turf/open/floor/iron/ridged/steel{
 	color = "#808080"
 	},
@@ -19376,9 +18283,7 @@
 /obj/machinery/light_switch{
 	pixel_x = -24
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "aYc" = (
@@ -19386,7 +18291,7 @@
 /obj/machinery/airalarm/directional/south{
 	pixel_y = -22
 	},
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/ferry)
 "aYd" = (
@@ -19411,22 +18316,15 @@
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aYg" = (
-/obj/machinery/firealarm{
-	dir = 1;
-	pixel_y = -24
-	},
+/obj/machinery/firealarm/directional/south,
 /obj/structure/closet/crate/bin,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 1
 	},
 /area/centcom/central_command_areas/ferry)
 "aYh" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aYi" = (
@@ -19479,9 +18377,7 @@
 /turf/closed/indestructible/riveted,
 /area/centcom/central_command_areas/supplypod)
 "aYo" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aYp" = (
@@ -19498,12 +18394,6 @@
 	},
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
-"aYr" = (
-/obj/structure/lattice,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/weather/dirt,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "aYs" = (
 /obj/effect/turf_decal/edges/techfloor{
 	dir = 8
@@ -19534,15 +18424,11 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/dark/smooth_edge,
 /area/centcom/central_command_areas/supplypod)
 "aYw" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 4
 	},
@@ -19704,13 +18590,11 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supplypod/podStorage)
 "aYU" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/centcom/central_command_areas/evacuation/ship)
 "aYV" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/structure/rack,
 /obj/item/nullrod/claymore/saber{
 	damtype = "stamina";
@@ -19821,9 +18705,7 @@
 /obj/effect/turf_decal/trimline/neutral/warning,
 /obj/effect/turf_decal/trimline/neutral,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/sign/poster/contraband/syndicate_recruitment{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/syndicate_recruitment/directional/north,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/control)
 "aZm" = (
@@ -19892,7 +18774,7 @@
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aZt" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aZu" = (
@@ -20021,9 +18903,7 @@
 /area/centcom/tdome/observation)
 "aZM" = (
 /obj/structure/bookcase/random,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 8
 	},
@@ -20122,9 +19002,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
 "bek" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/turf_decal/stripes/line,
 /obj/structure/window/reinforced/spawner/directional/south,
 /obj/structure/table/reinforced,
@@ -20137,7 +19015,7 @@
 	},
 /area/centcom/central_command_areas/ferry)
 "bep" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/effect/turf_decal/edges/borderfloor/corner1{
 	dir = 1
@@ -20157,6 +19035,13 @@
 /obj/effect/turf_decal/caution/white,
 /turf/open/floor/iron/dark/side{
 	dir = 1
+	},
+/area/centcom/syndicate_mothership/control)
+"bjI" = (
+/obj/effect/decal/cleanable/blood/gibs/robot_debris,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/iron/grid/steel{
+	color = "#808080"
 	},
 /area/centcom/syndicate_mothership/control)
 "bxh" = (
@@ -20212,9 +19097,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/stripes/line,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 26
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
 "bTK" = (
@@ -20224,11 +19107,6 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/rust,
 /area/centcom/syndicate_mothership/control)
-"bUe" = (
-/obj/effect/turf_decal/trimline/red/filled/mid_joiner,
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/mineral/plastitanium,
-/area/centcom/syndicate_mothership/control)
 "bUL" = (
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
@@ -20236,23 +19114,14 @@
 "caB" = (
 /turf/open/floor/iron,
 /area/centcom/tdome/administration)
-"ceF" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/machinery/airalarm/directional/south,
-/turf/open/floor/mineral/plastitanium,
-/area/centcom/syndicate_mothership/control)
-"coL" = (
-/obj/effect/turf_decal/tile/dark/fourcorners/contrasted,
-/obj/machinery/airalarm/directional/east,
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/iron,
+"cbd" = (
+/obj/structure/lattice/catwalk,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "cpV" = (
 /obj/structure/lattice/catwalk,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating{
 	icon_state = "foam_plating"
 	},
@@ -20261,12 +19130,43 @@
 /obj/structure/window/reinforced/spawner/directional/east,
 /turf/open/floor/carpet/black,
 /area/centcom/central_command_areas/holding)
+"cvD" = (
+/obj/effect/turf_decal/weather/dirt{
+	dir = 6
+	},
+/obj/effect/turf_decal/weather/dirt{
+	dir = 9
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "cwa" = (
 /obj/structure/sink/directional/west,
 /obj/structure/mirror/directional/east,
 /obj/effect/turf_decal/tile/dark/fourcorners/contrasted,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron,
+/area/centcom/syndicate_mothership/control)
+"cwI" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/obj/machinery/airalarm/directional/south,
+/turf/open/floor/mineral/plastitanium,
+/area/centcom/syndicate_mothership/control)
+"cAu" = (
+/obj/effect/turf_decal/trimline/red/line{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/turf_decal/siding/dark/corner{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
 /area/centcom/syndicate_mothership/control)
 "cEy" = (
 /obj/effect/turf_decal/sand,
@@ -20279,6 +19179,17 @@
 	pixel_y = 20
 	},
 /turf/open/floor/plating/rust,
+/area/centcom/syndicate_mothership/control)
+"cKX" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/chair/wood,
+/obj/effect/decal/cleanable/cobweb/cobweb2,
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 4
+	},
+/obj/machinery/airalarm/directional/north,
+/turf/open/floor/wood/big,
 /area/centcom/syndicate_mothership/control)
 "cMX" = (
 /obj/effect/turf_decal/siding/thinplating_new{
@@ -20328,6 +19239,11 @@
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/iron,
 /area/centcom/tdome/observation)
+"cTh" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "cUT" = (
 /obj/effect/turf_decal/trimline/red/filled/mid_joiner{
 	dir = 1
@@ -20390,13 +19306,11 @@
 /obj/effect/turf_decal/weather/dirt/corner{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -27
-	},
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
 "drb" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /obj/effect/turf_decal/edges/borderfloor/corner1{
 	dir = 4
@@ -20406,6 +19320,18 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/tdome/observation)
+"drT" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 5
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/turf_decal/weather/dirt/corner{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "dsT" = (
 /turf/open/floor/iron/tech,
 /area/centcom/central_command_areas/control)
@@ -20430,9 +19356,7 @@
 /turf/open/floor/plating/asteroid/planetary,
 /area/centcom/syndicate_mothership/control)
 "dyf" = (
-/obj/machinery/firealarm{
-	pixel_y = 24
-	},
+/obj/machinery/firealarm/directional/north,
 /obj/structure/rack,
 /obj/item/gun/energy/e_gun{
 	pixel_x = -3;
@@ -20454,14 +19378,20 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
+"dBu" = (
+/obj/effect/turf_decal/weather/dirt/corner{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
 "dNo" = (
 /obj/machinery/chem_dispenser/drinks/beer/fullupgrade,
 /obj/structure/table/reinforced{
 	color = "#c1b6a5"
 	},
-/obj/structure/sign/poster/contraband/lusty_xenomorph{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/lusty_xenomorph/directional/north,
 /obj/effect/turf_decal/weather/dirt/corner{
 	dir = 1
 	},
@@ -20470,6 +19400,25 @@
 "dSK" = (
 /obj/structure/flora/ash/cacti,
 /turf/open/floor/plating/dirt/jungle,
+/area/centcom/syndicate_mothership/control)
+"dVI" = (
+/obj/effect/turf_decal/trimline/red/line{
+	dir = 8
+	},
+/obj/effect/turf_decal/trimline/red/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 4
+	},
+/obj/effect/turf_decal/weather/dirt{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/iron/dark,
 /area/centcom/syndicate_mothership/control)
 "dWZ" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
@@ -20498,18 +19447,25 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/rust,
 /area/centcom/syndicate_mothership/control)
+"dYY" = (
+/obj/machinery/door/airlock/maintenance_hatch,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "dZf" = (
 /obj/structure/fluff/iced_abductor,
 /turf/open/floor/grass/snow,
 /area/centcom/syndicate_mothership)
+"ecB" = (
+/obj/structure/girder/reinforced,
+/obj/structure/barricade/wooden/crude,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "edM" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/warning/secure_area{
-	pixel_y = 32
-	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/structure/sign/warning/secure_area/directional/north,
+/obj/machinery/light/directional/north,
 /mob/living/basic/pet/dog/corgi/capybara{
 	name = "Tincho"
 	},
@@ -20528,6 +19484,17 @@
 	},
 /turf/open/floor/plating/snowed,
 /area/centcom/syndicate_mothership)
+"etC" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 6
+	},
+/obj/effect/decal/cleanable/blood/splatter/oil,
+/turf/open/floor/carpet/red,
+/area/centcom/syndicate_mothership/control)
+"eAC" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood/big,
+/area/centcom/syndicate_mothership/control)
 "eDv" = (
 /obj/machinery/igniter/on,
 /obj/effect/turf_decal/delivery,
@@ -20553,6 +19520,14 @@
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/centcom/tdome/observation)
+"eJv" = (
+/obj/effect/turf_decal/sand/plating,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "eKu" = (
 /obj/effect/turf_decal/sand/plating,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -20561,13 +19536,17 @@
 	},
 /turf/open/floor/plating/rust,
 /area/centcom/syndicate_mothership/control)
-"eOy" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt,
-/obj/effect/turf_decal/weather/dirt{
+"eKO" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood/big,
+/area/centcom/syndicate_mothership/control)
+"ePv" = (
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/turf_decal/weather/dirt/corner{
 	dir = 1
 	},
-/turf/open/floor/plating/broken,
+/turf/open/floor/wood/big,
 /area/centcom/syndicate_mothership/control)
 "eTR" = (
 /obj/effect/decal/cleanable/dirt,
@@ -20597,9 +19576,7 @@
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "eZr" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/stripes/line,
 /obj/structure/closet/secure_closet/ertEngi,
 /obj/structure/window/reinforced/spawner/directional/south,
@@ -20681,6 +19658,13 @@
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron/techmaint,
 /area/centcom/tdome/administration)
+"fIg" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/iron/grid/steel{
+	color = "#808080"
+	},
+/area/centcom/syndicate_mothership/control)
 "fNr" = (
 /obj/structure/flora/ausbushes/sparsegrass{
 	pixel_x = 6
@@ -20693,7 +19677,7 @@
 "fQJ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/lattice/catwalk,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "fSo" = (
@@ -20712,9 +19696,7 @@
 	name = "tactical swivel chair"
 	},
 /obj/effect/turf_decal/siding/dark,
-/obj/structure/sign/poster/official/fruit_bowl{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/fruit_bowl/directional/north,
 /turf/open/floor/carpet/purple,
 /area/centcom/syndicate_mothership/control)
 "fYY" = (
@@ -20728,20 +19710,33 @@
 	},
 /turf/open/floor/plating/snowed,
 /area/centcom/syndicate_mothership)
-"gfJ" = (
-/obj/structure/railing/corner{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/mop_bucket,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "ggJ" = (
 /obj/effect/turf_decal/trimline/red/filled/mid_joiner{
 	dir = 1
 	},
 /obj/effect/turf_decal/trimline/red/filled/mid_joiner,
 /turf/open/floor/mineral/plastitanium,
+/area/centcom/syndicate_mothership/control)
+"ghg" = (
+/obj/effect/turf_decal/weather/dirt{
+	dir = 1
+	},
+/obj/effect/turf_decal/weather/dirt{
+	dir = 5
+	},
+/obj/structure/flora/grass/jungle/b{
+	pixel_x = 14;
+	pixel_y = 9
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"gkV" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/lattice/catwalk,
+/obj/structure/chair/noose,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "gmP" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -20753,6 +19748,12 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/tdome/observation)
+"got" = (
+/obj/structure/lattice,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "goT" = (
 /obj/structure/rack,
 /obj/item/clothing/under/color/red,
@@ -20779,7 +19780,7 @@
 "gub" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/plasma,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "gxW" = (
@@ -20799,19 +19800,46 @@
 /obj/structure/window/reinforced/spawner/directional/west,
 /turf/open/floor/carpet/black,
 /area/centcom/central_command_areas/holding)
+"gLX" = (
+/obj/effect/turf_decal/trimline/red/line{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/blood/oil{
+	pixel_x = 17;
+	pixel_y = 18
+	},
+/obj/effect/turf_decal/siding/dark{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/centcom/syndicate_mothership/control)
 "gNc" = (
 /obj/structure/table/reinforced,
 /obj/item/storage/box/emps,
 /obj/item/gun/energy/ionrifle,
-/obj/structure/sign/departments/medbay/alt{
-	pixel_y = -32
-	},
+/obj/structure/sign/departments/medbay/alt/directional/south,
 /obj/structure/window/reinforced/spawner/directional/west,
 /obj/effect/turf_decal/tile/steelgrid{
 	dir = 5
 	},
 /turf/open/floor/iron/tech,
 /area/centcom/central_command_areas/ferry)
+"gPX" = (
+/obj/structure/reagent_dispensers/beerkeg{
+	pixel_y = 9;
+	pixel_x = -5
+	},
+/obj/structure/reagent_dispensers/beerkeg{
+	pixel_y = -1;
+	pixel_x = 4
+	},
+/obj/structure/railing/corner,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "gRL" = (
 /obj/structure/table/reinforced,
 /obj/item/defibrillator/loaded,
@@ -20828,9 +19856,7 @@
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
 "gVs" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/machinery/computer/records/medical{
 	dir = 8
 	},
@@ -20878,21 +19904,8 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/tech,
 /area/centcom/syndicate_mothership/control)
-"hhn" = (
-/obj/effect/turf_decal/weather/dirt/corner{
-	dir = 8
-	},
-/obj/effect/turf_decal/sand/plating,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/weather/dirt/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "hkB" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/structure/window/reinforced/spawner/directional/south,
 /obj/item/kirbyplants/random,
 /obj/effect/turf_decal/siding/wood{
@@ -20903,17 +19916,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
-"hmd" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 5
-	},
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/weather/dirt/corner{
-	dir = 4
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "hmg" = (
 /obj/effect/turf_decal/tile/dark_blue{
 	dir = 1
@@ -20961,6 +19963,12 @@
 /obj/effect/turf_decal/edges/techfloor,
 /turf/open/floor/iron/dark,
 /area/centcom/tdome/observation)
+"hsZ" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "hur" = (
 /obj/structure/flora/ash/leaf_shroom{
 	pixel_x = 11;
@@ -20976,7 +19984,7 @@
 "hvm" = (
 /obj/structure/table/reinforced,
 /obj/item/mod/paint,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/central_command_areas/control)
 "hvL" = (
@@ -21028,14 +20036,6 @@
 	},
 /turf/open/floor/iron/tech,
 /area/centcom/central_command_areas/ferry)
-"hHA" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 10
-	},
-/obj/structure/spacevine,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "hHR" = (
 /obj/effect/turf_decal/weather/snow,
 /obj/effect/turf_decal/weather/snow/corner{
@@ -21132,13 +20132,6 @@
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supply)
-"hZW" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 6
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "iaH" = (
 /obj/effect/turf_decal/siding/dark,
 /obj/effect/turf_decal/trimline/neutral/line,
@@ -21151,14 +20144,19 @@
 	},
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/control)
-"ico" = (
-/obj/structure/window/reinforced/spawner/directional/west,
-/mob/living/simple_animal/chicken,
-/turf/open/floor/grass,
-/area/centcom/central_command_areas/holding)
 "ieM" = (
 /obj/machinery/vending/boozeomat,
 /turf/closed/indestructible/syndicate,
+/area/centcom/syndicate_mothership/control)
+"igH" = (
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/turf_decal/trimline/neutral/corner{
+	dir = 1
+	},
+/obj/structure/sign/poster/contraband/space_cola/directional/west,
+/turf/open/floor/iron/dark/textured_corner{
+	dir = 1
+	},
 /area/centcom/syndicate_mothership/control)
 "ihg" = (
 /obj/effect/turf_decal/trimline/red/filled/mid_joiner{
@@ -21175,9 +20173,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/edges/techfloor,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/structure/fluff/empty_sleeper/syndicate{
 	icon_state = "sleeper_s-o"
 	},
@@ -21188,10 +20184,13 @@
 /obj/effect/landmark/start/nukeop_leader,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/centcom/syndicate_mothership/control)
-"inw" = (
-/obj/effect/turf_decal/weather/dirt,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plating/broken,
+"iod" = (
+/obj/effect/turf_decal/sand/plating,
+/obj/effect/turf_decal/weather/dirt/corner{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "itl" = (
 /obj/effect/turf_decal/box/corners{
@@ -21202,6 +20201,12 @@
 	dir = 1
 	},
 /turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
+"ity" = (
+/obj/effect/decal/cleanable/blood/splatter/oil,
+/turf/open/floor/mech_bay_recharge_floor{
+	color = "#808080"
+	},
 /area/centcom/syndicate_mothership/control)
 "itK" = (
 /obj/structure/table/wood,
@@ -21250,6 +20255,14 @@
 	dir = 4
 	},
 /area/centcom/tdome/observation)
+"iBU" = (
+/obj/effect/turf_decal/sand/plating,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 5
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "iDU" = (
 /obj/structure/chair{
 	dir = 8
@@ -21260,12 +20273,33 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/iron/tech,
 /area/centcom/syndicate_mothership/control)
+"iEX" = (
+/obj/effect/turf_decal/sand/plating,
+/obj/structure/lattice/catwalk,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "iFG" = (
 /obj/effect/turf_decal/trimline/neutral/warning{
 	dir = 5
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
+"iHb" = (
+/obj/structure/lattice/catwalk,
+/obj/item/trash/syndi_cakes{
+	pixel_x = -7;
+	pixel_y = -2
+	},
+/obj/effect/turf_decal/weather/dirt{
+	dir = 6
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "iHD" = (
 /obj/effect/turf_decal/trimline/dark_red/corner{
@@ -21317,12 +20351,17 @@
 	},
 /turf/open/lava/airless,
 /area/centcom/wizard_station)
-"iUu" = (
-/obj/structure/flora/ausbushes/fullgrass,
-/obj/effect/mapping_helpers/Mapper_Comment{
-	desc = "These tiles above keep showing up as roundstart active turfs, sorry for the hack"
+"jaM" = (
+/obj/structure/lattice/catwalk,
+/obj/item/storage/bag/trash{
+	pixel_x = 12;
+	pixel_y = 22
 	},
-/turf/open/floor/plating/dirt/jungle,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "jdo" = (
 /obj/effect/turf_decal/stripes/line{
@@ -21361,25 +20400,26 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
-"jnM" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 4
+"jqv" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/lattice/catwalk,
+/obj/item/reagent_containers/cup/glass/bottle/beer/syndicate{
+	pixel_x = 9;
+	pixel_y = 19
 	},
-/obj/effect/turf_decal/weather/dirt{
-	dir = 8
+/obj/item/reagent_containers/cup/glass/bottle/beer/syndicate{
+	pixel_x = 5;
+	pixel_y = 15
 	},
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plating/broken,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "jra" = (
 /obj/effect/turf_decal/edges/techfloor{
 	dir = 1
 	},
 /obj/effect/turf_decal/edges/techfloor,
-/obj/structure/sign/poster/contraband/free_key{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/free_key/directional/north,
 /obj/structure/fluff/empty_sleeper/syndicate{
 	icon_state = "sleeper_s-o"
 	},
@@ -21393,14 +20433,40 @@
 	dir = 8
 	},
 /area/centcom/syndicate_mothership/control)
-"juD" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 5
+"jtB" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
 	},
-/turf/open/floor/plating/broken,
+/obj/effect/turf_decal/caution/white{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/blood/oil{
+	pixel_x = 10;
+	pixel_y = 18
+	},
+/turf/open/floor/iron/dark/side{
+	dir = 8
+	},
 /area/centcom/syndicate_mothership/control)
+"jCF" = (
+/obj/structure/reagent_dispensers/watertank,
+/obj/effect/turf_decal/stripes/line{
+	dir = 6
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/decal/cleanable/blood/oil,
+/obj/machinery/airalarm/directional/west,
+/turf/open/floor/iron/smooth_large,
+/area/centcom/central_command_areas/evacuation/ship)
+"jDd" = (
+/obj/structure/reagent_dispensers/fueltank,
+/obj/item/weldingtool/experimental,
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/turf_decal/stripes/line,
+/turf/open/floor/iron/dark/smooth_edge,
+/area/centcom/central_command_areas/ferry)
 "jDA" = (
 /obj/effect/turf_decal/stripes/corner{
 	dir = 8
@@ -21413,9 +20479,7 @@
 	icon_state = "Donk";
 	pixel_x = -32
 	},
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/machinery/airalarm/directional/north,
 /obj/effect/turf_decal/trimline/neutral/warning{
 	dir = 9
@@ -21424,10 +20488,33 @@
 	dir = 9
 	},
 /area/centcom/syndicate_mothership/control)
+"jLQ" = (
+/obj/effect/turf_decal/siding/thinplating_new/dark,
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/obj/effect/turf_decal/trimline/neutral/warning{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/iron/dark/textured_large,
+/area/centcom/syndicate_mothership/control)
 "jMV" = (
 /obj/effect/turf_decal/trimline/red/filled/mid_joiner,
 /obj/effect/decal/cleanable/generic,
 /turf/open/floor/mineral/plastitanium,
+/area/centcom/syndicate_mothership/control)
+"jOx" = (
+/obj/machinery/light/small/directional/south,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"jRE" = (
+/obj/structure/girder/reinforced,
+/obj/structure/barricade/wooden,
+/obj/structure/barricade/wooden/crude,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "jRP" = (
 /obj/effect/turf_decal/weather/snow/corner{
@@ -21455,14 +20542,29 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
+"jTT" = (
+/obj/structure/grille/broken,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/lattice/catwalk,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "jUf" = (
 /obj/structure/table/reinforced,
 /obj/item/mod/module/anomaly_locked/antigrav,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/central_command_areas/control)
+"jXr" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/lattice/catwalk,
+/obj/item/wallframe/light_fixture{
+	pixel_y = -5;
+	pixel_x = 5
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "kbc" = (
 /obj/structure/chair{
 	dir = 1
@@ -21479,6 +20581,21 @@
 	},
 /turf/open/floor/iron/tech,
 /area/centcom/syndicate_mothership/control)
+"khT" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/lattice/catwalk,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"kje" = (
+/obj/structure/railing/corner{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/mop_bucket,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "kjy" = (
 /obj/structure/curtain,
 /obj/structure/window/reinforced/tinted/spawner/directional/west,
@@ -21489,9 +20606,7 @@
 /area/centcom/central_command_areas/holding)
 "knF" = (
 /obj/effect/spawner/structure/random_piano,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/carpet/black,
 /area/centcom/central_command_areas/holding)
 "knX" = (
@@ -21549,6 +20664,12 @@
 	},
 /turf/open/floor/plating/snowed,
 /area/centcom/syndicate_mothership)
+"kDG" = (
+/obj/structure/lattice,
+/obj/structure/girder,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "kEB" = (
 /obj/effect/turf_decal/trimline/red/filled/mid_joiner{
 	dir = 1
@@ -21581,9 +20702,7 @@
 	name = "tactical swivel chair"
 	},
 /obj/effect/turf_decal/siding/dark,
-/obj/structure/sign/poster/contraband/kss13{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/kss13/directional/east,
 /obj/machinery/airalarm/directional/north,
 /turf/open/floor/carpet/purple,
 /area/centcom/syndicate_mothership/control)
@@ -21644,6 +20763,32 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/tdome/observation)
+"laQ" = (
+/obj/effect/turf_decal/weather/dirt/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/sand/plating,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/turf_decal/weather/dirt/corner{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"lbr" = (
+/obj/structure/tubes,
+/obj/structure/fans{
+	pixel_y = 32;
+	density = 0
+	},
+/obj/effect/turf_decal/delivery,
+/obj/item/trash/boritos{
+	pixel_x = -5;
+	pixel_y = -7
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "lcz" = (
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 1
@@ -21666,13 +20811,6 @@
 	},
 /turf/open/floor/iron/tech/grid,
 /area/centcom/syndicate_mothership/control)
-"lea" = (
-/obj/effect/turf_decal/sand/plating,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 4
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "lgn" = (
 /obj/effect/turf_decal/tile/red{
 	dir = 8
@@ -21681,12 +20819,6 @@
 	dir = 8
 	},
 /area/centcom/tdome/observation)
-"lju" = (
-/obj/structure/grille/broken,
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/lattice/catwalk,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "llK" = (
 /obj/effect/turf_decal/trimline/neutral/warning{
 	dir = 4
@@ -21705,9 +20837,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
 "lpK" = (
@@ -21734,6 +20864,16 @@
 "lwP" = (
 /turf/closed/indestructible/fakeglass,
 /area/centcom/tdome/arena)
+"lxb" = (
+/obj/structure/lattice/catwalk,
+/obj/item/cigbutt{
+	pixel_x = 8;
+	pixel_y = -3
+	},
+/obj/effect/turf_decal/weather/dirt,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "lAZ" = (
 /obj/structure/flora/tree/dead,
 /turf/open/floor/grass/snow,
@@ -21750,6 +20890,11 @@
 /obj/structure/flora/rock/jungle,
 /turf/open/floor/plating/asteroid/planetary,
 /area/centcom/syndicate_mothership/control)
+"lGc" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/mineral/plastitanium,
+/area/centcom/syndicate_mothership/control)
 "lHP" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
@@ -21764,6 +20909,24 @@
 /obj/effect/turf_decal/box/corners,
 /obj/effect/turf_decal/trimline/neutral/warning,
 /turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
+"lKk" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"lKJ" = (
+/obj/effect/turf_decal/weather/dirt{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/turf_decal/trimline/neutral,
+/obj/machinery/light/floor,
+/obj/effect/turf_decal/siding/dark,
+/turf/open/floor/iron/dark,
 /area/centcom/syndicate_mothership/control)
 "lNE" = (
 /obj/machinery/door/airlock/centcom,
@@ -21795,7 +20958,7 @@
 "lWg" = (
 /obj/structure/table/reinforced,
 /obj/item/mod/control/pre_equipped/elite/flamethrower,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/central_command_areas/control)
 "lWl" = (
@@ -21808,18 +20971,20 @@
 	},
 /turf/open/floor/iron,
 /area/centcom/tdome/administration)
-"lZa" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/lattice/catwalk,
-/obj/structure/chair/noose,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
-"mbC" = (
-/obj/effect/turf_decal/sand/plating,
-/obj/effect/turf_decal/weather/dirt/corner{
+"lYV" = (
+/obj/structure/railing{
 	dir = 1
 	},
-/turf/open/floor/plating/broken,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/closet/crate,
+/obj/item/clothing/suit/space/syndicate/black/green,
+/obj/item/clothing/head/helmet/space/syndicate/green/dark,
+/obj/item/toy/balloon/syndicate{
+	pixel_x = 7;
+	pixel_y = 4
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "mlH" = (
 /obj/structure/barricade/wooden/snowed,
@@ -21861,20 +21026,6 @@
 /obj/machinery/firealarm/directional/west,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
-"mqJ" = (
-/obj/structure/railing{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/closet/crate,
-/obj/item/clothing/suit/space/syndicate/black/green,
-/obj/item/clothing/head/helmet/space/syndicate/green/dark,
-/obj/item/toy/balloon/syndicate{
-	pixel_x = 7;
-	pixel_y = 4
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "msT" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/lattice/catwalk,
@@ -21883,14 +21034,22 @@
 	icon_state = "foam_plating"
 	},
 /area/centcom/syndicate_mothership/control)
+"muM" = (
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable,
+/obj/effect/decal/cleanable/blood/oil,
+/obj/machinery/airalarm/directional/west,
+/obj/structure/cable/yellow,
+/turf/open/floor/iron/smooth_large,
+/area/centcom/central_command_areas/evacuation/ship)
 "muU" = (
 /obj/effect/turf_decal/siding/white{
 	dir = 4
 	},
 /obj/item/soap/syndie,
-/obj/machinery/light/small{
-	dir = 8
-	},
+/obj/machinery/light/small/directional/west,
 /obj/machinery/door/window{
 	dir = 4;
 	icon_state = "right";
@@ -21907,6 +21066,15 @@
 	dir = 8
 	},
 /turf/open/floor/mineral/plastitanium,
+/area/centcom/syndicate_mothership/control)
+"mBJ" = (
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/dark,
+/obj/effect/turf_decal/trimline/neutral/warning,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/control)
 "mEG" = (
 /obj/structure/table/reinforced{
@@ -21927,9 +21095,7 @@
 /obj/effect/turf_decal/weather/dirt{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/wood/big,
 /area/centcom/syndicate_mothership/control)
 "mEY" = (
@@ -21978,6 +21144,11 @@
 /obj/structure/closet/crate/bin,
 /turf/open/floor/iron,
 /area/centcom/tdome/observation)
+"mSM" = (
+/obj/effect/turf_decal/sand/plating,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "mUw" = (
 /obj/structure/curtain,
 /obj/machinery/shower{
@@ -22027,6 +21198,10 @@
 	},
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
+"nlO" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "nnf" = (
 /obj/effect/turf_decal/trimline/red/warning,
 /obj/effect/turf_decal/siding/dark,
@@ -22073,15 +21248,6 @@
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
-"nyE" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/lattice/catwalk,
-/obj/item/wallframe/light_fixture{
-	pixel_y = -5;
-	pixel_x = 5
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "nBD" = (
 /obj/structure/table/wood,
 /obj/item/storage/fancy/donut_box,
@@ -22092,6 +21258,11 @@
 /obj/structure/window/spawner/directional/south,
 /turf/open/floor/wood/big,
 /area/centcom/central_command_areas/evacuation/ship)
+"nGD" = (
+/obj/effect/turf_decal/weather/dirt,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "nJv" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 5
@@ -22111,13 +21282,10 @@
 /obj/structure/window/reinforced/spawner/directional/west,
 /turf/open/floor/carpet/black,
 /area/centcom/central_command_areas/holding)
-"nOh" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 1
-	},
-/obj/effect/turf_decal/stripes/corner,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plating/broken,
+"nVX" = (
+/obj/structure/grille,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "nZA" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark,
@@ -22156,9 +21324,7 @@
 	icon_state = "box_corners"
 	},
 /obj/structure/closet/cardboard,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/item/toy/plush/beeplushie,
 /obj/effect/turf_decal/trimline/neutral/warning{
 	dir = 1
@@ -22200,6 +21366,14 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
+"ouH" = (
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 10
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/turf_decal/trimline/red/filled/warning,
+/turf/open/floor/iron/dark,
+/area/centcom/syndicate_mothership/control)
 "ovX" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 4
@@ -22209,6 +21383,22 @@
 	},
 /turf/open/floor/plating/asteroid/planetary,
 /area/centcom/syndicate_mothership/control)
+"ows" = (
+/obj/effect/mapping_helpers/mapper_comment{
+	desc = "These tiles above keep showing up as roundstart active turfs, sorry for the hack"
+	},
+/turf/open/floor/grass/snow,
+/area/centcom/syndicate_mothership)
+"owU" = (
+/obj/structure/lattice,
+/obj/structure/fluff/paper/stack{
+	dir = 5;
+	pixel_x = 10;
+	pixel_y = 9
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "oxk" = (
 /obj/machinery/chem_dispenser/drinks,
 /obj/structure/table/reinforced{
@@ -22217,9 +21407,7 @@
 /obj/effect/turf_decal/weather/dirt{
 	dir = 9
 	},
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/wood/big,
 /area/centcom/syndicate_mothership/control)
 "oxo" = (
@@ -22279,6 +21467,13 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
+"oPI" = (
+/obj/effect/turf_decal/sand/plating,
+/obj/effect/turf_decal/weather/dirt,
+/obj/structure/lattice/catwalk,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "oRH" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/light/floor,
@@ -22294,6 +21489,14 @@
 	icon_state = "snow_dug"
 	},
 /area/centcom/syndicate_mothership)
+"oTT" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt/corner{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "oTX" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/cobweb,
@@ -22309,12 +21512,14 @@
 	},
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
-"oZx" = (
-/obj/effect/turf_decal/siding/dark{
-	dir = 4
+"pbg" = (
+/obj/effect/turf_decal/weather/dirt{
+	dir = 1
 	},
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/carpet/purple,
+/obj/effect/turf_decal/stripes/corner,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "pex" = (
 /obj/effect/turf_decal/sand/plating,
@@ -22327,16 +21532,6 @@
 "pmF" = (
 /obj/structure/lattice/catwalk,
 /turf/open/floor/plating/rust,
-/area/centcom/syndicate_mothership/control)
-"pns" = (
-/obj/effect/turf_decal/weather/dirt{
-	dir = 1
-	},
-/obj/effect/turf_decal/sand/plating,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 1
-	},
-/turf/open/floor/plating/broken,
 /area/centcom/syndicate_mothership/control)
 "prS" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
@@ -22381,18 +21576,6 @@
 /obj/structure/chair,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
-"pNW" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 5
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
-"pRr" = (
-/obj/structure/lattice,
-/obj/effect/decal/cleanable/glass,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "pTU" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 6
@@ -22409,6 +21592,12 @@
 	},
 /turf/open/floor/iron/dark/textured,
 /area/centcom/central_command_areas/control)
+"pUp" = (
+/obj/structure/lattice,
+/obj/effect/decal/cleanable/glass,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "pVV" = (
 /obj/effect/turf_decal/trimline/neutral/warning{
 	dir = 9
@@ -22424,12 +21613,6 @@
 	},
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
-"pYI" = (
-/obj/effect/turf_decal/sand/plating,
-/obj/effect/turf_decal/weather/dirt,
-/obj/structure/lattice/catwalk,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "qac" = (
 /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
 /turf/open/floor/plating,
@@ -22443,13 +21626,17 @@
 /obj/machinery/gibber,
 /turf/open/floor/iron/cafeteria,
 /area/centcom/central_command_areas/holding)
-"qdT" = (
-/obj/effect/turf_decal/sand/plating,
-/obj/structure/lattice/catwalk,
-/obj/effect/turf_decal/weather/snow/corner{
+"qex" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 4
+	},
+/obj/effect/turf_decal/weather/dirt{
 	dir = 8
 	},
-/turf/open/floor/plating/broken,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "qgJ" = (
 /obj/effect/turf_decal/tile/dark_blue/half/contrasted,
@@ -22460,15 +21647,14 @@
 	dir = 8
 	},
 /area/centcom/tdome/observation)
-"qhH" = (
-/obj/effect/mapping_helpers/Mapper_Comment{
-	desc = "These tiles above keep showing up as roundstart active turfs, sorry for the hack"
-	},
-/turf/open/floor/grass/snow,
-/area/centcom/syndicate_mothership)
 "qje" = (
 /turf/open/space/basic,
 /area/centcom/tdome/observation)
+"qlv" = (
+/obj/structure/lattice,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "qnw" = (
 /obj/structure/fans/tiny,
 /obj/machinery/door/poddoor/shuttledock,
@@ -22479,31 +21665,17 @@
 /obj/structure/flora/grass/both,
 /turf/open/floor/grass/snow,
 /area/centcom/syndicate_mothership)
-"qsL" = (
-/obj/effect/turf_decal/siding/dark{
-	dir = 4
-	},
-/obj/effect/turf_decal/trimline/neutral/line{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/effect/turf_decal/weather/dirt/corner{
-	dir = 1
-	},
-/obj/item/cigbutt{
-	pixel_x = 6;
-	pixel_y = 7
-	},
-/obj/item/cigbutt{
-	pixel_x = 9;
-	pixel_y = 1
-	},
-/turf/open/floor/iron/dark/textured_large,
-/area/centcom/syndicate_mothership/control)
 "qvI" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/north,
 /turf/open/floor/plating,
 /area/centcom/central_command_areas/evacuation/ship)
+"qwf" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/carpet/purple,
+/area/centcom/syndicate_mothership/control)
 "qyl" = (
 /obj/structure/table/reinforced,
 /obj/item/mod/paint,
@@ -22533,9 +21705,7 @@
 "qBk" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/lattice/catwalk,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating{
 	icon_state = "foam_plating"
 	},
@@ -22554,6 +21724,12 @@
 	},
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
+"qCe" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/iron/grid/steel{
+	color = "#808080"
+	},
+/area/centcom/syndicate_mothership/control)
 "qEt" = (
 /obj/structure/table/wood,
 /obj/structure/window/reinforced/spawner/directional/east,
@@ -22561,6 +21737,15 @@
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/wood/big,
 /area/centcom/central_command_areas/control)
+"qJp" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/table/reinforced{
+	color = "#c1b6a5"
+	},
+/obj/item/wirebrush,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "qJI" = (
 /obj/effect/turf_decal/trimline/red/line{
 	dir = 8
@@ -22588,12 +21773,6 @@
 	},
 /turf/open/floor/plating/asteroid/planetary,
 /area/centcom/syndicate_mothership/control)
-"qPl" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/kitchenspike_frame,
-/obj/effect/mapping_helpers/dead_body_placer,
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "qRL" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 10
@@ -22612,6 +21791,13 @@
 /obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/space/basic,
 /area/misc/space/nearstation)
+"qVJ" = (
+/obj/effect/turf_decal/weather/dirt{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
 "qWW" = (
 /obj/effect/turf_decal/stripes/corner{
 	dir = 4
@@ -22634,6 +21820,19 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
+"rek" = (
+/obj/effect/turf_decal/weather/dirt{
+	dir = 4
+	},
+/obj/structure/lattice,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/item/cigbutt{
+	pixel_x = 6;
+	pixel_y = 17
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "rgk" = (
 /obj/structure/flora/grass/jungle/b,
 /obj/structure/flora/ausbushes/fullgrass,
@@ -22655,6 +21854,30 @@
 	dir = 8
 	},
 /turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
+"rmi" = (
+/obj/structure/lattice,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/landmark/start/nukeop,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"rmB" = (
+/obj/effect/turf_decal/stripes/corner,
+/obj/effect/turf_decal/stripes/corner{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/cobweb/cobweb2,
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/broken_floor,
+/obj/structure/sign/poster/contraband/free_tonto/directional/north,
+/obj/machinery/light/small/directional/east,
+/obj/effect/turf_decal/trimline/neutral/warning{
+	dir = 5
+	},
+/turf/open/floor/iron/dark/side{
+	dir = 5
+	},
 /area/centcom/syndicate_mothership/control)
 "rrl" = (
 /obj/structure/window/reinforced/spawner/directional/east,
@@ -22711,6 +21934,14 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
+"rRB" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 6
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "rVO" = (
 /obj/structure/chair/office{
 	name = "tactical swivel chair"
@@ -22749,14 +21980,26 @@
 /obj/structure/spacevine,
 /turf/open/floor/plating/dirt/jungle,
 /area/centcom/syndicate_mothership/control)
+"sfm" = (
+/obj/effect/turf_decal/weather/dirt{
+	dir = 9
+	},
+/obj/effect/turf_decal/weather/dirt{
+	dir = 6
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"sgR" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/turf_decal/trimline/neutral,
+/obj/machinery/light/floor,
+/turf/open/floor/iron/dark,
+/area/centcom/syndicate_mothership/control)
 "shE" = (
 /obj/structure/flora/junglebush/large,
 /turf/open/floor/plating/dirt/jungle,
-/area/centcom/syndicate_mothership/control)
-"sjm" = (
-/obj/structure/girder/reinforced,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/plating/broken,
 /area/centcom/syndicate_mothership/control)
 "sjP" = (
 /obj/docking_port/stationary{
@@ -22769,9 +22012,7 @@
 /turf/open/floor/plating/snowed,
 /area/centcom/syndicate_mothership)
 "sjQ" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/structure/closet/secure_closet/ertMed,
 /obj/item/storage/firstaid/regular,
 /obj/effect/turf_decal/stripes/line{
@@ -22781,6 +22022,21 @@
 /obj/effect/turf_decal/tile/blue,
 /turf/open/floor/iron/dark/smooth_corner,
 /area/centcom/central_command_areas/ferry)
+"sme" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/railing/corner{
+	dir = 4
+	},
+/obj/item/clothing/head/cone{
+	pixel_y = 21
+	},
+/obj/item/reagent_containers/cup/glass/bottle/beer/syndicate{
+	pixel_x = -5;
+	pixel_y = 19
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "smS" = (
 /obj/structure/table/reinforced,
 /obj/item/mod/control/pre_equipped/responsory/inquisitory/commander,
@@ -22799,12 +22055,42 @@
 /obj/structure/flora/ausbushes/fernybush,
 /turf/open/floor/plating/dirt/jungle,
 /area/centcom/syndicate_mothership/control)
+"sqn" = (
+/obj/structure/closet/crate/trashcart,
+/obj/item/trash/waffles,
+/obj/item/trash/boritos,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 9
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "sqZ" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/trimline/neutral/warning{
 	dir = 1
 	},
 /turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
+"sud" = (
+/obj/effect/turf_decal/trimline/red/line,
+/obj/effect/turf_decal/siding/thinplating_new/dark,
+/obj/item/clothing/head/cone{
+	pixel_x = -2;
+	pixel_y = -22
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/broken_floor,
+/obj/item/trash/popcorn{
+	pixel_x = 16;
+	pixel_y = -4
+	},
+/turf/open/floor/iron/dark,
+/area/centcom/syndicate_mothership/control)
+"sun" = (
+/obj/effect/turf_decal/trimline/red/filled/mid_joiner,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
 "sxb" = (
 /obj/effect/turf_decal/trimline/red/corner,
@@ -22835,6 +22121,26 @@
 /obj/structure/grille,
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
+"sMC" = (
+/obj/effect/turf_decal/trimline/red/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 1
+	},
+/obj/item/clothing/head/cone{
+	pixel_x = -15;
+	pixel_y = 10
+	},
+/obj/effect/decal/cleanable/blood/oil{
+	icon_state = "gib7"
+	},
+/obj/structure/closet/body_bag{
+	pixel_x = 11;
+	pixel_y = 12
+	},
+/turf/open/floor/iron/dark,
+/area/centcom/syndicate_mothership/control)
 "sOc" = (
 /obj/effect/turf_decal/tile/techfloor{
 	dir = 8
@@ -22857,17 +22163,14 @@
 	},
 /turf/open/floor/carpet/purple,
 /area/centcom/syndicate_mothership/control)
-"sSx" = (
-/obj/structure/reagent_dispensers/beerkeg{
-	pixel_y = 9;
-	pixel_x = -5
+"sRn" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 9
 	},
-/obj/structure/reagent_dispensers/beerkeg{
-	pixel_y = -1;
-	pixel_x = 4
-	},
-/obj/structure/railing/corner,
-/turf/open/floor/plating/broken,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "sVt" = (
 /obj/machinery/computer/camera_advanced{
@@ -22879,9 +22182,7 @@
 /turf/open/floor/iron/tech,
 /area/centcom/syndicate_mothership/control)
 "sXk" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/structure/closet/secure_closet/ertSec,
 /obj/item/restraints/handcuffs,
 /obj/effect/turf_decal/stripes/line{
@@ -22900,13 +22201,6 @@
 /obj/item/mod/control/pre_equipped/traitor,
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/central_command_areas/control)
-"taD" = (
-/obj/effect/turf_decal/sand/plating,
-/obj/effect/turf_decal/weather/dirt/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/broken,
-/area/centcom/syndicate_mothership/control)
 "tbW" = (
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 4
@@ -22932,6 +22226,14 @@
 	},
 /turf/open/floor/iron/dark/textured,
 /area/centcom/central_command_areas/control)
+"tgO" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/sand,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "thn" = (
 /obj/structure/table/reinforced{
 	color = "#c1b6a5"
@@ -22946,17 +22248,29 @@
 	},
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
+"toN" = (
+/obj/effect/turf_decal/sand/plating,
+/obj/effect/turf_decal/trimline/white,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"tto" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "twU" = (
 /obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
-"tzh" = (
-/obj/effect/turf_decal/sand,
-/obj/effect/turf_decal/weather/dirt{
-	dir = 9
-	},
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/plating/broken,
+"tCW" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "tED" = (
 /obj/effect/turf_decal/trimline/dark_red/corner,
@@ -23009,10 +22323,23 @@
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/iron/white/textured,
 /area/centcom/central_command_areas/control)
+"tIr" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 9
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "tUf" = (
 /obj/structure/flora/ausbushes/pointybush,
 /turf/open/floor/grass/snow,
 /area/centcom/syndicate_mothership)
+"tUU" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
 "tVS" = (
 /obj/structure/flora/ausbushes/fullgrass,
 /turf/open/floor/plating/dirt/jungle/dark,
@@ -23054,27 +22381,6 @@
 	},
 /turf/open/floor/plating/asteroid/planetary,
 /area/centcom/syndicate_mothership/control)
-"uei" = (
-/obj/effect/turf_decal/stripes/corner,
-/obj/effect/turf_decal/stripes/corner{
-	dir = 1
-	},
-/obj/effect/decal/cleanable/cobweb/cobweb2,
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/tile_breaker,
-/obj/structure/sign/poster/contraband/free_tonto{
-	pixel_y = 32
-	},
-/obj/machinery/light/small{
-	dir = 4
-	},
-/obj/effect/turf_decal/trimline/neutral/warning{
-	dir = 5
-	},
-/turf/open/floor/iron/dark/side{
-	dir = 5
-	},
-/area/centcom/syndicate_mothership/control)
 "ueu" = (
 /obj/structure/table/reinforced,
 /obj/item/mod/module/jetpack/advanced,
@@ -23087,6 +22393,39 @@
 	},
 /turf/open/floor/plating/snowed,
 /area/centcom/syndicate_mothership)
+"ujr" = (
+/obj/item/cardboard_cutout{
+	pixel_y = 26;
+	pixel_x = -6
+	},
+/obj/item/cardboard_cutout{
+	icon_state = "cutout_fluke";
+	pixel_x = -16;
+	pixel_y = 20
+	},
+/obj/structure/lattice,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"upe" = (
+/obj/effect/turf_decal/weather/dirt,
+/obj/item/reagent_containers/cup/glass/bottle/beer{
+	pixel_x = 9;
+	pixel_y = 22
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/glass,
+/obj/effect/decal/cleanable/ash{
+	pixel_x = 1;
+	pixel_y = 14
+	},
+/obj/effect/decal/cleanable/blood/gibs/robot_debris/up{
+	pixel_x = 5;
+	pixel_y = 5
+	},
+/obj/machinery/firealarm/directional/east,
+/turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
 "uqg" = (
 /obj/structure/table/wood,
 /obj/structure/window/reinforced/spawner/directional/west,
@@ -23103,9 +22442,7 @@
 /turf/open/floor/iron,
 /area/centcom/tdome/administration)
 "uwm" = (
-/obj/structure/sign/poster/contraband/syndicate{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/syndicate/directional/north,
 /turf/open/floor/iron/stairs/right{
 	dir = 8
 	},
@@ -23140,11 +22477,18 @@
 "uEO" = (
 /obj/structure/table/reinforced,
 /obj/item/mod/module/constructor,
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/central_command_areas/control)
+"uHK" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "uIy" = (
 /obj/structure/table/reinforced,
 /obj/item/mod/module/anti_magic,
@@ -23159,6 +22503,11 @@
 /obj/item/pen,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/evacuation/ship)
+"uPa" = (
+/obj/structure/girder,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "uPS" = (
 /obj/effect/turf_decal/weather/dirt{
 	dir = 6
@@ -23166,10 +22515,61 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/rust,
 /area/centcom/syndicate_mothership/control)
+"uWp" = (
+/obj/effect/turf_decal/sand/plating,
+/obj/effect/turf_decal/weather/dirt/corner{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"uYT" = (
+/obj/effect/turf_decal/arrows,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
+/obj/machinery/airalarm/directional/east,
+/turf/open/floor/iron/grid/steel{
+	color = "#808080"
+	},
+/area/centcom/syndicate_mothership/control)
+"vaa" = (
+/obj/effect/turf_decal/tile/dark/fourcorners/contrasted,
+/obj/machinery/airalarm/directional/east,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/iron,
+/area/centcom/syndicate_mothership/control)
+"vbC" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt/corner{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "vcG" = (
 /obj/structure/closet/cardboard,
 /obj/effect/turf_decal/trimline/neutral/warning,
 /turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
+"vcL" = (
+/obj/effect/turf_decal/siding/thinplating_new/dark,
+/obj/effect/turf_decal/siding/dark/corner{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/iron/dark/textured_corner{
+	dir = 1
+	},
+/area/centcom/syndicate_mothership/control)
+"vdP" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 10
+	},
+/obj/structure/spacevine,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "veL" = (
 /obj/structure/lattice,
@@ -23185,11 +22585,12 @@
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/grass/no_border,
 /area/centcom/central_command_areas/control)
-"vkM" = (
-/obj/structure/lattice,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/landmark/start/nukeop,
-/turf/open/floor/plating/broken,
+"vje" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/kitchenspike_frame,
+/obj/effect/mapping_helpers/dead_body_placer,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "vkU" = (
 /obj/structure/window/reinforced/spawner/directional/north,
@@ -23205,11 +22606,6 @@
 	},
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating/rust,
-/area/centcom/syndicate_mothership/control)
-"vpT" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "vqx" = (
 /obj/structure/chair/office{
@@ -23242,6 +22638,13 @@
 /obj/structure/window/reinforced/spawner/directional/north,
 /turf/open/floor/carpet/black,
 /area/centcom/central_command_areas/holding)
+"vJM" = (
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/iron/dark,
+/area/centcom/syndicate_mothership/control)
 "vKF" = (
 /obj/structure/rack,
 /obj/item/clothing/under/color/green,
@@ -23270,6 +22673,11 @@
 /obj/machinery/door/poddoor,
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
+"vQW" = (
+/obj/structure/window/reinforced/spawner/directional/west,
+/mob/living/basic/chicken,
+/turf/open/floor/grass,
+/area/centcom/central_command_areas/holding)
 "vUo" = (
 /obj/effect/turf_decal/trimline/neutral/warning{
 	dir = 1
@@ -23284,14 +22692,10 @@
 /obj/structure/toilet{
 	dir = 4
 	},
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/lizard{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/lizard/directional/north,
 /turf/open/floor/iron/freezer,
 /area/centcom/syndicate_mothership/control)
 "wfV" = (
@@ -23307,6 +22711,27 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/trimline/neutral/warning,
 /turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
+"wlH" = (
+/obj/effect/turf_decal/siding/dark{
+	dir = 4
+	},
+/obj/effect/turf_decal/trimline/neutral/line{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/turf_decal/weather/dirt/corner{
+	dir = 1
+	},
+/obj/item/cigbutt{
+	pixel_x = 6;
+	pixel_y = 7
+	},
+/obj/item/cigbutt{
+	pixel_x = 9;
+	pixel_y = 1
+	},
+/turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/control)
 "wqJ" = (
 /obj/structure/table/reinforced,
@@ -23352,6 +22777,17 @@
 /obj/item/mod/skin_applier/honkerative,
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/central_command_areas/control)
+"wHt" = (
+/obj/effect/turf_decal/weather/dirt{
+	dir = 1
+	},
+/obj/effect/turf_decal/sand/plating,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "wMh" = (
 /obj/structure/railing{
 	dir = 4
@@ -23366,9 +22802,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/frame/computer,
-/obj/structure/sign/poster/contraband/masked_men{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/masked_men/directional/west,
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "wOw" = (
@@ -23388,9 +22822,7 @@
 /turf/open/floor/iron,
 /area/centcom/tdome/administration)
 "wWd" = (
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/structure/window/reinforced/spawner/directional/south,
 /obj/item/kirbyplants/random,
 /obj/effect/turf_decal/siding/wood{
@@ -23423,16 +22855,23 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/control)
-"xho" = (
+"xfr" = (
+/obj/structure/girder/reinforced,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/mapping_helpers/tile_breaker,
-/turf/open/floor/mineral/plastitanium,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "xlg" = (
 /obj/structure/railing/corner{
 	dir = 4
 	},
 /obj/structure/lattice/catwalk,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
+"xlt" = (
+/obj/effect/turf_decal/weather/dirt,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "xnG" = (
@@ -23482,6 +22921,13 @@
 	},
 /turf/open/floor/iron/white/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
+"xyo" = (
+/obj/structure/lattice,
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/turf_decal/weather/dirt,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "xzB" = (
 /obj/structure/curtain,
 /obj/machinery/shower{
@@ -23510,6 +22956,26 @@
 /obj/item/mod/control/pre_equipped/corporate,
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/central_command_areas/control)
+"xJU" = (
+/obj/effect/turf_decal/stripes/corner{
+	dir = 5
+	},
+/obj/effect/decal/cleanable/blood/splatter/oil,
+/obj/effect/turf_decal/trimline/neutral/warning{
+	dir = 4
+	},
+/turf/open/floor/iron/dark/side{
+	dir = 4
+	},
+/area/centcom/syndicate_mothership/control)
+"xKt" = (
+/obj/effect/turf_decal/sand,
+/obj/effect/turf_decal/weather/dirt{
+	dir = 5
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
+/area/centcom/syndicate_mothership/control)
 "xLM" = (
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 5
@@ -23553,6 +23019,20 @@
 	pixel_y = -9
 	},
 /turf/open/floor/monotile/dark,
+/area/centcom/syndicate_mothership/control)
+"xYe" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/obj/effect/mapping_helpers/mapper_comment{
+	desc = "These tiles above keep showing up as roundstart active turfs, sorry for the hack"
+	},
+/turf/open/floor/plating/dirt/jungle,
+/area/centcom/syndicate_mothership/control)
+"xZl" = (
+/obj/effect/turf_decal/weather/dirt{
+	dir = 6
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/centcom/syndicate_mothership/control)
 "yaN" = (
 /obj/effect/turf_decal/trimline/red/filled/mid_joiner,
@@ -31958,7 +31438,7 @@ aku
 aku
 aku
 akA
-aQU
+qJp
 aku
 aUb
 akY
@@ -32215,12 +31695,12 @@ aku
 oTX
 aku
 aNx
-aMZ
+jOx
 aKe
 apN
-aCL
+sMC
 acz
-acy
+sud
 asg
 aku
 afs
@@ -32471,10 +31951,10 @@ aaE
 npj
 gub
 aku
-axk
+jqv
 aRj
 aEA
-auU
+dBu
 akk
 aLw
 aLN
@@ -32729,7 +32209,7 @@ aku
 aEA
 aku
 afv
-aGj
+jRE
 abW
 ayH
 aqL
@@ -32983,9 +32463,9 @@ aaE
 aku
 kKk
 uDj
-lju
+jTT
 aEA
-agA
+khT
 ahO
 aku
 aku
@@ -33238,8 +32718,8 @@ aaE
 aaE
 aku
 aku
-sjm
-nyE
+xfr
+jXr
 sLp
 aku
 aQQ
@@ -33751,7 +33231,7 @@ aaE
 aaE
 aaE
 kMf
-lZa
+gkV
 lVL
 aku
 aku
@@ -34007,12 +33487,12 @@ afs
 aaE
 aaE
 aaE
-mqJ
+lYV
 fQJ
 aku
 aku
 jDA
-ahA
+jtB
 aRz
 aNu
 qac
@@ -34023,13 +33503,13 @@ adt
 aae
 abZ
 aKb
-aFp
+gLX
 apr
 aWP
-azm
+cAu
 aLE
 aUa
-aWy
+nlO
 aes
 aZP
 aku
@@ -34264,7 +33744,7 @@ afs
 aaE
 aaE
 aku
-gfJ
+kje
 nft
 aku
 axA
@@ -34275,11 +33755,11 @@ aHe
 axj
 auS
 aMY
-atC
+sgR
 aBA
 aNj
 aLQ
-aWH
+lKJ
 aQw
 aHp
 aPn
@@ -34521,18 +34001,18 @@ afs
 aaE
 aaE
 aku
-qPl
+vje
 mmb
 aku
 aku
-uei
+rmB
 amK
-aOL
+xJU
 aVb
 qac
 aOv
 acb
-apg
+rek
 amM
 abi
 atg
@@ -34795,7 +34275,7 @@ aMu
 ayS
 anE
 ahc
-aLy
+upe
 ahE
 aAc
 aKr
@@ -35041,7 +34521,7 @@ qBk
 uDj
 aku
 aku
-axC
+ecB
 aku
 aQa
 aoj
@@ -35294,10 +34774,10 @@ aaE
 aaE
 aaE
 aku
-sSx
+gPX
 wMh
 xlg
-aNN
+cbd
 akb
 aku
 aku
@@ -35554,7 +35034,7 @@ aku
 akG
 akG
 aku
-arQ
+dYY
 aku
 aku
 aku
@@ -35566,7 +35046,7 @@ azd
 aku
 amo
 aLc
-aTY
+got
 alV
 asJ
 aku
@@ -35816,15 +35296,15 @@ aRc
 aYW
 aHl
 aku
-aoV
+ujr
 aFw
 aKa
-aFz
+kDG
 aqi
 afa
 auV
-aKR
-aTY
+qCe
+got
 aUX
 aku
 aee
@@ -36068,7 +35548,7 @@ aaE
 aaE
 aku
 oxk
-aDr
+ePv
 aWW
 aht
 anm
@@ -36086,7 +35566,7 @@ aST
 aop
 bGL
 aaY
-qhH
+ows
 afs
 aaE
 aaE
@@ -36332,7 +35812,7 @@ aSW
 ahN
 aTA
 aXE
-afJ
+ouH
 axt
 aNA
 azU
@@ -36585,9 +36065,9 @@ dNo
 aUp
 aTx
 aLk
-aau
+etC
 ahN
-aJT
+vJM
 ahj
 aOJ
 aif
@@ -36595,8 +36075,8 @@ ahw
 afc
 atv
 ayO
-aOE
-asy
+fIg
+bjI
 mlH
 aKY
 aee
@@ -36833,7 +36313,7 @@ diw
 mws
 moQ
 lpr
-pRr
+pUp
 aku
 aku
 aaE
@@ -37090,16 +36570,16 @@ ihg
 oNl
 fzn
 ozu
-xho
+lGc
 jjD
 aku
 aaE
 aaE
 aku
 aAG
-auv
+eAC
 aUj
-acR
+eKO
 qbp
 aDf
 aFw
@@ -37363,7 +36843,7 @@ aZH
 atf
 akc
 ack
-adz
+ity
 aPj
 aku
 aaE
@@ -37599,7 +37079,7 @@ ejH
 awD
 sjP
 qnw
-bUe
+sun
 ggJ
 sxb
 cWJ
@@ -37611,7 +37091,7 @@ aku
 aaE
 aaE
 aku
-ahG
+cKX
 auj
 aOx
 aku
@@ -38118,7 +37598,7 @@ kEB
 dtd
 kBq
 gxW
-aLu
+qlv
 alx
 alx
 jTC
@@ -38127,12 +37607,12 @@ hoa
 afj
 aHk
 aLR
-aLu
+qlv
 aKa
-aCR
+tUU
 aFv
 aOV
-aIH
+uYT
 ack
 aQM
 aPj
@@ -38375,13 +37855,13 @@ kEB
 dtd
 tFR
 aKa
-aLu
+qlv
 alx
 aKa
 vUo
 oRH
 qJI
-aTs
+dVI
 aPv
 agp
 adb
@@ -38631,7 +38111,7 @@ vEe
 kEB
 dtd
 vUo
-vpT
+tCW
 alx
 alx
 aKa
@@ -38641,7 +38121,7 @@ hoa
 alx
 alx
 aQi
-ayP
+qVJ
 aHX
 afH
 aaI
@@ -39158,7 +38638,7 @@ aeU
 aku
 aNe
 aPn
-aer
+jLQ
 qac
 awD
 anV
@@ -39402,7 +38882,7 @@ nsy
 cOn
 uAV
 tGH
-aLu
+qlv
 uAV
 bdM
 qac
@@ -39661,7 +39141,7 @@ wjF
 tGH
 vUo
 vcG
-ceF
+cwI
 aku
 wqJ
 hhi
@@ -39670,7 +39150,7 @@ aXu
 aku
 aku
 aku
-aig
+mBJ
 aLG
 abR
 qac
@@ -40182,7 +39662,7 @@ imY
 jiK
 ant
 aku
-ayY
+lbr
 aEA
 aoA
 ahQ
@@ -40436,14 +39916,14 @@ aaE
 aku
 jra
 fNr
-vkM
+rmi
 aby
 aku
 aku
 aku
 aGG
 aPn
-aer
+jLQ
 qac
 aBD
 aKY
@@ -41208,7 +40688,7 @@ fsD
 cMZ
 jsR
 qAf
-aco
+igH
 akj
 aoR
 aWS
@@ -41462,7 +40942,7 @@ afs
 aaE
 aku
 hmC
-qsL
+wlH
 lHP
 lHP
 aYZ
@@ -41721,7 +41201,7 @@ aku
 iaH
 mJJ
 sQu
-oZx
+qwf
 hrM
 aCg
 aku
@@ -42238,9 +41718,9 @@ xQL
 ncu
 jTo
 aJl
-aqq
+uPa
 asB
-aig
+mBJ
 aPn
 apE
 qac
@@ -42756,7 +42236,7 @@ aku
 aXY
 aeh
 aQC
-akW
+vcL
 aku
 afs
 afs
@@ -43520,12 +43000,12 @@ aaE
 aku
 vZn
 lNE
-coL
+vaa
 cwa
 aaN
 aMn
 aku
-aig
+mBJ
 aPn
 abR
 aku
@@ -43535,7 +43015,7 @@ aaE
 aaE
 aaE
 aaE
-aGI
+nVX
 aaE
 aaE
 aaE
@@ -44551,13 +44031,13 @@ aaE
 aaE
 aaE
 aaE
-aGI
+nVX
 aCv
-aWX
+jaM
 asA
-atM
+owU
 adI
-aML
+sfm
 arY
 arY
 aFO
@@ -44809,10 +44289,10 @@ aaE
 aaE
 aaE
 akG
-amf
+sqn
 aHY
 asV
-aAe
+lxb
 aQH
 aQH
 acn
@@ -45069,7 +44549,7 @@ azS
 azJ
 aDX
 akB
-aRG
+iHb
 aFB
 aQH
 aLQ
@@ -45324,12 +44804,12 @@ aku
 aGO
 aGO
 aSA
-aCy
+sme
 anN
 aLA
 azr
 aJY
-apq
+cvD
 aQH
 aVT
 akG
@@ -45582,7 +45062,7 @@ aQH
 aFB
 akD
 acw
-aYr
+xyo
 aLQ
 alw
 adR
@@ -45590,7 +45070,7 @@ ash
 aLQ
 aLQ
 aLQ
-aQJ
+tIr
 aIE
 aLQ
 aLQ
@@ -45827,7 +45307,7 @@ aaa
 aRk
 aRk
 vPs
-inw
+xlt
 aLQ
 aLQ
 aLQ
@@ -45838,7 +45318,7 @@ aLQ
 aJY
 aLQ
 aFJ
-aLu
+qlv
 anv
 alw
 aDK
@@ -45846,8 +45326,8 @@ acs
 aId
 adR
 adR
-aOR
-aKv
+lKk
+vbC
 aWK
 adR
 adR
@@ -46088,8 +45568,8 @@ uPS
 acl
 dXB
 opo
-mbC
-aNp
+uWp
+nGD
 dSK
 alw
 auL
@@ -46102,10 +45582,10 @@ acs
 acs
 acs
 acs
-ayT
-axm
+mSM
+cTh
 aBu
-ayT
+mSM
 acs
 acs
 asC
@@ -46344,7 +45824,7 @@ vPs
 aLQ
 aLQ
 aFB
-nOh
+pbg
 awF
 ovX
 ucL
@@ -46359,10 +45839,10 @@ awF
 awF
 awF
 awF
-ajZ
+tgO
 aWT
 amc
-ajZ
+tgO
 awF
 awF
 awF
@@ -46617,8 +46097,8 @@ aYM
 aYM
 aYM
 aYM
-aNN
-aNN
+cbd
+cbd
 aYM
 aYM
 aYM
@@ -46856,7 +46336,7 @@ aaa
 aRk
 vPs
 ffI
-iUu
+xYe
 bTK
 dtO
 ajQ
@@ -47113,7 +46593,7 @@ aaa
 aRk
 vPs
 xLM
-tzh
+sRn
 aDK
 acs
 acs
@@ -47128,9 +46608,9 @@ acs
 acs
 acs
 acs
-atY
+toN
 aEO
-ayT
+mSM
 acs
 acs
 acs
@@ -47370,7 +46850,7 @@ aaa
 aRk
 vPs
 anq
-juD
+tto
 acs
 acs
 acs
@@ -47386,10 +46866,10 @@ acs
 acs
 acs
 acs
-ayT
-ayT
+mSM
+mSM
 acs
-atY
+toN
 acs
 acs
 acs
@@ -47645,7 +47125,7 @@ acs
 acs
 acs
 acs
-ayT
+mSM
 acs
 acs
 acs
@@ -48141,7 +47621,7 @@ aaa
 aRk
 add
 gFf
-qdT
+iEX
 aYM
 aYM
 aYM
@@ -48152,9 +47632,9 @@ aYM
 aYM
 aYM
 aYM
-aNN
-aNN
-aNN
+cbd
+cbd
+cbd
 aYM
 aYM
 aYM
@@ -48655,7 +48135,7 @@ aaa
 aRk
 add
 aSh
-taD
+iod
 lEi
 acs
 acs
@@ -48923,9 +48403,9 @@ acs
 acs
 acs
 aoL
-ayT
+mSM
 acs
-atY
+toN
 acs
 acs
 acs
@@ -49170,7 +48650,7 @@ aRk
 vPs
 hzy
 jgi
-lea
+eJv
 aYX
 acs
 acs
@@ -49180,10 +48660,10 @@ acs
 acs
 atj
 acs
-atY
-ayT
+toN
+mSM
 acs
-ayT
+mSM
 acs
 acs
 acs
@@ -49685,7 +49165,7 @@ vPs
 aLQ
 aLQ
 aLQ
-pns
+wHt
 acs
 acs
 lEi
@@ -49746,7 +49226,7 @@ aNd
 aTq
 aXk
 rxh
-ico
+vQW
 aNd
 azZ
 aFh
@@ -49943,7 +49423,7 @@ tVS
 aLQ
 pex
 sCr
-hhn
+laQ
 qMf
 cNe
 awF
@@ -50198,15 +49678,15 @@ aRk
 vPs
 aQH
 ahn
-eOy
+uHK
 acl
 hDD
-pYI
+oPI
 xxh
 obp
-aNN
-aNN
-aNN
+cbd
+cbd
+cbd
 adg
 aYM
 aYM
@@ -50455,8 +49935,8 @@ aRk
 vPs
 aLQ
 dSK
-hmd
-jnM
+drT
+qex
 eKu
 rDi
 shE
@@ -50714,8 +50194,8 @@ aku
 aku
 azS
 wqT
-pNW
-hZW
+xKt
+rRB
 aLQ
 oiw
 aSh
@@ -51230,17 +50710,17 @@ aaE
 aku
 aaE
 eFv
-hHA
+vdP
 aLQ
 abr
 aXD
 aVo
 aFB
 aLQ
-akI
+ghg
 aZe
 aMk
-aKH
+hsZ
 aFB
 azS
 aku
@@ -51495,9 +50975,9 @@ arY
 aku
 aaE
 aLQ
-aUs
-aDJ
-aNp
+iBU
+oTT
+nGD
 aaE
 aaE
 aaE
@@ -51754,7 +51234,7 @@ aaE
 aLQ
 acl
 aVx
-aXz
+xZl
 aaE
 aaE
 aaE
@@ -54645,7 +54125,7 @@ aaa
 aLs
 aKI
 aaW
-aow
+jCF
 aCr
 aWC
 qvI
@@ -59527,7 +59007,7 @@ aaa
 aaa
 aKI
 aZB
-aeK
+muM
 aJV
 arP
 aWC
@@ -60008,7 +59488,7 @@ amD
 aoe
 aoe
 amD
-arr
+jDd
 aSp
 aOy
 aZo
@@ -62835,7 +62315,7 @@ aYb
 auc
 aep
 anU
-arr
+jDd
 ago
 aBo
 amD

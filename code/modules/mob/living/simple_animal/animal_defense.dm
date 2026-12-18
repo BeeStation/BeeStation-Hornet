@@ -49,7 +49,7 @@
 	if(HAS_TRAIT(user, TRAIT_PACIFISM))
 		to_chat(user, span_notice("You don't want to hurt [src]!"))
 		return FALSE
-	playsound(loc, "punch", 25, 1, -1)
+	playsound(loc, /datum/sound_effect/punch, 25, TRUE, -1)
 	visible_message(span_danger("[user] punches [src]!"), \
 			span_userdanger("You're punched by [user]!"), null, COMBAT_MESSAGE_RANGE, user)
 	to_chat(user, span_danger("You punch [src]!"))
@@ -67,7 +67,7 @@
 			visible_message(span_notice("[M.name] [response_help_continuous] [src]."), \
 							span_notice("[M.name] [response_help_continuous] you."), null, COMBAT_MESSAGE_RANGE, M)
 			to_chat(M, span_notice("You [response_help_simple] [src]."))
-			playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, 1, -1)
+			playsound(loc, 'sound/weapons/thudswoosh.ogg', 50, TRUE, -1)
 
 
 /mob/living/simple_animal/attack_alien(mob/living/carbon/alien/humanoid/M, modifiers)
@@ -101,15 +101,6 @@
 	if(.)
 		var/damage = M.melee_damage
 		return attack_threshold_check(damage, M.melee_damage_type)
-
-/mob/living/simple_animal/attack_slime(mob/living/simple_animal/slime/M, list/modifiers)
-	if(..()) //successful slime attack
-		var/damage = 20
-		if(M.is_adult)
-			damage = 30
-		if(M.transformeffects & SLIME_EFFECT_RED)
-			damage *= 1.1
-		return attack_threshold_check(damage)
 
 /mob/living/simple_animal/attack_drone(mob/living/simple_animal/drone/M)
 	if(M.combat_mode) //No kicking dogs even as a rogue drone. Use a weapon.

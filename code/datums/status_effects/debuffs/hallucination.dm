@@ -77,3 +77,6 @@
 	var/datum/hallucination/picked_hallucination = pick_weight(GLOB.random_hallucination_weighted_list)
 	owner.cause_hallucination(picked_hallucination, "[id] status effect")
 	COOLDOWN_START(src, hallucination_cooldown, rand(lower_tick_interval, upper_tick_interval))
+
+/mob/living/carbon/human/proc/play_battle_hallucination()
+	src.cause_hallucination()

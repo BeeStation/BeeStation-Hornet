@@ -8169,7 +8169,7 @@
 /area/ruin/space/ks13/tool_storage)
 "Zc" = (
 /obj/structure/closet{
-	name = "Evidence Locker"
+	name = "evidence locker"
 	},
 /obj/effect/spawner/random/maintenance/four,
 /obj/item/melee/baton,

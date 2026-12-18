@@ -40,6 +40,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/poster/wanted)
 
 	poster_item_type = /obj/item/poster/wanted
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/poster/wanted, 32)
+
 CREATION_TEST_IGNORE_SUBTYPES(/obj/structure/sign/poster/wanted)
 
 /obj/structure/sign/poster/wanted/Initialize(mapload, icon/person_icon, person_name, description, postHeaderText, postHeaderColor, background, pname, pdesc)

@@ -19,6 +19,7 @@
 	var/gulp_size = 5
 	///Whether the 'bottle' is made of glass or not so that milk cartons dont shatter when someone gets hit by it.
 	var/isGlass = FALSE
+	var/beingChugged = FALSE //We don't want people downing 100u super fast with drinking glasses
 
 /obj/item/reagent_containers/cup/Initialize(mapload, vol)
 	. = ..()
@@ -68,6 +69,7 @@
 		return ITEM_INTERACT_BLOCKING
 
 	user.changeNext_move(CLICK_CD_MELEE)
+	var/gulp_amount = gulp_size
 	if(target_mob != user)
 		if(DOING_INTERACTION_WITH_TARGET(user, target_mob))
 			return ITEM_INTERACT_BLOCKING
@@ -87,12 +89,22 @@
 			to_chat(target_mob, span_notice("You feel someone feed you something."))
 		log_combat(user, target_mob, "fed", reagents.get_reagent_log_string())
 
+	else if(user.get_combat_bodyzone(null, TRUE) == BODY_ZONE_PRECISE_MOUTH && !beingChugged)
+		beingChugged = TRUE
+		to_chat(user, span_notice("You start chugging [src]."))
+		if(!do_after(user, 3 SECONDS, target_mob))
+			return ITEM_INTERACT_BLOCKING
+		if(!reagents || !reagents.total_volume)
+			return ITEM_INTERACT_BLOCKING
+		gulp_amount = 50
+		to_chat(user, span_notice("You chug [src]."))
+		beingChugged = FALSE
 	else
 		to_chat(user, span_notice("You swallow a gulp of [src]."))
 
 	SEND_SIGNAL(src, COMSIG_GLASS_DRANK, target_mob, user)
-	var/fraction = min(gulp_size / reagents.total_volume, 1)
-	reagents.trans_to(target_mob, gulp_size, transfered_by = user, method = INGEST)
+	var/fraction = min(gulp_amount / reagents.total_volume, 1)
+	reagents.trans_to(target_mob, gulp_amount, transfered_by = user, method = INGEST)
 	checkLiked(fraction, target_mob)
 	playsound(target_mob, 'sound/items/drink.ogg', rand(10,50), TRUE)
 	var/list/datum/disease/diseases_to_add
@@ -164,9 +176,11 @@
 	icon_state = "beaker"
 	inhand_icon_state = "beaker"
 	worn_icon_state = "beaker"
+	label_icon = "label_beaker"
 	custom_materials = list(/datum/material/glass=500)
 	fill_icon_thresholds = list(1, 10, 20, 40, 60, 80, 100)
-	label_icon = "label_beaker"
+	pickup_sound = 'sound/items/handling/beaker/beaker_pickup.ogg'
+	drop_sound = 'sound/items/handling/beaker/beaker_place.ogg'
 
 /obj/item/reagent_containers/cup/beaker/Initialize(mapload)
 	. = ..()
@@ -392,13 +406,13 @@
 	initial_reagent_flags = OPENCONTAINER
 	var/obj/item/grinded
 
-/obj/item/reagent_containers/cup/mortar/AltClick(mob/user)
-	if(!user.canUseTopic(src, BE_CLOSE))
-		return
-	if(grinded)
-		grinded.forceMove(drop_location())
-		grinded = null
-		to_chat(user, "You eject the item inside.")
+/obj/item/reagent_containers/cup/mortar/click_alt(mob/user)
+	if(!grinded)
+		return CLICK_ACTION_BLOCKING
+	grinded.forceMove(drop_location())
+	grinded = null
+	balloon_alert(user, "ejected")
+	return CLICK_ACTION_SUCCESS
 
 /obj/item/reagent_containers/cup/mortar/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	. = ..()
@@ -467,8 +481,8 @@
 	volume = 50
 	resistance_flags = ACID_PROOF
 	obj_flags = UNIQUE_RENAME
-	drop_sound = 'sound/items/handling/drinkglass_drop.ogg'
-	pickup_sound =  'sound/items/handling/drinkglass_pickup.ogg'
+	drop_sound = 'sound/items/handling/drink/drinkglass_drop.ogg'
+	pickup_sound =  'sound/items/handling/drink/drinkglass_pickup.ogg'
 
 /obj/item/reagent_containers/cup/coconutcup/on_reagent_change(changetype)
 	if (reagents && reagents.total_volume > 0)

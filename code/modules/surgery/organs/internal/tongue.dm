@@ -290,7 +290,7 @@
 	if(hivemind)
 		return
 
-	playsound(owner, "hiss", 25, 1, 1)
+	playsound(owner, /datum/sound_effect/hiss, 25, TRUE, 1)
 
 /obj/item/organ/tongue/bee
 	name = "proboscis"
@@ -422,6 +422,7 @@
 	say_mod = "meows"
 	disliked_foodtypes = GROSS | VEGETABLES | SUGAR | CLOTH
 	liked_foodtypes = DAIRY | MEAT | GORE
+	organ_traits = list(TRAIT_CAT_EMOTES_ALLOWED)
 
 /obj/item/organ/tongue/slime
 	name = "slimey tongue"

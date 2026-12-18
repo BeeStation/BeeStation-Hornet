@@ -78,6 +78,19 @@
 		S = apply_status_effect(/datum/status_effect/incapacitating/stun, amount)
 	return S
 
+/mob/living/proc/IsIncapacitated() // Are we incapacitated
+	return has_status_effect(/datum/status_effect/incapacitating/incapacitated)
+
+/mob/living/proc/incapacitate(amount, ignore_canstun = FALSE)
+	if(check_stun_immunity(CANSTUN, ignore_canstun))
+		return
+	var/datum/status_effect/incapacitating/incapacitated/I = IsIncapacitated()
+	if(I)
+		I.duration = max(amount, I.duration)
+	else if(amount > 0)
+		I = apply_status_effect(/datum/status_effect/incapacitating/incapacitated, amount)
+	return I
+
 ///////////////////////////////// KNOCKDOWN /////////////////////////////////////
 
 /mob/living/proc/IsKnockdown() //If we're knocked down
@@ -509,7 +522,6 @@
 	if(HAS_TRAIT(src, TRAIT_HUSK))
 		return FALSE
 	REMOVE_TRAIT(src, TRAIT_DISFIGURED, "husk")
-	update_body()
 	UnregisterSignal(src, SIGNAL_ADDTRAIT(TRAIT_UNHUSKABLE))
 	return TRUE
 
@@ -518,11 +530,10 @@
 		return
 	var/was_husk = HAS_TRAIT(src, TRAIT_HUSK)
 	ADD_TRAIT(src, TRAIT_HUSK, source)
-	if (was_husk)
-		return
-	ADD_TRAIT(src, TRAIT_DISFIGURED, "husk")
-	update_body()
-	RegisterSignal(src, SIGNAL_ADDTRAIT(TRAIT_UNHUSKABLE), PROC_REF(became_unhuskable))
+	if (!was_husk)
+		ADD_TRAIT(src, TRAIT_DISFIGURED, "husk")
+		RegisterSignal(src, SIGNAL_ADDTRAIT(TRAIT_UNHUSKABLE), PROC_REF(became_unhuskable))
+	return TRUE
 
 /mob/living/proc/became_unhuskable()
 	SIGNAL_HANDLER

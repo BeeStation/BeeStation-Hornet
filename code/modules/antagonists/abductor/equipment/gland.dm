@@ -155,9 +155,8 @@
 	to_chat(owner, span_warning("You feel nauseated!"))
 	owner.vomit(VOMIT_CATEGORY_DEFAULT, lost_nutrition = 20)
 
-	var/mob/living/simple_animal/slime/Slime = new(get_turf(owner), "grey")
-	Slime.set_friends(list(owner))
-	Slime.set_leader(owner)
+	var/mob/living/basic/slime/new_baby_slime = new(get_turf(owner), /datum/slime_type/grey)
+	new_baby_slime.befriend(owner)
 
 /obj/item/organ/heart/gland/mindshock
 	true_name = "neural crosstalk uninhibitor"
@@ -319,12 +318,12 @@
 /obj/item/organ/heart/gland/electric/activate()
 	owner.visible_message(span_danger("[owner]'s skin starts emitting electric arcs!"),\
 	span_warning("You feel electric energy building up inside you!"))
-	playsound(get_turf(owner), "sparks", 100, 1, -1)
+	playsound(owner, /datum/sound_effect/sparks, 100, TRUE, -1)
 	addtimer(CALLBACK(src, PROC_REF(zap)), rand(30, 100))
 
 /obj/item/organ/heart/gland/electric/proc/zap()
 	tesla_zap(owner, 4, 8000, ZAP_MOB_DAMAGE | ZAP_OBJ_DAMAGE | ZAP_MOB_STUN)
-	playsound(get_turf(owner), 'sound/magic/lightningshock.ogg', 50, 1)
+	playsound(owner, 'sound/magic/lightningshock.ogg', 50, TRUE)
 
 /obj/item/organ/heart/gland/chem
 	true_name = "intrinsic pharma-provider"

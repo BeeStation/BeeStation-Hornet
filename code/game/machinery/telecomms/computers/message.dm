@@ -59,7 +59,7 @@
 /obj/machinery/computer/message_monitor/LateInitialize()
 	//If the server isn't linked to a server, and there's a server available, default it to the first one in the list.
 	if(!linked_server)
-		for(var/obj/machinery/telecomms/message_server/S in GLOB.telecomms_list)
+		for(var/obj/machinery/telecomms/message_server/S as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/message_server))
 			set_linked_server(S)
 			break
 
@@ -141,7 +141,7 @@
 			if(!linked_server)
 				to_chat(usr, span_warning("The console flashes a message: 'ERROR: Server connection lost.'"))
 				return TRUE
-			var/dkey = capped_input(usr, "Please enter the decryption key.")
+			var/dkey = tgui_input_text(usr, "Please enter the decryption key.", "Decryption Key", encode = FALSE)
 			if(dkey && linked_server.decryptkey == dkey)
 				authenticated = TRUE
 			else
@@ -166,7 +166,7 @@
 		if("link")
 			var/list/message_servers = list()
 			var/obj/machinery/telecomms/message_server/last
-			for (var/obj/machinery/telecomms/message_server/M in GLOB.telecomms_list)
+			for (var/obj/machinery/telecomms/message_server/M as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/message_server))
 				var/key_base = "[M.network] - [M.name]"
 				var/key = key_base
 				var/number = 1
@@ -203,16 +203,19 @@
 			if(!linked_server)
 				to_chat(usr, span_warning("The console flashes a message: 'ERROR: Server connection lost.'"))
 				return TRUE
-			var/dkey = capped_input(usr, "Please enter the decryption key.")
+			var/dkey = tgui_input_text(usr, "Please enter the decryption key.", "Decryption Key", encode = FALSE)
 			if(!dkey)
 				return
 			if(linked_server.decryptkey == dkey)
-				var/newkey = capped_input(usr, "Please enter the new key (4-16 characters):")
+				var/newkey = tgui_input_text(usr, "Please enter the new key (4-16 characters):", "Decryption Key", encode = FALSE)
 				if(length(newkey) < 4)
 					to_chat(usr, span_warning("The console flashes a message: 'NOTICE: Decryption key too short!'"))
 				else if(length(newkey) > 16)
 					to_chat(usr, span_warning("The console flashes a message: 'NOTICE: Decryption key too long!'"))
-				else if(newkey && newkey != "")
+				// The key is printed raw on the key paper and when the console is emagged
+				else if(!reject_bad_text(newkey))
+					to_chat(usr, span_warning("The console flashes a message: 'NOTICE: Decryption key contains invalid characters!'"))
+				else
 					linked_server.decryptkey = newkey
 					to_chat(usr, span_notice("The console flashes a message: 'NOTICE: Decryption key set.'"))
 			else
@@ -311,7 +314,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/paper/monitorkey)
 	update_appearance()
 
 /obj/item/paper/monitorkey/LateInitialize()
-	for (var/obj/machinery/telecomms/message_server/preset/server in GLOB.telecomms_list)
+	for (var/obj/machinery/telecomms/message_server/preset/server as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/message_server/preset))
 		if (server.decryptkey)
 			print(server)
 			break

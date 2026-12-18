@@ -30,6 +30,8 @@
 	var/list/pellets = list()
 	/// An associated list with the atom hit as the key and how many pellets they've eaten for the value, for printing aggregate messages
 	var/list/targets_hit = list()
+	/// Bleeding mobs we hit, with the total damage and direction for their exit splatter. Separate from targets_hit, which tracks carbons by limb
+	var/list/splatter_by_mob = list()
 	/// For grenades, any /mob/living's the grenade is moved onto, see [/datum/component/pellet_cloud/proc/handle_martyrs]
 	var/list/bodies
 
@@ -63,6 +65,7 @@
 /datum/component/pellet_cloud/Destroy(force)
 	pellets = null
 	targets_hit = null
+	splatter_by_mob = null
 	bodies = null
 	return ..()
 
@@ -223,6 +226,18 @@
 	hits++
 	var/obj/item/bodypart/hit_part
 	var/damage = TRUE
+	// sexy pellet cloud
+	if(isliving(target) && proj.damage && proj.damage_type == BRUTE)
+		var/mob/living/hit_living = target
+		hit_part = hit_living.get_bodypart(hit_zone)
+		if(hit_living.get_blood_volume() && (!hit_part || IS_ORGANIC_LIMB(hit_part)))
+			proj.exit_splatter = FALSE
+			var/armor = hit_living.run_armor_check(hit_zone, proj.armor_flag, armour_penetration = proj.armour_penetration, silent = TRUE, weak_against_armour = proj.weak_against_armour)
+			if(!splatter_by_mob[hit_living])
+				splatter_by_mob[hit_living] = list()
+				RegisterSignal(hit_living, COMSIG_QDELETING, PROC_REF(on_target_qdel), override = TRUE)
+			splatter_by_mob[hit_living]["damage"] += proj.damage * max(0, 1 - armor / 100)
+			splatter_by_mob[hit_living]["dir"] = get_dir(proj.starting, hit_living)
 	if(iscarbon(target) && hit_zone)
 		var/mob/living/carbon/hit_carbon = target
 		hit_part = hit_carbon.get_bodypart(hit_zone)
@@ -298,6 +313,16 @@
 			target.visible_message(span_danger("[target] is hit by a [proj_name][limb_hit_text][damage ? "" : ", without leaving a mark"]!"), null, null, COMBAT_MESSAGE_RANGE, target)
 			to_chat(target, span_userdanger("You're hit by a [proj_name][limb_hit_text]!"))
 
+	for(var/mob/living/splattered as anything in splatter_by_mob)
+		var/splatter_damage = splatter_by_mob[splattered]["damage"]
+		if(!splatter_damage)
+			continue
+		var/splatter_dir = splatter_by_mob[splattered]["dir"]
+		splattered.add_exit_splatter(splatter_dir, splatter_damage)
+		// point blank buckshot gives abouts 2 tiles :>
+		if(splatter_damage >= 40)
+			splattered.spray_blood(splatter_dir, min(round(splatter_damage / 20), 3))
+
 	UnregisterSignal(parent, COMSIG_PREQDELETED)
 	if(queued_delete)
 		qdel(parent)
@@ -354,4 +379,5 @@
 
 	UnregisterSignal(target, COMSIG_QDELETING)
 	targets_hit -= target
+	splatter_by_mob -= target
 	LAZYREMOVE(bodies, target)

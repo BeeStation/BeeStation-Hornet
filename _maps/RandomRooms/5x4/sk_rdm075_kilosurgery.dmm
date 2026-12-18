@@ -54,9 +54,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "n" = (
-/obj/structure/sign/poster/contraband/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/random/directional/east,
 /obj/structure/closet/crate/freezer{
 	name = "organ storage"
 	},

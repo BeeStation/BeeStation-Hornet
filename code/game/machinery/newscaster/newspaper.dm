@@ -58,7 +58,7 @@ I am begging someone to remake this to be more like the paper UI, it's so bad.
 				var/temp_page=0
 				for(var/datum/feed_channel/NP in news_content)
 					temp_page++
-					dat+="<B>[NP.channel_name]</B> <FONT SIZE=2>\[page [temp_page+1]\]</FONT><BR>"
+					dat+="<B>[html_encode(NP.channel_name)]</B> <FONT SIZE=2>\[page [temp_page+1]\]</FONT><BR>"
 				dat+="</ul>"
 			if(scribble_page==curr_page)
 				dat+="<BR><I>There is a small scribble near the end of this page... It reads: \"[scribble]\"</I>"
@@ -67,7 +67,7 @@ I am begging someone to remake this to be more like the paper UI, it's so bad.
 			for(var/datum/feed_channel/NP in news_content)
 				pages++
 			var/datum/feed_channel/C = news_content[curr_page]
-			dat += "<FONT SIZE=4><B>[C.channel_name]</B></FONT><FONT SIZE=1> \[created by: <FONT COLOR='maroon'>[C.return_author(notContent(C.author_censor_time))]</FONT>\]</FONT><BR><BR>"
+			dat += "<FONT SIZE=4><B>[html_encode(C.channel_name)]</B></FONT><FONT SIZE=1> \[created by: <FONT COLOR='maroon'>[C.return_author(notContent(C.author_censor_time))]</FONT>\]</FONT><BR><BR>"
 			if(notContent(C.D_class_censor_time))
 				dat+="This channel was deemed dangerous to the general welfare of the station and therefore marked with a <B><FONT COLOR='red'>D-Notice</B></FONT>. Its contents were not transferred to the newspaper at the time of printing."
 			else
@@ -142,7 +142,7 @@ I am begging someone to remake this to be more like the paper UI, it's so bad.
 				if(curr_page == 0) //We're at the start, get to the middle
 					screen=1
 			curr_page++
-			playsound(loc, "pageturn", 50, TRUE)
+			playsound(loc, /datum/sound_effect/page_turn, 50, TRUE)
 		else if(href_list["prev_page"])
 			if(curr_page == 0)
 				return
@@ -152,7 +152,7 @@ I am begging someone to remake this to be more like the paper UI, it's so bad.
 				if(curr_page == pages+1) //we're at the end, let's go back to the middle.
 					screen = 1
 			curr_page--
-			playsound(loc, "pageturn", 50, TRUE)
+			playsound(loc, /datum/sound_effect/page_turn, 50, TRUE)
 		if(ismob(loc))
 			attack_self(loc)
 
@@ -166,11 +166,12 @@ I am begging someone to remake this to be more like the paper UI, it's so bad.
 		if(scribble_page == curr_page)
 			to_chat(user, span_warning("There's already a scribble in this page... You wouldn't want to make things too cluttered, would you?"))
 		else
-			var/s = stripped_input(user, "Write something", "Newspaper")
+			var/s = tgui_input_text(user, "Write something", "Newspaper")
 			if (!s)
 				return
-			if(!user.canUseTopic(src, BE_CLOSE))
+			if(!user.can_perform_action(src))
 				return
+			playsound(src, /datum/sound_effect/writing_pen, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls = FALSE)
 			scribble_page = curr_page
 			scribble = s
 			attack_self(user)

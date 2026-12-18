@@ -28,17 +28,14 @@
 /obj/item/food/butteredtoast,
 /obj/effect/decal/cleanable/crayon,
 /obj/structure/table/wood/fancy/black,
-/turf/open/floor/plating{
-	broken = 1
-	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "m" = (
 /obj/structure/table,
 /obj/item/food/spaghetti/kasespatzle,
 /obj/effect/decal/cleanable/crayon,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/techmaint,
 /area/template_noop)
 "r" = (
@@ -51,9 +48,8 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/structure/table/wood/fancy/black,
-/turf/open/floor/plating{
-	broken = 1
-	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "x" = (
 /obj/structure/table,
@@ -71,18 +67,14 @@
 /obj/structure/table,
 /obj/item/food/butterbiscuit,
 /obj/effect/decal/cleanable/crayon,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/techmaint,
 /area/template_noop)
 "B" = (
 /obj/structure/table,
 /obj/item/food/bread/creamcheese,
 /obj/effect/decal/cleanable/crayon,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/techmaint,
 /area/template_noop)
 "E" = (
@@ -117,9 +109,7 @@
 /obj/structure/table,
 /obj/item/food/cheesynachos,
 /obj/effect/decal/cleanable/crayon,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/techmaint,
 /area/template_noop)
 "X" = (

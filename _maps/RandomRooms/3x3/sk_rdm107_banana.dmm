@@ -1,9 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "a" = (
-/obj/machinery/light/small/broken{
-	icon_state = "bulb-broken";
-	dir = 8
-	},
+/obj/machinery/light/small/broken/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "c" = (
@@ -18,9 +15,8 @@
 /obj/item/stack/ore/bananium,
 /obj/effect/spawner/random/unsorted/trap/clowntrap,
 /obj/effect/spawner/random/unsorted/trap,
-/turf/open/floor/plating{
-	broken = 1
-	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 
 (1,1,1) = {"

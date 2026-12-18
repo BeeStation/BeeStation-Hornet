@@ -552,8 +552,9 @@
 	else
 		addtimer(CALLBACK(src, PROC_REF(decay)), 15 SECONDS)
 
-/obj/structure/closet/decay/after_weld(weld_state)
-	if(weld_state)
+/obj/structure/closet/decay/welder_act(mob/living/user, obj/item/tool)
+	. = ..()
+	if(. == ITEM_INTERACT_SUCCESS && welded)
 		unmagify()
 
 /obj/structure/closet/decay/proc/decay()
@@ -876,7 +877,7 @@
 	damage = 30
 	damage_type = BRUTE
 	knockdown = 50
-	hitsound = 'sound/weapons/punch3.ogg'
+	hitsound = 'sound/weapons/punch/punch3.ogg'
 	trigger_range = 0
 	antimagic_flags = (MAGIC_RESISTANCE|MAGIC_RESISTANCE_HOLY)
 	ignored_factions = list("cult")

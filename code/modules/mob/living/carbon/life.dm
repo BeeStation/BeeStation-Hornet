@@ -157,7 +157,7 @@
 	var/oxygen_used = 0
 	var/moles = breath.total_moles()
 	var/breath_pressure = (moles * R_IDEAL_GAS_EQUATION * breath.return_temperature()) / BREATH_VOLUME
-	var/O2_partialpressure = ((cached_moles[/datum/gas/oxygen] / moles) * breath_pressure) + (((cached_moles[/datum/gas/pluoxium] * 8) / moles) * breath_pressure)
+	var/O2_partialpressure = ((cached_moles[/datum/gas/oxygen] / moles) * breath_pressure) + (((cached_moles[/datum/gas/pluoxium] * PLUOXIUM_PROPORTION) / moles) * breath_pressure)
 	var/Toxins_partialpressure = (cached_moles[/datum/gas/plasma] / moles) * breath_pressure
 	var/CO2_partialpressure = (cached_moles[/datum/gas/carbon_dioxide] / moles) * breath_pressure
 
@@ -269,6 +269,43 @@
 
 /mob/living/carbon/proc/handle_blood(delta_time, times_fired)
 	return
+
+/mob/living/carbon/reagent_check(datum/reagent/chem, seconds_per_tick, times_fired)
+	. = ..()
+	if(. & COMSIG_MOB_STOP_REAGENT_CHECK)
+		return
+
+	var/datum/blood_type/blood_type = get_bloodtype()
+	if(!blood_type)
+		return
+
+	if(chem.type == blood_type?.restoration_chem && get_blood_volume() < BLOOD_VOLUME_NORMAL)
+		// Don't clamp this to BLOOD_VOLUME_NORMAL. Reagents have quantization, making an clamped threshold janky.
+		adjust_blood_volume(BLOOD_REGEN_FACTOR * seconds_per_tick)
+		reagents.remove_reagent(chem.type, chem.metabolization_rate * seconds_per_tick)
+		return COMSIG_MOB_STOP_REAGENT_CHECK
+
+/mob/living/carbon/reagent_expose(datum/reagent/chem, method = TOUCH, reac_volume, show_message = TRUE, touch_protection = 0)
+	. = ..()
+	if(. & COMPONENT_NO_EXPOSE_REAGENTS)
+		return
+
+	if(method != INJECT && !(method == INGEST && HAS_TRAIT(src, TRAIT_DRINKSBLOOD)))
+		return
+
+	var/datum/blood_type/blood_type = get_bloodtype()
+	if(blood_type?.reagent_type != chem.type)
+		return
+
+	var/datum/blood_type/donor_type = chem.data?["blood_type"]
+	if(istype(donor_type) && !(donor_type.type_key() in blood_type.compatible_types))
+		reagents.remove_reagent(chem.type, reac_volume)
+		reagents.add_reagent(/datum/reagent/toxin, reac_volume * 0.5)
+		return COMPONENT_NO_EXPOSE_REAGENTS
+
+	var/blood_added = adjust_blood_volume(round(reac_volume, 0.1))
+	reagents.remove_reagent(chem.type, blood_added)
+	return COMPONENT_NO_EXPOSE_REAGENTS
 
 /**
  * Multiplier on natural stamina regeneration from how well fed we are
@@ -584,7 +621,7 @@
 /mob/living/carbon/proc/needs_heart()
 	if(HAS_TRAIT(src, TRAIT_STABLEHEART))
 		return FALSE
-	if(dna && dna.species && (HAS_TRAIT(src, TRAIT_NOBLOOD) || isnull(dna.species.mutantheart))) //not all carbons have species!
+	if(dna && dna.species && (!CAN_HAVE_BLOOD(src) || isnull(dna.species.mutantheart))) //not all carbons have species!
 		return FALSE
 	return TRUE
 

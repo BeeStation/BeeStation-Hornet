@@ -15,10 +15,12 @@ handles linking back and forth.
 	var/category
 	var/allow_standalone
 	var/local_size = INFINITY
+	/// Callback used to connect roundstart machines after everything is initialized
+	var/datum/callback/connection
 	///Flags used when converting inserted materials into their component materials.
 	var/mat_container_flags = NONE
 
-/datum/component/remote_materials/Initialize(category, mapload, allow_standalone = TRUE, force_connect = FALSE, mat_container_flags=NONE)
+/datum/component/remote_materials/Initialize(category, mapload, allow_standalone = TRUE, force_connect = FALSE, mat_container_flags=NONE, auto_connect = TRUE)
 	if (!isatom(parent))
 		return COMPONENT_INCOMPATIBLE
 
@@ -31,23 +33,30 @@ handles linking back and forth.
 	RegisterSignal(parent, COMSIG_PARENT_RECEIVE_BUFFER, PROC_REF(receive_buffer))
 
 	var/turf/T = get_turf(parent)
-	if (force_connect || (mapload && is_station_level(T.z)))
-		addtimer(CALLBACK(src, PROC_REF(LateInitialize)),30)
-	else if (allow_standalone)
-		_MakeLocal()
-
-/datum/component/remote_materials/proc/LateInitialize()
-	set_silo(GLOB.ore_silo_default)
-	if (silo)
-		silo.connected += src
-		mat_container = silo.GetComponent(/datum/component/material_container)
+	var/should_connect = force_connect || (auto_connect && mapload && is_station_level(T.z))
+	if (mapload)
+		connection = CALLBACK(src, PROC_REF(init_storage), should_connect)
+		SSticker.OnRoundstart(connection)
 	else
+		init_storage(should_connect)
+
+/datum/component/remote_materials/proc/init_storage(should_connect) // We attempt to connect to the roundstart silo
+	connection = null
+	if (should_connect)
+		set_silo(GLOB.ore_silo_default)
+		if (silo)
+			silo.connected += src
+			mat_container = silo.GetComponent(/datum/component/material_container)
+	if (!mat_container && allow_standalone)
 		_MakeLocal()
 
 /datum/component/remote_materials/Destroy()
+	if (connection)
+		LAZYREMOVE(SSticker.round_start_events, connection)
+		connection = null
 	if (silo)
 		silo.connected -= src
-		silo.updateUsrDialog()
+		SStgui.update_uis(silo)
 		set_silo(null)
 		mat_container = null
 	else if (mat_container)
@@ -110,7 +119,7 @@ handles linking back and forth.
 	if(!disconnect_from(old_silo))
 		return
 	old_silo.connected -= src
-	old_silo.updateUsrDialog()
+	SStgui.update_uis(old_silo)
 	var/atom/P = parent
 	P.visible_message(span_warning("[parent]'s material manager blinks orange: Disconnected."))
 
@@ -132,13 +141,13 @@ handles linking back and forth.
 			return COMPONENT_NO_AFTERATTACK
 		if (silo)
 			silo.connected -= src
-			silo.updateUsrDialog()
+			SStgui.update_uis(silo)
 		else if (mat_container)
 			mat_container.retrieve_all()
 			qdel(mat_container)
 		set_silo(buffer)
 		silo.connected += src
-		silo.updateUsrDialog()
+		SStgui.update_uis(silo)
 		mat_container = silo.GetComponent(/datum/component/material_container)
 		to_chat(user, span_notice("You connect [parent] to [silo] from the multitool's buffer."))
 		SEND_SIGNAL(parent, COMSIG_REMOTE_MATERIALS_CHANGED)
@@ -147,9 +156,9 @@ handles linking back and forth.
 /datum/component/remote_materials/proc/on_hold()
 	return silo && silo.holds["[get_area(parent)]/[category]"]
 
-/datum/component/remote_materials/proc/silo_log(obj/machinery/M, action, amount, noun, list/mats)
+/datum/component/remote_materials/proc/silo_log(obj/machinery/M, action, amount, noun, list/mats, mob/user, list/user_data_override)
 	if (silo)
-		silo.silo_log(M || parent, action, amount, noun, mats)
+		silo.silo_log(M || parent, action, amount, noun, mats, user, user_data_override)
 
 /datum/component/remote_materials/proc/format_amount()
 	if (mat_container)
@@ -162,6 +171,8 @@ handles linking back and forth.
 	var/atom/movable/movable_parent = parent
 	if (!istype(movable_parent))
 		return 0
+	if (silo && !silo.can_user_access(usr))
+		return FALSE
 
 	if (!mat_container)
 		movable_parent.say("No access to material storage, please contact the quartermaster.")
@@ -170,9 +181,11 @@ handles linking back and forth.
 		movable_parent.say("Mineral access is on hold, please contact the quartermaster.")
 		return 0
 	var/count = mat_container.retrieve_sheets(eject_amount, material_ref, movable_parent.drop_location())
+	if(!count)
+		return FALSE
 	var/list/matlist = list()
-	matlist[material_ref] = eject_amount
-	silo_log(parent, "ejected", -count, "sheets", matlist)
+	matlist[material_ref] = MINERAL_MATERIAL_AMOUNT
+	silo_log(parent, "ejected", -count, "sheets", matlist, usr)
 	return count
 
 /datum/component/remote_materials/proc/set_silo(obj/machinery/ore_silo/new_silo)

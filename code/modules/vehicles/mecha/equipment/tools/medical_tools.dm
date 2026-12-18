@@ -28,7 +28,7 @@
 	name = "mounted sleeper"
 	desc = "Equipment for medical exosuits. A mounted sleeper that stabilizes patients and can inject reagents in the exosuit's reserves."
 	icon_state = "mecha_sleeper"
-	energy_drain = 20
+	energy_drain = 200 WATT
 	range = MECHA_MELEE
 	equip_cooldown = 20
 	var/mob/living/carbon/patient = null
@@ -257,7 +257,7 @@
 	icon_state = "mecha_syringegun"
 	range = MECHA_MELEE|MECHA_RANGED
 	equip_cooldown = 10
-	energy_drain = 10
+	energy_drain = 100 WATT
 	///Lazylist of syringes that we've picked up
 	var/list/syringes
 	///List of all scanned reagents, starts with epinephrine and multiver
@@ -490,7 +490,7 @@
 	name = "exosuit medical beamgun"
 	desc = "Equipment for medical exosuits. Generates a focused beam of medical nanites."
 	icon_state = "mecha_medigun"
-	energy_drain = 10
+	energy_drain = 100 WATT
 	range = MECHA_MELEE|MECHA_RANGED
 	equip_cooldown = 0
 	///The medical gun doing the actual healing. yes its wierd but its better than copypasting the entire thing

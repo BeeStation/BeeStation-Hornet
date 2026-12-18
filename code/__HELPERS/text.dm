@@ -31,6 +31,23 @@
 			index = findtext(t, char)
 	return t
 
+/**
+ * Encodes text for the admin log viewers, which render it as HTML.
+ *
+ * Works on raw and already-encoded text alike. Afterwards only the exact formatting tags
+ * that log callers use are turned back into HTML. None of them take free attributes, so
+ * player text can at most produce bold or one of these colours.
+ */
+/proc/log_html_encode(text)
+	var/static/list/allowed_tags
+	if(!allowed_tags)
+		allowed_tags = list()
+		for(var/tag in list("<br>", "<b>", "</b>", "<strong>", "</strong>", "</font>", "</span>", "<span class='warning'>", "<span class='boldannounce'>", "<font color='red'>", "<font color='green'>", "<font color='cyan'>"))
+			allowed_tags[html_encode(tag)] = tag
+	. = html_encode(html_decode("[text]"))
+	for(var/encoded_tag, tag in allowed_tags)
+		. = replacetextEx(., encoded_tag, tag)
+
 /// Removes all characters in `repl_chars`
 /proc/sanitize_simple(t,list/repl_chars = list("\n"="#","\t"="#"))
 	for(var/char in repl_chars)
@@ -96,7 +113,8 @@
 		if(char_count > max_length)
 			return
 		switch(text2ascii(char))
-			if(62, 60, 92, 47) // <, >, \, /
+			// BYOND checks ranges before single values, so no range here can include 60 or 62
+			if(60, 62) // <, >
 				return
 			if(0 to 31)
 				return
@@ -106,19 +124,19 @@
 				else
 					non_whitespace = TRUE
 					continue
-			if(58 to 64)
+			if(58, 59, 61, 63, 64) // : ; = ? @
 				if(alphanumeric_only)
 					return
 				else
 					non_whitespace = TRUE
 					continue
-			if(91 to 94)
+			if(91 to 94) /* [ \ ] ^ */
 				if(alphanumeric_only)
 					return
 				else
 					non_whitespace = TRUE
 					continue
-			if(95)
+			if(95) // _
 				if(underscore_allowed)
 					non_whitespace = TRUE
 					continue
@@ -127,13 +145,13 @@
 				else
 					non_whitespace = TRUE
 					continue
-			if(96)
+			if(96) // `
 				if(alphanumeric_only)
 					return
 				else
 					non_whitespace = TRUE
 					continue
-			if(123 to 126)
+			if(123 to 126) // { | } ~
 				if(alphanumeric_only)
 					return
 				else

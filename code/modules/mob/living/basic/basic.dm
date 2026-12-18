@@ -2,7 +2,7 @@
 /mob/living/basic
 	abstract_type = /mob/living/basic
 	name = "basic mob"
-	icon = 'icons/mob/animal.dmi'
+	icon = 'icons/mob/simple/animal.dmi'
 	health = 20
 	maxHealth = 20
 	gender = PLURAL
@@ -33,7 +33,7 @@
 	/// Override for the visual attack effect shown on 'do_attack_animation()'.
 	var/attack_vis_effect
 	///Played when someone punches the creature.
-	var/attacked_sound = "punch" //This should be an element
+	var/attacked_sound = /datum/sound_effect/punch //This should be an element
 	/// How often can you melee attack?
 	var/melee_attack_cooldown = 2 SECONDS
 
@@ -121,7 +121,7 @@
 		habitable_atmos = string_assoc_list(habitable_atmos)
 		AddElement(/datum/element/atmos_requirements, habitable_atmos, unsuitable_atmos_damage)
 
-	if(unsuitable_cold_damage != 0 && unsuitable_heat_damage != 0)
+	if(unsuitable_cold_damage != 0 || unsuitable_heat_damage != 0)
 		AddElement(/datum/element/basic_body_temp_sensitive, minimum_survivable_temperature, maximum_survivable_temperature, unsuitable_cold_damage, unsuitable_heat_damage)
 
 
@@ -173,7 +173,7 @@
 	face_atom(target)
 	if (!ignore_cooldown)
 		changeNext_move(melee_attack_cooldown)
-	if(SEND_SIGNAL(src, COMSIG_HOSTILE_PRE_ATTACKINGTARGET, target) & COMPONENT_HOSTILE_NO_ATTACK)
+	if(SEND_SIGNAL(src, COMSIG_HOSTILE_PRE_ATTACKINGTARGET, target, Adjacent(target), modifiers) & COMPONENT_HOSTILE_NO_ATTACK)
 		return FALSE //but more importantly return before attack_animal called
 	var/result = target.attack_basic_mob(src, modifiers)
 	SEND_SIGNAL(src, COMSIG_HOSTILE_POST_ATTACKINGTARGET, target, result)

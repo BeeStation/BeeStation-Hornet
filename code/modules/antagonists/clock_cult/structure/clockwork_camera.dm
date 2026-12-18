@@ -63,19 +63,17 @@
 	canSmoothWith = null
 	clockwork = TRUE
 	lock_override = CAMERA_LOCK_STATION
-	var/datum/action/innate/clockcult/warp/warp_action
-
 	reveal_camera_mob = TRUE
 	camera_mob_icon_state = "ratvar_camera"
 
 /obj/machinery/computer/camera_advanced/ratvar/Initialize(mapload)
 	. = ..()
 	START_PROCESSING(SSobj, src)
-	warp_action = new(src)
+	actions += new /datum/action/innate/clockcult/warp(src)
 
 /obj/machinery/computer/camera_advanced/ratvar/Destroy()
 	STOP_PROCESSING(SSobj, src)
-	. = ..()
+	return ..()
 
 /obj/machinery/computer/camera_advanced/ratvar/process(delta_time)
 	if(DT_PROB(3, delta_time))
@@ -87,12 +85,6 @@
 	. = ..()
 	if(!IS_SERVANT_OF_RATVAR(user) || iscogscarab(user))
 		return FALSE
-
-/obj/machinery/computer/camera_advanced/ratvar/GrantActions(mob/living/user)
-	. = ..()
-	if(warp_action)
-		warp_action.Grant(user)
-		actions += warp_action
 
 /obj/machinery/computer/camera_advanced/ratvar/CreateEye()
 	eyeobj = new /mob/camera/ai_eye/remote/ratvar(get_turf(SSmapping.get_station_center()))
