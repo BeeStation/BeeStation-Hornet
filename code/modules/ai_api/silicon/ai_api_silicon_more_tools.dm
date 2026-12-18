@@ -70,6 +70,8 @@
 	var/group = get_choice_arg(input, "group", assoc_to_keys(groups))
 	if(!group)
 		return error("group must be one of: [english_list(assoc_to_keys(groups))].")
+	if(!ai_brain.defer_tools)
+		return success("All your tools are already available.")
 	var/list/names = list()
 	for(var/tool_name in ai_brain.tools_by_name)
 		var/datum/ai_api_tool/tool = ai_brain.tools_by_name[tool_name]

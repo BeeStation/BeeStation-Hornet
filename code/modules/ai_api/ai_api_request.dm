@@ -74,6 +74,7 @@ GENERAL_PROTECT_DATUM(/datum/ai_api_request)
 	if(http_response.errored)
 		error = "network error: [copytext(http_response.error, 1, 200)]"
 		if(findtext(http_response.error, AI_API_RUSTG_CLIENT_ERROR_TEXT))
+			read_client_error(http_response)
 			save_rejected_body()
 		return null
 	status_code = http_response.status_code
@@ -86,6 +87,22 @@ GENERAL_PROTECT_DATUM(/datum/ai_api_request)
 	if(!islist(response))
 		response = null
 	return http_response.headers
+
+/// Takes the status code out of the error text rust-g gives for a 4xx, and decodes the body if rust-g kept one, so read_api_error() can use them.
+/datum/ai_api_request/proc/read_client_error(datum/http_response/http_response)
+	var/code_start = findtext(http_response.error, AI_API_RUSTG_CLIENT_ERROR_TEXT)
+	var/parsed_code = text2num(copytext(http_response.error, code_start + length("status code "), code_start + length("status code ") + 3))
+	if(!parsed_code)
+		return
+	status_code = parsed_code
+	if(!length(http_response.body))
+		return
+	try
+		response = json_decode(http_response.body)
+	catch
+		response = null
+	if(!islist(response))
+		response = null
 
 /// Fills error from an API error body or the status code, if the status was not a success.
 /datum/ai_api_request/proc/read_api_error()

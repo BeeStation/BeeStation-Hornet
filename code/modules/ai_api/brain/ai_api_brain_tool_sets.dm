@@ -158,15 +158,11 @@
 		total += length(json_encode(definition))
 	return total
 
-/// Returns TRUE if the request failed with a 400 that is about deferred tools or tool offers, so plain tools may work.
+/// Returns TRUE if deferred tools are on and the request failed with a 400, whether parsed or reported by rust-g as a transport error.
 /datum/ai_api_brain/proc/inline_tools_refused(datum/ai_api_request/request)
-	if(!defer_tools || request.status_code != AI_API_HTTP_BAD_REQUEST)
+	if(!defer_tools)
 		return FALSE
-	var/error_text = lowertext("[request.error]")
-	for(var/word in AI_API_INLINE_TOOL_ERROR_WORDS)
-		if(findtext(error_text, word))
-			return TRUE
-	return FALSE
+	return request.status_code == AI_API_HTTP_BAD_REQUEST || !!findtext("[request.error]", AI_API_RUSTG_BAD_REQUEST_TEXT)
 
 /// Gives up deferred tools for this brain: every tool is declared plain and offered, and the offer messages leave the history.
 /datum/ai_api_brain/proc/fall_back_to_plain_tools()

@@ -13,8 +13,8 @@
 	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
 	var/datum/ai_api_brain/ai/brain = allocate(/datum/ai_api_brain/ai)
 	brain.attach(ai)
-	if(!brain.defer_tools)
-		return // The configured model cannot defer tools: every tool is offered and nothing changes.
+	brain.defer_tools = TRUE
+	brain.build_tools()
 	TEST_ASSERT(length(ai_api_test_deferred_names(brain)), "The malf tools must be declared deferred.")
 	TEST_ASSERT(!length(brain.active_tool_names), "A lawful AI must be offered no malf tool.")
 	brain.history = list(list("role" = "user", "content" = "hello"))
@@ -45,8 +45,8 @@
 	var/datum/ai_api_brain/cyborg/brain = allocate(/datum/ai_api_brain/cyborg)
 	brain.attach(borg)
 	TEST_ASSERT(brain.tools_by_name["cyborg_choose_model"], "The catalogue must hold cyborg_choose_model.")
-	if(!brain.defer_tools)
-		return
+	brain.defer_tools = TRUE
+	brain.build_tools()
 	TEST_ASSERT(brain.is_tool_available("cyborg_choose_model"), "A Default cyborg must be offered cyborg_choose_model.")
 	TEST_ASSERT(!brain.is_tool_available("cyborg_build"), "A Default cyborg must not be offered cyborg_build.")
 	TEST_ASSERT(!brain.is_tool_available("cyborg_use_tool_on"), "A Default cyborg must not be offered the work tools.")
@@ -98,8 +98,9 @@
 	var/datum/ai_api_tool/more_tools/tool = brain.tools_by_name["more_tools"]
 	TEST_ASSERT_NOTNULL(tool, "The AI must have more_tools.")
 	TEST_ASSERT(tool.execute(brain, list("group" = "no such group")).is_error, "An unknown group must be refused.")
-	if(!brain.defer_tools)
-		return
+	TEST_ASSERT(!brain.defer_tools && tool.execute(brain, list("group" = AI_API_TOOL_GROUP_SURVEILLANCE)).text == "All your tools are already available.", "With deferral off, more_tools must say every tool is available.")
+	brain.defer_tools = TRUE
+	brain.build_tools()
 	TEST_ASSERT(!brain.is_tool_available("take_photo"), "take_photo must not be offered before its group is.")
 	var/datum/ai_api_tool_result/result = tool.execute(brain, list("group" = AI_API_TOOL_GROUP_SURVEILLANCE))
 	TEST_ASSERT(!result.is_error && findtext(result.text, "take_photo"), "Offering a group must list its tools: [result.text]")
