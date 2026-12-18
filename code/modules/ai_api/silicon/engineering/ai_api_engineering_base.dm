@@ -142,3 +142,8 @@
 		return "unconnected"
 	var/direction = get_dir(device, node)
 	return direction ? dir2text(direction) : "same tile"
+
+/// Returns the name of a thing followed by its handle, with no gap when it has no handle (no brain is playing the viewer).
+/datum/ai_api_tool/awareness/engineering/proc/name_with_handle(mob/viewer, atom/thing)
+	var/tag = handle_tag(viewer, thing)
+	return tag ? "[thing.name] [tag]" : thing.name

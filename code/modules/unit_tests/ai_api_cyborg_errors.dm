@@ -13,7 +13,7 @@
 		var/datum/ai_api_tool_result/result = tool.execute(brain, list())
 		TEST_ASSERT(result.is_error, "[tool.name] must refuse a cyborg with no charge.")
 		TEST_ASSERT(findtext(result.text, "recharge you"), "[tool.name] must say that someone else has to recharge the cyborg, got: [result.text]")
-		TEST_ASSERT(findtext(result.text, "AI Private"), "[tool.name] must tell the cyborg to ask its AI on AI Private, got: [result.text]")
+		TEST_ASSERT(findtext(result.text, "binary"), "[tool.name] must tell the cyborg to ask its AI on binary, got: [result.text]")
 	ai_api_detach_cyborg_controller(borg)
 
 /// Checks that an unknown name, a missing argument and a bad number each get an error that says how to fix the call.

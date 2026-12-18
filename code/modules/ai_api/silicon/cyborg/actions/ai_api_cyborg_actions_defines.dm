@@ -50,6 +50,6 @@
 /// Most names of nearby things listed when a name matches nothing.
 #define AI_API_BORG_MAX_SUGGESTIONS 6
 /// Why a cyborg with an empty battery cannot do anything, and what to do about it.
-#define AI_API_BORG_NO_CHARGE_TEXT "You are out of charge, so you cannot use any tool, not even cyborg_recharge. Someone else must recharge you or carry you to a recharging station, so wait for help and ask your AI on AI Private."
+#define AI_API_BORG_NO_CHARGE_TEXT "You are out of charge, so you cannot use any tool, not even cyborg_recharge. Someone else must recharge you or carry you to a recharging station, so wait for help and ask your AI on binary."
 /// Number of module slots a cyborg holds items in.
 #define AI_API_BORG_SLOT_COUNT 3

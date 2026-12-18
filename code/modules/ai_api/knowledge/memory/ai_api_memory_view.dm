@@ -87,3 +87,15 @@
 	var/whole = round(size / AI_API_MEMORY_BYTES_PER_KB)
 	var/tenth = round((size % AI_API_MEMORY_BYTES_PER_KB) * 10 / AI_API_MEMORY_BYTES_PER_KB)
 	return "[whole].[tenth]K"
+
+/// One line naming the memory files with their sizes, for the model's state block, or "" when the memory is empty.
+/datum/ai_api_memory_store/proc/get_summary_line()
+	var/list/files = list_files()
+	if(!length(files))
+		return ""
+	var/list/entries = list()
+	for(var/file_index in 1 to min(length(files), AI_API_MEMORY_SUMMARY_MAX_FILES))
+		var/file_path = files[file_index]
+		entries += "[copytext(file_path, length(AI_API_MEMORY_ROOT_PATH) + 2)] ([format_size(length(read_file(file_path)))])"
+	var/hidden = length(files) - length(entries)
+	return "Memory files: [entries.Join(", ")][hidden > 0 ? " and [hidden] more" : ""]."

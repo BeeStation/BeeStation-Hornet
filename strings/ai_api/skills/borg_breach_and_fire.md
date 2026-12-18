@@ -7,7 +7,7 @@ audience: cyborg
 Items: "fire extinguisher", "ATMOS holofan projector", "rapid-construction-device (RCD)". Fire and gas are not listed objects: target the burning tile by direction or "here". Always keep law 1 first: do not seal people into a vacuum or a fire.
 
 ## Look first
-cyborg_look shows fire, plasma and open space. If crew are in danger or the area is big, say so to your AI on AI Private first and work on the edge, not inside.
+cyborg_look shows fire, plasma and open space. If crew are in danger or the area is big, say so to your AI on binary first and work on the edge, not inside.
 
 ## Stop the air with the holofan (breach or fire door gap)
 1. cyborg_select_tool "ATMOS holofan projector".

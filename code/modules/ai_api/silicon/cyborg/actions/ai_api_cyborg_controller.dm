@@ -7,7 +7,7 @@
  * down, runs out of charge, or a player takes it over (a client logs in).
  */
 /datum/ai_controller/ai_api_cyborg
-	ai_movement = /datum/ai_movement/jps/ai_api_cyborg
+	ai_movement = /datum/ai_movement/ai_api_walk
 	max_target_distance = AI_API_BORG_MAX_TARGET_DISTANCE
 	can_idle = FALSE
 	planning_subtrees = list(/datum/ai_planning_subtree/ai_api_cyborg_task)
@@ -24,10 +24,6 @@
 	var/task_started = 0
 	/// Says which running task the newest start_task replaced, until the starting tool reads it.
 	var/replaced_note
-
-/// Longer paths than the stock pathfinder allows, because the model may send a cyborg across the station.
-/datum/ai_movement/jps/ai_api_cyborg
-	maximum_length = AI_API_BORG_PATH_LENGTH
 
 /datum/ai_controller/ai_api_cyborg/TryPossessPawn(atom/new_pawn)
 	if(!istype(new_pawn, /mob/living/silicon/robot))

@@ -5,11 +5,10 @@ GLOBAL_LIST_INIT(ai_api_sm_hazard_gases, list(/datum/gas/plasma, /datum/gas/trit
 
 /// Step 11: the pumps that pull waste gas out of the chamber toward the filters are on.
 /datum/ai_api_sm_checker/proc/check_waste_pumps()
-	var/list/pumps = list()
-	for(var/obj/machinery/atmospherics/components/binary/pump as anything in engine.get_waste_pumps())
-		if(!findtext(pump.name, "bypass"))
-			pumps += pump
-	return pump_step("Waste pumps", pumps, "no pump takes gas away from the scrubbers. Use pipe_network on a scrubber to see where the waste goes.")
+	var/list/pumps = engine.get_waste_pumps()
+	if(!length(pumps))
+		return new /datum/ai_api_sm_step("Waste pumps", AI_API_SM_DONE, "no separate waste pump: the scrubbers' pipes feed the filters directly.")
+	return pump_step("Waste pumps", pumps, "")
 
 /// Step 12: each filter is on, set to nitrogen only, and has its outputs connected.
 /datum/ai_api_sm_checker/proc/check_filters()
@@ -28,9 +27,12 @@ GLOBAL_LIST_INIT(ai_api_sm_hazard_gases, list(/datum/gas/plasma, /datum/gas/trit
 			fixes += fix_power(filter, "Turn on [where(filter)]")
 		if(!(/datum/gas/nitrogen in filter.filter_type))
 			problems += "not set to nitrogen"
-			fixes += "[where(filter)]: add nitrogen with interface_action action toggle_filter params val \"[nitrogen_id]\" (it flips: check it is not already set)."
+			fixes += "[where(filter)]: interface_action target \"[target_name(filter)]\" action toggle_filter params {val:\"[nitrogen_id]\"} (it flips: only while nitrogen is not set)."
 		else if(length(filter.filter_type) > 1)
 			problems += "also filters other gases"
+			var/list/gas_ids = GLOB.meta_gas_info[META_GAS_ID]
+			for(var/gas_path in filter.filter_type - /datum/gas/nitrogen)
+				fixes += "[where(filter)]: interface_action target \"[target_name(filter)]\" action toggle_filter params {val:\"[gas_ids[gas_path]]\"} removes [gas_ids[gas_path]]."
 		if(!filter.nodes[2] || !filter.nodes[3])
 			problems += "an output pipe is not connected"
 		if(length(problems))
@@ -57,7 +59,7 @@ GLOBAL_LIST_INIT(ai_api_sm_hazard_gases, list(/datum/gas/plasma, /datum/gas/trit
 		fixes += "Hazard gases in the chamber: [english_list(hazards)]. Make sure the scrubbers take all gases and the waste pumps are on."
 	if(pressure > AI_API_SM_CHAMBER_MAX_PRESSURE)
 		status = AI_API_SM_WARNING
-		fixes += "Pressure is high: lower the loop pumps' pressure with interface_action action pressure, or raise the waste pumps."
+		fixes += "Pressure is high: lower the injection pumps' pressure (interface_action action pressure) or turn the canister pumps off once the loop holds enough nitrogen."
 	return new /datum/ai_api_sm_step("Chamber air", status, "[round(pressure, AI_API_ENG_ROUND)] kPa, [round(air.temperature, AI_API_ENG_ROUND)] K, nitrogen [round(air.moles[/datum/gas/nitrogen] / total * 100, AI_API_ENG_ROUND)]%.", fixes)
 
 /// Step 14: the emitters are on, but only once every step before them is DONE.

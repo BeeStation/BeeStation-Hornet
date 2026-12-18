@@ -46,6 +46,8 @@
 	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, get_turf(destination_atom))
 	if(plan.refusal)
 		return error("Cannot drag [target_name] to [destination[2]]. [plan.refusal]")
+	if(plan.partial_to)
+		return error("Cannot drag [target_name] all the way to [destination[2]]. [plan.describe_partial(TRUE)] Pick a destination you can reach, or open the way first.")
 	var/datum/ai_controller/ai_api_cyborg/controller = get_controller(borg)
 	if(!controller?.start_task(AI_API_BORG_TASK_PULL, target, "Going to grab [target_name] to drag it to [destination[2]]", "You hold [target_name].", AI_API_BORG_PULL_TIMEOUT))
 		return error("You cannot drag [target_name]: it vanished or no task could be started. Check cyborg_look and try again.")

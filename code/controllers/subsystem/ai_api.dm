@@ -27,7 +27,7 @@ SUBSYSTEM_DEF(ai_api)
 	/// Minimum deciseconds between request starts.
 	var/poll_interval = 10
 	/// Events combined into one request by the brain.
-	var/max_batch = 5
+	var/max_batch = 30
 	/// Default max_tokens.
 	var/max_tokens = AI_API_DEFAULT_MAX_TOKENS
 	/// Most requests in flight.

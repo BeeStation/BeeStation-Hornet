@@ -97,18 +97,25 @@
 	TEST_ASSERT_NOTNULL(check(too_many, known, TRUE, session), "Too many params must be refused.")
 	TEST_ASSERT_NOTNULL(check(list("na me" = "x"), known, TRUE, session), "A key with spaces must be refused.")
 
-/// Checks that only refs the open interface showed are accepted.
+/// Checks that a #handle of a device the open interface showed is accepted and turned back into the ref, and that raw refs are refused.
 /datum/unit_test/ai_api_ui_bridge_base/refs_must_be_shown
 
 /datum/unit_test/ai_api_ui_bridge_base/refs_must_be_shown/Run()
 	. = ..()
 	var/datum/ai_api_ui_session/session = allocate(/datum/ai_api_ui_session)
+	session.handles = brain.get_handles()
 	var/shown_ref = REF(airlock)
 	var/hidden_ref = REF(ai)
 	session.note_refs(list("robots" = list(list("ref" = shown_ref))))
-	TEST_ASSERT_NULL(check(list("ref" = shown_ref), list("ref"), FALSE, session), "A ref from the data must pass.")
-	TEST_ASSERT_NOTNULL(check(list("ref" = hidden_ref), list("ref"), FALSE, session), "A ref never shown must be refused.")
+	var/shown_handle = session.get_handle_for_ref(shown_ref)
+	TEST_ASSERT_NOTNULL(shown_handle, "A ref shown as a whole value must get a handle.")
+	var/datum/ai_api_ui_params/checker = allocate(/datum/ai_api_ui_params)
+	TEST_ASSERT_NULL(checker.validate(list("ref" = shown_handle), list("ref"), FALSE, session), "A handle from the data must pass.")
+	TEST_ASSERT_EQUAL(checker.clean["ref"], shown_ref, "The handle must turn back into the ref.")
+	TEST_ASSERT_NOTNULL(check(list("ref" = shown_ref), list("ref"), FALSE, session), "A raw ref must be refused, even one from the data.")
+	TEST_ASSERT_NOTNULL(check(list("ref" = hidden_ref), list("ref"), FALSE, session), "A raw ref never shown must be refused.")
 	TEST_ASSERT_NOTNULL(check(list("ref" = "x [hidden_ref]"), list("ref"), FALSE, session), "A ref inside text must be refused.")
+	TEST_ASSERT_NOTNULL(check(list("ref" = brain.get_handles().issue(ai)), list("ref"), FALSE, session), "A handle of a thing the interface never showed must be refused.")
 
 /// Checks that pruning drops pictures and keeps the output inside its cap.
 /datum/unit_test/ai_api_ui_bridge_base/pruning

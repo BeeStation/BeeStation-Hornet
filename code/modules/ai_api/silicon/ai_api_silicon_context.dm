@@ -25,6 +25,8 @@
 		get_station_text(),
 		ai_api_get_antag_context(pawn),
 		task_list?.get_context_text(),
+		get_opinion_text(),
+		ai_api_memory_get_store().get_summary_line(),
 	)
 
 /// Returns whether the sensor HUDs are on, which changes what look reports.

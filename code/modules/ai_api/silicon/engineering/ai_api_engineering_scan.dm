@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/engineering/atmos_scan
 	name = "atmos_scan"
-	description = "Read the gas of something you can see, like an analyzer: pressure, temperature, gas shares. Target is an atmos device name (one reading per port) or an area name for its air alarm."
+	description = "Read the gas of something you see, like an analyzer: pressure, temperature, gas shares. Target: atmos device (a reading per port) or area name."
 
 /datum/ai_api_tool/awareness/engineering/atmos_scan/build_input_schema()
 	return make_schema(list("target" = text_property("Atmos device name, or an area name with an air alarm.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))
@@ -51,13 +51,13 @@
 	if(!mixture)
 		return error("[thing.name] holds no gas right now (a pipe that is not part of a network has none). Scan a connected pipe or device instead.")
 	if(!islist(mixture))
-		return success("[thing.name] [handle_tag(viewer, thing)]: [describe_mix(mixture)]")
+		return success("[name_with_handle(viewer, thing)]: [describe_mix(mixture)]")
 	var/list/airs = mixture
 	var/list/nodes
 	if(istype(thing, /obj/machinery/atmospherics))
 		var/obj/machinery/atmospherics/machine = thing
 		nodes = machine.nodes
-	var/list/lines = list("[thing.name] [handle_tag(viewer, thing)], [length(airs)] ports:")
+	var/list/lines = list("[name_with_handle(viewer, thing)], [length(airs)] ports:")
 	for(var/i in 1 to length(airs))
 		var/node = i <= length(nodes) ? nodes[i] : null
 		lines += "port [i] ([describe_node_side(thing, node)]): [describe_mix(airs[i])]"

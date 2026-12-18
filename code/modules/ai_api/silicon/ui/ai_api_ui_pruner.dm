@@ -5,10 +5,13 @@
 
 /**
  * Cuts ui_data down to what the model needs: no icons, no image data, no markup, bounded depth, list length and size.
+ * A value that is a game ref is shown as the handle the session gave its thing, so the model never sees a ref.
  *
  * Text in ui_data can come from players, so the result is untrusted text for the model.
  */
 /datum/ai_api_ui_pruner
+	/// The session that knows the handle of each ref the data showed. Without one, refs are shown as they are.
+	var/datum/ai_api_ui_session/session
 	/// TRUE if the last render left something out.
 	var/truncated = FALSE
 	/// The pruned structure of the last render.
@@ -100,6 +103,9 @@
 /// Returns the text without markup, image data or excess length.
 /datum/ai_api_ui_pruner/proc/prune_text(text)
 	var/static/regex/tag_regex = regex("<\[^>]*>", "g")
+	var/handle = session?.get_handle_for_ref(text)
+	if(handle)
+		return handle
 	if(findtext(text, "base64") || copytext(text, 1, 6) == "data:")
 		return AI_API_UI_IMAGE_PLACEHOLDER
 	text = tag_regex.Replace(text, "")
@@ -110,14 +116,23 @@
 
 /// Returns the data as "path = value" lines, with far looser limits than render(), for saving as a reference.
 /datum/ai_api_ui_pruner/proc/render_lines(list/data)
+	set_full_limits()
+	var/list/lines = list()
+	add_lines(prune_value(data, 1), "", lines)
+	return lines
+
+/// Sets the loose limits used for saved references and for comparing two reads whole.
+/datum/ai_api_ui_pruner/proc/set_full_limits()
 	truncated = FALSE
 	depth_limit = AI_API_UI_FULL_DEPTH
 	list_limit = AI_API_UI_FULL_LIST
 	key_limit = AI_API_UI_FULL_KEYS
 	text_limit = AI_API_UI_FULL_TEXT
-	var/list/lines = list()
-	add_lines(prune_value(data, 1), "", lines)
-	return lines
+
+/// Returns the data flattened with the loose limits, so a change anywhere in a large interface shows, not only in the part a preview of it shows.
+/datum/ai_api_ui_pruner/proc/flatten_whole(list/data)
+	set_full_limits()
+	return flatten(prune_value(data, 1))
 
 /// Adds one "path = value" line per leaf of the value, up to the reference line cap.
 /datum/ai_api_ui_pruner/proc/add_lines(value, path, list/lines)
@@ -153,8 +168,25 @@
 		for(var/key in source)
 			flatten_into(source[key], path ? "[path].[key]" : "[key]", leaves)
 		return
+	var/list/used_labels = list()
 	for(var/i in 1 to length(source))
-		flatten_into(source[i], "[path]\[[i]]", leaves)
+		flatten_into(source[i], "[path]\[[entry_label(source[i], i, used_labels)]]", leaves)
+
+/// Returns what names a list entry in a changed path: its handle, gas id or name if it has one that no earlier entry took, else its number.
+/datum/ai_api_ui_pruner/proc/entry_label(entry, index, list/used_labels)
+	if(!islist(entry) || !is_assoc(entry))
+		return index
+	var/list/fields = entry
+	for(var/key in AI_API_UI_ENTRY_LABEL_KEYS)
+		var/label = fields[key]
+		if(!istext(label) || !length(label))
+			continue
+		label = copytext(label, 1, AI_API_UI_MAX_ENTRY_LABEL + 1)
+		if(used_labels[label])
+			continue
+		used_labels[label] = TRUE
+		return label
+	return index
 
 /// Returns the lines that describe what changed between two flatten() results. Capped.
 /datum/ai_api_ui_pruner/proc/diff(list/before, list/after)

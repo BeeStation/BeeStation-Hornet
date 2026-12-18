@@ -28,7 +28,7 @@
 	door_attempts = 0
 	route_failure = null
 
-/// Plans the doors of the running move from where the cyborg stands. Returns FALSE and ends the task if there is no route.
+/// Plans the doors and the route of the running move from where the cyborg stands. Returns FALSE and ends the task if there is no full route.
 /datum/ai_controller/ai_api_cyborg/proc/plan_move_legs()
 	var/mob/living/silicon/robot/borg = get_borg()
 	var/atom/target = blackboard[BB_API_BORG_MOVE_TARGET]
@@ -38,7 +38,10 @@
 	if(plan.refusal)
 		fail_task(plan.refusal)
 		return FALSE
-	set_route_legs(plan.legs)
+	if(plan.partial_to)
+		fail_task(plan.describe_partial())
+		return FALSE
+	set_route_plan(plan)
 	return TRUE
 
 /// Returns the tile to walk to for the next door leg, or null if the legs are done (or route_failure says why the move cannot go on).
@@ -55,6 +58,11 @@
 			route_legs.Cut(1, 2)
 			door_attempts = 0
 			continue
+		if(istype(leg[2], /obj/structure/transit_tube/station))
+			var/tube_hop = get_tube_hop(leg)
+			if(route_failure)
+				return null
+			return tube_hop
 		if(QDELETED(door) || !door.density)
 			return get_leg_waypoint(borg, door_turf)
 		if(door.operating || here != approach)
@@ -71,13 +79,15 @@
 /datum/ai_controller/ai_api_cyborg/proc/get_door_failure(obj/machinery/door/door)
 	var/problem = ai_api_cyborg_door_problem(door, ai_api_cyborg_access(get_borg()))
 	if(problem)
-		return "Stopped at [ai_api_cyborg_door_label(door)]: it is [problem]. To get past: ask your AI on AI Private to open it, or go another way (cyborg_route shows the doors on a route)."
+		return "Stopped at [ai_api_cyborg_door_label(door)]: it is [problem]. To get past: ask your AI on binary to open it, or go another way (cyborg_route shows the doors on a route)."
 	if(door_attempts >= AI_API_BORG_MAX_DOOR_ATTEMPTS)
-		return "Stopped at [ai_api_cyborg_door_label(door)]: it would not open after [door_attempts] tries. Ask your AI on AI Private to open it, try cyborg_door_control or cyborg_click on it, or go another way."
+		return "Stopped at [ai_api_cyborg_door_label(door)]: it would not open after [door_attempts] tries. Ask your AI on binary to open it, try cyborg_door_control or cyborg_click on it, or go another way."
 	return null
 
 /// Returns the tile to walk to for reaching the point: the point itself, or a hop toward it if it is far.
 /datum/ai_controller/ai_api_cyborg/proc/get_leg_waypoint(mob/living/silicon/robot/borg, turf/point)
+	if(route_uses_space)
+		return get_path_hop(point) || point
 	if(get_dist(borg, point) <= AI_API_BORG_HOP_DISTANCE)
 		return point
 	return ai_api_cyborg_pick_hop(borg, point, rejected_hops) || point

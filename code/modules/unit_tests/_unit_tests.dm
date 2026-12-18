@@ -25,15 +25,21 @@
 #include "ai_api_cyborg_model_surgery.dm"
 #include "ai_api_cyborg_modules.dm"
 #include "ai_api_cyborg_route.dm"
+#include "ai_api_cyborg_space_route.dm"
+#include "ai_api_binary.dm"
 #include "ai_api_bots.dm"
 #include "ai_api_log_ui.dm"
+#include "ai_api_machine_alerts.dm"
 #include "ai_api_memory.dm"
 #include "ai_api_navigation.dm"
+#include "ai_api_opinions.dm"
+#include "ai_api_pipe_links.dm"
 #include "ai_api_plan.dm"
 #include "ai_api_records.dm"
 #include "ai_api_silicon.dm"
 #include "ai_api_spawn.dm"
 #include "ai_api_ui_bridge.dm"
+#include "ai_api_ui_refs.dm"
 #include "ai_api_ui_state.dm"
 #include "ai_api_brain.dm"
 #include "ai_api_brain_chain.dm"
@@ -51,6 +57,7 @@
 #include "ai_api_doors.dm"
 #include "ai_api_feedback.dm"
 #include "ai_api_handles.dm"
+#include "ai_api_issues.dm"
 #include "ai_api_tool_runs_cyborg.dm"
 #include "ai_api_tool_runs_cyborg_states.dm"
 #include "ai_api_tool_runs_ai.dm"
@@ -58,6 +65,7 @@
 #include "ai_api_tool_errors_knowledge.dm"
 #include "ai_api_engineering.dm"
 #include "ai_api_supermatter.dm"
+#include "ai_api_followup.dm"
 #include "ai_api_surveillance.dm"
 #include "ai_api_click.dm"
 #include "ai_api_power.dm"
@@ -209,3 +217,4 @@
 #undef TEST_ASSERT_FALSE
 //#undef TEST_FOCUS - This define is used by vscode unit test extension to pick specific unit tests to run and appended later so needs to be used out of scope here
 #endif
+

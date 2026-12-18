@@ -27,7 +27,7 @@
 	var/datum/ai_api_tool_result/bolted_result = route_tool.describe_route(borg, "the test spot", 2, path)
 	TEST_ASSERT(bolted_result.is_error, "A route through a welded door must be an error.")
 	TEST_ASSERT(findtext(bolted_result.text, "welded"), "The error must say the door is welded.")
-	TEST_ASSERT(findtext(bolted_result.text, "AI Private"), "The error must say what to do about it.")
+	TEST_ASSERT(findtext(bolted_result.text, "binary"), "The error must say what to do about it.")
 
 /// Checks the hop maths of staged moves: the hop point lies along the line, within the distance, and short trips are not split.
 /datum/unit_test/ai_api_cyborg_staged_hops

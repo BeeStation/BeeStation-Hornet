@@ -12,6 +12,8 @@
 	var/description
 	/// JSON schema of the input, as an assoc list. Built in New() by build_input_schema().
 	var/list/input_schema
+	/// A note for the next result, such as "(eye moved to 3,4)". success() and error() add it to their text once.
+	var/pending_note
 
 /datum/ai_api_tool/New()
 	. = ..()
@@ -31,11 +33,19 @@
 
 /// Returns a successful result.
 /datum/ai_api_tool/proc/success(text)
-	return new /datum/ai_api_tool_result(text, FALSE)
+	return new /datum/ai_api_tool_result(with_pending_note(text), FALSE)
 
 /// Returns a failed result. The model sees the text and can try again.
 /datum/ai_api_tool/proc/error(text)
-	return new /datum/ai_api_tool_result(text, TRUE)
+	return new /datum/ai_api_tool_result(with_pending_note(text), TRUE)
+
+/// Returns the text with the pending note on a new line, and clears the note.
+/datum/ai_api_tool/proc/with_pending_note(text)
+	if(!pending_note)
+		return text
+	var/note = pending_note
+	pending_note = null
+	return "[text]\n[note]"
 
 /// Returns a compact usage line built from the input schema, such as "Usage: name(destination: string, required, note: string) - Does a thing." Capped at AI_API_USAGE_LINE_MAX_LENGTH.
 /datum/ai_api_tool/proc/get_usage_line()
@@ -110,6 +120,35 @@
 	if(!isnum(value) || isnan(value) || isinf(value) || value < min_value || value > max_value)
 		return null
 	return value
+
+/// Returns the argument as TRUE or FALSE, or default if it is missing, or null if it is there but is not a yes or no. Check the result with isnull(), as null equals FALSE in a plain comparison.
+/// Accepts true/false, 1/0, "1"/"0", "true"/"false", "on"/"off" and "yes"/"no", in any case.
+/datum/ai_api_tool/proc/get_bool_arg(list/input, key, default)
+	var/value = input?[key]
+	if(isnull(value))
+		return default
+	return parse_bool(value)
+
+/// Returns TRUE or FALSE for a yes or no written as a number or as text, or null if it is neither.
+/datum/ai_api_tool/proc/parse_bool(value)
+	var/static/list/true_words = list("1", "true", "on", "yes")
+	var/static/list/false_words = list("0", "false", "off", "no")
+	if(isnum(value))
+		return value == 1 ? TRUE : (value == 0 ? FALSE : null)
+	if(!istext(value))
+		return null
+	var/word = lowertext(trim(value))
+	if(word in true_words)
+		return TRUE
+	if(word in false_words)
+		return FALSE
+	return null
+
+/// Returns why get_bool_arg() gave null for an argument, as a sentence the model can act on.
+/datum/ai_api_tool/proc/describe_bool_arg_problem(list/input, key)
+	if(isnull(input?[key]))
+		return "[key] is missing. Give true or false."
+	return "[key] must be true or false (1, 0, \"on\", \"off\", \"yes\" or \"no\" also work), not [echo_text(input[key])]."
 
 /// Longest piece of model input an error message repeats back.
 #define AI_API_ERROR_ECHO_LENGTH 40

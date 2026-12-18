@@ -7,7 +7,7 @@
 //
 // Cache breakpoints: one on the compaction block, one on the end of the previous request (an entry that exists, so the
 // request reads up to there) and one on the end of this request (so the next request reads everything and only its own
-// new messages are written). That is three of the four the API allows.
+// new messages are written). The fourth is on the system prompt, so tools and system survive a compaction.
 
 /// Sends the current history to the model as part of a turn.
 /datum/ai_api_brain/proc/send_turn_request()
@@ -33,7 +33,7 @@
 	var/list/body = list(
 		"model" = get_model(),
 		"tools" = tool_definitions,
-		"system" = get_system_prompt(),
+		"system" = build_system_blocks(),
 		"messages" = build_messages(message_count, breakpoint_counts),
 		"thinking" = get_thinking_config(),
 	)
@@ -41,6 +41,10 @@
 	if(length(effort))
 		body["output_config"] = list("effort" = effort)
 	return body
+
+/// Returns the system prompt as one text block with its own breakpoint, so tools and system stay cached when compaction replaces the history.
+/datum/ai_api_brain/proc/build_system_blocks()
+	return list(list("type" = "text", "text" = get_system_prompt(), "cache_control" = SSai_api.get_cache_control()))
 
 /// Returns the thinking setting of every request: adaptive thinking, with the reasoning summary returned so it can be logged.
 /datum/ai_api_brain/proc/get_thinking_config()

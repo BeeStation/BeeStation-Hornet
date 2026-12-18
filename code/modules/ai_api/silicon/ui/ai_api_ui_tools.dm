@@ -4,10 +4,11 @@
  */
 /datum/ai_api_tool/awareness/interface
 
-/// The session of the brain, made on first use.
+/// The session of the brain, made on first use, with the brain's handles so refs in data become handles.
 /datum/ai_api_tool/awareness/interface/proc/get_session(datum/ai_api_brain/brain)
 	if(!brain.ui_session)
 		brain.ui_session = new
+	brain.ui_session.handles = brain.get_handles()
 	return brain.ui_session
 
 /// Returns the silicon the tool acts as and whether the target it names may be used, as list(viewer, target, error). error is set if not.
@@ -21,6 +22,7 @@
 	var/query = get_text_arg(input, "target", AI_API_UI_MAX_TARGET_LENGTH)
 	if(!query)
 		return list(null, null, "No target was given. Set target to a name from list_interfaces.")
+	follow_with_eye(viewer, query)
 	var/datum/ai_api_ui_targets/targets = new
 	var/list/found = targets.collect(viewer, need_eye = isnull(get_problem(viewer))).find(query, src, viewer)
 	var/datum/target = found[1]
@@ -43,8 +45,9 @@
 	session.note_refs(read["data"])
 	session.note_refs(read["static_data"])
 	var/list/lines = list()
+	pruner.session = session
 	var/data_text = pruner.render(read["data"], AI_API_UI_MAX_DATA_CHARS)
-	session.snapshot = pruner.flatten(pruner.last_structure)
+	session.snapshot = flatten_data(read["data"], session)
 	var/cut = pruner.truncated
 	lines += "data: [data_text]"
 	if(length(read["static_data"]))
@@ -62,11 +65,11 @@
 	var/reference_id = brain.get_reference_store().store("interface data", full_lines)
 	return "(The data above is a shortened preview. The full data, [length(full_lines)] lines of \"path = value\", is saved as [reference_id] for [DisplayTimeText(AI_API_REFERENCE_LIFETIME)]: use search_reference to find lines and read_reference to read them.)"
 
-/// Returns the flattened, pruned data of an interface, to compare two reads.
-/datum/ai_api_tool/awareness/interface/proc/flatten_data(data)
+/// Returns the flattened data of an interface with every ref shown as its handle, to compare two reads. All of the data is kept, not only the part a preview shows.
+/datum/ai_api_tool/awareness/interface/proc/flatten_data(data, datum/ai_api_ui_session/session)
 	var/datum/ai_api_ui_pruner/pruner = new
-	pruner.render(data, AI_API_UI_MAX_DATA_CHARS)
-	return pruner.flatten(pruner.last_structure)
+	pruner.session = session
+	return pruner.flatten_whole(data)
 
 /// Runs the action through the bridge and describes the outcome: what changed, which state a toggle left, or why it was refused.
 /datum/ai_api_tool/awareness/interface/proc/perform_action(mob/living/silicon/viewer, datum/target, action, list/params, datum/ai_api_ui_session/session)
@@ -81,7 +84,7 @@
 	if(!read)
 		return success("The interface accepted [action], but it is no longer reachable, so its changes cannot be shown. Call list_interfaces to check it is still in view.")
 	session.note_refs(read["data"])
-	var/list/after = flatten_data(read["data"])
+	var/list/after = flatten_data(read["data"], session)
 	session.snapshot = after
 	var/datum/ai_api_ui_changes/changes = new
 	var/list/lines = changes.describe(action, before, after)
@@ -175,7 +178,7 @@
 	var/list/properties = list(
 		"target" = text_property("Name from list_interfaces.", AI_API_UI_MAX_TARGET_LENGTH),
 		"action" = text_property("Action from open_interface.", AI_API_UI_MAX_ACTION_LENGTH),
-		"params" = list("type" = "object", "description" = "Values by name: text up to [AI_API_UI_MAX_VALUE_LENGTH] chars, or numbers 0 up."),
+		"params" = list("type" = "object", "description" = "Values by name: text, or numbers 0 up. Name a device by its #handle from open_interface."),
 	)
 	return make_schema(properties, list("target", "action"))
 
@@ -208,9 +211,7 @@
 	if(read)
 		session.note_refs(read["data"])
 		session.note_refs(read["static_data"])
-		var/datum/ai_api_ui_pruner/baseline = new
-		baseline.render(read["data"], AI_API_UI_MAX_DATA_CHARS)
-		session.snapshot = baseline.flatten(baseline.last_structure)
+		session.snapshot = flatten_data(read["data"], session)
 	var/datum/ai_api_ui_params/checker = new
 	var/problem = checker.validate(input["params"], info.actions[action], info.is_dynamic(action), session)
 	if(problem)

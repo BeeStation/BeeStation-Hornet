@@ -113,7 +113,7 @@
 		for(var/obj/machinery/atmospherics/components/device as anything in by_distance)
 			if(shown++ >= AI_API_ENG_MAX_DEVICES)
 				break
-			lines += "  [device.name] [handle_tag(viewer, device)] ([device.x],[device.y]): [describe_settings(device)][describe_links(device, network)]"
+			lines += "  [name_with_handle(viewer, device)] ([device.x],[device.y]): [describe_settings(device)][describe_links(device, network)]"
 		if(length(by_distance) > shown)
 			lines += "  ...and [length(by_distance) - shown] more devices."
 	else

@@ -1,7 +1,8 @@
-/// Returns an assoc list of the radio channel names the AI can speak on, mapped to the say prefix that selects them.
+/// Returns an assoc list of the channel names the silicon can speak on (Binary included, which needs no radio), mapped to the say prefix that selects them.
 /datum/ai_api_brain/silicon/proc/get_channel_keys()
 	var/list/channel_keys = list(RADIO_CHANNEL_COMMON = AI_API_SILICON_COMMON_KEY)
 	var/mob/living/silicon/silicon_pawn = pawn
+	channel_keys[AI_API_BINARY_CHANNEL] = AI_API_BINARY_SAY_PREFIX
 	var/obj/item/radio/silicon_radio = silicon_pawn?.radio
 	if(!silicon_radio)
 		return channel_keys

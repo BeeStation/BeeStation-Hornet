@@ -16,13 +16,18 @@
 /**
  * Turns something the AI heard into an event.
  *
- * Only players and other Claude-played silicons are heard: NPC chatter is dropped. Radio speech is always heard. Other speech is heard when it is relayed through a holopad or camera, or when
+ * Only players and other Claude-played silicons are heard: NPC chatter is dropped. The exception is a machine on a station radio channel
+ * (see ai_api_silicon_machine_alerts.dm), which is queued marked machine="true" and rate limited. Radio speech is always heard. Other speech is heard when it is relayed through a holopad or camera, or when
  * the speaker is close to the AI core. The AI's own speech is skipped.
  */
 /datum/ai_api_brain/ai/proc/hear_speech(atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, relayed = FALSE)
 	if(!pawn || !speaker || !can_act())
 		return
-	if(is_own_speech(speaker) || !is_worth_hearing(speaker))
+	var/machine_broadcast = is_machine_broadcast(speaker, radio_freq)
+	if(is_own_speech(speaker) || !(machine_broadcast || is_worth_hearing(speaker)))
+		return
+	if(machine_broadcast)
+		queue_machine_radio(speaker, message_language, raw_message, radio_freq)
 		return
 	if(radio_freq == FREQ_AI_PRIVATE && is_covered_by_stealth_tap(speaker))
 		return

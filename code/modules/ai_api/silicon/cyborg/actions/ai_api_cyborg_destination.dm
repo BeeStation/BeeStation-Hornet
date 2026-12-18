@@ -63,10 +63,10 @@
 		return error("You are not connected to an AI with a camera eye, so \"[AI_API_BORG_DEST_AI_EYE]\" does not work. Name something you can see, an area, or give coordinates like \"112,98\".")
 	var/turf/eye_turf = get_turf(ai.eyeobj)
 	if(!eye_turf || eye_turf.z != borg.z)
-		return error("Your AI's eye is not on your level. Ask your AI on AI Private to move it near you, or name something you can see, an area, or coordinates.")
+		return error("Your AI's eye is not on your level. Ask your AI on binary to move it near you, or name something you can see, an area, or coordinates.")
 	var/turf/standable = find_standable_turf(borg, RANGE_TURFS(AI_API_BORG_EYE_SEARCH_RANGE, eye_turf), eye_turf)
 	if(!standable)
-		return error("There is no open tile near your AI's eye at [ai_api_cyborg_coordinate_text(eye_turf)]. Ask your AI on AI Private to move the eye to a floor, or name an area or coordinates instead.")
+		return error("There is no open tile near your AI's eye at [ai_api_cyborg_coordinate_text(eye_turf)]. Ask your AI on binary to move the eye to a floor, or name an area or coordinates instead.")
 	return list(standable, "your AI's eye [ai_api_cyborg_coordinate_text(standable)]")
 
 /// Returns list(turf, label) for the open tile of the best matching area nearest to the cyborg, or an error result.

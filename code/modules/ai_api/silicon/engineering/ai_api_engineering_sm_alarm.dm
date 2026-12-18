@@ -8,13 +8,13 @@
 			return alarm
 	return null
 
-/// Returns the line that says how to use an air alarm's settings, naming the alarm and its place.
-/datum/ai_api_sm_checker/proc/alarm_hint(obj/machinery/airalarm/alarm)
+/// Returns the line that says how to fix a chamber air alarm's vents or scrubbers with the air_alarm tool, naming the alarm and its place.
+/datum/ai_api_sm_checker/proc/alarm_hint(obj/machinery/airalarm/alarm, settings)
 	if(!alarm)
 		return "No air alarm controls them: ask engineers to build one."
-	var/command = for_cyborg ? "cyborg_open_interface" : "open_interface"
-	var/action = for_cyborg ? "cyborg_interface_action" : "interface_action"
-	return "The air alarm is \"[alarm.name]\" ([alarm.x],[alarm.y]): [for_cyborg ? "cyborg_move_to it" : "camera_goto \"[alarm.x],[alarm.y]\""], [command] to read each machine's refID, then [action] with params ref and val."
+	if(for_cyborg)
+		return "Air alarm \"[alarm.name]\" ([alarm.x],[alarm.y]): cyborg_move_to it, then cyborg_open_interface and set each machine with cyborg_interface_action."
+	return "Air alarm \"[alarm.name]\" [ai_api_handle_tag(handles, alarm)] ([alarm.x],[alarm.y]): air_alarm target \"[handles?.issue(alarm) || alarm.name]\" [settings]"
 
 /// Step 9: the chamber vents are on, releasing, with internal pressure 0 and no external check, so they always emit gas.
 /datum/ai_api_sm_checker/proc/check_alarm_vents()
@@ -24,23 +24,22 @@
 		var/list/problems = list()
 		var/checks = vent.pressure_checks
 		if(!vent.on)
-			problems += "off (action power, val 1)"
+			problems += "off"
 		if(vent.pump_direction != ATMOS_DIRECTION_RELEASING)
-			problems += "siphoning (action direction, val [ATMOS_DIRECTION_RELEASING])"
+			problems += "siphoning"
 		if(!(checks & ATMOS_INTERNAL_BOUND))
-			problems += "internal check off (action incheck, val [checks])"
+			problems += "internal check off"
 			checks ^= ATMOS_INTERNAL_BOUND
 		if(checks & ATMOS_EXTERNAL_BOUND)
-			problems += "external check on (action excheck, val [checks])"
+			problems += "external check on"
 		if(vent.internal_pressure_bound != 0)
-			problems += "internal pressure [round(vent.internal_pressure_bound)] (action reset_internal_pressure)"
+			problems += "internal pressure [round(vent.internal_pressure_bound)]"
 		if(length(problems))
 			wrong += "[where(vent)]: [problems.Join(", ")]"
 	if(!length(engine.vents))
 		return new /datum/ai_api_sm_step("Alarm vents", AI_API_SM_MISSING, "no coolant vent in the chamber.")
 	if(length(wrong))
-		fixes += alarm_hint(find_alarm(engine.vents[1]))
-		fixes += "Do the actions in the order listed for each vent, with params ref set to that vent's refID."
+		fixes += alarm_hint(find_alarm(engine.vents[1]), "vents {checks:\"internal\", internal_target:0}")
 	var/detail = length(wrong) ? "[length(wrong)] of [length(engine.vents)] vents wrong, they need internal pressure 0 so they always emit: [english_list(wrong.Copy(1, min(length(wrong), AI_API_SM_MAX_LISTED) + 1), nothing_text = "")]." : "all [length(engine.vents)] vents are on, releasing, internal pressure 0."
 	return new /datum/ai_api_sm_step("Alarm vents", length(wrong) ? AI_API_SM_MISSING : AI_API_SM_DONE, detail, fixes)
 
@@ -61,19 +60,18 @@
 	for(var/obj/machinery/atmospherics/components/unary/vent_scrubber/scrubber as anything in engine.scrubbers)
 		var/list/problems = list()
 		if(!scrubber.on)
-			problems += "off (action power, val 1)"
+			problems += "off"
 		if(scrubber.scrubbing != ATMOS_DIRECTION_SCRUBBING)
-			problems += "siphoning (action scrubbing, val 1)"
+			problems += "siphoning"
 		if(scrubber.widenet)
-			problems += "extended range on (action widenet, val 0)"
+			problems += "extended range on"
 		var/missing = get_missing_gases(scrubber)
 		if(missing)
-			problems += "not taking gases (action toggle_filter, val each of: [missing])"
+			problems += "not taking: [missing]"
 		if(length(problems))
 			wrong += "[where(scrubber)]: [problems.Join(", ")]"
 	var/list/fixes = list()
 	if(length(wrong))
-		fixes += alarm_hint(find_alarm(engine.scrubbers[1]))
-		fixes += "toggle_filter flips one gas per call: only call it for the gases listed, then read the interface again."
+		fixes += alarm_hint(find_alarm(engine.scrubbers[1]), "scrubbers {gases:\"all\", widenet:false}")
 	var/detail = length(wrong) ? "[length(wrong)] of [length(engine.scrubbers)] scrubbers wrong, they must take all gases with extended range off: [english_list(wrong.Copy(1, min(length(wrong), AI_API_SM_MAX_LISTED) + 1), nothing_text = "")]." : "all [length(engine.scrubbers)] scrubbers are on and take every gas, extended range off."
 	return new /datum/ai_api_sm_step("Alarm scrubbers", length(wrong) ? AI_API_SM_MISSING : AI_API_SM_DONE, detail, fixes)

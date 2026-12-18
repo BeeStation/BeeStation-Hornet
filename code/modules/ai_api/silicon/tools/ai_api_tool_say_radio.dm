@@ -1,7 +1,7 @@
 /// Lets the silicon speak on one of its radio channels.
 /datum/ai_api_tool/silicon_speech/say_radio
 	name = "say_radio"
-	description = "Speak on one radio channel, a sentence or two. Channels are listed in the context."
+	description = "Speak on one channel, a sentence or two. Binary reaches only silicons. Channels are listed in the context."
 
 /// Returns the input schema of this tool.
 /datum/ai_api_tool/silicon_speech/say_radio/build_input_schema()
@@ -25,7 +25,9 @@
 	if(!length(message))
 		return error("Nothing was said: [describe_text_arg_problem(input, "message", MAX_MESSAGE_LEN)] Leading channel or language prefix characters are stripped, so the message must have words after them.")
 	var/mob/living/silicon/speaker = silicon_brain.pawn
-	var/problem = get_speech_problem(speaker) || get_radio_problem(speaker)
+	var/problem = get_speech_problem(speaker)
+	if(!problem && channel != AI_API_BINARY_CHANNEL)
+		problem = get_radio_problem(speaker)
 	if(!problem && CHAT_FILTER_CHECK(message))
 		problem = "Nothing was said: your message contains words the server filters. Reword it without them."
 	if(problem)

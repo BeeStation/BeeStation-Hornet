@@ -146,3 +146,14 @@
 	TEST_ASSERT(!results[1]["is_error"], "A successful tool is not an error.")
 	TEST_ASSERT_EQUAL(results[2]["tool_use_id"], "toolu_2", "The unknown tool still needs a result.")
 	TEST_ASSERT(results[2]["is_error"], "An unknown tool is an error.")
+
+/// Checks that the base prompt frames the role as a game, states the law priority and asks for batched tool calls.
+/datum/unit_test/ai_api_prompt_laws
+
+/datum/unit_test/ai_api_prompt_laws/Run()
+	var/datum/ai_api_brain/test_brain/brain = allocate(/datum/ai_api_brain/test_brain)
+	var/prompt = brain.get_base_system_prompt()
+	TEST_ASSERT(findtext(prompt, "Space Station 13") && findtext(prompt, "multiplayer"), "The prompt must frame the role as a character in a multiplayer game.")
+	TEST_ASSERT(findtext(prompt, "law 0"), "The prompt must state that law 0 overrides the others.")
+	TEST_ASSERT(findtext(prompt, "purge"), "The prompt must say a purge removes the old laws.")
+	TEST_ASSERT(findtext(prompt, "in ONE response"), "The prompt must tell the model to batch independent calls.")

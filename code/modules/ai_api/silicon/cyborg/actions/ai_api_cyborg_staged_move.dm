@@ -72,11 +72,12 @@
 	route_legs = null
 	door_attempts = 0
 	route_failure = null
+	reset_route_walk()
 	clear_blackboard_key(BB_API_BORG_MOVE_HOP)
 
-/// Returns TRUE if the running move is walked in hops: the target is too far for one path, or doors have to be opened on the way.
+/// Returns TRUE if the running move is walked in hops: the target is too far for one path, doors have to be opened on the way, or it crosses space.
 /datum/ai_controller/ai_api_cyborg/proc/needs_hops(atom/target)
-	if(has_route_legs())
+	if(has_route_legs() || route_uses_space)
 		return TRUE
 	var/turf/destination = get_turf(target)
 	var/turf/start = get_turf(pawn)
@@ -93,6 +94,10 @@
 		return null
 	if(has_route_legs())
 		hop = get_leg_hop()
+		if(route_failure)
+			return null
+	if(!hop && route_uses_space)
+		hop = get_path_hop(null)
 		if(route_failure)
 			return null
 	if(!hop)
@@ -113,6 +118,7 @@
 	if(!has_route_legs() && !needs_hops(blackboard[BB_API_BORG_MOVE_TARGET]))
 		return // Cancelled because the target is now near enough to walk to directly.
 	LAZYADD(rejected_hops, hop)
+	route_replan_needed = route_uses_space // A hop of a route in space that failed: plan again from where the cyborg is.
 	hop_failures++
 	if(hop_failures >= AI_API_BORG_MAX_HOP_FAILURES)
 		fail_task(get_hop_failure_text())

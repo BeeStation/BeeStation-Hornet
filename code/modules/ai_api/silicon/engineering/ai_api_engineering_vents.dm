@@ -28,17 +28,20 @@
 	var/port = get_port_arg(found, input)
 	if(istext(port))
 		return error(port)
+	return describe_vents(found, viewer, port, get_text_arg(input, "area", AI_API_AWARE_MAX_QUERY_LENGTH), get_number_arg(input, "page", 1, 50) || 1)
+
+/// Returns one page of the vents and scrubbers on the network of the thing (the one on the port of a device, if given), or an error.
+/datum/ai_api_tool/awareness/engineering/pipe_trace/vents/proc/describe_vents(atom/found, mob/viewer, port, area_filter, page)
 	var/list/networks = get_target_networks(found, port)
 	if(!length(networks))
 		return error("[found] is not on a pipe network. Name a connected pipe or device, or give another \"x,y\".")
-	var/area_filter = get_text_arg(input, "area", AI_API_AWARE_MAX_QUERY_LENGTH)
 	var/list/vents = get_vents(networks, found, area_filter)
 	if(!length(vents))
 		return error("No vents or scrubbers[area_filter ? " in an area matching \"[area_filter]\"" : ""] on this network. Leave area out, or trace another port with port.")
 	var/list/lines = list()
 	for(var/obj/machinery/atmospherics/components/unary/vent as anything in vents)
-		lines += "[vent.name] [handle_tag(viewer, vent)] ([vent.x],[vent.y]) [get_area_name(vent, TRUE) || "unknown"]: [describe_settings(vent)]"
-	return success(page_text(lines, get_number_arg(input, "page", 1, 50) || 1))
+		lines += "[name_with_handle(viewer, vent)] ([vent.x],[vent.y]) [get_area_name(vent, TRUE) || "unknown"]: [describe_settings(vent)]"
+	return success(page_text(lines, page))
 
 /// Returns the pipe networks of a thing: the one on the port of a device, all of a device's if no port, or the one of a pipe or metered pipe.
 /datum/ai_api_tool/awareness/engineering/pipe_trace/vents/proc/get_target_networks(atom/thing, port)

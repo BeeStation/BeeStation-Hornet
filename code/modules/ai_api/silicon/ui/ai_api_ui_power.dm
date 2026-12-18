@@ -18,9 +18,9 @@
 	return make_schema(properties, list("on"))
 
 /datum/ai_api_tool/awareness/interface/interface_set_power/execute(datum/ai_api_brain/brain, list/input)
-	var/wanted = input["on"]
-	if(wanted != TRUE && wanted != FALSE)
-		return error("on must be true or false: say true on, false off.")
+	var/wanted = get_bool_arg(input, "on")
+	if(isnull(wanted))
+		return error("[describe_bool_arg_problem(input, "on")] Say true to switch on, false to switch off.")
 	if(islist(input["targets"]))
 		return set_many(brain, input["targets"], wanted)
 	return set_one(brain, input, wanted)
@@ -55,7 +55,9 @@
 	var/datum/ai_api_ui_session/session = get_session(brain)
 	session.open(target)
 	var/list/read = GLOB.ai_api_ui_bridge.read_data(viewer, target)
-	var/list/flat = read ? flatten_data(read["data"]) : null
+	if(read)
+		session.note_refs(read["data"])
+	var/list/flat = read ? flatten_data(read["data"], session) : null
 	var/datum/ai_api_ui_changes/changes = new
 	var/field = flat ? changes.find_state_field(flat) : null
 	if(!field)
@@ -66,7 +68,6 @@
 	if(session.is_rate_limited())
 		return error("You are acting too fast: at most [AI_API_UI_MAX_ACTIONS_PER_WINDOW] interface actions per short window. Wait a few seconds, then retry.")
 	session.snapshot = flat
-	session.note_refs(read["data"])
 	return perform_action(viewer, target, action, list(), session)
 
 /// Returns the first power action the interface has, or null.

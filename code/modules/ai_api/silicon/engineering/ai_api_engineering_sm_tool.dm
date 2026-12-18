@@ -7,9 +7,15 @@
  */
 /datum/ai_api_tool/awareness/engineering/supermatter_status/checklist
 	name = "supermatter_checklist"
-	description = "Check the whole supermatter engine against its startup steps in order. Each step is DONE, MISSING or WARNING with machines, (x,y) and fix; first MISSING is NEXT. Run it before, during and after setup. Optional name: part of the area name."
+	description = "Check the supermatter engine's startup steps: DONE/MISSING/WARNING with fixes, first MISSING is NEXT. name: area part. watch true: event on each change."
 	/// Whether fixes name cyborg tools. The cyborg's tool sets it.
 	var/for_cyborg = FALSE
+
+/datum/ai_api_tool/awareness/engineering/supermatter_status/checklist/build_input_schema()
+	return make_schema(list(
+		"name" = text_property("Part of the crystal's area name.", AI_API_AWARE_MAX_QUERY_LENGTH),
+		"watch" = list("type" = "boolean", "description" = "Event when a step changes, up to 20 minutes. Use it instead of re-checking."),
+	))
 
 /datum/ai_api_tool/awareness/engineering/supermatter_status/checklist/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/viewer = get_ready_viewer(brain)
@@ -23,7 +29,16 @@
 		crystals = filter_crystals(crystals, query)
 		if(!length(crystals))
 			return error("No crystal matches \"[query]\". Call again without name to check the first one.")
-	return success(check_crystal(crystals[crystals[1]], viewer))
+	var/watch = get_bool_arg(input, "watch", FALSE)
+	if(isnull(watch))
+		return error("watch must be true or false.")
+	var/obj/machinery/power/supermatter_crystal/crystal = crystals[crystals[1]]
+	var/report = check_crystal(crystal, viewer)
+	if(!watch)
+		return success(report)
+	var/datum/ai_api_sm_watch/watcher = new(brain, crystal, for_cyborg)
+	watcher.start(brain)
+	return success("[report]\n[AI_API_SM_WATCH_STARTED_TEXT]")
 
 /// Returns the checklist text of one crystal's engine.
 /datum/ai_api_tool/awareness/engineering/supermatter_status/checklist/proc/check_crystal(obj/machinery/power/supermatter_crystal/crystal, mob/viewer)

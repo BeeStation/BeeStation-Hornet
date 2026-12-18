@@ -46,7 +46,7 @@
 	var/list/second_prefix = second_body["messages"].Copy(1, first_count + 1)
 	TEST_ASSERT_EQUAL(json_encode(second_prefix), json_encode(first_prefix), "The messages of the first request must be repeated byte for byte.")
 	TEST_ASSERT_EQUAL(json_encode(second_body["tools"]), json_encode(first_body["tools"]), "Tool definitions must not change within a chain.")
-	TEST_ASSERT_EQUAL(second_body["system"], first_body["system"], "The system prompt must not change within a chain.")
+	TEST_ASSERT_EQUAL(json_encode(second_body["system"]), json_encode(first_body["system"]), "The system prompt must not change within a chain.")
 	var/trailers = 0
 	for(var/list/message as anything in second_body["messages"])
 		for(var/list/block as anything in message["content"])

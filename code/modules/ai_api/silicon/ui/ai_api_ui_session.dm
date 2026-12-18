@@ -1,14 +1,21 @@
 /**
  * What one brain has open in the interface tools.
  *
- * Refs seen in the data of the open interface are the only refs the model may send back in params, so it cannot
- * make an interface locate() an object it was never shown. The session also limits how fast actions run.
+ * The model never sees or sends a game ref. Every ref the interface's data shows as a whole value is turned into the
+ * brain's handle ("#12") for that thing, and a handle in params is turned back into the ref, but only if the open
+ * interface showed that ref. The session also limits how fast actions run.
  */
 /datum/ai_api_ui_session
 	/// The interface's object. Weak, so the session never keeps it alive.
 	var/datum/weakref/target_ref
 	/// Refs seen in the interface's data. Assoc list of ref text to TRUE.
 	var/list/known_refs = list()
+	/// The brain's handles, where the things the data's refs point to are kept. Set by the tools before they use the session.
+	var/datum/ai_api_handle_table/handles
+	/// Handle ids by the ref text of a thing the data showed. Assoc list of ref text to handle id.
+	var/list/handle_by_ref = list()
+	/// Handle ids of the things the data showed, in the order they were first seen.
+	var/list/shown_handles = list()
 	/// Flattened data of the last read, for summarising what an action changed.
 	var/list/snapshot = list()
 	/// world.time of recent actions.
@@ -29,6 +36,8 @@
 		return
 	target_ref = WEAKREF(target)
 	known_refs = list()
+	handle_by_ref = list()
+	shown_handles = list()
 	snapshot = list()
 
 /// Remembers the refs found in data.
@@ -56,27 +65,58 @@
 		if(!isnull(value))
 			pending += list(value)
 
-/// Remembers every ref in a text.
+/// Remembers every ref in a text, and gives a thing that the whole text is a ref of a handle.
 /datum/ai_api_ui_session/proc/note_refs_in_text(text)
 	if(!might_hold_ref(text) || length(known_refs) >= AI_API_UI_MAX_TRACKED_REFS)
 		return
 	var/regex/ref_regex = get_ref_regex()
 	var/position = ref_regex.Find(text, 1) // Start at 1: a global regex otherwise resumes where its last search stopped.
 	while(position && length(known_refs) < AI_API_UI_MAX_TRACKED_REFS)
-		known_refs[ref_regex.match] = TRUE
+		var/ref_text = ref_regex.match
+		known_refs[ref_text] = TRUE
+		if(ref_text == text)
+			issue_handle_for(ref_text)
 		position = ref_regex.Find(text, ref_regex.next)
 
-/// Returns TRUE if the text holds a ref that the open interface never showed.
-/datum/ai_api_ui_session/proc/has_unknown_ref(text)
+/// Gives the thing a ref points to a handle. The ref is the game's own text from the interface's data, never the model's.
+/datum/ai_api_ui_session/proc/issue_handle_for(ref_text)
+	if(!handles || handle_by_ref[ref_text] || copytext(ref_text, 1, 4) != "\[0x")
+		return
+	var/atom/thing = locate(ref_text)
+	if(!isatom(thing))
+		return
+	var/id = handles.issue(thing)
+	if(!id)
+		return
+	handle_by_ref[ref_text] = id
+	shown_handles |= id
+
+/// Returns the handle shown in place of a ref the data held as a whole value, or null if it is not one.
+/datum/ai_api_ui_session/proc/get_handle_for_ref(text)
+	return handle_by_ref[text]
+
+/// Returns TRUE if the text has the look of a game ref or a mob tag. The model must use handles instead.
+/datum/ai_api_ui_session/proc/looks_like_ref(text)
 	if(!might_hold_ref(text))
 		return FALSE
-	var/regex/ref_regex = get_ref_regex()
-	var/position = ref_regex.Find(text, 1) // Start at 1: a global regex otherwise resumes where its last search stopped.
-	while(position)
-		if(!known_refs[ref_regex.match])
-			return TRUE
-		position = ref_regex.Find(text, ref_regex.next)
-	return FALSE
+	var/static/regex/loose_ref_regex = regex(@"0x[0-9a-fA-F]{3,}|mob_\d+")
+	return !!loose_ref_regex.Find(text)
+
+/// Returns the ref text of the thing a handle names if the open interface showed it, else null.
+/datum/ai_api_ui_session/proc/ref_of_handle(id)
+	var/atom/thing = handles?.resolve(id)
+	if(QDELETED(thing))
+		return null
+	var/ref_text = REF(thing)
+	return known_refs[ref_text] ? ref_text : null
+
+/// Returns the devices the open interface showed, as text for an error: "#4, #5 and #6".
+/datum/ai_api_ui_session/proc/describe_shown_handles()
+	if(!length(shown_handles))
+		return "none: this interface shows no devices"
+	var/list/listed = shown_handles.Copy(1, min(length(shown_handles), AI_API_UI_MAX_LISTED_HANDLES) + 1)
+	var/more = length(shown_handles) - length(listed)
+	return "[english_list(listed)][more > 0 ? " and [more] more" : ""]"
 
 /// Returns TRUE if the brain has run too many actions recently. Counts the action if not.
 /datum/ai_api_ui_session/proc/is_rate_limited()

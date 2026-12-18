@@ -1,20 +1,21 @@
 /// Steps 5 to 7 of the checklist: the bypass pump, the space cooling loop and the completeness of the loop.
 
-/// Step 5: any bypass pump, which short-circuits the coolant from the output back to the input, is off.
+/// Step 5: every bypass (a pump or valve joining the vents' network to the scrubbers' network, or named bypass) is off or closed.
 /datum/ai_api_sm_checker/proc/check_bypass()
 	var/list/running = list()
 	var/list/fixes = list()
-	var/bypass_count = 0
-	for(var/obj/machinery/atmospherics/components/binary/pump as anything in engine.get_binary_pumps())
-		if(!findtext(pump.name, "bypass"))
+	var/list/bypasses = engine.get_bypass_devices()
+	for(var/obj/machinery/atmospherics/components/binary/device as anything in bypasses)
+		if(!device.on)
 			continue
-		bypass_count++
-		if(pump.on)
-			running += pump
-			fixes += fix_power(pump, "Turn off [where(pump)]", FALSE)
+		running += device
+		if(istype(device, /obj/machinery/atmospherics/components/binary/valve))
+			fixes += istype(device, /obj/machinery/atmospherics/components/binary/valve/digital) ? fix_click(device, "Close [where(device)]") : fix_hands(device, "Close [where(device)]")
+		else
+			fixes += fix_power(device, "Turn OFF [where(device)]", FALSE)
 	if(length(running))
-		return new /datum/ai_api_sm_step("Bypass pump off", AI_API_SM_MISSING, "[list_where(running)] is ON and short-circuits the loop: the coolant skips the cooling.", fixes)
-	return new /datum/ai_api_sm_step("Bypass pump off", AI_API_SM_DONE, "[bypass_count ? "[bypass_count] bypass pumps, all off" : "no pump named bypass found"].")
+		return new /datum/ai_api_sm_step("Bypass off", AI_API_SM_MISSING, "[list_where(running)] joins the input and output networks and is ON: the coolant skips the chamber.", fixes)
+	return new /datum/ai_api_sm_step("Bypass off", AI_API_SM_DONE, "[length(bypasses) ? "[length(bypasses)] bypass pumps or valves joining input and output, all off" : "nothing joins the input network to the output network"].")
 
 /// Step 7: the pumps and valves of the space cooling loop (the heat-exchange pipes) are on or open.
 /datum/ai_api_sm_checker/proc/check_space_cooling()

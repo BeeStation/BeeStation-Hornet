@@ -127,7 +127,7 @@
 /datum/ai_api_sm_engine/proc/get_loop_pumps()
 	var/list/pumps = list()
 	for(var/obj/machinery/atmospherics/components/binary/pump as anything in get_binary_pumps())
-		if(!is_waste_pump(pump) && get_supply_depth(pump.parents[2]) < get_supply_depth(pump.parents[1]))
+		if(!is_waste_pump(pump) && !is_bypass_pump(pump) && get_supply_depth(pump.parents[2]) < get_supply_depth(pump.parents[1]))
 			pumps += pump
 	return pumps
 
@@ -135,13 +135,60 @@
 /datum/ai_api_sm_engine/proc/get_waste_pumps()
 	var/list/pumps = list()
 	for(var/obj/machinery/atmospherics/components/binary/pump as anything in get_binary_pumps())
-		if(is_waste_pump(pump))
+		if(is_waste_pump(pump) && !is_bypass_pump(pump))
 			pumps += pump
 	return pumps
 
 /// Returns every pump and volumetric pump of the engine.
 /datum/ai_api_sm_engine/proc/get_binary_pumps()
 	return get_devices(/obj/machinery/atmospherics/components/binary/pump) | get_devices(/obj/machinery/atmospherics/components/binary/volume_pump)
+
+/// Returns whether a pipe network is one a coolant vent blows from (hop 0 of the supply walk).
+/datum/ai_api_sm_engine/proc/is_vent_network(datum/pipenet/network)
+	return !isnull(network) && supply_depth[network] == 0
+
+/// Returns whether a pipe network is one a scrubber sucks into (hop 0 of the waste walk).
+/datum/ai_api_sm_engine/proc/is_scrubber_network(datum/pipenet/network)
+	return !isnull(network) && waste_depth[network] == 0
+
+/// Returns whether a pump short-circuits the loop: named bypass, or it pumps straight from the vents' network to the scrubbers' network.
+/datum/ai_api_sm_engine/proc/is_bypass_pump(obj/machinery/atmospherics/components/binary/pump)
+	if(findtext(pump.name, "bypass"))
+		return TRUE
+	var/datum/pipenet/input = pump.parents[1]
+	var/datum/pipenet/output = pump.parents[2]
+	return input != output && is_vent_network(input) && is_scrubber_network(output)
+
+/// Returns whether a valve joins the vents' network to the scrubbers' network directly, so coolant skips the chamber.
+/datum/ai_api_sm_engine/proc/is_bypass_valve(obj/machinery/atmospherics/components/binary/valve/valve)
+	var/datum/pipenet/first = valve.parents[1]
+	var/datum/pipenet/second = valve.parents[2]
+	if(first == second)
+		return FALSE
+	return (is_vent_network(first) && is_scrubber_network(second)) || (is_vent_network(second) && is_scrubber_network(first))
+
+/// Returns the pumps and valves that join the input (vent) network to the output (scrubber) network. They must be off.
+/datum/ai_api_sm_engine/proc/get_bypass_devices()
+	var/list/found = list()
+	for(var/obj/machinery/atmospherics/components/binary/pump as anything in get_binary_pumps())
+		if(is_bypass_pump(pump))
+			found += pump
+	for(var/obj/machinery/atmospherics/components/binary/valve/valve as anything in get_devices(/obj/machinery/atmospherics/components/binary/valve))
+		if(is_bypass_valve(valve))
+			found += valve
+	return found
+
+/// Returns the moles of nitrogen in the pipe networks of the vents and scrubbers: the coolant the loop already holds.
+/datum/ai_api_sm_engine/proc/get_loop_nitrogen()
+	var/list/networks = list()
+	for(var/obj/machinery/atmospherics/components/unary/vent_pump/vent as anything in vents)
+		networks |= vent.parents[1]
+	for(var/obj/machinery/atmospherics/components/unary/vent_scrubber/scrubber as anything in scrubbers)
+		networks |= scrubber.parents[1]
+	var/moles = 0
+	for(var/datum/pipenet/network as anything in networks)
+		moles += network.air.moles[/datum/gas/nitrogen]
+	return moles
 
 /// Returns whether a pump moves gas away from the scrubbers.
 /datum/ai_api_sm_engine/proc/is_waste_pump(obj/machinery/atmospherics/components/binary/pump)

@@ -23,11 +23,11 @@
 	if(borg.client)
 		return "A player has taken control of you."
 	if(borg.stat == DEAD)
-		return "You are dead. Nothing works until you are repaired and revived; ask your AI on AI Private."
+		return "You are dead. Nothing works until you are repaired and revived; ask your AI on binary."
 	if(borg.stat != CONSCIOUS)
-		return "You are unconscious. Wait to recover, or ask your AI on AI Private for help."
+		return "You are unconscious. Wait to recover, or ask your AI on binary for help."
 	if(borg.lockcharge)
-		return "You are locked down. Only your AI or an admin can lift it; ask your AI on AI Private."
+		return "You are locked down. Only your AI or an admin can lift it; ask your AI on binary."
 	if(!borg.cell || borg.cell.charge <= 0)
 		return AI_API_BORG_NO_CHARGE_TEXT
 	return null

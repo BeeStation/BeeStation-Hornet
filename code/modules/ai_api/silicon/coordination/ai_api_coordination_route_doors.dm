@@ -1,44 +1,6 @@
 /**
- * Door and flood-fill helpers of the route check.
- *
- * Own small copies, so the AI's route check does not depend on the cyborg's route code.
+ * Door helpers of the route check. The route itself is planned by the cyborg's own planner, so the AI is shown what the cyborg would do.
  */
-
-/// Returns the turfs from the start to the goal (start excluded) by a flood fill that treats every door as passable. Empty if there is none within the node limit.
-/proc/ai_api_route_path_ignoring_doors(turf/start, turf/goal)
-	var/list/queue = list(start)
-	var/list/came_from = list()
-	came_from[start] = start
-	var/head = 1
-	while(head <= length(queue) && head <= AI_API_COORD_FLOOD_MAX_NODES)
-		var/turf/current = queue[head++]
-		for(var/direction in GLOB.cardinals)
-			var/turf/next = get_step(current, direction)
-			if(!next || came_from[next] || !ai_api_route_walkable(next))
-				continue
-			came_from[next] = current
-			if(next == goal)
-				return ai_api_route_unwind(came_from, start, goal)
-			queue += next
-	return list()
-
-/// Returns whether a walker could stand on the tile if every door on it were open.
-/proc/ai_api_route_walkable(turf/spot)
-	if(spot.density || isspaceturf(spot))
-		return FALSE
-	for(var/atom/movable/thing as anything in spot)
-		if(thing.density && !istype(thing, /obj/machinery/door) && !ismob(thing))
-			return FALSE
-	return TRUE
-
-/// Returns the path from the start to the goal out of the flood fill's parent links, start excluded.
-/proc/ai_api_route_unwind(list/came_from, turf/start, turf/goal)
-	var/list/path = list()
-	var/turf/step = goal
-	while(step && step != start)
-		path.Insert(1, step)
-		step = came_from[step]
-	return path
 
 /// Returns one line per door on the path, in order and capped: name, coordinates, state and what the AI can do about it.
 /proc/ai_api_route_door_lines(mob/living/silicon/ai/ai, mob/living/silicon/robot/borg, list/path)

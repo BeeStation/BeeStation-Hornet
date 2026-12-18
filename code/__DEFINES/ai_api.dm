@@ -51,7 +51,7 @@
 // Validation ranges for settings
 #define AI_API_MIN_POLL_INTERVAL 5
 #define AI_API_MAX_POLL_INTERVAL 600
-#define AI_API_MAX_BATCH_LIMIT 50
+#define AI_API_MAX_BATCH_LIMIT 100
 #define AI_API_MAX_TOKENS_LIMIT 64000
 /// Default max_tokens. Thinking tokens count toward it, so it must leave room for reasoning and then the tool call.
 #define AI_API_DEFAULT_MAX_TOKENS 8000
@@ -144,7 +144,7 @@
 /// A crew member died (per suit sensors) or left the crew manifest. Reported once per person.
 #define AI_API_EVENT_CREW "crew"
 /// Most events a brain keeps waiting. When full the oldest is dropped.
-#define AI_API_MAX_EVENTS 50
+#define AI_API_MAX_EVENTS 100
 
 // Brain turns
 /// Config default for the most tool-use round trips in one run of requests (a turn). The cost limit is the real safety net.

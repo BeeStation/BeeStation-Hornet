@@ -32,6 +32,7 @@
 
 /// Returns the visible thing called query, or an error text. noun is what the thing is, for the error.
 /datum/ai_api_tool/awareness/control/proc/find_visible(mob/living/silicon/viewer, thing_type, query, noun)
+	follow_with_eye(viewer, query)
 	var/list/visible = get_visible(viewer, thing_type)
 	var/handled = lookup_handle(viewer, query)
 	if(!isnull(handled))

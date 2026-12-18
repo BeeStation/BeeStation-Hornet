@@ -6,6 +6,9 @@ audience: ai
 
 A cyborg only knows what it can see and what you tell it. In the playtest a cyborg held a dying crewman for minutes because "Medbay" was not a name it could use. Give it exact places.
 
+## Positioning
+At round start and whenever a cyborg is idle, post it where hands will be needed. Engineering cyborgs go to Engineering near the supermatter; others go where crew are busy (Medbay, a breach, a fire). A cyborg in the satellite reaches the station by transit tube: if cyborg_route_check finds no path, send it to the tube and ride it out.
+
 ## Before you send it
 1. `cyborg_list` shows each cyborg, its area and coordinates, its module and charge. Pick the one nearest the job.
 2. Get the **destination coordinates** "x,y": from `area_info`, `search_view`, `crew_monitor` or `camera_goto` results. Never send an area name alone.
@@ -14,7 +17,7 @@ A cyborg only knows what it can see and what you tell it. In the playtest a cybo
 5. If the check says no route, fix that first. Do not send the cyborg to find out.
 
 ## The message
-Send it on AI Private (`say_radio`, channel "AI Private", start with the cyborg's name). Always include:
+Send it on binary (`say_radio`, channel "Binary", start with the cyborg's name). Always include:
 - the task in one verb ("rescue", "weld", "repair")
 - the cyborg's current coordinates and the destination coordinates
 - the target by name and coordinates

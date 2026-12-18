@@ -59,8 +59,8 @@
 /// Longest text value kept when saving the full data of an interface.
 #define AI_API_UI_FULL_TEXT 300
 
-/// Leaf values compared when summarising what an action changed.
-#define AI_API_UI_MAX_SNAPSHOT_LEAVES 300
+/// Leaf values compared when summarising what an action changed. Large, so a big interface (an air alarm) is compared whole.
+#define AI_API_UI_MAX_SNAPSHOT_LEAVES 3000
 /// Changed values listed after an action.
 #define AI_API_UI_MAX_DIFF_LINES 15
 /// Longest value shown in a diff line.
@@ -70,3 +70,10 @@
 #define AI_API_UI_MAX_LISTED_ACTIONS 40
 /// Things listed by list_interfaces.
 #define AI_API_UI_MAX_LISTED_TARGETS 25
+
+/// Handles listed when an action names a device the interface does not have.
+#define AI_API_UI_MAX_LISTED_HANDLES 12
+/// Keys that name an entry of a list of devices, tried in order, so changes read "scrubbers[#7].power" and not "scrubbers[1].power".
+#define AI_API_UI_ENTRY_LABEL_KEYS list("refID", "ref", "gas_id", "id", "name")
+/// Longest label of a list entry in a changed path.
+#define AI_API_UI_MAX_ENTRY_LABEL 24

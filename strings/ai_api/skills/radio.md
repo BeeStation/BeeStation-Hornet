@@ -22,7 +22,7 @@ audience: both
 | `:v` | Service | bartender, chef, janitor, clown and so on |
 | `:q` | Exploration | exploration team |
 | `:o` | AI Private | AIs, cyborgs and secbots; the crew does not hear it |
-| `:b` | Binary | silicons only (AI and cyborgs); ordinary crew cannot hear it |
+| `:b` | Binary | silicons only (AI, cyborgs, pAIs); crew cannot hear it, but rogue or other AIs' silicons can |
 | `:h` | Department | the first channel of your radio; for an AI with a holopad it speaks through the holopad instead |
 | `:i` | Intercom | the nearest intercom |
 | `:t` | Syndicate | only radios with Syndicate access; a malfunctioning AI has it |
@@ -36,6 +36,6 @@ audience: both
 
 ## Etiquette and use
 - Use the department channel when only that department needs the news. Use Common for station-wide matters. Use Command for command-level orders and secrets.
-- AI Private and binary are good for talking to your cyborgs without the crew hearing.
+- Binary (`:b`) is for talking to your cyborgs without the crew hearing. Other silicons may hear it: no malf secrets in plain words.
 - Keep messages short. Many people hear everything on Common.
 - Your auto-announce setting decides which channel automatic announcements (such as stating laws or arrivals) use.

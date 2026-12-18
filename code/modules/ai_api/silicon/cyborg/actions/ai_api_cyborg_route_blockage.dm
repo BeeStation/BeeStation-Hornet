@@ -70,4 +70,6 @@
 	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, goal)
 	if(plan.refusal)
 		return plan.refusal
+	if(plan.partial_to)
+		return plan.describe_partial(TRUE)
 	return "A route of [length(plan.path)] steps exists, but the walk was cut off: something solid or a door closed in the way. Try cyborg_move_to again, or look with cyborg_look."

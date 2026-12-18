@@ -18,4 +18,4 @@ Items: "cable coil", "hydraulic crowbar", "floor tile", "multitool", "powered wi
 
 ## Check
 cyborg_select_tool "multitool", cyborg_use_tool_on the cable direction: it reports the network power. If it is zero or the area is still dark, find the next gap.
-Report the repaired spot to your AI on AI Private. If the coil is out, say so.
+Report the repaired spot to your AI on binary. If the coil is out, say so.

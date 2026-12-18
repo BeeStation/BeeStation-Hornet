@@ -63,6 +63,17 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 	var/obj/machinery/machine = target
 	if(!machine.can_interact(user))
 		return "The [machine.name] will not let you use it: it is unpowered, broken, has its panel open or does not accept silicon control. Try another machine, or restore its power."
+	return get_air_alarm_problem(target)
+
+/// Returns why an air alarm refuses silicon control, in words the model can act on, or null. The alarm's own ui_status and ui_act still decide.
+/datum/ai_api_ui_bridge/proc/get_air_alarm_problem(datum/target)
+	var/obj/machinery/airalarm/alarm = target
+	if(!istype(alarm))
+		return null
+	if(alarm.aidisabled)
+		return "The [alarm.name] has AI control switched off (its AI control wire is cut), so no silicon can use it remotely. An engineer must mend the wire, or use it in person."
+	if(alarm.shorted)
+		return "The [alarm.name] is shorted out and cannot be used until it is repaired."
 	return null
 
 /**

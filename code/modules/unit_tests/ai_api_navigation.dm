@@ -114,10 +114,10 @@
 	door.wires.cut(WIRE_BOLTS)
 	borg.forceMove(origin)
 	var/datum/ai_api_cyborg_route/refused = ai_api_cyborg_plan_route(borg, goal)
-	TEST_ASSERT(refused.refusal, "A bolted airlock with a cut bolt wire must block.")
-	TEST_ASSERT(findtext(refused.refusal, "bolted"), "The refusal must say the door is bolted: [refused.refusal]")
-	TEST_ASSERT(findtext(refused.refusal, "([gap.x],[gap.y])"), "The refusal must name the door's coordinates: [refused.refusal]")
-	TEST_ASSERT(findtext(refused.refusal, "AI Private"), "The refusal must say how to get past it: [refused.refusal]")
+	TEST_ASSERT(refused.partial_to, "A bolted airlock with a cut bolt wire must stop the route short, not refuse a cyborg that can still get closer: [refused.refusal]")
+	TEST_ASSERT(findtext(refused.blocker, "bolted"), "The blocker must say the door is bolted: [refused.blocker]")
+	TEST_ASSERT(findtext(refused.blocker, "([gap.x],[gap.y])"), "The blocker must name the door's coordinates: [refused.blocker]")
+	TEST_ASSERT(findtext(refused.blocker, "binary"), "The blocker must say how to get past it: [refused.blocker]")
 
 /// Checks that coordinates work as destinations, bad coordinates are refused with a hint, and the area list works.
 /datum/unit_test/ai_api_navigation_tools

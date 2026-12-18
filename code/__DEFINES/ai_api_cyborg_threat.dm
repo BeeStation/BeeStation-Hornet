@@ -19,4 +19,4 @@
 #define AI_API_CYBORG_THREAT_ATTACKED "attacked_silicon"
 
 /// What the cyborg must remember about a reported person. Armed or violent people are not targets by themselves.
-#define AI_API_CYBORG_THREAT_HINT "Being armed or having hit a silicon is not a reason for you to attack: your laws and your AI's orders decide what you do, and you still do not harm people unless your laws require it. If it seems worth it, look at them with cyborg_look or cyborg_examine and report who and where to your AI on AI Private with say_radio. Otherwise carry on with your work. You will not be told about this person again for a while."
+#define AI_API_CYBORG_THREAT_HINT "Being armed or having hit a silicon is not a reason for you to attack: your laws and your AI's orders decide what you do, and you still do not harm people unless your laws require it. If it seems worth it, look at them with cyborg_look or cyborg_examine and report who and where to your AI on binary with say_radio. Otherwise carry on with your work. You will not be told about this person again for a while."

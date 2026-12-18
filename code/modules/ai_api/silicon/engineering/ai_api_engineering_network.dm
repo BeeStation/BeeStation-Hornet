@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/engineering/pipe_trace/network
 	name = "pipe_network"
-	description = "Map the pipe network a device or pipe is on: devices with (x,y), state, ports and network, links between networks, gas and pressure per network. Target must be on a camera-covered tile. Long maps come in pages."
+	description = "Map the pipe networks around a device or pipe: devices with (x,y), state and ports, links between networks, gas per network. Paged."
 
 /datum/ai_api_tool/awareness/engineering/pipe_trace/network/build_input_schema()
 	return make_schema(list(
@@ -78,7 +78,7 @@
 		for(var/obj/machinery/atmospherics/components/device as anything in network.other_atmos_machines)
 			if(is_vent(device))
 				continue
-			lines += "  [device.name] [handle_tag(viewer, device)] ([device.x],[device.y]) [describe_ports(device, network, networks)]: [describe_state(device)]"
+			lines += "  [name_with_handle(viewer, device)] ([device.x],[device.y]) [describe_ports(device, network, networks)]: [describe_state(device)]"
 			if(length(device.parents) > 1)
 				links[device] = TRUE
 		var/summary = describe_vent_counts(network)
@@ -87,7 +87,7 @@
 	if(length(links))
 		lines += "Links between networks:"
 		for(var/obj/machinery/atmospherics/components/device as anything in links)
-			lines += "  [device.name] [handle_tag(viewer, device)] ([device.x],[device.y]) [describe_ports(device, null, networks)]"
+			lines += "  [name_with_handle(viewer, device)] ([device.x],[device.y]) [describe_ports(device, null, networks)]"
 	if(findtext(lines.Join(), AI_API_ENG_LINK_ARROW))
 		lines += get_follow_hint()
 	return lines

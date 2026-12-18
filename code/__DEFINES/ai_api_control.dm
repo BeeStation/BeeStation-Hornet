@@ -1,6 +1,6 @@
 // Input limits and extra menu entries of the AI API control verb.
 #define AI_API_CONTROL_TITLE "AI API Control"
-#define AI_API_CONTROL_MAX_BATCH 50
+#define AI_API_CONTROL_MAX_BATCH 100
 #define AI_API_CONTROL_MIN_TOKENS 16
 #define AI_API_CONTROL_MAX_TOKENS 64000
 #define AI_API_CONTROL_MAX_CONCURRENT 20

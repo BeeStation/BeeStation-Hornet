@@ -62,19 +62,21 @@
 		return "\"[query]\" matches several visible things: [describe_candidates(matches)]. Use a longer name or give coordinates \"x,y\"."
 	return "\"[query]\" is not coordinates, an area on the cyborg's level or a visible thing. Give \"x,y\" (for example from search_view), an area name from camera_list, or a name your eye can see."
 
-/// Returns the route text: the path, or if the doors stop the cyborg, the way it would go if they let it.
+/// Returns the route text: the path, or if the cyborg cannot reach the goal, where it would get to and what blocks it. It is the plan the cyborg's own move follows.
 /datum/ai_api_tool/awareness/cyborg_route_check/proc/describe_route(mob/living/silicon/ai/ai, mob/living/silicon/robot/borg, turf/goal, label)
 	var/header = "[strip_html_simple(borg.real_name, AI_API_COORD_MAX_QUERY_LENGTH)] [ai_api_coord_text(borg)] to [label]"
 	if(get_turf(borg) == goal)
 		return success("[header]: already there.")
-	var/list/path = get_path_to(borg, goal, AI_API_COORD_PATH_LENGTH, 0, ai_api_cyborg_access(borg))
-	var/blocked = FALSE
-	if(!length(path))
-		blocked = TRUE
-		path = ai_api_route_path_ignoring_doors(get_turf(borg), goal)
-	if(!length(path))
-		return error("[header]: no walkable route even through doors; it is sealed off by walls or space, or farther than [AI_API_COORD_PATH_LENGTH] steps. Pick another destination.")
-	var/list/lines = list("[header]: [length(path)] steps[blocked ? ", BLOCKED by a door" : ""]. Via [describe_waypoints(path)].")
+	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, goal)
+	if(plan.refusal)
+		return error("[header]: [plan.refusal]")
+	var/list/path = plan.path
+	var/list/lines = list()
+	if(plan.partial_to)
+		lines += "[header]: [plan.tube_from ? plan.describe_tube() : ""][plan.describe_partial(TRUE)]"
+		lines += "The walk is [length(path)] steps. Via [describe_waypoints(path)].[plan.describe_space()]"
+	else
+		lines += "[header]: [length(path)] steps. [plan.tube_from ? plan.describe_tube() : ""]Via [describe_waypoints(path)].[plan.describe_space()]"
 	lines += ai_api_route_door_lines(ai, borg, path)
 	return success(lines.Join("\n"))
 

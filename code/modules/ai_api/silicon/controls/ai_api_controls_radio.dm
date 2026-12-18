@@ -28,9 +28,9 @@
 		if(input?["channel"])
 			return error("\"channel\" is not one of your channels. Use one of: [english_list(channel_names)], or leave it out to list their states.")
 		return success(describe_channels(ai, radio))
-	var/enabled = get_number_arg(input, "enabled", FALSE, TRUE)
+	var/enabled = get_bool_arg(input, "enabled")
 	if(isnull(enabled))
-		return error("\"enabled\" is missing or not a boolean. Set it to true to listen on [channel] or false to stop.")
+		return error("[describe_bool_arg_problem(input, "enabled")] Set it to true to listen on [channel] or false to stop.")
 	if(is_listening(ai, radio, channel) != !!enabled)
 		// Same flip as the radio's "channel" interface action, which has no checks of its own.
 		radio.channels[channel] ^= RADIO_CHANNEL_LISTENING_BIT

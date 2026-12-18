@@ -13,7 +13,7 @@ Signs: cyborg_door_control says AI control is disabled, or the status light says
 3. cyborg_wires action=list. Wires show colour and CUT or intact. Colours are random each round: never assume them.
 4. cyborg_select_tool the wirecutters. For every CUT wire: cyborg_wires action=mend wire=<colour>. The result shows which status lights changed; wait for "The AI connection light is on."
 5. cyborg_select_tool the screwdriver, cyborg_wires action=panel_close.
-6. Tell your AI on AI Private with the door's coordinates: "Door at (x,y): AI wire mended, AI connection light on, you have control again."
+6. Tell your AI on binary with the door's coordinates: "Door at (x,y): AI wire mended, AI connection light on, you have control again."
 If the panel will not open, the door may be reinforced: tell your AI.
 
 ## Mending

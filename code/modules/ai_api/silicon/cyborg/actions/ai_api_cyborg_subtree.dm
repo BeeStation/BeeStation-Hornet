@@ -44,6 +44,9 @@
 
 /// Walks onto a turf, or up beside anything else.
 /datum/ai_planning_subtree/ai_api_cyborg_task/proc/queue_move(datum/ai_controller/ai_api_cyborg/borg_controller)
+	if(borg_controller.is_riding_tube())
+		borg_controller.queue_behavior(/datum/ai_behavior/ai_api_borg_task/ride, BB_API_BORG_MOVE_TARGET)
+		return
 	var/atom/target = borg_controller.blackboard[BB_API_BORG_MOVE_TARGET]
 	if(borg_controller.needs_hops(target))
 		queue_hop(borg_controller)

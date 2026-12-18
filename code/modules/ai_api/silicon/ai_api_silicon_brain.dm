@@ -42,11 +42,13 @@
 	RegisterSignal(silicon_pawn, COMSIG_SILICON_LAWS_CHANGED, PROC_REF(on_laws_changed))
 	RegisterSignal(silicon_pawn, COMSIG_MOB_LOGIN, PROC_REF(on_pawn_login))
 	register_damage_signals(silicon_pawn)
+	ai_api_get_opinions().watch(silicon_pawn)
 
 /// Stops listening to everything register_pawn_signals() listens to.
 /datum/ai_api_brain/silicon/proc/unregister_pawn_signals(mob/living/silicon/silicon_pawn)
 	UnregisterSignal(silicon_pawn, list(COMSIG_SILICON_LAWS_CHANGED, COMSIG_MOB_LOGIN))
 	unregister_damage_signals(silicon_pawn)
+	ai_api_get_opinions().unwatch(silicon_pawn)
 
 /// Humans have priority: a player logging into the AI ends the API's control.
 /datum/ai_api_brain/silicon/proc/on_pawn_login(datum/source)
@@ -55,9 +57,23 @@
 	qdel(src)
 
 
-/// Tells the model the laws changed and records the new laws in the activity log.
+/// The pending timer that reports a burst of law changes once. Absolute var path so the brain file does not need editing.
+/datum/ai_api_brain/silicon/var/law_change_timer
+
+/// Plans one law change event for after the changes stop. A purge changes the laws many times in a few seconds.
 /datum/ai_api_brain/silicon/proc/on_laws_changed(datum/source, announce)
 	SIGNAL_HANDLER
+	deltimer(law_change_timer)
+	law_change_timer = addtimer(CALLBACK(src, PROC_REF(report_law_change)), AI_API_SILICON_LAW_CHANGE_DEBOUNCE, TIMER_STOPPABLE)
+
+/// Tells the model the laws changed, once, and records the new laws in the activity log. Replaces a law change event it has not read yet.
+/datum/ai_api_brain/silicon/proc/report_law_change()
+	law_change_timer = null
+	if(!is_attached() || !events)
+		return
+	for(var/datum/ai_api_event/event as anything in events.Copy())
+		if(event.kind == AI_API_EVENT_LAW_CHANGE)
+			events -= event
 	queue_event(AI_API_EVENT_LAW_CHANGE, AI_API_SILICON_LAW_CHANGE_TEXT)
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_LAW_CHANGE, get_laws_text())
 
@@ -77,6 +93,7 @@
 		AI_API_SILICON_MEMORY_PROMPT,
 		ai_api_get_ticket_prompt(),
 		get_cyborg_prompt(),
+		ai_api_get_opinion_prompt(),
 	)
 
 /// Returns the index of the skills for this brain's audience that the model can read with read_skill. Sorted, so the cached prefix stays stable.
@@ -120,6 +137,7 @@
 		/datum/ai_api_tool/awareness/engineering/supermatter_status/checklist,
 		/datum/ai_api_tool/awareness/engineering/pipe_trace/network,
 		/datum/ai_api_tool/awareness/engineering/pipe_trace/vents,
+		/datum/ai_api_tool/awareness/engineering/pipe_trace/layout,
 		/datum/ai_api_tool/awareness/power/trace,
 		/datum/ai_api_tool/awareness/power/cable_scan,
 		/datum/ai_api_tool/awareness/power/solar_status,
@@ -153,6 +171,7 @@
 		/datum/ai_api_tool/awareness/interface/open_interface,
 		/datum/ai_api_tool/awareness/interface/interface_action,
 		/datum/ai_api_tool/awareness/interface/interface_set_power,
+		/datum/ai_api_tool/awareness/interface/air_alarm,
 		// Large output saved by other tools
 		/datum/ai_api_tool/reference/search_reference,
 		/datum/ai_api_tool/reference/read_reference,
@@ -171,6 +190,8 @@
 		/datum/ai_api_tool/game_reference/list_subtypes,
 		/datum/ai_api_tool/memory,
 		/datum/ai_api_tool/task_list,
+		/datum/ai_api_tool/report_issue,
+		/datum/ai_api_tool/person_opinion,
 		// Out-of-character help tickets
 		/datum/ai_api_tool/ticket/mentor_help,
 		/datum/ai_api_tool/ticket/admin_help,

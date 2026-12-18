@@ -37,7 +37,7 @@
 
 /// How many queued events are combined into one request.
 /datum/config_entry/number/ai_api_max_batch
-	config_entry_value = 5
+	config_entry_value = 30
 	min_val = 1
 	max_val = AI_API_MAX_BATCH_LIMIT
 	protection = CONFIG_ENTRY_LOCKED

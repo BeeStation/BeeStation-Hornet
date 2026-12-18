@@ -10,7 +10,7 @@ The crystal sits in `Supermatter Chamber` (airlocks at (-5,0) and (-2,0)) in the
 - Sensor `supermatter engine chamber gas sensor` (-1,0). Ordinary air at start.
 - `Gas to Filter` here is a **volume pump** (-6,0), **off** at start: turn it on (`power`) and set `rate` (litres per second, up to 200).
 - Filters: critical `nitrogen filter` at (4,3) (**nitrogen**) and an unset filter at (4,-2). Both **off**. A mixer at (11,5), **off**.
-- Nitrogen canisters (-3,-3), (-3,3); `External Gas to Loop` pumps (-4,-3), (-4,3), **off**. `Atmos to Gas` pump (-6,-6), **off**.
+- Nitrogen canisters (-3,-3), (-3,3); `External Gas to Loop` pumps (-4,-3), (-4,3), **off**: turn them on at max pressure (4500). A wrenched canister feeds the pipes by itself; its valve only vents to the air. `Atmos to Gas` pump (-6,-6), **off**.
 - Freezers: (13,4), (0,12), (1,12), **off**. Heaters in the same area (-9,13), (-15,13): do not turn them on.
 - Valves: `Cooling Bypass Valve` (3,5) and `Supplemental Cooling Valve` at (-1,6), (3,8), (2,10), all digital and **closed**. There is **no** `Cooling Loop Valve`. `SM Coolant Loop` (-11,13) is an ordinary manual valve (state not read), in the atmospherics area. Digital valves: `ai_click`. Manual valves: ask crew or a cyborg.
 - Emitters, six, welded, **off**: (8,-6), (8,-4), (8,-3), (14,-6), (14,-4), (14,-2). They sit behind the `Laser Room` door (7,-1). Four spare unwelded emitters are at (-4,11), (-3,11), (-4,12), (-3,12).

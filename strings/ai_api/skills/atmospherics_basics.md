@@ -35,7 +35,7 @@ Map layouts differ: confirm a pump exists with list_interfaces, and with `pipe_t
 Use open_interface first to read the live values, then interface_action. After a change, open_interface again and compare.
 - **Vents** (supply, release gas): action via the room's air alarm: `power`, `direction`, `incheck`, `excheck`, `set_internal_pressure`, `set_external_pressure`, `overclock`. Direction `1` releases, `0` siphons.
 - **Scrubbers** (remove gas): `power`, `scrubbing` (`1` scrubbing, `0` siphoning everything), `widenet` (reach neighbouring rooms), `toggle_filter`.
-Vents and scrubbers are controlled through the room's air alarm interface; their refs appear in its data.
+Vents and scrubbers are controlled with the `air_alarm` tool (one call sets all of a room's scrubbers or vents), for example `air_alarm target "#N" scrubbers {gases:"all", widenet:false} vents {checks:"internal", internal_target:0}`. The alarm's own interface still lists their refs.
 
 ## Air alarm modes
 Selected modes set every vent and scrubber in the room's area. Names: Filtering (default), Automated, Contaminated, Draught, Regulate, Refill, Cycle, Siphon, Panic Siphon, Off, and emagged-only Flood and Vent siphon. Details and how to pick: `air_alarms`.
@@ -43,4 +43,5 @@ Selected modes set every vent and scrubber in the room's area. Names: Filtering 
 ## Checks
 - A room reads wrong: use `atmos_scan(target)` on the room or a machine for gas readings.
 - Pipe seems dead: `pipe_trace(target)` shows what connects; a pump with `power` off does nothing.
-- Never turn pumps up to max to be safe: overpressure ruptures pipes and floods rooms.
+- Do not turn pumps up to max to be safe: overpressure ruptures pipes and floods rooms. The exception is the supermatter's `External Gas to Loop` canister injection pumps, which are set to max.
+- A canister wrenched onto a connector releases into the pipes by itself. Its valve releases into the room air instead: leave it closed.

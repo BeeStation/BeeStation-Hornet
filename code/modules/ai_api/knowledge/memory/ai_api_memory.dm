@@ -29,6 +29,8 @@
 #define AI_API_MEMORY_LINE_NUMBER_WIDTH 6
 /// Bytes per kilobyte, for the sizes in a directory view.
 #define AI_API_MEMORY_BYTES_PER_KB 1024
+/// Most files named in the one-line summary of the memory.
+#define AI_API_MEMORY_SUMMARY_MAX_FILES 15
 
 /// The root every memory path starts with.
 #define AI_API_MEMORY_ROOT_PATH "/memories"

@@ -17,13 +17,15 @@
 	var/query = get_text_arg(input, "intercom", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!query)
 		return error("\"intercom\" is missing, empty or too long. Give the name of an intercom in view (see look), or one you listen to (see list_listening).")
-	var/enabled = get_number_arg(input, "enabled", FALSE, TRUE)
+	var/enabled = get_bool_arg(input, "enabled")
 	if(isnull(enabled))
-		return error("\"enabled\" is missing or not a boolean. Set it to true to listen through the intercom or false to stop.")
+		return error("[describe_bool_arg_problem(input, "enabled")] Set it to true to listen through the intercom or false to stop.")
 	var/datum/ai_api_brain/ai/ai_brain = brain
 	if(!enabled)
 		return stop_listening(ai, ai_brain, query)
-	var/stealth = !(isnum(input?["stealth"]) && !input["stealth"])
+	var/stealth = get_bool_arg(input, "stealth", TRUE)
+	if(isnull(stealth))
+		return error(describe_bool_arg_problem(input, "stealth"))
 	return start_listening(ai, ai_brain, query, stealth)
 
 /// Stops listening through the intercom that the query names, if there is one.

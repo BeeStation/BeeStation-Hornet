@@ -40,6 +40,9 @@
 	if(!isnull(handled))
 		var/found = matcher.find_handled(handled, seen, "thing with an interface")
 		return istext(found) ? list(null, found) : list(found, null)
+	var/list/at_spot = find_at_coords(query, matcher)
+	if(at_spot)
+		return at_spot
 	var/list/matches = matcher.find_matches(assoc_to_keys(own), query)
 	if(length(matches) == 1)
 		return list(own[matches[1]], null)
@@ -49,6 +52,22 @@
 	if(length(matches) > 1)
 		return list(null, "\"[query]\" matches several things: [matcher.describe_candidates(matches)]. Use a longer name.")
 	return list(seen[matches[1]], null)
+
+/// Returns list(object, null) or list(null, reason) for a query written as "x,y", or null if it is not coordinates. Only things in view on that tile are found.
+/datum/ai_api_ui_targets/proc/find_at_coords(query, datum/ai_api_tool/awareness/matcher)
+	var/turf/center = scan?.center
+	var/turf/spot = center ? ai_api_parse_coords(query, center.z) : null
+	if(!spot)
+		return null
+	var/list/here = list()
+	for(var/label in seen)
+		if(get_turf(seen[label]) == spot)
+			here += label
+	if(length(here) == 1)
+		return list(seen[here[1]], null)
+	if(!length(here))
+		return list(null, "Nothing with an interface at [ai_api_coord_text(spot)] is in view. Call list_interfaces for what is in view, or name the thing.")
+	return list(null, "Several things with an interface are at [ai_api_coord_text(spot)]: [matcher.describe_candidates(here)]. Use a name or a handle.")
 
 /// Returns where a thing in view is relative to the eye, as text.
 /datum/ai_api_ui_targets/proc/describe_position(atom/thing)

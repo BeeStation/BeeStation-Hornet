@@ -30,15 +30,20 @@
 	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, destination_turf)
 	if(plan.refusal)
 		return error("No route to [label], [straight] tiles away. [plan.refusal]")
-	return describe_route(borg, label, straight, plan.path)
+	var/datum/ai_api_tool_result/described = describe_route(borg, label, straight, plan.path, plan)
+	if(!plan.partial_to || described.is_error)
+		return described
+	return success("[plan.describe_partial(TRUE)] [described.text]")
 
-/// Returns the result for a route that was found: its lengths, areas and doors, or an error if a door on it cannot be passed.
-/datum/ai_api_tool/borg_action/route/proc/describe_route(mob/living/silicon/robot/borg, label, straight, list/path)
+/// Returns the result for a route that was found: its lengths, areas, doors and space, or an error if a door on it cannot be passed. A partial plan is described up to where it ends.
+/datum/ai_api_tool/borg_action/route/proc/describe_route(mob/living/silicon/robot/borg, label, straight, list/path, datum/ai_api_cyborg_route/plan)
 	var/list/doors = ai_api_cyborg_describe_doors(path, ai_api_cyborg_access(borg))
 	var/list/blockers = doors[2]
 	var/summary = "Route to [label]: [straight] tiles straight, [length(path)] steps, about [ai_api_cyborg_travel_seconds(borg, length(path))]s. Areas: [describe_areas(path)]."
+	if(plan)
+		summary += plan.describe_space(plan.needs_thrusters() && borg.ionpulse && !borg.ionpulse_on)
 	if(length(blockers))
-		return error("[summary] Blocked by door: [english_list(blockers.Copy(1, min(length(blockers), AI_API_BORG_ROUTE_MAX_DOORS) + 1))]. To get past: ask your AI on AI Private to open or unbolt it, or pick another way (cyborg_list_areas).")
+		return error("[summary] Blocked by door: [english_list(blockers.Copy(1, min(length(blockers), AI_API_BORG_ROUTE_MAX_DOORS) + 1))]. To get past: ask your AI on binary to open or unbolt it, or pick another way (cyborg_list_areas).")
 	var/list/entries = doors[1]
 	if(length(entries))
 		summary += " Doors: [english_list(entries.Copy(1, min(length(entries), AI_API_BORG_ROUTE_MAX_DOORS) + 1))]."

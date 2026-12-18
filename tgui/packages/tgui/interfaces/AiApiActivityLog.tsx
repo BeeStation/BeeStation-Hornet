@@ -45,6 +45,7 @@ const KIND_EVENT = 'event';
 const KIND_USAGE = 'usage';
 const KIND_ERROR = 'error';
 const KIND_COMPACTION = 'compaction';
+const KIND_ISSUE = 'issue';
 const SPEECH_KINDS = ['say', 'model text'];
 const DEFAULT_HIDDEN_KINDS = [KIND_USAGE];
 
@@ -197,6 +198,13 @@ const EntryBody = (props: { row: Row }) => {
         }}
       >
         “{entry.text}”
+      </Box>
+    );
+  }
+  if (entry.kind === KIND_ISSUE) {
+    return (
+      <Box color="orange" bold style={{ whiteSpace: 'pre-wrap' }}>
+        ⚑ Issue report: {entry.text}
       </Box>
     );
   }

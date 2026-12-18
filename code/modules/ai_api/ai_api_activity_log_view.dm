@@ -22,6 +22,7 @@ GLOBAL_LIST_INIT(ai_api_activity_kinds, list(
 	AI_API_ACTIVITY_ERROR,
 	AI_API_ACTIVITY_CONTROL,
 	AI_API_ACTIVITY_USAGE,
+	AI_API_ACTIVITY_ISSUE,
 ))
 
 /client/proc/ai_api_activity_log()

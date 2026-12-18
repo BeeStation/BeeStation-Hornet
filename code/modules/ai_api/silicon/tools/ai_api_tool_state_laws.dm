@@ -8,7 +8,7 @@
 	return make_schema(
 		list(
 			"channel" = text_property("Radio channel."),
-			"include_zeroth" = list("type" = "boolean", "description" = "State law 0 too. Default true."),
+			"include_zeroth" = list("type" = "boolean", "description" = "State law 0 too. Default false: law 0 is often secret."),
 		),
 		list("channel"),
 	)
@@ -25,7 +25,9 @@
 	var/problem = get_speech_problem(speaker) || get_radio_problem(speaker)
 	if(problem)
 		return error(problem)
-	var/include_zeroth = !(isnum(input?["include_zeroth"]) && !input["include_zeroth"])
+	var/include_zeroth = get_bool_arg(input, "include_zeroth", FALSE)
+	if(isnull(include_zeroth))
+		return error(describe_bool_arg_problem(input, "include_zeroth"))
 	speaker.laws_sanity_check()
 	var/list/lines = list("Current Active Laws:") + speaker.laws.get_law_list(include_zeroth = include_zeroth, show_numbers = TRUE, render_html = FALSE)
 	for(var/i in 1 to min(length(lines), AI_API_SILICON_MAX_STATED_LINES))

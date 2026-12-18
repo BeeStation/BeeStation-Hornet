@@ -18,4 +18,4 @@
 	for(var/obj/item/candidate in borg.model?.modules)
 		if(candidate.tool_behaviour == quality)
 			return "Select \"[strip_html_simple(candidate.name, AI_API_BORG_MAX_QUERY_LENGTH)]\" with cyborg_select_tool."
-	return "Your model carries none. Ask your AI on AI Private to send an Engineering cyborg, which has all three wire tools."
+	return "Your model carries none. Ask your AI on binary to send an Engineering cyborg, which has all three wire tools."

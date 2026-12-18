@@ -2,7 +2,7 @@
  * The brain that plays a cyborg.
  *
  * A cyborg is a subagent of the AI: it runs on the cheaper cyborg model, takes orders from its connected AI over
- * AI Private and asks that AI questions there. It hears through ai_api_cyborg_hearing.dm, describes itself in
+ * binary and asks that AI questions there. It hears through ai_api_cyborg_hearing.dm, describes itself in
  * ai_api_cyborg_context.dm and acts through its tools.
  */
 /datum/ai_api_brain/cyborg
@@ -20,7 +20,6 @@
 	robot_pawn.ai_api_brain = src
 	source_name = robot_pawn.real_name
 	register_pawn_signals(robot_pawn)
-	ensure_ai_private_channel(robot_pawn)
 	ai_api_attach_cyborg_controller(robot_pawn)
 
 /datum/ai_api_brain/cyborg/detach(reason)
@@ -44,22 +43,6 @@
 	if(robot_pawn.stat == DEAD || robot_pawn.client || robot_pawn.lockcharge)
 		return FALSE
 	return robot_pawn.cell && robot_pawn.cell.charge > 0
-
-/**
- * Gives the cyborg's radio the AI Private channel, as an AI shell gets its AI's channels.
- *
- * Cyborgs have no encryption key for it by default, and without it neither side of the conversation could be heard.
- */
-/datum/ai_api_brain/cyborg/proc/ensure_ai_private_channel(mob/living/silicon/robot/robot_pawn)
-	var/obj/item/radio/borg_radio = robot_pawn.radio
-	if(!borg_radio)
-		return
-	LAZYINITLIST(borg_radio.channels)
-	if(borg_radio.channels[RADIO_CHANNEL_AI_PRIVATE])
-		return
-	borg_radio.channels[RADIO_CHANNEL_AI_PRIVATE] = TRUE
-	borg_radio.secure_radio_connections[RADIO_CHANNEL_AI_PRIVATE] = add_radio(borg_radio, GLOB.radiochannels[RADIO_CHANNEL_AI_PRIVATE])
-	borg_radio.subspace_transmission = TRUE
 
 /datum/ai_api_brain/cyborg/get_system_prompt()
 	var/base_prompt = ..()
@@ -116,6 +99,7 @@
 		/datum/ai_api_tool/borg_action/deconstruct,
 		/datum/ai_api_tool/borg_action/route,
 		/datum/ai_api_tool/borg_action/list_areas,
+		/datum/ai_api_tool/borg_action/list_transit,
 		/datum/ai_api_tool/borg_action/drag_to,
 		/datum/ai_api_tool/borg_action/carry,
 		/datum/ai_api_tool/borg_action/drop_rider,
@@ -126,6 +110,7 @@
 		/datum/ai_api_tool/awareness/engineering/atmos_scan/cyborg,
 		/datum/ai_api_tool/awareness/engineering/pipe_trace/cyborg,
 		/datum/ai_api_tool/awareness/engineering/pipe_trace/vents/cyborg,
+		/datum/ai_api_tool/awareness/engineering/pipe_trace/layout/cyborg,
 		/datum/ai_api_tool/awareness/engineering/supermatter_status/cyborg,
 		/datum/ai_api_tool/awareness/engineering/supermatter_status/checklist/cyborg,
 		/datum/ai_api_tool/awareness/power/trace/cyborg,
@@ -141,8 +126,10 @@
 		/datum/ai_api_tool/awareness/interface/list_interfaces/cyborg,
 		/datum/ai_api_tool/awareness/interface/open_interface/cyborg,
 		/datum/ai_api_tool/awareness/interface/interface_action/cyborg,
+		/datum/ai_api_tool/awareness/interface/air_alarm,
 		/datum/ai_api_tool/check_handles,
 		// Out-of-character knowledge
 		/datum/ai_api_tool/read_skill,
 		/datum/ai_api_tool/task_list,
+		/datum/ai_api_tool/report_issue,
 	)

@@ -9,7 +9,7 @@ Numbers and thresholds are explained in `supermatter_basics`. Responses are in `
 ## What you can read
 - `supermatter_status`: integrity, power (EER), temperature, gases. Call it to check; do not guess from old values.
 - `atmos_scan(target)`: gas, pressure and temperature of one device. Useful targets: the `supermatter engine chamber gas sensor` (every map has one in the chamber), the `Gas to Filter` pump, the freezers and the nitrogen canisters.
-- `pipe_trace(target)`: what a pump, valve or filter connects to, when you doubt the loop.
+- `pipe_trace(target, port)`: what a pump, valve or filter connects to and where each port leads; `pipe_layout(target)` shows where pipes run and lists OPEN END breaks in the loop.
 - Radio you hear: the crystal itself speaks. "Danger! Crystal hyperstructure integrity faltering" (Engineering) is damage rising. "Crystalline hyperstructure returning to safe operating parameters" is healing. "CRYSTAL DELAMINATION IMMINENT" on Common is integrity 25% or lower. A countdown with seconds is the end.
 - Delamination type warnings: "Critical coolant mass reached" (too much gas, singularity), "Charge inertia chain reaction in progress" (too much power, tesla).
 - `look` and `examine` through a camera of the crystal: the light turns **red** when oxygen, plasma or similar heat-power gases dominate, and **cyan** while a tesla delamination is selected. A glowing "causality field" means the final countdown is running.

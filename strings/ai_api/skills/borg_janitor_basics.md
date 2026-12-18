@@ -11,4 +11,4 @@ Items: "advanced mop", "built-in soap", "custodial holobarrier projector", "ligh
 3. A single spot: cyborg_use_tool_on it. Soap works the same ("built-in soap").
 4. A wet floor can make people slip: put a barrier with "custodial holobarrier projector" on the tile (cyborg_use_tool_on the tile by direction or "here").
 5. Dark areas: see borg_lights.
-6. Do not clean a crime scene (blood and bodies around a dead person) before telling your AI: it may be evidence. Ask on AI Private if unsure.
+6. Do not clean a crime scene (blood and bodies around a dead person) before telling your AI: it may be evidence. Ask on binary if unsure.

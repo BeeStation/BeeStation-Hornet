@@ -26,7 +26,7 @@
 #AI_API_POLL_INTERVAL 10
 
 ## How many queued events are combined into a single request.
-#AI_API_MAX_BATCH 5
+#AI_API_MAX_BATCH 30
 
 ## max_tokens sent with each request. Thinking tokens count toward it, so keep it generous.
 #AI_API_MAX_TOKENS 8000

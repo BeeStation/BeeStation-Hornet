@@ -74,9 +74,13 @@
 	for(var/i in 1 to length(steps))
 		var/datum/ai_api_sm_step/step = steps[i]
 		lines += "[i]. [step.status][step == next ? " [AI_API_SM_NEXT]" : ""] [step.name]: [step.detail]"
-		for(var/fix in step.fixes)
-			lines += "   Fix: [fix]"
-	lines += "Toggles flip the state: read the state first and check it again after. Emitters only once steps 1 to [length(steps) - 2] are DONE."
+		if(step.status == AI_API_SM_DONE)
+			continue
+		for(var/fix_index in 1 to min(length(step.fixes), AI_API_SM_MAX_FIXES))
+			lines += "   Fix: [step.fixes[fix_index]]"
+		if(length(step.fixes) > AI_API_SM_MAX_FIXES)
+			lines += "   ...and [length(step.fixes) - AI_API_SM_MAX_FIXES] more of the same kind after these."
+	lines += "Run this again after each fix. Emitters only once steps 1 to [length(steps) - 2] are DONE."
 	return lines.Join("\n")
 
 /// Returns "name (x,y)" for a thing, the way the model should name it.
@@ -101,14 +105,20 @@
 /// Returns the fix text for switching a machine's power (pumps, filters, freezers) on or off.
 /datum/ai_api_sm_checker/proc/fix_power(obj/machinery/machine, goal, turn_on = TRUE)
 	if(for_cyborg)
-		return "[goal]: cyborg_move_to ([machine.x],[machine.y]), then cyborg_interface_action on \"[target_name(machine)]\" with action power. It toggles: read first."
-	return "[goal]: camera_goto \"[machine.x],[machine.y]\", then interface_set_power target \"[target_name(machine)]\" on [turn_on ? "true" : "false"]."
+		return "[goal]: cyborg_move_to ([machine.x],[machine.y]), then cyborg_interface_action target \"[target_name(machine)]\" action power (it toggles: read first)."
+	return "[goal]: interface_set_power target \"[target_name(machine)]\" on [turn_on ? "true" : "false"]."
+
+/// Returns the fix text for setting a pump's pressure.
+/datum/ai_api_sm_checker/proc/fix_pressure(obj/machinery/machine, goal, pressure)
+	if(for_cyborg)
+		return "[goal]: cyborg_move_to ([machine.x],[machine.y]), then cyborg_interface_action target \"[target_name(machine)]\" action pressure params {pressure:[pressure]}."
+	return "[goal]: interface_action target \"[target_name(machine)]\" action pressure params {pressure:[pressure]}."
 
 /// Returns the fix text for a click on a machine with no interface (emitter, digital valve).
 /datum/ai_api_sm_checker/proc/fix_click(obj/machinery/machine, goal)
 	if(for_cyborg)
 		return "[goal]: cyborg_move_to ([machine.x],[machine.y]), then cyborg_click on \"[target_name(machine)]\"."
-	return "[goal]: camera_goto \"[machine.x],[machine.y]\", then ai_click on \"[target_name(machine)]\" with click plain."
+	return "[goal]: camera_goto \"[machine.x],[machine.y]\", then ai_click target \"[target_name(machine)]\" click plain."
 
 /// Returns the fix text for a manual valve or canister valve, which an AI cannot operate.
 /datum/ai_api_sm_checker/proc/fix_hands(obj/machinery/machine, goal)

@@ -75,7 +75,7 @@
 		if(borg.unbuckle_mob(rider))
 			names += strip_html_simple(rider.name, AI_API_BORG_MAX_QUERY_LENGTH)
 	if(!length(names))
-		return error("You could not put your riders down: they are held on by something. Try again in a moment, or ask your AI on AI Private.")
+		return error("You could not put your riders down: they are held on by something. Try again in a moment, or ask your AI on binary.")
 	return success("Put [english_list(names)] down gently.")
 
 /// Spins, which throws riders off.

@@ -38,7 +38,7 @@
 		return success("You are already in a recharging station.")
 	var/obj/machinery/recharge_station/station = find_station(borg)
 	if(!station)
-		return error("There is no free, working, open recharging station on your level. Wait and try again, ask your AI on AI Private for help, or find one with cyborg_search \"recharging station\".")
+		return error("There is no free, working, open recharging station on your level. Wait and try again, ask your AI on binary for help, or find one with cyborg_search \"recharging station\".")
 	var/datum/ai_controller/ai_api_cyborg/controller = get_controller(borg)
 	if(!controller?.start_task(AI_API_BORG_TASK_RECHARGE, station, "Going to recharge", "You are inside the recharging station and charging.", AI_API_BORG_RECHARGE_TIMEOUT))
 		return error("You cannot go to the recharging station now: it vanished or no task could be started. Try cyborg_recharge again.")

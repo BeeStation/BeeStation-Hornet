@@ -17,6 +17,12 @@
 /// Loop pump target pressure range (kPa) that counts as sensible. Below it no gas moves, above it the chamber overfills.
 #define AI_API_SM_PUMP_MIN_PRESSURE 50
 #define AI_API_SM_PUMP_MAX_PRESSURE 1500
+/// Target pressure (kPa) of the pumps that inject canister gas into the loop: they must run at the pump maximum.
+#define AI_API_SM_INJECT_PRESSURE MAX_OUTPUT_PRESSURE
+/// Moles of nitrogen in the loop's own pipes that count as enough coolant, so a drained canister is fine.
+#define AI_API_SM_LOOP_N2_MIN 200
+/// Most fix lines printed under one step, so the key lines survive a long report.
+#define AI_API_SM_MAX_FIXES 3
 /// Pressure range (kPa) of the chamber that counts as healthy once the engine runs.
 #define AI_API_SM_CHAMBER_MAX_PRESSURE 2500
 /// Hottest a thermomachine's target may be (K) and still count as cooling.
@@ -34,3 +40,11 @@
 #define AI_API_NET_DEFAULT_HOPS 3
 /// Lines of pipe_network output per page.
 #define AI_API_NET_PAGE_LINES 40
+/// How often a supermatter checklist watch runs the checklist again.
+#define AI_API_SM_WATCH_INTERVAL (10 SECONDS)
+/// How long a supermatter checklist watch lasts.
+#define AI_API_SM_WATCH_DURATION (20 MINUTES)
+/// Most changed steps one watch event names.
+#define AI_API_SM_WATCH_MAX_LISTED 5
+/// Added to the checklist result when a watch starts.
+#define AI_API_SM_WATCH_STARTED_TEXT "Watching; you'll get an event when a step changes, no need to re-check."

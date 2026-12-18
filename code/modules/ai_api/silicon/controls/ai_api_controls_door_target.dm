@@ -14,6 +14,7 @@
 /// Returns the door the query names, as a name shown by look or as "x,y", or an error text. Only doors the viewer sees and may click are found.
 /datum/ai_api_tool/awareness/control/door_base/proc/find_door(mob/living/silicon/viewer, query)
 	handles = ai_api_handle_table_of(viewer)
+	follow_with_eye(viewer, query)
 	var/turf/eye_turf = get_turf(viewer.ai_api_view_origin())
 	var/turf/spot = eye_turf ? ai_api_parse_coords(query, eye_turf.z) : null
 	if(!spot)

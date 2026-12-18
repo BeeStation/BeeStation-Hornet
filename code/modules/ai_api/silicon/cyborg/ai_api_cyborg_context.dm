@@ -40,7 +40,7 @@
 	var/mob/living/silicon/ai/connected_ai = robot_pawn.connected_ai
 	if(!connected_ai)
 		return AI_API_CYBORG_NO_AI_TEXT
-	return "Your connected AI is [escape_untrusted_text(connected_ai.real_name, AI_API_SILICON_MAX_NAME_LENGTH)]. Per your laws and policy it is your superior: obey its orders and ask it questions on AI Private."
+	return "Your connected AI is [escape_untrusted_text(connected_ai.real_name, AI_API_SILICON_MAX_NAME_LENGTH)]. Per your laws and policy it is your superior: obey its orders and ask it questions on binary (say_radio channel Binary)."
 
 /// Returns the cyborg's name, module and the items it has equipped.
 /datum/ai_api_brain/cyborg/proc/get_model_text()
