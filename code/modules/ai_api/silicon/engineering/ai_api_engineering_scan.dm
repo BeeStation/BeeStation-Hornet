@@ -6,10 +6,10 @@
  */
 /datum/ai_api_tool/awareness/engineering/atmos_scan
 	name = "atmos_scan"
-	description = "Read the gas of something you can see, like an analyzer: pressure, temperature and the share of each gas. Target is the name of a canister, pipe, pump, vent or other atmos device (a device with several ports gives a reading per port), or an area name for the reading of its air alarm. Use look or search_view for names."
+	description = "Read the gas of something you can see, like an analyzer: pressure, temperature, gas shares. Target is an atmos device name (one reading per port) or an area name for its air alarm."
 
 /datum/ai_api_tool/awareness/engineering/atmos_scan/build_input_schema()
-	return make_schema(list("target" = text_property("Name of a visible canister, pipe, atmos device or air alarm, or the name of an area with an air alarm.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))
+	return make_schema(list("target" = text_property("Atmos device name, or an area name with an air alarm.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/awareness/engineering/atmos_scan/get_target_hint()
 	return "Call search_view with query \"pipe\", \"canister\" or \"pump\" for exact names, or give an area name."
@@ -26,7 +26,7 @@
 		return error("No target was given. Set target to the name of a visible canister, pipe or device, or an area name. [get_target_hint()]")
 	var/found = resolve_target(viewer, query)
 	if(!istext(found))
-		return scan_thing(found)
+		return scan_thing(found, viewer)
 	var/list/areas = get_visible_areas(viewer)
 	var/list/area_matches = find_matches(assoc_to_keys(areas), query)
 	if(length(area_matches) == 1)
@@ -43,7 +43,7 @@
 	return thing.return_analyzable_air()
 
 /// Returns the reading of a thing: one line per gas mixture, labelled by port for a device with several.
-/datum/ai_api_tool/awareness/engineering/atmos_scan/proc/scan_thing(atom/thing)
+/datum/ai_api_tool/awareness/engineering/atmos_scan/proc/scan_thing(atom/thing, mob/viewer)
 	if(istype(thing, /obj/machinery/airalarm))
 		var/obj/machinery/airalarm/alarm = thing
 		return scan_area(alarm.my_area || get_area(alarm))
@@ -51,13 +51,13 @@
 	if(!mixture)
 		return error("[thing.name] holds no gas right now (a pipe that is not part of a network has none). Scan a connected pipe or device instead.")
 	if(!islist(mixture))
-		return success("[thing.name]: [describe_mix(mixture)]")
+		return success("[thing.name] [handle_tag(viewer, thing)]: [describe_mix(mixture)]")
 	var/list/airs = mixture
 	var/list/nodes
 	if(istype(thing, /obj/machinery/atmospherics))
 		var/obj/machinery/atmospherics/machine = thing
 		nodes = machine.nodes
-	var/list/lines = list("[thing.name], [length(airs)] ports:")
+	var/list/lines = list("[thing.name] [handle_tag(viewer, thing)], [length(airs)] ports:")
 	for(var/i in 1 to length(airs))
 		var/node = i <= length(nodes) ? nodes[i] : null
 		lines += "port [i] ([describe_node_side(thing, node)]): [describe_mix(airs[i])]"

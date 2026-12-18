@@ -1,10 +1,10 @@
 /// Reads a solar control console the way its screen shows it, and says what is wrong when it sees no panels.
 /datum/ai_api_tool/awareness/power/solar_status
 	name = "solar_status"
-	description = "Read a solar control console you can see: its output and capacity, how many panels and which tracker are linked, the tracking mode and the panel angle. If nothing is linked it says why (panels or tracker on another net, or not yet found: use interface_action refresh) and whether the console's net reaches the main grid. name is optional: without it the nearest console in view is read. Read-only; change settings with interface_action."
+	description = "Read a solar control console you can see: output, capacity, linked panels and tracker, tracking mode, angle, and why nothing is linked if so. Optional name; defaults to the nearest console. Read-only."
 
 /datum/ai_api_tool/awareness/power/solar_status/build_input_schema()
-	return make_schema(list("name" = text_property("Name of a solar control console as search_view shows it. Leave out to read the nearest one in view.", AI_API_AWARE_MAX_QUERY_LENGTH)))
+	return make_schema(list("name" = text_property("Console name; omit for the nearest.", AI_API_AWARE_MAX_QUERY_LENGTH)))
 
 /datum/ai_api_tool/awareness/power/solar_status/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/viewer = get_viewer(brain)

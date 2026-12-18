@@ -14,3 +14,7 @@
 #define AI_API_ENG_STEADY_PERCENT 0.5
 /// Change in integrity percent that supermatter_status still calls steady.
 #define AI_API_ENG_STEADY_INTEGRITY 0.1
+/// Text between a port and the network it leads to in a device line. pipe_trace looks for it to know a link was shown.
+#define AI_API_ENG_LINK_ARROW " -> "
+/// Longest port name or number pipe_trace and pipe_vents take.
+#define AI_API_NET_MAX_PORT_LENGTH 20

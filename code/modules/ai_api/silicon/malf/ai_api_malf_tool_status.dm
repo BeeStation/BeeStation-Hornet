@@ -1,7 +1,7 @@
 /// Shows the malfunction state: processing power, owned abilities and what can be bought.
 /datum/ai_api_tool/malf/status
 	name = "malf_status"
-	description = "Malfunctioning AI only. Shows your processing power, the abilities you own with uses left, cooldowns, and which modules you can afford."
+	description = "Malfunctioning AI only. Show processing power, owned abilities with uses and cooldowns, affordable modules."
 
 /datum/ai_api_tool/malf/status/execute_malf(datum/ai_api_brain/brain, mob/living/silicon/ai/ai, list/input)
 	var/list/lines = ai_api_get_malf_context(ai, ai.mind.has_antag_datum(/datum/antagonist/malf_ai))
@@ -15,7 +15,7 @@
 /// Lists the modules that can be bought.
 /datum/ai_api_tool/malf/list_modules
 	name = "malf_list_modules"
-	description = "Malfunctioning AI only. Lists the modules you can still buy with processing power: name, cost, category and what it does."
+	description = "Malfunctioning AI only. List buyable modules: name, cost, category, effect."
 
 /datum/ai_api_tool/malf/list_modules/execute_malf(datum/ai_api_brain/brain, mob/living/silicon/ai/ai, list/input)
 	var/list/modules = ai_api_get_buyable_modules(ai.malf_picker)

@@ -1,5 +1,6 @@
 name: supermatter_startup_flan
-description: Starting the supermatter on FlandStation: machine names, offsets and start states, volume pump, manual coolant valve and a mixer. Read with supermatter_startup_standard.
+description: Supermatter start on Flan: machine names and differences
+audience: ai
 ---
 # Starting the supermatter: FlandStation
 
@@ -11,15 +12,14 @@ The crystal sits in `Supermatter Chamber` (airlocks at (-5,0) and (-2,0)) in the
 - Filters: critical `nitrogen filter` at (4,3) (**nitrogen**) and an unset filter at (4,-2). Both **off**. A mixer at (11,5), **off**.
 - Nitrogen canisters (-3,-3), (-3,3); `External Gas to Loop` pumps (-4,-3), (-4,3), **off**. `Atmos to Gas` pump (-6,-6), **off**.
 - Freezers: (13,4), (0,12), (1,12), **off**. Heaters in the same area (-9,13), (-15,13): do not turn them on.
-- Valves: `Cooling Bypass Valve` (3,5) and `Supplemental Cooling Valve` at (-1,6), (3,8), (2,10), all digital and **closed**. There is **no** `Cooling Loop Valve`. `SM Coolant Loop` (-11,13) is an ordinary manual valve (state not read), in the atmospherics area. Neither kind can be flipped by you; ask an engineer.
+- Valves: `Cooling Bypass Valve` (3,5) and `Supplemental Cooling Valve` at (-1,6), (3,8), (2,10), all digital and **closed**. There is **no** `Cooling Loop Valve`. `SM Coolant Loop` (-11,13) is an ordinary manual valve (state not read), in the atmospherics area. Digital valves: `ai_click`. Manual valves: ask crew or a cyborg.
 - Emitters, six, welded, **off**: (8,-6), (8,-4), (8,-3), (14,-6), (14,-4), (14,-2). They sit behind the `Laser Room` door (7,-1). Four spare unwelded emitters are at (-4,11), (-3,11), (-4,12), (-3,12).
 - Button `Radiation Shutters Control` (-6,2); `Radiation Chamber Shutters` at (-1..1,-4) and (-1..1,4) start open.
 - Extra: a `Lil Pump` portable pump (0,-7), a power monitoring console (-11,-4), and a waste-loop area with `Distro to Waste`, `Air to Distro` and `Mix to Filter` pumps. Leave the waste loop alone.
 
-## Differences from the standard flow
-1. Step 5: besides the two `External Gas to Loop` pumps, turn on `Gas to Filter` first, because it is off here.
-2. Step 6: turn on the `nitrogen filter`; the unset filter only needs to be on if gas is backing up before the filters.
-3. Step 7: valves are all closed by default; ask an engineer to open `SM Coolant Loop` (and check with `pipe_trace` what is on each side) before relying on the freezers. Keep `Supplemental Cooling Valve` closed until the crystal is warm.
-4. Freezers: three machines, with two close together at (0,12) and (1,12) away from the chamber. Check them all.
-5. Emitters: six. Ask for fewer at first.
-6. The pipe routing of this layout is not confirmed from the map: `pipe_trace` each pump before changing it.
+## Using it
+Follow `supermatter_startup_standard` exactly: `supermatter_checklist`, fix NEXT, check again, emitters last. The checklist finds these machines by following the pipes, so its names and (x,y) are the truth if they differ from the offsets above. Switch machines with `interface_set_power` (never press a power toggle twice).
+- `Gas to Filter` is a volume pump here and is off at start: the waste pumps step covers it; set `rate` with `interface_action` action `rate` if flow is slow.
+- Valves are all closed by default: digital ones with `ai_click`, the manual `SM Coolant Loop` (-11,13) needs crew or a cyborg. Keep `Supplemental Cooling Valve` closed until the crystal is warm.
+- Three freezers, two close together at (0,12) and (1,12). Heaters nearby must stay off.
+- Emitters: six, start with one or two.

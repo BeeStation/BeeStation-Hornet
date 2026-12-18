@@ -10,10 +10,10 @@
 /// Describes what the eye sees.
 /datum/ai_api_tool/awareness/sight/look
 	name = "look"
-	description = "Describe what your eye can see right now through the cameras: creatures with their state, notable machines, open doors, fire and plasma. Nearest first. Use examine for details."
+	description = "Describe what your eye sees: creatures, notable machines, open doors, fire, plasma. Nearest first."
 
 /datum/ai_api_tool/awareness/sight/look/build_input_schema()
-	return make_schema(list("range" = number_property("How many tiles around the eye to look. Default [AI_API_AWARE_LOOK_DEFAULT_RANGE].", 1, AI_API_AWARE_LOOK_MAX_RANGE)))
+	return make_schema(list("range" = number_property("Tiles around the eye. Default [AI_API_AWARE_LOOK_DEFAULT_RANGE].", 1, AI_API_AWARE_LOOK_MAX_RANGE)))
 
 /datum/ai_api_tool/awareness/sight/look/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/viewer = get_viewer(brain)
@@ -35,9 +35,9 @@
 			continue
 		if(isliving(thing))
 			if(mob_count++ < AI_API_AWARE_MAX_LOOK_MOBS)
-				lines += describe_mob(scan.center, label, thing)
+				lines += describe_mob(scan.center, "[label] [handle_tag(viewer, thing)]", thing)
 		else if(object_count++ < AI_API_AWARE_MAX_LOOK_OBJECTS)
-			lines += "[label] [describe_position(scan.center, thing)]"
+			lines += "[label] [handle_tag(viewer, thing)] [describe_position(scan.center, thing)]"
 	if(mob_count > AI_API_AWARE_MAX_LOOK_MOBS)
 		lines += "...and [mob_count - AI_API_AWARE_MAX_LOOK_MOBS] more creatures."
 	if(object_count > AI_API_AWARE_MAX_LOOK_OBJECTS)
@@ -83,20 +83,20 @@
 		states += "injured"
 	return states.Join(", ")
 
-/// Returns where a thing is relative to the eye.
+/// Returns where a thing is relative to the eye, with its coordinates.
 /datum/ai_api_tool/awareness/sight/look/proc/describe_position(turf/center, atom/thing)
 	var/distance = get_dist(center, thing)
 	if(!distance)
-		return "at the eye"
-	return "[distance] tile[distance == 1 ? "" : "s"] [dir2text(get_dir(center, thing))]"
+		return "at the eye [ai_api_coord_text(thing)]"
+	return "[distance] tile[distance == 1 ? "" : "s"] [dir2text(get_dir(center, thing))] [ai_api_coord_text(thing)]"
 
 /// Gives the normal examine text of something the eye can see.
 /datum/ai_api_tool/awareness/sight/examine
 	name = "examine"
-	description = "Examine a creature or object the eye can see, using its name from look or search_view. Gives the normal examine text."
+	description = "Examine a creature or object in view by its name from look or search_view."
 
 /datum/ai_api_tool/awareness/sight/examine/build_input_schema()
-	return make_schema(list("name" = text_property("Name as shown by look, matched exactly or by a unique start of the name.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("name"))
+	return make_schema(list("name" = text_property("Name from look; unique prefix works.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("name"))
 
 /datum/ai_api_tool/awareness/sight/examine/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/viewer = get_viewer(brain)
@@ -108,6 +108,9 @@
 	var/query = get_text_arg(input, "name", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!query)
 		return error("No name was given. Set name to a name shown by look or search_view.")
+	var/handled = lookup_handle(viewer, query)
+	if(!isnull(handled))
+		return examine_handled(viewer, handled)
 	var/list/labelled = see(viewer)[2]
 	var/list/matches = find_matches(assoc_to_keys(labelled), query)
 	if(!length(matches))
@@ -119,6 +122,19 @@
 		return error("Nothing called \"[query]\" is in view of your cameras. Call look or search_view for exact names, or move your eye with camera_goto.")
 	if(length(matches) > 1)
 		return error("\"[query]\" matches several things: [describe_candidates(matches)]. Use a longer or exact name.")
-	var/atom/thing = labelled[matches[1]]
+	return success(examine_text(viewer, labelled[matches[1]]))
+
+/// Returns the examine text of a thing found by a handle, which must be among what the viewer sees (as look or search_view would name it).
+/datum/ai_api_tool/awareness/sight/examine/proc/examine_handled(mob/living/silicon/viewer, handled)
+	var/found = find_handled(handled, see(viewer)[2])
+	if(istext(found))
+		var/datum/ai_api_scan/wide_scan = viewer.ai_api_new_scan()
+		found = find_handled(handled, wide_scan.label(wide_scan.collect_all(viewer, AI_API_AWARE_SEARCH_MAX_RANGE)))
+	if(istext(found))
+		return error(found)
+	return success(examine_text(viewer, found))
+
+/// Returns the examine text of a thing without markup, capped.
+/datum/ai_api_tool/awareness/sight/examine/proc/examine_text(mob/living/silicon/viewer, atom/thing)
 	var/text = strip_markup(jointext(thing.examine(viewer), "\n"))
-	return success(copytext(text, 1, AI_API_AWARE_MAX_EXAMINE_LENGTH + 1))
+	return copytext(text, 1, AI_API_AWARE_MAX_EXAMINE_LENGTH + 1)

@@ -1,7 +1,7 @@
 /// Reports the security level, alarms, shuttle and time.
 /datum/ai_api_tool/awareness/station_status
 	name = "station_status"
-	description = "Station overview: security level, current alarms (fire, atmos, power, camera, burglar, motion) by area, emergency shuttle and station time."
+	description = "Station overview: security level, alarms by area, shuttle, station time."
 
 /datum/ai_api_tool/awareness/station_status/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
@@ -55,10 +55,10 @@
 /// Reports the power, air and cameras of one area.
 /datum/ai_api_tool/awareness/area_info
 	name = "area_info"
-	description = "Power (APC channels and charge), air alarm status and cameras of a station area, by area name."
+	description = "Power, air alarm and cameras of a station area."
 
 /datum/ai_api_tool/awareness/area_info/build_input_schema()
-	return make_schema(list("area_name" = text_property("Area name, matched exactly or by a unique start of the name.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("area_name"))
+	return make_schema(list("area_name" = text_property("Area name; unique prefix works.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("area_name"))
 
 /datum/ai_api_tool/awareness/area_info/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
@@ -82,7 +82,7 @@
 /// Returns an assoc list of area name to area for the areas with an APC or a camera.
 /datum/ai_api_tool/awareness/area_info/proc/get_known_areas()
 	var/list/known = list()
-	for(var/area/candidate as anything in GLOB.sortedAreas)
+	for(var/area/candidate as anything in get_sorted_areas())
 		if(candidate.apc || length(candidate.cameras))
 			known[candidate.name] = candidate
 	return known

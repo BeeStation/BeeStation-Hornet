@@ -1,0 +1,33 @@
+name: ai_directing_cyborgs
+description: Sending cyborgs places: coordinates, route check, doors, reports
+audience: ai
+---
+# Directing cyborgs (AI)
+
+A cyborg only knows what it can see and what you tell it. In the playtest a cyborg held a dying crewman for minutes because "Medbay" was not a name it could use. Give it exact places.
+
+## Before you send it
+1. `cyborg_list` shows each cyborg, its area and coordinates, its module and charge. Pick the one nearest the job.
+2. Get the **destination coordinates** "x,y": from `area_info`, `search_view`, `crew_monitor` or `camera_goto` results. Never send an area name alone.
+3. Run `cyborg_route_check` from that cyborg to "x,y". It shows the path, the doors on it and their state (open, closed, bolted, welded, no power, needs access).
+4. Open what blocks it: `door_control` by coordinates for each closed door on the path. Bolted or welded doors: pick another route or another destination.
+5. If the check says no route, fix that first. Do not send the cyborg to find out.
+
+## The message
+Send it on AI Private (`say_radio`, channel "AI Private", start with the cyborg's name). Always include:
+- the task in one verb ("rescue", "weld", "repair")
+- the cyborg's current coordinates and the destination coordinates
+- the target by name and coordinates
+- any door you opened or any hazard on the path
+
+Template:
+`<Borg name>: rescue Myriam Russell (crit) at 159,150 in Engineering. Drag her to Medbay Central at 122,88 with cyborg_drag_to "122,88". Route checked: 3 doors, all open now. Fire at 150,148, stay east of it. Report when you arrive or if blocked.`
+
+## While it works
+- Do not poll. Its arrival, failure and blockers come to you as events. Use `set_reminder` only as a safety net (a minute or more).
+- When it reports a blocker ("door at 140,120 is bolted", "no route"), re-run `cyborg_route_check` from where it stands, open the door with `door_control` or give a new destination, and answer with new coordinates.
+- A cyborg you cannot reach by name may be not yours: check `cyborg_list` for who controls it.
+- If it is stuck on a name, answer at once with coordinates. Silence is what made the last one wait for minutes.
+- One order per message. Do not queue several tasks in one radio line.
+
+See `efficient_tool_use` for saving calls and `cyborg_rescue` for rescue details.

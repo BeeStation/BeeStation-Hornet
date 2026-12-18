@@ -1,5 +1,6 @@
 name: borg_windows_and_grilles
-description: Engineering cyborg: repair a damaged window, rebuild a broken grille, replace a shattered window with the RCD. Read before window work.
+description: Repair windows and grilles (engineering)
+audience: cyborg
 ---
 # Windows and grilles (engineering cyborg)
 

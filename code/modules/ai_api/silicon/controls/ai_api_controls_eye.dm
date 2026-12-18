@@ -5,7 +5,7 @@
 /// Returns the eye to the AI core, as the AI core button does.
 /datum/ai_api_tool/awareness/control/view_core
 	name = "view_core"
-	description = "Return your camera eye to your core. Also ends any holopad projection and tracking."
+	description = "Return your eye to your core; ends holopad projection and tracking."
 
 /datum/ai_api_tool/awareness/control/view_core/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
@@ -20,7 +20,7 @@
 /// Toggles the lights of the cameras near the eye, as the camera light button does.
 /datum/ai_api_tool/awareness/control/toggle_camera_light
 	name = "toggle_camera_light"
-	description = "Switch the lights of the cameras around your eye on or off, so dark rooms are visible."
+	description = "Switch camera lights around your eye on or off."
 
 /datum/ai_api_tool/awareness/control/toggle_camera_light/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
@@ -35,7 +35,7 @@
 /// Sets the sensor augmentation button.
 /datum/ai_api_tool/awareness/control/set_sensor_hud
 	name = "set_sensor_hud"
-	description = "Turn your sensor augmentation on or off. On, you see crew health and security status through the cameras. The button has no separate medical or security modes."
+	description = "Turn sensor augmentation on or off: see crew health and security status."
 	/// The modes the tool accepts.
 	var/static/list/modes = list(AI_API_SENSORS_ON, AI_API_SENSORS_OFF)
 
@@ -61,7 +61,7 @@
 /// Bolts or unbolts the AI core to the floor, with the Toggle Floor Bolts verb.
 /datum/ai_api_tool/awareness/control/toggle_anchor
 	name = "toggle_anchor"
-	description = "Bolt your core to the floor or free it, as the Toggle Floor Bolts verb does. An anchored core cannot be dragged. Uses backup battery if you have no main power."
+	description = "Bolt your core to the floor or free it. An anchored core cannot be dragged."
 
 /datum/ai_api_tool/awareness/control/toggle_anchor/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)

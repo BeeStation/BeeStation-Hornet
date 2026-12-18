@@ -1,5 +1,6 @@
 name: malf_endgame
-description: Malf AI only. The doomsday device flow and how to plasma-flood the station through air alarms and the distribution loop, once doomsday or delta is active. Read before any mass-casualty action.
+description: Malf only: doomsday and plasma flooding
+audience: ai
 ---
 # Malf: endgame
 

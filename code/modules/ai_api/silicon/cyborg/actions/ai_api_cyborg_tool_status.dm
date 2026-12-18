@@ -12,6 +12,8 @@
 		return error("Your task controller is gone, so your status is unavailable. Wait a moment and try again.")
 	var/list/lines = list("Task: [controller.get_task_text()]")
 	controller.take_last_result()
+	if(controller.task_kind)
+		lines += "Task kind: [controller.task_kind], running for [controller.get_task_elapsed_text()], target [controller.get_target_position_text() || "none"]. Cancel it with cyborg_stop."
 	var/problem = ai_api_cyborg_get_problem(borg)
 	if(problem)
 		lines += "Cannot act: [problem]"

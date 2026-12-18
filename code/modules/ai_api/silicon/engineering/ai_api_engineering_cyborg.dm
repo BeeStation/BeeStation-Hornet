@@ -6,7 +6,7 @@
 /// Reads the gas of something the cyborg sees.
 /datum/ai_api_tool/awareness/engineering/atmos_scan/cyborg
 	name = "cyborg_atmos_scan"
-	description = "Read the gas of something you can see, like an analyzer: pressure, temperature and the share of each gas. Target is the name of a canister, pipe, pump, vent or other atmos device (a device with several ports gives a reading per port), or an area name for the reading of its air alarm. Use cyborg_look or cyborg_search for names. You see no further than a player cyborg's screen."
+	description = "Read the gas of something you can see, like an analyzer: pressure, temperature, gas shares. Target is an atmos device name (one reading per port) or an area name for its air alarm."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 	location_prefix = "You are in"
@@ -17,7 +17,9 @@
 /// Traces what an atmos device the cyborg sees connects to.
 /datum/ai_api_tool/awareness/engineering/pipe_trace/cyborg
 	name = "cyborg_pipe_trace"
-	description = "Trace what an atmos device connects to. Give the name of a pump, filter, mixer, valve, vent, scrubber, connector, meter or pipe you can see. For each port you get the pipe network on it, and the named devices on that network with their settings (on or off, target pressure or rate, filtered gas), nearest first. Use cyborg_look or cyborg_search for names."
+	description = "Trace an atmos device: per port, its pipe network and the devices on it with settings and linked networks. Give port to follow one network."
+	trace_name = "cyborg_pipe_trace"
+	vents_name = "cyborg_pipe_vents"
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 	location_prefix = "You are in"
@@ -25,10 +27,23 @@
 /datum/ai_api_tool/awareness/engineering/pipe_trace/cyborg/get_target_hint()
 	return "Call cyborg_search with query \"pump\", \"pipe\", \"vent\" or \"valve\" for exact names."
 
+/// Lists the vents and scrubbers on a pipe network the cyborg sees.
+/datum/ai_api_tool/awareness/engineering/pipe_trace/vents/cyborg
+	name = "cyborg_pipe_vents"
+	description = "List the vents and scrubbers on a pipe network: handle, (x,y), area and state, nearest first. Give a device or pipe on it. Filter by area; long lists come in pages."
+	trace_name = "cyborg_pipe_trace"
+	vents_name = "cyborg_pipe_vents"
+	viewer_type = /mob/living/silicon/robot
+	missing_body_text = "You have no cyborg body."
+	location_prefix = "You are in"
+
+/datum/ai_api_tool/awareness/engineering/pipe_trace/vents/cyborg/get_target_hint()
+	return "Call cyborg_search with query \"pump\", \"pipe\" or \"valve\" for exact names."
+
 /// Reads the supermatter crystal the cyborg sees.
 /datum/ai_api_tool/awareness/engineering/supermatter_status/cyborg
 	name = "cyborg_supermatter_status"
-	description = "Read a supermatter crystal you can see: integrity, internal power, gas temperature and its damage limit, chamber pressure, gas shares, whether it is delaminating, and the trend since your last call. You must be able to see the crystal."
+	description = "Read a supermatter crystal you can see: integrity, power, temperature and damage limit, pressure, gas shares, delamination and trend since your last call."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 	location_prefix = "You are in"

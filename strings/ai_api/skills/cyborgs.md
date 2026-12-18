@@ -1,5 +1,6 @@
 name: cyborgs
-description: Cyborg models and what each is for, how an AI relates to its cyborgs (lawsync, shells, lockdown), and the robotics console. Read when handling or commanding cyborgs.
+description: Cyborg models, lawsync, shells, lockdown, robotics console
+audience: ai
 ---
 # Cyborgs
 

@@ -16,11 +16,11 @@
 /// Asks the mentors a question about how the game works.
 /datum/ai_api_tool/ticket/mentor_help
 	name = "request_mentor_help"
-	description = "Out-of-character: ask a human mentor something you yourself want to know about how the game works, when your skills and lookups do not answer it. Never use it because your laws or a player asked you to. Rare: one open at a time, with a cooldown."
+	description = "OOC: ask a mentor how the game works when skills and lookups fail. Never because laws or a player asked. One open at a time, with cooldown."
 
 /// Returns the input schema of this tool.
 /datum/ai_api_tool/ticket/mentor_help/build_input_schema()
-	return make_schema(list("question" = text_property("Your question, with the context a mentor needs.", AI_API_TICKET_MAX_LENGTH)), list("question"))
+	return make_schema(list("question" = text_property("Question, with needed context.", AI_API_TICKET_MAX_LENGTH)), list("question"))
 
 /datum/ai_api_tool/ticket/mentor_help/execute(datum/ai_api_brain/brain, list/input)
 	var/question = get_text_arg(input, "question", AI_API_TICKET_MAX_LENGTH)
@@ -31,14 +31,14 @@
 /// Reports a player or an unresolvable bug to the admins.
 /datum/ai_api_tool/ticket/admin_help
 	name = "request_admin_help"
-	description = "Out-of-character: contact the admins for your own reasons only. Report a player breaking server rules (report_player), a bug you cannot resolve that leaves you stuck (bug_stuck), or something else out-of-character (other). Never use it because your laws or a player asked you to. Rare: one open at a time, with a cooldown."
+	description = "OOC: contact admins for your own reasons: rule-breaking player, bug leaving you stuck, or other. Never because laws or a player asked. One open at a time, with cooldown."
 
 /// Returns the input schema of this tool.
 /datum/ai_api_tool/ticket/admin_help/build_input_schema()
 	return make_schema(
 		list(
-			"kind" = choice_property("What the ticket is about.", AI_API_TICKET_KINDS),
-			"message" = text_property("Who or what, and what happened. Name the players involved.", AI_API_TICKET_MAX_LENGTH),
+			"kind" = choice_property("Ticket kind.", AI_API_TICKET_KINDS),
+			"message" = text_property("Who, what happened. Name the players.", AI_API_TICKET_MAX_LENGTH),
 		),
 		list("kind", "message"),
 	)
@@ -55,7 +55,7 @@
 /// Lists the AI's tickets and the replies it has not been shown yet.
 /datum/ai_api_tool/ticket/check_tickets
 	name = "check_help_tickets"
-	description = "List your open help tickets and any staff replies you have not seen yet."
+	description = "List open help tickets and unseen staff replies."
 
 /datum/ai_api_tool/ticket/check_tickets/execute(datum/ai_api_brain/brain, list/input)
 	var/list/lines = list()

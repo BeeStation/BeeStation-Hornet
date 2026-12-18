@@ -1,10 +1,10 @@
 /// Calls the emergency shuttle with the same checks as the AI's call shuttle button.
 /datum/ai_api_tool/awareness/control/call_shuttle
 	name = "call_shuttle"
-	description = "Call the emergency shuttle, as the AI's call shuttle button does. Needs a clear reason of at least a short sentence. Fails while the shuttle is refuelling or already called. The whole station is told, so only do it for a real emergency."
+	description = "Call the emergency shuttle with a clear reason. Fails if refuelling or already called. The whole station is told: real emergencies only."
 
 /datum/ai_api_tool/awareness/control/call_shuttle/build_input_schema()
-	return make_schema(list("reason" = text_property("The nature of the emergency.", AI_API_CONTROL_MAX_REASON_LENGTH)), list("reason"))
+	return make_schema(list("reason" = text_property("The emergency.", AI_API_CONTROL_MAX_REASON_LENGTH)), list("reason"))
 
 /datum/ai_api_tool/awareness/control/call_shuttle/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
@@ -33,7 +33,7 @@
 /// Recalls the emergency shuttle with the AI's recall command, if the AI has it.
 /datum/ai_api_tool/awareness/control/cancel_shuttle
 	name = "cancel_shuttle"
-	description = "Recall the emergency shuttle, if you have the recall command and the shuttle can still be recalled."
+	description = "Recall the emergency shuttle, if recall is still possible."
 
 /datum/ai_api_tool/awareness/control/cancel_shuttle/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)

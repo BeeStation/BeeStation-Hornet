@@ -1,7 +1,7 @@
 /// Lists the bots the AI can control.
 /datum/ai_api_tool/awareness/bots/bot_list
 	name = "bot_list"
-	description = "List the bots you can control wirelessly, as the Access Robot Control window does: id, type, on or off, what it is doing, area. Use the id with bot_command. For a bot's own settings (arrest modes, thresholds) use open_interface on it."
+	description = "List controllable bots: id, type, state, activity, area. For bot settings use open_interface."
 
 /datum/ai_api_tool/awareness/bots/bot_list/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)

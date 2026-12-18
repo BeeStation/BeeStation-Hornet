@@ -1,5 +1,6 @@
 name: station_basics
-description: Read first. Departments, every job, who heads what, chain of command, what access means, how to identify a person's job.
+description: Read first: departments, jobs, chain of command, access
+audience: both
 ---
 # Station basics
 

@@ -1,5 +1,6 @@
 name: borg_lights
-description: Cyborg: replace broken or burnt light fixtures with the janitor light replacer. Read before fixing lights.
+description: Replace broken light fixtures with the light replacer
+audience: cyborg
 ---
 # Light fixtures
 

@@ -1,5 +1,6 @@
 name: malf_apc_hacking
-description: Malf AI only. How to gain processing power by hacking APCs: which to pick, timing, risks, and the malf_hack_apc tool. Read when you need more processing power.
+description: Malf only: gaining processing power by hacking APCs
+audience: ai
 ---
 # Malf: hacking APCs
 

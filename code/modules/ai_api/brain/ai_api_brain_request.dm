@@ -1,37 +1,25 @@
-// Building and sending requests. Order: tools, system, history, newest message, with the laws and state last.
+// Building and sending requests. Order: tools, system, history.
 //
-// History is append-only: a request never changes a message that an earlier request carried, because models with
-// preserved thinking reject (or lose the thinking of) requests whose earlier messages changed. The trailing context is
-// therefore stored in the newest user message when it is sent, and every later request repeats it byte for byte.
-// Cache breakpoints sit at the end of what the last two requests carried, plus one on the compaction block.
+// History is append-only: a request never changes a message that an earlier request carried. Models with preserved
+// thinking reject (or lose the thinking of) requests whose earlier messages changed, and the prompt cache only hits on a
+// byte-identical prefix. The laws and state block is therefore added to the history once, with the events that start a
+// step (see ai_api_brain_chain.dm), and stays there. Tool definitions, the system prompt and effort never change either.
+//
+// Cache breakpoints: one on the compaction block, one on the end of the previous request (an entry that exists, so the
+// request reads up to there) and one on the end of this request (so the next request reads everything and only its own
+// new messages are written). That is three of the four the API allows.
 
 /// Sends the current history to the model as part of a turn.
 /datum/ai_api_brain/proc/send_turn_request()
 	last_request_time = REALTIMEOFDAY
-	store_trailing_context()
-	var/list/body = build_request_body(length(history), list(last_sent_count, prior_sent_count))
+	var/message_count = length(history)
+	var/list/body = build_request_body(message_count, list(message_count, last_sent_count))
 	var/datum/callback/on_complete = CALLBACK(src, PROC_REF(on_turn_response))
 	pending_request = SSai_api.send_request(body, on_complete, source_name, FALSE, get_beta_headers())
 	if(!pending_request)
 		end_turn()
 		return
 	note_request_sent()
-
-/// Appends the current laws and state to the newest message, if it is a user message, and keeps them there.
-/datum/ai_api_brain/proc/store_trailing_context()
-	if(!length(history))
-		return
-	var/list/message = history[length(history)]
-	if(message["role"] != "user")
-		return
-	var/trailing = get_trailing_context()
-	if(!length(trailing))
-		return
-	var/list/content = message["content"]
-	if(!islist(content))
-		content = list(make_text_block("[content]"))
-	content += list(make_text_block(trailing))
-	message["content"] = content
 
 /// Remembers how much history the request that was just queued carries.
 /datum/ai_api_brain/proc/note_request_sent()
@@ -42,13 +30,17 @@
 
 /// Returns a request body with the first message_count history messages. A breakpoint goes on the last block of each count in breakpoint_counts.
 /datum/ai_api_brain/proc/build_request_body(message_count, list/breakpoint_counts)
-	return list(
+	var/list/body = list(
 		"model" = get_model(),
 		"tools" = tool_definitions,
 		"system" = get_system_prompt(),
 		"messages" = build_messages(message_count, breakpoint_counts),
 		"thinking" = get_thinking_config(),
 	)
+	var/effort = get_effort()
+	if(length(effort))
+		body["output_config"] = list("effort" = effort)
+	return body
 
 /// Returns the thinking setting of every request: adaptive thinking, with the reasoning summary returned so it can be logged.
 /datum/ai_api_brain/proc/get_thinking_config()

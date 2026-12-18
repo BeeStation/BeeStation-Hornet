@@ -33,6 +33,9 @@
 /// Returns the visible thing called query, or an error text. noun is what the thing is, for the error.
 /datum/ai_api_tool/awareness/control/proc/find_visible(mob/living/silicon/viewer, thing_type, query, noun)
 	var/list/visible = get_visible(viewer, thing_type)
+	var/handled = lookup_handle(viewer, query)
+	if(!isnull(handled))
+		return find_handled(handled, visible, noun)
 	var/list/matches = find_matches(assoc_to_keys(visible), query)
 	if(!length(matches))
 		return "No [noun] called \"[query]\" is in view of your eye. In view: [length(visible) ? describe_candidates(assoc_to_keys(visible)) : "none"]."

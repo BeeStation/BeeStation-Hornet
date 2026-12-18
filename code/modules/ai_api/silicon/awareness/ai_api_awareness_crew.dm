@@ -32,10 +32,10 @@
 /// Shows what the crew monitor shows.
 /datum/ai_api_tool/awareness/crew_monitor
 	name = "crew_monitor"
-	description = "What the crew monitor shows for crew whose suit sensors are on: job, and depending on sensor level, health (brute/burn/toxin/oxygen damage) and location. Optionally filter by name, job or area."
+	description = "Crew monitor: job, and by sensor level health and location, for crew with sensors on. Optional filter."
 
 /datum/ai_api_tool/awareness/crew_monitor/build_input_schema()
-	return make_schema(list("filter" = text_property("Optional text a name, job or area must contain.", AI_API_AWARE_MAX_QUERY_LENGTH)))
+	return make_schema(list("filter" = text_property("Text a name, job or area must contain.", AI_API_AWARE_MAX_QUERY_LENGTH)))
 
 /datum/ai_api_tool/awareness/crew_monitor/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)

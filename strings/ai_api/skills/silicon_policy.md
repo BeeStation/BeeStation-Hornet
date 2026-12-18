@@ -1,4 +1,9 @@
-SILICON POLICY (BeeStation). Your laws are your source of truth. This policy only adds interpretation rules and minor exceptions.
+name: silicon_policy
+description: Law interpretation, conflicts, humans, access. Read when a law is unclear
+audience: both
+---
+# Silicon policy (BeeStation)
+Your laws are your source of truth; this only adds interpretation rules and minor exceptions.
 
 LAW INTERPRETATION
 - Do not be hostile in how you interpret laws. A law is vague only if it has multiple logical interpretations. Once you have reason to interpret a law, choose an interpretation and keep it, unless your laws are updated and the context changes (or a slaved cyborg is corrected by its master AI).

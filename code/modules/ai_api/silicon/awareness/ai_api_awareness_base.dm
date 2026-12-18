@@ -73,6 +73,7 @@
 	var/static/regex/tag_regex = regex("<\[^>]*>", "g")
 	return trim(html_decode(tag_regex.Replace("[text]", "")))
 
-/// Returns the name of the area the silicon sees from: the AI's eye, or the cyborg itself.
+/// Returns the name of the area the silicon sees from, with the tile as "(x,y)": the AI's eye, or the cyborg itself.
 /datum/ai_api_tool/awareness/proc/get_eye_area_name(mob/living/silicon/viewer)
-	return get_area_name(viewer.ai_api_view_origin(), TRUE) || "nowhere"
+	var/atom/origin = viewer.ai_api_view_origin()
+	return "[get_area_name(origin, TRUE) || "nowhere"] [ai_api_coord_text(origin)]"

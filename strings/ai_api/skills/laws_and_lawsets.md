@@ -1,5 +1,6 @@
 name: laws_and_lawsets
-description: The lawsets that exist, how law priority works (zeroth, hacked, ion, inherent, supplied), and what law boards do. Read when your laws change or look contradictory.
+description: Lawsets, law priority, ion and hacked laws
+audience: both
 ---
 # Laws and lawsets
 

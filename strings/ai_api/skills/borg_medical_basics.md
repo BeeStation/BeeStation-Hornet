@@ -1,5 +1,6 @@
 name: borg_medical_basics
-description: Medical cyborg: scan a patient, pick a reagent for the hypospray, bandage, and move the wounded. Read before treating anyone.
+description: Scan, treat with hypospray, move the wounded (medical)
+audience: cyborg
 ---
 # Medical cyborg basics
 

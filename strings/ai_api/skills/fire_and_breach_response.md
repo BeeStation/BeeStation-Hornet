@@ -1,5 +1,6 @@
 name: fire_and_breach_response
-description: Spotting fires and hull breaches with your tools and events, the steps to respond, and who to call on the radio.
+description: Spotting fires and breaches and who to call
+audience: both
 ---
 # Fire and breach response
 

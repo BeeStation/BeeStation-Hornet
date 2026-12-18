@@ -24,7 +24,5 @@
 /datum/ai_api_brain/proc/start_turn()
 	if(IsAdminAdvancedProcCall())
 		return
-	history += list(build_event_message())
 	in_turn = TRUE
-	tool_iterations = 0
-	send_turn_request()
+	start_next_turn()

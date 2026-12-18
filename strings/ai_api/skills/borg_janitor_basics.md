@@ -1,5 +1,6 @@
 name: borg_janitor_basics
-description: Janitor cyborg: clean messes with the mop and soap, wet-floor signs, and fix lights. Read before cleaning.
+description: Cleaning with mop and soap, wet-floor signs (janitor)
+audience: cyborg
 ---
 # Janitor cyborg basics
 

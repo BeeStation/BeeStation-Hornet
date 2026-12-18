@@ -1,10 +1,10 @@
 /// Works through every visible thing with a name, nearest first.
 /datum/ai_api_tool/borg_action/use_on_all
 	name = "cyborg_use_on_all"
-	description = "Use your active item once on each thing you can see with this name, nearest first: for example mop every dirty tile, fix every broken light, weld every vent. Objects only. You walk to each one. Does at most 15 and gives up after 3 minutes. Returns at once; you are told how many were done."
+	description = "Use your active item once on each visible thing with this name, nearest first (mop dirty tiles, fix lights). Objects only; max 15, gives up after 3 minutes. Returns at once."
 
 /datum/ai_api_tool/borg_action/use_on_all/build_input_schema()
-	return make_schema(list("name" = text_property("Name of the things to work on, as cyborg_look shows it. Matches the exact name, else names starting with it.", AI_API_BORG_MAX_QUERY_LENGTH)), list("name"))
+	return make_schema(list("name" = text_property("Name as cyborg_look shows it; exact, else prefix match.", AI_API_BORG_MAX_QUERY_LENGTH)), list("name"))
 
 /datum/ai_api_tool/borg_action/use_on_all/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
@@ -53,7 +53,7 @@
 /// Walks up to something and grabs it so that moving drags it along.
 /datum/ai_api_tool/borg_action/pull
 	name = "cyborg_pull"
-	description = "Walk up to a creature or object you can see and start pulling it. While you pull, cyborg_move_to drags it along: for example take an injured person to medbay. Stop with cyborg_stop_pulling. Returns at once; you are told when you hold it."
+	description = "Walk up to a creature or object you can see and pull it; cyborg_move_to then drags it along. Stop with cyborg_stop_pulling. Returns at once."
 
 /datum/ai_api_tool/borg_action/pull/build_input_schema()
 	return make_schema(list("target" = text_property("Name of a creature or object you can see.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))
@@ -86,25 +86,3 @@
 		return success("You are not pulling anything.")
 	borg.stop_pulling()
 	return success("You let go.")
-
-/// Stays where the cyborg is for a while.
-/datum/ai_api_tool/borg_action/wait
-	name = "cyborg_wait"
-	description = "Stay on your current tile for a number of seconds, for example to guard a spot or wait for someone. You walk back if pushed away. Returns at once; you are told when the time is up. Any new task or cyborg_stop ends it."
-
-/datum/ai_api_tool/borg_action/wait/build_input_schema()
-	return make_schema(list("seconds" = number_property("How long to wait, in seconds.", 1, AI_API_BORG_WAIT_MAX_SECONDS)), list("seconds"))
-
-/datum/ai_api_tool/borg_action/wait/execute(datum/ai_api_brain/brain, list/input)
-	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
-	if(istype(borg, /datum/ai_api_tool_result))
-		return borg
-	var/seconds = get_number_arg(input, "seconds", 1, AI_API_BORG_WAIT_MAX_SECONDS)
-	if(isnull(seconds))
-		return error("The \"seconds\" argument must be a number from 1 to [AI_API_BORG_WAIT_MAX_SECONDS].")
-	var/turf/here = get_turf(borg)
-	var/datum/ai_controller/ai_api_cyborg/controller = get_controller(borg)
-	if(!controller?.start_task(AI_API_BORG_TASK_WAIT, here, "Waiting here", "Finished waiting.", seconds SECONDS + AI_API_BORG_WAIT_SLACK))
-		return error("You cannot wait here: no task could be started. Try again in a moment.")
-	controller.set_blackboard_key(BB_API_BORG_WAIT_UNTIL, world.time + seconds SECONDS)
-	return success("Waiting here for [seconds] seconds.")

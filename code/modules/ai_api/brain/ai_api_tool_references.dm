@@ -20,12 +20,12 @@
 /// Finds the lines of a reference that contain some text.
 /datum/ai_api_tool/reference/search_reference
 	name = "search_reference"
-	description = "Search a saved reference (such as ref-1, from a tool that had too much output to show) for lines containing some text. Case-insensitive. Returns matching line numbers with the line; read around them with read_reference."
+	description = "Search a saved reference (e.g. ref-1) for lines containing text, case-insensitive. Read around matches with read_reference."
 
 /datum/ai_api_tool/reference/search_reference/build_input_schema()
 	var/list/properties = list(
-		"ref" = text_property("The reference id, such as ref-1.", AI_API_REFERENCE_MAX_ID_LENGTH),
-		"query" = text_property("Text to look for.", AI_API_REFERENCE_MAX_QUERY_LENGTH),
+		"ref" = text_property("Reference id, e.g. ref-1.", AI_API_REFERENCE_MAX_ID_LENGTH),
+		"query" = text_property("Text to find.", AI_API_REFERENCE_MAX_QUERY_LENGTH),
 	)
 	return make_schema(properties, list("ref", "query"))
 
@@ -52,13 +52,13 @@
 /// Reads a range of lines of a reference.
 /datum/ai_api_tool/reference/read_reference
 	name = "read_reference"
-	description = "Read lines of a saved reference (such as ref-1) by line number, without reading the whole thing."
+	description = "Read lines of a saved reference (e.g. ref-1) by line number."
 
 /datum/ai_api_tool/reference/read_reference/build_input_schema()
 	var/list/properties = list(
-		"ref" = text_property("The reference id, such as ref-1.", AI_API_REFERENCE_MAX_ID_LENGTH),
-		"start_line" = number_property("First line to read. Default 1.", 1, AI_API_REFERENCE_MAX_LINES),
-		"line_count" = number_property("How many lines to read. Default and most [AI_API_REFERENCE_MAX_READ_LINES].", 1, AI_API_REFERENCE_MAX_READ_LINES),
+		"ref" = text_property("Reference id, e.g. ref-1.", AI_API_REFERENCE_MAX_ID_LENGTH),
+		"start_line" = number_property("First line. Default 1.", 1, AI_API_REFERENCE_MAX_LINES),
+		"line_count" = number_property("Lines to read. Default and max [AI_API_REFERENCE_MAX_READ_LINES].", 1, AI_API_REFERENCE_MAX_READ_LINES),
 	)
 	return make_schema(properties, list("ref"))
 

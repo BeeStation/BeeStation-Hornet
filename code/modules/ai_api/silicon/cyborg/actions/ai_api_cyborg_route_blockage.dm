@@ -1,25 +1,54 @@
 /**
- * Explains routes: which closed doors lie on a path and whether the cyborg can open them, and why no route exists.
+ * Explains routes: which closed doors lie on a path and whether the cyborg can get through them, and why no route exists.
  *
- * The pathfinder only says "no path". To say why, a plain flood fill that treats every door as passable finds the
- * way the cyborg would take if the doors let it, and the doors on that way are the blockers.
+ * A cyborg can open firelocks and airlocks, and can unbolt airlocks (as a player cyborg clicks them). It cannot pass
+ * doors that are welded or unpowered, blast doors and shutters, emagged firelocks, or bolted airlocks whose bolts it cannot raise.
  */
 
-/// Returns why the cyborg with this access cannot get through the door, or null if it can (it is open, or it will open for the cyborg).
+/// Returns how a door is named in results: its name, where it is and which area it is in.
+/proc/ai_api_cyborg_door_label(obj/machinery/door/door)
+	return "[strip_html_simple(door.name, AI_API_BORG_MAX_QUERY_LENGTH)] at [ai_api_cyborg_coordinate_text(door)] in [strip_html_simple(get_area_name(door, TRUE), AI_API_BORG_MAX_QUERY_LENGTH)]"
+
+/// Returns why the cyborg with this access cannot get through the door, or null if it can (it is open, opens by itself, or the walk will open it).
 /proc/ai_api_cyborg_door_problem(obj/machinery/door/door, list/access)
 	if(!door.density)
 		return null
-	if(door.locked)
-		return "bolted"
 	if(door.welded)
-		return "welded shut"
+		return "welded shut: only a welder opens it"
 	if(!door.hasPower())
-		return "unpowered"
+		return door.locked ? "bolted and unpowered, so its bolts cannot be raised" : "unpowered"
+	if(istype(door, /obj/machinery/door/poddoor))
+		return "a blast door or shutter that only its button or your AI opens"
+	if(istype(door, /obj/machinery/door/firedoor))
+		return (door.obj_flags & EMAGGED) ? "an emagged firelock that ignores you" : null
 	if(!door.check_access_list(access))
 		return "needs access you lack"
+	if(door.locked)
+		return ai_api_cyborg_unbolt_problem(door)
 	return null
 
-/// Returns list(entries, blockers) for the closed doors on the path in order: entries are "name (area): problem or can open", blockers only those with a problem.
+/// Returns why the cyborg cannot raise the bolts of the bolted door, or null if it can. Bolts are raised with the airlock's own control click.
+/proc/ai_api_cyborg_unbolt_problem(obj/machinery/door/door)
+	var/obj/machinery/door/airlock/airlock = door
+	if(!istype(airlock))
+		return "bolted"
+	if(airlock.obj_flags & EMAGGED)
+		return "bolted and emagged, so its controls are dead"
+	if(airlock.wires.is_cut(WIRE_BOLTS))
+		return "bolted and its bolt wire is cut, so the bolts cannot be raised"
+	if(!airlock.canAIControl())
+		return "bolted and AI control is disabled on it"
+	return null
+
+/// Returns TRUE if the closed door does not open by being walked into: firelocks, bolted airlocks, airlocks with the ID scanner disabled.
+/proc/ai_api_cyborg_door_needs_help(obj/machinery/door/door)
+	if(!door.density)
+		return FALSE
+	if(istype(door, /obj/machinery/door/firedoor))
+		return TRUE
+	return door.locked || door.id_scan_hacked()
+
+/// Returns list(entries, blockers) for the closed doors on the path in order: entries are "door at (x,y) in Area: problem or what happens", blockers only those with a problem.
 /proc/ai_api_cyborg_describe_doors(list/path, list/access)
 	var/list/entries = list()
 	var/list/blockers = list()
@@ -28,60 +57,17 @@
 			if(!door.density)
 				continue
 			var/problem = ai_api_cyborg_door_problem(door, access)
-			var/place = "[strip_html_simple(door.name, AI_API_BORG_MAX_QUERY_LENGTH)] ([strip_html_simple(get_area_name(door, TRUE), AI_API_BORG_MAX_QUERY_LENGTH)])"
-			entries += "[place]: [problem || "you can open it"]"
+			var/place = ai_api_cyborg_door_label(door)
 			if(problem)
+				entries += "[place]: [problem]"
 				blockers += "[place] is [problem]"
+				continue
+			entries += "[place]: [ai_api_cyborg_door_needs_help(door) ? "you open it as you walk" : "opens for you"]"
 	return list(entries, blockers)
-
-/// Returns the turfs of a path from the start to the goal, start excluded, found by a flood fill that passes through doors. Empty if there is none within the node limit.
-/proc/ai_api_cyborg_path_ignoring_doors(turf/start, turf/goal)
-	var/list/queue = list(start)
-	var/list/came_from = list()
-	came_from[start] = start
-	var/head = 1
-	while(head <= length(queue) && head <= AI_API_BORG_DIAGNOSE_MAX_NODES)
-		var/turf/current = queue[head++]
-		for(var/direction in GLOB.cardinals)
-			var/turf/next = get_step(current, direction)
-			if(!next || came_from[next])
-				continue
-			if(next != goal && !ai_api_cyborg_door_ignoring_passable(next))
-				continue
-			came_from[next] = current
-			if(next == goal)
-				return ai_api_cyborg_unwind_path(came_from, start, goal)
-			queue += next
-	return list()
-
-/// Returns the path from the start to the goal out of the flood fill's parent links, start excluded.
-/proc/ai_api_cyborg_unwind_path(list/came_from, turf/start, turf/goal)
-	var/list/path = list()
-	var/turf/step = goal
-	while(step && step != start)
-		path.Insert(1, step)
-		step = came_from[step]
-	return path
-
-/// Returns TRUE if the flood fill may enter the turf: open floor with nothing solid on it except doors and creatures.
-/proc/ai_api_cyborg_door_ignoring_passable(turf/candidate)
-	if(candidate.density || isspaceturf(candidate))
-		return FALSE
-	for(var/atom/movable/thing in candidate)
-		if(thing.density && !ismob(thing) && !istype(thing, /obj/machinery/door))
-			return FALSE
-	return TRUE
 
 /// Returns a short explanation for the model of why the cyborg cannot walk to the goal, with what to do about it.
 /proc/ai_api_cyborg_describe_blockage(mob/living/silicon/robot/borg, turf/goal)
-	var/turf/start = get_turf(borg)
-	if(!start || !goal || start.z != goal.z)
-		return "The destination is not on your level."
-	var/list/path = ai_api_cyborg_path_ignoring_doors(start, goal)
-	if(!length(path))
-		return "No walkable route exists even through doors: it is sealed off by walls, space or solid objects. Pick another destination, or ask your AI on AI Private for another way in."
-	var/list/blockers = ai_api_cyborg_describe_doors(path, borg.get_access())[2]
-	if(!length(blockers))
-		return "The route is longer than the pathfinder allows or something solid stands in it. Move in shorter steps with cyborg_move_to, or look with cyborg_look."
-	var/list/shown = blockers.Copy(1, min(length(blockers), AI_API_BORG_ROUTE_MAX_DOORS) + 1)
-	return "On the way [english_list(shown)]. Ask your AI on AI Private to open or unbolt it, use cyborg_door_control if you can see it, or pick another way."
+	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, goal)
+	if(plan.refusal)
+		return plan.refusal
+	return "A route of [length(plan.path)] steps exists, but the walk was cut off: something solid or a door closed in the way. Try cyborg_move_to again, or look with cyborg_look."

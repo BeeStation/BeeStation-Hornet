@@ -17,6 +17,10 @@
 	if(query == AI_API_TURF_TARGET_HERE)
 		var/turf/here = get_turf(borg)
 		return here ? list(here, "the [here.name] you stand on") : null
+	var/list/parsed = ai_api_cyborg_parse_coordinates(query)
+	if(parsed)
+		var/turf/tile = locate(clamp(parsed[1], 1, world.maxx), clamp(parsed[2], 1, world.maxy), borg.z)
+		return (tile && get_dist(borg, tile) <= 1) ? list(tile, "the [tile.name] at [ai_api_cyborg_coordinate_text(tile)]") : null // Only the tiles next to the cyborg can be clicked.
 	var/list/directions = AI_API_TURF_TARGET_DIRECTIONS
 	var/direction = directions[query]
 	if(!direction)

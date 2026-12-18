@@ -1,5 +1,6 @@
 name: medical_basics
-description: Medbay layout, damage types, revival (cloning, defib), crew monitor and suit sensors, chemistry at a glance.
+description: Medbay, damage types, revival, crew monitor
+audience: both
 ---
 # Medical basics
 

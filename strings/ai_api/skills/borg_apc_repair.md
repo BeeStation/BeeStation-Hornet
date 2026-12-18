@@ -1,5 +1,6 @@
 name: borg_apc_repair
-description: Engineering cyborg: open a locked APC cover, fix a damaged APC, install missing electronics, wiring or a weak cell. Read before touching an APC.
+description: Open and repair a damaged APC (engineering)
+audience: cyborg
 ---
 # APC repair (engineering cyborg)
 

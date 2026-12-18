@@ -1,5 +1,6 @@
 name: supermatter_basics
-description: How the supermatter engine works on this codebase: integrity levels, what heats or damages it, gas effects, power tiers, delamination types and sizes. Read before starting or saving an engine.
+description: Engine mechanics: integrity, gases, power, delamination
+audience: both
 ---
 # Supermatter basics (numbers from the code)
 

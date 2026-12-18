@@ -1,5 +1,6 @@
 name: common_threats
-description: Antagonists and station-wide events, as the AI would observe them on cameras and radio.
+description: Antagonists and station events as seen from cameras
+audience: ai
 ---
 # Common threats
 

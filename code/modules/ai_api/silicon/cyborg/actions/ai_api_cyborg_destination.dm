@@ -1,54 +1,96 @@
 /**
- * Turns a destination the model names into a place the cyborg can walk to. Shared by the move and route tools.
+ * Turns a destination the model names into a place the cyborg can walk to. Shared by the move, route and drag tools.
  *
- * In this order the destination is "ai_eye" (the tile under the eye of the connected AI), the name of something
- * the cyborg can see (it walks up beside it), or an area name (the open tile of that area nearest to it).
+ * In this order the destination is "ai_eye" (the tile under the eye of the connected AI), coordinates ("x,y" on the
+ * cyborg's level), the name of something the cyborg can see (it walks up beside it), or an area name (the open tile
+ * of that area nearest to it). Every label carries coordinates so the model and the AI can refer to the place.
  */
 
 /// Returns list(target atom, label) for the destination text, or an error result. Check with istype(, /datum/ai_api_tool_result).
 /datum/ai_api_tool/borg_action/proc/resolve_destination(mob/living/silicon/robot/borg, destination)
 	if(lowertext(destination) == AI_API_BORG_DEST_AI_EYE)
 		return resolve_ai_eye(borg)
+	var/list/parsed = ai_api_cyborg_parse_coordinates(destination)
+	if(parsed)
+		return resolve_coordinates(borg, parsed)
 	var/list/visible = get_visible(borg)
+	var/handled = lookup_handle(borg, destination)
+	if(!isnull(handled))
+		return resolve_handled_destination(borg, handled, visible)
 	var/list/matches = find_matches(assoc_to_keys(visible), destination)
 	if(length(matches) > 1)
-		return error("\"[strip_html_simple(destination, AI_API_BORG_MAX_QUERY_LENGTH)]\" matches several things you see: [describe_candidates(matches)]. Repeat it with a longer, exact name.")
+		return error("No single match: \"[strip_html_simple(destination, AI_API_BORG_MAX_QUERY_LENGTH)]\" matches several things you see: [describe_candidates(matches)]. Repeat it with a longer, exact name, or give coordinates like \"112,98\".")
 	if(length(matches))
-		return list(visible[matches[1]], matches[1])
+		var/atom/found = visible[matches[1]]
+		return list(found, "[matches[1]] [ai_api_cyborg_coordinate_text(found)]")
 	return resolve_area(borg, destination)
+
+/// Returns list(thing, label) for a handle's thing in sight, else the tile it is on as coordinates would give it (a handle is a name for a place the cyborg has seen), or an error result.
+/datum/ai_api_tool/borg_action/proc/resolve_handled_destination(mob/living/silicon/robot/borg, handled, list/visible)
+	if(istext(handled))
+		return error(handled)
+	var/atom/thing = handled
+	if(!istext(find_handled(thing, visible)))
+		return list(thing, "[strip_html_simple(thing.name, AI_API_BORG_MAX_QUERY_LENGTH)] [ai_api_cyborg_coordinate_text(thing)]")
+	var/turf/place = get_turf(thing)
+	if(!place || place.z != borg.z)
+		return error("[thing.name] is not on your level now, so you cannot walk to it. Search again for a fresh handle, or give coordinates.")
+	return resolve_coordinates(borg, list(place.x, place.y))
+
+/// Returns list(turf, label) for a coordinate pair on the cyborg's level: that tile, or the open tile nearest it, or an error result.
+/datum/ai_api_tool/borg_action/proc/resolve_coordinates(mob/living/silicon/robot/borg, list/parsed)
+	var/list/clamped = ai_api_cyborg_clamp_coordinates(parsed)
+	var/turf/exact = locate(clamped[1], clamped[2], borg.z)
+	if(!exact)
+		return error("There is no tile at ([clamped[1]],[clamped[2]]) on your level. Coordinates run from (1,1) to ([world.maxx],[world.maxy]); use cyborg_list_areas to find places.")
+	var/note = clamped[3] ? " (moved inside the map from your [parsed[1]],[parsed[2]])" : ""
+	var/problem = ai_api_cyborg_tile_problem(borg, exact)
+	if(!problem)
+		return list(exact, "[ai_api_cyborg_coordinate_text(exact)] in [get_area_label(exact)][note]")
+	var/turf/nearest = find_standable_turf(borg, RANGE_TURFS(AI_API_BORG_COORD_SEARCH_RANGE, exact), exact)
+	if(nearest)
+		return list(nearest, "[ai_api_cyborg_coordinate_text(nearest)] in [get_area_label(nearest)], the open tile nearest your ([clamped[1]],[clamped[2]]), which is [problem][note]")
+	return error("Destination unsafe or solid: ([clamped[1]],[clamped[2]]) is [problem], and no open safe tile lies within [AI_API_BORG_COORD_SEARCH_RANGE] tiles of it. Pick a floor tile, or use a name from cyborg_list_areas.")
+
+/// Returns the name of the area of the atom, safe to show.
+/datum/ai_api_tool/borg_action/proc/get_area_label(atom/place)
+	return strip_html_simple(get_area_name(place, TRUE), AI_API_BORG_MAX_QUERY_LENGTH)
 
 /// Returns list(turf, label) for the tile under the connected AI's eye, or an error result.
 /datum/ai_api_tool/borg_action/proc/resolve_ai_eye(mob/living/silicon/robot/borg)
 	var/mob/living/silicon/ai/ai = borg.connected_ai
 	if(QDELETED(ai) || QDELETED(ai.eyeobj))
-		return error("You are not connected to an AI with a camera eye, so \"[AI_API_BORG_DEST_AI_EYE]\" does not work. Name something you can see or an area instead.")
+		return error("You are not connected to an AI with a camera eye, so \"[AI_API_BORG_DEST_AI_EYE]\" does not work. Name something you can see, an area, or give coordinates like \"112,98\".")
 	var/turf/eye_turf = get_turf(ai.eyeobj)
 	if(!eye_turf || eye_turf.z != borg.z)
-		return error("Your AI's eye is not on your level. Ask your AI on AI Private to move it near you, or name something you can see or an area.")
+		return error("Your AI's eye is not on your level. Ask your AI on AI Private to move it near you, or name something you can see, an area, or coordinates.")
 	var/turf/standable = find_standable_turf(borg, RANGE_TURFS(AI_API_BORG_EYE_SEARCH_RANGE, eye_turf), eye_turf)
 	if(!standable)
-		return error("There is no open tile near your AI's eye. Ask your AI on AI Private to move the eye to a floor, or name an area instead.")
-	return list(standable, "your AI's eye")
+		return error("There is no open tile near your AI's eye at [ai_api_cyborg_coordinate_text(eye_turf)]. Ask your AI on AI Private to move the eye to a floor, or name an area or coordinates instead.")
+	return list(standable, "your AI's eye [ai_api_cyborg_coordinate_text(standable)]")
 
-/// Returns list(turf, label) for the open tile of the named area nearest to the cyborg, or an error result.
+/// Returns list(turf, label) for the open tile of the best matching area nearest to the cyborg, or an error result.
 /datum/ai_api_tool/borg_action/proc/resolve_area(mob/living/silicon/robot/borg, destination)
-	var/list/areas_by_name = list()
-	for(var/area/candidate as anything in GLOB.sortedAreas)
-		LAZYADD(areas_by_name[strip_html_simple(candidate.name, AI_API_BORG_MAX_QUERY_LENGTH)], candidate)
-	var/list/matches = find_matches(assoc_to_keys(areas_by_name), destination)
+	var/list/entries = ai_api_cyborg_area_entries(borg)
+	var/list/matches = ai_api_cyborg_match_areas(entries, destination)
 	if(!length(matches))
-		return error("\"[strip_html_simple(destination, AI_API_BORG_MAX_QUERY_LENGTH)]\" is not \"[AI_API_BORG_DEST_AI_EYE]\", anything you can see, or an area name. [describe_suggestions(assoc_to_keys(get_visible(borg)), "")] Area names look like \"Medbay\" or \"Bridge\".")
-	if(length(matches) > 1)
-		return error("\"[strip_html_simple(destination, AI_API_BORG_MAX_QUERY_LENGTH)]\" matches several areas: [describe_candidates(matches)]. Repeat it with the full area name.")
+		return error(describe_no_such_name(borg, entries, destination))
+	var/datum/ai_api_cyborg_area_entry/chosen = matches[1]
 	var/list/candidate_turfs = list()
-	for(var/area/chosen as anything in areas_by_name[matches[1]])
-		for(var/turf/open/area_turf in chosen)
+	for(var/area/chosen_area as anything in chosen.areas)
+		for(var/turf/open/area_turf in chosen_area.get_turfs_by_zlevel(borg.z)) // Areas keep turfs in lists by level, not in contents.
 			if(area_turf.z == borg.z)
 				candidate_turfs += area_turf
 	var/turf/standable = find_standable_turf(borg, candidate_turfs, get_turf(borg))
 	if(!standable)
-		return error("No open tile of [matches[1]] on your level, or it is blocked. Try another area, or open the way with cyborg_door_control.")
-	return list(standable, matches[1])
+		return error("Destination unsafe or blocked: no open, safe tile of [chosen.describe()] right now (fire, space or solid objects). Try another area (cyborg_list_areas), or wait for it to clear.")
+	return list(standable, "[chosen.name] [ai_api_cyborg_coordinate_text(standable)]")
+
+/// Returns the error for a destination that matched nothing: the case, the closest real area names with coordinates, and how to give a destination.
+/datum/ai_api_tool/borg_action/proc/describe_no_such_name(mob/living/silicon/robot/borg, list/entries, destination)
+	var/list/closest = ai_api_cyborg_closest_areas(entries, destination, AI_API_BORG_MAX_SUGGESTED_AREAS)
+	var/suggestions = length(closest) ? " Closest areas on your level: [ai_api_cyborg_describe_area_entries(closest)]." : ""
+	return "No such name: \"[strip_html_simple(destination, AI_API_BORG_MAX_QUERY_LENGTH)]\" is not \"[AI_API_BORG_DEST_AI_EYE]\", coordinates, anything you can see, or an area name on your level.[suggestions] [describe_suggestions(assoc_to_keys(get_visible(borg)), "")] Area names look like \"Medbay Central\" and are matched loosely; give coordinates like \"112,98\" instead, or list places with cyborg_list_areas."
 
 /// Returns the turf of the list nearest to the origin that a cyborg can stand on, or null.
 /datum/ai_api_tool/borg_action/proc/find_standable_turf(mob/living/silicon/robot/borg, list/turfs, turf/origin)
@@ -62,7 +104,3 @@
 			best = candidate
 			best_distance = distance
 	return best
-
-/// Returns TRUE if the cyborg could stand on the turf: open, not space, nothing solid on it, nothing harmful.
-/proc/ai_api_cyborg_can_stand_on(mob/living/silicon/robot/borg, turf/candidate)
-	return isopenturf(candidate) && !isspaceturf(candidate) && !candidate.is_blocked_turf() && candidate.can_cross_safely(borg)

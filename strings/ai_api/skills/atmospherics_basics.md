@@ -1,5 +1,6 @@
 name: atmospherics_basics
-description: How station atmospherics is plumbed (distro and waste loops, pumps, filters, mixers, vents, scrubbers), air alarm modes at a glance, safe pressure and temperature, gas dangers.
+description: Pipe loops, pumps, filters, vents, safe gas levels
+audience: both
 ---
 # Atmospherics basics
 

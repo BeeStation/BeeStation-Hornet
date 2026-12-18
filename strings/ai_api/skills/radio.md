@@ -1,5 +1,6 @@
 name: radio
-description: Radio channels, say keys and who can hear what. Read before talking on a channel or when deciding where to report something.
+description: Radio channels, say keys, who hears what
+audience: both
 ---
 # Radio
 

@@ -1,14 +1,14 @@
 /// Lets the silicon state its laws over a channel, as a player AI does.
 /datum/ai_api_tool/silicon_speech/state_laws
 	name = "state_laws"
-	description = "State your current laws, one line at a time, over a radio channel. You decide whether to include law 0, which may be secret."
+	description = "State your laws over a radio channel, one line each. You decide whether to include law 0."
 
 /// Returns the input schema of this tool.
 /datum/ai_api_tool/silicon_speech/state_laws/build_input_schema()
 	return make_schema(
 		list(
-			"channel" = text_property("Radio channel name to state the laws on."),
-			"include_zeroth" = list("type" = "boolean", "description" = "Whether to state law 0 as well. Defaults to true."),
+			"channel" = text_property("Radio channel."),
+			"include_zeroth" = list("type" = "boolean", "description" = "State law 0 too. Default true."),
 		),
 		list("channel"),
 	)

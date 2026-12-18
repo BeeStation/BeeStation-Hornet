@@ -18,12 +18,12 @@
 	var/datum/ai_controller/ai_api_cyborg/controller = get_controller(borg)
 	if(!controller?.start_task(AI_API_BORG_TASK_FOLLOW, resolved[1], "Following [resolved[2]]", "Stopped following [resolved[2]].", 0))
 		return error("You cannot follow [resolved[2]]: it vanished or you cannot start a task now. Check cyborg_look and try again.")
-	return success("Following [resolved[2]]. Use cyborg_stop to stop.")
+	return success("Started: following [resolved[2]]. [controller.take_replaced_note()] Use cyborg_stop to stop.")
 
 /// Ends whatever the cyborg is doing.
 /datum/ai_api_tool/borg_action/stop
 	name = "cyborg_stop"
-	description = "Stop moving, following or whatever task you are doing."
+	description = "Cancel the running task at once. Says what was cancelled and where you stopped. Instant tools never cancel it."
 
 /datum/ai_api_tool/borg_action/stop/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
@@ -31,16 +31,16 @@
 		return borg
 	var/datum/ai_controller/ai_api_cyborg/controller = get_controller(borg)
 	if(!controller?.stop_task())
-		return success("You were not doing anything.")
-	return success("Stopped.")
+		return success("No task was running, so nothing was cancelled.")
+	return success(controller.take_last_result())
 
 /// Walks to something and uses the active item on it.
 /datum/ai_api_tool/borg_action/use_tool_on
 	name = "cyborg_use_tool_on"
-	description = "Use your active item on something you can see, or on the floor or wall tile in a direction or \"here\", the way you would click it: you walk up to it first. Equip an item with cyborg_select_tool. Returns at once; you are told when it is done."
+	description = "Use your active item on something you can see, or on the tile in a direction or \"here\"; you walk up first. Equip with cyborg_select_tool. Returns at once."
 
 /datum/ai_api_tool/borg_action/use_tool_on/build_input_schema()
-	return make_schema(list("target" = text_property("Name of a thing or creature you can see, or a direction (north, south, east, west, northeast, northwest, southeast, southwest) or \"here\" for the floor or wall tile there.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))
+	return make_schema(list("target" = text_property("Visible thing, or a direction or \"here\" for that tile.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/borg_action/use_tool_on/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
@@ -58,4 +58,55 @@
 	var/datum/ai_controller/ai_api_cyborg/controller = get_controller(borg)
 	if(!controller?.start_task(AI_API_BORG_TASK_USE, resolved[1], "Using [item_name] on [resolved[2]]", "Used [item_name] on [resolved[2]].", AI_API_BORG_USE_TIMEOUT))
 		return error("You cannot use [item_name] on [resolved[2]]: it vanished or you cannot start a task now. Check cyborg_look and try again.")
-	return success("Going to use [item_name] on [resolved[2]].")
+	return success("Started: going to use [item_name] on [resolved[2]]. [controller.take_replaced_note()]")
+
+/// How often a running cyborg_wait looks for a finished task or a new event.
+#define AI_API_BORG_WAIT_POLL (0.5 SECONDS)
+
+/// Waits without ever touching the running task.
+/datum/ai_api_tool/borg_action/wait
+	name = "cyborg_wait"
+	description = "Pause up to some seconds without stopping a running task. Ends when the task finishes or an event arrives. Only holds your place: if just waiting for a task or reply, end your turn instead."
+
+/datum/ai_api_tool/borg_action/wait/build_input_schema()
+	return make_schema(list("seconds" = number_property("Longest wait, seconds.", 1, AI_API_BORG_WAIT_MAX_SECONDS)), list("seconds"))
+
+/datum/ai_api_tool/borg_action/wait/execute(datum/ai_api_brain/brain, list/input)
+	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
+	if(istype(borg, /datum/ai_api_tool_result))
+		return borg
+	var/seconds = get_number_arg(input, "seconds", 1, AI_API_BORG_WAIT_MAX_SECONDS)
+	if(isnull(seconds))
+		return error("The \"seconds\" argument must be a number from 1 to [AI_API_BORG_WAIT_MAX_SECONDS].")
+	var/datum/ai_controller/ai_api_cyborg/controller = get_controller(borg)
+	var/had_task = !isnull(controller?.task_kind)
+	var/datum/ai_api_event/last_event_before = get_last_event(brain)
+	var/deadline = world.time + seconds SECONDS
+	while(world.time < deadline)
+		sleep(AI_API_BORG_WAIT_POLL)
+		if(QDELETED(borg) || QDELETED(brain))
+			return error("You or your brain no longer exist, so the wait ended.")
+		if(had_task && !controller.task_kind)
+			return success("Your task ended after [get_waited_text(deadline, seconds)]: [controller.take_last_result() || "it was stopped"]")
+		if(get_last_event(brain) != last_event_before)
+			return success("A new event arrived after [get_waited_text(deadline, seconds)], so the wait ended. [get_task_note(controller)]")
+		if(ai_api_cyborg_get_problem(borg))
+			return error("The wait ended because you cannot act now: [ai_api_cyborg_get_problem(borg)]")
+	return success("Waited [seconds] seconds. [get_task_note(controller)] Radio replies and task results arrive as events: end your turn to hear them instead of waiting again.")
+
+/// Returns the newest queued event of the brain, or null.
+/datum/ai_api_tool/borg_action/wait/proc/get_last_event(datum/ai_api_brain/brain)
+	return length(brain.events) ? brain.events[length(brain.events)] : null
+
+/// Returns how long the wait lasted so far, like "7 seconds".
+/datum/ai_api_tool/borg_action/wait/proc/get_waited_text(deadline, seconds)
+	var/waited = round(seconds - (deadline - world.time) / (1 SECONDS))
+	return "[max(waited, 0)] second[waited == 1 ? "" : "s"]"
+
+/// Returns a sentence about the task that is still running, or that there is none.
+/datum/ai_api_tool/borg_action/wait/proc/get_task_note(datum/ai_controller/ai_api_cyborg/controller)
+	if(!controller?.task_kind)
+		return "No task is running."
+	return "Your task is still running: [controller.blackboard[BB_API_BORG_TASK_STATUS]]."
+
+#undef AI_API_BORG_WAIT_POLL

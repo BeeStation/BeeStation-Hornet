@@ -3,7 +3,7 @@
 /// Lets the model ask for its history to be summarised.
 /datum/ai_api_tool/compact_history
 	name = "compact_history"
-	description = "Summarise your conversation history to free up memory. Do this when a lot of old, finished business is piling up. It happens after this turn."
+	description = "Summarise old history to free memory, after this turn. Use when finished business piles up."
 
 /datum/ai_api_tool/compact_history/execute(datum/ai_api_brain/brain, list/input)
 	brain.request_compaction()
@@ -12,12 +12,12 @@
 /// Lets the model wake itself up later, since it otherwise only acts when something happens.
 /datum/ai_api_tool/set_reminder
 	name = "set_reminder"
-	description = "Remind yourself of something later. You will receive the note as an event after the delay."
+	description = "Wake yourself later: the note arrives as an event after the delay."
 
 /datum/ai_api_tool/set_reminder/build_input_schema()
 	return make_schema(list(
 		"seconds" = number_property("Delay in seconds.", AI_API_MIN_REMINDER_SECONDS, AI_API_MAX_REMINDER_SECONDS),
-		"note" = text_property("What to remind yourself.", AI_API_MAX_REMINDER_NOTE_LENGTH),
+		"note" = text_property("Note to yourself.", AI_API_MAX_REMINDER_NOTE_LENGTH),
 	), list("seconds", "note"))
 
 /datum/ai_api_tool/set_reminder/execute(datum/ai_api_brain/brain, list/input)

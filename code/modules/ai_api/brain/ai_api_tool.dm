@@ -37,6 +37,31 @@
 /datum/ai_api_tool/proc/error(text)
 	return new /datum/ai_api_tool_result(text, TRUE)
 
+/// Returns a compact usage line built from the input schema, such as "Usage: name(destination: string, required, note: string) - Does a thing." Capped at AI_API_USAGE_LINE_MAX_LENGTH.
+/datum/ai_api_tool/proc/get_usage_line()
+	if(!islist(input_schema))
+		return ""
+	var/list/properties = input_schema["properties"]
+	var/list/required = input_schema["required"]
+	var/list/arguments = list()
+	for(var/argument_name in properties)
+		var/list/property = properties[argument_name]
+		if(!islist(property))
+			continue
+		var/type_text = islist(property["enum"]) ? jointext(property["enum"], "|") : "[property["type"]]"
+		arguments += "[argument_name]: [type_text][(argument_name in required) ? ", required" : ""]"
+	var/sentence_end = findtext(description, ". ")
+	var/first_sentence = sentence_end ? copytext(description, 1, sentence_end + 1) : description
+	return copytext("Usage: [name]([arguments.Join("; ")]) - [first_sentence]", 1, AI_API_USAGE_LINE_MAX_LENGTH + 1)
+
+/// Appends the usage line to a failed result, unless the text already has one.
+/datum/ai_api_tool/proc/add_usage_to_error(datum/ai_api_tool_result/result)
+	if(!result?.is_error || findtext(result.text, "Usage:"))
+		return
+	var/usage_line = get_usage_line()
+	if(length(usage_line))
+		result.text = "[result.text]\n[usage_line]"
+
 /// Returns an object schema. properties is an assoc list of name to property schema, required a list of names.
 /datum/ai_api_tool/proc/make_schema(list/properties, list/required)
 	var/list/schema = list("type" = "object")

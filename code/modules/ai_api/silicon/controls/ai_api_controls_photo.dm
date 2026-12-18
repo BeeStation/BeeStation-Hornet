@@ -1,7 +1,7 @@
 /// Takes a picture at the eye with the AI camera, as the take image button and a click do.
 /datum/ai_api_tool/awareness/control/take_photo
 	name = "take_photo"
-	description = "Take a photo of the area at your eye with your AI camera. You cannot see the image, only the text description of what it shows. Stored for list_photos."
+	description = "Photograph the area at your eye. You get a text description only. Stored for list_photos."
 
 /datum/ai_api_tool/awareness/control/take_photo/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
@@ -43,7 +43,7 @@
 /// Lists the photos the AI camera holds.
 /datum/ai_api_tool/awareness/control/list_photos
 	name = "list_photos"
-	description = "List the most recent photos in your AI camera with their descriptions."
+	description = "List recent photos with descriptions."
 
 /datum/ai_api_tool/awareness/control/list_photos/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)

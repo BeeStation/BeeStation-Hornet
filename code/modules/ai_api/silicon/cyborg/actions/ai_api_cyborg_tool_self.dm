@@ -28,7 +28,7 @@
 /// Walks into the nearest recharging station.
 /datum/ai_api_tool/borg_action/recharge
 	name = "cyborg_recharge"
-	description = "Walk to the nearest free recharging station on your level and get inside it to recharge. Leave it with cyborg_leave_station. Returns at once; you are told when you are inside. You cannot use this once your battery is completely empty."
+	description = "Walk into the nearest free recharging station to recharge. Leave with cyborg_leave_station. Returns at once; fails with an empty battery."
 
 /datum/ai_api_tool/borg_action/recharge/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)

@@ -1,13 +1,13 @@
 /// Lets the silicon speak on one of its radio channels.
 /datum/ai_api_tool/silicon_speech/say_radio
 	name = "say_radio"
-	description = "Say something over the radio on one channel. Keep it to a sentence or two. The channel must be one your radio has; the list is in the context block."
+	description = "Speak on one radio channel, a sentence or two. Channels are listed in the context."
 
 /// Returns the input schema of this tool.
 /datum/ai_api_tool/silicon_speech/say_radio/build_input_schema()
 	return make_schema(
 		list(
-			"channel" = text_property("Radio channel name, for example Common, Command or Security."),
+			"channel" = text_property("Channel, e.g. Common, Command."),
 			"message" = text_property("What to say.", MAX_MESSAGE_LEN),
 		),
 		list("channel", "message"),

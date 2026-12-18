@@ -6,13 +6,14 @@
  */
 /datum/ai_api_tool/awareness/sight/search_view
 	name = "search_view"
-	description = "Search everything your cameras show around the eye by name or type, out to a wider range than look. Matches names (\"crowbar\", \"Captain\") and type paths (\"airlock\", \"/obj/item/gun\"). Nearest first. Use the listed names with examine; use the type path with get_game_data."
+	description = "Search camera-visible things near the eye (or \"near\") by name or type path, wider than look. Nearest first. Names go to examine; type paths to get_game_data."
 
 /datum/ai_api_tool/awareness/sight/search_view/build_input_schema()
 	var/list/properties = list(
-		"query" = text_property("Text to find in a name or type path. Leave empty to list everything of the given kind.", AI_API_AWARE_MAX_QUERY_LENGTH),
-		"kind" = choice_property("Only return this kind of thing. Default any.", AI_API_AWARE_SEARCH_KINDS),
-		"range" = number_property("How many tiles around the eye to search. Default [AI_API_AWARE_SEARCH_DEFAULT_RANGE].", 1, AI_API_AWARE_SEARCH_MAX_RANGE),
+		"query" = text_property("Text in a name or type path. Empty lists all of the kind.", AI_API_AWARE_MAX_QUERY_LENGTH),
+		"kind" = choice_property("Kind to return. Default any.", AI_API_AWARE_SEARCH_KINDS),
+		"near" = text_property("Search here instead of the eye: \"x,y\", area or name from look. Camera-visible tiles only.", AI_API_AWARE_MAX_QUERY_LENGTH),
+		"range" = number_property("Tiles to search. Default [AI_API_AWARE_SEARCH_DEFAULT_RANGE].", 1, AI_API_AWARE_SEARCH_MAX_RANGE),
 	)
 	return make_schema(properties)
 
@@ -28,8 +29,11 @@
 	if(!query && kind == AI_API_AWARE_SEARCH_KIND_ANY)
 		return error("Neither query nor kind was given. Set query to a name or type fragment, set kind, or call look for an overview.")
 	var/range = round(get_number_arg(input, "range", 1, AI_API_AWARE_SEARCH_MAX_RANGE) || AI_API_AWARE_SEARCH_DEFAULT_RANGE)
+	var/turf/focus = resolve_near(viewer, get_text_arg(input, "near", AI_API_AWARE_MAX_QUERY_LENGTH))
+	if(istext(focus))
+		return error(focus)
 	var/datum/ai_api_scan/scan = viewer.ai_api_new_scan()
-	var/list/labelled = scan.label(scan.collect_all(viewer, range))
+	var/list/labelled = scan.label(scan.collect_all(viewer, range, focus))
 	var/list/lines = list()
 	var/found = 0
 	for(var/label in labelled)
@@ -37,12 +41,31 @@
 		if(!matches_kind(thing, kind) || !matches_query(thing, query))
 			continue
 		if(found++ < AI_API_AWARE_SEARCH_MAX_RESULTS)
-			lines += "[label] | [thing.type] | [describe_offset(scan.center, thing)]"
+			lines += "[label] [handle_tag(viewer, thing)] | [thing.type] | [describe_offset(scan.center, thing)]"
 	if(!found)
 		return success("Nothing visible within [range] tiles matches.")
 	if(found > AI_API_AWARE_SEARCH_MAX_RESULTS)
 		lines += "...and [found - AI_API_AWARE_SEARCH_MAX_RESULTS] more. Narrow the query or range."
 	return success("[location_prefix] [get_eye_area_name(viewer)]. [found] match[found == 1 ? "" : "es"]:\n[lines.Join("\n")]")
+
+/// Returns the tile "near" names, null if none was given, or error text. Coordinates, then areas, then things the eye sees.
+/datum/ai_api_tool/awareness/sight/search_view/proc/resolve_near(mob/living/silicon/viewer, near)
+	if(!near)
+		return null
+	var/turf/eye_turf = get_turf(viewer.ai_api_view_origin())
+	var/turf/spot = ai_api_parse_coords(near, eye_turf.z) || ai_api_area_turf(near, eye_turf)
+	if(spot)
+		return spot
+	var/datum/ai_api_scan/scan = viewer.ai_api_new_scan()
+	var/list/labelled = scan.label(scan.collect_all(viewer, AI_API_AWARE_SEARCH_MAX_RANGE))
+	var/handled = lookup_handle(viewer, near)
+	if(!isnull(handled))
+		var/found = find_handled(handled, labelled)
+		return istext(found) ? found : get_turf(found)
+	var/list/matches = find_matches(assoc_to_keys(labelled), near)
+	if(length(matches) == 1)
+		return get_turf(labelled[matches[1]])
+	return "\"near\" must be coordinates \"x,y\", an area name, or the unique name of something your eye sees[length(matches) ? " (it matches [describe_candidates(matches)])" : ""]. Leave it out to search around the eye."
 
 /// Returns TRUE if the thing's name or type path contains the query. An empty query matches everything.
 /datum/ai_api_tool/awareness/sight/search_view/proc/matches_query(atom/movable/thing, query)
@@ -65,16 +88,16 @@
 			return isstructure(thing)
 	return TRUE
 
-/// Returns where a thing is relative to the eye.
+/// Returns where a thing is relative to the eye, with its coordinates.
 /datum/ai_api_tool/awareness/sight/search_view/proc/describe_offset(turf/center, atom/thing)
 	var/distance = get_dist(center, thing)
 	if(!distance)
-		return "at the eye"
-	return "[distance] tile[distance == 1 ? "" : "s"] [dir2text(get_dir(center, thing))]"
+		return "at the eye [ai_api_coord_text(thing)]"
+	return "[distance] tile[distance == 1 ? "" : "s"] [dir2text(get_dir(center, thing))] [ai_api_coord_text(thing)]"
 
-/// Returns every visible, named thing on the turfs the viewer sees within range of its eye or body, nearest first.
-/datum/ai_api_scan/proc/collect_all(mob/living/silicon/viewer, range)
-	center = get_turf(viewer.ai_api_view_origin())
+/// Returns every visible, named thing on the turfs the viewer sees within range of the focus tile (its eye or body if none), nearest first.
+/datum/ai_api_scan/proc/collect_all(mob/living/silicon/viewer, range, turf/focus)
+	center = focus || get_turf(viewer.ai_api_view_origin())
 	if(!center)
 		return list()
 	var/list/things_by_distance = new /list(range + 1)

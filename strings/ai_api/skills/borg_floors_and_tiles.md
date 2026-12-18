@@ -1,5 +1,6 @@
 name: borg_floors_and_tiles
-description: Engineering cyborg: fix a broken or burnt floor, replace a floor tile, or cover a hole to space. Read before repairing floors.
+description: Repair floors, replace tiles, cover holes (engineering)
+audience: cyborg
 ---
 # Floors and tiles (engineering cyborg)
 

@@ -50,6 +50,6 @@
 		if(!nearest)
 			return null
 		turfs -= nearest
-		if(length(get_path_to(borg, nearest, AI_API_BORG_FLEE_PATH_LENGTH, 0, borg.get_access())))
+		if(length(get_path_to(borg, nearest, AI_API_BORG_FLEE_PATH_LENGTH, 0, ai_api_cyborg_access(borg))))
 			return nearest
 	return null

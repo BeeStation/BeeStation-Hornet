@@ -1,5 +1,6 @@
 name: malfunction
-description: How a malfunctioning (malf) AI works here: objectives, processing power, APC hacking, module list and costs, doomsday. Read if you are malf or suspect an AI is.
+description: Malf AI overview: objectives, processing power, modules
+audience: ai
 ---
 # Malfunctioning AI
 

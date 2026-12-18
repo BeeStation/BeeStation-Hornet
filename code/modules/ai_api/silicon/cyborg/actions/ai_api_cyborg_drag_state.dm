@@ -39,6 +39,7 @@
 		fail_task("You cannot walk to [label] now. Choose a new destination with cyborg_move_to.")
 		return TRUE
 	drag_victim_name = victim_name // start_task cleared it
+	plan_move_legs() // Ends the task with the reason if the way is blocked.
 	return TRUE
 
 /// Returns a sentence for the end of a move result saying whether the cyborg still pulls something, or an empty text.

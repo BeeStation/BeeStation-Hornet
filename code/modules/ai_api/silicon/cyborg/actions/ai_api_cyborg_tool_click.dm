@@ -5,13 +5,13 @@
  */
 /datum/ai_api_tool/awareness/control/machine_click/cyborg_click
 	name = "cyborg_click"
-	description = "Click a machine next to you with your empty hand, as a cyborg does with no item active: toggle an emitter or digital valve, press a wall button (radiation shutter, supermatter ejection), set off or reset a fire alarm, open or close a firelock. Says what visibly changed. You must be adjacent: walk there first. Machines with an interface need cyborg_open_interface."
+	description = "Click an adjacent machine with your empty hand: toggle an emitter or valve, press a wall button, reset a fire alarm, open a firelock. Walk there first; interfaces need cyborg_open_interface."
 	interface_tool = "cyborg_open_interface"
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 
 /datum/ai_api_tool/awareness/control/machine_click/cyborg_click/build_input_schema()
-	return make_schema(list("target" = text_property("Name of the machine next to you, as shown by cyborg_look.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))
+	return make_schema(list("target" = text_property("Adjacent machine name, as cyborg_look shows it.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/awareness/control/machine_click/cyborg_click/read_click(list/input)
 	return AI_API_CLICK_PLAIN

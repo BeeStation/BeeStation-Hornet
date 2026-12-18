@@ -1,24 +1,40 @@
 name: supermatter_startup_standard
-description: Step by step supermatter start for BoxStation, MetaStation, KiloStation, RadStation and CardinalStation (the shared nitrogen-loop layout), with each map's machine names and start states.
+description: Supermatter start checklist for most maps
+audience: ai
 ---
-# Starting the supermatter: Box, Meta, Kilo, Rad, Cardinal
+# Starting the supermatter (Box, Meta, Kilo, Rad, Cardinal; other maps add their own skill)
 
-Read `supermatter_basics` first. For Delta, Echo and Flan use their own startup skills. Pump, filter and freezer interface details are in `atmospherics_basics`.
+Numbers and dangers: `supermatter_basics`. Do the setup yourself whenever a tool can; ask crew only for what you cannot do (canister valves, manual valves).
 
-## Who does what
-You can set pumps, filters and freezers yourself with `open_interface` and `interface_action` when your eye (`camera_goto`) sees them. You **cannot** click emitters, digital valves, canister valves or the radiation shutter button. Ask engineers on `Engineering` (`say_radio`) or send a cyborg; if no crew can come, say so on the radio and try a cyborg (it may not be able to click them: unconfirmed).
-Start the engine when engineers ask you to, or when power is failing and no engineer can do it. Do not start it unprompted if engineers are working there.
+## The loop (what a finished engine looks like)
+Coolant vents blow nitrogen into the chamber, scrubbers pull gas out (`Gas to Filter` pump), a filter set to **nitrogen** only returns coolant to the loop, and the gas passes the freezers and the space cooling loop before it reaches the vents again. A **bypass pump** that joins the input to the output must be OFF. The chamber air alarm sets the vents (internal pressure 0, so they always emit) and the scrubbers (all gases, extended range off). The loop must be complete: valves between the pieces open (replacing a valve with a pipe joins the pipenets and cools faster; engineers may do it).
 
-## The layout (read from the map files)
-The crystal sits in a small chamber (`Supermatter Chamber`, two airlocks) with a vent pump on one side that blows coolant in and a scrubber on the other that sucks gas out. The chamber starts full of ordinary air (oxygen and nitrogen). Around it in the area `Supermatter Engine` (`Engineering` on the maps) are, with the machine names you will see in `list_interfaces`:
-- `Gas to Filter`: pump from the chamber scrubbers into the filters. **On** at round start (Meta calls it `Waste to Filter`).
-- Two filters, one with filter set to **nitrogen**, one with no filter set, both **off** at start. (Rad: the second is a plain filter.)
-- `External Gas to Loop` x2 (Meta, Delta, Flan: unnamed): pumps that take nitrogen from two nitrogen canisters on connectors about 3 tiles from the crystal. **Off** at start. `Atmos to Loop`: pump from the station atmos system into the loop, **off**.
-- Freezers (thermomachine): **off** at start (Cardinal: two of five are on).
-- Digital valves: `Cooling Loop Valve` (open at start), `Cooling Bypass Valve` (closed), `Thermomachine Bypass Valve` (open on Box, Meta, Cardinal), `Supplemental Cooling Valve` (closed, Box, Meta, Cardinal).
-- Emitters, welded, **off** at start: they have no interface and need a click. Spare unwelded emitters sit in storage (do not use).
-- A radiation shutter button and `Radiation Chamber Shutters` (open at start) on the chamber windows. Tesla coils and grounding rods nearby carry zap power to the grid.
-Which pipe goes where is not confirmed from the map; use `pipe_trace` on each pump and filter before you trust a step.
+## Rules
+1. Run `supermatter_checklist` first, and again after every change. Never trust your memory of a state.
+2. Fix only the step marked NEXT, then run `supermatter_checklist` again. Do not skip ahead.
+3. **Power switches toggle.** Use `interface_set_power` with `on` true or false (it reads the state first). Never press `power` twice. Last time the filter and a pump were switched off by a second press.
+4. `toggle_filter` also flips one gas per call. Before pressing it, read the filter or scrubber with `open_interface`.
+5. Never start emitters until every step before them is DONE. If the checklist says emitters are on early, switch them off at once (`ai_click`).
+6. Someone must stand clear of the chamber. Announce on `Engineering` before emitters.
+
+## Steps (the checklist reports them in this order)
+1. **Crystal and chamber**: integrity 100, vents and scrubbers found. If integrity is below 95, stop and read `supermatter_emergency`.
+2. **Coolant source**: every canister connector has a nitrogen canister with its valve open. You cannot open canister valves: ask crew, or send a cyborg to the (x,y) given (`cyborg_interface_action` action `valve`). Then run the checklist again to confirm.
+3. **Loop valves**: digital valves are opened with `ai_click` (click plain) after `camera_goto "x,y"`; manual valves need crew or a cyborg. The bypass and supplemental valves stay closed unless the checklist says otherwise.
+4. **Loop pumps** (`External Gas to Loop`, canister pumps): `interface_set_power` on true. Leave pressure near 101 kPa; the checklist warns outside 50 to 1500. `Atmos to Loop` pumps stay off unless the canisters run out.
+5. **Bypass pump off**: the checklist names it. `interface_set_power` on false.
+6. **Freezers**: on, with `target` at their minimum (`interface_action` action `target`). Check the temperature falls.
+7. **Space cooling loop**: every pump and valve touching the radiator pipes is on or open.
+8. **Loop complete**: gas can leave the vents and return to the scrubbers over open valves. If not, `pipe_network` on a scrubber shows where it is cut.
+9. **Alarm vents**: on the chamber air alarm (`open_interface`, read each vent's refID), each vent on, releasing, internal pressure 0 (action `reset_internal_pressure`), external check off. The checklist lists the exact actions and values.
+10. **Alarm scrubbers**: each scrubber on, scrubbing, extended range off (`widenet` val 0), and every gas enabled with `toggle_filter` (val is the gas id, params ref the scrubber refID).
+11. **Waste pumps** (`Gas to Filter`): on.
+12. **Filters**: on and set to nitrogen only. If the filter shows another gas, press `toggle_filter` once for that gas, not for nitrogen.
+13. **Chamber air**: no plasma, tritium, CO2, water vapor, BZ or nitrium; pressure under 2500 kPa.
+14. **Emitters**: only now. They have no interface: `camera_goto "x,y"` then `ai_click` click plain on each, one or two first.
+15. **Crystal vitals**: watch `supermatter_status` every minute for ten minutes. Power under 4000, temperature under its limit, integrity 100. If not, switch emitters off and read `supermatter_emergency`.
+
+Look at the machines with `camera_goto "x,y"` (the checklist gives each machine's coordinates) before and after acting, so you see the real state. When it is all DONE, tell `Engineering`, check the SMES with `power_management`, set a `set_reminder`, and save the machine names and what worked with `memory`.
 
 ## Machines per map (offsets from the crystal: east, south, in tiles)
 - **Box**: canisters N2 (-3,-3) and (3,-3); `External Gas to Loop` at (-3,-4) and (3,-4); `Atmos to Loop` (6,-5); freezers (10,1) and (10,2); `Supplemental Cooling Valve` (6,-1), (6,2); emitters (-3,9), (3,9), (-3,10) behind `Laser Room` doors; button `Radiation Shutters Control` (1,-5).
@@ -26,16 +42,3 @@ Which pipe goes where is not confirmed from the map; use `pipe_trace` on each pu
 - **Kilo**: N2 canisters (-3,-3), (3,-3); `Atmos to Loop` (3,-6) and (-6,0); freezers (3,-8), (4,-8); no Supplemental or Thermomachine Bypass valve; emitters (-4,8), (4,8), (-4,9); button `Radiation Shutters Toggle` (1,-5).
 - **Rad**: N2 canisters (-3,-3), (3,-3); `Atmos to Loop` (-5,-6) and (1,-6); freezers (-1,7), (1,7); emitters (11,-2), (12,-2), (13,-2); button (4,-1).
 - **Cardinal**: N2 canisters (-3,-3), (3,-3); `Atmos to Loop` (6,-6); `Cooling Loop Bypass` is a manual valve; freezers (-11,-1..1) off and (-10,-5), (-10,-4) on; `SM Electronic Waste Vent` and `SM Manual Waste Vent` (12,-8) are open at start; emitters (-3,-10), (3,-9), (3,-8); button `Radiation Shutters` id smrad, and an emergency ejection pad: `supermatter ejection sequence` button (Chief Engineer access only).
-
-## Steps
-1. **Check the room.** `crew_manifest`, `station_status`, `area_info` for `Engineering`. `camera_goto` `Supermatter Engine`, `look`. Make sure nobody is inside the chamber, then call it out on `Engineering`.
-2. **Read the crystal.** `supermatter_status`: expect inactive (no power) with integrity 100. `atmos_scan` on the `supermatter engine chamber gas sensor`: ordinary air, about 293 K. If integrity is already below 100, stop and read `supermatter_emergency`.
-3. **Check the canisters.** `atmos_scan` each N2 canister: they must hold nitrogen. If a canister is missing or empty, ask an engineer or atmos tech to replace or fill it. Ask for each canister valve to be opened (you cannot).
-4. **Freezers.** For each freezer: `open_interface`, then `interface_action` `power` (on), then `target` to its `min` value. Check `temperature` falling afterwards.
-5. **Loop pumps.** Turn on `External Gas to Loop` x2 (`power`), leave `pressure` at its default (101 kPa) first and raise it only if `atmos_scan` shows too little flow (the limit is 4500 kPa). Only turn on `Atmos to Loop` if the canisters run low.
-6. **Filters.** Turn on both filters (`power`). Leave the nitrogen filter set; do not add other gases.
-7. **Valves.** Ask an engineer to confirm `Cooling Loop Valve` x2 open and `Cooling Bypass Valve` closed. Keep `Supplemental Cooling Valve` closed until the crystal is warm.
-8. **Wait and watch the coolant.** `atmos_scan` the chamber sensor each minute: pressure should rise a little and the temperature drop. If nothing changes, `pipe_trace` the pumps, and ask an engineer to look.
-9. **Emitters.** Only now ask an engineer to switch the emitters on (power can be cut again by switching them off, so start with fewer if the crew asks for a slow start). Say on `Engineering`: "Starting emitters on the supermatter, clear the room."
-10. **Watch the first 10 minutes** with `supermatter_status` every minute: success is power (EER) rising slowly to a few thousand, temperature under the limit, integrity 100. If power passes 4000 or temperature nears the limit, ask for emitters off and read `supermatter_emergency`.
-11. **Hand over.** When steady, tell `Engineering` the engine is running, check the SMES with `power_management`, set a `set_reminder` for the next check, and save the machine names and what worked with `memory`.

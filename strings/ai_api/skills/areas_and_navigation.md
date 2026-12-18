@@ -1,5 +1,6 @@
 name: areas_and_navigation
-description: How areas and cameras are named, the major station regions, how to find a place.
+description: How areas and cameras are named; finding places
+audience: both
 ---
 # Areas and navigation
 

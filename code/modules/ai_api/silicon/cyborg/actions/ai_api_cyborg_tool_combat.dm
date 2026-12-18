@@ -1,7 +1,7 @@
 /// Chases something and keeps hitting it with the active item.
 /datum/ai_api_tool/borg_action/engage
 	name = "cyborg_engage"
-	description = "Chase a creature or object you can see and keep hitting it with your active item until the creature is down (unconscious, stunned or handcuffed) or the object is destroyed. Gives up if you lose it or after a minute. Returns at once; you are told how it ended." + AI_API_BORG_HARM_WARNING
+	description = "Chase a creature or object you can see and keep hitting it with your active item until it is down or destroyed. Gives up if you lose it or after a minute. Returns at once." + AI_API_BORG_HARM_WARNING
 
 /datum/ai_api_tool/borg_action/engage/build_input_schema()
 	return make_schema(list("target" = text_property("Name of a creature or thing you can see.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))
@@ -27,7 +27,7 @@
 /// Shoots at something from a distance with the active gun.
 /datum/ai_api_tool/borg_action/fire_at
 	name = "cyborg_fire_at"
-	description = "Shoot a creature or object you can see with your active ranged item (an energy gun or disabler), keeping in view of it, until the creature is down or the object destroyed. Gives up if the gun runs dry, you lose it, or after a minute. Returns at once; you are told how it ended." + AI_API_BORG_HARM_WARNING
+	description = "Shoot a creature or object you can see with your active ranged item until it is down or destroyed. Gives up if the gun empties or after a minute. Returns at once; you are told how it ended." + AI_API_BORG_HARM_WARNING
 
 /datum/ai_api_tool/borg_action/fire_at/build_input_schema()
 	return make_schema(list("target" = text_property("Name of a creature or thing you can see.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))

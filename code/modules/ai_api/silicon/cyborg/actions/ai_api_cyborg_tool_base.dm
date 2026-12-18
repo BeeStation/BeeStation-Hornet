@@ -76,6 +76,12 @@
 /// Returns the thing the cyborg sees that the name matches as list(atom, name), or an error result. Check with istype(, /datum/ai_api_tool_result).
 /datum/ai_api_tool/borg_action/proc/resolve_visible(mob/living/silicon/robot/borg, query)
 	var/list/visible = get_visible(borg)
+	var/handled = lookup_handle(borg, query)
+	if(!isnull(handled))
+		var/atom/found_by_handle = find_handled(handled, visible)
+		if(istext(found_by_handle))
+			return error(found_by_handle)
+		return list(found_by_handle, strip_html_simple(found_by_handle.name, AI_API_BORG_MAX_QUERY_LENGTH))
 	var/list/matches = find_matches(assoc_to_keys(visible), query)
 	if(!length(matches))
 		return error("Nothing you can see is called \"[strip_html_simple(query, AI_API_BORG_MAX_QUERY_LENGTH)]\". [describe_suggestions(assoc_to_keys(visible))] Use cyborg_look or cyborg_search for more names.")

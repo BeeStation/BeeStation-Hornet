@@ -6,7 +6,7 @@
 /// Describes what the cyborg sees.
 /datum/ai_api_tool/awareness/sight/look/cyborg
 	name = "cyborg_look"
-	description = "Describe what you can see right now with your own eyes: creatures with their state, notable machines, open doors, fire and plasma. Nearest first. Use cyborg_examine for details."
+	description = "Describe what you see now: creatures and state, machines, open doors, fire, plasma, nearest first."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 	location_prefix = "You are in"
@@ -14,7 +14,7 @@
 /// Searches everything the cyborg sees by name or type.
 /datum/ai_api_tool/awareness/sight/search_view/cyborg
 	name = "cyborg_search"
-	description = "Search everything you can see by name or type: items and structures too, not only what cyborg_look lists. Matches names (\"crowbar\", \"Captain\") and type paths (\"airlock\", \"/obj/item/gun\"). Nearest first. You see no further than a player cyborg's screen (a few tiles)."
+	description = "Search everything you can see by name or type path, items and structures too, nearest first. Sight is limited to a player cyborg's screen."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 	location_prefix = "You are in"

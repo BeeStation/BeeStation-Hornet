@@ -1,5 +1,6 @@
 name: solar_wiring
-description: Solar arrays: where they are on each map, wiring panels, tracker and console to the grid, setting tracking, and finding broken links with cable_scan, power_trace and solar_status.
+description: Solar arrays: wiring, tracking, finding broken links
+audience: both
 ---
 # Solar wiring and setup
 

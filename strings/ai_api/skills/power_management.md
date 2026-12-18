@@ -1,5 +1,6 @@
 name: power_management
-description: Reading and managing station power: SMES input and output, APC breakers and channels, power shortages, big power users, solars pointer.
+description: SMES, APC breakers, shortages, solars pointer
+audience: both
 ---
 # Power management
 

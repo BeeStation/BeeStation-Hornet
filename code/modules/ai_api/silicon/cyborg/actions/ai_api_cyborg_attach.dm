@@ -36,4 +36,7 @@
 /proc/ai_api_cyborg_task_finished(mob/living/silicon/robot/borg, result_text)
 	if(QDELETED(borg) || !borg.ai_api_brain)
 		return
+	var/datum/ai_controller/ai_api_cyborg/controller = ai_api_get_cyborg_controller(borg)
+	if(controller && !findtext(result_text, "You are at "))
+		result_text = "[result_text] [controller.get_position_note()]" // Every finished task says where it left the cyborg.
 	borg.ai_api_brain.queue_event(AI_API_EVENT_TOOL_DONE, result_text)

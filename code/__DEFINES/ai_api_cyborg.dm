@@ -21,7 +21,7 @@
 /// Event text for a cyborg's own controller notes, kept here so the wording is in one place.
 #define AI_API_CYBORG_NO_AI_TEXT "You have no connected AI. Your laws are your only authority."
 /// System prompt snippet for the AI that has cyborgs.
-#define AI_API_CYBORG_AI_PROMPT "Your cyborgs may be Claude subagents on a cheaper model. Command them on AI Private by name (or \"all cyborgs\"); they will ask you questions there. Use cyborg_list to see them. Keep orders short and specific."
+#define AI_API_CYBORG_AI_PROMPT "Your cyborgs may be cheaper Claude subagents. Command them on AI Private by name or \"all cyborgs\"; they ask questions there. cyborg_list shows them. Keep orders short and specific."
 
 // Who controls a cyborg, as shown by cyborg_list.
 #define AI_API_CYBORG_CONTROL_PLAYER "player"

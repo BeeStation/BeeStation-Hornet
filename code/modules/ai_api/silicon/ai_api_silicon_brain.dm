@@ -73,16 +73,19 @@
 /datum/ai_api_brain/ai/proc/get_prompt_sections()
 	return list(
 		get_role_prompt(),
-		get_policy_prompt(),
 		get_skills_prompt(),
 		AI_API_SILICON_MEMORY_PROMPT,
 		ai_api_get_ticket_prompt(),
 		get_cyborg_prompt(),
 	)
 
-/// Returns the index of skills the model can read with read_skill. Sorted, so the cached prefix stays stable.
+/// Returns the index of the skills for this brain's audience that the model can read with read_skill. Sorted, so the cached prefix stays stable.
 /datum/ai_api_brain/silicon/proc/get_skills_prompt()
-	return "Skills you can read with read_skill (name: when to read it):\n[GLOB.ai_api_skill_library.get_index_text()]"
+	return "Skills (read_skill name: hint):\n[GLOB.ai_api_skill_library.get_index_text(get_skill_audience())]"
+
+/// Returns which skill audience this brain is in. Subtypes override it.
+/datum/ai_api_brain/silicon/proc/get_skill_audience()
+	return AI_API_SKILL_AUDIENCE_AI
 
 /// Returns the role, behaviour and tool guidance text. Loaded once.
 /datum/ai_api_brain/ai/proc/get_role_prompt()
@@ -90,13 +93,6 @@
 	if(!role_prompt)
 		role_prompt = file2text(AI_API_SILICON_PROMPT_FILE)
 	return role_prompt
-
-/// Returns the silicon policy text. Loaded once.
-/datum/ai_api_brain/silicon/proc/get_policy_prompt()
-	var/static/policy_prompt
-	if(!policy_prompt)
-		policy_prompt = file2text(AI_API_SILICON_POLICY_FILE)
-	return policy_prompt
 
 /datum/ai_api_brain/ai/get_tool_types()
 	. = ..()
@@ -121,6 +117,9 @@
 		/datum/ai_api_tool/awareness/engineering/atmos_scan,
 		/datum/ai_api_tool/awareness/engineering/pipe_trace,
 		/datum/ai_api_tool/awareness/engineering/supermatter_status,
+		/datum/ai_api_tool/awareness/engineering/supermatter_status/checklist,
+		/datum/ai_api_tool/awareness/engineering/pipe_trace/network,
+		/datum/ai_api_tool/awareness/engineering/pipe_trace/vents,
 		/datum/ai_api_tool/awareness/power/trace,
 		/datum/ai_api_tool/awareness/power/cable_scan,
 		/datum/ai_api_tool/awareness/power/solar_status,
@@ -129,6 +128,7 @@
 		/datum/ai_api_tool/awareness/area_info,
 		// AI controls: clicks, HUD buttons and verbs
 		/datum/ai_api_tool/awareness/control/door_control,
+		/datum/ai_api_tool/awareness/control/firelock_control,
 		/datum/ai_api_tool/awareness/control/listen_intercom,
 		/datum/ai_api_tool/awareness/control/list_listening,
 		/datum/ai_api_tool/awareness/control/machine_click/ai_click,
@@ -152,6 +152,7 @@
 		/datum/ai_api_tool/awareness/interface/list_interfaces,
 		/datum/ai_api_tool/awareness/interface/open_interface,
 		/datum/ai_api_tool/awareness/interface/interface_action,
+		/datum/ai_api_tool/awareness/interface/interface_set_power,
 		// Large output saved by other tools
 		/datum/ai_api_tool/reference/search_reference,
 		/datum/ai_api_tool/reference/read_reference,
@@ -161,6 +162,7 @@
 		/datum/ai_api_tool/malf/buy_module,
 		/datum/ai_api_tool/malf/use_ability,
 		/datum/ai_api_tool/malf/hack_apc,
+		/datum/ai_api_tool/check_handles,
 		// Out-of-character knowledge
 		/datum/ai_api_tool/list_skills,
 		/datum/ai_api_tool/read_skill,
@@ -168,10 +170,12 @@
 		/datum/ai_api_tool/game_reference/get_game_data,
 		/datum/ai_api_tool/game_reference/list_subtypes,
 		/datum/ai_api_tool/memory,
+		/datum/ai_api_tool/task_list,
 		// Out-of-character help tickets
 		/datum/ai_api_tool/ticket/mentor_help,
 		/datum/ai_api_tool/ticket/admin_help,
 		/datum/ai_api_tool/ticket/check_tickets,
 		// Cyborgs
 		/datum/ai_api_tool/cyborg_list,
+		/datum/ai_api_tool/awareness/cyborg_route_check,
 	)

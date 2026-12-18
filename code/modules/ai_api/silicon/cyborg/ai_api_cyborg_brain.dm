@@ -69,9 +69,11 @@
 /datum/ai_api_brain/cyborg/proc/get_prompt_sections()
 	return list(
 		get_role_prompt(),
-		get_policy_prompt(),
 		get_skills_prompt(),
 	)
+
+/datum/ai_api_brain/cyborg/get_skill_audience()
+	return AI_API_SKILL_AUDIENCE_CYBORG
 
 /// Returns the role, behaviour and tool guidance text. Loaded once.
 /datum/ai_api_brain/cyborg/proc/get_role_prompt()
@@ -113,15 +115,19 @@
 		/datum/ai_api_tool/borg_action/surgery/start,
 		/datum/ai_api_tool/borg_action/deconstruct,
 		/datum/ai_api_tool/borg_action/route,
+		/datum/ai_api_tool/borg_action/list_areas,
 		/datum/ai_api_tool/borg_action/drag_to,
 		/datum/ai_api_tool/borg_action/carry,
 		/datum/ai_api_tool/borg_action/drop_rider,
 		/datum/ai_api_tool/borg_action/spin,
+		/datum/ai_api_tool/borg_action/wires,
 		/datum/ai_api_tool/awareness/control/machine_click/cyborg_click,
 		// Engineering and power, read-only
 		/datum/ai_api_tool/awareness/engineering/atmos_scan/cyborg,
 		/datum/ai_api_tool/awareness/engineering/pipe_trace/cyborg,
+		/datum/ai_api_tool/awareness/engineering/pipe_trace/vents/cyborg,
 		/datum/ai_api_tool/awareness/engineering/supermatter_status/cyborg,
+		/datum/ai_api_tool/awareness/engineering/supermatter_status/checklist/cyborg,
 		/datum/ai_api_tool/awareness/power/trace/cyborg,
 		/datum/ai_api_tool/awareness/power/cable_scan/cyborg,
 		/datum/ai_api_tool/awareness/power/solar_status/cyborg,
@@ -131,9 +137,12 @@
 		/datum/ai_api_tool/awareness/sight/examine/cyborg,
 		// Doors and machine interfaces
 		/datum/ai_api_tool/awareness/control/door_control/cyborg,
+		/datum/ai_api_tool/awareness/control/firelock_control/cyborg,
 		/datum/ai_api_tool/awareness/interface/list_interfaces/cyborg,
 		/datum/ai_api_tool/awareness/interface/open_interface/cyborg,
 		/datum/ai_api_tool/awareness/interface/interface_action/cyborg,
+		/datum/ai_api_tool/check_handles,
 		// Out-of-character knowledge
 		/datum/ai_api_tool/read_skill,
+		/datum/ai_api_tool/task_list,
 	)

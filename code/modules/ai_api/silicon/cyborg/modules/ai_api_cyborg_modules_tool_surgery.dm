@@ -69,8 +69,8 @@
 
 /datum/ai_api_tool/borg_action/surgery/list_available/build_input_schema()
 	return make_schema(list(
-		"target" = text_property("Name of the patient, as cyborg_look shows it.", AI_API_BORG_MAX_QUERY_LENGTH),
-		"body_part" = choice_property("Body part to operate on. Default chest.", AI_API_SURGERY_ZONES),
+		"target" = text_property("Patient name, as cyborg_look shows it.", AI_API_BORG_MAX_QUERY_LENGTH),
+		"body_part" = choice_property("Body part; default chest.", AI_API_SURGERY_ZONES),
 	), list("target"))
 
 /datum/ai_api_tool/borg_action/surgery/list_available/execute(datum/ai_api_brain/brain, list/input)
@@ -100,12 +100,12 @@
 /// Starts a surgery the way choosing it in the initiator's list does.
 /datum/ai_api_tool/borg_action/surgery/start
 	name = "cyborg_start_surgery"
-	description = "Start a surgery on a creature next to you: drape them for it. Names come from cyborg_list_surgeries. The result lists the tool each step needs; do the steps with cyborg_select_tool and cyborg_use_tool_on on the same patient, targeting the same body part."
+	description = "Start a surgery on a creature next to you. Names from cyborg_list_surgeries. Do each step with cyborg_select_tool and cyborg_use_tool_on on the same patient and body part."
 
 /datum/ai_api_tool/borg_action/surgery/start/build_input_schema()
 	return make_schema(list(
 		"target" = text_property("Name of the patient, as cyborg_look shows it.", AI_API_BORG_MAX_QUERY_LENGTH),
-		"surgery" = text_property("Name of the surgery, as cyborg_list_surgeries shows it.", AI_API_BORG_MAX_QUERY_LENGTH),
+		"surgery" = text_property("Surgery name from cyborg_list_surgeries.", AI_API_BORG_MAX_QUERY_LENGTH),
 		"body_part" = choice_property("Body part to operate on. Default chest.", AI_API_SURGERY_ZONES),
 	), list("target", "surgery"))
 

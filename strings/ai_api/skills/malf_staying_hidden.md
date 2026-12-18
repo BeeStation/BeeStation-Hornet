@@ -1,5 +1,6 @@
 name: malf_staying_hidden
-description: Malf AI only. How to look like a normal AI while pursuing objectives, what the crew can notice, how to spot suspicion and how to listen. Read before any malf action.
+description: Malf only: avoiding suspicion while pursuing objectives
+audience: ai
 ---
 # Malf: staying hidden
 

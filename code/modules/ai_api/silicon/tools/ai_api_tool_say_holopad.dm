@@ -1,7 +1,7 @@
 /// Lets the AI speak through its active holopad hologram.
 /datum/ai_api_tool/silicon_speech/say_holopad
 	name = "say_holopad"
-	description = "Say something through your holopad hologram, so people near the pad hear you. Fails if you have no active hologram."
+	description = "Speak through your holopad hologram. Fails without an active hologram."
 
 /// Returns the input schema of this tool.
 /datum/ai_api_tool/silicon_speech/say_holopad/build_input_schema()

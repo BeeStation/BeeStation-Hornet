@@ -113,3 +113,30 @@
 	min_val = 1000
 	max_val = AI_API_MAX_COMPACT_THRESHOLD
 	protection = CONFIG_ENTRY_LOCKED
+
+/// Most tool-use round trips in one run of requests. At the limit the model is told to wrap up and gets one last request.
+/datum/config_entry/number/ai_api_max_tool_iterations
+	config_entry_value = AI_API_DEFAULT_MAX_TOOL_ITERATIONS
+	min_val = 1
+	max_val = AI_API_MAX_TOOL_ITERATIONS_LIMIT
+	protection = CONFIG_ENTRY_LOCKED
+
+/// Effort of the AI brain: low, medium, high, xhigh or max.
+/datum/config_entry/string/ai_api_effort
+	config_entry_value = AI_API_DEFAULT_AI_EFFORT
+	protection = CONFIG_ENTRY_LOCKED
+
+/datum/config_entry/string/ai_api_effort/ValidateAndSet(str_val)
+	if(!(lowertext(trim(str_val)) in AI_API_EFFORT_LEVELS))
+		return FALSE
+	return ..()
+
+/// Effort of cyborg brains: low, medium, high, xhigh or max.
+/datum/config_entry/string/ai_api_cyborg_effort
+	config_entry_value = AI_API_DEFAULT_CYBORG_EFFORT
+	protection = CONFIG_ENTRY_LOCKED
+
+/datum/config_entry/string/ai_api_cyborg_effort/ValidateAndSet(str_val)
+	if(!(lowertext(trim(str_val)) in AI_API_EFFORT_LEVELS))
+		return FALSE
+	return ..()

@@ -1,10 +1,10 @@
 /// Starts tracking a mob through the AI's own tracking code.
 /datum/ai_api_tool/awareness/camera_track
 	name = "camera_track"
-	description = "Track a creature on camera, as the track command does. Your eye then follows them. Only creatures a player AI could track are accepted. Without a suit sensor, tracking waits a few seconds for them to hold still."
+	description = "Track a creature on camera; your eye follows. Only creatures a player AI could track. Without a suit sensor it waits a few seconds for them to hold still."
 
 /datum/ai_api_tool/awareness/camera_track/build_input_schema()
-	return make_schema(list("name" = text_property("Name of the creature, matched exactly or by a unique start of the name.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("name"))
+	return make_schema(list("name" = text_property("Creature name; unique prefix works.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("name"))
 
 /datum/ai_api_tool/awareness/camera_track/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
@@ -53,7 +53,7 @@
 /// Stops tracking.
 /datum/ai_api_tool/awareness/camera_track_stop
 	name = "camera_track_stop"
-	description = "Stop tracking the creature you are following. Your eye stays where it is."
+	description = "Stop tracking. Your eye stays put."
 
 /datum/ai_api_tool/awareness/camera_track_stop/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)

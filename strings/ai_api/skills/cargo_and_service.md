@@ -1,5 +1,6 @@
 name: cargo_and_service
-description: Cargo, ordering, mining, and the service jobs (kitchen, bar, botany, janitor, and so on).
+description: Cargo, mining and service jobs
+audience: ai
 ---
 # Cargo and service
 

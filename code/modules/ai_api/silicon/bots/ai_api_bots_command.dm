@@ -1,13 +1,13 @@
 /// Gives a bot an order, through the same procs the robot control window and bot panel use.
 /datum/ai_api_tool/awareness/bots/bot_command
 	name = "bot_command"
-	description = "Order a bot (id from bot_list). summon: send it to a destination, which is \"camera\" (your eye's tile), the name of something in view, or an area name with a visible open tile. go_home: MULEs only. patrol_on, patrol_off, stop (cancels your summon), turn_on, turn_off. Reports the bot's answer."
+	description = "Order a bot from bot_list. summon needs a destination. go_home is MULEs only. stop cancels your summon. Reports the bot's answer."
 
 /datum/ai_api_tool/awareness/bots/bot_command/build_input_schema()
 	return make_schema(list(
 		"bot" = text_property("Bot id from bot_list.", AI_API_BOT_MAX_QUERY_LENGTH),
-		"command" = choice_property("What to order.", AI_API_BOT_COMMANDS),
-		"destination" = text_property("For summon only: \"camera\", a visible thing's name, or an area name.", AI_API_BOT_MAX_QUERY_LENGTH),
+		"command" = choice_property("Order.", AI_API_BOT_COMMANDS),
+		"destination" = text_property("Summon only: \"camera\" (your eye's tile), a thing in view, or an area.", AI_API_BOT_MAX_QUERY_LENGTH),
 	), list("bot", "command"))
 
 /datum/ai_api_tool/awareness/bots/bot_command/execute(datum/ai_api_brain/brain, list/input)

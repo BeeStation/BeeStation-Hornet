@@ -73,10 +73,10 @@
 /// Shows one crew member's general, medical and security record, as the records consoles show it.
 /datum/ai_api_tool/awareness/records/crew_record
 	name = "crew_record"
-	description = "A crew member's record, as the medical and security records consoles show it: species, gender, age, rank, fingerprint, blood type, DNA, health status, disabilities, quirks, medical notes, wanted status, crimes, citations and security notes. Leave name empty to list the names you can look up."
+	description = "A crew member's medical and security record, as the consoles show it. Empty name lists who you can look up."
 
 /datum/ai_api_tool/awareness/records/crew_record/build_input_schema()
-	return make_schema(list("name" = text_property("The crew member's name. A start of the name works if it is unique. Leave empty to list names.", AI_API_AWARE_MAX_QUERY_LENGTH)))
+	return make_schema(list("name" = text_property("Crew name; unique prefix works. Empty lists names.", AI_API_AWARE_MAX_QUERY_LENGTH)))
 
 /datum/ai_api_tool/awareness/records/crew_record/execute(datum/ai_api_brain/brain, list/input)
 	var/datum/ai_api_tool_result/unavailable = get_unavailable(brain)
@@ -102,12 +102,12 @@
 /// Finds crew by one record field, such as species or wanted status.
 /datum/ai_api_tool/awareness/records/find_records
 	name = "find_records"
-	description = "List the crew whose record has a given value, for example field species with value lizard, or field wanted with value Arrest. Only the listed fields can be searched. Use crew_record for the details of one person."
+	description = "List crew whose record field has a value, e.g. species lizard or wanted Arrest."
 
 /datum/ai_api_tool/awareness/records/find_records/build_input_schema()
 	var/list/properties = list(
-		"field" = choice_property("Which record field to search.", AI_API_RECORD_FIELDS),
-		"value" = text_property("The value to find, ignoring case: a species, a gender, a blood type, a wanted status (None, Suspected, Arrest, Incarcerated, Parole, Discharged), a physical or mental status. For rank, any part of the rank matches.", AI_API_AWARE_MAX_QUERY_LENGTH),
+		"field" = choice_property("Record field.", AI_API_RECORD_FIELDS),
+		"value" = text_property("Value, ignoring case. Wanted: None, Suspected, Arrest, Incarcerated, Parole, Discharged. Rank matches any part.", AI_API_AWARE_MAX_QUERY_LENGTH),
 	)
 	return make_schema(properties, list("field", "value"))
 

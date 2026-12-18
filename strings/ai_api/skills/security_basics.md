@@ -1,5 +1,6 @@
 name: security_basics
-description: Security staff, the brig, security levels and what they change, how an AI supports arrests, wanted status in records.
+description: Security staff, brig, alert levels, wanted status
+audience: ai
 ---
 # Security basics
 

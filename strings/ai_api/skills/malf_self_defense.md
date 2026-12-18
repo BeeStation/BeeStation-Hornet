@@ -1,5 +1,6 @@
 name: malf_self_defense
-description: Malf AI only. Protecting your core and yourself from carding, law changes and attackers: doors, turrets, modules, shunting, and the order to respond in. Read when someone threatens you.
+description: Malf only: defending your core from carding and attackers
+audience: ai
 ---
 # Malf: self defense
 

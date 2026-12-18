@@ -4,10 +4,10 @@
  */
 /datum/ai_api_tool/borg_action/route
 	name = "cyborg_route"
-	description = "Plan a walk without walking. Same destinations as cyborg_move_to. Tells you the distance, the areas passed in order, the closed doors on the way and whether you can open them (access, bolted, welded, unpowered), and the walking time. If there is no route it says why and what to do. Use it before long trips."
+	description = "Plan a walk without walking. Same destinations as cyborg_move_to. Gives the steps, areas passed, closed doors with coordinates and walking time, or why there is no route. Use before long trips."
 
 /datum/ai_api_tool/borg_action/route/build_input_schema()
-	return make_schema(list("destination" = text_property("Name of a visible thing, an area name, or \"[AI_API_BORG_DEST_AI_EYE]\".", AI_API_BORG_MAX_QUERY_LENGTH)), list("destination"))
+	return make_schema(list("destination" = text_property("\"x,y\", visible thing, area name or \"[AI_API_BORG_DEST_AI_EYE]\".", AI_API_BORG_MAX_QUERY_LENGTH)), list("destination"))
 
 /datum/ai_api_tool/borg_action/route/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_charged_borg(brain)
@@ -15,7 +15,7 @@
 		return borg
 	var/destination = get_text_arg(input, "destination", AI_API_BORG_MAX_QUERY_LENGTH)
 	if(!destination)
-		return error("The \"destination\" argument is missing or empty. Give the name of something you can see, an area name such as \"Medbay\", or \"[AI_API_BORG_DEST_AI_EYE]\".")
+		return error("[describe_text_arg_problem(input, "destination", AI_API_BORG_MAX_QUERY_LENGTH)] Usage: cyborg_route with destination set to coordinates such as \"112,98\", the name of something you can see, an area name such as \"Medbay Central\", or \"[AI_API_BORG_DEST_AI_EYE]\". Find places with cyborg_list_areas.")
 	var/list/resolved = resolve_destination(borg, destination)
 	if(istype(resolved, /datum/ai_api_tool_result))
 		return resolved
@@ -27,20 +27,18 @@
 	var/straight = get_dist(borg, destination_turf)
 	if(!straight)
 		return success("You are already at [label].")
-	var/list/path = get_path_to(borg, target, AI_API_BORG_ROUTE_PATH_LENGTH, isturf(target) ? 0 : 1, borg.get_access())
-	if(QDELETED(borg))
-		return error("You no longer exist.")
-	if(!length(path))
-		return error("No route to [label], [straight] tiles away. [ai_api_cyborg_describe_blockage(borg, destination_turf)]")
-	return describe_route(borg, label, straight, path)
+	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, destination_turf)
+	if(plan.refusal)
+		return error("No route to [label], [straight] tiles away. [plan.refusal]")
+	return describe_route(borg, label, straight, plan.path)
 
 /// Returns the result for a route that was found: its lengths, areas and doors, or an error if a door on it cannot be passed.
 /datum/ai_api_tool/borg_action/route/proc/describe_route(mob/living/silicon/robot/borg, label, straight, list/path)
-	var/list/doors = ai_api_cyborg_describe_doors(path, borg.get_access())
+	var/list/doors = ai_api_cyborg_describe_doors(path, ai_api_cyborg_access(borg))
 	var/list/blockers = doors[2]
 	var/summary = "Route to [label]: [straight] tiles straight, [length(path)] steps, about [ai_api_cyborg_travel_seconds(borg, length(path))]s. Areas: [describe_areas(path)]."
 	if(length(blockers))
-		return error("[summary] Blocked: [english_list(blockers.Copy(1, min(length(blockers), AI_API_BORG_ROUTE_MAX_DOORS) + 1))]. Ask your AI on AI Private to open or unbolt it, use cyborg_door_control if you can see it, or pick another way.")
+		return error("[summary] Blocked by door: [english_list(blockers.Copy(1, min(length(blockers), AI_API_BORG_ROUTE_MAX_DOORS) + 1))]. To get past: ask your AI on AI Private to open or unbolt it, or pick another way (cyborg_list_areas).")
 	var/list/entries = doors[1]
 	if(length(entries))
 		summary += " Doors: [english_list(entries.Copy(1, min(length(entries), AI_API_BORG_ROUTE_MAX_DOORS) + 1))]."

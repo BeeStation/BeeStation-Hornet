@@ -59,10 +59,10 @@
 /datum/controller/subsystem/ai_api/proc/show_cost_line(datum/ai_api_request/request)
 	var/list/usage = request.usage
 	log_activity(request.source_name || AI_API_ACTIVITY_SOURCE_SYSTEM, AI_API_ACTIVITY_USAGE, "$[round(request.cost, 0.0001)], input [pricing.count_tokens(usage, "input_tokens")], output [pricing.count_tokens(usage, "output_tokens")], \
-		cache read [pricing.count_tokens(usage, "cache_read_input_tokens")], cache write [pricing.count_tokens(usage, "cache_creation_input_tokens")]")
+		cache read [pricing.count_tokens(usage, "cache_read_input_tokens")], cache write [pricing.count_tokens(usage, "cache_creation_input_tokens")], cache hit [pricing.get_cache_hit_percent(usage)]%")
 	if(!show_cost_to_owner)
 		return
 	var/line = "\[AI API] [request.source_name || "request"]: $[round(request.cost, 0.0001)] \
 		(in [pricing.count_tokens(usage, "input_tokens")], out [pricing.count_tokens(usage, "output_tokens")], \
-		cache read [pricing.count_tokens(usage, "cache_read_input_tokens")], cache write [pricing.count_tokens(usage, "cache_creation_input_tokens")]) - total $[round(total_cost, 0.01)]"
+		cache read [pricing.count_tokens(usage, "cache_read_input_tokens")], cache write [pricing.count_tokens(usage, "cache_creation_input_tokens")], hit [pricing.get_cache_hit_percent(usage)]%) - total $[round(total_cost, 0.01)]"
 	notify_owner(span_notice(line))

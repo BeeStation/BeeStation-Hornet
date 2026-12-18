@@ -69,10 +69,15 @@
 /datum/ai_controller/ai_api_cyborg/proc/reset_move_state()
 	rejected_hops = null
 	hop_failures = 0
+	route_legs = null
+	door_attempts = 0
+	route_failure = null
 	clear_blackboard_key(BB_API_BORG_MOVE_HOP)
 
-/// Returns TRUE if the target of the running move is too far for one path, so it is walked in hops.
+/// Returns TRUE if the running move is walked in hops: the target is too far for one path, or doors have to be opened on the way.
 /datum/ai_controller/ai_api_cyborg/proc/needs_hops(atom/target)
+	if(has_route_legs())
+		return TRUE
 	var/turf/destination = get_turf(target)
 	var/turf/start = get_turf(pawn)
 	return destination && start && start.z == destination.z && get_dist(start, destination) > AI_API_BORG_HOP_DISTANCE
@@ -86,7 +91,12 @@
 	var/atom/target = blackboard[BB_API_BORG_MOVE_TARGET]
 	if(!borg || QDELETED(target))
 		return null
-	hop = ai_api_cyborg_pick_hop(borg, get_turf(target), rejected_hops)
+	if(has_route_legs())
+		hop = get_leg_hop()
+		if(route_failure)
+			return null
+	if(!hop)
+		hop = ai_api_cyborg_pick_hop(borg, get_turf(target), rejected_hops)
 	if(hop)
 		set_blackboard_key(BB_API_BORG_MOVE_HOP, hop)
 	return hop
@@ -100,7 +110,7 @@
 	if(succeeded)
 		hop_failures = 0
 		return
-	if(!needs_hops(blackboard[BB_API_BORG_MOVE_TARGET]))
+	if(!has_route_legs() && !needs_hops(blackboard[BB_API_BORG_MOVE_TARGET]))
 		return // Cancelled because the target is now near enough to walk to directly.
 	LAZYADD(rejected_hops, hop)
 	hop_failures++
@@ -109,6 +119,8 @@
 
 /// Returns why a staged move could not go on, and what to do about it.
 /datum/ai_controller/ai_api_cyborg/proc/get_hop_failure_text()
+	if(route_failure)
+		return route_failure
 	var/mob/living/silicon/robot/borg = get_borg()
 	var/atom/target = blackboard[BB_API_BORG_MOVE_TARGET]
 	if(!borg || QDELETED(target))

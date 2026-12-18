@@ -1,14 +1,12 @@
 /// Uses an owned malf ability through its action, as a click on its button does.
 /datum/ai_api_tool/malf/use_ability
 	name = "malf_use_ability"
-	description = "Malfunctioning AI only. Uses an ability you own (see malf_status), with the same uses and cooldowns as a player. \
-		Targeted abilities (overload, override, emag...) need target: the name of a machine your camera eye can see now. \
-		'Doomsday Device' starts a 7.5 minute countdown after which ALL organic life on the station is destroyed, and it cannot be undone."
+	description = "Malfunctioning AI only. Use an owned ability (see malf_status). Targeted ones need target, a machine in view. 'Doomsday Device' destroys ALL organic life after 7.5 minutes, irreversibly."
 
 /datum/ai_api_tool/malf/use_ability/build_input_schema()
 	return make_schema(list(
-		"name" = text_property("Name of an ability you own.", AI_API_MALF_MAX_NAME_LENGTH),
-		"target" = text_property("For targeted abilities: name of a machine visible to your camera eye.", AI_API_MALF_MAX_NAME_LENGTH),
+		"name" = text_property("Owned ability name.", AI_API_MALF_MAX_NAME_LENGTH),
+		"target" = text_property("Targeted abilities: machine name in view.", AI_API_MALF_MAX_NAME_LENGTH),
 	), list("name"))
 
 /datum/ai_api_tool/malf/use_ability/execute_malf(datum/ai_api_brain/brain, mob/living/silicon/ai/ai, list/input)

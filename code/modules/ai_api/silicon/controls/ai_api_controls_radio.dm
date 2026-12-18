@@ -4,12 +4,12 @@
 /// Turns the AI's own radio channels on or off, as the transceiver settings window does.
 /datum/ai_api_tool/awareness/control/radio_settings
 	name = "radio_settings"
-	description = "Turn one of your radio channels on or off, as the transceiver settings do. Leave out the channel to see each channel's state."
+	description = "Turn a radio channel on or off. Omit channel to see each state."
 
 /datum/ai_api_tool/awareness/control/radio_settings/build_input_schema()
 	return make_schema(list(
-		"channel" = text_property("Channel name as listed when you leave this out, for example Command.", AI_API_AWARE_MAX_QUERY_LENGTH),
-		"enabled" = list("type" = "boolean", "description" = "TRUE to listen on the channel, FALSE to stop."),
+		"channel" = text_property("Channel name, e.g. Command.", AI_API_AWARE_MAX_QUERY_LENGTH),
+		"enabled" = list("type" = "boolean", "description" = "TRUE listens, FALSE stops."),
 	))
 
 /datum/ai_api_tool/awareness/control/radio_settings/execute(datum/ai_api_brain/brain, list/input)

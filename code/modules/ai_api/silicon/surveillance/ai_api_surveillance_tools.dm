@@ -1,13 +1,13 @@
 /// Turns on or off listening through an intercom the AI's eye can see.
 /datum/ai_api_tool/awareness/control/listen_intercom
 	name = "listen_intercom"
-	description = "Listen through an intercom in view of your eye, or stop. Stealth (the default) tunes the intercom to AI Private with its speaker off, so crew hear nothing on public channels and nothing from the intercom; cyborgs and other AIs on AI Private can still hear what its microphone picks up. With stealth false the microphone and speaker both switch on and the intercom keeps its frequency, so people on that frequency hear the room. Turning it off puts the intercom back as it was. Speech near it reaches you as events. Use list_listening to see what you listen to."
+	description = "Listen through an intercom in view, or stop. Stealth (default) tunes it to AI Private, speaker off. Stealth false turns mic and speaker on at its frequency. Off restores it."
 
 /datum/ai_api_tool/awareness/control/listen_intercom/build_input_schema()
 	return make_schema(list(
-		"intercom" = text_property("Name of the intercom: as shown by look when turning on, or as shown by list_listening when turning off.", AI_API_AWARE_MAX_QUERY_LENGTH),
-		"enabled" = list("type" = "boolean", "description" = "TRUE to start listening, FALSE to stop."),
-		"stealth" = list("type" = "boolean", "description" = "Default true: tune to AI Private with the speaker off. False: microphone and speaker on, frequency unchanged. Only used when turning on."),
+		"intercom" = text_property("Intercom name: from look to start, from list_listening to stop.", AI_API_AWARE_MAX_QUERY_LENGTH),
+		"enabled" = list("type" = "boolean", "description" = "TRUE starts, FALSE stops."),
+		"stealth" = list("type" = "boolean", "description" = "Default true: AI Private, speaker off. Only when starting."),
 	), list("intercom", "enabled"))
 
 /datum/ai_api_tool/awareness/control/listen_intercom/execute(datum/ai_api_brain/brain, list/input)
@@ -76,7 +76,7 @@
 /// Lists the intercoms the AI listens through.
 /datum/ai_api_tool/awareness/control/list_listening
 	name = "list_listening"
-	description = "List the intercoms you currently listen through, with the area of each. Use listen_intercom to add or remove one."
+	description = "List intercoms you listen through, with areas."
 
 /datum/ai_api_tool/awareness/control/list_listening/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)

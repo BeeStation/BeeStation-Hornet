@@ -5,8 +5,8 @@ GLOBAL_DATUM_INIT(ai_api_skill_library, /datum/ai_api_skill_library, new)
  * Reads the skill files in strings/ai_api/skills/ once, at world start.
  *
  * Each file starts with a "name: <snake_case>" line and a "description: <one line>" line, then a line
- * holding only "---", then the body. The name must match the file name. The silicon policy text file
- * is offered as the "silicon_policy" skill too, so its text lives in one place.
+ * holding only "---", then the body. The name must match the file name. An "audience: ai|cyborg|both" line
+ * says whose index lists the skill; read_skill reads any skill whatever its audience.
  */
 /datum/ai_api_skill_library
 	/// Skills by name.
@@ -15,15 +15,17 @@ GLOBAL_DATUM_INIT(ai_api_skill_library, /datum/ai_api_skill_library, new)
 	var/list/skill_names = list()
 	/// Problems found while loading, as text. Checked by the unit tests.
 	var/list/load_errors = list()
-	/// The index text, built once.
-	var/index_text = ""
+	/// The index text for each audience, built once.
+	var/list/index_by_audience = list()
 
 /datum/ai_api_skill_library/New()
 	. = ..()
 	load_skill_files()
-	load_policy_skill()
 	skill_names = sort_list(assoc_to_keys(skills_by_name))
-	index_text = build_index_text()
+	index_by_audience = list(
+		AI_API_SKILL_AUDIENCE_AI = build_index_text(AI_API_SKILL_AUDIENCE_AI),
+		AI_API_SKILL_AUDIENCE_CYBORG = build_index_text(AI_API_SKILL_AUDIENCE_CYBORG),
+	)
 
 /// Reads every skill file in the skill directory. File names come from flist(), never from the model.
 /datum/ai_api_skill_library/proc/load_skill_files()
@@ -42,16 +44,6 @@ GLOBAL_DATUM_INIT(ai_api_skill_library, /datum/ai_api_skill_library, new)
 		return FALSE
 	return copytext(file_name, length(file_name) - extension_length + 1) == AI_API_SKILL_EXTENSION
 
-/// Offers the silicon policy text file as a skill, unless a skill file already has that name.
-/datum/ai_api_skill_library/proc/load_policy_skill()
-	if(AI_API_SILICON_POLICY_SKILL in skills_by_name)
-		return
-	var/policy_text = file2text(AI_API_SILICON_POLICY_FILE)
-	if(!length(policy_text))
-		load_errors += "Missing or empty [AI_API_SILICON_POLICY_FILE]."
-		return
-	skills_by_name[AI_API_SILICON_POLICY_SKILL] = new /datum/ai_api_skill(AI_API_SILICON_POLICY_SKILL, AI_API_SILICON_POLICY_DESCRIPTION, trim(replacetext(policy_text, ascii2text(13), "")))
-
 /**
  * Parses the text of a skill file. Returns the skill, or null after recording the problem in load_errors.
  *
@@ -67,16 +59,19 @@ GLOBAL_DATUM_INIT(ai_api_skill_library, /datum/ai_api_skill_library, new)
 	var/list/header = parse_header(copytext(text, 1, header_end))
 	var/skill_name = header["name"]
 	var/description = header["description"]
+	var/audience = header["audience"]
 	if(skill_name != expected_name)
 		return fail_parse(expected_name, "name \"[skill_name]\" does not match the file name.")
 	if(!is_valid_name(skill_name))
 		return fail_parse(expected_name, "name must be lowercase letters, digits and underscores, starting with a letter.")
 	if(!length(description) || length(description) > AI_API_SKILL_MAX_DESCRIPTION)
 		return fail_parse(expected_name, "description must be 1 to [AI_API_SKILL_MAX_DESCRIPTION] characters.")
+	if(!(audience in AI_API_SKILL_AUDIENCES))
+		return fail_parse(expected_name, "audience must be one of: [english_list(AI_API_SKILL_AUDIENCES)].")
 	var/body = trim(copytext(text, header_end + length(AI_API_SKILL_HEADER_END)))
 	if(!length(body))
 		return fail_parse(expected_name, "the body is empty.")
-	return new /datum/ai_api_skill(skill_name, description, body)
+	return new /datum/ai_api_skill(skill_name, description, body, audience)
 
 /// Returns the "key: value" lines of a header as an assoc list with lowercase keys.
 /datum/ai_api_skill_library/proc/parse_header(header_text)
@@ -101,17 +96,18 @@ GLOBAL_DATUM_INIT(ai_api_skill_library, /datum/ai_api_skill_library, new)
 	log_world("AI API skill library: [message]")
 	return null
 
-/// Builds the sorted "name: description" lines.
-/datum/ai_api_skill_library/proc/build_index_text()
+/// Builds the sorted "name: hint" lines of the skills this audience may see (its own and the shared ones).
+/datum/ai_api_skill_library/proc/build_index_text(audience)
 	var/list/lines = list()
 	for(var/skill_name in skill_names)
 		var/datum/ai_api_skill/skill = skills_by_name[skill_name]
-		lines += "[skill.name]: [skill.description]"
+		if(skill.audience == audience || skill.audience == AI_API_SKILL_AUDIENCE_BOTH)
+			lines += "[skill.name]: [skill.description]"
 	return lines.Join("\n")
 
-/// Returns the compact index, one "name: description" line per skill, sorted by name. Identical on every call.
-/datum/ai_api_skill_library/proc/get_index_text()
-	return index_text
+/// Returns the compact index for one audience, one "name: hint" line per skill, sorted by name. Identical on every call.
+/datum/ai_api_skill_library/proc/get_index_text(audience = AI_API_SKILL_AUDIENCE_AI)
+	return index_by_audience[audience] || ""
 
 /// Returns the sorted skill names. Do not modify the returned list.
 /datum/ai_api_skill_library/proc/get_skill_names()

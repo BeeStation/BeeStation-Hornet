@@ -1,11 +1,11 @@
 /// Buys a module through the same purchase code as the human interface.
 /datum/ai_api_tool/malf/buy_module
 	name = "malf_buy_module"
-	description = "Malfunctioning AI only. Buys a module with processing power, exactly as the module menu does. Use malf_list_modules for names and costs."
+	description = "Malfunctioning AI only. Buy a module with processing power. Names and costs: malf_list_modules."
 
 /datum/ai_api_tool/malf/buy_module/build_input_schema()
 	return make_schema(list(
-		"name" = text_property("Module name from malf_list_modules.", AI_API_MALF_MAX_NAME_LENGTH),
+		"name" = text_property("Module name.", AI_API_MALF_MAX_NAME_LENGTH),
 	), list("name"))
 
 /datum/ai_api_tool/malf/buy_module/execute_malf(datum/ai_api_brain/brain, mob/living/silicon/ai/ai, list/input)

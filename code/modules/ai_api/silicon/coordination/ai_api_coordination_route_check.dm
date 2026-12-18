@@ -1,0 +1,90 @@
+/**
+ * Shows the AI how one of its cyborgs would walk to a place, so it can clear the way and give exact coordinates.
+ *
+ * Read-only: it plans a path with the pathfinder and changes nothing.
+ */
+/datum/ai_api_tool/awareness/cyborg_route_check
+	name = "cyborg_route_check"
+	description = "Check a cyborg's walk to a destination without moving it: steps, waypoints and every door or firelock with (x,y), state and whether door_control can open it."
+
+/datum/ai_api_tool/awareness/cyborg_route_check/build_input_schema()
+	return make_schema(list(
+		"cyborg" = text_property("Cyborg name from cyborg_list.", AI_API_COORD_MAX_QUERY_LENGTH),
+		"destination" = text_property("\"x,y\", area name or name of a thing in view.", AI_API_COORD_MAX_QUERY_LENGTH),
+	), list("cyborg", "destination"))
+
+/datum/ai_api_tool/awareness/cyborg_route_check/execute(datum/ai_api_brain/brain, list/input)
+	var/mob/living/silicon/ai/ai = get_ai(brain)
+	if(!ai)
+		return error(missing_body_text)
+	var/problem = get_problem(ai, FALSE)
+	if(problem)
+		return error(problem)
+	var/cyborg_query = get_text_arg(input, "cyborg", AI_API_COORD_MAX_QUERY_LENGTH)
+	var/destination_query = get_text_arg(input, "destination", AI_API_COORD_MAX_QUERY_LENGTH)
+	if(!cyborg_query || !destination_query)
+		return error("Both \"cyborg\" (a name from cyborg_list) and \"destination\" (\"x,y\", an area name or a visible thing) are required.")
+	var/mob/living/silicon/robot/borg = find_cyborg(ai, cyborg_query)
+	if(istext(borg))
+		return error(borg)
+	var/list/resolved = resolve_destination(ai, borg, destination_query)
+	if(istext(resolved))
+		return error(resolved)
+	return describe_route(ai, borg, resolved[1], resolved[2])
+
+/// Returns the connected cyborg called query, or error text.
+/datum/ai_api_tool/awareness/cyborg_route_check/proc/find_cyborg(mob/living/silicon/ai/ai, query)
+	var/list/by_name = list()
+	for(var/mob/living/silicon/robot/cyborg as anything in ai.connected_robots)
+		by_name[strip_html_simple(cyborg.real_name, AI_API_COORD_MAX_QUERY_LENGTH)] = cyborg
+	var/list/matches = find_matches(assoc_to_keys(by_name), query)
+	if(!length(matches))
+		return "None of your cyborgs is called \"[query]\". Yours: [length(by_name) ? describe_candidates(assoc_to_keys(by_name)) : "none"]. Call cyborg_list."
+	if(length(matches) > 1)
+		return "\"[query]\" matches several cyborgs: [describe_candidates(matches)]. Use a longer name."
+	return by_name[matches[1]]
+
+/// Returns list(turf, label) for the destination, or error text. Tries coordinates, then areas, then things the eye sees.
+/datum/ai_api_tool/awareness/cyborg_route_check/proc/resolve_destination(mob/living/silicon/ai/ai, mob/living/silicon/robot/borg, query)
+	var/turf/spot = ai_api_parse_coords(query, borg.z)
+	if(spot)
+		return list(spot, ai_api_coord_text(spot))
+	var/turf/in_area = ai_api_area_turf(query, get_turf(borg))
+	if(in_area)
+		return list(in_area, "[strip_html_simple(get_area_name(in_area, TRUE), AI_API_COORD_MAX_QUERY_LENGTH)] [ai_api_coord_text(in_area)]")
+	var/datum/ai_api_scan/scan = ai.ai_api_new_scan()
+	var/list/labelled = scan.label(scan.collect_all(ai, AI_API_AWARE_SEARCH_MAX_RANGE))
+	var/list/matches = find_matches(assoc_to_keys(labelled), query)
+	if(length(matches) == 1)
+		var/atom/thing = labelled[matches[1]]
+		return list(get_turf(thing), "[matches[1]] [ai_api_coord_text(thing)]")
+	if(length(matches) > 1)
+		return "\"[query]\" matches several visible things: [describe_candidates(matches)]. Use a longer name or give coordinates \"x,y\"."
+	return "\"[query]\" is not coordinates, an area on the cyborg's level or a visible thing. Give \"x,y\" (for example from search_view), an area name from camera_list, or a name your eye can see."
+
+/// Returns the route text: the path, or if the doors stop the cyborg, the way it would go if they let it.
+/datum/ai_api_tool/awareness/cyborg_route_check/proc/describe_route(mob/living/silicon/ai/ai, mob/living/silicon/robot/borg, turf/goal, label)
+	var/header = "[strip_html_simple(borg.real_name, AI_API_COORD_MAX_QUERY_LENGTH)] [ai_api_coord_text(borg)] to [label]"
+	if(get_turf(borg) == goal)
+		return success("[header]: already there.")
+	var/list/path = get_path_to(borg, goal, AI_API_COORD_PATH_LENGTH, 0, ai_api_cyborg_access(borg))
+	var/blocked = FALSE
+	if(!length(path))
+		blocked = TRUE
+		path = ai_api_route_path_ignoring_doors(get_turf(borg), goal)
+	if(!length(path))
+		return error("[header]: no walkable route even through doors; it is sealed off by walls or space, or farther than [AI_API_COORD_PATH_LENGTH] steps. Pick another destination.")
+	var/list/lines = list("[header]: [length(path)] steps[blocked ? ", BLOCKED by a door" : ""]. Via [describe_waypoints(path)].")
+	lines += ai_api_route_door_lines(ai, borg, path)
+	return success(lines.Join("\n"))
+
+/// Returns the waypoints of a path as "(x,y) (x,y) ...", ending with the last tile.
+/datum/ai_api_tool/awareness/cyborg_route_check/proc/describe_waypoints(list/path)
+	var/list/points = list()
+	for(var/i in 1 to length(path))
+		if(i % AI_API_COORD_WAYPOINT_STEP && i != length(path))
+			continue
+		if(length(points) >= AI_API_COORD_MAX_WAYPOINTS - 1 && i != length(path))
+			continue
+		points += ai_api_coord_text(path[i])
+	return points.Join(" ")

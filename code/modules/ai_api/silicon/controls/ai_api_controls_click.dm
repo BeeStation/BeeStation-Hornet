@@ -91,13 +91,13 @@
 /// Clicks a machine in view of the AI's eye with the AI's own click, for machines with no interface of their own.
 /datum/ai_api_tool/awareness/control/machine_click/ai_click
 	name = "ai_click"
-	description = "Click a machine your eye can see, exactly as the AI's mouse does, for machines with no interface: toggle an emitter or digital valve, press a wall button such as a radiation shutter or supermatter ejection button, set off or reset a fire alarm, open or close a firelock (all with click). Says what visibly changed. Machines with an interface need open_interface instead. Manual valves and hand-only machines need a cyborg or crew."
+	description = "Click a machine in view, as the AI mouse does: emitters, valves, wall buttons, fire alarms. Interface machines need open_interface; hand-only ones a cyborg."
 	/// The click kinds with what each does, for the model.
-	var/click_help = "click: the default action (press a button, toggle an emitter, fire alarm or firelock). shift, ctrl and alt: the AI's modifier clicks, for example ctrl toggles a turret or an atmospherics pump and shift opens an airlock."
+	var/click_help = "click is the default action. shift, ctrl, alt are the AI's modifier clicks (ctrl toggles turrets and pumps, shift opens airlocks)."
 
 /datum/ai_api_tool/awareness/control/machine_click/ai_click/build_input_schema()
 	return make_schema(list(
-		"target" = text_property("Name of the machine, as shown by look or search_view.", AI_API_AWARE_MAX_QUERY_LENGTH),
+		"target" = text_property("Machine name from look or search_view.", AI_API_AWARE_MAX_QUERY_LENGTH),
 		"click" = choice_property(click_help, assoc_to_keys(click_names)),
 	), list("target", "click"))
 

@@ -19,7 +19,7 @@
 		TEST_ASSERT_EQUAL(skill?.name, expected_name, "Skill file [file_name] has a name that does not match the file name.")
 		TEST_ASSERT(length(skill?.description), "Skill file [file_name] has no description.")
 		TEST_ASSERT(length(skill?.body), "Skill file [file_name] has no body.")
-	TEST_ASSERT_NOTNULL(library.skills_by_name[AI_API_SILICON_POLICY_SKILL], "The silicon policy skill is missing.")
+	TEST_ASSERT_NOTNULL(library.skills_by_name["silicon_policy"], "The silicon policy skill is missing.")
 
 /// Checks that the parser rejects bad files.
 /datum/unit_test/ai_api_skills_reject_bad_files
@@ -27,12 +27,13 @@
 /datum/unit_test/ai_api_skills_reject_bad_files/Run()
 	var/datum/ai_api_skill_library/library = new
 	var/starting_errors = length(library.load_errors)
-	TEST_ASSERT_NOTNULL(library.parse_skill("name: good\ndescription: A test.\n---\nBody.", "good"), "A valid skill was rejected.")
-	TEST_ASSERT_NULL(library.parse_skill("name: other\ndescription: A test.\n---\nBody.", "good"), "A skill whose name does not match its file was accepted.")
-	TEST_ASSERT_NULL(library.parse_skill("name: good\n---\nBody.", "good"), "A skill without a description was accepted.")
-	TEST_ASSERT_NULL(library.parse_skill("name: good\ndescription: A test.\nBody.", "good"), "A skill without a header end line was accepted.")
-	TEST_ASSERT_NULL(library.parse_skill("name: Bad Name\ndescription: A test.\n---\nBody.", "Bad Name"), "A skill with an invalid name was accepted.")
-	TEST_ASSERT_EQUAL(length(library.load_errors), starting_errors + 4, "Each rejected skill should record one error.")
+	TEST_ASSERT_NOTNULL(library.parse_skill("name: good\ndescription: A test.\naudience: both\n---\nBody.", "good"), "A valid skill was rejected.")
+	TEST_ASSERT_NULL(library.parse_skill("name: other\ndescription: A test.\naudience: both\n---\nBody.", "good"), "A skill whose name does not match its file was accepted.")
+	TEST_ASSERT_NULL(library.parse_skill("name: good\naudience: both\n---\nBody.", "good"), "A skill without a description was accepted.")
+	TEST_ASSERT_NULL(library.parse_skill("name: good\ndescription: A test.\n---\nBody.", "good"), "A skill without an audience was accepted.")
+	TEST_ASSERT_NULL(library.parse_skill("name: good\ndescription: A test.\naudience: both\nBody.", "good"), "A skill without a header end line was accepted.")
+	TEST_ASSERT_NULL(library.parse_skill("name: Bad Name\ndescription: A test.\naudience: both\n---\nBody.", "Bad Name"), "A skill with an invalid name was accepted.")
+	TEST_ASSERT_EQUAL(length(library.load_errors), starting_errors + 5, "Each rejected skill should record one error.")
 	qdel(library)
 
 /// Checks that unknown names are rejected and the index is stable.
@@ -49,7 +50,7 @@
 	TEST_ASSERT(result.is_error, "read_skill accepted a path-like name.")
 	result = reader.execute(null, list("name" = list("a")))
 	TEST_ASSERT(result.is_error, "read_skill accepted a list as the name.")
-	result = reader.execute(null, list("name" = AI_API_SILICON_POLICY_SKILL))
+	result = reader.execute(null, list("name" = "silicon_policy"))
 	TEST_ASSERT(!result.is_error && length(result.text), "read_skill could not read the silicon policy.")
 	TEST_ASSERT(length(result.text) <= AI_API_SKILL_MAX_RESULT + length("\n(truncated)"), "read_skill returned more than the size cap.")
 	qdel(reader)
@@ -58,7 +59,10 @@
 	var/list/sorted_names = sort_list(names.Copy())
 	for(var/i in 1 to length(names))
 		TEST_ASSERT_EQUAL(names[i], sorted_names[i], "Skill names are not sorted, which would break the prompt cache.")
-	TEST_ASSERT_EQUAL(library.get_index_text(), library.get_index_text(), "The index text changed between calls.")
+	TEST_ASSERT_EQUAL(library.get_index_text(AI_API_SKILL_AUDIENCE_AI), library.get_index_text(AI_API_SKILL_AUDIENCE_AI), "The index text changed between calls.")
+	TEST_ASSERT(!findtext(library.get_index_text(AI_API_SKILL_AUDIENCE_AI), "borg_lights:"), "A cyborg skill is in the AI index.")
+	TEST_ASSERT(!findtext(library.get_index_text(AI_API_SKILL_AUDIENCE_CYBORG), "malfunction:"), "An AI skill is in the cyborg index.")
+	TEST_ASSERT(findtext(library.get_index_text(AI_API_SKILL_AUDIENCE_CYBORG), "silicon_policy:"), "A shared skill is missing from the cyborg index.")
 
 #undef AI_API_TEST_UNKNOWN_SKILL
 #undef AI_API_TEST_TRAVERSAL_SKILL

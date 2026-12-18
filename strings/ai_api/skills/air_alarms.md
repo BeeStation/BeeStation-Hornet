@@ -1,5 +1,6 @@
 name: air_alarms
-description: Fixing a breach, a contaminated room or bad temperature with air alarm modes, and sealing off the area with doors. Real mode names and interface actions.
+description: Fixing breaches and bad air with air alarm modes
+audience: both
 ---
 # Air alarms
 

@@ -8,14 +8,14 @@
  */
 /datum/ai_api_tool/awareness/engineering/supermatter_status
 	name = "supermatter_status"
-	description = "Read the supermatter monitor: integrity, internal power, gas temperature and its damage limit, chamber pressure, gas shares, whether it is delaminating, and the trend since your last call. With several crystals you get a line each; give name (a part of the area name) for the full reading of one."
+	description = "Read the supermatter monitor: integrity, power, temperature and damage limit, pressure, gas shares, delamination and trend. Several crystals give a line each; name (part of the area name) gives one in full."
 	/// Whether only crystals in the viewer's sight can be read. The cyborg's tool sets it.
 	var/requires_sight = FALSE
 	/// Last reading of each crystal, as an assoc list of the crystal's ref text to list(integrity, power, temperature, world.time).
 	var/list/last_readings = list()
 
 /datum/ai_api_tool/awareness/engineering/supermatter_status/build_input_schema()
-	return make_schema(list("name" = text_property("Part of the area name of the crystal, when there are several. Optional.", AI_API_AWARE_MAX_QUERY_LENGTH)))
+	return make_schema(list("name" = text_property("Part of the crystal's area name.", AI_API_AWARE_MAX_QUERY_LENGTH)))
 
 /datum/ai_api_tool/awareness/engineering/supermatter_status/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/viewer = get_ready_viewer(brain)

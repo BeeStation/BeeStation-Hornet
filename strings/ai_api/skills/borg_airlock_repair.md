@@ -1,5 +1,6 @@
 name: borg_airlock_repair
-description: Cyborg: fix a damaged or stuck airlock: repair with the welder, unbolt, pry an unpowered door. Read before airlock repairs.
+description: Repair, unbolt or pry a damaged airlock
+audience: cyborg
 ---
 # Airlock repair
 

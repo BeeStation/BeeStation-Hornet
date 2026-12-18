@@ -1,20 +1,27 @@
 name: cyborg_rescue
-description: How a cyborg recovers a hurt or dead crew member to medbay by dragging or carrying them, and how to check them first. Read when ordered to rescue, recover or evacuate someone.
+description: Drag or carry hurt crew to medbay
+audience: cyborg
 ---
 # Cyborg rescue
 
-## Check first
-- Find them with `cyborg_look` or `cyborg_search`, then `cyborg_examine` them: it shows if they are alive, in crit or dead, bleeding, restrained or buckled.
-- If they are in danger from something (fire, a hostile, vacuum, a gas leak), deal with it or choose a safe route first. Your laws decide whom you may help, and whom you must not.
-- Ask your AI on AI Private if you are unsure, then say what you are doing in one line: who, where from, where to.
+## 1. Check first
+- Find them with `cyborg_look` or `cyborg_search`, then `cyborg_examine`: alive, crit or dead, bleeding, restrained, buckled. Note their coordinates.
+- If something endangers them (fire, hostile, vacuum, gas leak), deal with it or choose a safe route first. Your laws decide whom you may help.
 
-## Taking them to medbay
-- The destination is the area name **Medbay Central** (Medbay Lobby is the entrance; the morgue holds the dead). Check the area names with `cyborg_move_to`: a wrong name lists what you can see.
-- **Drag**: `cyborg_drag_to` with the person and "Medbay Central". You grab them, walk, and are told when you arrive and whether you still hold them. Works on any person or loose object. It is slow, but they cannot fall off.
-- **Carry**: only for humanlike people, standing next to you, and only if your model allows riders. `cyborg_carry` puts them on your back, then `cyborg_move_to` "Medbay Central", then `cyborg_drop_rider` to put them down gently. Riders need hands to hold on: dead or limbless people often cannot ride, so drag them.
-- Doors in the way: `cyborg_door_control`. If you lose your grip you are told on arrival: grab them again with `cyborg_drag_to`.
-- Let go with `cyborg_stop_pulling` once inside medbay, and report on AI Private.
+## 2. Get the destination as coordinates
+- Use the "x,y" your AI sent. If you have none: `cyborg_list_areas` for the real area names (Medbay Central, not "Medbay"), or ask the AI once on AI Private: "I am at X,Y holding NAME. Send coordinates for medbay and doors to open." Then do not poll: answer comes as an event.
+- Plan with `cyborg_route` "x,y". Read refusals. A bolted or welded door on the path: send the AI its coordinates and ask it to open it with `door_control` or give another route.
+
+## 3. Take them
+- **Drag**: `cyborg_drag_to` with the person and "x,y" (or an area name). You grab them, walk, and are told on arrival and whether you still hold them. Slow, but they cannot fall off. Works on any person or loose object.
+- **Carry**: only humanlike people standing next to you, if your model allows riders. `cyborg_carry`, then `cyborg_move_to` "x,y", then `cyborg_drop_rider`. Dead or limbless people often cannot ride: drag them.
+- To get away from danger rather than to medbay, drag to a safe spot the AI names by coordinates (a corridor tile outside the hazard), not just "away".
+- Doors on the way open as you go. If you lose your grip you are told on arrival: grab again with `cyborg_drag_to`.
+- If the route has several hops, one short update to the AI at the first hop is enough: who, from coordinates, to coordinates.
+
+## 4. Finish
+- `cyborg_stop_pulling` once inside medbay (or the safe spot). Report on AI Private in one line: who, where left, condition.
 
 ## Do not throw people off
-- `cyborg_spin` throws everyone on your back off and can hurt them. Never use it on someone you are rescuing. Use it only if your laws let you throw that person off.
-- Put rescued people down with `cyborg_drop_rider`, never with a spin.
+- `cyborg_spin` throws riders off and can hurt them. Never use it on someone you are rescuing; use `cyborg_drop_rider`.
+- Do not loop `cyborg_wait` while holding someone waiting for an answer: see `borg_navigation`.

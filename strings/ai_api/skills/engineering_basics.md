@@ -1,5 +1,6 @@
 name: engineering_basics
-description: Power, engines, atmospherics hazards, alarms you receive, doors and lockdowns.
+description: Power, engines, atmos hazards, alarms, lockdowns
+audience: both
 ---
 # Engineering basics
 

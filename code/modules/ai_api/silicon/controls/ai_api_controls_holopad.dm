@@ -1,10 +1,10 @@
 /// Projects the AI's hologram to a holopad, as clicking the pad does.
 /datum/ai_api_tool/awareness/control/holopad_project
 	name = "holopad_project"
-	description = "Project your hologram onto a holopad your eye can see, as clicking it does. Your eye moves to the pad first if it is elsewhere. Then say_holopad speaks through it. Use holopad_end to stop."
+	description = "Project your hologram onto a holopad in view (eye moves there first). Then say_holopad."
 
 /datum/ai_api_tool/awareness/control/holopad_project/build_input_schema()
-	return make_schema(list("holopad" = text_property("Name of the holopad, as shown by look.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("holopad"))
+	return make_schema(list("holopad" = text_property("Holopad name from look.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("holopad"))
 
 /datum/ai_api_tool/awareness/control/holopad_project/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
@@ -33,7 +33,7 @@
 /// Ends the AI's holopad projection.
 /datum/ai_api_tool/awareness/control/holopad_end
 	name = "holopad_end"
-	description = "Stop projecting your hologram from the holopad you are using."
+	description = "Stop projecting your hologram."
 
 /datum/ai_api_tool/awareness/control/holopad_end/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)

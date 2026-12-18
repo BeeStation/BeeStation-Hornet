@@ -1,7 +1,7 @@
 /// Changes the AI's hologram, with the same animal and unique choices and the crew records as the Change Hologram verb.
 /datum/ai_api_tool/awareness/control/set_hologram_appearance
 	name = "set_hologram_appearance"
-	description = "Change the hologram you project from holopads. Pick an animal or unique look from the list, or a crew member as written in the error text (Name: Rank)."
+	description = "Change your holopad hologram: an animal or unique look, or a crew entry (Name: Rank) as the error lists."
 	/// Every non-crew choice, as choice to list(icon file, icon state).
 	var/static/list/looks
 
@@ -35,7 +35,7 @@
 /datum/ai_api_tool/awareness/control/set_hologram_appearance/build_input_schema()
 	if(!looks)
 		looks = get_looks()
-	return make_schema(list("choice" = text_property("One of: [english_list(assoc_to_keys(looks))]. Or a crew entry as written in the error text.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("choice"))
+	return make_schema(list("choice" = text_property("One of: [english_list(assoc_to_keys(looks))], or a crew entry.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("choice"))
 
 /// Returns the crew hologram choices as an assoc list of "Name: Rank" to the appearance of their record.
 /datum/ai_api_tool/awareness/control/set_hologram_appearance/proc/get_crew_looks()
@@ -74,7 +74,7 @@
 /// Changes the AI core's display, with the options of the Set AI Core Display verb.
 /datum/ai_api_tool/awareness/control/set_core_display
 	name = "set_core_display"
-	description = "Change what your core's screen shows, from the same list as the Set AI Core Display verb."
+	description = "Change your core's screen display."
 	/// The displays the tool accepts: the verb's list without Portrait, which needs an uploaded image.
 	var/list/displays
 

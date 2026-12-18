@@ -1,10 +1,10 @@
 /// Lists the cameras the AI can use, grouped by area.
 /datum/ai_api_tool/awareness/camera_list
 	name = "camera_list"
-	description = "List the working cameras you can view, grouped by area. Each camera id is its name. Use an area filter to narrow the list."
+	description = "List working cameras by area. A camera id is its name."
 
 /datum/ai_api_tool/awareness/camera_list/build_input_schema()
-	return make_schema(list("area_filter" = text_property("Optional text the area name must contain.", AI_API_AWARE_MAX_QUERY_LENGTH)))
+	return make_schema(list("area_filter" = text_property("Text the area name must contain.", AI_API_AWARE_MAX_QUERY_LENGTH)))
 
 /datum/ai_api_tool/awareness/camera_list/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
@@ -39,10 +39,10 @@
 /// Moves the AI's eye to a camera, as clicking it in the camera list does.
 /datum/ai_api_tool/awareness/camera_goto
 	name = "camera_goto"
-	description = "Move your eye to a camera (a camera id from camera_list) or to an area (the first working camera in it). Returns the area you end up in."
+	description = "Move your eye to a camera id, an area (its first working camera) or camera-covered coordinates \"x,y\". Returns where you end up."
 
 /datum/ai_api_tool/awareness/camera_goto/build_input_schema()
-	return make_schema(list("target" = text_property("A camera id or an area name. Matched exactly, or by a unique start of the name.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))
+	return make_schema(list("target" = text_property("\"x,y\", camera id or area name; unique prefix works.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/awareness/camera_goto/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
@@ -54,6 +54,10 @@
 	var/target = get_text_arg(input, "target", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!target)
 		return error("No target was given. Set target to a camera id or area name from camera_list.")
+	var/turf/eye_turf = get_turf(ai.eyeobj)
+	var/turf/spot = ai_api_parse_coords(target, eye_turf?.z)
+	if(spot)
+		return go_to_coords(ai, spot)
 	var/list/cameras = get_usable_cameras(ai)
 	var/list/matches = find_matches(assoc_to_keys(cameras), target)
 	if(!length(matches))
@@ -61,6 +65,15 @@
 	if(length(matches) > 1)
 		return error("\"[target]\" matches several cameras: [describe_candidates(matches)]. Use a longer or exact id.")
 	return move_to(ai, cameras[matches[1]])
+
+/// Moves the eye onto the tile if a camera covers it, else says the nearest covered tile.
+/datum/ai_api_tool/awareness/camera_goto/proc/go_to_coords(mob/living/silicon/ai/ai, turf/spot)
+	if(ai_api_move_eye_to(ai, spot))
+		return success("Eye now at [ai_api_coord_text(spot)] in [get_area_name(spot, TRUE)].")
+	var/turf/nearest = ai_api_nearest_covered_turf(spot)
+	if(!nearest)
+		return error("No camera covers [ai_api_coord_text(spot)] or anything within [AI_API_COORD_NEAREST_COVERED_RANGE] tiles of it. Use camera_list to find a covered area.")
+	return error("No camera covers [ai_api_coord_text(spot)]. The nearest covered tile is [ai_api_coord_text(nearest)] in [get_area_name(nearest, TRUE)]: call camera_goto with that.")
 
 /// Moves the eye to the first camera of the area that best matches the name.
 /datum/ai_api_tool/awareness/camera_goto/proc/go_to_area(mob/living/silicon/ai/ai, list/cameras, area_query)

@@ -35,7 +35,6 @@
 		"cyborg_pull",
 		"cyborg_flee",
 		"cyborg_recharge",
-		"cyborg_wait",
 		"cyborg_engage",
 		"cyborg_fire_at",
 	)

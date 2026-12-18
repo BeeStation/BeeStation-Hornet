@@ -1,5 +1,6 @@
 name: supermatter_monitoring
-description: How to watch a running supermatter: which tools and radio messages to use, what each reading means and the limits to react to. Read after the engine is started and whenever a crystal alarm sounds.
+description: Watching a running supermatter and reacting to readings
+audience: both
 ---
 # Watching the supermatter
 

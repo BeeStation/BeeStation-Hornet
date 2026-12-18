@@ -58,6 +58,14 @@
 	/// Large tool output saved for search_reference and read_reference. Created on first use.
 	var/datum/ai_api_reference_store/reference_store
 
+/// Returns the text as it goes to the model: whole if it fits, else its start and a note that the full text is saved as a reference to search and read.
+/datum/ai_api_brain/proc/fit_result_text(text)
+	if(length(text) <= AI_API_MAX_TOOL_RESULT_LENGTH)
+		return text
+	var/reference_id = get_reference_store().store("tool result", splittext(text, "\n"))
+	var/note = "\n(Cut: the full result is saved as [reference_id] for [DisplayTimeText(AI_API_REFERENCE_LIFETIME)]. Use search_reference to find lines and read_reference to read them.)"
+	return "[copytext(text, 1, AI_API_MAX_TOOL_RESULT_LENGTH - AI_API_RESULT_SPILL_NOTE_ROOM + 1)][note]"
+
 /// Returns this brain's reference store, creating it on first use.
 /datum/ai_api_brain/proc/get_reference_store()
 	if(!reference_store)

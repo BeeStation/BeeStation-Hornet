@@ -35,7 +35,11 @@
 	seen = scan.label(usable)
 
 /// Returns list(object, null) for the best match of query, or list(null, reason). Own names win over things in view.
-/datum/ai_api_ui_targets/proc/find(query, datum/ai_api_tool/awareness/matcher)
+/datum/ai_api_ui_targets/proc/find(query, datum/ai_api_tool/awareness/matcher, mob/living/silicon/viewer)
+	var/handled = matcher.lookup_handle(viewer, query)
+	if(!isnull(handled))
+		var/found = matcher.find_handled(handled, seen, "thing with an interface")
+		return istext(found) ? list(null, found) : list(found, null)
 	var/list/matches = matcher.find_matches(assoc_to_keys(own), query)
 	if(length(matches) == 1)
 		return list(own[matches[1]], null)

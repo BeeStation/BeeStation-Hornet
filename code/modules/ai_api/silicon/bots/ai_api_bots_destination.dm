@@ -29,7 +29,7 @@
 /// Returns the open visible turf of the named area nearest the eye, or an error result.
 /datum/ai_api_tool/awareness/bots/bot_command/proc/resolve_area(mob/living/silicon/ai/ai, turf/center, destination)
 	var/list/areas_by_name = list()
-	for(var/area/candidate as anything in GLOB.sortedAreas)
+	for(var/area/candidate as anything in get_sorted_areas())
 		areas_by_name[candidate.name] = candidate
 	var/list/matches = find_matches(assoc_to_keys(areas_by_name), destination)
 	if(!length(matches))
@@ -39,7 +39,7 @@
 	var/area/chosen = areas_by_name[matches[1]]
 	var/turf/best
 	var/best_distance
-	for(var/turf/open/candidate in chosen)
+	for(var/turf/open/candidate in chosen.get_turfs_by_zlevel(center.z)) // Areas keep turfs in lists by level, not in contents.
 		if(!is_valid_waypoint(ai, candidate))
 			continue
 		var/distance = get_dist(center, candidate)

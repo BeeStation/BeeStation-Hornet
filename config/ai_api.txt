@@ -50,4 +50,11 @@
 #AI_API_CACHE_TTL 5m
 
 ## Token count (input + cache + output of the last response) above which the AI compacts its history into a summary.
-#AI_API_COMPACT_THRESHOLD 80000
+#AI_API_COMPACT_THRESHOLD 40000
+
+## Most tool-use round trips in one run. At the limit the model is told to wrap up and gets one final request. The cost limit is the real safety net.
+#AI_API_MAX_TOOL_ITERATIONS 80
+
+## Effort (low, medium, high, xhigh, max) of the AI and of cyborgs. Fixed per brain, because changing effort mid-conversation breaks the prompt cache.
+#AI_API_EFFORT medium
+#AI_API_CYBORG_EFFORT low

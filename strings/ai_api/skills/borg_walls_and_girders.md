@@ -1,5 +1,6 @@
 name: borg_walls_and_girders
-description: Engineering cyborg: fix a dented wall, rebuild a wall from a girder or with the RCD, remove a wall or girder. Read before wall repairs.
+description: Repair or rebuild walls and girders (engineering)
+audience: cyborg
 ---
 # Walls and girders (engineering cyborg)
 

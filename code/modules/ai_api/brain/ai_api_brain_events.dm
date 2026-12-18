@@ -35,16 +35,19 @@
 	events.Cut(1, length(taken) + 1)
 	return taken
 
-/// Takes up to SSai_api.max_batch events and returns them as one user message.
-/datum/ai_api_brain/proc/build_event_message()
-	queue_feedback_event()
+/// Takes up to SSai_api.max_batch events and returns them as text blocks, led by a note about dropped events.
+/datum/ai_api_brain/proc/build_event_blocks()
 	var/list/blocks = list()
 	if(dropped_events)
 		blocks += list(make_text_block("[dropped_events] older events were dropped."))
 		dropped_events = 0
 	for(var/datum/ai_api_event/event as anything in take_events(SSai_api.max_batch))
 		blocks += list(make_text_block(event.to_text()))
-	return list("role" = "user", "content" = blocks)
+	return blocks
+
+/// Returns the user message that starts a turn: the queued events, then the laws and state.
+/datum/ai_api_brain/proc/build_event_message()
+	return list("role" = "user", "content" = build_chain_blocks())
 
 /// Returns a text content block.
 /datum/ai_api_brain/proc/make_text_block(text)

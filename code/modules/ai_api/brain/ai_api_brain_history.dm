@@ -24,8 +24,8 @@
 /datum/ai_api_brain/proc/start_compaction()
 	last_request_time = REALTIMEOFDAY
 	compaction_sent_count = last_sent_count
-	// The earlier request's breakpoint is inside this prefix, so the summarised messages are read from the cache.
-	var/list/body = build_request_body(compaction_sent_count, list(prior_sent_count))
+	// The last request wrote a cache entry at the end of this prefix, so the summarised messages are read from the cache.
+	var/list/body = build_request_body(compaction_sent_count, list(compaction_sent_count, prior_sent_count))
 	body["max_tokens"] = AI_API_COMPACTION_MAX_TOKENS
 	body["compaction"] = list("type" = "summarize", "instructions" = AI_API_COMPACTION_INSTRUCTIONS)
 	var/datum/callback/on_complete = CALLBACK(src, PROC_REF(on_compaction_response))

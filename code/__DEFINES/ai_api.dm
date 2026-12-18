@@ -113,6 +113,8 @@
 #define AI_API_ACTIVITY_SAY "say"
 /// Text the model wrote without calling a tool.
 #define AI_API_ACTIVITY_MODEL_TEXT "model text"
+/// What a tool returned to the model, capped, so the log shows why a tool refused.
+#define AI_API_ACTIVITY_TOOL_RESULT "tool result"
 /// A summary of the reasoning the model did before answering. Only ever shown in the activity log.
 #define AI_API_ACTIVITY_THINKING "thinking"
 /// Something the AI was told, such as a heard radio message.
@@ -145,8 +147,10 @@
 #define AI_API_MAX_EVENTS 50
 
 // Brain turns
-/// Most tool-use round trips in one turn.
-#define AI_API_MAX_TOOL_ITERATIONS 10
+/// Config default for the most tool-use round trips in one run of requests (a turn). The cost limit is the real safety net.
+#define AI_API_DEFAULT_MAX_TOOL_ITERATIONS 80
+/// Highest value the tool iteration limit can be configured to.
+#define AI_API_MAX_TOOL_ITERATIONS_LIMIT 1000
 /// Consecutive failed requests before a brain pauses itself.
 #define AI_API_MAX_CONSECUTIVE_FAILURES 3
 /// How long a paused brain stays paused, in seconds.
@@ -155,6 +159,10 @@
 #define AI_API_MAX_TOOL_RESULT_LENGTH 8000
 /// Longest tool input recorded in the activity log, in characters.
 #define AI_API_MAX_LOGGED_INPUT 300
+/// Longest tool result recorded in the activity log, in characters.
+#define AI_API_MAX_LOGGED_RESULT 400
+/// Longest usage line appended to a failed tool result, in characters.
+#define AI_API_USAGE_LINE_MAX_LENGTH 300
 /// Most characters of one thinking summary written to the activity log.
 #define AI_API_MAX_LOGGED_THINKING 1500
 
@@ -168,7 +176,7 @@
 
 // Compaction
 /// Config default for the token count above which the brain compacts its history.
-#define AI_API_DEFAULT_COMPACT_THRESHOLD 80000
+#define AI_API_DEFAULT_COMPACT_THRESHOLD 40000
 #define AI_API_SETTING_COMPACT_THRESHOLD "compact_threshold"
 #define AI_API_MAX_COMPACT_THRESHOLD 1000000
 /// max_tokens for a compaction request. The summary needs room.
@@ -210,14 +218,8 @@
 #define AI_API_SKILL_HEADER_END "\n---\n"
 /// Longest body returned by read_skill, in characters. Longer text is cut off.
 #define AI_API_SKILL_MAX_RESULT 12000
-/// Longest description of a skill, in characters. It is shown in every system prompt.
+/// Longest description of a skill, in characters. It is shown in the skill index.
 #define AI_API_SKILL_MAX_DESCRIPTION 200
-/// File with the silicon policy text, which the library also offers as a skill.
-#define AI_API_SILICON_POLICY_FILE "strings/ai_api/silicon_policy.txt"
-/// Name of the skill made from the silicon policy file.
-#define AI_API_SILICON_POLICY_SKILL "silicon_policy"
-/// Description of the skill made from the silicon policy file.
-#define AI_API_SILICON_POLICY_DESCRIPTION "BeeStation silicon policy: how to interpret laws, conflicts, cyborgs, access and who counts as human. Read when a law or order is unclear."
 
 // Out-of-character game reference lookups (knowledge/reference)
 #define AI_API_GAME_CATEGORY_ITEM "item"
@@ -360,3 +362,14 @@
 #define AI_API_FEEDBACK_MAX_CHARS 1500
 /// Longest single chat line kept, in characters.
 #define AI_API_FEEDBACK_MAX_LINE_LENGTH 400
+
+// Effort (output_config.effort). Held constant for a brain's whole life, because changing it invalidates the prompt cache.
+/// Effort levels the API accepts.
+#define AI_API_EFFORT_LEVELS list("low", "medium", "high", "xhigh", "max")
+/// Config default effort of the AI brain.
+#define AI_API_DEFAULT_AI_EFFORT "medium"
+/// Config default effort of cyborg brains. Cyborgs do short, simple tool work.
+#define AI_API_DEFAULT_CYBORG_EFFORT "low"
+
+/// Percent scale for the cache hit rate.
+#define AI_API_PERCENT 100

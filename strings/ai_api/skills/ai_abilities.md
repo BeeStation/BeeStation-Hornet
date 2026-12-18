@@ -1,5 +1,6 @@
 name: ai_abilities
-description: What the station AI can and cannot do: cameras, doors, APCs, holopads, shells, the crew monitor, announcements. Read when unsure whether an action is possible.
+description: What the AI can and cannot do remotely
+audience: ai
 ---
 # AI abilities
 

@@ -1,10 +1,10 @@
 /// Lists the cables the viewer can see, which net each is on, and where a cable ends with nothing joined to it.
 /datum/ai_api_tool/awareness/power/cable_scan
 	name = "cable_scan"
-	description = "List the power cables you can see: which nets they form, which named machines sit on each net, the loose ends (a cable end with nothing joined to it: a break shows as two loose ends facing each other), and each cable piece with its position, links and net. Cables under floor tiles are hidden, so it works where cable is exposed, such as solar arrays and plating. Net ids (A, B...) stay the same between calls. Read-only."
+	description = "List the power cables you can see: nets with their machines, loose ends (a break is two facing loose ends) and each piece's position and links. Hidden under floor tiles. Net ids stay stable. Read-only."
 
 /datum/ai_api_tool/awareness/power/cable_scan/build_input_schema()
-	return make_schema(list("range" = number_property("How many tiles around you to scan. Default [AI_API_POWER_DEFAULT_RANGE].", 1, AI_API_POWER_MAX_RANGE)))
+	return make_schema(list("range" = number_property("Tiles around you to scan.", 1, AI_API_POWER_MAX_RANGE)))
 
 /datum/ai_api_tool/awareness/power/cable_scan/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/viewer = get_viewer(brain)

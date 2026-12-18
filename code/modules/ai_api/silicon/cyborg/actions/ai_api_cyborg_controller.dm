@@ -20,6 +20,10 @@
 	var/task_deadline = 0
 	/// What happened to the last task that ended, until the brain reads it.
 	var/last_result
+	/// World time the running task started.
+	var/task_started = 0
+	/// Says which running task the newest start_task replaced, until the starting tool reads it.
+	var/replaced_note
 
 /// Longer paths than the stock pathfinder allows, because the model may send a cyborg across the station.
 /datum/ai_movement/jps/ai_api_cyborg
@@ -119,9 +123,11 @@
 	var/target_key = get_target_key(kind)
 	if(!target_key || QDELETED(target))
 		return FALSE
+	replaced_note = task_kind ? "Replaced the running task: [blackboard[BB_API_BORG_TASK_STATUS]] (you were at [ai_api_coord_text(pawn)])." : null
 	forget_task()
 	CancelActions()
 	last_result = null
+	task_started = world.time
 	task_kind = kind
 	task_success_text = success_text
 	task_deadline = timeout_time ? world.time + timeout_time : 0
@@ -131,13 +137,18 @@
 	reset_ai_status()
 	return TRUE
 
+/// Returns the note about the task the last start_task replaced, or an empty text, and forgets it. Tools add it to their result.
+/datum/ai_controller/ai_api_cyborg/proc/take_replaced_note()
+	. = replaced_note || ""
+	replaced_note = null
+
 /// Ends the running task at the model's request. Returns FALSE if there was none.
 /datum/ai_controller/ai_api_cyborg/proc/stop_task()
 	if(!task_kind)
 		return FALSE
 	var/stopped_status = blackboard[BB_API_BORG_TASK_STATUS]
 	clear_task()
-	last_result = "Stopped: [stopped_status]"
+	last_result = "Stopped: [stopped_status] [get_position_note()]"
 	return TRUE
 
 /// Records the end of the running task of this kind, clears it and tells the brain. Does nothing if another task replaced it.
@@ -146,7 +157,27 @@
 		return
 	last_result = copytext("[result_text][get_pull_note(kind)]", 1, AI_API_BORG_MAX_RESULT_LENGTH)
 	clear_task()
-	ai_api_cyborg_task_finished(get_borg(), last_result)
+	ai_api_cyborg_task_finished(get_borg(), "[last_result] [get_position_note()]")
+
+/// Returns where the cyborg is as a sentence the model can quote, like "You are at (112,98) in Medbay."
+/datum/ai_controller/ai_api_cyborg/proc/get_position_note()
+	var/turf/place = get_turf(pawn)
+	if(!place)
+		return ""
+	return "You are at [ai_api_coord_text(place)] in [strip_html_simple(get_area_name(place, TRUE), AI_API_BORG_MAX_QUERY_LENGTH)]."
+
+/// Returns how long the running task has run, like "12s".
+/datum/ai_controller/ai_api_cyborg/proc/get_task_elapsed_text()
+	return "[round((world.time - task_started) / (1 SECONDS))]s"
+
+/// Returns the target of the running task with its position, like "Captain (112,98)", or null if it has none worth naming.
+/datum/ai_controller/ai_api_cyborg/proc/get_target_position_text()
+	var/target_key = get_target_key(task_kind)
+	var/atom/target = target_key ? blackboard[target_key] : null
+	var/turf/place = QDELETED(target) ? null : get_turf(target)
+	if(!place)
+		return null
+	return "[isturf(target) ? "tile" : get_target_name()] [ai_api_coord_text(place)]"
 
 /// Called by the behaviours when they end. Turns the outcome into a result.
 /datum/ai_controller/ai_api_cyborg/proc/on_behavior_finished(kind, succeeded)

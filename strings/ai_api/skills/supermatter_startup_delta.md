@@ -1,5 +1,6 @@
 name: supermatter_startup_delta
-description: Starting the supermatter on DeltaStation: machine names, offsets and start states, and how the flow differs from the standard layout. Read with supermatter_startup_standard.
+description: Supermatter start on Delta: machine names and differences
+audience: ai
 ---
 # Starting the supermatter: DeltaStation
 
@@ -12,13 +13,14 @@ The crystal sits in `Supermatter Chamber` (two `Supermatter Chamber` airlocks) i
 - Nitrogen canisters (-3,3), (3,3) on connectors; the two pumps between them and the loop at (-3,4) and (3,4) have **no name** (they are the `External Gas to Loop` pumps): **off** at start. Find them in `list_interfaces`.
 - `Atmos to Gas` pump (7,2) (from the atmos mix into the loop) and `Gas Harvesting to Cooling Loop` pump (-8,4): **off** at start.
 - Freezers (-8,1), (-8,2): **off** at start.
-- Digital valves: `Cooling Loop Valve` (-7,-3) and (-7,5) **open**; `Cooling Bypass Valve` (-6,-2) and `Supplemental Cooling Valve` (-7,0) **closed**; `Waste Release` (6,12) closed (not verified what it vents). You cannot flip digital valves; ask an engineer.
-- Emitters, five, welded, **off**: (-6,-6), (-5,-6), (-4,-6), (5,-6), (6,-6), reached through the `Reflector Access` airlocks at (-2,-6) and (2,-6). No interface; ask an engineer to click them.
+- Digital valves: `Cooling Loop Valve` (-7,-3) and (-7,5) **open**; `Cooling Bypass Valve` (-6,-2) and `Supplemental Cooling Valve` (-7,0) **closed**; `Waste Release` (6,12) closed (not verified what it vents). `ai_click` flips digital valves.
+- Emitters, five, welded, **off**: (-6,-6), (-5,-6), (-4,-6), (5,-6), (6,-6), reached through the `Reflector Access` airlocks at (-2,-6) and (2,-6). No interface: `ai_click` them.
 - Button `Radiation Shutters Control` (-1,5). The `Radiation Chamber Shutters` start open.
 - A separate atmospherics side holds the heaters, `Port to Turbine`, `Air to Pure`, `CO2 to Pure` and `O2 to Pure` pumps (atmospherics machines nearby; not confirmed to be part of the crystal loop, so leave them alone).
 
-## Differences from the standard flow
-1. Step 1 of the standard flow: look at `Atmospherics Engine` and the turbine door `Turbine Generator Access`; tell Atmospherics as well as Engineering on the radio.
-2. Steps 4 to 6: use the names above. Turn on the two freezers, the two nitrogen pumps and both nitrogen filters. Turn on `Gas Harvesting to Cooling Loop` only if the loop pressure is low.
-3. Emitters: five. Ask for fewer at first and add more only if power stays under about 3000.
-4. If anything is unclear, use `pipe_trace` on a pump before changing it. The routing of the pipes is not confirmed from the map.
+## Using it
+Follow `supermatter_startup_standard` exactly: `supermatter_checklist`, fix NEXT, check again, emitters last. The checklist finds these machines by following the pipes, so its names and (x,y) are the truth if they differ from the offsets above. Switch machines with `interface_set_power` (never press a power toggle twice).
+- Look at `Atmospherics Engine` and the turbine door `Turbine Generator Access`; tell Atmospherics as well as Engineering on the radio.
+- Both filters are set to nitrogen on the map: both must be on. `Gas Harvesting to Cooling Loop` is optional.
+- Digital valves (`Cooling Loop Valve`, `Cooling Bypass Valve`, `Supplemental Cooling Valve`) are opened with `ai_click` after `camera_goto "x,y"`; the checklist says which. `Waste Release` stays closed.
+- Emitters: five. Start with one or two and add more only if power stays under about 3000.

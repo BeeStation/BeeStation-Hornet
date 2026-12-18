@@ -1,5 +1,6 @@
 name: borg_breach_and_fire
-description: Engineering cyborg: put out a small fire, hold air with the holofan, patch a hull breach with the RCD. Read when you see fire, plasma or space.
+description: Extinguish fires, hold air, patch hull breaches (engineering)
+audience: cyborg
 ---
 # Fire and breaches (engineering cyborg)
 

@@ -1,0 +1,117 @@
+/// One line of the supermatter checklist.
+/datum/ai_api_sm_step
+	/// What the step is, in a few words.
+	var/name
+	/// AI_API_SM_DONE, AI_API_SM_MISSING or AI_API_SM_WARNING.
+	var/status = AI_API_SM_DONE
+	/// What the checker found.
+	var/detail = ""
+	/// What to do about it, one entry per machine: names the tool and the action.
+	var/list/fixes = list()
+
+/datum/ai_api_sm_step/New(name, status, detail, list/fixes)
+	src.name = name
+	src.status = status
+	src.detail = detail
+	src.fixes = fixes || list()
+
+/**
+ * Checks the startup steps of one supermatter engine, in the order setup must be done.
+ *
+ * The steps are built by the procs in the other sm_steps files. This file holds the shared helpers and the report.
+ */
+/datum/ai_api_sm_checker
+	/// The engine found around the crystal.
+	var/datum/ai_api_sm_engine/engine
+	/// The steps, in order.
+	var/list/datum/ai_api_sm_step/steps = list()
+	/// Whether the reader is a cyborg: it gets cyborg tool names in the fixes.
+	var/for_cyborg = FALSE
+	/// The reader's handles, so machines in the report carry the handle the reader can use as a target.
+	var/datum/ai_api_handle_table/handles
+
+/datum/ai_api_sm_checker/New(datum/ai_api_sm_engine/engine, for_cyborg = FALSE, datum/ai_api_handle_table/handles)
+	src.engine = engine
+	src.for_cyborg = for_cyborg
+	src.handles = handles
+
+/// Runs every check and returns the steps in order.
+/datum/ai_api_sm_checker/proc/run_checks()
+	steps = list()
+	steps += check_crystal()
+	steps += check_coolant_source()
+	steps += check_valves()
+	steps += check_loop_pumps()
+	steps += check_bypass()
+	steps += check_freezers()
+	steps += check_space_cooling()
+	steps += check_loop_complete()
+	steps += check_alarm_vents()
+	steps += check_alarm_scrubbers()
+	steps += check_waste_pumps()
+	steps += check_filters()
+	steps += check_chamber_air()
+	steps += check_emitters()
+	steps += check_vitals()
+	return steps
+
+/// Returns the first step that is MISSING, or null.
+/datum/ai_api_sm_checker/proc/get_next_step()
+	for(var/datum/ai_api_sm_step/step as anything in steps)
+		if(step.status == AI_API_SM_MISSING)
+			return step
+	return null
+
+/// Returns the checklist as text: a header, then one numbered line per step with its fixes under it.
+/datum/ai_api_sm_checker/proc/render()
+	var/done = 0
+	for(var/datum/ai_api_sm_step/step as anything in steps)
+		if(step.status == AI_API_SM_DONE)
+			done++
+	var/datum/ai_api_sm_step/next = get_next_step()
+	var/turf/crystal_turf = get_turf(engine.crystal)
+	var/list/lines = list("Supermatter at ([crystal_turf.x],[crystal_turf.y]) in [get_area_name(engine.crystal, TRUE)]: [done]/[length(steps)] steps DONE. [next ? "NEXT: step [steps.Find(next)], [next.name]." : "No step is MISSING."]")
+	for(var/i in 1 to length(steps))
+		var/datum/ai_api_sm_step/step = steps[i]
+		lines += "[i]. [step.status][step == next ? " [AI_API_SM_NEXT]" : ""] [step.name]: [step.detail]"
+		for(var/fix in step.fixes)
+			lines += "   Fix: [fix]"
+	lines += "Toggles flip the state: read the state first and check it again after. Emitters only once steps 1 to [length(steps) - 2] are DONE."
+	return lines.Join("\n")
+
+/// Returns "name (x,y)" for a thing, the way the model should name it.
+/datum/ai_api_sm_checker/proc/where(atom/thing)
+	var/turf/tile = get_turf(thing)
+	return "[thing.name] [ai_api_handle_tag(handles, thing)] ([tile.x],[tile.y])"
+
+/// Returns what the model passes as the target of a tool for the machine: its handle, or its name if it has none.
+/datum/ai_api_sm_checker/proc/target_name(obj/machinery/machine)
+	return handles?.issue(machine) || machine.name
+
+/// Returns the machines named with their coordinates, joined, and "and N more" past the limit.
+/datum/ai_api_sm_checker/proc/list_where(list/things)
+	var/list/names = list()
+	for(var/atom/thing as anything in things)
+		if(length(names) >= AI_API_SM_MAX_LISTED)
+			break
+		names += where(thing)
+	var/rest = length(things) - length(names)
+	return "[names.Join("; ")][rest > 0 ? "; and [rest] more" : ""]"
+
+/// Returns the fix text for switching a machine's power (pumps, filters, freezers) on or off.
+/datum/ai_api_sm_checker/proc/fix_power(obj/machinery/machine, goal, turn_on = TRUE)
+	if(for_cyborg)
+		return "[goal]: cyborg_move_to ([machine.x],[machine.y]), then cyborg_interface_action on \"[target_name(machine)]\" with action power. It toggles: read first."
+	return "[goal]: camera_goto \"[machine.x],[machine.y]\", then interface_set_power target \"[target_name(machine)]\" on [turn_on ? "true" : "false"]."
+
+/// Returns the fix text for a click on a machine with no interface (emitter, digital valve).
+/datum/ai_api_sm_checker/proc/fix_click(obj/machinery/machine, goal)
+	if(for_cyborg)
+		return "[goal]: cyborg_move_to ([machine.x],[machine.y]), then cyborg_click on \"[target_name(machine)]\"."
+	return "[goal]: camera_goto \"[machine.x],[machine.y]\", then ai_click on \"[target_name(machine)]\" with click plain."
+
+/// Returns the fix text for a manual valve or canister valve, which an AI cannot operate.
+/datum/ai_api_sm_checker/proc/fix_hands(obj/machinery/machine, goal)
+	if(for_cyborg)
+		return "[goal]: cyborg_move_to ([machine.x],[machine.y]), then cyborg_interface_action on \"[machine.name]\" with action valve, or cyborg_click a manual valve."
+	return "[goal]: ask crew on Engineering, or send a cyborg to ([machine.x],[machine.y]) with cyborg_move_to (a canister takes cyborg_interface_action action valve)."

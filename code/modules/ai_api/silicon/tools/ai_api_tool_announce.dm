@@ -1,11 +1,11 @@
 /// Lets the AI make a station-wide announcement, with the same cooldown as a player AI.
 /datum/ai_api_tool/silicon_speech/announce
 	name = "announce"
-	description = "Make a station-wide announcement. It has a long cooldown shared with all AI announcements, so use it rarely. For ordinary speech use say_radio."
+	description = "Station-wide announcement. Long shared cooldown: rare use. Ordinary speech: say_radio."
 
 /// Returns the input schema of this tool.
 /datum/ai_api_tool/silicon_speech/announce/build_input_schema()
-	return make_schema(list("message" = text_property("The announcement text.", MAX_MESSAGE_LEN)), list("message"))
+	return make_schema(list("message" = text_property("Announcement text.", MAX_MESSAGE_LEN)), list("message"))
 
 /datum/ai_api_tool/silicon_speech/announce/execute(datum/ai_api_brain/brain, list/input)
 	var/datum/ai_api_brain/ai/ai_brain = get_ai_brain(brain)

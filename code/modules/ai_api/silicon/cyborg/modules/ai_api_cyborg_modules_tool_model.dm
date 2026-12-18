@@ -1,10 +1,10 @@
 /// Picks the cyborg's model by name, which a fresh cyborg does with a radial menu that a clientless cyborg cannot answer.
 /datum/ai_api_tool/borg_action/choose_model
 	name = "cyborg_choose_model"
-	description = "Choose your model (job body), as a new cyborg picks it from the radial menu. It can only be done once and cannot be undone. Pass the model name; a wrong name returns the list of models you can choose."
+	description = "Choose your model (job body). One time only, irreversible. A wrong name lists valid models."
 
 /datum/ai_api_tool/borg_action/choose_model/build_input_schema()
-	return make_schema(list("model" = text_property("Name of the model, for example Engineering or Medical. A wrong name lists the valid ones.", AI_API_BORG_MAX_QUERY_LENGTH)), list("model"))
+	return make_schema(list("model" = text_property("Model name, e.g. Engineering.", AI_API_BORG_MAX_QUERY_LENGTH)), list("model"))
 
 /datum/ai_api_tool/borg_action/choose_model/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)

@@ -1,7 +1,8 @@
 /**
  * The volatile context block of the cyborg brain.
  *
- * It is rebuilt for every request and kept out of the history, so it never breaks the prompt cache.
+ * It is read when events start a step and stored in the history with them (see ai_api_brain_chain.dm). It never moves
+ * or changes afterwards, so it does not break the prompt cache.
  */
 
 /datum/ai_api_brain/cyborg/get_trailing_context()
@@ -21,6 +22,7 @@
 		get_status_text(),
 		get_location_text(),
 		get_task_text(),
+		task_list?.get_context_text(),
 	)
 
 /**

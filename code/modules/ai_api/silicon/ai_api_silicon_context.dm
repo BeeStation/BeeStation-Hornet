@@ -1,7 +1,8 @@
 /**
  * The volatile context block of the AI brain.
  *
- * It is rebuilt for every request and kept out of the history, so it never breaks the prompt cache.
+ * It is read when events start a step and stored in the history with them (see ai_api_brain_chain.dm). It never moves
+ * or changes afterwards, so it does not break the prompt cache.
  */
 
 /datum/ai_api_brain/ai/get_trailing_context()
@@ -23,6 +24,7 @@
 		get_sensor_text(),
 		get_station_text(),
 		ai_api_get_antag_context(pawn),
+		task_list?.get_context_text(),
 	)
 
 /// Returns whether the sensor HUDs are on, which changes what look reports.

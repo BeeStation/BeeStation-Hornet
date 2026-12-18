@@ -1,5 +1,6 @@
 name: borg_cable_repair
-description: Engineering cyborg: find a cut or missing power cable and lay it again, check it with the multitool. Read before cable repair. Solar wiring has its own skill.
+description: Find and relay cut power cables (engineering)
+audience: cyborg
 ---
 # Cable repair (engineering cyborg)
 

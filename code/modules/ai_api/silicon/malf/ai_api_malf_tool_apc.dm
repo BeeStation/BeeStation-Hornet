@@ -1,11 +1,11 @@
 /// Starts hacking an APC, the way a human malf AI does from the APC interface.
 /datum/ai_api_tool/malf/hack_apc
 	name = "malf_hack_apc"
-	description = "Malfunctioning AI only. Starts hacking the APC of an area you can see on camera. It takes 1 minute, you cannot act meanwhile, and it grants processing power."
+	description = "Malfunctioning AI only. Hack the APC of an area seen on camera. Takes 1 minute, you cannot act meanwhile; grants processing power."
 
 /datum/ai_api_tool/malf/hack_apc/build_input_schema()
 	return make_schema(list(
-		"area_name" = text_property("Name of the area whose APC to hack.", AI_API_MALF_MAX_NAME_LENGTH),
+		"area_name" = text_property("Area to hack.", AI_API_MALF_MAX_NAME_LENGTH),
 	), list("area_name"))
 
 /datum/ai_api_tool/malf/hack_apc/execute_malf(datum/ai_api_brain/brain, mob/living/silicon/ai/ai, list/input)

@@ -1,5 +1,6 @@
 name: science_robotics
-description: Research, robotics, building cyborgs and mechs, MMI and posibrain, toxins and the AI relationship to science.
+description: Research, robotics, building cyborgs and mechs
+audience: ai
 ---
 # Science and robotics
 

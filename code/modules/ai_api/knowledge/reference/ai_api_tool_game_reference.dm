@@ -18,15 +18,13 @@
 
 /datum/ai_api_tool/game_reference/search_game_data
 	name = "search_game_data"
-	description = "Out-of-character reference. Search the game's items, machines, structures, mobs, reagents, chemical reactions, jobs, areas, \
-		research designs, crafting recipes and malf modules by name or typepath. Returns name | typepath | category | short description. \
-		Use get_game_data with a returned typepath for details."
+	description = "Out-of-character. Search items, machines, structures, mobs, reagents, reactions, jobs, areas, designs, recipes and malf modules by name or typepath. Returns name | typepath | category | summary. Details: get_game_data."
 
 /datum/ai_api_tool/game_reference/search_game_data/build_input_schema()
 	return make_schema(list(
-		"query" = text_property("Part of a name or typepath, at least [AI_API_GAME_MIN_QUERY_LENGTH] characters, such as 'crowbar' or 'plasma'.", AI_API_GAME_MAX_QUERY_LENGTH),
-		"category" = choice_property("Only search this category. Omit to search all.", AI_API_GAME_CATEGORIES),
-		"limit" = number_property("Most results to return, default [AI_API_GAME_DEFAULT_SEARCH_LIMIT], at most [AI_API_GAME_MAX_SEARCH_LIMIT].", 1, AI_API_GAME_MAX_SEARCH_LIMIT),
+		"query" = text_property("Name or typepath fragment, min [AI_API_GAME_MIN_QUERY_LENGTH] chars, e.g. 'crowbar'.", AI_API_GAME_MAX_QUERY_LENGTH),
+		"category" = choice_property("Limit to one category.", AI_API_GAME_CATEGORIES),
+		"limit" = number_property("Max results, default [AI_API_GAME_DEFAULT_SEARCH_LIMIT], max [AI_API_GAME_MAX_SEARCH_LIMIT].", 1, AI_API_GAME_MAX_SEARCH_LIMIT),
 	), list("query"))
 
 /datum/ai_api_tool/game_reference/search_game_data/execute(datum/ai_api_brain/brain, list/input)
@@ -47,12 +45,11 @@
 
 /datum/ai_api_tool/game_reference/get_game_data
 	name = "get_game_data"
-	description = "Out-of-character reference. Read the stats and description of one type, such as an item's damage and size, a machine's access \
-		requirements, a reagent's effects and reactions, a job's access, or a design's materials. Takes a typepath from search_game_data."
+	description = "Out-of-character. Stats and description of one typepath from search_game_data: item damage, machine access, reagent effects, job access, design materials."
 
 /datum/ai_api_tool/game_reference/get_game_data/build_input_schema()
 	return make_schema(list(
-		"typepath" = text_property("A typepath exactly as returned by search_game_data, such as /obj/item/crowbar.", AI_API_GAME_MAX_QUERY_LENGTH),
+		"typepath" = text_property("Typepath from search_game_data, e.g. /obj/item/crowbar.", AI_API_GAME_MAX_QUERY_LENGTH),
 	), list("typepath"))
 
 /datum/ai_api_tool/game_reference/get_game_data/execute(datum/ai_api_brain/brain, list/input)
@@ -67,13 +64,12 @@
 
 /datum/ai_api_tool/game_reference/list_subtypes
 	name = "list_subtypes"
-	description = "Out-of-character reference. List the direct subtypes of a typepath to browse the game's type hierarchy, for example the \
-		kinds of crowbar or the types under /obj/item/clothing. Takes a typepath from search_game_data or a category root such as /obj/item."
+	description = "Out-of-character. List direct subtypes of a typepath to browse the type hierarchy (e.g. under /obj/item/clothing)."
 
 /datum/ai_api_tool/game_reference/list_subtypes/build_input_schema()
 	return make_schema(list(
-		"typepath" = text_property("A typepath from search_game_data, or a root such as /obj/item or /datum/reagent.", AI_API_GAME_MAX_QUERY_LENGTH),
-		"limit" = number_property("Most results to return, default [AI_API_GAME_DEFAULT_SUBTYPE_LIMIT], at most [AI_API_GAME_MAX_SUBTYPE_LIMIT].", 1, AI_API_GAME_MAX_SUBTYPE_LIMIT),
+		"typepath" = text_property("Typepath from search_game_data, or a root like /obj/item.", AI_API_GAME_MAX_QUERY_LENGTH),
+		"limit" = number_property("Max results, default [AI_API_GAME_DEFAULT_SUBTYPE_LIMIT], max [AI_API_GAME_MAX_SUBTYPE_LIMIT].", 1, AI_API_GAME_MAX_SUBTYPE_LIMIT),
 	), list("typepath"))
 
 /datum/ai_api_tool/game_reference/list_subtypes/execute(datum/ai_api_brain/brain, list/input)
