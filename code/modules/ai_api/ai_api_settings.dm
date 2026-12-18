@@ -39,6 +39,8 @@
 			return set_number(NAMEOF(src, max_batch), value, 1, AI_API_MAX_BATCH_LIMIT, TRUE)
 		if(AI_API_SETTING_MAX_TOKENS)
 			return set_number(NAMEOF(src, max_tokens), value, 1, AI_API_MAX_TOKENS_LIMIT, TRUE)
+		if(AI_API_SETTING_COMPACT_THRESHOLD)
+			return set_number(NAMEOF(src, compact_threshold), value, 1000, AI_API_MAX_COMPACT_THRESHOLD, TRUE)
 		if(AI_API_SETTING_MAX_CONCURRENT)
 			return set_number(NAMEOF(src, max_concurrent), value, 1, AI_API_MAX_CONCURRENT_LIMIT, TRUE)
 		if(AI_API_SETTING_COST_LIMIT)

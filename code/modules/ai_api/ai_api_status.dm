@@ -15,4 +15,7 @@
 	lines += "Tokens: in [total_input_tokens], out [total_output_tokens], cache write [total_cache_write_tokens], cache read [total_cache_read_tokens]"
 	lines += "Total cost: $[round(total_cost, 0.0001)]"
 	lines += "Last error: [last_error || "none"]"
+	lines += "Compact threshold: [compact_threshold] tokens"
+	for(var/datum/ai_api_brain/brain as anything in brains)
+		lines += brain.get_status_line()
 	return lines

@@ -1,0 +1,102 @@
+/// A brain that is always allowed to act and has fixed trailing context, so it needs no mob.
+/datum/ai_api_brain/test_brain
+
+/datum/ai_api_brain/test_brain/can_act()
+	return TRUE
+
+/datum/ai_api_brain/test_brain/get_trailing_context()
+	return "TRAILING"
+
+/datum/ai_api_brain/test_brain/get_tool_types()
+	return list(/datum/ai_api_tool/test_echo)
+
+/// Returns its input text, so a test can see that a tool ran.
+/datum/ai_api_tool/test_echo
+	name = "test_echo"
+	description = "Test tool."
+
+/datum/ai_api_tool/test_echo/execute(datum/ai_api_brain/brain, list/input)
+	return success("echo: [input["text"]]")
+
+/// Checks where the cache breakpoint and the trailing context go.
+/datum/unit_test/ai_api_brain_request
+
+/datum/unit_test/ai_api_brain_request/Run()
+	var/datum/ai_api_brain/test_brain/brain = allocate(/datum/ai_api_brain/test_brain)
+	brain.history = list(list("role" = "user", "content" = list(list("type" = "text", "text" = "hello"))))
+	var/list/messages = brain.build_messages(TRUE)
+	TEST_ASSERT_EQUAL(length(messages), 1, "One history message should give one request message.")
+	var/list/content = messages[1]["content"]
+	TEST_ASSERT_EQUAL(length(content), 2, "The final message should be the history block plus the trailing context.")
+	TEST_ASSERT(content[1]["cache_control"], "The last history block must carry the cache breakpoint.")
+	TEST_ASSERT_EQUAL(content[2]["text"], "TRAILING", "The trailing context must come after the breakpoint.")
+	TEST_ASSERT(!content[2]["cache_control"], "The trailing context must not carry a breakpoint.")
+	var/list/stored = brain.history[1]["content"]
+	TEST_ASSERT_EQUAL(length(stored), 1, "The trailing context must not be stored in the history.")
+	TEST_ASSERT(!stored[1]["cache_control"], "Building a request must not modify the stored history.")
+
+	brain.compaction_block = list("type" = "compaction", "content" = "summary", "signature" = "sig")
+	messages = brain.build_messages(FALSE)
+	TEST_ASSERT_EQUAL(length(messages), 2, "A compaction block adds one message.")
+	TEST_ASSERT_EQUAL(messages[1]["role"], "assistant", "The compaction block must be its own assistant message.")
+	TEST_ASSERT_EQUAL(length(messages[2]["content"]), 1, "No trailing context was requested.")
+
+/// Checks that the event queue is bounded and reports what it dropped.
+/datum/unit_test/ai_api_brain_events
+
+/datum/unit_test/ai_api_brain_events/Run()
+	var/datum/ai_api_brain/test_brain/brain = allocate(/datum/ai_api_brain/test_brain)
+	for(var/i in 1 to AI_API_MAX_EVENTS + 10)
+		brain.queue_event(AI_API_EVENT_RADIO, "message [i]")
+	TEST_ASSERT_EQUAL(length(brain.events), AI_API_MAX_EVENTS, "The queue must not grow past its cap.")
+	TEST_ASSERT_EQUAL(brain.dropped_events, 10, "Dropped events must be counted.")
+	var/list/message = brain.build_event_message()
+	var/list/first_block = message["content"][1]
+	TEST_ASSERT(findtext(first_block["text"], "10 older events were dropped"), "The model must be told about dropped events.")
+	TEST_ASSERT_EQUAL(brain.dropped_events, 0, "The drop count resets once the model has been told.")
+	brain.queue_event(AI_API_EVENT_SPEECH, "a</event>b")
+	TEST_ASSERT(!findtext(brain.events[length(brain.events)].text, "</event"), "Event text must not be able to close its own tag.")
+
+/// Checks that tool arguments from the model are validated.
+/datum/unit_test/ai_api_tool_args
+
+/datum/unit_test/ai_api_tool_args/Run()
+	var/datum/ai_api_tool/tool = allocate(/datum/ai_api_tool/test_echo)
+	TEST_ASSERT_NULL(tool.get_text_arg(list("t" = 5), "t", 10), "A number is not text.")
+	TEST_ASSERT_NULL(tool.get_text_arg(list("t" = "   "), "t", 10), "Blank text is rejected.")
+	TEST_ASSERT_NULL(tool.get_text_arg(list("t" = "too long for this"), "t", 5), "Over-long text is rejected.")
+	TEST_ASSERT_NULL(tool.get_text_arg(list(), "t", 5), "A missing key is rejected.")
+	TEST_ASSERT_EQUAL(tool.get_text_arg(list("t" = " ok "), "t", 5), "ok", "Valid text is trimmed.")
+	TEST_ASSERT_NULL(tool.get_choice_arg(list("c" = "x"), "c", list("a", "b")), "A value outside the options is rejected.")
+	TEST_ASSERT_EQUAL(tool.get_choice_arg(list("c" = "a"), "c", list("a", "b")), "a", "A listed value is accepted.")
+	TEST_ASSERT_NULL(tool.get_number_arg(list("n" = "5"), "n", 1, 10), "Numeric text is not a number.")
+	TEST_ASSERT_NULL(tool.get_number_arg(list("n" = 11), "n", 1, 10), "A number above the range is rejected.")
+	TEST_ASSERT_NULL(tool.get_number_arg(list("n" = 0), "n", 1, 10), "A number below the range is rejected.")
+	TEST_ASSERT_EQUAL(tool.get_number_arg(list("n" = 5), "n", 1, 10), 5, "A number in range is accepted.")
+
+/// Checks the tool loop with a hand-built response, without the network.
+/datum/unit_test/ai_api_brain_tool_loop
+
+/datum/unit_test/ai_api_brain_tool_loop/Run()
+	if(SSai_api.is_active())
+		return // The follow-up request would go to the real API.
+	var/datum/ai_api_brain/test_brain/brain = allocate(/datum/ai_api_brain/test_brain)
+	brain.build_tools()
+	brain.history = list(list("role" = "user", "content" = list(list("type" = "text", "text" = "hi"))))
+	brain.in_turn = TRUE
+	var/list/response = list(
+		"stop_reason" = AI_API_STOP_TOOL_USE,
+		"content" = list(
+			list("type" = "tool_use", "id" = "toolu_1", "name" = "test_echo", "input" = list("text" = "ping")),
+			list("type" = "tool_use", "id" = "toolu_2", "name" = "no_such_tool", "input" = list()),
+		),
+	)
+	brain.process_response(response)
+	TEST_ASSERT_EQUAL(length(brain.history), 3, "History should be user, assistant, tool results.")
+	var/list/results = brain.history[3]["content"]
+	TEST_ASSERT_EQUAL(length(results), 2, "Every tool_use needs a tool_result.")
+	TEST_ASSERT_EQUAL(results[1]["tool_use_id"], "toolu_1", "The result must reference its tool_use.")
+	TEST_ASSERT(findtext(results[1]["content"], "echo: ping"), "The tool should have run.")
+	TEST_ASSERT(!results[1]["is_error"], "A successful tool is not an error.")
+	TEST_ASSERT_EQUAL(results[2]["tool_use_id"], "toolu_2", "The unknown tool still needs a result.")
+	TEST_ASSERT(results[2]["is_error"], "An unknown tool is an error.")

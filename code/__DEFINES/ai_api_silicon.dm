@@ -1,0 +1,28 @@
+// Defines for the Claude-API-controlled AI mob (/datum/ai_api_brain/ai).
+
+/// Speech from non-radio sources is only passed to the brain when the speaker is within this many tiles of the AI core.
+#define AI_API_SILICON_NEARBY_RANGE 7
+/// Longest heard message, in characters, passed to the model. Longer text is cut off.
+#define AI_API_SILICON_MAX_HEARD_LENGTH 400
+/// Longest speaker name or job passed to the model, in characters.
+#define AI_API_SILICON_MAX_NAME_LENGTH 60
+/// Delay between two lines when the AI states its laws, in deciseconds.
+#define AI_API_SILICON_LAW_LINE_DELAY (1 SECONDS)
+/// The key that makes the AI say something on the common channel.
+#define AI_API_SILICON_COMMON_KEY ";"
+/// The prefix of every department channel key.
+#define AI_API_SILICON_CHANNEL_PREFIX ":"
+/// Characters that start a say prefix. They are stripped from the front of model text so it cannot change channel or language.
+#define AI_API_SILICON_SAY_PREFIX_CHARS ";:.,#*!%$"
+
+// Text used in the events given to the model.
+#define AI_API_SILICON_LAW_CHANGE_TEXT "Your laws changed. Your current laws are listed in the context block at the end of the request."
+#define AI_API_SILICON_NOT_UNDERSTOOD "not understood"
+#define AI_API_SILICON_UNKNOWN_SPEAKER "Unknown"
+
+/// Path of the static system prompt.
+#define AI_API_SILICON_PROMPT_FILE "strings/ai_api/ai_system_prompt.txt"
+/// Path of the silicon policy text appended to the system prompt.
+#define AI_API_SILICON_POLICY_FILE "strings/ai_api/silicon_policy.txt"
+/// Most lines the AI states when stating its laws, including the heading.
+#define AI_API_SILICON_MAX_STATED_LINES 30

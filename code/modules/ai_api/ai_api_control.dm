@@ -1,7 +1,6 @@
 /// Models offered in the "Set model" list. Anything else can be entered through "Custom...".
 GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAIKU, AI_API_MODEL_OPUS, AI_API_MODEL_FABLE))
 
-#define AI_API_CONTROL_TITLE "AI API Control"
 
 #define AI_API_MENU_STATUS "Status"
 #define AI_API_MENU_ENABLE "Enable"
@@ -22,16 +21,6 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 #define AI_API_MENU_CUSTOM_MODEL "Custom..."
 #define AI_API_KILL_CONFIRM "Kill"
 #define AI_API_KILL_CANCEL "Cancel"
-/// Input limits for the numeric settings.
-#define AI_API_CONTROL_MAX_POLL_INTERVAL 6000
-#define AI_API_CONTROL_MAX_BATCH 50
-#define AI_API_CONTROL_MIN_TOKENS 16
-#define AI_API_CONTROL_MAX_TOKENS 64000
-#define AI_API_CONTROL_MAX_CONCURRENT 20
-#define AI_API_CONTROL_MAX_COST_LIMIT 100000
-#define AI_API_CONTROL_MAX_PRICE 10000
-#define AI_API_CONTROL_MAX_TEXT_LENGTH 100
-#define AI_API_CONTROL_MAX_KEY_LENGTH 300
 
 /client/proc/ai_api_control()
 	set name = "AI API Control"
@@ -81,7 +70,7 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 		options += AI_API_MENU_DISABLE
 	else if(is_owner)
 		options += AI_API_MENU_ENABLE
-	options += AI_API_MENU_ACTIVITY_LOG
+	options += list(AI_API_MENU_ACTIVITY_LOG, AI_API_MENU_ATTACH_AI, AI_API_MENU_DETACH_AI)
 	options += AI_API_MENU_KILL
 	if(is_owner)
 		options += list(
@@ -121,6 +110,10 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 			show_status(user)
 		if(AI_API_MENU_ACTIVITY_LOG)
 			user.show_ai_api_activity_log()
+		if(AI_API_MENU_ATTACH_AI)
+			attach_brain(user)
+		if(AI_API_MENU_DETACH_AI)
+			detach_brain(user)
 		if(AI_API_MENU_KILL)
 			kill_switch(user)
 		if(AI_API_MENU_DISABLE)
@@ -269,7 +262,6 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 	new_key = null
 	report(user, error)
 
-#undef AI_API_CONTROL_TITLE
 #undef AI_API_MENU_STATUS
 #undef AI_API_MENU_ENABLE
 #undef AI_API_MENU_DISABLE
@@ -289,12 +281,3 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 #undef AI_API_MENU_CUSTOM_MODEL
 #undef AI_API_KILL_CONFIRM
 #undef AI_API_KILL_CANCEL
-#undef AI_API_CONTROL_MAX_POLL_INTERVAL
-#undef AI_API_CONTROL_MAX_BATCH
-#undef AI_API_CONTROL_MIN_TOKENS
-#undef AI_API_CONTROL_MAX_TOKENS
-#undef AI_API_CONTROL_MAX_CONCURRENT
-#undef AI_API_CONTROL_MAX_COST_LIMIT
-#undef AI_API_CONTROL_MAX_PRICE
-#undef AI_API_CONTROL_MAX_TEXT_LENGTH
-#undef AI_API_CONTROL_MAX_KEY_LENGTH

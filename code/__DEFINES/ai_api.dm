@@ -107,3 +107,184 @@
 #define AI_API_ACTIVITY_ERROR "error"
 /// Enable, disable, kill, settings and test requests.
 #define AI_API_ACTIVITY_CONTROL "control"
+
+// Brain events
+#define AI_API_EVENT_RADIO "radio"
+#define AI_API_EVENT_SPEECH "speech"
+#define AI_API_EVENT_LAW_CHANGE "law_change"
+#define AI_API_EVENT_SYSTEM "system"
+#define AI_API_EVENT_REMINDER "reminder"
+#define AI_API_EVENT_BORG_REPORT "borg_report"
+/// A reply from a mentor or admin to one of the AI's help tickets. Out-of-character guidance from server staff.
+#define AI_API_EVENT_STAFF "staff"
+/// Most events a brain keeps waiting. When full the oldest is dropped.
+#define AI_API_MAX_EVENTS 50
+
+// Brain turns
+/// Most tool-use round trips in one turn.
+#define AI_API_MAX_TOOL_ITERATIONS 10
+/// Consecutive failed requests before a brain pauses itself.
+#define AI_API_MAX_CONSECUTIVE_FAILURES 3
+/// How long a paused brain stays paused, in seconds.
+#define AI_API_PAUSE_SECONDS 300
+/// Longest tool result text sent back to the model, in characters.
+#define AI_API_MAX_TOOL_RESULT_LENGTH 8000
+/// Longest tool input recorded in the activity log, in characters.
+#define AI_API_MAX_LOGGED_INPUT 300
+
+// Stop reasons the brain reacts to
+#define AI_API_STOP_END_TURN "end_turn"
+#define AI_API_STOP_TOOL_USE "tool_use"
+#define AI_API_STOP_MAX_TOKENS "max_tokens"
+#define AI_API_STOP_REFUSAL "refusal"
+#define AI_API_STOP_PAUSE_TURN "pause_turn"
+#define AI_API_STOP_COMPACTION "compaction"
+
+// Compaction
+/// Config default for the token count above which the brain compacts its history.
+#define AI_API_DEFAULT_COMPACT_THRESHOLD 80000
+#define AI_API_SETTING_COMPACT_THRESHOLD "compact_threshold"
+#define AI_API_MAX_COMPACT_THRESHOLD 1000000
+/// max_tokens for a compaction request. The summary needs room.
+#define AI_API_COMPACTION_MAX_TOKENS 4096
+/// Replaces the API's own summarisation prompt.
+#define AI_API_COMPACTION_INSTRUCTIONS "Summarize this conversation of a space station AI so it can continue from the summary alone. \
+	Keep: orders given by the crew and who gave them; ongoing tasks and promises made; cyborg assignments and their behaviour modes; \
+	threats and suspects; who is human or crew according to the laws; important events and their station times. \
+	Do not restate laws; they are provided fresh with every request. Do not call tools. Respond with the summary text only."
+
+// Built-in tools
+#define AI_API_MAX_REMINDERS 5
+#define AI_API_MIN_REMINDER_SECONDS 10
+#define AI_API_MAX_REMINDER_SECONDS 1800
+#define AI_API_MAX_REMINDER_NOTE_LENGTH 300
+
+// Malfunction (malf AI) tools
+/// Returned by every malf tool when the AI is not a malfunctioning AI.
+#define AI_API_MALF_NOT_MALF_ERROR "You are not a malfunctioning AI."
+/// Longest module, ability or area name accepted from the model.
+#define AI_API_MALF_MAX_NAME_LENGTH 80
+/// Most modules listed by one malf_list_modules call.
+#define AI_API_MALF_MAX_LISTED_MODULES 40
+/// Longest module description shown in the module list, in characters.
+#define AI_API_MALF_MAX_DESCRIPTION_LENGTH 200
+/// Radius around the camera eye in which ability targets are searched. Matches the default player view.
+#define AI_API_MALF_TARGET_RANGE 7
+/// Most names listed when a name is ambiguous or unknown.
+#define AI_API_MALF_MAX_SUGGESTIONS 8
+/// Longest antagonist section in the trailing context, in characters.
+#define AI_API_MALF_MAX_CONTEXT_LENGTH 2500
+
+// Skill library
+/// Directory the skill files are read from.
+#define AI_API_SKILL_DIRECTORY "strings/ai_api/skills/"
+/// Extension of a skill file.
+#define AI_API_SKILL_EXTENSION ".md"
+/// Line that ends the header of a skill file.
+#define AI_API_SKILL_HEADER_END "\n---\n"
+/// Longest body returned by read_skill, in characters. Longer text is cut off.
+#define AI_API_SKILL_MAX_RESULT 12000
+/// Longest description of a skill, in characters. It is shown in every system prompt.
+#define AI_API_SKILL_MAX_DESCRIPTION 200
+/// File with the silicon policy text, which the library also offers as a skill.
+#define AI_API_SILICON_POLICY_FILE "strings/ai_api/silicon_policy.txt"
+/// Name of the skill made from the silicon policy file.
+#define AI_API_SILICON_POLICY_SKILL "silicon_policy"
+/// Description of the skill made from the silicon policy file.
+#define AI_API_SILICON_POLICY_DESCRIPTION "BeeStation silicon policy: how to interpret laws, conflicts, cyborgs, access and who counts as human. Read when a law or order is unclear."
+
+// Out-of-character game reference lookups (knowledge/reference)
+#define AI_API_GAME_CATEGORY_ITEM "item"
+#define AI_API_GAME_CATEGORY_MACHINE "machine"
+#define AI_API_GAME_CATEGORY_STRUCTURE "structure"
+#define AI_API_GAME_CATEGORY_MOB "mob"
+#define AI_API_GAME_CATEGORY_REAGENT "reagent"
+#define AI_API_GAME_CATEGORY_REACTION "chemical_reaction"
+#define AI_API_GAME_CATEGORY_JOB "job"
+#define AI_API_GAME_CATEGORY_AREA "area"
+#define AI_API_GAME_CATEGORY_DESIGN "research_design"
+#define AI_API_GAME_CATEGORY_RECIPE "crafting_recipe"
+#define AI_API_GAME_CATEGORY_AI_MODULE "ai_module"
+/// Every category the reference tools know, in the order they are searched.
+#define AI_API_GAME_CATEGORIES list(AI_API_GAME_CATEGORY_ITEM, AI_API_GAME_CATEGORY_MACHINE, AI_API_GAME_CATEGORY_STRUCTURE, \
+	AI_API_GAME_CATEGORY_MOB, AI_API_GAME_CATEGORY_REAGENT, AI_API_GAME_CATEGORY_REACTION, AI_API_GAME_CATEGORY_JOB, \
+	AI_API_GAME_CATEGORY_AREA, AI_API_GAME_CATEGORY_DESIGN, AI_API_GAME_CATEGORY_RECIPE, AI_API_GAME_CATEGORY_AI_MODULE)
+/// Shortest search query accepted, in characters.
+#define AI_API_GAME_MIN_QUERY_LENGTH 2
+/// Longest search query or typepath accepted, in characters.
+#define AI_API_GAME_MAX_QUERY_LENGTH 150
+#define AI_API_GAME_DEFAULT_SEARCH_LIMIT 10
+#define AI_API_GAME_MAX_SEARCH_LIMIT 25
+#define AI_API_GAME_DEFAULT_SUBTYPE_LIMIT 20
+#define AI_API_GAME_MAX_SUBTYPE_LIMIT 50
+/// Longest description in a search result line, in characters.
+#define AI_API_GAME_SUMMARY_LENGTH 90
+/// Longest description in get_game_data output, in characters.
+#define AI_API_GAME_DESCRIPTION_LENGTH 400
+/// Most entries of any one list (materials, requirements, reactions) get_game_data prints.
+#define AI_API_GAME_MAX_LIST_ENTRIES 10
+
+// Awareness tools (cameras, look, crew, station status)
+/// Longest area filter, area name or camera id accepted from the model.
+#define AI_API_AWARE_MAX_QUERY_LENGTH 80
+/// Cameras listed by camera_list before it asks for an area filter.
+#define AI_API_AWARE_MAX_CAMERAS 60
+/// Candidate names shown in an ambiguous or unknown name error.
+#define AI_API_AWARE_MAX_CANDIDATES 10
+/// Farthest distance look and examine can reach from the eye. A camera view is about 7 tiles each way.
+#define AI_API_AWARE_LOOK_MAX_RANGE 7
+/// Default look range.
+#define AI_API_AWARE_LOOK_DEFAULT_RANGE 5
+/// Mobs listed by look.
+#define AI_API_AWARE_MAX_LOOK_MOBS 15
+/// Objects listed by look.
+#define AI_API_AWARE_MAX_LOOK_OBJECTS 15
+/// Characters of examine text returned.
+#define AI_API_AWARE_MAX_EXAMINE_LENGTH 1200
+/// Crew listed by crew_manifest and crew_monitor.
+#define AI_API_AWARE_MAX_CREW 60
+/// Areas named per alarm type in station_status.
+#define AI_API_AWARE_MAX_ALARM_AREAS 8
+/// Share of max health lost, over which a mob looks hurt.
+#define AI_API_AWARE_HURT_FRACTION 0.25
+/// Share of max health lost, over which a mob looks badly hurt.
+#define AI_API_AWARE_BADLY_HURT_FRACTION 0.6
+
+// Help tickets (silicon/tickets). Not real /datum/help_ticket tickets: the AI has no client, see ai_api_ticket.dm.
+#define AI_API_TICKET_MENTOR "mentor"
+#define AI_API_TICKET_ADMIN "admin"
+#define AI_API_TICKET_KIND_REPORT "report_player"
+#define AI_API_TICKET_KIND_BUG "bug_stuck"
+#define AI_API_TICKET_KIND_OTHER "other"
+/// Reasons an admin help ticket can be opened for.
+#define AI_API_TICKET_KINDS list(AI_API_TICKET_KIND_REPORT, AI_API_TICKET_KIND_BUG, AI_API_TICKET_KIND_OTHER)
+#define AI_API_TICKET_STATE_OPEN "open"
+#define AI_API_TICKET_STATE_ANSWERED "answered"
+#define AI_API_TICKET_STATE_EXPIRED "expired"
+/// Longest ticket question or message, in characters.
+#define AI_API_TICKET_MAX_LENGTH 600
+/// Time the AI must wait after opening any ticket before it can open another.
+#define AI_API_TICKET_COOLDOWN (5 MINUTES)
+/// An unanswered ticket is given up on after this long, so the AI is never blocked for good.
+#define AI_API_TICKET_EXPIRY (30 MINUTES)
+/// Most tickets remembered. The oldest are forgotten first.
+#define AI_API_TICKET_MAX_STORED 100
+/// Characters of a ticket shown in a list.
+#define AI_API_TICKET_PREVIEW_LENGTH 80
+
+// Bot control tools (silicon/bots)
+/// Bots listed by bot_list.
+#define AI_API_BOT_MAX_LISTED 40
+/// Longest bot id, command or destination accepted from the model.
+#define AI_API_BOT_MAX_QUERY_LENGTH 80
+#define AI_API_BOT_COMMAND_SUMMON "summon"
+#define AI_API_BOT_COMMAND_GO_HOME "go_home"
+#define AI_API_BOT_COMMAND_PATROL_ON "patrol_on"
+#define AI_API_BOT_COMMAND_PATROL_OFF "patrol_off"
+#define AI_API_BOT_COMMAND_STOP "stop"
+#define AI_API_BOT_COMMAND_TURN_ON "turn_on"
+#define AI_API_BOT_COMMAND_TURN_OFF "turn_off"
+/// Commands bot_command accepts.
+#define AI_API_BOT_COMMANDS list(AI_API_BOT_COMMAND_SUMMON, AI_API_BOT_COMMAND_GO_HOME, AI_API_BOT_COMMAND_PATROL_ON, AI_API_BOT_COMMAND_PATROL_OFF, AI_API_BOT_COMMAND_STOP, AI_API_BOT_COMMAND_TURN_ON, AI_API_BOT_COMMAND_TURN_OFF)
+/// Destination keyword for the turf under the AI's eye.
+#define AI_API_BOT_DEST_CAMERA "camera"

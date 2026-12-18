@@ -1,0 +1,75 @@
+/**
+ * What the AI's eye can see right now, nearest first.
+ *
+ * Only turfs the camera net shows the AI are scanned, so static (unseen) areas are never described.
+ */
+/datum/ai_api_scan
+	/// Visible living mobs, nearest first.
+	var/list/mob/living/mobs = list()
+	/// Visible notable objects, nearest first.
+	var/list/obj/objects = list()
+	/// Visible tiles with a fire.
+	var/fire_tiles = 0
+	/// Visible tiles with visible plasma gas.
+	var/plasma_tiles = 0
+	/// The turf the eye is on.
+	var/turf/center
+
+/// Scans around the AI's eye. Returns the scan.
+/datum/ai_api_scan/proc/scan(mob/living/silicon/ai/ai)
+	center = get_turf(ai.eyeobj)
+	if(!center)
+		return src
+	var/list/mobs_by_distance = new /list(AI_API_AWARE_LOOK_MAX_RANGE + 1)
+	var/list/objects_by_distance = new /list(AI_API_AWARE_LOOK_MAX_RANGE + 1)
+	for(var/turf/seen as anything in RANGE_TURFS(AI_API_AWARE_LOOK_MAX_RANGE, center))
+		if(!GLOB.cameranet.checkTurfVis(seen))
+			continue
+		var/ring = min(get_dist(center, seen), AI_API_AWARE_LOOK_MAX_RANGE) + 1
+		scan_turf(ai, seen, ring, mobs_by_distance, objects_by_distance)
+	for(var/list/ring_mobs as anything in mobs_by_distance)
+		mobs += ring_mobs
+	for(var/list/ring_objects as anything in objects_by_distance)
+		objects += ring_objects
+	return src
+
+/// Sorts what is on one visible turf into the distance rings and counts hazards.
+/datum/ai_api_scan/proc/scan_turf(mob/living/silicon/ai/ai, turf/seen, ring, list/mobs_by_distance, list/objects_by_distance)
+	if(isopenturf(seen))
+		var/turf/open/open_turf = seen
+		if(open_turf.active_hotspot)
+			fire_tiles++
+	var/datum/gas_mixture/air = seen.return_air()
+	if(air && air.moles[/datum/gas/plasma] >= MOLES_GAS_VISIBLE)
+		plasma_tiles++
+	for(var/atom/movable/thing as anything in seen)
+		if(thing == ai || thing.invisibility > ai.see_invisible)
+			continue
+		if(isliving(thing))
+			LAZYADD(mobs_by_distance[ring], thing)
+		else if(is_notable_object(thing))
+			LAZYADD(objects_by_distance[ring], thing)
+
+/// Returns TRUE for objects worth telling the AI about: machines, and doors that are open.
+/datum/ai_api_scan/proc/is_notable_object(atom/movable/thing)
+	var/static/list/ignored_machines = typecacheof(list(/obj/machinery/camera, /obj/machinery/light, /obj/machinery/atmospherics))
+	if(!istype(thing, /obj/machinery))
+		return FALSE
+	if(is_type_in_typecache(thing, ignored_machines))
+		return FALSE
+	if(istype(thing, /obj/machinery/door))
+		var/obj/machinery/door/door = thing
+		return !door.density
+	return TRUE
+
+/// Returns an assoc list of unique label to atom for the things, so a name can be matched back to a thing.
+/datum/ai_api_scan/proc/label(list/things)
+	var/list/labelled = list()
+	for(var/atom/thing as anything in things)
+		var/label = thing.name
+		var/suffix = 1
+		while(labelled[label])
+			suffix++
+			label = "[thing.name] ([suffix])"
+		labelled[label] = thing
+	return labelled

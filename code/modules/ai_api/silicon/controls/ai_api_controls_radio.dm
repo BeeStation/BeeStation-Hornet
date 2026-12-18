@@ -1,0 +1,43 @@
+/// Turns the AI's own radio channels on or off, as the transceiver settings window does.
+/datum/ai_api_tool/awareness/control/radio_settings
+	name = "radio_settings"
+	description = "Turn one of your radio channels on or off, as the transceiver settings do. Leave out the channel to see each channel's state."
+
+/datum/ai_api_tool/awareness/control/radio_settings/build_input_schema()
+	return make_schema(list(
+		"channel" = text_property("Channel name as listed when you leave this out, for example Command.", AI_API_AWARE_MAX_QUERY_LENGTH),
+		"enabled" = list("type" = "boolean", "description" = "TRUE to listen on the channel, FALSE to stop."),
+	))
+
+/datum/ai_api_tool/awareness/control/radio_settings/execute(datum/ai_api_brain/brain, list/input)
+	var/mob/living/silicon/ai/ai = get_ai(brain)
+	if(!ai)
+		return error("You have no AI body.")
+	var/obj/item/radio/radio = ai.radio
+	if(!radio)
+		return error("You have no radio.")
+	var/problem = get_problem(ai, FALSE)
+	if(problem)
+		return error(problem)
+	var/list/channel_names = assoc_to_keys(radio.channels)
+	var/channel = get_choice_arg(input, "channel", channel_names)
+	if(!channel)
+		if(input?["channel"])
+			return error("Channel must be one of: [english_list(channel_names)].")
+		return success(describe_channels(radio))
+	var/enabled = get_number_arg(input, "enabled", FALSE, TRUE)
+	if(isnull(enabled))
+		return error("Say whether to turn [channel] on (true) or off (false).")
+	if(!!(radio.channels[channel] & FREQ_LISTENING) != !!enabled)
+		usr = ai
+		radio.ui_act("channel", list("channel" = channel))
+	if(!!(radio.channels[channel] & FREQ_LISTENING) != !!enabled)
+		return error("The channel did not change.")
+	return success("[channel] is now [enabled ? "on" : "off"].")
+
+/// Returns the on or off state of every channel of the radio.
+/datum/ai_api_tool/awareness/control/radio_settings/proc/describe_channels(obj/item/radio/radio)
+	var/list/states = list()
+	for(var/channel in radio.channels)
+		states += "[channel] [radio.channels[channel] & FREQ_LISTENING ? "on" : "off"]"
+	return length(states) ? "Channels: [states.Join(", ")]." : "Your radio has no channels."

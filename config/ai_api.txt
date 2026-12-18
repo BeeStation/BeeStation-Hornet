@@ -45,3 +45,6 @@
 
 ## Prompt cache lifetime: 5m (writes cost 1.25x input) or 1h (writes cost 2x input).
 #AI_API_CACHE_TTL 5m
+
+## Token count (input + cache + output of the last response) above which the AI compacts its history into a summary.
+#AI_API_COMPACT_THRESHOLD 80000

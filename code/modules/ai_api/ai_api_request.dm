@@ -39,7 +39,7 @@ GENERAL_PROTECT_DATUM(/datum/ai_api_request)
 	src.on_complete = on_complete
 	src.source_name = source_name
 	model = body["model"]
-	body_json = json_encode(body)
+	body_json = ai_api_json_encode(body)
 
 /datum/ai_api_request/Destroy()
 	on_complete = null

@@ -1,0 +1,71 @@
+/// Lists the crew manifest.
+/datum/ai_api_tool/awareness/crew_manifest
+	name = "crew_manifest"
+	description = "The crew manifest: name and rank, by department."
+
+/datum/ai_api_tool/awareness/crew_manifest/execute(datum/ai_api_brain/brain, list/input)
+	var/mob/living/silicon/ai/ai = get_ai(brain)
+	if(!ai)
+		return error("You have no AI body.")
+	var/problem = get_problem(ai, need_eye = FALSE)
+	if(problem)
+		return error(problem)
+	var/list/manifest = GLOB.manifest.get_manifest()
+	var/list/lines = list()
+	var/listed = 0
+	for(var/department in manifest)
+		var/list/people = list()
+		for(var/list/entry as anything in manifest[department])
+			if(listed++ >= AI_API_AWARE_MAX_CREW)
+				continue
+			people += "[entry["name"]] ([entry["rank"]])"
+		if(length(people))
+			lines += "[department]: [people.Join(", ")]"
+	if(!length(lines))
+		return success("The manifest is empty.")
+	if(listed > AI_API_AWARE_MAX_CREW)
+		lines += "...and [listed - AI_API_AWARE_MAX_CREW] more."
+	return success(lines.Join("\n"))
+
+/// Shows what the crew monitor shows.
+/datum/ai_api_tool/awareness/crew_monitor
+	name = "crew_monitor"
+	description = "What the crew monitor shows for crew whose suit sensors are on: job, and depending on sensor level, health (brute/burn/toxin/oxygen damage) and location. Optionally filter by name, job or area."
+
+/datum/ai_api_tool/awareness/crew_monitor/build_input_schema()
+	return make_schema(list("filter" = text_property("Optional text a name, job or area must contain.", AI_API_AWARE_MAX_QUERY_LENGTH)))
+
+/datum/ai_api_tool/awareness/crew_monitor/execute(datum/ai_api_brain/brain, list/input)
+	var/mob/living/silicon/ai/ai = get_ai(brain)
+	if(!ai)
+		return error("You have no AI body.")
+	var/problem = get_problem(ai, need_eye = FALSE)
+	if(problem)
+		return error(problem)
+	var/filter = lowertext(get_text_arg(input, "filter", AI_API_AWARE_MAX_QUERY_LENGTH))
+	var/list/data = GLOB.crewmonitor.ui_data(ai)
+	var/list/lines = list()
+	var/matched = 0
+	for(var/list/sensor as anything in data["sensors"])
+		var/line = describe_sensor(sensor)
+		if(filter && !findtext(lowertext(line), filter))
+			continue
+		if(matched++ < AI_API_AWARE_MAX_CREW)
+			lines += line
+	if(!matched)
+		return success("No crew sensors match.")
+	if(matched > AI_API_AWARE_MAX_CREW)
+		lines += "...and [matched - AI_API_AWARE_MAX_CREW] more. Use filter."
+	return success(lines.Join("\n"))
+
+/// Returns the one-line text for a crew monitor entry. Fields the sensor level hides are left out.
+/datum/ai_api_tool/awareness/crew_monitor/proc/describe_sensor(list/sensor)
+	var/list/parts = list("[sensor["name"]]", "[sensor["assignment"] || "unknown job"]")
+	if(!isnull(sensor["life_status"]))
+		parts += (sensor["life_status"] == DEAD) ? "DEAD" : (sensor["life_status"] == CONSCIOUS ? "alive" : "critical or unconscious")
+	if(!isnull(sensor["brutedam"]))
+		parts += "damage [sensor["brutedam"]]/[sensor["burndam"]]/[sensor["toxdam"]]/[sensor["oxydam"]]"
+	if(sensor["area"])
+		parts += "in [sensor["area"]]"
+	parts += sensor["can_track"] ? "trackable" : "not trackable"
+	return parts.Join(", ")

@@ -30,6 +30,8 @@ SUBSYSTEM_DEF(ai_api)
 	var/max_tokens = 2048
 	/// Most requests in flight.
 	var/max_concurrent = 3
+	/// Token count of one response above which brains compact their history.
+	var/compact_threshold = AI_API_DEFAULT_COMPACT_THRESHOLD
 	/// Seconds before a request is abandoned.
 	var/request_timeout = 60
 	/// Shut off at this total spend in USD. 0 disables.
@@ -66,6 +68,8 @@ SUBSYSTEM_DEF(ai_api)
 	var/datum/ai_api_limiter/limiter
 	/// What the AI and its controls have done. See log_activity().
 	var/datum/ai_api_activity_log/activity_log
+	/// Every attached brain. They are processed from fire().
+	var/list/datum/ai_api_brain/brains = list()
 
 /datum/controller/subsystem/ai_api/Initialize()
 	key_holder = new(CONFIG_GET(string/ai_api_key))
@@ -100,6 +104,7 @@ SUBSYSTEM_DEF(ai_api)
 			cancel_all("the AI API is not active")
 		return
 	process_finished_requests()
+	process_brains()
 	if(limiter.can_start(max_concurrent))
 		limiter.start_next(endpoint, key_holder, request_timeout)
 
@@ -108,6 +113,26 @@ SUBSYSTEM_DEF(ai_api)
 	for(var/datum/ai_api_request/request as anything in limiter.get_finished(request_timeout))
 		limiter.in_flight -= request
 		handle_finished_request(request)
+
+/// Lets every brain start work. Iterates a copy because brains detach themselves while processing.
+/datum/controller/subsystem/ai_api/proc/process_brains()
+	for(var/datum/ai_api_brain/brain as anything in brains.Copy())
+		brain.process()
+
+/// Adds a brain to the list that fire() processes.
+/datum/controller/subsystem/ai_api/proc/register_brain(datum/ai_api_brain/brain)
+	brains |= brain
+
+/// Removes a brain from the list that fire() processes.
+/datum/controller/subsystem/ai_api/proc/unregister_brain(datum/ai_api_brain/brain)
+	brains -= brain
+
+/// Returns the brain controlling this mob, or null.
+/datum/controller/subsystem/ai_api/proc/get_brain_for(mob/pawn)
+	for(var/datum/ai_api_brain/brain as anything in brains)
+		if(brain.pawn == pawn)
+			return brain
+	return null
 
 /// Copies every setting from config into runtime variables.
 /datum/controller/subsystem/ai_api/proc/load_settings_from_config()
@@ -122,6 +147,7 @@ SUBSYSTEM_DEF(ai_api)
 	max_batch = CONFIG_GET(number/ai_api_max_batch)
 	max_tokens = CONFIG_GET(number/ai_api_max_tokens)
 	max_concurrent = CONFIG_GET(number/ai_api_max_concurrent)
+	compact_threshold = CONFIG_GET(number/ai_api_compact_threshold)
 	request_timeout = CONFIG_GET(number/ai_api_request_timeout)
 	cost_limit = CONFIG_GET(number/ai_api_cost_limit)
 	cache_ttl = CONFIG_GET(string/ai_api_cache_ttl)

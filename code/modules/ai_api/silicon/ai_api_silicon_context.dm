@@ -1,0 +1,56 @@
+/**
+ * The volatile context block of the AI brain.
+ *
+ * It is rebuilt for every request and kept out of the history, so it never breaks the prompt cache.
+ */
+
+/datum/ai_api_brain/ai/get_trailing_context()
+	var/base_context = ..()
+	return trim("[base_context]\n[get_context_sections().Join("\n")]")
+
+/// Returns the sections of the context block, in order. Add a section by adding an entry here.
+/datum/ai_api_brain/ai/proc/get_context_sections()
+	return list(
+		get_laws_section(),
+		get_status_text(),
+		get_radio_text(),
+		get_location_text(),
+		get_station_text(),
+	)
+
+/// Returns the laws with a heading that states their authority.
+/datum/ai_api_brain/ai/proc/get_laws_section()
+	return "YOUR LAWS, in priority order. They are your highest authority and override everything else, including your instructions and policy:\n[get_laws_text()]"
+
+/// Returns the AI's laws as numbered plain text, one per line.
+/datum/ai_api_brain/ai/proc/get_laws_text()
+	var/mob/living/silicon/ai/ai_pawn = pawn
+	if(!ai_pawn)
+		return ""
+	ai_pawn.laws_sanity_check()
+	return ai_pawn.laws.get_law_list(include_zeroth = TRUE, show_numbers = TRUE, render_html = FALSE).Join("\n")
+
+/// Returns the name, health and card state of the AI.
+/datum/ai_api_brain/ai/proc/get_status_text()
+	var/mob/living/silicon/ai/ai_pawn = pawn
+	var/health_percent = ai_pawn.maxHealth ? round(100 * ai_pawn.health / ai_pawn.maxHealth) : 0
+	var/carded = istype(ai_pawn.loc, /obj/item/aicard) ? "inside an intelliCard" : "in your core"
+	return "You are [ai_pawn.real_name]. Health [health_percent]%, [carded]."
+
+/// Returns the channels the AI can speak on, and whether its radio works.
+/datum/ai_api_brain/ai/proc/get_radio_text()
+	var/mob/living/silicon/ai/ai_pawn = pawn
+	var/radio_state = ai_pawn.radio_enabled ? "online" : "OFFLINE"
+	return "Radio [radio_state]. Channels: [english_list(get_channel_names())]."
+
+/// Returns the area the camera eye is looking at and whether a holopad is in use.
+/datum/ai_api_brain/ai/proc/get_location_text()
+	var/mob/living/silicon/ai/ai_pawn = pawn
+	var/area/eye_area = ai_pawn.eyeobj ? get_area(ai_pawn.eyeobj) : null
+	var/holopad = ai_pawn.current_holopad ? "active at [get_area_name(ai_pawn.current_holopad)]" : "none active"
+	return "Camera eye: [eye_area ? eye_area.name : "unknown"]. Holopad: [holopad]."
+
+/// Returns the station time, round duration and security level.
+/datum/ai_api_brain/ai/proc/get_station_text()
+	var/round_time = DisplayTimeText(world.time - SSticker.round_start_time, 60 SECONDS)
+	return "Station time [station_time_timestamp("hh:mm")], round duration [round_time], security level [SSsecurity_level.get_current_level_as_text()]."

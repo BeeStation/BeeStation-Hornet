@@ -1,0 +1,96 @@
+/// Gives a bot an order, through the same procs the robot control window and bot panel use.
+/datum/ai_api_tool/awareness/bots/bot_command
+	name = "bot_command"
+	description = "Order a bot (id from bot_list). summon: send it to a destination, which is \"camera\" (your eye's tile), the name of something in view, or an area name with a visible open tile. go_home: MULEs only. patrol_on, patrol_off, stop (cancels your summon), turn_on, turn_off. Reports the bot's answer."
+
+/datum/ai_api_tool/awareness/bots/bot_command/build_input_schema()
+	return make_schema(list(
+		"bot" = text_property("Bot id from bot_list.", AI_API_BOT_MAX_QUERY_LENGTH),
+		"command" = choice_property("What to order.", AI_API_BOT_COMMANDS),
+		"destination" = text_property("For summon only: \"camera\", a visible thing's name, or an area name.", AI_API_BOT_MAX_QUERY_LENGTH),
+	), list("bot", "command"))
+
+/datum/ai_api_tool/awareness/bots/bot_command/execute(datum/ai_api_brain/brain, list/input)
+	var/mob/living/silicon/ai/ai = get_ai(brain)
+	if(!ai)
+		return error("You have no AI body.")
+	var/problem = get_bot_problem(ai)
+	if(problem)
+		return error(problem)
+	var/query = get_text_arg(input, "bot", AI_API_BOT_MAX_QUERY_LENGTH)
+	if(!query)
+		return error("Give the id of the bot, from bot_list.")
+	var/command = get_choice_arg(input, "command", AI_API_BOT_COMMANDS)
+	if(!command)
+		return error("Unknown command. Use one of: [english_list(AI_API_BOT_COMMANDS)].")
+	var/mob/living/simple_animal/bot/bot = find_bot(ai, query)
+	if(istype(bot, /datum/ai_api_tool_result))
+		return bot
+	if(command == AI_API_BOT_COMMAND_SUMMON)
+		return summon(ai, bot, get_text_arg(input, "destination", AI_API_BOT_MAX_QUERY_LENGTH))
+	return run_panel_command(ai, bot, command)
+
+/// Sends the bot to the destination the way a waypoint click does: remember the bot, then call_bot.
+/datum/ai_api_tool/awareness/bots/bot_command/proc/summon(mob/living/silicon/ai/ai, mob/living/simple_animal/bot/bot, destination)
+	if(!destination)
+		return error("summon needs a destination: \"[AI_API_BOT_DEST_CAMERA]\", the name of something in view, or an area name.")
+	if(ai.call_bot_cooldown > world.time)
+		return error("Your last call is still being processed. Wait a moment.")
+	if(bot.calling_ai && bot.calling_ai != ai)
+		return error("Interface error. Unit is already in use.")
+	var/turf/target = resolve_destination(ai, destination)
+	if(istype(target, /datum/ai_api_tool_result))
+		return target
+	ai.bot_ref = WEAKREF(bot)
+	ai.call_bot(target)
+	if(bot.calling_ai != ai)
+		return error("[bot.name] did not accept the call: no route to [get_area_name(target, TRUE)], or it cannot be called. [bot.on ? "It is on" : "It is off"].")
+	return success("[bot.name] is on its way to [get_area_name(target, TRUE)], [max(length(bot.path) - 1, 0)] tiles.")
+
+/// Runs a command that matches a button on the bot's own panel or the MULE controls.
+/datum/ai_api_tool/awareness/bots/bot_command/proc/run_panel_command(mob/living/silicon/ai/ai, mob/living/simple_animal/bot/bot, command)
+	if(bot.topic_denied(ai))
+		return error("[bot.name] refuses your commands. Its wireless may be jammed or it may be hacked.")
+	switch(command)
+		if(AI_API_BOT_COMMAND_TURN_ON)
+			if(bot.on)
+				return error("[bot.name] is already on.")
+			if(!bot.boot_up_sequence())
+				return error("[bot.name] cannot boot up right now.")
+			return success("[bot.name] is booting up.")
+		if(AI_API_BOT_COMMAND_TURN_OFF)
+			if(!bot.on)
+				return error("[bot.name] is already off.")
+			bot.turn_off()
+			return success("[bot.name] is off.")
+		if(AI_API_BOT_COMMAND_PATROL_ON, AI_API_BOT_COMMAND_PATROL_OFF)
+			return set_patrol(bot, command == AI_API_BOT_COMMAND_PATROL_ON)
+		if(AI_API_BOT_COMMAND_STOP)
+			return stop(ai, bot)
+		if(AI_API_BOT_COMMAND_GO_HOME)
+			return go_home(ai, bot)
+	return error("Unknown command.")
+
+/// Sets auto patrol the way the panel's patrol toggle does.
+/datum/ai_api_tool/awareness/bots/bot_command/proc/set_patrol(mob/living/simple_animal/bot/bot, enable)
+	if(!bot.on)
+		return error("[bot.name] is off.")
+	if(!!bot.auto_patrol == enable)
+		return error("[bot.name] already has patrol [enable ? "on" : "off"].")
+	bot.auto_patrol = enable
+	bot.bot_reset()
+	return success("[bot.name] patrol is now [enable ? "on" : "off"].")
+
+/// Cancels a call the AI made. The AI has no other way to halt a bot, so other bots are refused.
+/datum/ai_api_tool/awareness/bots/bot_command/proc/stop(mob/living/silicon/ai/ai, mob/living/simple_animal/bot/bot)
+	if(bot.calling_ai != ai)
+		return error("[bot.name] is not answering your call. Use turn_off or patrol_off instead.")
+	bot.bot_reset()
+	return success("[bot.name] has stopped.")
+
+/// Sends a MULE home, as the MULE controls do. No other bot has a home.
+/datum/ai_api_tool/awareness/bots/bot_command/proc/go_home(mob/living/silicon/ai/ai, mob/living/simple_animal/bot/bot)
+	if(!istype(bot, /mob/living/simple_animal/bot/mulebot))
+		return error("Only MULEs have a home.")
+	bot.bot_control("home", ai, list())
+	return success("[bot.name] was told to go home. It only goes if it is idle or delivering.")

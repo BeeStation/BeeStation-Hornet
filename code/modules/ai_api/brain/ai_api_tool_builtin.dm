@@ -1,0 +1,40 @@
+// Tools every brain has.
+
+/// Lets the model ask for its history to be summarised.
+/datum/ai_api_tool/compact_history
+	name = "compact_history"
+	description = "Summarise your conversation history to free up memory. Do this when a lot of old, finished business is piling up. It happens after this turn."
+
+/datum/ai_api_tool/compact_history/execute(datum/ai_api_brain/brain, list/input)
+	brain.request_compaction()
+	return success("Compaction scheduled.")
+
+/// Lets the model wake itself up later, since it otherwise only acts when something happens.
+/datum/ai_api_tool/set_reminder
+	name = "set_reminder"
+	description = "Remind yourself of something later. You will receive the note as an event after the delay."
+
+/datum/ai_api_tool/set_reminder/build_input_schema()
+	return make_schema(list(
+		"seconds" = number_property("Delay in seconds.", AI_API_MIN_REMINDER_SECONDS, AI_API_MAX_REMINDER_SECONDS),
+		"note" = text_property("What to remind yourself.", AI_API_MAX_REMINDER_NOTE_LENGTH),
+	), list("seconds", "note"))
+
+/datum/ai_api_tool/set_reminder/execute(datum/ai_api_brain/brain, list/input)
+	var/seconds = get_number_arg(input, "seconds", AI_API_MIN_REMINDER_SECONDS, AI_API_MAX_REMINDER_SECONDS)
+	var/note = get_text_arg(input, "note", AI_API_MAX_REMINDER_NOTE_LENGTH)
+	if(isnull(seconds) || !note)
+		return error("seconds must be a number from [AI_API_MIN_REMINDER_SECONDS] to [AI_API_MAX_REMINDER_SECONDS] and note must be text of at most [AI_API_MAX_REMINDER_NOTE_LENGTH] characters.")
+	if(brain.active_reminders >= AI_API_MAX_REMINDERS)
+		return error("You already have [AI_API_MAX_REMINDERS] reminders pending.")
+	brain.active_reminders++
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(ai_api_fire_reminder), WEAKREF(brain), note), seconds SECONDS)
+	return success("Reminder set for [seconds] seconds from now.")
+
+/// Timer callback for set_reminder. The brain may be gone by then.
+/proc/ai_api_fire_reminder(datum/weakref/brain_ref, note)
+	var/datum/ai_api_brain/brain = brain_ref.resolve()
+	if(QDELETED(brain))
+		return
+	brain.active_reminders = max(brain.active_reminders - 1, 0)
+	brain.queue_event(AI_API_EVENT_REMINDER, "Reminder you set: [note]")

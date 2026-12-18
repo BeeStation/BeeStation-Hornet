@@ -101,3 +101,10 @@
 	if(!(trim(str_val) in list(AI_API_CACHE_TTL_5M, AI_API_CACHE_TTL_1H)))
 		return FALSE
 	return ..()
+
+/// The brain compacts its history when a response's total token count passes this.
+/datum/config_entry/number/ai_api_compact_threshold
+	config_entry_value = AI_API_DEFAULT_COMPACT_THRESHOLD
+	min_val = 1000
+	max_val = AI_API_MAX_COMPACT_THRESHOLD
+	protection = CONFIG_ENTRY_LOCKED
