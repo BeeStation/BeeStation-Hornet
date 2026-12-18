@@ -137,34 +137,30 @@ const FilterPanel = (_) => {
     <Floating
       placement="bottom-end"
       content={
-        <div className="RequestManager__filterPanel">
-          <Table width="0">
-            {Object.keys(displayTypeMap).map((type) => {
-              return (
-                <Table.Row className="candystripe" key={type}>
-                  <Table.Cell collapsing>
-                    <RequestType requestType={type} />
-                  </Table.Cell>
-                  <Table.Cell collapsing>
-                    <Button.Checkbox
-                      checked={filteredTypes[type]}
-                      onClick={() => {
-                        filteredTypes[type] = !filteredTypes[type];
-                        setFilteredTypes(filteredTypes);
-                      }}
-                      my={0.25}
-                    />
-                  </Table.Cell>
-                </Table.Row>
-              );
-            })}
-          </Table>
-        </div>
+        <Table width="0" className="RequestManager__filterPanel">
+          {Object.keys(displayTypeMap).map((type) => {
+            return (
+              <Table.Row className="candystripe" key={type}>
+                <Table.Cell collapsing>
+                  <RequestType requestType={type} />
+                </Table.Cell>
+                <Table.Cell collapsing>
+                  <Button.Checkbox
+                    checked={filteredTypes[type]}
+                    onClick={() => {
+                      filteredTypes[type] = !filteredTypes[type];
+                      setFilteredTypes(filteredTypes);
+                    }}
+                    my={0.25}
+                  />
+                </Table.Cell>
+              </Table.Row>
+            );
+          })}
+        </Table>
       }
     >
-      <div>
-        <Button icon="cog">Type Filter</Button>
-      </div>
+      <Button icon="cog">Type Filter</Button>
     </Floating>
   );
 };
