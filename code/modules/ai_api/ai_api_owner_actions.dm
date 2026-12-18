@@ -4,13 +4,13 @@
 /datum/controller/subsystem/ai_api/proc/notify_owner(message)
 	for(var/client/player as anything in GLOB.clients)
 		if(is_owner(player))
-			to_chat(player, message)
+			to_chat(player, message, confidential = TRUE)
 
 /// Sends a chat message to the owner and to every admin.
 /datum/controller/subsystem/ai_api/proc/notify_owner_and_admins(message)
 	for(var/client/player as anything in GLOB.clients)
 		if(can_control(player))
-			to_chat(player, message)
+			to_chat(player, message, confidential = TRUE)
 
 /**
  * Turns the API on or off. The owner can do both, admins can only turn it off.
@@ -47,7 +47,7 @@
 	var/who = user_or_null ? key_name(user_or_null) : "Automatic shutdown"
 	var/message = "[who] shut off the AI API: [reason || "no reason given"]."
 	log_activity(AI_API_ACTIVITY_SOURCE_SYSTEM, AI_API_ACTIVITY_CONTROL, message)
-	notify_owner_and_admins(span_danger("\[AI API] [message]"))
+	notify_owner_and_admins(span_danger("\[AI API] [html_encode(message)]"))
 
 /// Sets the API key for this round only. Owner only. An empty key clears it. Returns null or an error string.
 /datum/controller/subsystem/ai_api/proc/set_api_key(client/user, new_key)

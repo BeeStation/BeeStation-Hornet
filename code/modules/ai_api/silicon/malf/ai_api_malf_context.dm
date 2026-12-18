@@ -25,7 +25,7 @@
 /// Returns the malf-only lines: processing power, abilities, cooldown, doomsday and code phrases.
 /proc/ai_api_get_malf_context(mob/living/silicon/ai/ai, datum/antagonist/malf_ai/malf)
 	var/list/lines = list()
-	lines += "Processing power: [ai.malf_picker.processing_time]. Gain more by hacking APCs (malf_hack_apc). Spend it with malf_buy_module."
+	lines += "Processing power: [ai.malf_picker?.processing_time || 0]. Gain more by hacking APCs (malf_hack_apc). Spend it with malf_buy_module."
 	lines += "Your objectives come from your zeroth law; the other laws still bind you unless that law says otherwise."
 	var/list/ability_texts = list()
 	for(var/datum/action/innate/ai/ability as anything in ai_api_get_owned_abilities(ai))

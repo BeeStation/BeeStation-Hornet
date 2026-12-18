@@ -57,11 +57,20 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 		return "That computer is switched off."
 	return null
 
+/// Returns why a machine refuses the AI by the rules a player AI's click goes through (power, panel, silicon access, vetoes), or null.
+/datum/ai_api_ui_bridge/proc/get_machine_problem(mob/living/silicon/ai/ai, datum/target)
+	if(!istype(target, /obj/machinery))
+		return null
+	var/obj/machinery/machine = target
+	if(!machine.can_interact(ai))
+		return "The [machine.name] will not let you use it: it is unpowered, broken, has its panel open or does not accept silicon control."
+	return null
+
 /**
  * Returns why the AI may not use the interface of target, or null if it may.
  *
  * Checks in order: the registry knows the object and it is not admin-only, its own ui_state is not a blocked state,
- * the AI can be a tgui user, and the object's own ui_status for that state is UI_INTERACTIVE.
+ * the AI can be a tgui user, a machine's own can_interact allows the AI, and the object's own ui_status for that state is UI_INTERACTIVE.
  */
 /datum/ai_api_ui_bridge/proc/get_refusal(mob/living/silicon/ai/ai, datum/target)
 	if(QDELETED(target))
@@ -80,6 +89,9 @@ GLOBAL_PROTECT(ai_api_ui_bridge)
 	var/datum/ui_state/state = target.ui_state(ai)
 	if(!state || is_type_in_typecache(state, get_blocked_states()))
 		return "That interface is restricted and is not available to you."
+	var/machine_problem = get_machine_problem(ai, target)
+	if(machine_problem)
+		return machine_problem
 	prepare_user(ai)
 	if(target.ui_status(ai, state) != UI_INTERACTIVE)
 		return "You cannot reach that right now: it is out of your reach or switched off."

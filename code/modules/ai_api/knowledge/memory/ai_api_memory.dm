@@ -30,10 +30,12 @@
 /// Bytes per kilobyte, for the sizes in a directory view.
 #define AI_API_MEMORY_BYTES_PER_KB 1024
 
-/// Directory path: /memories followed by up to two folders, optional trailing slash. Folder names are [a-z0-9_-].
-#define AI_API_MEMORY_DIR_REGEX "^/memories(/\[a-z0-9_-]+){0,2}/?$"
-/// File path: /memories, up to two folders, then a name ending in .md or .txt.
-#define AI_API_MEMORY_FILE_REGEX "^/memories(/\[a-z0-9_-]+){0,2}/\[a-z0-9_-]+\[.](md|txt)$"
+/// The root every memory path starts with.
+#define AI_API_MEMORY_ROOT_PATH "/memories"
+/// The only characters allowed in a folder name or file name stem.
+#define AI_API_MEMORY_NAME_CHARACTERS "abcdefghijklmnopqrstuvwxyz0123456789_-"
+/// File extensions memory files may have.
+#define AI_API_MEMORY_EXTENSIONS list("md", "txt")
 
 // Indices into the list returned by ai_api_memory_parse_path()
 #define AI_API_MEMORY_PATH_TEXT 1

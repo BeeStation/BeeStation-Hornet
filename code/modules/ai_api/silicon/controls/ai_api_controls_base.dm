@@ -33,7 +33,7 @@
 			if(istype(thing, thing_type) && thing.invisibility <= ai.see_invisible && ai.can_interact_with(thing))
 				LAZYADD(by_distance[ring], thing)
 	var/list/ordered = list()
-	for(var/list/ring_things as anything in by_distance)
+	for(var/list/ring_things in by_distance) // Not as anything: empty rings are null.
 		ordered += ring_things
 	return new /datum/ai_api_scan().label(ordered)
 

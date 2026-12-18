@@ -29,7 +29,7 @@
 	if(!target)
 		return
 	if(request.error)
-		to_chat(target, span_warning("Test request failed (status [request.status_code || "none"]): [request.error]"), confidential = TRUE)
+		to_chat(target, span_warning("Test request failed (status [request.status_code || "none"]): [html_encode(request.error)]"), confidential = TRUE)
 		return
 	var/reply = ""
 	var/list/response = request.response
@@ -37,7 +37,7 @@
 		for(var/list/block in response["content"])
 			if(block["type"] == "text")
 				reply += "[block["text"]]"
-	to_chat(target, span_notice("Test request succeeded (status [request.status_code]). Reply: \"[reply]\". Cost: $[round(request.cost, 0.000001)]"), confidential = TRUE)
+	to_chat(target, span_notice("Test request succeeded (status [request.status_code]). Reply: \"[html_encode(reply)]\". Cost: $[round(request.cost, 0.000001)]"), confidential = TRUE)
 
 #undef AI_API_CONTROL_TEST_MAX_TOKENS
 #undef AI_API_CONTROL_TEST_PROMPT

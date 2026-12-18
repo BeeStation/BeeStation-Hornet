@@ -15,20 +15,46 @@ GLOBAL_LIST_INIT(ai_api_memory_reserved_names, list("con", "prn", "aux", "nul", 
 	if(!istext(path) || !length(path) || length(path) > AI_API_MEMORY_MAX_PATH_LENGTH)
 		return null
 	path = lowertext(path)
-	var/is_file = FALSE
-	var/regex/matcher = regex(AI_API_MEMORY_FILE_REGEX)
-	if(matcher.Find(path) && matcher.match == path)
-		is_file = TRUE
-	else
-		matcher = regex(AI_API_MEMORY_DIR_REGEX)
-		// $ also matches before a final newline, so the match must be the whole input.
-		if(!matcher.Find(path) || matcher.match != path)
-			return null
-		if(copytext(path, -1) == "/")
-			path = copytext(path, 1, -1)
-	if(ai_api_memory_has_reserved_name(path))
+	var/list/segments = splittext(path, "/")
+	// "/memories/a/" splits to ("", "memories", "a", ""): a leading slash and an optional trailing slash.
+	if(length(segments) < 2 || segments[1] != "" || "/[segments[2]]" != AI_API_MEMORY_ROOT_PATH)
 		return null
-	return list(path, is_file)
+	var/has_trailing_slash = length(segments) > 2 && segments[length(segments)] == ""
+	if(has_trailing_slash)
+		segments.Cut(length(segments))
+	var/list/names = segments.Copy(3)
+	if(!length(names))
+		return list(AI_API_MEMORY_ROOT_PATH, FALSE)
+	var/last_name = names[length(names)]
+	var/is_file = !has_trailing_slash && !!findtext(last_name, ".")
+	var/folder_count = is_file ? length(names) - 1 : length(names)
+	if(folder_count > AI_API_MEMORY_MAX_FOLDER_DEPTH)
+		return null
+	for(var/i in 1 to folder_count)
+		if(!ai_api_memory_is_valid_name(names[i]))
+			return null
+	if(is_file && !ai_api_memory_is_valid_file_name(last_name))
+		return null
+	var/canonical = "[AI_API_MEMORY_ROOT_PATH]/[names.Join("/")]"
+	if(ai_api_memory_has_reserved_name(canonical))
+		return null
+	return list(canonical, is_file)
+
+/// Whether the text is a non-empty folder name or file stem made only of allowed characters.
+/proc/ai_api_memory_is_valid_name(name)
+	if(!length(name))
+		return FALSE
+	for(var/i in 1 to length(name))
+		if(!findtext(AI_API_MEMORY_NAME_CHARACTERS, copytext(name, i, i + 1)))
+			return FALSE
+	return TRUE
+
+/// Whether the text is a valid stem followed by exactly one dot and an allowed extension.
+/proc/ai_api_memory_is_valid_file_name(name)
+	var/list/parts = splittext(name, ".")
+	if(length(parts) != 2)
+		return FALSE
+	return ai_api_memory_is_valid_name(parts[1]) && (parts[2] in AI_API_MEMORY_EXTENSIONS)
 
 /// Whether a segment of the path, ignoring any extension, is a reserved device name.
 /proc/ai_api_memory_has_reserved_name(path)

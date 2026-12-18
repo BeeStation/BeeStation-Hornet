@@ -39,7 +39,7 @@
 	ai.modularInterface.turn_on(ai, open_ui = FALSE)
 
 /// Returns the pruned, size-capped text of an interface's data, and what the open interface now holds. Notes the refs it shows.
-/datum/ai_api_tool/awareness/interface/proc/describe_data(list/read, datum/ai_api_ui_session/session, datum/ai_api_ui_pruner/pruner)
+/datum/ai_api_tool/awareness/interface/proc/describe_data(datum/ai_api_brain/brain, list/read, datum/ai_api_ui_session/session, datum/ai_api_ui_pruner/pruner)
 	session.note_refs(read["data"])
 	session.note_refs(read["static_data"])
 	var/list/lines = list()
@@ -51,8 +51,16 @@
 		lines += "static_data: [pruner.render(read["static_data"], AI_API_UI_MAX_STATIC_CHARS)]"
 		cut = cut || pruner.truncated
 	if(cut)
-		lines += "(Data was shortened: long lists, deep nesting and long text were cut.)"
+		lines += save_full_data(brain, read, pruner)
 	return lines
+
+/// Saves the full data of an interface that did not fit as a reference, and returns the line that tells the model how to read it.
+/datum/ai_api_tool/awareness/interface/proc/save_full_data(datum/ai_api_brain/brain, list/read, datum/ai_api_ui_pruner/pruner)
+	var/list/full_lines = pruner.render_lines(read["data"])
+	if(length(read["static_data"]))
+		full_lines += pruner.render_lines(read["static_data"])
+	var/reference_id = brain.get_reference_store().store("interface data", full_lines)
+	return "(The data above is a shortened preview. The full data, [length(full_lines)] lines of \"path = value\", is saved as [reference_id] for [DisplayTimeText(AI_API_REFERENCE_LIFETIME)]: use search_reference to find lines and read_reference to read them.)"
 
 /// Lists the interfaces the AI can name.
 /datum/ai_api_tool/awareness/interface/list_interfaces
@@ -105,7 +113,7 @@
 		return error("You cannot read that interface right now.")
 	var/datum/ai_api_ui_info/info = GLOB.ai_api_ui_registry.get_info(target)
 	var/list/lines = list("Interface [info.interface || "unknown"] of [target].")
-	lines += describe_data(read, session, new /datum/ai_api_ui_pruner)
+	lines += describe_data(brain, read, session, new /datum/ai_api_ui_pruner)
 	lines += describe_actions(info)
 	return success(lines.Join("\n"))
 

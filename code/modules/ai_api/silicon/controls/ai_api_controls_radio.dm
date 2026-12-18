@@ -1,3 +1,6 @@
+/// The bit of a radio channel's value that means it is listened to. Mirrors radio.dm's file-local FREQ_LISTENING.
+#define RADIO_CHANNEL_LISTENING_BIT (1<<0)
+
 /// Turns the AI's own radio channels on or off, as the transceiver settings window does.
 /datum/ai_api_tool/awareness/control/radio_settings
 	name = "radio_settings"
@@ -29,8 +32,8 @@
 	if(isnull(enabled))
 		return error("Say whether to turn [channel] on (true) or off (false).")
 	if(is_listening(ai, radio, channel) != !!enabled)
-		usr = ai
-		radio.ui_act("channel", list("channel" = channel))
+		// Same flip as the radio's "channel" interface action, which has no checks of its own.
+		radio.channels[channel] ^= RADIO_CHANNEL_LISTENING_BIT
 	if(is_listening(ai, radio, channel) != !!enabled)
 		return error("The channel did not change.")
 	return success("[channel] is now [enabled ? "on" : "off"].")
@@ -46,3 +49,4 @@
 /datum/ai_api_tool/awareness/control/radio_settings/proc/is_listening(mob/living/silicon/ai/ai, obj/item/radio/radio, channel)
 	var/list/data = radio.ui_data(ai)
 	return !!data["channels"][channel]
+#undef RADIO_CHANNEL_LISTENING_BIT

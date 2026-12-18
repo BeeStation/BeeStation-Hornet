@@ -195,6 +195,10 @@ SUBSYSTEM_DEF(ai_api)
  * Never add temperature, top_p or top_k: API version 2026-10-21 rejects them.
  */
 /datum/controller/subsystem/ai_api/proc/send_request(list/body, datum/callback/on_complete, source_name, auto_cache = TRUE, list/extra_beta_headers = null)
+	if(IsAdminAdvancedProcCall())
+		log_admin_private("[key_name(usr)] tried to send an AI API request by proc call.")
+		message_admins("[key_name_admin(usr)] tried to send an AI API request by proc call.")
+		return null
 	if(!is_active() || !islist(body))
 		return null
 	body = body.Copy()
@@ -233,8 +237,10 @@ SUBSYSTEM_DEF(ai_api)
 
 /*
  * Threat: the key is sent to whatever endpoint we hold, so an admin who could change the endpoint (or the
- * owner, or swap the key holder) could redirect the owner's key to a server they control. Those vars are
- * therefore not editable through VV, and the procs that change settings refuse admin proc calls.
+ * owner, or swap the key holder) could redirect the owner's key to a server they control. Spending controls
+ * (switches, limits, prices, totals), the activity log and the brain list are owner-only for the same reason.
+ * Those vars are therefore not editable through VV, and the procs that change settings or send requests
+ * refuse admin proc calls.
  */
 /datum/controller/subsystem/ai_api/vv_edit_var(var_name, var_value)
 	var/static/list/protected_vars = list(
@@ -243,6 +249,28 @@ SUBSYSTEM_DEF(ai_api)
 		NAMEOF_STATIC(src, key_holder),
 		NAMEOF_STATIC(src, pricing),
 		NAMEOF_STATIC(src, limiter),
+		NAMEOF_STATIC(src, enabled),
+		NAMEOF_STATIC(src, killed),
+		NAMEOF_STATIC(src, model),
+		NAMEOF_STATIC(src, poll_interval),
+		NAMEOF_STATIC(src, max_batch),
+		NAMEOF_STATIC(src, max_tokens),
+		NAMEOF_STATIC(src, max_concurrent),
+		NAMEOF_STATIC(src, compact_threshold),
+		NAMEOF_STATIC(src, request_timeout),
+		NAMEOF_STATIC(src, cost_limit),
+		NAMEOF_STATIC(src, show_cost_to_owner),
+		NAMEOF_STATIC(src, cache_ttl),
+		NAMEOF_STATIC(src, total_cost),
+		NAMEOF_STATIC(src, total_input_tokens),
+		NAMEOF_STATIC(src, total_output_tokens),
+		NAMEOF_STATIC(src, total_cache_read_tokens),
+		NAMEOF_STATIC(src, total_cache_write_tokens),
+		NAMEOF_STATIC(src, total_requests),
+		NAMEOF_STATIC(src, total_errors),
+		NAMEOF_STATIC(src, last_error),
+		NAMEOF_STATIC(src, activity_log),
+		NAMEOF_STATIC(src, brains),
 	)
 	if(var_name in protected_vars)
 		return FALSE

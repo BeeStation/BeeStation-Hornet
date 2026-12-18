@@ -14,9 +14,13 @@
 	/// world.time of recent actions.
 	var/list/action_times = list()
 
+/// Cheap check before running the ref regex: TRUE if the text could hold a \ref string or a mob tag.
+/datum/ai_api_ui_session/proc/might_hold_ref(text)
+	return findtext(text, "0x") || findtext(text, "mob_")
+
 /// Returns the regex that matches a ref in text. Refs look like [0x2000123].
 /datum/ai_api_ui_session/proc/get_ref_regex()
-	var/static/regex/ref_regex = regex("\\\[\\w*0x\[0-9a-fA-F]+]")
+	var/static/regex/ref_regex = regex("\\\[\\w*0x\[0-9a-fA-F]+]|mob_\\d+", "g") // \ref strings, and the tags mobs use as refs. Global, so next advances past each match.
 	return ref_regex
 
 /// Makes target the open interface. The remembered refs and snapshot are dropped if it is a different object.
@@ -54,20 +58,20 @@
 
 /// Remembers every ref in a text.
 /datum/ai_api_ui_session/proc/note_refs_in_text(text)
-	if(!findtext(text, "0x") || length(known_refs) >= AI_API_UI_MAX_TRACKED_REFS)
+	if(!might_hold_ref(text) || length(known_refs) >= AI_API_UI_MAX_TRACKED_REFS)
 		return
 	var/regex/ref_regex = get_ref_regex()
-	var/position = ref_regex.Find(text)
+	var/position = ref_regex.Find(text, 1) // Start at 1: a global regex otherwise resumes where its last search stopped.
 	while(position && length(known_refs) < AI_API_UI_MAX_TRACKED_REFS)
 		known_refs[ref_regex.match] = TRUE
 		position = ref_regex.Find(text, ref_regex.next)
 
 /// Returns TRUE if the text holds a ref that the open interface never showed.
 /datum/ai_api_ui_session/proc/has_unknown_ref(text)
-	if(!findtext(text, "0x"))
+	if(!might_hold_ref(text))
 		return FALSE
 	var/regex/ref_regex = get_ref_regex()
-	var/position = ref_regex.Find(text)
+	var/position = ref_regex.Find(text, 1) // Start at 1: a global regex otherwise resumes where its last search stopped.
 	while(position)
 		if(!known_refs[ref_regex.match])
 			return TRUE

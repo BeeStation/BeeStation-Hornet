@@ -27,9 +27,9 @@
 			continue
 		var/ring = min(get_dist(center, seen), AI_API_AWARE_LOOK_MAX_RANGE) + 1
 		scan_turf(ai, seen, ring, mobs_by_distance, objects_by_distance)
-	for(var/list/ring_mobs as anything in mobs_by_distance)
+	for(var/list/ring_mobs in mobs_by_distance) // Not as anything: empty rings are null, and list += null adds a null.
 		mobs += ring_mobs
-	for(var/list/ring_objects as anything in objects_by_distance)
+	for(var/list/ring_objects in objects_by_distance)
 		objects += ring_objects
 	return src
 

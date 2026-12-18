@@ -15,7 +15,7 @@
 /datum/unit_test/ai_api_malf_not_malf
 
 /datum/unit_test/ai_api_malf_not_malf/Run()
-	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai)
+	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
 	var/datum/ai_api_brain/ai/brain = allocate(/datum/ai_api_brain/ai)
 	brain.pawn = ai
 	for(var/tool_type in typesof(/datum/ai_api_tool/malf) - /datum/ai_api_tool/malf)
@@ -29,7 +29,7 @@
 /datum/unit_test/ai_api_malf_context
 
 /datum/unit_test/ai_api_malf_context/Run()
-	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai)
+	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
 	ai_api_test_make_malf(ai)
 	var/context = ai_api_get_antag_context(ai)
 	TEST_ASSERT(findtext(context, AI_API_TEST_OBJECTIVE_TEXT), "The antagonist context must list the objectives.")
@@ -39,7 +39,7 @@
 /datum/unit_test/ai_api_malf_unaffordable
 
 /datum/unit_test/ai_api_malf_unaffordable/Run()
-	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai)
+	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
 	ai_api_test_make_malf(ai)
 	var/datum/ai_api_brain/ai/brain = allocate(/datum/ai_api_brain/ai)
 	brain.pawn = ai

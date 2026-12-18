@@ -90,7 +90,8 @@ GLOBAL_DATUM_INIT(ai_api_skill_library, /datum/ai_api_skill_library, new)
 
 /// Returns TRUE if the name is snake_case.
 /datum/ai_api_skill_library/proc/is_valid_name(skill_name)
-	var/static/regex/name_regex = regex(@"^[a-z][a-z0-9_]*$")
+	// Not static: the library loads during global init, before static vars of procs are set up.
+	var/regex/name_regex = regex(@"^[a-z][a-z0-9_]*$")
 	return istext(skill_name) && name_regex.Find(skill_name) != 0
 
 /// Records a parse problem and returns null.

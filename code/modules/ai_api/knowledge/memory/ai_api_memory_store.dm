@@ -9,12 +9,15 @@
  * the round starts if it had not started yet. Everything else persists across rounds.
  */
 GLOBAL_DATUM(ai_api_memory_store, /datum/ai_api_memory_store)
+GLOBAL_PROTECT(ai_api_memory_store)
 
 /// The one store that uses the real memory directory. Created on first use.
 /proc/ai_api_memory_get_store()
 	if(!GLOB.ai_api_memory_store)
 		GLOB.ai_api_memory_store = new /datum/ai_api_memory_store(AI_API_MEMORY_ROOT_DIR, TRUE)
 	return GLOB.ai_api_memory_store
+
+GENERAL_PROTECT_DATUM(/datum/ai_api_memory_store)
 
 /datum/ai_api_memory_store
 	/// Real directory, relative to the world, without a trailing slash. Tests give their own.
@@ -39,32 +42,44 @@ GLOBAL_DATUM(ai_api_memory_store, /datum/ai_api_memory_store)
 	wipe(FALSE)
 	UnregisterSignal(SSticker, COMSIG_TICKER_ROUND_STARTING)
 
-/// Real file path of a virtual file.
+/// Real file path of a virtual file, or null if the path does not pass ai_api_memory_parse_path(). Nothing outside root is ever reachable.
 /datum/ai_api_memory_store/proc/real_file(virtual_path)
-	return "[root][copytext(virtual_path, length(AI_API_MEMORY_VIRTUAL_ROOT) + 1)]"
+	var/list/parsed = ai_api_memory_parse_path(virtual_path)
+	if(!parsed)
+		return null
+	return "[root][copytext(parsed[AI_API_MEMORY_PATH_TEXT], length(AI_API_MEMORY_VIRTUAL_ROOT) + 1)]"
 
-/// Real directory path of a virtual directory, with the trailing slash BYOND wants.
+/// Real directory path of a virtual directory, with the trailing slash BYOND wants. Null if the path is invalid.
 /datum/ai_api_memory_store/proc/real_directory(virtual_path)
-	return "[real_file(virtual_path)]/"
+	var/real = real_file(virtual_path)
+	if(isnull(real))
+		return null
+	return "[real]/"
 
 /// Whether a virtual directory exists.
 /datum/ai_api_memory_store/proc/directory_exists(virtual_path)
-	return !!fexists(real_directory(virtual_path))
+	var/real = real_directory(virtual_path)
+	return !isnull(real) && !!fexists(real)
 
 /// Whether a virtual file exists.
 /datum/ai_api_memory_store/proc/file_exists(virtual_path)
-	return !!fexists(real_file(virtual_path))
+	var/real = real_file(virtual_path)
+	return !isnull(real) && !!fexists(real)
 
 /// Content of a virtual file, or null if it does not exist.
 /datum/ai_api_memory_store/proc/read_file(virtual_path)
 	var/real = real_file(virtual_path)
-	if(!fexists(real))
+	if(isnull(real) || !fexists(real))
 		return null
 	return file2text(real) || ""
 
 /// Writes a virtual file, replacing it. Returns whether it exists afterwards. Caps are the caller's job.
 /datum/ai_api_memory_store/proc/write_file(virtual_path, content)
+	if(IsAdminAdvancedProcCall())
+		return FALSE
 	var/real = real_file(virtual_path)
+	if(isnull(real))
+		return FALSE
 	ensure_parent_directory(virtual_path)
 	fdel(real)
 	rustg_file_write(content, real)
@@ -72,16 +87,21 @@ GLOBAL_DATUM(ai_api_memory_store, /datum/ai_api_memory_store)
 
 /// Makes sure the folder of a virtual file exists. BYOND creates folders when it appends to a file in them.
 /datum/ai_api_memory_store/proc/ensure_parent_directory(virtual_path)
+	if(IsAdminAdvancedProcCall())
+		return
 	var/parent = copytext(virtual_path, 1, findlasttext(virtual_path, "/"))
 	var/real = real_directory(parent)
-	if(!fexists(real))
+	if(!isnull(real) && !fexists(real))
 		text2file("", "[real].keep")
 
 /// Deletes a virtual file or a directory with everything in it.
 /datum/ai_api_memory_store/proc/delete_path(virtual_path, is_file)
-	if(is_file)
-		return !!fdel(real_file(virtual_path))
-	return !!fdel(real_directory(virtual_path))
+	if(IsAdminAdvancedProcCall())
+		return FALSE
+	var/real = is_file ? real_file(virtual_path) : real_directory(virtual_path)
+	if(isnull(real))
+		return FALSE
+	return !!fdel(real)
 
 /**
  * Virtual paths of every file under a virtual directory, as far down as the folder limit allows.
@@ -93,7 +113,10 @@ GLOBAL_DATUM(ai_api_memory_store, /datum/ai_api_memory_store)
 	. = list()
 	if(depth > AI_API_MEMORY_MAX_FOLDER_DEPTH)
 		return
-	for(var/entry in flist(real_directory(virtual_dir)))
+	var/real = real_directory(virtual_dir)
+	if(isnull(real))
+		return
+	for(var/entry in flist(real))
 		var/candidate = "[virtual_dir]/[entry]"
 		if(copytext(entry, -1) == "/")
 			. += list_files(copytext(candidate, 1, -1), depth + 1)
@@ -131,6 +154,8 @@ GLOBAL_DATUM(ai_api_memory_store, /datum/ai_api_memory_store)
  * With include_persistent everything goes, otherwise only /memories/round.
  */
 /datum/ai_api_memory_store/proc/wipe(include_persistent)
+	if(IsAdminAdvancedProcCall())
+		return 0
 	var/virtual_dir = include_persistent ? AI_API_MEMORY_VIRTUAL_ROOT : AI_API_MEMORY_SCRATCH_VIRTUAL
 	var/depth = include_persistent ? 0 : 1
 	var/count = length(list_files(virtual_dir, depth))

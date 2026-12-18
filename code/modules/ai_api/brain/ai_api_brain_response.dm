@@ -55,7 +55,7 @@
 /datum/ai_api_brain/proc/end_turn()
 	in_turn = FALSE
 	tool_iterations = 0
-	compaction_blocked = FALSE
+	compaction_cooldown = max(0, compaction_cooldown - 1)
 
 /// Logs every text block the model wrote.
 /datum/ai_api_brain/proc/log_text_blocks(list/content)

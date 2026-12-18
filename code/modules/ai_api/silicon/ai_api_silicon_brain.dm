@@ -24,6 +24,7 @@
 	var/mob/living/silicon/ai/ai_pawn = pawn
 	if(istype(ai_pawn))
 		unregister_pawn_signals(ai_pawn)
+		REMOVE_TRAIT(ai_pawn, TRAIT_PRESERVE_UI_WITHOUT_CLIENT, AI_API_UI_TRAIT_SOURCE)
 		ai_pawn.ai_api_brain = null
 	return ..()
 
@@ -45,6 +46,7 @@
 /datum/ai_api_brain/ai/proc/on_pawn_login(datum/source)
 	SIGNAL_HANDLER
 	detach("a player took control of the AI")
+	qdel(src)
 
 
 /// Tells the model the laws changed and records the new laws in the activity log.
@@ -66,7 +68,14 @@
 	return list(
 		get_role_prompt(),
 		get_policy_prompt(),
+		get_skills_prompt(),
+		AI_API_SILICON_MEMORY_PROMPT,
+		ai_api_get_ticket_prompt(),
 	)
+
+/// Returns the index of skills the model can read with read_skill. Sorted, so the cached prefix stays stable.
+/datum/ai_api_brain/ai/proc/get_skills_prompt()
+	return "Skills you can read with read_skill (name: when to read it):\n[GLOB.ai_api_skill_library.get_index_text()]"
 
 /// Returns the role, behaviour and tool guidance text. Loaded once.
 /datum/ai_api_brain/ai/proc/get_role_prompt()
@@ -85,8 +94,63 @@
 /datum/ai_api_brain/ai/get_tool_types()
 	. = ..()
 	. += list(
+		// Speech and laws
 		/datum/ai_api_tool/silicon_speech/say_radio,
 		/datum/ai_api_tool/silicon_speech/say_holopad,
 		/datum/ai_api_tool/silicon_speech/announce,
 		/datum/ai_api_tool/silicon_speech/state_laws,
+		// Cameras and awareness
+		/datum/ai_api_tool/awareness/camera_list,
+		/datum/ai_api_tool/awareness/camera_goto,
+		/datum/ai_api_tool/awareness/camera_track,
+		/datum/ai_api_tool/awareness/camera_track_stop,
+		/datum/ai_api_tool/awareness/sight/look,
+		/datum/ai_api_tool/awareness/sight/examine,
+		/datum/ai_api_tool/awareness/sight/search_view,
+		/datum/ai_api_tool/awareness/crew_manifest,
+		/datum/ai_api_tool/awareness/crew_monitor,
+		/datum/ai_api_tool/awareness/station_status,
+		/datum/ai_api_tool/awareness/area_info,
+		// AI controls: clicks, HUD buttons and verbs
+		/datum/ai_api_tool/awareness/control/door_control,
+		/datum/ai_api_tool/awareness/control/holopad_project,
+		/datum/ai_api_tool/awareness/control/holopad_end,
+		/datum/ai_api_tool/awareness/control/call_shuttle,
+		/datum/ai_api_tool/awareness/control/cancel_shuttle,
+		/datum/ai_api_tool/awareness/control/view_core,
+		/datum/ai_api_tool/awareness/control/toggle_camera_light,
+		/datum/ai_api_tool/awareness/control/set_sensor_hud,
+		/datum/ai_api_tool/awareness/control/toggle_anchor,
+		/datum/ai_api_tool/awareness/control/take_photo,
+		/datum/ai_api_tool/awareness/control/list_photos,
+		/datum/ai_api_tool/awareness/control/set_hologram_appearance,
+		/datum/ai_api_tool/awareness/control/set_core_display,
+		/datum/ai_api_tool/awareness/control/radio_settings,
+		// Bots
+		/datum/ai_api_tool/awareness/bots/bot_list,
+		/datum/ai_api_tool/awareness/bots/bot_command,
+		// Interfaces
+		/datum/ai_api_tool/awareness/interface/list_interfaces,
+		/datum/ai_api_tool/awareness/interface/open_interface,
+		/datum/ai_api_tool/awareness/interface/interface_action,
+		// Large output saved by other tools
+		/datum/ai_api_tool/reference/search_reference,
+		/datum/ai_api_tool/reference/read_reference,
+		// Malfunction (always present so the tool list, and the cache, never change)
+		/datum/ai_api_tool/malf/status,
+		/datum/ai_api_tool/malf/list_modules,
+		/datum/ai_api_tool/malf/buy_module,
+		/datum/ai_api_tool/malf/use_ability,
+		/datum/ai_api_tool/malf/hack_apc,
+		// Out-of-character knowledge
+		/datum/ai_api_tool/list_skills,
+		/datum/ai_api_tool/read_skill,
+		/datum/ai_api_tool/game_reference/search_game_data,
+		/datum/ai_api_tool/game_reference/get_game_data,
+		/datum/ai_api_tool/game_reference/list_subtypes,
+		/datum/ai_api_tool/memory,
+		// Out-of-character help tickets
+		/datum/ai_api_tool/ticket/mentor_help,
+		/datum/ai_api_tool/ticket/admin_help,
+		/datum/ai_api_tool/ticket/check_tickets,
 	)

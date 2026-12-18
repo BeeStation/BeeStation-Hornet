@@ -1,6 +1,7 @@
 GLOBAL_LIST_INIT(mentor_verbs, list(
 	/client/proc/cmd_mentor_say,
-	/client/proc/openMentorTicketManager
+	/client/proc/openMentorTicketManager,
+	/client/proc/reply_to_claude_ai, /*answer help tickets opened by the Claude-controlled AI*/
 	))
 GLOBAL_PROTECT(mentor_verbs)
 

@@ -2,6 +2,8 @@
 
 /// Text listing every memory file with its size, and how full memory is.
 /proc/ai_api_memory_listing()
+	if(IsAdminAdvancedProcCall())
+		return "Not permitted."
 	var/datum/ai_api_memory_store/store = ai_api_memory_get_store()
 	var/list/files = store.list_files()
 	if(!length(files))
@@ -17,6 +19,8 @@
 
 /// Content of one memory file as text. The path is validated like the model's.
 /proc/ai_api_memory_read(path)
+	if(IsAdminAdvancedProcCall())
+		return "Not permitted."
 	var/list/parsed = ai_api_memory_parse_path(path)
 	if(!parsed || !parsed[AI_API_MEMORY_PATH_IS_FILE])
 		return "That is not a valid memory file path."
@@ -27,4 +31,6 @@
 
 /// Deletes memories and returns the number of files removed. Without include_persistent only /memories/round goes.
 /proc/ai_api_memory_wipe(include_persistent = FALSE)
+	if(IsAdminAdvancedProcCall())
+		return 0
 	return ai_api_memory_get_store().wipe(include_persistent)

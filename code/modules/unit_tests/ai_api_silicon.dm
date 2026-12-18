@@ -14,7 +14,7 @@
 /datum/unit_test/ai_api_silicon_context
 
 /datum/unit_test/ai_api_silicon_context/Run()
-	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai)
+	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
 	var/datum/ai_api_brain/ai/brain = allocate(/datum/ai_api_brain/ai)
 	brain.pawn = ai
 	ai.laws_sanity_check()
@@ -28,7 +28,7 @@
 /datum/unit_test/ai_api_silicon_unknown_channel
 
 /datum/unit_test/ai_api_silicon_unknown_channel/Run()
-	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai)
+	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
 	var/datum/ai_api_brain/ai/brain = allocate(/datum/ai_api_brain/ai)
 	brain.pawn = ai
 	var/datum/ai_api_tool/silicon_speech/say_radio/tool = allocate(/datum/ai_api_tool/silicon_speech/say_radio)

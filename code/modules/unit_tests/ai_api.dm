@@ -1,3 +1,12 @@
+/**
+ * Returns a live AI for AI API tests, at the bottom left test floor.
+ *
+ * An AI created without a target_ai deletes itself in Initialize, so a stand-in mob is passed as its occupant.
+ */
+/datum/unit_test/proc/allocate_ai_api_test_ai()
+	var/mob/living/carbon/human/consistent/occupant = allocate(/mob/living/carbon/human/consistent)
+	return allocate(/mob/living/silicon/ai, run_loc_floor_bottom_left, null, occupant)
+
 /// Model ids used by the tests.
 #define AI_API_TEST_SONNET "claude-sonnet-5-5"
 #define AI_API_TEST_HAIKU "claude-haiku-5-5"

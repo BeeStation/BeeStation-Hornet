@@ -15,7 +15,7 @@
 	var/obj/machinery/door/airlock/airlock
 
 /datum/unit_test/ai_api_ui_bridge_base/Run()
-	ai = allocate(/mob/living/silicon/ai, run_loc_floor_bottom_left)
+	ai = allocate_ai_api_test_ai()
 	brain = allocate(/datum/ai_api_brain/ai)
 	brain.pawn = ai
 	airlock = allocate(/obj/machinery/door/airlock, run_loc_floor_bottom_left)

@@ -18,29 +18,82 @@
 /datum/ai_api_tool/test_echo/execute(datum/ai_api_brain/brain, list/input)
 	return success("echo: [input["text"]]")
 
-/// Checks where the cache breakpoint and the trailing context go.
+/// Checks that history is append-only: the trailing context is stored, and a later request repeats earlier messages byte for byte.
 /datum/unit_test/ai_api_brain_request
 
 /datum/unit_test/ai_api_brain_request/Run()
 	var/datum/ai_api_brain/test_brain/brain = allocate(/datum/ai_api_brain/test_brain)
 	brain.history = list(list("role" = "user", "content" = list(list("type" = "text", "text" = "hello"))))
-	var/list/messages = brain.build_messages(TRUE)
-	TEST_ASSERT_EQUAL(length(messages), 1, "One history message should give one request message.")
-	var/list/content = messages[1]["content"]
-	TEST_ASSERT_EQUAL(length(content), 2, "The final message should be the history block plus the trailing context.")
-	TEST_ASSERT(content[1]["cache_control"], "The last history block must carry the cache breakpoint.")
-	TEST_ASSERT_EQUAL(content[2]["text"], "TRAILING", "The trailing context must come after the breakpoint.")
-	TEST_ASSERT(!content[2]["cache_control"], "The trailing context must not carry a breakpoint.")
+	brain.store_trailing_context()
 	var/list/stored = brain.history[1]["content"]
-	TEST_ASSERT_EQUAL(length(stored), 1, "The trailing context must not be stored in the history.")
-	TEST_ASSERT(!stored[1]["cache_control"], "Building a request must not modify the stored history.")
+	TEST_ASSERT_EQUAL(length(stored), 2, "The trailing context must be stored in the user message it was sent with.")
+	TEST_ASSERT_EQUAL(stored[2]["text"], "TRAILING", "The stored trailing context must come after the message text.")
+	var/list/first_messages = brain.build_messages(length(brain.history), list(brain.last_sent_count, brain.prior_sent_count))
+	brain.note_request_sent()
+	TEST_ASSERT_EQUAL(count_breakpoints(first_messages), 0, "Nothing has been sent before, so there is nothing to cache yet.")
+	TEST_ASSERT(!brain.history[1]["content"][1]["cache_control"], "Building a request must not modify the stored history.")
 
+	// The model replies with thinking, then the next event arrives.
+	brain.history += list(list("role" = "assistant", "content" = list(
+		list("type" = "thinking", "thinking" = "", "signature" = "sig123"),
+		list("type" = "text", "text" = "ok"),
+	)))
+	brain.history += list(list("role" = "user", "content" = list(list("type" = "text", "text" = "next"))))
+	brain.store_trailing_context()
+	var/list/second_messages = brain.build_messages(length(brain.history), list(brain.last_sent_count, brain.prior_sent_count))
+	TEST_ASSERT_EQUAL(length(second_messages), 3, "Three history messages should give three request messages.")
+	var/list/first_content = first_messages[1]["content"]
+	var/list/repeated_content = second_messages[1]["content"]
+	TEST_ASSERT_EQUAL(length(repeated_content), length(first_content), "The first message must be repeated unchanged, trailing context included.")
+	for(var/i in 1 to length(first_content))
+		TEST_ASSERT_EQUAL(repeated_content[i]["text"], first_content[i]["text"], "Block [i] of the first message changed between requests.")
+	TEST_ASSERT(repeated_content[length(repeated_content)]["cache_control"], "The breakpoint goes on the last block that the previous request carried.")
+	TEST_ASSERT_EQUAL(count_breakpoints(second_messages), 1, "Only the end of the previous request is a breakpoint.")
+	TEST_ASSERT(!second_messages[3]["content"][length(second_messages[3]["content"])]["cache_control"], "The newest message, with the trailing context, comes after the breakpoint.")
+	TEST_ASSERT_EQUAL(second_messages[3]["content"][length(second_messages[3]["content"])]["text"], "TRAILING", "The newest message must end with the current context.")
+	TEST_ASSERT_EQUAL(second_messages[2]["content"][1]["signature"], "sig123", "Thinking blocks must be sent back unmodified.")
+
+	// Never more than the four breakpoints the API allows.
 	brain.compaction_block = list("type" = "compaction", "content" = "summary", "signature" = "sig")
-	messages = brain.build_messages(FALSE)
-	TEST_ASSERT_EQUAL(length(messages), 2, "A compaction block adds one message.")
-	TEST_ASSERT_EQUAL(messages[1]["role"], "assistant", "The compaction block must be its own assistant message.")
-	TEST_ASSERT_EQUAL(length(messages[2]["content"]), 1, "No trailing context was requested.")
+	brain.note_request_sent()
+	brain.history += list(list("role" = "assistant", "content" = list(list("type" = "text", "text" = "done"))))
+	brain.history += list(list("role" = "user", "content" = list(list("type" = "text", "text" = "third"))))
+	var/list/third_messages = brain.build_messages(length(brain.history), list(brain.last_sent_count, brain.prior_sent_count))
+	TEST_ASSERT_EQUAL(third_messages[1]["content"][1]["type"], "compaction", "The compaction block must come first.")
+	TEST_ASSERT(count_breakpoints(third_messages) <= 4, "A request must carry at most four cache breakpoints.")
+	TEST_ASSERT(!brain.compaction_block["cache_control"], "The stored compaction block must be sent exactly as the API returned it.")
 
+/// Counts the cache breakpoints in a list of request messages.
+/datum/unit_test/ai_api_brain_request/proc/count_breakpoints(list/messages)
+	var/count = 0
+	for(var/list/message in messages)
+		for(var/list/block in message["content"])
+			if(block["cache_control"])
+				count++
+	return count
+
+/// Checks that compaction carries exactly the messages of the last request and keeps the turns after it.
+/datum/unit_test/ai_api_brain_compaction
+
+/datum/unit_test/ai_api_brain_compaction/Run()
+	var/datum/ai_api_brain/test_brain/brain = allocate(/datum/ai_api_brain/test_brain)
+	brain.history = list(list("role" = "user", "content" = list(list("type" = "text", "text" = "hello"))))
+	brain.store_trailing_context()
+	brain.note_request_sent()
+	brain.history += list(list("role" = "assistant", "content" = list(list("type" = "text", "text" = "reply"))))
+	TEST_ASSERT(brain.can_compact(), "A conversation whose last request ended on a user message can be compacted.")
+	var/list/messages = brain.build_messages(brain.last_sent_count, list(brain.prior_sent_count))
+	TEST_ASSERT_EQUAL(length(messages), 1, "The compaction request must not include the reply that was never sent.")
+	TEST_ASSERT_EQUAL(messages[1]["role"], "user", "The compaction request must end on a user message.")
+	TEST_ASSERT_EQUAL(length(messages[1]["content"]), 2, "The compaction request repeats the sent message, trailing context included.")
+	brain.compaction_cooldown = AI_API_COMPACTION_RETRY_TURNS
+	TEST_ASSERT(!brain.can_compact(), "A failed compaction must back off for some turns.")
+	brain.compaction_cooldown = 0
+	brain.compaction_sent_count = brain.last_sent_count
+	brain.apply_compaction(list("type" = "compaction", "content" = "summary", "signature" = "sig"))
+	TEST_ASSERT_EQUAL(length(brain.history), 1, "Only the turn after the compaction request is kept.")
+	TEST_ASSERT_EQUAL(brain.history[1]["role"], "assistant", "The kept turn follows the block.")
+	TEST_ASSERT_EQUAL(brain.last_sent_count, 0, "Sent counts refer to the old prefix and must be reset.")
 /// Checks that the event queue is bounded and reports what it dropped.
 /datum/unit_test/ai_api_brain_events
 
@@ -93,7 +146,10 @@
 	)
 	brain.process_response(response)
 	TEST_ASSERT_EQUAL(length(brain.history), 3, "History should be user, assistant, tool results.")
-	var/list/results = brain.history[3]["content"]
+	var/list/results = list()
+	for(var/list/block as anything in brain.history[3]["content"])
+		if(block["type"] == "tool_result") // The stored trailing context follows the results in the same message.
+			results += list(block)
 	TEST_ASSERT_EQUAL(length(results), 2, "Every tool_use needs a tool_result.")
 	TEST_ASSERT_EQUAL(results[1]["tool_use_id"], "toolu_1", "The result must reference its tool_use.")
 	TEST_ASSERT(findtext(results[1]["content"], "echo: ping"), "The tool should have run.")

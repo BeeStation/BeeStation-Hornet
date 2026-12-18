@@ -70,7 +70,7 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 		options += AI_API_MENU_DISABLE
 	else if(is_owner)
 		options += AI_API_MENU_ENABLE
-	options += list(AI_API_MENU_ACTIVITY_LOG, AI_API_MENU_ATTACH_AI, AI_API_MENU_DETACH_AI)
+	options += list(AI_API_MENU_ACTIVITY_LOG, AI_API_MENU_ATTACH_AI, AI_API_MENU_DETACH_AI, AI_API_MENU_VIEW_MEMORIES, AI_API_MENU_WIPE_MEMORIES)
 	options += AI_API_MENU_KILL
 	if(is_owner)
 		options += list(
@@ -114,6 +114,10 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 			attach_brain(user)
 		if(AI_API_MENU_DETACH_AI)
 			detach_brain(user)
+		if(AI_API_MENU_VIEW_MEMORIES)
+			view_memories(user)
+		if(AI_API_MENU_WIPE_MEMORIES)
+			wipe_memories(user)
 		if(AI_API_MENU_KILL)
 			kill_switch(user)
 		if(AI_API_MENU_DISABLE)
@@ -132,7 +136,7 @@ GLOBAL_LIST_INIT(ai_api_known_models, list(AI_API_MODEL_SONNET, AI_API_MODEL_HAI
 		if(AI_API_MENU_MODEL)
 			set_model()
 		if(AI_API_MENU_POLL)
-			set_number_setting(AI_API_SETTING_POLL_INTERVAL, "Minimum time between requests, in deciseconds (10 = 1 second).", SSai_api.poll_interval, 1, AI_API_CONTROL_MAX_POLL_INTERVAL)
+			set_number_setting(AI_API_SETTING_POLL_INTERVAL, "Minimum time between requests, in deciseconds (10 = 1 second).", SSai_api.poll_interval, AI_API_MIN_POLL_INTERVAL, AI_API_MAX_POLL_INTERVAL)
 		if(AI_API_MENU_BATCH)
 			set_number_setting(AI_API_SETTING_MAX_BATCH, "Maximum events combined into one request.", SSai_api.max_batch, 1, AI_API_CONTROL_MAX_BATCH)
 		if(AI_API_MENU_TOKENS)

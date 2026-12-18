@@ -17,6 +17,10 @@
 	var/depth_limit = AI_API_UI_PRUNE_DEPTH
 	/// Most list entries kept in the current pass.
 	var/list_limit = AI_API_UI_PRUNE_LIST
+	/// Most keys kept per assoc list in the current pass.
+	var/key_limit = AI_API_UI_PRUNE_KEYS
+	/// Longest text value kept in the current pass.
+	var/text_limit = AI_API_UI_PRUNE_TEXT
 
 /// Returns data as compact JSON text of at most max_chars characters, halving the limits until it fits. Sets truncated.
 /datum/ai_api_ui_pruner/proc/render(list/data, max_chars)
@@ -67,7 +71,7 @@
 	for(var/key in source)
 		if(is_dropped_key(key))
 			continue
-		if(kept >= AI_API_UI_PRUNE_KEYS)
+		if(kept >= key_limit)
 			truncated = TRUE
 			break
 		kept++
@@ -99,10 +103,37 @@
 	if(findtext(text, "base64") || copytext(text, 1, 6) == "data:")
 		return AI_API_UI_IMAGE_PLACEHOLDER
 	text = tag_regex.Replace(text, "")
-	if(length(text) > AI_API_UI_PRUNE_TEXT)
+	if(length(text) > text_limit)
 		truncated = TRUE
-		return "[copytext(text, 1, AI_API_UI_PRUNE_TEXT + 1)]..."
+		return "[copytext(text, 1, text_limit + 1)]..."
 	return text
+
+/// Returns the data as "path = value" lines, with far looser limits than render(), for saving as a reference.
+/datum/ai_api_ui_pruner/proc/render_lines(list/data)
+	truncated = FALSE
+	depth_limit = AI_API_UI_FULL_DEPTH
+	list_limit = AI_API_UI_FULL_LIST
+	key_limit = AI_API_UI_FULL_KEYS
+	text_limit = AI_API_UI_FULL_TEXT
+	var/list/lines = list()
+	add_lines(prune_value(data, 1), "", lines)
+	return lines
+
+/// Adds one "path = value" line per leaf of the value, up to the reference line cap.
+/datum/ai_api_ui_pruner/proc/add_lines(value, path, list/lines)
+	if(length(lines) >= AI_API_REFERENCE_MAX_LINES)
+		truncated = TRUE
+		return
+	if(!islist(value))
+		lines += "[path || "value"] = [value]"
+		return
+	var/list/source = value
+	if(is_assoc(source))
+		for(var/key in source)
+			add_lines(source[key], path ? "[path].[key]" : "[key]", lines)
+		return
+	for(var/i in 1 to length(source))
+		add_lines(source[i], "[path]\[[i]]", lines)
 
 /// Returns the pruned structure as an assoc list of path to short value text, for comparing two reads. Capped.
 /datum/ai_api_ui_pruner/proc/flatten(structure)

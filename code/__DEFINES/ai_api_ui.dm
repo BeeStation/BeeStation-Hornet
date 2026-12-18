@@ -50,6 +50,14 @@
 #define AI_API_UI_MAX_STATIC_CHARS 2000
 /// How many times the pruning limits are halved to make the data fit.
 #define AI_API_UI_PRUNE_RETRIES 3
+/// Deepest nesting kept when saving the full data of an interface as a reference.
+#define AI_API_UI_FULL_DEPTH 12
+/// List entries kept when saving the full data of an interface.
+#define AI_API_UI_FULL_LIST 500
+/// Keys kept per assoc list when saving the full data of an interface.
+#define AI_API_UI_FULL_KEYS 200
+/// Longest text value kept when saving the full data of an interface.
+#define AI_API_UI_FULL_TEXT 300
 
 /// Leaf values compared when summarising what an action changed.
 #define AI_API_UI_MAX_SNAPSHOT_LEAVES 300

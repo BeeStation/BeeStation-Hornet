@@ -47,6 +47,8 @@
 	if(QDELETED(ai) || !ai.ai_api_brain)
 		to_chat(user, span_warning("Claude no longer controls that AI."), confidential = TRUE)
 		return
-	ai.ai_api_brain.detach("detached by [user.ckey]")
+	var/datum/ai_api_brain/ai/brain = ai.ai_api_brain
+	brain.detach("detached by [user.ckey]")
+	qdel(brain)
 	SSai_api.log_activity(AI_API_ACTIVITY_SOURCE_SYSTEM, AI_API_ACTIVITY_CONTROL, "[user.ckey] detached Claude from [ai.real_name].")
 	to_chat(user, span_notice("Claude no longer controls [ai.real_name]."), confidential = TRUE)

@@ -22,6 +22,7 @@
 #include "ai_api_skills.dm"
 #include "ai_api_tickets.dm"
 #include "ai_api_reference.dm"
+#include "ai_api_references.dm"
 #include "anchored_mobs.dm"
 #include "antag_datums.dm"
 #include "antimagic_test.dm"

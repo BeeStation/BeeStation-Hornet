@@ -1,3 +1,5 @@
+GENERAL_PROTECT_DATUM(/datum/ai_api_activity_entry)
+
 /// A single line of the AI activity log.
 /datum/ai_api_activity_entry
 	/// Station time when the entry was made.
@@ -20,6 +22,8 @@
 	src.text = text
 
 /// Bounded log of what the AI has done. When it is full the oldest entry is dropped.
+GENERAL_PROTECT_DATUM(/datum/ai_api_activity_log)
+
 /datum/ai_api_activity_log
 	/// Entries, oldest first.
 	var/list/datum/ai_api_activity_entry/entries = list()

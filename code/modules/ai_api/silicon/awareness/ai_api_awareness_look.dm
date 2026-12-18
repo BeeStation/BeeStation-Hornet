@@ -93,7 +93,7 @@
 /// Gives the normal examine text of something the eye can see.
 /datum/ai_api_tool/awareness/sight/examine
 	name = "examine"
-	description = "Examine a creature or object the eye can see, using its name from look. Gives the normal examine text."
+	description = "Examine a creature or object the eye can see, using its name from look or search_view. Gives the normal examine text."
 
 /datum/ai_api_tool/awareness/sight/examine/build_input_schema()
 	return make_schema(list("name" = text_property("Name as shown by look, matched exactly or by a unique start of the name.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("name"))
@@ -111,7 +111,12 @@
 	var/list/labelled = see(ai)[2]
 	var/list/matches = find_matches(assoc_to_keys(labelled), query)
 	if(!length(matches))
-		return error("Nothing called \"[query]\" is in view. Use look.")
+		// Not a look name: try the wider set search_view names things from.
+		var/datum/ai_api_scan/wide_scan = new
+		labelled = wide_scan.label(wide_scan.collect_all(ai, AI_API_AWARE_SEARCH_MAX_RANGE))
+		matches = find_matches(assoc_to_keys(labelled), query)
+	if(!length(matches))
+		return error("Nothing called \"[query]\" is in view. Use look or search_view.")
 	if(length(matches) > 1)
 		return error("\"[query]\" matches several things: [describe_candidates(matches)]. Use a longer name.")
 	var/atom/thing = labelled[matches[1]]

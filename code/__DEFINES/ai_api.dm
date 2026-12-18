@@ -146,7 +146,7 @@
 #define AI_API_SETTING_COMPACT_THRESHOLD "compact_threshold"
 #define AI_API_MAX_COMPACT_THRESHOLD 1000000
 /// max_tokens for a compaction request. The summary needs room.
-#define AI_API_COMPACTION_MAX_TOKENS 4096
+#define AI_API_COMPACTION_MAX_TOKENS 16000
 /// Replaces the API's own summarisation prompt.
 #define AI_API_COMPACTION_INSTRUCTIONS "Summarize this conversation of a space station AI so it can continue from the summary alone. \
 	Keep: orders given by the crew and who gave them; ongoing tasks and promises made; cyborg assignments and their behaviour modes; \
@@ -249,6 +249,20 @@
 #define AI_API_AWARE_HURT_FRACTION 0.25
 /// Share of max health lost, over which a mob looks badly hurt.
 #define AI_API_AWARE_BADLY_HURT_FRACTION 0.6
+/// Farthest distance search_view can reach from the eye. Wider than look, because a query filters out the clutter.
+#define AI_API_AWARE_SEARCH_MAX_RANGE 15
+/// Default search_view range.
+#define AI_API_AWARE_SEARCH_DEFAULT_RANGE 10
+/// Matches listed by search_view.
+#define AI_API_AWARE_SEARCH_MAX_RESULTS 30
+#define AI_API_AWARE_SEARCH_KIND_ANY "any"
+#define AI_API_AWARE_SEARCH_KIND_CREATURE "creature"
+#define AI_API_AWARE_SEARCH_KIND_ITEM "item"
+#define AI_API_AWARE_SEARCH_KIND_MACHINE "machine"
+#define AI_API_AWARE_SEARCH_KIND_DOOR "door"
+#define AI_API_AWARE_SEARCH_KIND_STRUCTURE "structure"
+/// The kinds search_view can filter by.
+#define AI_API_AWARE_SEARCH_KINDS list(AI_API_AWARE_SEARCH_KIND_ANY, AI_API_AWARE_SEARCH_KIND_CREATURE, AI_API_AWARE_SEARCH_KIND_ITEM, AI_API_AWARE_SEARCH_KIND_MACHINE, AI_API_AWARE_SEARCH_KIND_DOOR, AI_API_AWARE_SEARCH_KIND_STRUCTURE)
 
 // Help tickets (silicon/tickets). Not real /datum/help_ticket tickets: the AI has no client, see ai_api_ticket.dm.
 #define AI_API_TICKET_MENTOR "mentor"
@@ -288,3 +302,25 @@
 #define AI_API_BOT_COMMANDS list(AI_API_BOT_COMMAND_SUMMON, AI_API_BOT_COMMAND_GO_HOME, AI_API_BOT_COMMAND_PATROL_ON, AI_API_BOT_COMMAND_PATROL_OFF, AI_API_BOT_COMMAND_STOP, AI_API_BOT_COMMAND_TURN_ON, AI_API_BOT_COMMAND_TURN_OFF)
 /// Destination keyword for the turf under the AI's eye.
 #define AI_API_BOT_DEST_CAMERA "camera"
+
+// Saved references: large tool output the model searches and reads in parts
+/// How long a saved reference is kept.
+#define AI_API_REFERENCE_LIFETIME (5 MINUTES)
+/// References kept per brain. Storing another drops the oldest.
+#define AI_API_REFERENCE_MAX_STORED 5
+/// Lines kept in one reference.
+#define AI_API_REFERENCE_MAX_LINES 5000
+/// Characters of one line shown by search_reference and read_reference.
+#define AI_API_REFERENCE_LINE_LENGTH 300
+/// Matching lines listed by search_reference.
+#define AI_API_REFERENCE_MAX_MATCHES 40
+/// Lines one read_reference call returns.
+#define AI_API_REFERENCE_MAX_READ_LINES 100
+/// Longest reference id accepted from the model.
+#define AI_API_REFERENCE_MAX_ID_LENGTH 16
+/// Longest search query accepted from the model.
+#define AI_API_REFERENCE_MAX_QUERY_LENGTH 100
+
+// Compaction backoff
+/// Finished turns to wait after a failed compaction before trying again.
+#define AI_API_COMPACTION_RETRY_TURNS 3

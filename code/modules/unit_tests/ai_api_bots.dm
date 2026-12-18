@@ -9,7 +9,7 @@
 	var/mob/living/simple_animal/bot/bot
 
 /datum/unit_test/ai_api_bots_base/Run()
-	ai = allocate(/mob/living/silicon/ai, run_loc_floor_bottom_left)
+	ai = allocate_ai_api_test_ai()
 	brain = allocate(/datum/ai_api_brain/ai)
 	brain.pawn = ai
 	bot = allocate(/mob/living/simple_animal/bot/cleanbot, run_loc_floor_bottom_left)

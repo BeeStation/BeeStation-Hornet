@@ -6,7 +6,11 @@
 
 /datum/ai_api_brain/ai/get_trailing_context()
 	var/base_context = ..()
-	return trim("[base_context]\n[get_context_sections().Join("\n")]")
+	var/list/sections = list()
+	for(var/section in get_context_sections())
+		if(section) // Optional sections, like antagonist objectives, return "" when they do not apply.
+			sections += section
+	return trim("[base_context]\n[sections.Join("\n")]")
 
 /// Returns the sections of the context block, in order. Add a section by adding an entry here.
 /datum/ai_api_brain/ai/proc/get_context_sections()
@@ -15,8 +19,15 @@
 		get_status_text(),
 		get_radio_text(),
 		get_location_text(),
+		get_awareness_line(),
+		get_sensor_text(),
 		get_station_text(),
+		ai_api_get_antag_context(pawn),
 	)
+
+/// Returns whether the sensor HUDs are on, which changes what look reports.
+/datum/ai_api_brain/ai/proc/get_sensor_text()
+	return "Sensor HUDs: [ai_api_get_sensor_mode(pawn)]."
 
 /// Returns the laws with a heading that states their authority.
 /datum/ai_api_brain/ai/proc/get_laws_section()

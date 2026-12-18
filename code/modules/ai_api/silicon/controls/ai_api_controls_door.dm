@@ -59,9 +59,17 @@
 			door.AICtrlShiftClick(ai)
 			return success("Emergency access on the [door.name] is now [door.emergency ? "on: anyone can pass" : "off"].")
 		if(AI_API_DOOR_LIGHTS)
-			door.ui_act("light-toggle", list())
-			return success("Bolt lights on the [door.name] are now [door.lights ? "on" : "off"].")
+			return toggle_lights(door)
 	return error("Unknown action.")
+
+/// Toggles the bolt lights as the airlock's light-toggle interface action does, and checks they changed.
+/datum/ai_api_tool/awareness/control/door_control/proc/toggle_lights(obj/machinery/door/airlock/door)
+	var/was_on = door.lights
+	door.lights = !door.lights
+	door.update_appearance()
+	if(door.lights == was_on)
+		return error("The bolt lights on the [door.name] did not change.")
+	return success("Bolt lights on the [door.name] are now [door.lights ? "on" : "off"].")
 
 /// Shift-clicks the door to open or close it.
 /datum/ai_api_tool/awareness/control/door_control/proc/open_or_close(mob/living/silicon/ai/ai, obj/machinery/door/airlock/door, open)

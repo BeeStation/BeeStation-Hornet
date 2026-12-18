@@ -36,7 +36,7 @@
 	paused = TRUE
 	paused_until = REALTIMEOFDAY + AI_API_PAUSE_SECONDS SECONDS
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_ERROR, "Paused for [AI_API_PAUSE_SECONDS] seconds: [reason]")
-	SSai_api.notify_owner_and_admins(span_danger("\[AI API] [source_name] paused for [AI_API_PAUSE_SECONDS] seconds: [reason]"))
+	SSai_api.notify_owner_and_admins(span_danger("\[AI API] [source_name] paused for [AI_API_PAUSE_SECONDS] seconds: [html_encode(reason)]"))
 
 /// Ends the pause if its time is up. Returns TRUE if the brain is running again.
 /datum/ai_api_brain/proc/try_resume()

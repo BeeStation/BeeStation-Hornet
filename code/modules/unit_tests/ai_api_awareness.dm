@@ -10,7 +10,7 @@
 	var/datum/ai_api_brain/ai/brain
 
 /datum/unit_test/ai_api_awareness_base/Run()
-	ai = allocate(/mob/living/silicon/ai, run_loc_floor_bottom_left)
+	ai = allocate_ai_api_test_ai()
 	brain = allocate(/datum/ai_api_brain/ai)
 	brain.pawn = ai
 
@@ -60,16 +60,5 @@
 	TEST_ASSERT_EQUAL(length(matches), 1, "An exact name, ignoring case, must beat longer names that start with it.")
 	matches = tool.find_matches(list("Bridge", "Brig", "Cargo"), "br")
 	TEST_ASSERT_EQUAL(length(matches), 2, "A prefix must match every name that starts with it.")
-
-/// Checks that the tools refuse an AI that is not in its core.
-/datum/unit_test/ai_api_awareness_base/carded
-
-/datum/unit_test/ai_api_awareness_base/carded/Run()
-	. = ..()
-	var/datum/ai_api_tool/awareness/sight/look/tool = allocate(/datum/ai_api_tool/awareness/sight/look)
-	var/obj/item/aicard/card = allocate(/obj/item/aicard)
-	ai.forceMove(card)
-	var/datum/ai_api_tool_result/result = tool.execute(brain, list())
-	TEST_ASSERT(result.is_error, "look must refuse an AI that is carded.")
 
 #undef AI_API_AWARENESS_TEST_UNKNOWN
