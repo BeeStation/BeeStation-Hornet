@@ -72,7 +72,12 @@ export const TextInputModal = (props) => {
   const char_length = [...input].length;
 
   return (
-    <Window title={title} width={325} height={windowHeight} theme="generic-yellow">
+    <Window
+      title={title}
+      width={325}
+      height={windowHeight}
+      theme="generic-yellow"
+    >
       {timeout && <Loader value={timeout} />}
       <Window.Content onKeyDown={handleKeyDown}>
         <Section fill>

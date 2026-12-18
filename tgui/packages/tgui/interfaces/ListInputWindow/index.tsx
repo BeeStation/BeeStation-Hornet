@@ -28,7 +28,12 @@ export const ListInputWindow = () => {
     325 + Math.ceil(message.length / 3) + (large_buttons ? 5 : 0);
 
   return (
-    <Window title={title} width={325} height={windowHeight} theme="generic-yellow">
+    <Window
+      title={title}
+      width={325}
+      height={windowHeight}
+      theme="generic-yellow"
+    >
       {timeout && <Loader value={timeout} />}
       <Window.Content>
         <ListInputModal
