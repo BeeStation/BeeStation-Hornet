@@ -37,10 +37,8 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "f" = (
-/obj/effect/turf_decal/bot,
-/obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/light/built/directional/west,
-/obj/structure/frame/machine,
+/obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "g" = (
@@ -63,15 +61,20 @@
 /obj/structure/table,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/item/storage/box/disks_nanite{
-	pixel_y = 5
+	pixel_y = 5;
+	pixel_x = -4
 	},
 /obj/machinery/light/broken/directional/east,
+/obj/item/storage/pill_bottle/radiomagnetic{
+	pixel_y = 3;
+	pixel_x = 7
+	},
 /turf/open/floor/plating,
 /area/template_noop)
 "j" = (
-/obj/machinery/nanite_program_hub,
-/obj/effect/turf_decal/bot,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/frame/machine,
+/obj/effect/turf_decal/bot,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "k" = (
@@ -92,8 +95,6 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "m" = (
-/obj/machinery/nanite_programmer,
-/obj/effect/turf_decal/bot,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/dark,
 /area/template_noop)

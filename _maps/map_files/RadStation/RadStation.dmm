@@ -2953,9 +2953,6 @@
 	receive_ore_updates = 1
 	},
 /obj/machinery/camera/directional/south,
-/obj/structure/chair/office/light{
-	dir = 4
-	},
 /obj/structure/cable/yellow,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
@@ -9977,11 +9974,15 @@
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "dRX" = (
-/obj/machinery/nanite_programmer,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
 /obj/machinery/airalarm/directional/south,
+/obj/structure/table/reinforced,
+/obj/item/storage/box/disks_nanite{
+	pixel_y = 5;
+	pixel_x = 1
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "dSf" = (
@@ -40240,10 +40241,10 @@
 /turf/open/floor/iron,
 /area/station/science/mixing)
 "pxW" = (
-/obj/machinery/nanite_program_hub,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
+/obj/machinery/computer/nanite_cloud_controller,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "pyk" = (
@@ -47490,9 +47491,12 @@
 /turf/open/floor/iron/dark,
 /area/station/tcommsat/computer)
 "soj" = (
-/obj/machinery/computer/nanite_cloud_controller,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
+	},
+/obj/structure/table/reinforced,
+/obj/item/storage/pill_bottle/radiomagnetic{
+	pixel_y = 4
 	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
@@ -55827,10 +55831,6 @@
 /area/station/maintenance/department/science)
 "vFT" = (
 /obj/structure/table/reinforced,
-/obj/item/storage/box/disks_nanite{
-	pixel_x = -5;
-	pixel_y = 9
-	},
 /obj/item/stack/sheet/iron/fifty{
 	pixel_y = 5
 	},
