@@ -6,3 +6,5 @@
  * is never created on its own.
  */
 /datum/ai_api_brain/silicon
+	/// Damage events are throttled with this. See on_pawn_damaged().
+	COOLDOWN_DECLARE(damage_event_cooldown)

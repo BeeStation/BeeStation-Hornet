@@ -16,13 +16,13 @@
 /**
  * Turns something the AI heard into an event.
  *
- * Radio speech is always heard. Other speech is heard when it is relayed through a holopad or camera, or when
+ * Only players and other Claude-played silicons are heard: NPC chatter is dropped. Radio speech is always heard. Other speech is heard when it is relayed through a holopad or camera, or when
  * the speaker is close to the AI core. The AI's own speech is skipped.
  */
 /datum/ai_api_brain/ai/proc/hear_speech(atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, relayed = FALSE)
 	if(!pawn || !speaker || !can_act())
 		return
-	if(is_own_speech(speaker))
+	if(is_own_speech(speaker) || !is_worth_hearing(speaker))
 		return
 	if(!radio_freq && !relayed && get_dist(speaker, pawn) > AI_API_SILICON_NEARBY_RANGE)
 		return

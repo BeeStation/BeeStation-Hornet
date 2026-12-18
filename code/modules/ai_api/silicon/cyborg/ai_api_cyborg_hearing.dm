@@ -14,7 +14,7 @@
 /datum/ai_api_brain/cyborg/proc/hear_speech(atom/movable/speaker, datum/language/message_language, raw_message, radio_freq)
 	if(!pawn || !speaker || !can_act())
 		return
-	if(is_own_speech(speaker))
+	if(is_own_speech(speaker) || !is_worth_hearing(speaker))
 		return
 	if(radio_freq)
 		if(radio_freq == FREQ_AI_PRIVATE && is_addressed_to_me(speaker, raw_message))

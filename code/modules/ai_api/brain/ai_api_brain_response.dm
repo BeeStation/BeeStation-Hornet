@@ -96,7 +96,7 @@
 	var/list/block = list(
 		"type" = "tool_result",
 		"tool_use_id" = tool_use_id,
-		"content" = copytext(result.text, 1, AI_API_MAX_TOOL_RESULT_LENGTH + 1) || "(no output)",
+		"content" = copytext(ai_api_strip_control_chars(result.text), 1, AI_API_MAX_TOOL_RESULT_LENGTH + 1) || "(no output)",
 	)
 	if(result.is_error)
 		block["is_error"] = TRUE

@@ -22,7 +22,7 @@
 	if(!istext(text) || !length(text))
 		return
 	// Whoever builds the text escapes speech, but a closing tag must never be able to end the event early.
-	text = replacetext(text, "</event", "&lt;/event")
+	text = replacetext(ai_api_strip_control_chars(text), "</event", "&lt;/event")
 	events += new /datum/ai_api_event(kind, text)
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_EVENT, "[kind]: [text]")
 	if(length(events) > AI_API_MAX_EVENTS)
@@ -48,4 +48,5 @@
 /// Returns a text content block.
 /datum/ai_api_brain/proc/make_text_block(text)
 	// The API rejects a request with an empty text block.
+	text = ai_api_strip_control_chars(text)
 	return list("type" = "text", "text" = length(text) ? text : AI_API_EMPTY_TEXT)

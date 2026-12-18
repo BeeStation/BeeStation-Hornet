@@ -25,7 +25,7 @@ GENERAL_PROTECT_DATUM(/datum/ai_api_request)
 	var/datum/callback/on_complete
 	/// TRUE once on_complete has been invoked.
 	var/completed = FALSE
-	/// JSON encoded request body, held until it is sent.
+	/// JSON encoded request body, held until the response is read so a rejected request can be saved.
 	var/body_json
 	/// Value for the anthropic-beta header, or null.
 	var/beta_header
@@ -50,7 +50,6 @@ GENERAL_PROTECT_DATUM(/datum/ai_api_request)
 /datum/ai_api_request/proc/send(endpoint, datum/ai_api_key/key_holder, timeout_seconds)
 	http = new()
 	http.prepare(RUSTG_HTTP_METHOD_POST, endpoint, body_json, key_holder.get_headers(beta_header), timeout_seconds = timeout_seconds)
-	body_json = null
 	started_at = REALTIMEOFDAY
 	http.begin_async()
 
@@ -74,8 +73,12 @@ GENERAL_PROTECT_DATUM(/datum/ai_api_request)
 	http = null
 	if(http_response.errored)
 		error = "network error: [copytext(http_response.error, 1, 200)]"
+		if(findtext(http_response.error, AI_API_RUSTG_CLIENT_ERROR_TEXT))
+			save_rejected_body()
 		return null
 	status_code = http_response.status_code
+	if(status_code >= AI_API_HTTP_CLIENT_ERROR_MIN && status_code <= AI_API_HTTP_CLIENT_ERROR_MAX)
+		save_rejected_body()
 	try
 		response = json_decode(http_response.body)
 	catch
@@ -102,3 +105,13 @@ GENERAL_PROTECT_DATUM(/datum/ai_api_request)
 	http = null
 	body_json = null
 	on_complete?.Invoke(src)
+
+/**
+ * Saves the body of a request the API rejected to the round's log folder, replacing the last one saved.
+ *
+ * rust-g drops the body of a 4xx response, so the API's explanation is lost and this is the only way to see what was
+ * wrong. The body never holds the key, which is only sent in a header.
+ */
+/datum/ai_api_request/proc/save_rejected_body()
+	if(body_json)
+		rustg_file_write(body_json, "[GLOB.log_directory]/[AI_API_REJECTED_REQUEST_FILE]")

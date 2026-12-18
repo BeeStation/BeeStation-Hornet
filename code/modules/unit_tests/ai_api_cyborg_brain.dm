@@ -1,5 +1,7 @@
 /// Name of the test cyborg. No other cyborg has either word.
 #define AI_API_CYBORG_TEST_NAME "Quasar 4471"
+/// Ckey given to the test speaker, so the brains treat it as a player. No client has it.
+#define AI_API_CYBORG_TEST_CKEY "aiapitestplayer"
 
 /// Spawns a cyborg with a brain pointed at it for the cyborg brain tests.
 /datum/unit_test/ai_api_cyborg_brain
@@ -16,12 +18,14 @@
 	TEST_ASSERT(!QDELETED(robot), "The test cyborg deleted itself while initialising.")
 	robot.real_name = AI_API_CYBORG_TEST_NAME
 	speaker = allocate(/mob/living/carbon/human/consistent, run_loc_floor_bottom_left)
+	speaker.ckey = AI_API_CYBORG_TEST_CKEY // Speech from mobs without a player is ignored.
 	brain = allocate(/datum/ai_api_brain/cyborg)
 	brain.pawn = robot
 
 /datum/unit_test/ai_api_cyborg_brain/Destroy()
 	// The brain must not try to detach from a pawn it never attached to.
 	brain?.pawn = null
+	speaker?.ckey = null
 	return ..()
 
 /// Checks which AI Private lines are meant for the cyborg.
@@ -71,4 +75,40 @@
 	TEST_ASSERT_EQUAL(ai_brain.get_model(), SSai_api.model, "An AI brain must use the main model.")
 	TEST_ASSERT(SSai_api.set_cyborg_model("not a model!"), "An invalid cyborg model id must be rejected.")
 
+/// Checks that speech from a mob without a player, like Poly, is ignored.
+/datum/unit_test/ai_api_cyborg_brain/npc_ignored
+
+/datum/unit_test/ai_api_cyborg_brain/npc_ignored/Run()
+	. = ..()
+	var/mob/living/carbon/human/npc = allocate(/mob/living/carbon/human/consistent, run_loc_floor_bottom_left)
+	brain.hear_speech(npc, /datum/language/common, "Quasar 4471, report in.", FREQ_AI_PRIVATE)
+	brain.hear_speech(npc, /datum/language/common, "Hello there.", null)
+	TEST_ASSERT_EQUAL(length(brain.events), 0, "Speech from a mob without a player must not be queued.")
+	brain.hear_speech(speaker, /datum/language/common, "Hello there.", null)
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "Nearby speech from a player must be queued.")
+
+/// Checks that damage queues one event, and that more damage straight after does not queue another.
+/datum/unit_test/ai_api_cyborg_brain/damage_event
+
+/datum/unit_test/ai_api_cyborg_brain/damage_event/Run()
+	. = ..()
+	brain.register_damage_signals(robot)
+	robot.adjustBruteLoss(10)
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "Damage must queue an event.")
+	var/datum/ai_api_event/event = brain.events[1]
+	TEST_ASSERT_EQUAL(event.kind, AI_API_EVENT_DAMAGE, "The event must be a damage event.")
+	robot.adjustBruteLoss(10)
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "Damage within the cooldown must not queue another event.")
+	brain.unregister_damage_signals(robot)
+
+/// Checks that control characters, which json_encode turns into invalid Unicode, are removed and other text is kept.
+/datum/unit_test/ai_api_cyborg_brain/control_chars
+
+/datum/unit_test/ai_api_cyborg_brain/control_chars/Run()
+	. = ..()
+	var/cleaned = ai_api_strip_control_chars("a[ascii2text(7)]b\tc\nd")
+	TEST_ASSERT_EQUAL(cleaned, "ab\tc\nd", "Control characters must be removed, tabs and newlines kept.")
+	TEST_ASSERT(!findtext(json_encode(list("t" = cleaned)), "\\udc"), "The cleaned text must encode without lone surrogates.")
+
 #undef AI_API_CYBORG_TEST_NAME
+#undef AI_API_CYBORG_TEST_CKEY

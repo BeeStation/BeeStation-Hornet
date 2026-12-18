@@ -4,6 +4,13 @@
 #define AI_API_VERSION "2026-10-21"
 /// Sent in place of empty text, because the API rejects empty text blocks.
 #define AI_API_EMPTY_TEXT "(empty)"
+/// rust-g reports a 4xx response as an error whose text holds this, without the body.
+#define AI_API_RUSTG_CLIENT_ERROR_TEXT "status code 4"
+/// Lowest and highest HTTP status of a client error.
+#define AI_API_HTTP_CLIENT_ERROR_MIN 400
+#define AI_API_HTTP_CLIENT_ERROR_MAX 499
+/// File in the round's log folder that holds the body of the last request the API rejected.
+#define AI_API_REJECTED_REQUEST_FILE "ai_api_rejected_request.json"
 /// Endpoint used when none is configured.
 #define AI_API_DEFAULT_ENDPOINT "https://api.anthropic.com/v1/messages"
 /// Model used when none is configured.
@@ -121,6 +128,8 @@
 #define AI_API_EVENT_TOOL_DONE "task"
 /// A reply from a mentor or admin to one of the AI's help tickets. Out-of-character guidance from server staff.
 #define AI_API_EVENT_STAFF "staff"
+/// The brain's own body took damage.
+#define AI_API_EVENT_DAMAGE "damage"
 /// Most events a brain keeps waiting. When full the oldest is dropped.
 #define AI_API_MAX_EVENTS 50
 

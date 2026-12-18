@@ -2420,6 +2420,7 @@
 #include "code\modules\ai_api\silicon\ai_api_silicon_channels.dm"
 #include "code\modules\ai_api\silicon\ai_api_silicon_context.dm"
 #include "code\modules\ai_api\silicon\ai_api_silicon_hearing.dm"
+#include "code\modules\ai_api\silicon\ai_api_silicon_reactions.dm"
 #include "code\modules\ai_api\silicon\awareness\ai_api_awareness_base.dm"
 #include "code\modules\ai_api\silicon\awareness\ai_api_awareness_cameras.dm"
 #include "code\modules\ai_api\silicon\awareness\ai_api_awareness_crew.dm"

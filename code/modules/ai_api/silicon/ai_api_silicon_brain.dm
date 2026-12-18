@@ -38,10 +38,12 @@
 /datum/ai_api_brain/silicon/proc/register_pawn_signals(mob/living/silicon/silicon_pawn)
 	RegisterSignal(silicon_pawn, COMSIG_SILICON_LAWS_CHANGED, PROC_REF(on_laws_changed))
 	RegisterSignal(silicon_pawn, COMSIG_MOB_LOGIN, PROC_REF(on_pawn_login))
+	register_damage_signals(silicon_pawn)
 
 /// Stops listening to everything register_pawn_signals() listens to.
 /datum/ai_api_brain/silicon/proc/unregister_pawn_signals(mob/living/silicon/silicon_pawn)
 	UnregisterSignal(silicon_pawn, list(COMSIG_SILICON_LAWS_CHANGED, COMSIG_MOB_LOGIN))
+	unregister_damage_signals(silicon_pawn)
 
 /// Humans have priority: a player logging into the AI ends the API's control.
 /datum/ai_api_brain/silicon/proc/on_pawn_login(datum/source)
