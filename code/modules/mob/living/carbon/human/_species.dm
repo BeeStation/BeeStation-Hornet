@@ -2003,7 +2003,7 @@ GLOBAL_LIST_EMPTY(features_by_species)
 			SPECIES_PERK_TYPE = SPECIES_POSITIVE_PERK,
 			SPECIES_PERK_ICON = "biohazard",
 			SPECIES_PERK_NAME = "Asymptomatic",
-			SPECIES_PERK_DESC = "[plural form] don't suffer any effects from viruses and diseases, but can spread them to other species.  Be careful!",
+			SPECIES_PERK_DESC = "[plural_form] don't suffer any effects from viruses and diseases, but can spread them to other species.  Be careful!",
 		))
 		
 	return to_add
