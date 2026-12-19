@@ -45,4 +45,4 @@ Needs your wrench (and the RPD to replace), and you next to the device. **Call i
 - **Wrong direction** on a pump or valve piece: it joins nothing. Unwrench it and rebuild it facing the right way.
 - Cutting a live loop open vents gas. Tell your AI first and keep out of fire and plasma.
 
-For the supermatter loop see `supermatter_basics`.
+For the supermatter loop and the upgraded layout see "Upgrading the setup" in `supermatter_basics`.

@@ -1,5 +1,5 @@
 /**
- * Plans a walk without the pathfinder (see ai_api_cyborg_route_search.dm). The pathfinder sees a closed firelock or
+ * Plans a walk without the pathfinder (see ai_api_cyborg_route_search.dm), as a job of the work subsystem (ai_api_cyborg_route_job.dm). The pathfinder sees a closed firelock or
  * a bolted airlock as a wall, but a cyborg can open both (the move opens them as it reaches them), so the plan goes
  * through them and records each as a leg. Space is walked where the cyborg can push off or has thrusters.
  *
@@ -32,31 +32,6 @@
 	var/bare_space_steps = 0
 	/// TRUE if the search kept out a structure that stops robots but not the pathfinder, so the walk must follow this plan's tiles.
 	var/avoided_obstacle = FALSE
-
-/// Returns the plan for walking the cyborg to the goal tile.
-/proc/ai_api_cyborg_plan_route(mob/living/silicon/robot/borg, turf/goal)
-	var/datum/ai_api_cyborg_route/plan = new
-	var/turf/start = get_turf(borg)
-	plan.start = start
-	if(!start || !goal || start.z != goal.z)
-		plan.refusal = "No route: the destination is not on your level. Pick a place on your own level (cyborg_list_areas)."
-		return plan
-	if(start == goal)
-		return plan
-	var/goal_hazard = ai_api_cyborg_route_hazard(borg, goal)
-	if(goal_hazard)
-		plan.refusal = "Destination unsafe: [ai_api_cyborg_coordinate_text(goal)] is [goal_hazard]. Wait for it to clear (cyborg_look), or pick another place (cyborg_list_areas)."
-		return plan
-	var/list/access = ai_api_cyborg_access(borg)
-	var/flags = AI_API_BORG_ROUTE_ASSISTED_DOORS | ai_api_cyborg_space_flags(borg)
-	var/datum/ai_api_cyborg_search/search = ai_api_cyborg_run_search(borg, start, goal, access, flags)
-	plan.avoided_obstacle = search.avoided_obstacle
-	if(search.reached_goal)
-		plan.path = ai_api_cyborg_search_path(search, start, goal)
-		plan.finish(start)
-		return plan
-	ai_api_cyborg_plan_partial(borg, plan, search, goal, access, flags)
-	return plan
 
 /// Fills in what follows from the path: the doors to open and the space it crosses.
 /datum/ai_api_cyborg_route/proc/finish(turf/from)

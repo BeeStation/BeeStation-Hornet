@@ -65,9 +65,8 @@
 			entries += "[place]: [ai_api_cyborg_door_needs_help(door) ? "you open it as you walk" : "opens for you"]"
 	return list(entries, blockers)
 
-/// Returns a short explanation for the model of why the cyborg cannot walk to the goal, with what to do about it.
-/proc/ai_api_cyborg_describe_blockage(mob/living/silicon/robot/borg, turf/goal)
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, goal)
+/// Returns a short explanation for the model of why the cyborg cannot walk to the goal of the finished plan, with what to do about it.
+/proc/ai_api_cyborg_blockage_text(mob/living/silicon/robot/borg, datum/ai_api_cyborg_route/plan)
 	if(plan.refusal)
 		return plan.refusal
 	if(plan.partial_to)

@@ -1,7 +1,7 @@
 /**
  * Shows the AI how one of its cyborgs would walk to a place, so it can clear the way and give exact coordinates.
  *
- * Read-only: it plans a path with the pathfinder and changes nothing.
+ * Read-only: it plans a path in the work subsystem and changes nothing. The route arrives as an event when it is planned.
  */
 /datum/ai_api_tool/awareness/cyborg_route_check
 	name = "cyborg_route_check"
@@ -30,7 +30,24 @@
 	var/list/resolved = resolve_destination(ai, borg, destination_query)
 	if(istext(resolved))
 		return error(resolved)
-	return describe_route(ai, borg, resolved[1], resolved[2])
+	var/turf/goal = resolved[1]
+	var/header = "[strip_html_simple(borg.real_name, AI_API_COORD_MAX_QUERY_LENGTH)] [ai_api_coord_text(borg)] to [resolved[2]]"
+	if(get_turf(borg) == goal)
+		return success("[header]: already there.")
+	var/job = ai_api_cyborg_queue_plan(borg, goal, CALLBACK(src, PROC_REF(deliver_route), ai, borg, header))
+	if(istext(job))
+		return error("[header]: [job]")
+	return success("[header]: route search queued. The route arrives as a task event when it is planned.")
+
+/// Tells the AI the planned route, or why there is none.
+/datum/ai_api_tool/awareness/cyborg_route_check/proc/deliver_route(mob/living/silicon/ai/ai, mob/living/silicon/robot/borg, header, datum/ai_api_work/cyborg_route/job)
+	if(QDELETED(ai) || QDELETED(borg) || !ai.ai_api_brain)
+		return
+	var/datum/ai_api_cyborg_route/plan = job.result
+	if(job.error_text || !plan)
+		ai.ai_api_brain.queue_event(AI_API_EVENT_TOOL_DONE, "[header]: the route search failed. Try cyborg_route_check again.")
+		return
+	ai.ai_api_brain.queue_event(AI_API_EVENT_TOOL_DONE, describe_route(ai, borg, header, plan))
 
 /// Returns the connected cyborg called query, or error text.
 /datum/ai_api_tool/awareness/cyborg_route_check/proc/find_cyborg(mob/living/silicon/ai/ai, query)
@@ -63,13 +80,9 @@
 	return "\"[query]\" is not coordinates, an area on the cyborg's level or a visible thing. Give \"x,y\" (for example from search_view), an area name from camera_list, or a name your eye can see."
 
 /// Returns the route text: the path, or if the cyborg cannot reach the goal, where it would get to and what blocks it. It is the plan the cyborg's own move follows.
-/datum/ai_api_tool/awareness/cyborg_route_check/proc/describe_route(mob/living/silicon/ai/ai, mob/living/silicon/robot/borg, turf/goal, label)
-	var/header = "[strip_html_simple(borg.real_name, AI_API_COORD_MAX_QUERY_LENGTH)] [ai_api_coord_text(borg)] to [label]"
-	if(get_turf(borg) == goal)
-		return success("[header]: already there.")
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, goal)
+/datum/ai_api_tool/awareness/cyborg_route_check/proc/describe_route(mob/living/silicon/ai/ai, mob/living/silicon/robot/borg, header, datum/ai_api_cyborg_route/plan)
 	if(plan.refusal)
-		return error("[header]: [plan.refusal]")
+		return "[header]: [plan.refusal]"
 	var/list/path = plan.path
 	var/list/lines = list()
 	if(plan.partial_to)
@@ -78,7 +91,7 @@
 	else
 		lines += "[header]: [length(path)] steps. [plan.tube_from ? plan.describe_tube() : ""]Via [describe_waypoints(path)].[plan.describe_space()]"
 	lines += ai_api_route_door_lines(ai, borg, path)
-	return success(lines.Join("\n"))
+	return lines.Join("\n")
 
 /// Returns the waypoints of a path as "(x,y) (x,y) ...", ending with the last tile.
 /datum/ai_api_tool/awareness/cyborg_route_check/proc/describe_waypoints(list/path)

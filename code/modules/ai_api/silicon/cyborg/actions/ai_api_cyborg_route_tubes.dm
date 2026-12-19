@@ -63,49 +63,6 @@
 		return null
 	return list(station, approach, end, exit)
 
-/// Tries to finish a plan that cannot reach its goal on foot with one tube ride: walk to a station, ride, walk on. Returns TRUE if that gets closer to the goal than walking alone, and the plan is then filled in.
-/proc/ai_api_cyborg_plan_via_tube(mob/living/silicon/robot/borg, datum/ai_api_cyborg_route/plan, datum/ai_api_cyborg_search/search, turf/goal, list/access, flags)
-	var/turf/start = plan.start
-	var/best_distance = ai_api_cyborg_squared_distance(ai_api_cyborg_closest_reached(search, start, goal), goal)
-	var/best_cost = INFINITY
-	var/list/best_ride
-	var/datum/ai_api_cyborg_search/best_search
-	var/turf/best_end
-	for(var/obj/structure/transit_tube/station/station as anything in ai_api_cyborg_tube_stations(start.z))
-		var/list/ride = ai_api_cyborg_tube_ride(station)
-		if(!ride || isnull(search.cost[ride[2]]))
-			continue
-		var/turf/exit = ride[4]
-		var/datum/ai_api_cyborg_search/onward = ai_api_cyborg_run_search(borg, exit, goal, access, flags)
-		var/turf/end = onward.reached_goal ? goal : ai_api_cyborg_closest_reached(onward, exit, goal)
-		var/distance = ai_api_cyborg_squared_distance(end, goal)
-		var/total = search.cost[ride[2]] + AI_API_BORG_TUBE_STEP_COST + (onward.cost[end] || 0)
-		if(distance > best_distance || (distance == best_distance && total >= best_cost))
-			continue
-		best_distance = distance
-		best_cost = total
-		best_ride = ride
-		best_search = onward
-		best_end = end
-	if(!best_ride)
-		return FALSE
-	var/turf/approach = best_ride[2]
-	var/turf/exit = best_ride[4]
-	var/list/before = ai_api_cyborg_search_path(search, start, approach)
-	var/list/after = ai_api_cyborg_search_path(best_search, exit, best_end)
-	plan.path = before + exit + after
-	plan.legs = ai_api_cyborg_door_legs(start, before) + list(list(approach, best_ride[1], exit, best_ride[3])) + ai_api_cyborg_door_legs(exit, after)
-	var/list/counted = ai_api_cyborg_count_space(plan.path)
-	plan.space_steps = counted[1]
-	plan.bare_space_steps = counted[2]
-	plan.tube_from = best_ride[1]
-	plan.tube_to = best_ride[3]
-	if(best_end != goal)
-		plan.partial_to = best_end
-		plan.short_by = get_dist(best_end, goal)
-		plan.blocker = ai_api_cyborg_describe_blocker(borg, best_search, exit, goal, access, best_end)
-	return TRUE
-
 /// Walks the cyborg into the station to board its pod. A shut station is opened first, and this is called again.
 /proc/ai_api_cyborg_board_tube(mob/living/silicon/robot/borg, obj/structure/transit_tube/station/station)
 	if(QDELETED(borg) || QDELETED(station))
@@ -196,8 +153,20 @@
 	var/mob/living/silicon/robot/borg = get_charged_borg(brain)
 	if(!istype(borg))
 		return borg
+	var/job = ai_api_cyborg_queue_plan(borg, null, CALLBACK(src, PROC_REF(describe_stations), borg), TRUE)
+	if(istext(job))
+		return error(job)
+	return success("Searching the station for tube stations you can walk to. You are told the list when it is ready.")
+
+/// Tells the cyborg's brain the tube stations of its level, once the search of what it can reach is done.
+/datum/ai_api_tool/borg_action/list_transit/proc/describe_stations(mob/living/silicon/robot/borg, datum/ai_api_work/cyborg_route/job)
+	if(QDELETED(borg))
+		return
+	var/datum/ai_api_cyborg_search/search = job.result
+	if(job.error_text || !search)
+		ai_api_cyborg_task_finished(borg, "The search for tube stations failed. Try cyborg_list_transit again.")
+		return
 	var/turf/start = get_turf(borg)
-	var/datum/ai_api_cyborg_search/search = ai_api_cyborg_run_search(borg, start, null, ai_api_cyborg_access(borg), AI_API_BORG_ROUTE_ASSISTED_DOORS | ai_api_cyborg_space_flags(borg))
 	var/list/lines = list()
 	for(var/obj/structure/transit_tube/station/station as anything in ai_api_cyborg_tube_stations(start.z))
 		var/list/ride = ai_api_cyborg_tube_ride(station)
@@ -208,5 +177,6 @@
 		if(length(lines) >= AI_API_BORG_ROUTE_MAX_AREAS * 2)
 			break
 	if(!length(lines))
-		return success("There are no transit tube stations on your level.")
-	return success("Transit tube stations (cyborg_move_to a station's board-from tile, then cyborg_move_to the far side; a route rides one automatically when you cannot walk):\n[lines.Join("\n")]")
+		ai_api_cyborg_task_finished(borg, "There are no transit tube stations on your level.")
+		return
+	ai_api_cyborg_task_finished(borg, "Transit tube stations (cyborg_move_to a station's board-from tile, then cyborg_move_to the far side; a route rides one automatically when you cannot walk):\n[lines.Join("\n")]")

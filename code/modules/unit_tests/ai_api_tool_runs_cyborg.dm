@@ -117,6 +117,7 @@
 	if(must_refuse)
 		TEST_ASSERT(result.is_error, "[tool_name] must refuse with [label] when the cyborg cannot act, but said: [result.text]")
 		return
+	ai_api_test_finish_queued_plans() // A move tool queues its route search: let it finish, as the work subsystem would, so the walk has started.
 	var/datum/ai_controller/ai_api_cyborg/controller = ai_api_get_cyborg_controller(robot)
 	if(!result.is_error && !findtext(result.text, "already", 1, 0))
 		TEST_ASSERT(controller?.task_kind, "[tool_name] reported success with [label] but started no task: [result.text]")
@@ -125,6 +126,7 @@
 /// Stops any task and lets go of anything the cyborg pulls.
 /datum/unit_test/ai_api_tool_runs_cyborg/proc/cleanup_tasks()
 	ai_api_get_cyborg_controller(robot)?.stop_task()
+	ai_api_cyborg_cancel_plans(robot)
 	robot.stop_pulling()
 
 /// Returns input that has the right shape and aims every name argument at sample_name.

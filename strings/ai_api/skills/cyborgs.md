@@ -33,7 +33,7 @@ audience: ai
 - **Guardian**: light security: zipties, mini energy gun, harm alarm, pepper cloud, security holosign.
 - **Syndicate Assault, Syndicate Medical, Saboteur, CentCom**: antagonist or special models. Treat them as special cases.
 - Hacked (emagged) cyborgs get extra modules per model and are no longer bound by their AI.
-- Policy: do not order a cyborg to pick a model without pressing need or a prior agreement.
+- Policy: do not order a cyborg to pick a model without pressing need or a prior agreement. Before you pick one, check the modules in use, threats and alerts; never duplicate a module unless the need is clear; threats call for Security, injuries for Medical. Without an AI, a cyborg follows the same rule itself.
 
 ## Practical
 - Check a cyborg's laws if it acts strangely; a lawsync from your own change reaches slaved cyborgs automatically.

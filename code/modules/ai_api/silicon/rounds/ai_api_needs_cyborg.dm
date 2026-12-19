@@ -72,6 +72,9 @@
 	if(!target)
 		board.remove_need(need)
 		return error("[need.id] is already gone, so there is nothing to do. Take another need from your context.")
+	if(!need.is_breach_still_open())
+		board.remove_need(need)
+		return error("[need.id] is already sealed or holds air again, so there is nothing to do. Take another need from your context.")
 	if(!board.claim(need, brain))
 		return error("[need.id] was already taken by another unit. Take another need from your context.")
 	var/turf/target_turf = get_turf(target)
@@ -81,21 +84,23 @@
 	if(walk.is_error)
 		board.release(need)
 		return error("You cannot reach [need.id] now: [walk.text]")
-	return success("Took [borg_brain.describe_need(need)]. Target [handle_tag(borg, target)]. [walk.text] [get_kind_hint(need.kind)][get_job_note(borg_brain.open_request_job(need))]")
+	return success("Took [borg_brain.describe_need(need)]. Target [handle_tag(borg, target)]. [walk.text] [get_kind_hint(need)][get_job_note(borg_brain.open_request_job(need))]")
 
 /// Takes a request whose place is unknown: there is nowhere to walk, so the cyborg must ask the person where they are.
 /datum/ai_api_tool/borg_action/take_need/proc/take_request_without_place(datum/ai_api_needs_board/board, datum/ai_api_need/need, datum/ai_api_brain/cyborg/borg_brain)
 	if(!board.claim(need, borg_brain))
 		return error("[need.id] was already taken by another unit. Take another need from your context.")
-	return success("Took [borg_brain.describe_need(need)]. Nobody knows where they are: ask them on the radio, then go. [get_kind_hint(need.kind)][get_job_note(borg_brain.open_request_job(need))]")
+	return success("Took [borg_brain.describe_need(need)]. Nobody knows where they are: ask them on the radio, then go. [get_kind_hint(need)][get_job_note(borg_brain.open_request_job(need))]")
 
 /// Returns a sentence about the job opened for a request, or nothing.
 /datum/ai_api_tool/borg_action/take_need/proc/get_job_note(datum/ai_api_job/job)
 	return job ? " Job [job.get_tag()] tracks it." : ""
 
-/// Returns what to do on arrival for a kind of need.
-/datum/ai_api_tool/borg_action/take_need/proc/get_kind_hint(kind)
-	switch(kind)
+/// Returns what to do on arrival for the need.
+/datum/ai_api_tool/borg_action/take_need/proc/get_kind_hint(datum/ai_api_need/need)
+	if(need.breach_place)
+		return "The hole is the open space at [ai_api_turf_coordinates(need.get_breach_turf())], beside the floor you walk to. Patch it with your items (cyborg_use_tool_on). If you cannot find it, call cyborg_drop_need with not_found true."
+	switch(need.kind)
 		if(AI_API_NEED_MEDICAL)
 			return "On arrival treat them with your items (cyborg_use_tool_on)."
 		if(AI_API_NEED_ENGINEERING)

@@ -36,5 +36,6 @@ When you warn, also pull your cyborgs out and send some in for the hurt: `silico
 ## Do not
 - Max pressure is right for the `External Gas to Loop` injection pumps only. Do not raise other pumps blindly, and stop the injection if the chamber holds near 1800 moles: too much gas causes a singularity delamination.
 - Never run more than 1 emitter on the default loop.
+- Pipe upgrades are fine (`supermatter_basics`), but do not take a pump or pipe out while the crystal is delaminating or hot unless the replacement is ready to lay at once.
 - Do not send crew or cyborgs into the chamber while zaps are happening (power over 5000), or when integrity is below 25%.
 - Do not announce a false alarm: check the reading first.

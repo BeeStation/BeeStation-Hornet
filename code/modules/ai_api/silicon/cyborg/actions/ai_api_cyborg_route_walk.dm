@@ -19,6 +19,10 @@
 	var/route_replan_needed = FALSE
 	/// Times the route was planned again during the running move.
 	var/route_replans = 0
+	/// The job of the work subsystem that is planning the route again or looking for what blocks the move, or null. While it runs the cyborg waits where it stands.
+	var/datum/ai_api_work/cyborg_route/route_job
+	/// What blocked the plan of the running move, as the plan said it, for failures that cannot wait for a new search. Empty if nothing did.
+	var/route_blockage_note = ""
 
 /// Takes the plan for the running move: its doors, and its tiles if it crosses space.
 /datum/ai_controller/ai_api_cyborg/proc/set_route_plan(datum/ai_api_cyborg_route/plan)
@@ -29,6 +33,7 @@
 	route_follows_plan = route_uses_space || plan.avoided_obstacle
 	route_replan_needed = FALSE
 	hop_walk_path = null
+	route_blockage_note = plan.partial_to ? "[plan.describe_partial(TRUE)] " : ""
 
 /// Forgets the route of the running move.
 /datum/ai_controller/ai_api_cyborg/proc/reset_route_walk()
@@ -39,9 +44,23 @@
 	hop_walk_path = null
 	route_replan_needed = FALSE
 	route_replans = 0
+	route_blockage_note = ""
+	cancel_route_job()
 
-/// Plans the running move again from where the cyborg is. Returns FALSE and sets route_failure if it cannot go on.
-/datum/ai_controller/ai_api_cyborg/proc/replan_route()
+/datum/ai_controller/ai_api_cyborg/Destroy(force)
+	cancel_route_job()
+	return ..()
+
+/// Cancels the route job the controller waits for, without telling anyone.
+/datum/ai_controller/ai_api_cyborg/proc/cancel_route_job()
+	if(route_job)
+		SSai_api_work.cancel_work(route_job, TRUE)
+		route_job = null
+
+/// Starts planning the running move again from where the cyborg is, as a job of the work subsystem. Returns FALSE and sets route_failure if it cannot go on. Returns TRUE if the job runs.
+/datum/ai_controller/ai_api_cyborg/proc/start_replan()
+	if(route_job)
+		return TRUE
 	var/mob/living/silicon/robot/borg = get_borg()
 	var/atom/target = blackboard[BB_API_BORG_MOVE_TARGET]
 	if(!borg || QDELETED(target))
@@ -49,14 +68,50 @@
 	if(++route_replans > AI_API_BORG_MAX_REPLANS)
 		route_failure = "Could not keep to the route: you were pushed or drifted off it [route_replans - 1] times. Stop with cyborg_stop, get hold of something fixed, and try cyborg_move_to again."
 		return FALSE
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, get_turf(target))
-	if(plan.refusal)
-		route_failure = plan.refusal
+	var/job = ai_api_cyborg_queue_plan(borg, get_turf(target), CALLBACK(src, PROC_REF(on_replanned)))
+	if(istext(job))
+		route_failure = job
 		return FALSE
-	set_route_plan(plan)
-	if(plan.needs_thrusters())
-		ai_api_cyborg_prepare_thrusters(borg)
+	route_job = job
 	return TRUE
+
+/// Takes the route found by the job started with start_replan, or ends the move with the reason.
+/datum/ai_controller/ai_api_cyborg/proc/on_replanned(datum/ai_api_work/cyborg_route/job)
+	if(route_job != job)
+		return
+	route_job = null
+	var/datum/ai_api_cyborg_route/plan = job.result
+	if(job.error_text || !plan || plan.refusal)
+		fail_task(job.error_text || plan?.refusal || "The route could not be planned again.")
+		return
+	set_route_plan(plan)
+	clear_blackboard_key(BB_API_BORG_MOVE_HOP)
+	var/mob/living/silicon/robot/borg = get_borg()
+	if(borg && plan.needs_thrusters())
+		ai_api_cyborg_prepare_thrusters(borg)
+
+/// Ends the move as failed with the text the composer makes from what blocks the way, found by a new search of the work subsystem. The composer is called with the blockage text, which is empty if it cannot be found.
+/datum/ai_controller/ai_api_cyborg/proc/fail_after_blockage_search(datum/callback/composer)
+	var/mob/living/silicon/robot/borg = get_borg()
+	var/atom/target = blackboard[BB_API_BORG_MOVE_TARGET]
+	if(!borg || QDELETED(target))
+		fail_task(composer.Invoke(""))
+		return
+	cancel_route_job()
+	var/job = ai_api_cyborg_queue_plan(borg, get_turf(target), CALLBACK(src, PROC_REF(on_blockage_found), composer))
+	if(istext(job))
+		fail_task(composer.Invoke(""))
+		return
+	route_job = job
+
+/// Ends the move with the composed failure once the search for what blocks it is done.
+/datum/ai_controller/ai_api_cyborg/proc/on_blockage_found(datum/callback/composer, datum/ai_api_work/cyborg_route/job)
+	if(route_job != job)
+		return
+	route_job = null
+	var/mob/living/silicon/robot/borg = get_borg()
+	var/blockage = (job.error_text || !borg || !job.result) ? "" : ai_api_cyborg_blockage_text(borg, job.result)
+	fail_task(composer.Invoke(blockage))
 
 /// Returns the next hop along the planned route toward the point on it (the end of the route if null), or null if the route cannot go on (route_failure says why).
 /datum/ai_controller/ai_api_cyborg/proc/get_path_hop(turf/point)
@@ -64,10 +119,8 @@
 	var/turf/here = get_turf(borg)
 	var/here_index = (here == route_start) ? 0 : route_path.Find(here)
 	if(route_replan_needed || (!here_index && here != route_start))
-		if(!replan_route())
-			return null
-		here_index = 0 // The new plan starts here.
-		point = null
+		start_replan() // The new plan comes when the job is done; the cyborg waits meanwhile.
+		return null
 	var/end_index = point ? route_path.Find(point) : 0
 	if(!end_index)
 		end_index = length(route_path)

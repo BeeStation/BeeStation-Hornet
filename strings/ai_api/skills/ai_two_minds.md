@@ -25,6 +25,9 @@ Call `tell_planner` only for a decision, a plan, work for 2 or more cyborgs, a l
 ## Planner: handing work back
 Decide, then give the steps to the front desk with `tell_front_desk`. `standing=true` keeps an instruction in its context until you clear it with `clear=true` and its id (S1, S2...). Use one for work that repeats ("treat Tye with bicaridine until above 50%") or for a condition ("if the engine passes 400 K, tell me"), and clear it when done. Never ask it for routine reports ("report every few minutes"). Without `standing` it is a note for the next wave; `urgent` reaches it at once. Give cyborgs work with `assign_job`, which pings them until they close it. Binary is for talk. The digest in your state shows what the front desk did since you last ran: do not repeat it.
 
+## Cyborg modules
+A cyborg with no module that asks which to take goes to the planner as an urgent `module_decision` event, with the modules in use, threat signs and the alert level. The front desk tells it on Binary to stand by and never names a module. The planner chooses and tells the cyborg.
+
 ## Notes and events
 Notes appear as `<internal from="...">` and are never heard in game: never repeat them in speech, on the radio or on Binary. Events marked `for_planner` are information for the front desk only: the planner handles them, so do not act on them unless asked. If the planner is paused, the front desk is told once: keep the station safe within your own tools and do not do the planner's work.
 

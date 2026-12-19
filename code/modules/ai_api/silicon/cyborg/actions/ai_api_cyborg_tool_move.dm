@@ -32,19 +32,26 @@
 	if(!destination_turf || destination_turf.z != borg.z)
 		return error("[label] is not on your level, so you cannot walk there. Pick something on your own level.")
 	var/straight = get_dist(borg, destination_turf)
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, destination_turf)
+	ai_api_cyborg_cancel_plans(borg) // A new order replaces the old route search.
+	var/queued = ai_api_cyborg_plan_then(borg, destination_turf, CALLBACK(src, PROC_REF(start_walk), borg, target, label, straight))
+	if(istext(queued))
+		return error(queued)
+	return success("Route search queued: you start moving to [label] when it finishes, and you are told if there is no way.")
+
+/// Starts the walk once its route is planned. Returns what the cyborg is told: the walk begun, or why there is no way.
+/datum/ai_api_tool/borg_action/move_to/proc/start_walk(mob/living/silicon/robot/borg, atom/target, label, straight, datum/ai_api_cyborg_route/plan)
 	if(plan.refusal)
-		return error("Cannot go to [label]. [plan.refusal]")
+		return "Cannot go to [label]. [plan.refusal]"
 	var/datum/ai_controller/ai_api_cyborg/controller = get_controller(borg)
 	var/atom/walk_target = plan.partial_to || target
 	var/success_text = plan.partial_to ? "Arrived at [ai_api_cyborg_coordinate_text(plan.partial_to)], the closest reachable tile to [label]. Blocked by: [plan.blocker]" : "Arrived at [label]."
-	if(!controller?.start_task(AI_API_BORG_TASK_MOVE, walk_target, "Moving to [label]", success_text, ai_api_cyborg_move_timeout(borg, max(straight, length(plan.path)))))
-		return error("You cannot go to [label]: it vanished or you cannot start a task now. Pick another destination.")
+	if(QDELETED(walk_target) || !controller?.start_task(AI_API_BORG_TASK_MOVE, walk_target, "Moving to [label]", success_text, ai_api_cyborg_move_timeout(borg, max(straight, length(plan.path)))))
+		return "You cannot go to [label]: it vanished or you cannot start a task now. Pick another destination."
 	controller.set_route_plan(plan)
 	var/switched_on = plan.needs_thrusters() && ai_api_cyborg_prepare_thrusters(borg)
 	var/steps = length(plan.path)
 	var/doors_text = length(plan.legs) ? ", opening [length(plan.legs)] door\s on the way" : ""
 	var/walk_text = "[steps] steps ([straight] tiles straight), about [ai_api_cyborg_travel_seconds(borg, steps)]s[doors_text]."
 	if(plan.partial_to)
-		return success("[plan.describe_partial()] Walking there: [walk_text][plan.describe_space(switched_on)] You are told when you arrive or fail.")
-	return success("Moving to [label]: [walk_text][plan.describe_space(switched_on)] You are told when you arrive or fail.")
+		return "[plan.describe_partial()] Walking there: [walk_text][plan.describe_space(switched_on)] You are told when you arrive or fail."
+	return "Moving to [label]: [walk_text][plan.describe_space(switched_on)] You are told when you arrive or fail."

@@ -8,7 +8,13 @@ Every station map (Box, Meta, Kilo, Delta, Cardinal, Flan, Rad, Echo) has exactl
 
 ## Lasers and the loop (engineer know-how)
 - **The default pipe layout supports only 1 emitter (laser) firing.** More than one adds power faster than the loop cools it, and the crystal delaminates easily. Run one emitter, never all.
-- **Pumps on the cooling loop slow it.** Replacing them with plain pipes moves gas instantly and cools far better. Do it with an engineering cyborg before the engine is hot: see `borg_pipe_laying`.
+- **Pumps on the cooling loop slow it.** See "Upgrading the setup" below.
+
+## Upgrading the setup
+Upgrading by replacing pipes is safe and allowed. Do it with an engineering cyborg (`borg_pipe_laying`), and keep the loop complete while you work.
+- The space cooling loop and every thermomachine (freezer) cool all the gas in any pipenet they are connected to. So join pipes straight onto the cooling loop or thermomachines. That works much better than routing through pumps or valves, which slow the flow and split the pipenet.
+- The upgraded layout runs scrubbers, then filters, then vents. Put cooling on one of the pipenets between them: either between the scrubbers and the filters, or between the filters and the vents.
+- Check `supermatter_checklist` afterwards.
 
 ## Integrity and alerts
 - Integrity % = 100 minus damage. The crystal delaminates when damage goes above 100 (integrity 0).

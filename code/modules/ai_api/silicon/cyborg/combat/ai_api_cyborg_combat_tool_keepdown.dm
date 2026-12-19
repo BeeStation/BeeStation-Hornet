@@ -44,7 +44,22 @@
 	var/list/destination = resolve_drag_destination(borg, input)
 	if(istype(destination, /datum/ai_api_tool_result))
 		return destination
-	return start_job(borg, victim, resolved[2], method, destination)
+	if(!destination)
+		return start_job(borg, victim, resolved[2], method, destination)
+	ai_api_cyborg_cancel_plans(borg)
+	var/queued = ai_api_cyborg_plan_then(borg, get_turf(destination[1]), CALLBACK(src, PROC_REF(start_after_plan), borg, victim, resolved[2], method, destination))
+	if(istext(queued))
+		return error(queued)
+	return success("Route search queued: once the way to [destination[2]] is planned you start keeping [resolved[2]] down. You are told if there is no way.")
+
+/// Starts the keep-down once the way for the drag is planned. Returns what the cyborg is told.
+/datum/ai_api_tool/borg_action/keep_down/proc/start_after_plan(mob/living/silicon/robot/borg, mob/living/victim, victim_name, method, list/destination, datum/ai_api_cyborg_route/plan)
+	if(plan.refusal || plan.partial_to)
+		return "Cannot drag anyone to [destination[2]]: [plan.refusal || "the way is blocked. [plan.describe_partial(TRUE)]"] Pick a destination you can reach."
+	if(borg.ai_api_keepdown_job || QDELETED(victim))
+		return "The keep-down of [victim_name] could not start: you are already keeping someone down, or they are gone."
+	var/datum/ai_api_tool_result/started = start_job(borg, victim, victim_name, method, destination)
+	return started.text
 
 /// Returns list(atom, label) of the "to" argument, null if there is none, or an error result.
 /datum/ai_api_tool/borg_action/keep_down/proc/resolve_drag_destination(mob/living/silicon/robot/borg, list/input)
@@ -54,9 +69,6 @@
 	var/list/destination = destination_resolver.resolve_destination(borg, text)
 	if(istype(destination, /datum/ai_api_tool_result))
 		return destination
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, get_turf(destination[1]))
-	if(plan.refusal || plan.partial_to)
-		return error("Cannot drag anyone to [destination[2]]: [plan.refusal || "the way is blocked. [plan.describe_partial(TRUE)]"] Pick a destination you can reach.")
 	return destination
 
 /// Ends the running keep-down.

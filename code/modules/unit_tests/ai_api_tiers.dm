@@ -366,3 +366,44 @@
 	for(var/index in 1 to length)
 		note += "a"
 	return note
+
+/// Checks that a question of a cyborg with no model wakes the planner urgently, once, and that the front desk is told the planner has it.
+/datum/unit_test/ai_api_tiers_module_routing
+
+/datum/unit_test/ai_api_tiers_module_routing/Run()
+	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
+	var/mob/living/silicon/robot/borg = allocate(/mob/living/silicon/robot, run_loc_floor_bottom_left)
+	var/mob/living/silicon/robot/stranger = allocate(/mob/living/silicon/robot, run_loc_floor_bottom_left)
+	var/list/pair = ai_api_tiers_test_pair(ai)
+	var/datum/ai_api_brain/ai/front_desk = pair[1]
+	var/datum/ai_api_brain/ai/planner/planner = pair[2]
+	TEST_ASSERT(ai_api_tiers_is_modelless(borg), "A new cyborg has no model.")
+	stranger.set_connected_ai(null) // New cyborgs link to an AI by themselves.
+	borg.set_connected_ai(ai)
+	front_desk.hear_binary(stranger, "which module?")
+	TEST_ASSERT_EQUAL(length(planner.events), 0, "A cyborg that is not this AI's must not wake the planner.")
+	front_desk.hear_binary(borg, "which module?")
+	TEST_ASSERT_EQUAL(length(planner.events), 1, "A modelless cyborg's question must reach the planner.")
+	var/datum/ai_api_event/decision = planner.events[1]
+	TEST_ASSERT_EQUAL(decision.kind, AI_API_EVENT_MODULE_DECISION, "The planner gets a module decision.")
+	TEST_ASSERT_EQUAL(decision.priority, AI_API_PRIORITY_URGENT, "The module decision is urgent.")
+	TEST_ASSERT(findtext(decision.text, "Modules in use:") && findtext(decision.text, "Threat signs:") && findtext(decision.text, "Alert level:"), "The decision shows the counts, threats and alert level.")
+	front_desk.hear_binary(borg, "hello?")
+	TEST_ASSERT_EQUAL(length(planner.events), 1, "The same cyborg asking again within the cooldown must not wake the planner twice.")
+	var/found_info = FALSE
+	for(var/datum/ai_api_event/event as anything in front_desk.events)
+		if(event.kind == AI_API_EVENT_PLANNER_INFO && findtext(event.text, AI_API_EVENT_MODULE_DECISION))
+			found_info = TRUE
+	TEST_ASSERT(found_info, "The front desk must be told its planner handles the module decision.")
+	ai_api_tiers_test_release(front_desk, planner)
+
+/// Checks the module counts, and the words that count as a threat sign.
+/datum/unit_test/ai_api_tiers_module_counts
+
+/datum/unit_test/ai_api_tiers_module_counts/Run()
+	TEST_ASSERT_EQUAL(ai_api_tiers_format_module_counts(list("Engineering", "Medical", "Security"), list("Engineering", "Engineering", "Medical")), "Engineering x2, Medical x1, Security x0", "Each module is counted, with zero for the unused ones.")
+	TEST_ASSERT_EQUAL(ai_api_tiers_format_module_counts(list(), list()), "none to choose from", "No choices are said plainly.")
+	TEST_ASSERT(ai_api_tiers_is_threat_event("radio: <radio>Syndicate operative in Cargo!</radio>"), "A radio report of an operative is a threat sign.")
+	TEST_ASSERT(ai_api_tiers_is_threat_event("crew: Bob is dead in Medbay"), "A death is a sign.")
+	TEST_ASSERT(!ai_api_tiers_is_threat_event("radio: <radio>Lunch in the bar</radio>"), "Idle talk is not a threat sign.")
+	TEST_ASSERT(!ai_api_tiers_is_threat_event("internal: <internal>the syndicate</internal>"), "Private notes are not scanned.")

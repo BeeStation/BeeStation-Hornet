@@ -1,7 +1,7 @@
 /**
  * The station needs board: everything a idle cyborg could usefully do, in one shared list.
  *
- * The scan (ai_api_needs_scan.dm) rebuilds the board on a slow tick. Other systems add their own needs with add_need(),
+ * The scan (ai_api_needs_scan.dm) is a job on the work subsystem that rebuilds the board on a slow tick. Other systems add their own needs with add_need(),
  * for example a crew request. A need can be claimed by one brain at a time. A claim ends when the claimer dies, goes idle,
  * takes another need, or holds it too long.
  */
@@ -14,6 +14,10 @@
 	var/last_rebuild = 0
 	/// Counts rebuilds, so a need the scan stopped seeing can be told from one it still sees.
 	var/rebuild_number = 0
+	/// The scan running on the AI API work subsystem, or null. The board holds one at a time.
+	var/datum/ai_api_work/needs_scan/scan_job
+	/// Assoc list of need key to world.time until which the scan may not put that need back, for needs cyborgs could not find.
+	var/list/dismissed = list()
 
 /// Absolute var path so the subsystem file does not need editing. The board every brain shares.
 /datum/controller/subsystem/ai_api/var/datum/ai_api_needs_board/needs_board
@@ -35,6 +39,8 @@
 		return null
 	summary = copytext(replacetext(ai_api_strip_control_chars(summary), "\n", " "), 1, AI_API_NEEDS_MAX_SUMMARY + 1)
 	var/need_key = target ? "[kind]|[REF(target)]" : "[kind]|[summary]"
+	if(!external && dismissed[need_key] > world.time)
+		return null
 	var/datum/ai_api_need/need = find_by_key(need_key)
 	if(!need)
 		if(length(needs) >= AI_API_NEEDS_MAX_TOTAL || count_of_kind(kind) >= AI_API_NEEDS_MAX_PER_KIND && !external)
@@ -145,24 +151,69 @@
 		else if(need.target_ref && !need.get_target())
 			remove_need(need)
 
-/// Rebuilds the board from the station when it is due. Cheap to call often.
+/// Starts a scan when one is due, and closes breaches that were sealed since. Cheap to call often.
 /datum/ai_api_needs_board/proc/refresh_if_due()
+	drop_closed_breaches()
 	if(last_rebuild && world.time - last_rebuild < AI_API_NEEDS_REFRESH_INTERVAL)
 		expire_claims()
 		return
 	rebuild()
 
-/// Scans the station for needs, keeps the claims of needs it still sees and drops the ones it does not.
+/// Queues a scan of the station on the work subsystem, unless one is running. The needs change when it finishes.
 /datum/ai_api_needs_board/proc/rebuild()
+	if(scan_job)
+		return
+	var/datum/ai_api_work/needs_scan/job = new(src)
+	job.on_done = CALLBACK(src, PROC_REF(finish_scan))
+	if(SSai_api_work.queue_work(job) != TRUE)
+		qdel(job)
+		return
+	scan_job = job
 	last_rebuild = world.time
+
+/// Called when the scan job ends. A finished scan replaces the scanned needs; one that was cancelled or broke changes nothing.
+/datum/ai_api_needs_board/proc/finish_scan(datum/ai_api_work/needs_scan/job)
+	if(scan_job == job)
+		scan_job = null
+	if(!job.error_text)
+		apply_findings(job.findings)
+	qdel(job)
+
+/// Adds a need for each finding, keeps the claims of needs it sees again and drops the scanned needs that it does not.
+/datum/ai_api_needs_board/proc/apply_findings(list/findings)
 	rebuild_number++
-	scan_station()
+	for(var/list/finding as anything in findings)
+		var/atom/target = finding[3]
+		if(QDELETED(target))
+			continue
+		var/datum/ai_api_need/need = add_need(finding[1], finding[2], target, finding[4])
+		if(need)
+			need.breach_place = finding[5]
 	for(var/need_id in needs)
 		var/datum/ai_api_need/need = needs[need_id]
 		if(!need.external && need.last_seen != rebuild_number)
 			remove_need(need)
 	drop_dead_needs()
 	expire_claims()
+
+/// Removes the breach needs whose hole has been sealed or has stopped leaking.
+/datum/ai_api_needs_board/proc/drop_closed_breaches()
+	for(var/need_id in needs)
+		var/datum/ai_api_need/need = needs[need_id]
+		if(!need.is_breach_still_open())
+			remove_need(need)
+
+/// Handles a cyborg saying it could not find the need. Returns "closed" if the need is gone now, or "released" if it is free for others later.
+/datum/ai_api_needs_board/proc/report_not_found(datum/ai_api_need/need)
+	need.not_found_reports++
+	var/closed = !need.is_breach_still_open() || need.not_found_reports >= AI_API_NEEDS_NOT_FOUND_LIMIT
+	if(closed)
+		dismissed[need.key] = world.time + AI_API_NEEDS_DISMISS_TIME
+		remove_need(need)
+		return "closed"
+	need.skip_until = world.time + AI_API_NEEDS_NOT_FOUND_SKIP
+	release(need)
+	return "released"
 
 /**
  * Returns up to limit unclaimed needs that the model can do, nearest to the turf first. Needs another brain was asked for by name are left out for a while.
@@ -173,7 +224,7 @@
 	var/list/distances = list()
 	for(var/need_id in needs)
 		var/datum/ai_api_need/need = needs[need_id]
-		if(!need.is_unclaimed() || !need.fits_model(model_name) || !need.is_open_to(asker))
+		if(!need.is_unclaimed() || need.skip_until > world.time || !need.fits_model(model_name) || !need.is_open_to(asker))
 			continue
 		open += need
 		distances[need] = need.is_preferred_for(asker) ? -1 : need.get_distance_from(origin) // A request that names the asker comes first.

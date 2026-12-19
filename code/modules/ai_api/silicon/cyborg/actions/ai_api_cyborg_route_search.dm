@@ -6,7 +6,7 @@
  * goal is out of reach the planner can walk to the reached tile that is nearest to it.
  */
 
-/// What a route search found: how it got to each tile it reached and at what cost, and whether the goal was one of them.
+/// A route search that can be paused between calls to advance(): what it found so far (how it got to each tile and at what cost), and where it stopped.
 /datum/ai_api_cyborg_search
 	/// Tile reached -> the tile before it. The start points at itself.
 	var/list/came_from = list()
@@ -14,46 +14,82 @@
 	var/list/cost = list()
 	/// TRUE if the goal was reached.
 	var/reached_goal = FALSE
-	/// TRUE if a structure the pathfinder walks through but a robot cannot pass (plastic flaps) was kept out of the search, so the walk must follow this plan instead of the pathfinder.
+	/// TRUE if a structure the pathfinder walks through but a robot cannot pass (plastic flaps) or a tile the cyborg marked was kept out of the search, so the walk must follow this plan instead of the pathfinder.
 	var/avoided_obstacle = FALSE
-
-/// Returns the search from the start: the cheapest way to the goal if there is one, and every tile reached either way (up to the node limit).
-/proc/ai_api_cyborg_run_search(mob/living/silicon/robot/borg, turf/start, turf/goal, list/access, flags)
-	var/datum/ai_api_cyborg_search/search = new
-	search.came_from[start] = start
-	search.cost[start] = 0
-	var/list/buckets = list(list(start)) // Costs are small whole numbers, so the open tiles wait in one list per cost.
-	var/visited = 0
+	/// TRUE once the search has nothing more to do: it reached the goal or ran out of tiles or node budget.
+	var/finished = FALSE
+	/// The cyborg the search is for, who decides which tiles are passable.
+	var/mob/living/silicon/robot/borg
+	/// The tile the search aims at, or null to reach everything.
+	var/turf/goal
+	/// The access the cyborg's doors are judged by.
+	var/list/access
+	/// AI_API_BORG_ROUTE_* flags: what the search may walk through.
+	var/flags = 0
+	/// Open tiles waiting to be expanded, in one list per cost (costs are small whole numbers). Index is cost + 1.
+	var/list/buckets
+	/// The cost level being expanded.
 	var/level = 0
+	/// Index of the next tile to expand in the bucket of the current level.
+	var/position = 1
+	/// Tiles expanded so far.
+	var/visited = 0
+
+/// Sets the search up to run from the start. Nothing is searched until advance() is called.
+/datum/ai_api_cyborg_search/proc/begin(mob/living/silicon/robot/new_borg, turf/start, turf/new_goal, list/new_access, new_flags)
+	borg = new_borg
+	goal = new_goal
+	access = new_access
+	flags = new_flags
+	came_from[start] = start
+	cost[start] = 0
+	buckets = list(list(start))
+
+/// Expands at most budget tiles. Returns TRUE when the search is finished.
+/datum/ai_api_cyborg_search/proc/advance(budget)
+	if(finished)
+		return TRUE
+	var/expanded = 0
 	while(level < length(buckets))
 		var/list/bucket = buckets[level + 1]
-		for(var/turf/current as anything in bucket)
-			if(search.cost[current] != level)
+		while(position <= length(bucket))
+			var/turf/current = bucket[position++]
+			if(cost[current] != level)
 				continue // Reached again more cheaply.
 			if(current == goal)
-				search.reached_goal = TRUE
-				return search
+				reached_goal = TRUE
+				finished = TRUE
+				return TRUE
 			if(++visited > AI_API_BORG_PLAN_MAX_NODES)
-				return search
-			for(var/direction in GLOB.cardinals)
-				var/turf/next = get_step(current, direction)
-				if(!next)
-					continue
-				var/step_cost = ai_api_cyborg_step_cost(borg, next, goal, access, flags, current, search)
-				if(!step_cost)
-					continue
-				var/new_cost = level + step_cost
-				var/old_cost = search.cost[next]
-				if(!isnull(old_cost) && old_cost <= new_cost)
-					continue
-				search.cost[next] = new_cost
-				search.came_from[next] = current
-				while(length(buckets) <= new_cost)
-					buckets += list(list())
-				var/list/next_bucket = buckets[new_cost + 1]
-				next_bucket += next
+				finished = TRUE
+				return TRUE
+			expand(current)
+			if(++expanded >= budget)
+				return FALSE
 		level++
-	return search
+		position = 1
+	finished = TRUE
+	return TRUE
+
+/// Adds the tiles around the tile that the walk may enter to the open tiles, if they are reached cheaper than before.
+/datum/ai_api_cyborg_search/proc/expand(turf/current)
+	for(var/direction in GLOB.cardinals)
+		var/turf/next = get_step(current, direction)
+		if(!next)
+			continue
+		var/step_cost = ai_api_cyborg_step_cost(borg, next, goal, access, flags, current, src)
+		if(!step_cost)
+			continue
+		var/new_cost = level + step_cost
+		var/old_cost = cost[next]
+		if(!isnull(old_cost) && old_cost <= new_cost)
+			continue
+		cost[next] = new_cost
+		came_from[next] = current
+		while(length(buckets) <= new_cost)
+			buckets += list(list())
+		var/list/next_bucket = buckets[new_cost + 1]
+		next_bucket += next
 
 /// Returns the turfs of the way the search found to the tile, start excluded.
 /proc/ai_api_cyborg_search_path(datum/ai_api_cyborg_search/search, turf/start, turf/end)

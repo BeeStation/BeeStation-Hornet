@@ -47,6 +47,9 @@
 	if(borg_controller.is_riding_tube())
 		borg_controller.queue_behavior(/datum/ai_behavior/ai_api_borg_task/ride, BB_API_BORG_MOVE_TARGET)
 		return
+	if(borg_controller.route_job)
+		borg_controller.queue_behavior(/datum/ai_behavior/ai_api_borg_task/route_wait, BB_API_BORG_MOVE_TARGET)
+		return
 	var/atom/target = borg_controller.blackboard[BB_API_BORG_MOVE_TARGET]
 	if(borg_controller.needs_hops(target))
 		queue_hop(borg_controller)
@@ -59,6 +62,9 @@
 /// Walks to the next hop of a move that is too long for one path, or ends the move if there is no open tile toward the target.
 /datum/ai_planning_subtree/ai_api_cyborg_task/proc/queue_hop(datum/ai_controller/ai_api_cyborg/borg_controller)
 	if(!borg_controller.get_current_hop())
-		borg_controller.fail_task(borg_controller.get_hop_failure_text())
+		if(borg_controller.route_job)
+			borg_controller.queue_behavior(/datum/ai_behavior/ai_api_borg_task/route_wait, BB_API_BORG_MOVE_TARGET)
+			return
+		borg_controller.fail_hop()
 		return
 	borg_controller.queue_behavior(/datum/ai_behavior/ai_api_borg_task/move/hop, BB_API_BORG_MOVE_HOP)

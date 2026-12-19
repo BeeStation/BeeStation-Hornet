@@ -63,6 +63,9 @@
 	if(!ai_brain)
 		return
 	idle_reported = TRUE
+	if(is_default_model() && ai_brain.planner)
+		ai_brain.ask_planner_about_module(robot_pawn) // The planner chooses the module, with the counts and threats in front of it.
+		return
 	var/default_note = is_default_model() ? " It has no model yet. [get_existing_models_text()] Tell it which to choose." : ""
 	var/borg_name = ai_brain.escape_untrusted_text(robot_pawn.real_name, AI_API_SILICON_MAX_NAME_LENGTH)
 	var/area_name = ai_brain.escape_untrusted_text(get_area_name(robot_pawn, TRUE), AI_API_SILICON_MAX_NAME_LENGTH)

@@ -55,6 +55,20 @@
 /// Needs listed in a cyborg's context.
 #define AI_API_NEEDS_CONTEXT_LISTED 3
 
+/// Units of work the checklist of one supermatter costs the scan job.
+#define AI_API_NEEDS_SM_CHECK_COST 50
+
+// Hull breaches. A breach is a space turf that touches an open station floor on a cardinal side with nothing blocking air between them.
+
+/// A floor tile beside space that holds less than this pressure (kPa) is leaking, even if it has stopped moving.
+#define AI_API_BREACH_MAX_PRESSURE 50
+/// Number of "I cannot find it" reports after which a need is dropped for good.
+#define AI_API_NEEDS_NOT_FOUND_LIMIT 2
+/// A need a cyborg could not find is not offered again for this long.
+#define AI_API_NEEDS_NOT_FOUND_SKIP (3 MINUTES)
+/// A need dropped because it could not be found is not put back on the board for this long.
+#define AI_API_NEEDS_DISMISS_TIME (10 MINUTES)
+
 // Kinds of need.
 #define AI_API_NEED_MEDICAL "medical"
 #define AI_API_NEED_ENGINEERING "engineering"

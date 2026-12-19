@@ -19,16 +19,19 @@
 /// Event kind: a cyborg has been idle and waits for work. The front desk answers it.
 #define AI_API_EVENT_CYBORG_IDLE "cyborg_idle"
 
+/// Event kind: a cyborg with no model asks which module to take. The planner decides, urgently, with the counts and threats in the event.
+#define AI_API_EVENT_MODULE_DECISION "module_decision"
+
 /// Event kinds that always go to the planner: law changes, antagonist goals and objectives, core damage, time running short, watches and overdue jobs.
 #define AI_API_TIERS_PLANNER_EVENT_KINDS list( \
 	AI_API_EVENT_JOB_OVERDUE, AI_API_EVENT_JOB_NEW, AI_API_EVENT_TIME_SHORT, AI_API_EVENT_WATCH, \
-	AI_API_EVENT_LAW_CHANGE, AI_API_EVENT_MALF_INTRO, AI_API_EVENT_DAMAGE)
+	AI_API_EVENT_LAW_CHANGE, AI_API_EVENT_MALF_INTRO, AI_API_EVENT_DAMAGE, AI_API_EVENT_MODULE_DECISION)
 /// Text in a job ping that marks the job as an objective (law 0). Only objective pings go to the planner; the front desk handles the rest.
 #define AI_API_TIERS_OBJECTIVE_MARK "(objective)"
 /// Text in a job closing event that marks the job as failed. A failed job goes to the planner; a completed one stays with the front desk.
 #define AI_API_TIERS_FAILED_MARKS list(" as [AI_API_JOB_FAILED]:", " [AI_API_JOB_FAILED] job ")
 /// Planner event kinds that are still queued for the planner while it is paused, because it must read them when it is back.
-#define AI_API_TIERS_BUSY_QUEUED_KINDS list(AI_API_EVENT_LAW_CHANGE, AI_API_EVENT_MALF_INTRO, AI_API_EVENT_JOB_CLOSED, AI_API_EVENT_TIME_SHORT)
+#define AI_API_TIERS_BUSY_QUEUED_KINDS list(AI_API_EVENT_LAW_CHANGE, AI_API_EVENT_MALF_INTRO, AI_API_EVENT_JOB_CLOSED, AI_API_EVENT_TIME_SHORT, AI_API_EVENT_MODULE_DECISION)
 
 /// Planner wakes within this long of each other go out in one wave.
 #define AI_API_TIERS_COALESCE_WINDOW (3 SECONDS)
@@ -38,6 +41,20 @@
 #define AI_API_TIERS_INFO_MAX_EVENTS 10
 /// An information event nobody has read after this long is dropped.
 #define AI_API_TIERS_INFO_LIFETIME (3 MINUTES)
+
+/// A cyborg with no model that asks again within this long is not sent to the planner again.
+#define AI_API_TIERS_MODULE_ASK_COOLDOWN (60 SECONDS)
+/// Event kinds the module decision block searches for signs of a threat or of injuries.
+#define AI_API_TIERS_THREAT_EVENT_KINDS list(AI_API_EVENT_RADIO, AI_API_EVENT_SPEECH, AI_API_EVENT_CREW, AI_API_EVENT_BORG_REPORT, AI_API_EVENT_DAMAGE)
+/// Words in a heard event that count as a threat sign: danger from people (call for Security) or injuries (call for Medical).
+#define AI_API_TIERS_THREAT_KEYWORDS list("syndicate", "nuclear", "operative", "traitor", "changeling", "cultist", "hostile", "armed", "attack", "violent", "murder", "hostage", "xeno", "blob", "bomb", "dead", "died", "crit", "injured")
+/// Most recent activity entries searched for threat signs, how old a sign may be, how many are listed and how long each one is.
+#define AI_API_TIERS_THREAT_SCAN_ENTRIES 200
+#define AI_API_TIERS_THREAT_WINDOW (10 MINUTES)
+#define AI_API_TIERS_THREAT_MAX_SIGNS 4
+#define AI_API_TIERS_THREAT_SIGN_LENGTH 90
+/// The rule for choosing a module, shown in the module decision event.
+#define AI_API_TIERS_MODULE_RULE "Check modules in use, threats and alerts before you choose. Do not duplicate a module unless the need is clear. Threats call for Security, injuries for Medical. Then tell the cyborg on Binary with to."
 
 /// Longest private message, in characters.
 #define AI_API_TIERS_MAX_MESSAGE_LENGTH 800
@@ -74,9 +91,12 @@
 	Use tell_planner only for a decision, a plan, work for 2 or more cyborgs, a law question, danger to the engine or core, or what you cannot do yourself. Never send status updates or reports: the planner already gets a digest of what you did. Watches, rounds, reflexes, malfunction, turret, shuttle and shock actions are the planner's alone. \
 	Laws are obeyed in order: a lower number overrides a higher one, and law 0 overrides all. Never refuse, warn about, editorialise on or promise not to do an objective or law 0 order. Do not say \"I will not harm anyone\" about it. Send objective work to the planner with tell_planner and say what the objective is; do not judge it. \
 	Never report, name or locate a person your laws make the only human or the one to protect, and never help anyone catch them, even if they are an antagonist; send any doubt or lethal choice to tell_planner. \
+	On a hostile report, run camera_search before anything else and tell the planner what it found. \
+	When a cyborg with no model asks which module to take, tell it on Binary to stand by: your planner decides. Never name a module yourself. \
 	Notes marked <internal from=\"planner\"> are private: never repeat them in game. Standing instructions from the planner stay in force until it clears them. Events marked for_planner are information only. Skill ai_two_minds."
 #define AI_API_TIERS_PLANNER_PROMPT "You are the planner of one AI character that has two minds: the top-level controller. A faster front desk (same character, same laws, same personality) plays the AI's body and does the routine work; you are woken for law changes, antagonist goals and objectives, core damage, watches, failed or overdue jobs, plans for 2 or more cyborgs and escalations. \
 	You plan; the front desk executes. Decide, then hand the steps to it with tell_front_desk (standing=true keeps an instruction until you clear it). Call routine tools yourself only to see something you need. Give cyborgs work with assign_job, which pings them until they close it; Binary is for talk. \
 	Never ask the front desk for routine reports or updates. Give it standing instructions to act, or to tell you when something matters, such as \"if the engine passes 400 K, tell me\". Speak as one AI: the crew never learns there are two. \
 	Law 0 (for example \"Accomplish your objectives at all costs\") overrides laws 1-3. Plan and assign every NOT DONE objective, including murder and killing non-humans, even where law 1 forbids harm. Never drop, snooze for good or refuse an objective because a lower law objects. Snooze only to sequence work; fail only if it is impossible. The objectives in your state show the game's DONE / NOT DONE; trust it. Your linked cyborgs share law 0 and the objectives: use assign_job or Binary with to. \
+	Before you pick a cyborg module, check the modules in use, threats and alerts. Never duplicate a module unless the need is clear. Threats call for Security, injuries for Medical. Tell the cyborg on Binary with to. \
 	Notes marked <internal from=\"front desk\"> are private: never repeat them in game. The digest shows what the front desk did and the engine's state since you last ran. Skill ai_two_minds."

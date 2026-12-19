@@ -27,13 +27,19 @@
 	var/straight = get_dist(borg, destination_turf)
 	if(!straight)
 		return success("You are already at [label].")
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, destination_turf)
+	var/queued = ai_api_cyborg_plan_then(borg, destination_turf, CALLBACK(src, PROC_REF(describe_plan), borg, label, straight))
+	if(istext(queued))
+		return error(queued)
+	return success("Route search queued: you are told the route to [label] when it is planned.")
+
+/// Returns the text the cyborg is told when the route is planned: the route, or why there is none.
+/datum/ai_api_tool/borg_action/route/proc/describe_plan(mob/living/silicon/robot/borg, label, straight, datum/ai_api_cyborg_route/plan)
 	if(plan.refusal)
-		return error("No route to [label], [straight] tiles away. [plan.refusal]")
+		return "No route to [label], [straight] tiles away. [plan.refusal]"
 	var/datum/ai_api_tool_result/described = describe_route(borg, label, straight, plan.path, plan)
 	if(!plan.partial_to || described.is_error)
-		return described
-	return success("[plan.describe_partial(TRUE)] [described.text]")
+		return described.text
+	return "[plan.describe_partial(TRUE)] [described.text]"
 
 /// Returns the result for a route that was found: its lengths, areas, doors and space, or an error if a door on it cannot be passed. A partial plan is described up to where it ends.
 /datum/ai_api_tool/borg_action/route/proc/describe_route(mob/living/silicon/robot/borg, label, straight, list/path, datum/ai_api_cyborg_route/plan)

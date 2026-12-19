@@ -109,6 +109,7 @@
 		/datum/ai_api_tool/borg_action/rename,
 		/datum/ai_api_tool/borg_action/resist,
 		/datum/ai_api_tool/borg_action/mark_blocked,
+		/datum/ai_api_tool/borg_action/drop_need,
 		/datum/ai_api_tool/opinion_mark,
 		/datum/ai_api_tool/opinion_list,
 		/datum/ai_api_tool/report_issue,

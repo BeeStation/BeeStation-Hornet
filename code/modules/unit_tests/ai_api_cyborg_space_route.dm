@@ -27,7 +27,7 @@
 	TEST_ASSERT(ai_api_cyborg_space_support(middle), "A tile beside a lattice must have something to push off from.")
 	TEST_ASSERT(!ai_api_cyborg_space_support(locate(origin.x + 3, origin.y + 2, origin.z)), "A tile two from the lattice must have nothing to push off from.")
 
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, middle)
+	var/datum/ai_api_cyborg_route/plan = ai_api_test_plan_route(borg, middle)
 	TEST_ASSERT(!plan.refusal, "A route through space with a lattice must be planned: [plan.refusal]")
 	TEST_ASSERT(isnull(plan.partial_to), "The route must reach the goal, not stop short.")
 	TEST_ASSERT(lattice_turf in plan.path, "The route must go through the lattice.")
@@ -43,7 +43,7 @@
 	var/turf/middle = build_space_block()
 	var/mob/living/silicon/robot/borg = allocate(/mob/living/silicon/robot, origin)
 
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, middle)
+	var/datum/ai_api_cyborg_route/plan = ai_api_test_plan_route(borg, middle)
 	TEST_ASSERT(!plan.refusal, "A cyborg that can get closer must be given a partial plan, not a refusal: [plan.refusal]")
 	TEST_ASSERT(plan.partial_to, "With no way to push off, the route must stop short of the space.")
 	TEST_ASSERT(!isspaceturf(plan.partial_to), "The route must end on the floor at the edge of the space.")
@@ -53,7 +53,7 @@
 	TEST_ASSERT(findtext(plan.describe_partial(), "No full route; moving to ([plan.partial_to.x],[plan.partial_to.y]), the closest reachable tile, 2 tiles short."), "The partial plan must be worded as told: [plan.describe_partial()]")
 
 	borg.ionpulse = TRUE
-	var/datum/ai_api_cyborg_route/with_thrusters = ai_api_cyborg_plan_route(borg, middle)
+	var/datum/ai_api_cyborg_route/with_thrusters = ai_api_test_plan_route(borg, middle)
 	TEST_ASSERT(!with_thrusters.refusal && isnull(with_thrusters.partial_to), "With thrusters the route into space must be a full one: [with_thrusters.refusal]")
 	TEST_ASSERT(with_thrusters.needs_thrusters(), "Bare space must need the thrusters on.")
 	TEST_ASSERT(ai_api_cyborg_prepare_thrusters(borg), "The thrusters must be switched on for the walk without a client.")
@@ -72,7 +72,7 @@
 	door.welded = TRUE
 	var/turf/goal = locate(origin.x + 4, origin.y + 4, origin.z)
 
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, goal)
+	var/datum/ai_api_cyborg_route/plan = ai_api_test_plan_route(borg, goal)
 	TEST_ASSERT(!plan.refusal, "The cyborg can get closer, so it must not be refused: [plan.refusal]")
 	TEST_ASSERT_EQUAL(plan.partial_to, locate(origin.x + 1, origin.y + 4, origin.z), "The closest reachable tile is the one in line with the goal, beside the wall.")
 	TEST_ASSERT_EQUAL(plan.short_by, 3, "The plan must say how far short it ends.")
@@ -101,7 +101,7 @@
 
 	TEST_ASSERT_EQUAL(ai_api_cyborg_tube_destination(near_station), far_station, "A pod from the near station must stop at the far one.")
 	var/turf/goal = locate(origin.x + 4, origin.y + 2, origin.z)
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, goal)
+	var/datum/ai_api_cyborg_route/plan = ai_api_test_plan_route(borg, goal)
 	TEST_ASSERT(!plan.refusal, "A route by tube must be planned: [plan.refusal]")
 	TEST_ASSERT_EQUAL(plan.tube_from, near_station, "The plan must board the near station.")
 	TEST_ASSERT_EQUAL(plan.tube_to, far_station, "The plan must get out at the far station.")

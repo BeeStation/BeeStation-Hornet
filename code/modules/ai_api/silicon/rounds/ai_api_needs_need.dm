@@ -29,6 +29,13 @@
 	var/last_seen = 0
 	/// Key that says two needs are the same, so the board keeps one.
 	var/key
+	/// For a hull breach, the place of the space turf that leaks as list(x, y, z), or null for every other need. The need's target is the floor beside it.
+	/// Kept as a place and not as the turf, because a turf that changes type is a new datum.
+	var/list/breach_place
+	/// How many cyborgs said they could not find this need.
+	var/not_found_reports = 0
+	/// world.time until which the need is not offered, after a cyborg could not find it.
+	var/skip_until = 0
 
 /// Returns the thing to go to, or null if it is gone or the need has none.
 /datum/ai_api_need/proc/get_target()

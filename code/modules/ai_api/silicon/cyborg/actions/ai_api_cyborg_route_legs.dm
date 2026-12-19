@@ -28,21 +28,36 @@
 	door_attempts = 0
 	route_failure = null
 
-/// Plans the doors and the route of the running move from where the cyborg stands. Returns FALSE and ends the task if there is no full route.
+/// Starts planning the doors and the route of the running move from where the cyborg stands, as a job of the work subsystem. The move waits for it, and ends with the reason if there is no full route.
 /datum/ai_controller/ai_api_cyborg/proc/plan_move_legs()
 	var/mob/living/silicon/robot/borg = get_borg()
 	var/atom/target = blackboard[BB_API_BORG_MOVE_TARGET]
 	if(!borg || QDELETED(target))
 		return FALSE
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, get_turf(target))
+	cancel_route_job()
+	var/job = ai_api_cyborg_queue_plan(borg, get_turf(target), CALLBACK(src, PROC_REF(on_move_planned)))
+	if(istext(job))
+		fail_task(job)
+		return FALSE
+	route_job = job
+	return TRUE
+
+/// Takes the plan of plan_move_legs, or ends the move if there is no full route.
+/datum/ai_controller/ai_api_cyborg/proc/on_move_planned(datum/ai_api_work/cyborg_route/job)
+	if(route_job != job)
+		return
+	route_job = null
+	var/datum/ai_api_cyborg_route/plan = job.result
+	if(job.error_text || !plan)
+		fail_task(job.error_text || "The route could not be planned.")
+		return
 	if(plan.refusal)
 		fail_task(plan.refusal)
-		return FALSE
+		return
 	if(plan.partial_to)
 		fail_task(plan.describe_partial())
-		return FALSE
+		return
 	set_route_plan(plan)
-	return TRUE
 
 /// Returns the tile to walk to for the next door leg, or null if the legs are done (or route_failure says why the move cannot go on).
 /// Opens the door of the leg when the cyborg stands before it.

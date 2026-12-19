@@ -88,6 +88,8 @@
 	var/turf/hop = blackboard[BB_API_BORG_MOVE_HOP]
 	if(hop)
 		return hop
+	if(route_job)
+		return null // A route is being planned: wait where you stand.
 	var/mob/living/silicon/robot/borg = get_borg()
 	var/atom/target = blackboard[BB_API_BORG_MOVE_TARGET]
 	if(!borg || QDELETED(target))
@@ -100,6 +102,8 @@
 		hop = get_path_hop(null)
 		if(route_failure)
 			return null
+	if(route_job)
+		return null
 	if(!hop)
 		hop = ai_api_cyborg_pick_hop(borg, get_turf(target), rejected_hops)
 	if(hop)
@@ -121,27 +125,27 @@
 	route_replan_needed = route_follows_plan // A hop of a route walked along its own tiles failed: plan again from where the cyborg is.
 	hop_failures++
 	if(hop_failures >= AI_API_BORG_MAX_HOP_FAILURES)
-		fail_task(get_hop_failure_text())
+		fail_hop()
 
-/// Returns why a staged move could not go on, and what to do about it.
-/datum/ai_controller/ai_api_cyborg/proc/get_hop_failure_text()
+/// Ends the move because no hop could be found: with the reason the route gave, or after a search for what blocks the way.
+/datum/ai_controller/ai_api_cyborg/proc/fail_hop()
 	if(route_failure)
-		return route_failure
+		fail_task(route_failure)
+		return
+	fail_after_blockage_search(CALLBACK(src, PROC_REF(get_hop_failure_text)))
+
+/// Returns why a staged move could not go on, and what to do about it. blockage is what the search found to block the way, or empty.
+/datum/ai_controller/ai_api_cyborg/proc/get_hop_failure_text(blockage = "")
 	var/mob/living/silicon/robot/borg = get_borg()
 	var/atom/target = blackboard[BB_API_BORG_MOVE_TARGET]
 	if(!borg || QDELETED(target))
 		return "The destination is gone."
 	var/area/here = get_area(borg)
 	var/here_name = here ? strip_html_simple(here.name, AI_API_BORG_MAX_QUERY_LENGTH) : "an unknown place"
-	var/blockage = ai_api_cyborg_describe_blockage(borg, get_turf(target))
 	if(!hop_failures)
 		return "Found no open tile toward the destination from [here_name]. [blockage]"
 	return "Got stuck in [here_name] after [hop_failures] failed hops. [blockage]"
 
-/// Returns a sentence saying what blocks the running move, or an empty text if that is unknown.
+/// Returns a sentence saying what blocked the plan of the running move when it was made, or an empty text. It cannot search again: this is for failures reported on the spot.
 /datum/ai_controller/ai_api_cyborg/proc/get_move_blockage_text()
-	var/mob/living/silicon/robot/borg = get_borg()
-	var/atom/target = blackboard[BB_API_BORG_MOVE_TARGET]
-	if(!borg || QDELETED(target))
-		return ""
-	return "[ai_api_cyborg_describe_blockage(borg, get_turf(target))] "
+	return route_blockage_note

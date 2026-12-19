@@ -68,7 +68,7 @@
 	TEST_ASSERT(door.density, "The firelock must start closed.")
 	var/turf/goal = locate(origin.x + 4, origin.y, origin.z)
 
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, goal)
+	var/datum/ai_api_cyborg_route/plan = ai_api_test_plan_route(borg, goal)
 	TEST_ASSERT(!plan.refusal, "A way through a closed firelock must be planned: [plan.refusal]")
 	TEST_ASSERT_EQUAL(length(plan.legs), 1, "The firelock must be a leg of the walk.")
 	var/list/leg = plan.legs[1]
@@ -103,7 +103,7 @@
 	door.locked = TRUE
 	var/turf/goal = locate(origin.x + 4, origin.y, origin.z)
 
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, goal)
+	var/datum/ai_api_cyborg_route/plan = ai_api_test_plan_route(borg, goal)
 	TEST_ASSERT(!plan.refusal, "A bolted airlock whose bolts can be raised must not block: [plan.refusal]")
 	TEST_ASSERT_EQUAL(length(plan.legs), 1, "The bolted airlock must be a leg of the walk.")
 	borg.forceMove(get_step(gap, WEST))
@@ -113,7 +113,7 @@
 	door.locked = TRUE
 	door.wires.cut(WIRE_BOLTS)
 	borg.forceMove(origin)
-	var/datum/ai_api_cyborg_route/refused = ai_api_cyborg_plan_route(borg, goal)
+	var/datum/ai_api_cyborg_route/refused = ai_api_test_plan_route(borg, goal)
 	TEST_ASSERT(refused.partial_to, "A bolted airlock with a cut bolt wire must stop the route short, not refuse a cyborg that can still get closer: [refused.refusal]")
 	TEST_ASSERT(findtext(refused.blocker, "bolted"), "The blocker must say the door is bolted: [refused.blocker]")
 	TEST_ASSERT(findtext(refused.blocker, "([gap.x],[gap.y])"), "The blocker must name the door's coordinates: [refused.blocker]")
@@ -132,7 +132,10 @@
 	var/datum/ai_api_tool_result/moving = move_tool.execute(brain, list("destination" = "[origin.x + 1],[origin.y + 3]"))
 	TEST_ASSERT(!moving.is_error, "Coordinates on open floor must start a move: [moving.text]")
 	TEST_ASSERT(findtext(moving.text, "([origin.x + 1],[origin.y + 3])"), "The result must repeat the coordinates: [moving.text]")
-	TEST_ASSERT(findtext(moving.text, "steps"), "The result must give the distance.")
+	TEST_ASSERT(findtext(moving.text, "Route search queued"), "The result must say the route search is queued: [moving.text]")
+	ai_api_test_finish_queued_plans()
+	var/datum/ai_controller/ai_api_cyborg/walker = ai_api_get_cyborg_controller(borg)
+	TEST_ASSERT_EQUAL(walker?.task_kind, AI_API_BORG_TASK_MOVE, "When the route is planned the walk must start.")
 	var/datum/ai_api_tool_result/unknown = move_tool.execute(brain, list("destination" = "zzzz,1"))
 	TEST_ASSERT(unknown.is_error, "Text that is not coordinates or a name must be refused.")
 	TEST_ASSERT(findtext(unknown.text, "No such name"), "The refusal must say which case it is: [unknown.text]")

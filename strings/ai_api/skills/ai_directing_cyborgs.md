@@ -27,7 +27,10 @@ Template:
 `<Borg name>: rescue Myriam Russell (crit) at 159,150 in Engineering. Drag her to Medbay Central at 122,88 with cyborg_drag_to "122,88". Route checked: 3 doors, all open now. Fire at 150,148, stay east of it. Report when you arrive or if blocked.`
 
 ## Standing jobs
-Your state block lists every cyborg and what it does. Give an idle one a standing job, not a single errand ("keep Engineering's APCs and cables repaired; report when done"). A Default cyborg has no tools: tell it to choose a model (engineering first). Idle cyborgs also look for work themselves after a few minutes, but your order replaces that.
+Your state block lists every cyborg and what it does. Give an idle one a standing job, not a single errand ("keep Engineering's APCs and cables repaired; report when done"). A Default cyborg has no tools and asks which module to take: see Choosing a module. Idle cyborgs also look for work themselves after a few minutes, but your order replaces that.
+
+## Choosing a module
+Before you pick a cyborg module, check the modules in use, threats and alerts. The module decision event counts the modules in use (Engineering x2, Medical x0...), lists recent threat signs and gives the alert level; use `cyborg_list` and your cameras if you need more. Never duplicate a module unless the need is clear. Threats (a syndicate or nuclear operative report, fighting, a hostile) call for Security; injuries and crit crew call for Medical. Then tell the cyborg on Binary with `to`, in one line. The front desk only tells the cyborg to stand by and never names a module.
 
 ## Malf cyborgs
 When you are malf, your context names the cyborgs that share your law 0 and objectives. Use them for the objectives: `assign_job` for work to track, or Binary with `to` for a quick order. Keep objective talk on Binary; other silicons may hear it.

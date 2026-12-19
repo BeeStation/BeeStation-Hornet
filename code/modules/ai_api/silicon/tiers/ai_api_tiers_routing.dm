@@ -72,6 +72,8 @@
 
 /// The kinds of the planner's events whose priority is not the default.
 /datum/ai_api_brain/ai/planner/get_event_priority(kind, list/data)
+	if(kind == AI_API_EVENT_MODULE_DECISION)
+		return AI_API_PRIORITY_URGENT
 	if(kind == AI_API_EVENT_INTERNAL)
 		return AI_API_PRIORITY_NORMAL
 	return ..()

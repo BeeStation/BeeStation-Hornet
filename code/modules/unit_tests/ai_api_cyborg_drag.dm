@@ -14,6 +14,7 @@
 	var/datum/ai_api_tool/borg_action/drag_to/drag_tool = allocate(/datum/ai_api_tool/borg_action/drag_to)
 	var/datum/ai_api_tool_result/result = drag_tool.execute(brain, list("target" = "Drag Patient", "destination" = "drag marker"))
 	TEST_ASSERT(!result.is_error, "Dragging a visible person to a visible marker must start: [result.text]")
+	ai_api_test_finish_queued_plans()
 	var/datum/ai_controller/ai_api_cyborg/controller = ai_api_get_cyborg_controller(borg)
 	TEST_ASSERT_EQUAL(controller.task_kind, AI_API_BORG_TASK_PULL, "A drag must begin with the pull task.")
 

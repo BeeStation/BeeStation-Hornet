@@ -1,26 +1,11 @@
 /**
  * Partial plans: when the goal cannot be reached, walk to the reached tile nearest to it, and say what stops the rest.
  *
- * A transit tube ride is tried first if it gets closer (ai_api_cyborg_route_tubes.dm).
+ * A transit tube ride is tried first if it gets closer (ai_api_cyborg_route_job.dm).
  *
  * The blocker is found by planning again as if nothing could stop the cyborg (every door, any space, hazards), and
  * taking the first tile of that way the real search did not reach.
  */
-
-/// Fills in the plan when the goal is out of reach: the way to the nearest reached tile and the blocker, or a refusal if that tile is where the cyborg stands.
-/proc/ai_api_cyborg_plan_partial(mob/living/silicon/robot/borg, datum/ai_api_cyborg_route/plan, datum/ai_api_cyborg_search/search, turf/goal, list/access, flags)
-	var/turf/start = plan.start
-	if(ai_api_cyborg_plan_via_tube(borg, plan, search, goal, access, flags))
-		return
-	var/turf/closest = ai_api_cyborg_closest_reached(search, start, goal)
-	plan.blocker = ai_api_cyborg_describe_blocker(borg, search, start, goal, access, closest)
-	if(closest == start)
-		plan.refusal = "You cannot get any closer to [ai_api_cyborg_coordinate_text(goal)] by walking from here. Blocked by: [plan.blocker]"
-		return
-	plan.path = ai_api_cyborg_search_path(search, start, closest)
-	plan.partial_to = closest
-	plan.short_by = get_dist(closest, goal)
-	plan.finish(start)
 
 /// Returns the reached tile nearest to the goal by straight distance, the cheaper way to it among equals. Doorways are not chosen: standing in one blocks it.
 /proc/ai_api_cyborg_closest_reached(datum/ai_api_cyborg_search/search, turf/start, turf/goal)
@@ -43,10 +28,8 @@
 /proc/ai_api_cyborg_squared_distance(turf/first, turf/second)
 	return (first.x - second.x) ** 2 + (first.y - second.y) ** 2
 
-/// Returns what stops the cyborg from getting past the nearest reached tile, and how to get further.
-/proc/ai_api_cyborg_describe_blocker(mob/living/silicon/robot/borg, datum/ai_api_cyborg_search/search, turf/start, turf/goal, list/access, turf/closest)
-	var/flags = AI_API_BORG_ROUTE_ALL_DOORS | AI_API_BORG_ROUTE_HAZARDS | AI_API_BORG_ROUTE_SPACE_ANY | AI_API_BORG_ROUTE_IGNORE_OBSTACLES
-	var/datum/ai_api_cyborg_search/ideal = ai_api_cyborg_run_search(borg, start, goal, access, flags)
+/// Returns what stops the cyborg from getting past the closest tile the search reached, and how to get further. ideal is the finished search that nothing could stop, from the same start.
+/proc/ai_api_cyborg_describe_blocker(mob/living/silicon/robot/borg, datum/ai_api_cyborg_search/ideal, datum/ai_api_cyborg_search/search, turf/start, turf/goal, list/access, turf/closest)
 	if(!ideal.reached_goal)
 		return ai_api_cyborg_describe_sealed(closest, goal)
 	var/turf/previous = start

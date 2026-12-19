@@ -43,17 +43,24 @@
 	if(istype(destination, /datum/ai_api_tool_result))
 		return destination
 	var/atom/destination_atom = destination[1]
-	var/datum/ai_api_cyborg_route/plan = ai_api_cyborg_plan_route(borg, get_turf(destination_atom))
+	ai_api_cyborg_cancel_plans(borg)
+	var/queued = ai_api_cyborg_plan_then(borg, get_turf(destination_atom), CALLBACK(src, PROC_REF(start_drag), borg, target, target_name, destination_atom, destination[2]))
+	if(istext(queued))
+		return error(queued)
+	return success("Route search queued: once the way to [destination[2]] is planned you go to [target_name] and drag it there. You are told if there is no way.")
+
+/// Starts the grab once the way to the destination is planned. Returns what the cyborg is told.
+/datum/ai_api_tool/borg_action/drag_to/proc/start_drag(mob/living/silicon/robot/borg, atom/movable/target, target_name, atom/destination_atom, destination_label, datum/ai_api_cyborg_route/plan)
 	if(plan.refusal)
-		return error("Cannot drag [target_name] to [destination[2]]. [plan.refusal]")
+		return "Cannot drag [target_name] to [destination_label]. [plan.refusal]"
 	if(plan.partial_to)
-		return error("Cannot drag [target_name] all the way to [destination[2]]. [plan.describe_partial(TRUE)] Pick a destination you can reach, or open the way first.")
+		return "Cannot drag [target_name] all the way to [destination_label]. [plan.describe_partial(TRUE)] Pick a destination you can reach, or open the way first."
 	var/datum/ai_controller/ai_api_cyborg/controller = get_controller(borg)
-	if(!controller?.start_task(AI_API_BORG_TASK_PULL, target, "Going to grab [target_name] to drag it to [destination[2]]", "You hold [target_name].", AI_API_BORG_PULL_TIMEOUT))
-		return error("You cannot drag [target_name]: it vanished or no task could be started. Check cyborg_look and try again.")
-	controller.begin_drag(destination_atom, destination[2], target_name)
+	if(QDELETED(target) || QDELETED(destination_atom) || !controller?.start_task(AI_API_BORG_TASK_PULL, target, "Going to grab [target_name] to drag it to [destination_label]", "You hold [target_name].", AI_API_BORG_PULL_TIMEOUT))
+		return "You cannot drag [target_name]: it vanished or no task could be started. Check cyborg_look and try again."
+	controller.begin_drag(destination_atom, destination_label, target_name)
 	var/steps = length(plan.path)
-	return success("Going to [target_name], then dragging it to [destination[2]]: about [steps] steps from here, [ai_api_cyborg_travel_seconds(borg, steps)]s of walking plus the grab. You are told when you arrive or fail.")
+	return "Going to [target_name], then dragging it to [destination_label]: about [steps] steps from here, [ai_api_cyborg_travel_seconds(borg, steps)]s of walking plus the grab. You are told when you arrive or fail."
 
 /// Returns list(target, name) of the thing to drag, named or given by the coordinates of the tile it is on, or an error result.
 /datum/ai_api_tool/borg_action/drag_to/proc/resolve_victim(mob/living/silicon/robot/borg, list/input)
