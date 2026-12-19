@@ -126,6 +126,7 @@
 	. = ..(TRUE)
 	// Now if we were't ACTUALLY gibbed, spawn the dead mouse
 	if(!gibbed)
+		var/list/data = list("viruses" = rat_diseases)
 		var/make_a_corpse = TRUE
 		var/place_to_make_corpse = loc
 		var/must_equip = FALSE
@@ -146,6 +147,8 @@
 		if(make_a_corpse)
 			var/obj/item/food/deadmouse/mouse = new(place_to_make_corpse)
 			mouse.copy_corpse(src)
+			if(CONFIG_GET(flag/biohazards_allowed))
+				mouse.reagents.add_reagent(/datum/reagent/blood, 2, data)
 			if(HAS_TRAIT(src, TRAIT_BEING_SHOCKED))
 				mouse.desc = "They're toast."
 				mouse.add_atom_colour("#3A3A3A", FIXED_COLOUR_PRIORITY)
