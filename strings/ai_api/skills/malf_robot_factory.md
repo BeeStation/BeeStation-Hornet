@@ -10,7 +10,7 @@ Buy "Robotic Factory (Removes Shunting)" (100 power, `malf_buy_module`). It ends
 `look` with `target` set to a quiet room (moves your eye) near your cyborgs, off busy halls and in camera view. `malf_use_ability` name "Place Robotics Factory", `target` "x,y" (the centre tile), `confirm` true. It needs three clear floor tiles in a row west to east. Errors say which tile is the problem.
 
 ## The loop (the machine works once per 60 s)
-1. Pick a lone target: `watch` kind `person_area` or `person_seen` tells you when they are alone or on camera.
+1. Pick a lone target: `watch` kind `enter` or `leave_view` tells you when they are alone or on camera.
 2. If more than one crewmate is near, cut comms first (below).
 3. Send borgs (`ai_directing_cyborgs`, over Binary): `cyborg_keep_down` with `target` the person and `to` the factory input tile (east of the centre, x+1): one borg stuns and drags at once, and keeps them down. Stun is the main method. Sedation by a medical borg is a weak fallback: the standard hypospray has no sedative and morphine acts slowly.
 4. They must be lying down and alive on the input tile: they pass west through the factory and come out a cyborg after a few seconds.

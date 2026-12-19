@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Button, Input, Stack } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Icon,
+  Input,
+  ProgressBar,
+  Section,
+  Stack,
+} from 'tgui-core/components';
 import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
@@ -13,7 +21,27 @@ type Entry = {
   text: string;
 };
 
+type AgentCost = {
+  name: string;
+  cost: number;
+  requests: number;
+  input_tokens: number;
+  output_tokens: number;
+};
+
+type ActiveItem = {
+  kind: string;
+  label: string;
+  detail: string;
+  ends_in: number | null;
+};
+
+type AgentActivity = { agent: string; items: ActiveItem[] };
+
 type Data = {
+  agent_costs: AgentCost[];
+  total_cost: number;
+  activity: AgentActivity[];
   kinds: string[];
   entries: Entry[];
   older: Entry[];
@@ -37,6 +65,28 @@ const PALETTE = [
 const GREY = '#8a8f98';
 const ERROR_RED = '#ff6b6b';
 const NEAR_BOTTOM_PX = 40;
+const SECONDS_PER_MINUTE = 60;
+const PERCENT = 100;
+const SIDEBAR_WIDTH = '300px';
+
+/** Icon for each kind of background item. */
+const ITEM_ICONS: Record<string, string> = {
+  work: 'cogs',
+  job: 'tasks',
+  reminder: 'bell',
+  task: 'robot',
+  watch: 'eye',
+  trap: 'bolt',
+  mission: 'crosshairs',
+};
+
+const formatDollars = (amount: number): string =>
+  `$${amount < 1 ? amount.toFixed(4) : amount.toFixed(2)}`;
+
+const formatSeconds = (seconds: number): string =>
+  `${Math.floor(seconds / SECONDS_PER_MINUTE)}:${String(
+    seconds % SECONDS_PER_MINUTE,
+  ).padStart(2, '0')}`;
 
 const KIND_TOOL_CALL = 'tool call';
 const KIND_TOOL_RESULT = 'tool result';
@@ -83,6 +133,69 @@ const buildRows = (entries: Entry[]): Row[] => {
   }
   return rows;
 };
+
+const CostBars = (props: {
+  costs: AgentCost[];
+  total: number;
+  colorOf: (source: string) => string;
+}) => {
+  const { costs, total, colorOf } = props;
+  return (
+    <Section title="Cost by agent">
+      {costs.map((agent) => {
+        const share = total > 0 ? agent.cost / total : 0;
+        return (
+          <Box key={agent.name} mb={1}>
+            <ProgressBar value={share} color={colorOf(agent.name)}>
+              {formatDollars(agent.cost)} · {Math.round(share * PERCENT)}%
+            </ProgressBar>
+            <Box fontSize="0.85em" color="label">
+              {agent.name} · {agent.requests} requests · {agent.input_tokens}{' '}
+              in / {agent.output_tokens} out
+            </Box>
+          </Box>
+        );
+      })}
+      <Box bold>Total {formatDollars(total)}</Box>
+    </Section>
+  );
+};
+
+const ActivityPanel = (props: {
+  activity: AgentActivity[];
+  colorOf: (source: string) => string;
+}) => (
+  <Section title="Active now">
+    {props.activity.length === 0 && <Box color="label">Nothing running.</Box>}
+    {props.activity.map((group) => (
+      <Box key={group.agent} mb={1}>
+        <Box
+          bold
+          pl={1}
+          style={{ borderLeft: `4px solid ${props.colorOf(group.agent)}` }}
+        >
+          {group.agent}
+        </Box>
+        {group.items.map((item, index) => (
+          <Box key={index} ml={1} mt={0.5}>
+            <Icon name={ITEM_ICONS[item.kind] ?? 'circle'} mr={1} />
+            {item.label}
+            {item.ends_in !== null && (
+              <Box as="span" ml={1} color="label">
+                {formatSeconds(item.ends_in)}
+              </Box>
+            )}
+            {item.detail && (
+              <Box fontSize="0.85em" color="label" ml={2}>
+                {item.detail}
+              </Box>
+            )}
+          </Box>
+        ))}
+      </Box>
+    ))}
+  </Section>
+);
 
 const Chip = (props: {
   color?: string;
@@ -266,6 +379,9 @@ export const AiApiActivityLog = () => {
     older = [],
     has_older,
     sources = [],
+    agent_costs = [],
+    total_cost = 0,
+    activity = [],
   } = data;
 
   const [all, setAll] = useState<Entry[]>([]);
@@ -320,8 +436,10 @@ export const AiApiActivityLog = () => {
   };
 
   return (
-    <Window title="AI API Activity Log" width={900} height={700}>
+    <Window title="AI API Activity Log" width={1200} height={700}>
       <Window.Content>
+        <Stack fill>
+          <Stack.Item grow>
         <Stack vertical fill>
           <Stack.Item>
             <Stack wrap align="center">
@@ -397,6 +515,18 @@ export const AiApiActivityLog = () => {
                 Jump to latest
               </Button>
             )}
+          </Stack.Item>
+        </Stack>
+          </Stack.Item>
+          <Stack.Item width={SIDEBAR_WIDTH}>
+            <Box height="100%" style={{ overflowY: 'auto' }}>
+              <ActivityPanel activity={activity} colorOf={colorOf} />
+              <CostBars
+                costs={agent_costs}
+                total={total_cost}
+                colorOf={colorOf}
+              />
+            </Box>
           </Stack.Item>
         </Stack>
       </Window.Content>

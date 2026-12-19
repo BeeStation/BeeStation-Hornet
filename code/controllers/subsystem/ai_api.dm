@@ -39,7 +39,7 @@ SUBSYSTEM_DEF(ai_api)
 	/// Shut off at this total spend in USD. 0 disables.
 	var/cost_limit = 0
 	/// Whether the owner sees a chat line per response.
-	var/show_cost_to_owner = TRUE
+	var/show_cost_to_owner = FALSE
 	/// Prompt cache lifetime, AI_API_CACHE_TTL_5M or AI_API_CACHE_TTL_1H.
 	var/cache_ttl = AI_API_CACHE_TTL_5M
 	/// Ckey of the person paying, from config.
@@ -70,12 +70,15 @@ SUBSYSTEM_DEF(ai_api)
 	var/datum/ai_api_limiter/limiter
 	/// What the AI and its controls have done. See log_activity().
 	var/datum/ai_api_activity_log/activity_log
+	/// Spend per source (front desk, planner, each cyborg, compaction), for the activity log window.
+	var/datum/ai_api_cost_ledger/cost_ledger
 	/// Every attached brain. They are processed from fire().
 	var/list/datum/ai_api_brain/brains = list()
 
 /datum/controller/subsystem/ai_api/Initialize()
 	key_holder = new(CONFIG_GET(string/ai_api_key))
 	activity_log = new()
+	cost_ledger = new()
 	pricing = new()
 	limiter = new()
 	load_settings_from_config()
@@ -274,6 +277,7 @@ SUBSYSTEM_DEF(ai_api)
 		NAMEOF_STATIC(src, total_errors),
 		NAMEOF_STATIC(src, last_error),
 		NAMEOF_STATIC(src, activity_log),
+		NAMEOF_STATIC(src, cost_ledger),
 		NAMEOF_STATIC(src, brains),
 	)
 	if(var_name in protected_vars)

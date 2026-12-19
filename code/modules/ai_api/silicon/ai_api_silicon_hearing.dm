@@ -33,6 +33,7 @@
 		return
 	if(!radio_freq && !relayed && get_dist(speaker, pawn) > AI_API_SILICON_NEARBY_RANGE)
 		return
+	check_watch_words(speaker, message_language, raw_message, radio_freq)
 	var/event_text = radio_freq ? build_radio_event(speaker, message_language, raw_message, radio_freq) : build_nearby_event(speaker, message_language, raw_message, relayed)
 	if(mentions_me(raw_message))
 		add_listener(speaker.get_voice())

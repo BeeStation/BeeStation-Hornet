@@ -17,9 +17,18 @@
 	var/mob/living/carbon/carbon_victim = victim
 	return istype(carbon_victim) && !isnull(carbon_victim.handcuffed)
 
+/// Returns TRUE if the target is dead or destroyed. For a thing that is not a creature, TRUE if it is destroyed.
+/proc/ai_api_cyborg_target_is_dead(atom/target)
+	if(QDELETED(target))
+		return TRUE
+	var/mob/living/victim = target
+	return istype(victim) && victim.stat == DEAD
+
 /datum/ai_controller/ai_api_cyborg
 	/// Whether the target of the running engage or fire task is a creature, as a destroyed one cannot be asked.
 	var/chase_target_living = FALSE
+	/// Whether the running engage or fire task goes on until the target is dead (a kill mission), not only until it is down.
+	var/chase_until_dead = FALSE
 	/// World time since which the chase target has been out of sight, or 0 if it is in sight.
 	var/chase_lost_since = 0
 	/// The things a use-on-all task still has to work through, the current one first.
@@ -36,6 +45,7 @@
 /// Forgets the state of the chase and use-on-all tasks.
 /datum/ai_controller/ai_api_cyborg/proc/reset_extra_task_state()
 	chase_target_living = FALSE
+	chase_until_dead = FALSE
 	chase_lost_since = 0
 	use_all_queue = null
 	use_all_done = 0
@@ -45,8 +55,9 @@
 	reset_drag_state()
 
 /// Remembers what kind of target an engage or fire task chases. Call right after starting the task.
-/datum/ai_controller/ai_api_cyborg/proc/begin_chase(atom/target)
+/datum/ai_controller/ai_api_cyborg/proc/begin_chase(atom/target, until_dead = FALSE)
 	chase_target_living = isliving(target)
+	chase_until_dead = until_dead
 	chase_lost_since = 0
 
 /// Ends the running engage or fire task if its target is down, destroyed or lost, or the item cannot be used. Returns TRUE if it ended it.
@@ -54,10 +65,16 @@
 	if(task_kind != AI_API_BORG_TASK_ENGAGE && task_kind != AI_API_BORG_TASK_FIRE_AT)
 		return FALSE
 	var/atom/target = blackboard[get_target_key(task_kind)]
-	if(QDELETED(target) && chase_target_living)
+	if(chase_until_dead && ai_api_cyborg_target_is_dead(target))
+		finish_task(task_kind, task_success_text)
+		return TRUE
+	if(chase_until_dead && !ai_api_mission_borg_may_kill(get_borg(), target))
+		fail_task("Your kill mission against [get_target_name()] is over, so stop. until=dead only works while the mission runs.")
+		return TRUE
+	if(QDELETED(target) && chase_target_living && !chase_until_dead)
 		fail_task("[get_target_name()] is gone. Use cyborg_look to see what is around you now.")
 		return TRUE
-	if(ai_api_cyborg_target_is_down(target))
+	if(!chase_until_dead && ai_api_cyborg_target_is_down(target))
 		finish_task(task_kind, task_success_text)
 		return TRUE
 	var/item_problem = get_chase_item_problem()
@@ -91,7 +108,8 @@
 	if(world.time - chase_lost_since < AI_API_BORG_CHASE_LOST_GRACE)
 		return FALSE
 	var/seconds_lost = round(AI_API_BORG_CHASE_LOST_GRACE / (1 SECONDS))
-	fail_task("Lost sight of [get_target_name()] for [seconds_lost] seconds. Use cyborg_search to find them, or cyborg_follow.")
+	var/mission_hint = ai_api_mission_for_borg(borg) ? " Your AI's mission feed sends their position when the cameras see them: go there with cyborg_move_to and engage again." : ""
+	fail_task("Lost sight of [get_target_name()] for [seconds_lost] seconds. Use cyborg_search to find them, or cyborg_follow.[mission_hint]")
 	return TRUE
 
 /// Starts the queue of a use-on-all task. The first thing must already be the task's target.

@@ -54,6 +54,7 @@
 	total_output_tokens += pricing.count_tokens(usage, "output_tokens")
 	total_cache_write_tokens += pricing.count_tokens(usage, "cache_creation_input_tokens")
 	total_cache_read_tokens += pricing.count_tokens(usage, "cache_read_input_tokens")
+	cost_ledger.record(request.source_name || AI_API_ACTIVITY_SOURCE_SYSTEM, request.cost, pricing.count_all_input_tokens(usage), pricing.count_tokens(usage, "output_tokens"))
 
 /// Logs what a response cost and how much came from the prompt cache, and tells the owner if online.
 /datum/controller/subsystem/ai_api/proc/show_cost_line(datum/ai_api_request/request)

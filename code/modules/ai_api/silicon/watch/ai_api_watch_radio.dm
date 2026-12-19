@@ -1,4 +1,4 @@
-// radio_phrase: wake on words in the speech and radio lines the brain already hears. Nothing new is listened to.
+// words: wake on words in the speech and radio lines the brain already hears. Nothing new is listened to.
 
 /// Returns the text lowercased, with everything but letters, digits and apostrophes turned into single spaces, so whole words can be matched.
 /proc/ai_api_watch_normalise(text)
@@ -6,63 +6,68 @@
 	var/static/regex/spaces = regex(@" +", "g")
 	return trim(spaces.Replace(junk.Replace(lowertext("[text]"), " "), " "))
 
-/// Returns the value of an attribute in an event tag such as speaker="Bob", or null.
-/proc/ai_api_watch_attribute(text, attribute)
-	var/start = findtext(text, " [attribute]=\"")
-	if(!start)
-		return null
-	start += length(attribute) + 3
-	var/end = findtext(text, "\"", start)
-	return end ? copytext(text, start, end) : null
-
-/// Tells the watches of the brain about a line it heard. event_text is the event the brain queued.
-/datum/ai_api_watch_set/proc/heard(event_text)
+/// Tells the watches of the brain about a line it heard. heard_text is what the brain understood, not yet escaped; place_text says where it was said.
+/datum/ai_api_watch_set/proc/heard(atom/movable/speaker, heard_text, place_text)
 	for(var/datum/ai_api_watch/watch as anything in watches.Copy())
-		watch.on_heard(event_text)
+		watch.on_heard(speaker, heard_text, place_text)
 
-/// Called with each speech or radio event the brain queued. A kind that listens overrides it.
-/datum/ai_api_watch/proc/on_heard(event_text)
+/// Called with each line the brain hears. A kind that listens overrides it.
+/datum/ai_api_watch/proc/on_heard(atom/movable/speaker, heard_text, place_text)
 	return
 
-/datum/ai_api_brain/silicon/queue_event(kind, text)
-	. = ..()
-	if(watch_set && (kind == AI_API_EVENT_RADIO || kind == AI_API_EVENT_SPEECH))
-		watch_set.heard(text)
+/// Passes a line the AI heard to its words watches. Called from hear_speech() once the line is known to be one the AI hears.
+/datum/ai_api_brain/ai/proc/check_watch_words(atom/movable/speaker, datum/language/message_language, raw_message, radio_freq)
+	if(!length(watch_set?.watches))
+		return
+	var/place_text = radio_freq ? "radio channel [get_radio_name(radio_freq)]" : "near the AI in [speaker_area_name(speaker)]"
+	watch_set.heard(speaker, pawn.translate_language(speaker, message_language, raw_message), place_text)
 
-/// Fires when a keyword or phrase is said in a line the brain hears.
-/datum/ai_api_watch/radio_phrase
-	kind_name = "radio_phrase"
-	help = "target = up to 5 words or phrases, comma separated; channel = a radio channel name (optional, default any). An event when one is said as whole words."
+/// Returns the name of the area the speaker is in, for an event.
+/datum/ai_api_brain/ai/proc/speaker_area_name(atom/movable/speaker)
+	var/area/speaker_area = get_area(speaker)
+	return speaker_area?.name || AI_API_SILICON_UNKNOWN_SPEAKER
+
+/// Fires when anyone the AI hears says one of the words, as whole words. Urgent, and stays on.
+/datum/ai_api_watch/words
+	kind_name = "words"
+	help = "words = up to 5 words or phrases (a list). An urgent event whenever someone you can hear says one as whole words."
 	repeating = TRUE
+	urgent = TRUE
+	cooldown = AI_API_WATCH_WORDS_COOLDOWN
 	/// The phrases, normalised.
 	var/list/phrases = list()
-	/// The channel the line must come on, as it appears in events, or null for any.
-	var/channel
 
-/datum/ai_api_watch/radio_phrase/setup(datum/ai_api_tool/watch/tool, list/input)
-	var/query = tool.get_text_arg(input, "target", AI_API_WATCH_MAX_TARGET_LENGTH)
-	if(!query)
-		return tool.describe_text_arg_problem(input, "target", AI_API_WATCH_MAX_TARGET_LENGTH)
-	for(var/piece in splittext(query, ","))
+/datum/ai_api_watch/words/setup(datum/ai_api_tool/watch/tool, list/input)
+	var/list/raw_words = input?["words"]
+	if(isnull(raw_words)) // The old radio_phrase way: a comma separated target.
+		raw_words = input?["target"]
+	if(istext(raw_words))
+		raw_words = splittext(raw_words, ",")
+	if(!islist(raw_words))
+		return "words is missing. Give a list of 1 to [AI_API_WATCH_MAX_PHRASES] words or phrases."
+	for(var/piece in raw_words)
+		if(!istext(piece) || length(piece) > AI_API_WATCH_MAX_WORD_LENGTH)
+			return "Each word must be text of at most [AI_API_WATCH_MAX_WORD_LENGTH] characters."
 		var/phrase = ai_api_watch_normalise(piece)
 		if(length(phrase))
 			phrases |= phrase
 	if(!length(phrases) || length(phrases) > AI_API_WATCH_MAX_PHRASES)
-		return "Give 1 to [AI_API_WATCH_MAX_PHRASES] words or phrases in target, separated by commas."
-	var/channel_text = tool.get_text_arg(input, "channel", AI_API_WATCH_MAX_TARGET_LENGTH)
-	if(channel_text)
-		channel = lowertext(get_brain().escape_untrusted_text(channel_text, AI_API_SILICON_MAX_NAME_LENGTH))
-	label = "[english_list(phrases)][channel ? " on [channel]" : ""]"
+		return "Give 1 to [AI_API_WATCH_MAX_PHRASES] words or phrases in words."
+	label = "\"[phrases.Join("\", \"")]\""
 	return null
 
-/datum/ai_api_watch/radio_phrase/on_heard(event_text)
-	if(channel && lowertext(ai_api_watch_attribute(event_text, "channel")) != channel)
-		return
-	var/content_start = findtext(event_text, ">")
-	var/content = copytext(event_text, content_start + 1, findtext(event_text, "<", content_start))
-	var/padded = " [ai_api_watch_normalise(html_decode(content))] "
+/datum/ai_api_watch/words/on_heard(atom/movable/speaker, heard_text, place_text)
+	var/padded = " [ai_api_watch_normalise(html_decode(heard_text))] "
 	for(var/phrase in phrases)
 		if(findtext(padded, " [phrase] "))
-			var/speaker = ai_api_watch_attribute(event_text, "speaker")
-			fire("heard \"[phrase]\"[speaker ? " from [speaker]" : ""][channel ? " on [channel]" : ""]: [copytext(content, 1, AI_API_WATCH_MAX_HEARD_LENGTH + 1)]")
+			report_phrase(phrase, speaker, heard_text, place_text)
 			return
+
+/// Fires for a line that holds the phrase, naming the speaker, the place and the escaped line.
+/datum/ai_api_watch/words/proc/report_phrase(phrase, atom/movable/speaker, heard_text, place_text)
+	var/datum/ai_api_brain/silicon/brain = get_brain()
+	var/handle = ai_api_handle_tag(brain.get_handles(), speaker)
+	var/who = "[brain.get_speaker_name(speaker)][handle ? " [handle]" : ""]"
+	var/place = brain.escape_untrusted_text(place_text, AI_API_WATCH_MAX_NAME_LENGTH)
+	var/line = brain.escape_untrusted_text(heard_text, AI_API_WATCH_MAX_HEARD_LENGTH)
+	fire("heard \"[phrase]\" from [who] ([place]): \"[line]\".")

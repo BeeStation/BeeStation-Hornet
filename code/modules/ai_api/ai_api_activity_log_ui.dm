@@ -48,6 +48,9 @@
 	pending_older = list()
 	data["has_older"] = has_older_entries()
 	data["sources"] = sources
+	data["agent_costs"] = SSai_api.cost_ledger.get_data()
+	data["total_cost"] = SSai_api.total_cost
+	data["activity"] = get_activity()
 	return data
 
 /datum/ai_api_activity_log_ui/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -60,6 +63,22 @@
 		if(AI_API_LOG_UI_ACTION_OLDER)
 			prepare_older_page()
 			return TRUE
+
+/// Returns what each agent has going on, as list("agent", "items") per agent that has something, at most AI_API_ACTIVE_ITEMS_MAX items in all.
+/datum/ai_api_activity_log_ui/proc/get_activity()
+	var/list/result = list()
+	var/budget = AI_API_ACTIVE_ITEMS_MAX
+	for(var/datum/ai_api_brain/brain as anything in SSai_api.brains)
+		if(budget <= 0)
+			break
+		var/list/items = brain.get_active_items()
+		if(!length(items))
+			continue
+		if(length(items) > budget)
+			items.len = budget
+		budget -= length(items)
+		result += list(list("agent" = brain.source_name, "items" = items))
+	return result
 
 /// Gives an id to every entry that has none. Walks back from the newest entry and stops at the first known one.
 /datum/ai_api_activity_log_ui/proc/sync_ids()

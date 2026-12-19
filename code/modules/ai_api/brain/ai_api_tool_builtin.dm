@@ -30,13 +30,16 @@
 	if(brain.active_reminders >= AI_API_MAX_REMINDERS)
 		return error("You already have [AI_API_MAX_REMINDERS] reminders pending, which is the most allowed. Wait for one to fire, then set this one again.")
 	brain.active_reminders++
-	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(ai_api_fire_reminder), WEAKREF(brain), note), seconds SECONDS)
+	var/list/reminder = list(note, world.time + seconds SECONDS)
+	brain.reminders += list(reminder)
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(ai_api_fire_reminder), WEAKREF(brain), note, reminder), seconds SECONDS)
 	return success("Reminder set for [seconds] seconds from now.")
 
 /// Timer callback for set_reminder. The brain may be gone by then.
-/proc/ai_api_fire_reminder(datum/weakref/brain_ref, note)
+/proc/ai_api_fire_reminder(datum/weakref/brain_ref, note, list/reminder)
 	var/datum/ai_api_brain/brain = brain_ref.resolve()
 	if(QDELETED(brain))
 		return
 	brain.active_reminders = max(brain.active_reminders - 1, 0)
+	brain.reminders -= list(reminder)
 	brain.queue_event(AI_API_EVENT_REMINDER, "Reminder you set: [note]")

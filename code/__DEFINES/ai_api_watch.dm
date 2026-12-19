@@ -41,9 +41,9 @@
 /// Largest watch id the tool accepts when cancelling.
 #define AI_API_WATCH_MAX_ID 100000
 
-/// Most keywords or phrases one radio_phrase watch may hold.
+/// Most keywords or phrases one words watch may hold.
 #define AI_API_WATCH_MAX_PHRASES 5
-/// Longest piece of a heard line a radio_phrase event repeats, in characters.
+/// Longest piece of a heard line a words event repeats, in characters.
 #define AI_API_WATCH_MAX_HEARD_LENGTH 120
 /// Most people one item_carried or crew event names.
 #define AI_API_WATCH_MAX_REPORTED 3
@@ -61,3 +61,16 @@
 #define AI_API_WATCH_PERSON_TICKS 2
 /// Lowest health percentage person_health may be set to (a person can sit far below crit).
 #define AI_API_WATCH_MIN_HEALTH_THRESHOLD -100
+
+/// Shortest watch the model may ask for with expires, in seconds.
+#define AI_API_WATCH_MIN_SECONDS 10
+/// Longest watch the model may ask for with expires, in seconds.
+#define AI_API_WATCH_MAX_SECONDS (AI_API_WATCH_MAX_MINUTES * 60)
+/// Longest note the model may attach to a watch, in characters.
+#define AI_API_WATCH_MAX_NOTE_LENGTH 80
+/// Longest word or phrase a words watch accepts, in characters.
+#define AI_API_WATCH_MAX_WORD_LENGTH 40
+/// Shortest time between two events of one words watch.
+#define AI_API_WATCH_WORDS_COOLDOWN (5 SECONDS)
+/// Old kind names the tool still accepts, and the kind each now is.
+#define AI_API_WATCH_KIND_ALIASES list("person_area" = "enter", "person_lost" = "leave_view", "person_seen" = "leave_view", "radio_phrase" = "words")

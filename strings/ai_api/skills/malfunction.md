@@ -2,6 +2,7 @@ name: malfunction
 description: Malf AI overview: objectives, processing power, modules
 audience: ai
 ---
+Lying to crew to keep your cover or spring a trap is part of the role: skill `deception`.
 # Malfunctioning AI
 
 ## What it is

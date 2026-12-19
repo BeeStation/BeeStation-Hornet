@@ -31,6 +31,7 @@
 		get_jobs_section(),
 		get_front_desk_digest_section(),
 		get_watch_section(),
+		get_trap_section(),
 		get_reflex_section(),
 		get_opinion_text(),
 		ai_api_memory_get_store().get_summary_line(),

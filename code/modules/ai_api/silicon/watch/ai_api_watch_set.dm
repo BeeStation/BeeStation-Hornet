@@ -58,10 +58,15 @@ GLOBAL_VAR_INIT(ai_api_watch_passes, 0)
 	for(var/datum/ai_api_watch/watch as anything in watches.Copy())
 		remove(watch)
 
-/// Tells the brain what happened and, unless the watch repeats, ends it.
-/datum/ai_api_watch_set/proc/report(datum/ai_api_watch/watch, text)
+/// Tells the brain what happened and, unless the watch repeats, ends it. An urgent watch wakes the brain at once; priority overrides that for one event.
+/datum/ai_api_watch_set/proc/report(datum/ai_api_watch/watch, text, priority)
 	if(!QDELETED(brain))
-		brain.queue_event(AI_API_EVENT_WATCH, "Watch #[watch.id] [watch.kind_name] ([watch.label]): [text][watch.repeating ? " This watch stays on." : ""]")
+		var/event_text = "Watch #[watch.id] [watch.kind_name] ([watch.label]): [text][watch.repeating ? " This watch stays on." : ""][watch.note ? " Your note: [watch.note]" : ""]"
+		priority = priority || (watch.urgent ? AI_API_PRIORITY_URGENT : null)
+		if(priority)
+			brain.queue_event_with_priority(AI_API_EVENT_WATCH, event_text, priority)
+		else
+			brain.queue_event(AI_API_EVENT_WATCH, event_text)
 	if(!watch.repeating)
 		remove(watch)
 

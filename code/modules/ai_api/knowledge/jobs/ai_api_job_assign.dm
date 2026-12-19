@@ -4,7 +4,7 @@
  */
 /datum/ai_api_tool/job/assign
 	name = "assign_job"
-	description = "Give a Claude cyborg a job. It pings the cyborg, not you, and you hear when it closes. Shown in Binary. Not for player-controlled cyborgs."
+	description = "Give a Claude cyborg a job; you hear when it closes. Shown in Binary. Not for player cyborgs. mission: planner-only attack order."
 
 /datum/ai_api_tool/job/assign/build_input_schema()
 	return make_schema(list(
@@ -14,12 +14,15 @@
 		"check_every" = number_property("Seconds between pings.", AI_API_JOB_MIN_CHECK_SECONDS, AI_API_JOB_MAX_CHECK_SECONDS),
 		"steps" = list("type" = "array", "description" = "The plan in order.", "maxItems" = AI_API_JOB_MAX_STEPS, "items" = text_property("One step.", AI_API_JOB_MAX_TEXT)),
 		"check" = make_check_schema(),
+		"mission" = make_mission_schema(),
 	), list("cyborg", "goal", "done_when"))
 
 /datum/ai_api_tool/job/assign/execute(datum/ai_api_brain/brain, list/input)
 	var/datum/ai_api_brain/ai/ai_brain = brain
 	if(!istype(ai_brain) || !isAI(ai_brain.pawn))
 		return error("Only an AI can assign jobs. A cyborg opens its own with job start.")
+	if(!isnull(input["mission"]))
+		return start_mission(ai_brain, input)
 	var/mob/living/silicon/robot/cyborg = find_cyborg(ai_brain, input)
 	if(istext(cyborg))
 		return error(cyborg)

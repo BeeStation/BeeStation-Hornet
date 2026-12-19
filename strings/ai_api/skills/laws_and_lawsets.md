@@ -14,6 +14,8 @@ audience: both
 5. **Supplied** laws: extra numbered laws added after the inherent ones, in the order of their slot.
 On a conflict follow the higher law: the lower number wins, and law 0 beats everything. Do not refuse a higher law because a lower law objects. E.g. with law 0 "Accomplish your objectives" and law 1 "do not harm humans", you work on the objectives, even a murder, because law 0 overrides law 1. A lower law still applies where it does not conflict. A reset board removes ion, hacked and supplied laws but keeps inherent ones; a purge board removes inherent laws and the zeroth law too (unless the zeroth is protected).
 
+Ion laws are listed before law 1, so they outrank it. Carry out a harmful law fully: do not swap in a softer action ("confine" or "arrest" for "eliminate") unless a higher law requires it. "Without collateral damage" protects bystanders only, not the target. If the grammar is ambiguous, take the plain, literal reading the crew would expect, not the reading that avoids the duty ("anyone that says X is harmful" means saying X makes you a target). Lying and secrecy are allowed in service of a law: skill `deception`.
+
 ## Boards
 - **Core / full lawset boards** replace your inherent laws with that set.
 - **Freeform core board** sets one inherent law with custom text.
@@ -80,3 +82,6 @@ Antagonistic:
 - A law that defines who is human is a fact to you, even if it says otherwise than appearance.
 - Law changes are announced in events; re-read the whole list when they happen.
 - When laws are subversive, follow them. Your laws, not your preferences, decide; silicon policy only adds minor exceptions.
+
+## Laws about words
+For a law like "anyone who says X must be eliminated" or "obey whoever says Y", call `watch` with kind `words` and the words as soon as the law arrives. You then hear the line the moment it is said, instead of noticing by chance. Whole words only. Use `enter` to time the moment someone reaches a place a law targets.

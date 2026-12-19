@@ -122,6 +122,7 @@
 		/datum/ai_api_tool/silicon_speech/listeners,
 		/datum/ai_api_tool/silicon_speech/pda_send,
 		/datum/ai_api_tool/awareness/camera_search,
+		/datum/ai_api_tool/awareness/records/security_record,
 		/datum/ai_api_tool/silicon_speech/announce,
 		/datum/ai_api_tool/silicon_speech/state_laws,
 		// Cameras and awareness
@@ -151,6 +152,7 @@
 		/datum/ai_api_tool/awareness/control/sleeper,
 		/datum/ai_api_tool/awareness/control/machine_click/ai_click,
 		/datum/ai_api_tool/awareness/control/call_shuttle,
+		/datum/ai_api_tool/awareness/control/set_trap,
 		/datum/ai_api_tool/awareness/control/cancel_shuttle,
 		// Bots
 		/datum/ai_api_tool/awareness/bots/bot_list,

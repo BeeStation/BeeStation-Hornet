@@ -99,6 +99,7 @@
 	if(!reason)
 		return error("Job not closed: [describe_text_arg_problem(input, "reason", AI_API_JOB_MAX_NOTE)] Say why it cannot be done.")
 	job.close(AI_API_JOB_FAILED, reason, FALSE, brain)
+	ai_api_mission_job_failed(job, brain)
 	return success("Closed job [job.get_tag()] as failed.")
 
 /// Pauses the pings of a job for a while.

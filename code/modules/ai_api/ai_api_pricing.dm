@@ -122,6 +122,10 @@ GENERAL_PROTECT_DATUM(/datum/ai_api_pricing)
 	for(var/list/entry in get_usage_entries(usage))
 		. += get_token_count(entry, field)
 
+/// Returns every input token a response sent: uncached, cache read and cache write.
+/datum/ai_api_pricing/proc/count_all_input_tokens(list/usage)
+	return count_tokens(usage, "input_tokens") + count_tokens(usage, "cache_read_input_tokens") + count_tokens(usage, "cache_creation_input_tokens")
+
 /// Returns the share of a response's input tokens that came from the prompt cache, in percent: cache read / (input + cache read + cache write).
 /datum/ai_api_pricing/proc/get_cache_hit_percent(list/usage)
 	var/cache_read = count_tokens(usage, "cache_read_input_tokens")

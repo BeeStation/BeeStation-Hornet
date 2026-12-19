@@ -30,3 +30,12 @@ Laws first: fight only where your laws and your AI allow it. cyborg_status shows
 - With to="x,y" (for example the Robotic Factory's input tile) the same borg grabs them and drags them there, stunning on the way, then holds them. stop=true ends it.
 - If the target is flash-proof and you have no other stun, ask a second borg with a stun arm or disabler to keep them down while you drag (cyborg_drag_to).
 - It refuses to hit someone in crit or dead.
+
+## Missions from your AI
+- A mission is a job (job_new) that names a target and your rules. Read the rules: they are all you may do.
+- stun: subdue and hold them. deliver: subdue, then cyborg_drag_to the place named. kill: your AI authorises killing that one person. Never hit anyone else.
+- With 2 cyborgs on a deliver mission, the first holds the target down and the second waits out of the fight, then drags.
+- Your AI sends mission_target events with the target's position (x,y), area and distance whenever its cameras see them. Go there with cyborg_move_to, then cyborg_engage or cyborg_fire_at. No event means the cameras do not see them: do not give up, wait or search near the last position.
+- engage and fire_at stop at "down" (stunned, asleep, restrained, in crit). With a kill mission, pass until=dead to keep going until they are dead. Without a kill mission it is refused. Use a lethal setting for it.
+- Deliver: once they are down, cyborg_drag_to them to the place in your job text. The game closes the job when they arrive.
+- The game closes the job when the goal is met, the time runs out or your AI cancels it, and you get a job_closed event: stop then. If your own laws forbid it, say so on Binary and job fail.

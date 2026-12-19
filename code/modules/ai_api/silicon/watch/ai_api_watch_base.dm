@@ -24,6 +24,12 @@
 	var/atom/target
 	/// world.time before which a repeating watch does not fire again.
 	var/next_fire = 0
+	/// Shortest time between two events of a repeating watch.
+	var/cooldown = AI_API_WATCH_REPEAT_COOLDOWN
+	/// TRUE if its events wake the brain at once, ahead of other events.
+	var/urgent = FALSE
+	/// The model's own reminder, echoed in every event. Already escaped.
+	var/note = ""
 	/// Events held back by the cooldown since the watch last fired.
 	var/held_back = 0
 
@@ -56,18 +62,18 @@
 	target = null // It is going: nothing is left to unregister from.
 	watch_set?.end(src, "[label] no longer exists, so this watch ended.")
 
-/// Tells the brain the thing happened. A repeating watch holds back events inside the cooldown, one-shot watches end.
-/datum/ai_api_watch/proc/fire(text)
+/// Tells the brain the thing happened. A repeating watch holds back events inside its cooldown, one-shot watches end. priority is for one event; null uses the watch's own.
+/datum/ai_api_watch/proc/fire(text, priority)
 	if(!watch_set)
 		return
 	if(repeating && world.time < next_fire)
 		held_back++
 		return
-	next_fire = world.time + AI_API_WATCH_REPEAT_COOLDOWN
+	next_fire = world.time + cooldown
 	if(held_back)
 		text = "[text] ([held_back] more since the last report.)"
 		held_back = 0
-	watch_set.report(src, text)
+	watch_set.report(src, text, priority)
 
 /// Returns the brain the watch belongs to.
 /datum/ai_api_watch/proc/get_brain()

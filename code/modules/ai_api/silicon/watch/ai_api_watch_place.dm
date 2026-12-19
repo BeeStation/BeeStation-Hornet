@@ -41,12 +41,14 @@
 	SIGNAL_HANDLER
 	return
 
-/// Fires when a named person enters an area.
-/datum/ai_api_watch/place/entry/person_area
-	kind_name = "person_area"
-	help = "target = a person's name or #handle; area = area name. An event each time they enter it (not more than one per 10 s)."
+/// Fires urgently, once, when a named person enters an area.
+/datum/ai_api_watch/place/entry/enter
+	kind_name = "enter"
+	repeating = FALSE
+	urgent = TRUE
+	help = "target = a person's name or #handle; area = area name. One urgent event the moment they enter it. Use it to time a lure."
 
-/datum/ai_api_watch/place/entry/person_area/setup(datum/ai_api_tool/watch/tool, list/input)
+/datum/ai_api_watch/place/entry/enter/setup(datum/ai_api_tool/watch/tool, list/input)
 	var/query = tool.get_text_arg(input, "target", AI_API_WATCH_MAX_TARGET_LENGTH)
 	if(!query)
 		return tool.describe_text_arg_problem(input, "target", AI_API_WATCH_MAX_TARGET_LENGTH)
@@ -63,9 +65,9 @@
 	listen()
 	return null
 
-/datum/ai_api_watch/place/entry/person_area/on_entered(datum/source, atom/movable/arrived, area/old_area)
+/datum/ai_api_watch/place/entry/enter/on_entered(datum/source, atom/movable/arrived, area/old_area)
 	SIGNAL_HANDLER
-	if(arrived != target || !can_locate(target))
+	if(arrived != target)
 		return
 	fire("[name_of(target)] entered [get_area_name(source, TRUE)] ([ai_api_coord_text(target)]).")
 

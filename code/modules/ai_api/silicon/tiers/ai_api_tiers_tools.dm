@@ -9,6 +9,7 @@
 		/datum/ai_api_tool/reflexes,
 		/datum/ai_api_tool/awareness/control/turret_control,
 		/datum/ai_api_tool/awareness/control/call_shuttle,
+		/datum/ai_api_tool/awareness/control/set_trap,
 		/datum/ai_api_tool/awareness/control/cancel_shuttle,
 	)
 	return planner_only_types + subtypesof(/datum/ai_api_tool/malf)
@@ -39,6 +40,8 @@
 			return input["action"] in list(AI_API_DOOR_ELECTRIFY, AI_API_DOOR_SHOCK_TIMED)
 		if("job")
 			return input["action"] in list(AI_API_JOB_ACTION_FAIL)
+		if("assign_job")
+			return !isnull(input["mission"])
 		if("air_alarm")
 			return ai_api_tiers_is_harmful_air_alarm_call(input)
 	return FALSE
