@@ -1,10 +1,10 @@
 import { classes } from 'common/react';
 import { sortBy } from 'es-toolkit';
 import { PropsWithChildren, ReactNode } from 'react';
-import { Dropdown } from 'tgui-core/components';
+import { Dropdown, Tooltip } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
-import { Box, Button, Flex, Stack, Tooltip } from '../../components';
+import { Box, Button, Flex, Stack } from '../../components';
 import {
   createSetPreference,
   Job,
@@ -241,7 +241,7 @@ const Department = (props: { department: string } & PropsWithChildren) => {
 
         return (
           <Box>
-            <Stack vertical fill>
+            <Stack vertical fill g={0}>
               {jobsForDepartment.map(([name, job]) => (
                 <JobRow
                   className={classes([

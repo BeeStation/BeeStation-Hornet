@@ -110,7 +110,9 @@ GLOBAL_LIST_EMPTY(tgui_panels)
 		))
 		return TRUE
 	if(type == "audio/setAdminMusicVolume")
-		client.admin_music_volume = payload["volume"]
+		var/volume = payload["volume"]
+		if(IS_FINITE(volume))
+			client.admin_music_volume = clamp(volume, 0, 1)
 		return TRUE
 	if(type == "telemetry")
 		analyze_telemetry(payload)

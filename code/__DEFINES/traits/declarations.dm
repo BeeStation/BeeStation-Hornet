@@ -708,4 +708,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// Mob doesn't get closed eyelids overlay when it gets knocked out cold or dies
 #define TRAIT_NO_EYELIDS "no_eyelids"
 
+// Client traits
+/// This client has parallax displayed on it
+#define TRAIT_PARALLAX_DISPLAYED "parallax_displayed"
+
 // END TRAIT DEFINES

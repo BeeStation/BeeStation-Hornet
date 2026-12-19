@@ -1,7 +1,8 @@
 import { classes } from 'common/react';
+import { Tooltip } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Box, Button, Icon, Section, Stack, Tooltip } from '../components';
+import { Box, Button, Icon, Section, Stack } from '../components';
 import { Window } from '../layouts';
 import { DesignBrowser } from './Fabrication/DesignBrowser';
 import { MaterialAccessBar } from './Fabrication/MaterialAccessBar';

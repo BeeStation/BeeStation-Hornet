@@ -10,7 +10,7 @@
 	can_malf_fake_alert = TRUE
 
 /datum/round_event/meteor_wave
-	announceWhen	= 150
+	announceWhen = 150
 	startWhen = 1
 	endWhen = 151
 	var/list/wave_type
@@ -32,7 +32,7 @@
 
 /datum/round_event/meteor_wave/Destroy(force)
 	station_target = null
-	. = ..()
+	return ..()
 
 /datum/round_event/meteor_wave/tick()
 	if(ISMULTIPLE(activeFor, 3) && activeFor < 61 && station_target)
@@ -66,21 +66,21 @@
 			wave_type = GLOB.meteors_threatening
 		if("catastrophic")
 			if(SSevents.holidays && SSevents.holidays[HALLOWEEN])
-				wave_type = GLOB.meteorsSPOOKY
+				wave_type = GLOB.meteors_spooky
 			else
 				wave_type = GLOB.meteors_catastrophic
 		if("meaty")
-			wave_type = GLOB.meteorsB
+			wave_type = GLOB.meateors
 		if("space dust")
-			wave_type = GLOB.meteorsC
+			wave_type = GLOB.meteors_dust
 		if("halloween")
-			wave_type = GLOB.meteorsSPOOKY
+			wave_type = GLOB.meteors_spooky
 		else
 			WARNING("Wave name of [wave_name] not recognised.")
 			kill()
 
 /datum/round_event/meteor_wave/announce(fake)
-	priority_announce("Meteors have been detected on collision course with the station. Estimated time until impact: 10 MINUTES. Anti-meteor point defense is available for purchase via the station's cargo shuttle.", "Meteor Alert", ANNOUNCER_METEORS)
+	priority_announce("Meteors have been detected on collision course with the station. Estimated time until impact: 15 MINUTES. Anti-meteor point defense is available for purchase via the station's cargo shuttle.", "Meteor Alert", ANNOUNCER_METEORS)
 
 /datum/round_event_control/meteor_wave/threatening
 	name = "Meteor Wave: Threatening"
@@ -103,3 +103,51 @@
 
 /datum/round_event/meteor_wave/catastrophic
 	wave_name = "catastrophic"
+
+/datum/round_event_control/meteor_wave/meaty
+	name = "Meteor Wave: Meaty"
+	typepath = /datum/round_event/meteor_wave/meaty
+	weight = 2
+	max_occurrences = 1
+
+/datum/round_event/meteor_wave/meaty
+	wave_name = "meaty"
+
+/datum/round_event/meteor_wave/meaty/announce(fake)
+	priority_announce("Meaty ores have been detected on collision course with the station.", "Oh crap, get the mop.", ANNOUNCER_METEORS)
+
+/datum/round_event_control/meteor_wave/dust_storm
+	name = "Major Space Dust"
+	typepath = /datum/round_event/meteor_wave/dust_storm
+	weight = 14
+	earliest_start = 15 MINUTES
+
+/datum/round_event/meteor_wave/dust_storm
+	announceChance = 85
+	wave_name = "space dust"
+	meteor_time = 1 MINUTES
+
+/datum/round_event/meteor_wave/dust_storm/announce(fake)
+	var/list/reasons = list()
+
+	reasons += "[station_name()] is passing through a debris cloud, expect minor damage \
+		to external fittings and fixtures."
+
+	reasons += "Nanotrasen Superweapons Division is testing a new prototype \
+		[pick("field","projection","nova","super-colliding","reactive")] \
+		[pick("cannon","artillery","tank","cruiser","\[REDACTED\]")], \
+		some mild debris is expected."
+
+	reasons += "A neighbouring station is throwing rocks at you. (Perhaps they've \
+		grown tired of your messages.)"
+
+	reasons += "[station_name()]'s orbit is passing through a cloud of remnants from an asteroid \
+		mining operation. Minor hull damage is to be expected."
+
+	reasons += "A large meteoroid on intercept course with [station_name()] has been demolished. \
+		Residual debris may impact the station exterior."
+
+	reasons += "[station_name()] has hit a particularly rough patch of space. \
+		Please mind any turbulence or damage from debris."
+
+	priority_announce(pick(reasons), "Collision Alert")

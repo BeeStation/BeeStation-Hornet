@@ -126,7 +126,8 @@ GLOBAL_VAR_INIT(total_runtimes_skipped, 0)
 #endif
 
 	if (Debugger?.enabled || (config?.entries && CONFIG_GET(flag/mimic_debugger)))
-		to_chat(world, span_alertwarning("[main_line]"), MESSAGE_TYPE_DEBUG)
+		// Runtime text can quote player input (CRASH messages often do)
+		to_chat(world, span_alertwarning(html_encode(main_line)), MESSAGE_TYPE_DEBUG)
 
 	// This writes the regular format (unwrapping newlines and inserting timestamps as needed).
 	log_runtime("runtime error: [E.name]\n[E.desc]")
