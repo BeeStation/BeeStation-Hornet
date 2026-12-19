@@ -117,7 +117,6 @@
 // On death, remove the mouse from the ratcap, and turn it into an item if applicable
 /mob/living/basic/mouse/death(gibbed)
 	SSmobs.cheeserats -= src
-	var/list/data = list("viruses" = rat_diseases)
 	// Rats with a mind will not turn into a lizard snack on death
 	if(mind)
 		return ..()
