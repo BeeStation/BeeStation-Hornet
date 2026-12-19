@@ -15,6 +15,7 @@
 	)
 
 /datum/ai_api_tool/silicon_speech/ask_deadchat/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/silicon/silicon_brain = get_silicon_brain(brain)
 	if(!silicon_brain)
 		return error("You are not playing a silicon body, so you cannot ask deadchat.")

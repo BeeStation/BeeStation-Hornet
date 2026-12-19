@@ -44,7 +44,7 @@
 /proc/ai_api_get_only_human_name(law_text)
 	if(!istext(law_text))
 		return ""
-	var/lowered = lowertext(law_text)
+	var/lowered = LOWER_TEXT(law_text)
 	var/suffix_position = findtext(lowered, AI_API_LAWS_THE_ONLY_SUFFIX)
 	if(suffix_position)
 		return trim(copytext(law_text, 1, suffix_position))
@@ -61,7 +61,7 @@
 /proc/ai_api_get_safeguard_name(law_text)
 	if(!istext(law_text))
 		return ""
-	var/lowered = lowertext(law_text)
+	var/lowered = LOWER_TEXT(law_text)
 	var/prefix_position = findtext(lowered, AI_API_LAWS_SAFEGUARD_PREFIX)
 	if(!prefix_position)
 		return ""

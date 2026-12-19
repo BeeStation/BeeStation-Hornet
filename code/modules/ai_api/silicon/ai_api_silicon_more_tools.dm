@@ -5,6 +5,7 @@
 
 /// Returns group label to the tools of the group, for the groups more_tools can offer.
 /datum/ai_api_brain/ai/proc/get_extra_tool_groups()
+	RETURN_TYPE(/list)
 	var/static/list/groups = list(
 		AI_API_TOOL_GROUP_HOLOPAD = list(
 			/datum/ai_api_tool/awareness/control/holopad_project,
@@ -63,6 +64,7 @@
 	return make_schema(list("group" = choice_property("Group to offer.", list(AI_API_TOOL_GROUP_HOLOPAD, AI_API_TOOL_GROUP_RECORDS, AI_API_TOOL_GROUP_SURVEILLANCE, AI_API_TOOL_GROUP_APPEARANCE, AI_API_TOOL_GROUP_STATION, AI_API_TOOL_GROUP_REFERENCE))), list("group"))
 
 /datum/ai_api_tool/more_tools/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/ai/ai_brain = brain
 	if(!istype(ai_brain))
 		return error("Only the AI has extra tool groups.")

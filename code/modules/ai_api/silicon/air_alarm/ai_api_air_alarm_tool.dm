@@ -33,6 +33,7 @@
 	return make_schema(properties, list("target"))
 
 /datum/ai_api_tool/awareness/interface/air_alarm/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/list/resolved = resolve_by_area(brain, input) || resolve(brain, input)
 	if(resolved[3])
 		return error(resolved[3])
@@ -76,7 +77,8 @@
 	for(var/obj/machinery/power/supermatter_crystal/crystal in range(AI_API_SM_ENGINE_RANGE, place))
 		var/datum/ai_api_sm_engine/engine = new(crystal)
 		var/in_chamber = (drains_vents && length(vents & engine.vents)) || (drains_scrubbers && length(scrubbers & engine.scrubbers))
-		if(!in_chamber || new /datum/ai_api_sm_checker(engine).is_coolant_flowing())
+		var/datum/ai_api_sm_checker/checker = new(engine)
+		if(!in_chamber || checker.is_coolant_flowing())
 			continue
 		return "Refused: this alarm controls the supermatter chamber's vents, and coolant is not flowing. Siphoning, internal pressure 0 or scrubbing every gas now would drop the chamber pressure and break the crystal. Finish the coolant steps first (supermatter_checklist), then set the air alarm last."
 	return null

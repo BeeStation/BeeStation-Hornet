@@ -8,6 +8,7 @@
 	return make_schema(list("message" = text_property("What to say.", MAX_MESSAGE_LEN)), list("message"))
 
 /datum/ai_api_tool/silicon_speech/say_holopad/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/ai/ai_brain = get_ai_brain(brain)
 	if(!ai_brain)
 		return error("This tool only works while you are playing the station AI, which you are not.")

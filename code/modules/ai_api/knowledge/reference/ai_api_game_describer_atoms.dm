@@ -6,7 +6,7 @@
 	var/list/lines = list(description_line(AI_API_GAME_CATEGORY_ITEM, path))
 	lines += "Force: [initial(item_type.force)], throwforce: [initial(item_type.throwforce)], size: [get_weight_class_name(initial(item_type.w_class))]"
 	lines += field("Worn in slots", english_list(get_slot_names(initial(item_type.slot_flags)), nothing_text = ""))
-	lines += field("Armour", get_armour_text(initial(item_type.armor_type)))
+	lines += field("Armour", get_armour_text(UNLINT(initial(item_type.armor_type))))
 	lines += field("Tool behaviour", initial(item_type.tool_behaviour))
 	lines += field("Sharpness", get_sharpness_name(initial(item_type.sharpness)))
 	var/list/verbs = initial(item_type.attack_verb_simple)

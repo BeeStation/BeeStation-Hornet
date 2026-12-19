@@ -7,6 +7,7 @@
 /datum/ai_api_tool/malf
 
 /datum/ai_api_tool/malf/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = brain?.pawn
 	var/datum/antagonist/malf_ai/malf = ai_api_get_malf_datum(ai)
 	if(!malf)

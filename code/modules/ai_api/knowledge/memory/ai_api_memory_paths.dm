@@ -14,7 +14,7 @@ GLOBAL_LIST_INIT(ai_api_memory_reserved_names, list("con", "prn", "aux", "nul", 
 /proc/ai_api_memory_parse_path(path)
 	if(!istext(path) || !length(path) || length(path) > AI_API_MEMORY_MAX_PATH_LENGTH)
 		return null
-	path = lowertext(path)
+	path = LOWER_TEXT(path)
 	var/list/segments = splittext(path, "/")
 	// "/memories/a/" splits to ("", "memories", "a", ""): a leading slash and an optional trailing slash.
 	if(length(segments) < 2 || segments[1] != "" || "/[segments[2]]" != AI_API_MEMORY_ROOT_PATH)

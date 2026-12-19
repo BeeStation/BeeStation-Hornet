@@ -69,6 +69,7 @@
 
 /// Returns the handle table of the brain that plays the mob, or null.
 /proc/ai_api_handle_table_of(mob/viewer)
+	RETURN_TYPE(/datum/ai_api_handle_table)
 	return viewer?.get_ai_api_brain()?.get_handles()
 
 /datum/ai_api_brain
@@ -77,6 +78,7 @@
 
 /// Returns this brain's handle table, creating it on first use.
 /datum/ai_api_brain/proc/get_handles()
+	RETURN_TYPE(/datum/ai_api_handle_table)
 	if(!handle_table)
 		handle_table = new
 	return handle_table

@@ -30,10 +30,10 @@
 		return error("The hack did not start. Try a different APC.")
 	return success("Hacking the [names[index]] APC. It finishes in about a minute.")
 
-/// Returns the station APCs that the cameras can see.
+/// Returns the station APCs that the cameras can see. Mapped APCs are subtypes (auto_name and the directional ones), so subtypes must be included.
 /datum/ai_api_tool/malf/hack_apc/proc/get_station_apcs()
 	var/list/apcs = list()
-	for(var/obj/machinery/power/apc/apc as anything in SSmachines.get_machines_by_type(/obj/machinery/power/apc))
+	for(var/obj/machinery/power/apc/apc as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/power/apc))
 		if(QDELETED(apc) || !is_station_level(apc.z) || !GLOB.cameranet.checkTurfVis(get_turf(apc)))
 			continue
 		apcs += apc

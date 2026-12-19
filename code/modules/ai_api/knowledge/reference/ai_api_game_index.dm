@@ -42,7 +42,7 @@ GLOBAL_DATUM_INIT(ai_api_game_index, /datum/ai_api_game_index, new)
 		if(!length(type_name))
 			continue
 		category_entries["[path]"] = path
-		category_names["[path]"] = lowertext(type_name)
+		category_names["[path]"] = LOWER_TEXT(type_name)
 	entries[category] = category_entries
 	lower_names[category] = category_names
 
@@ -91,14 +91,14 @@ GLOBAL_DATUM_INIT(ai_api_game_index, /datum/ai_api_game_index, new)
 /datum/ai_api_game_index/proc/search(query, category, limit)
 	var/list/found = list()
 	var/list/path_matches = list()
-	query = lowertext(query)
+	query = LOWER_TEXT(query)
 	for(var/searched_category in (category ? list(category) : AI_API_GAME_CATEGORIES))
 		var/list/category_entries = get_entries(searched_category)
 		var/list/category_names = lower_names[searched_category]
 		for(var/path_text in category_entries)
 			if(findtext(category_names[path_text], query))
 				found += list(list(searched_category, category_entries[path_text]))
-			else if(length(path_matches) < limit && findtext(lowertext(path_text), query))
+			else if(length(path_matches) < limit && findtext(LOWER_TEXT(path_text), query))
 				path_matches += list(list(searched_category, category_entries[path_text]))
 			if(length(found) >= limit)
 				return found

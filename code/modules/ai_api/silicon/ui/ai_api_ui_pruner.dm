@@ -94,7 +94,7 @@
 /// Returns TRUE for keys that hold pictures, which the model cannot use.
 /datum/ai_api_ui_pruner/proc/is_dropped_key(key)
 	var/static/list/dropped_words = list("icon", "sprite", "image", "img", "base64", "asset")
-	var/lowered = lowertext("[key]")
+	var/lowered = LOWER_TEXT("[key]")
 	for(var/word in dropped_words)
 		if(findtext(lowered, word))
 			return TRUE

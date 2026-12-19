@@ -150,6 +150,7 @@
 	return make_schema(list())
 
 /datum/ai_api_tool/borg_action/list_transit/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_charged_borg(brain)
 	if(!istype(borg))
 		return borg

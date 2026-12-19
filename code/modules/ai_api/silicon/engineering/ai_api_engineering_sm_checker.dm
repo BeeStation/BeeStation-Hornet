@@ -60,6 +60,7 @@
 
 /// Returns the first step that is MISSING, or null.
 /datum/ai_api_sm_checker/proc/get_next_step()
+	RETURN_TYPE(/datum/ai_api_sm_step)
 	for(var/datum/ai_api_sm_step/step as anything in steps)
 		if(step.status == AI_API_SM_MISSING)
 			return step

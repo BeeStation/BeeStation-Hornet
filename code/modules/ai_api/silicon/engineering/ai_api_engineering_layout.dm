@@ -16,6 +16,7 @@
 	), list("target"))
 
 /datum/ai_api_tool/awareness/engineering/pipe_trace/layout/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_ready_viewer(brain)
 	if(istype(viewer, /datum/ai_api_tool_result))
 		return viewer

@@ -12,6 +12,7 @@ GLOBAL_LIST_INIT(ai_api_memory_mutating_commands, list("create", "str_replace", 
 	return list("type" = "memory_20250818", "name" = "memory")
 
 /datum/ai_api_tool/memory/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_memory_store/store = ai_api_memory_get_store()
 	var/list/result = store.run_command(input)
 	if(!result[AI_API_MEMORY_RESULT_OK])

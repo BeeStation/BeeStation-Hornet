@@ -150,8 +150,8 @@ const CostBars = (props: {
               {formatDollars(agent.cost)} · {Math.round(share * PERCENT)}%
             </ProgressBar>
             <Box fontSize="0.85em" color="label">
-              {agent.name} · {agent.requests} requests · {agent.input_tokens}{' '}
-              in / {agent.output_tokens} out
+              {agent.name} · {agent.requests} requests · {agent.input_tokens} in
+              / {agent.output_tokens} out
             </Box>
           </Box>
         );
@@ -440,83 +440,87 @@ export const AiApiActivityLog = () => {
       <Window.Content>
         <Stack fill>
           <Stack.Item grow>
-        <Stack vertical fill>
-          <Stack.Item>
-            <Stack wrap align="center">
-              <Stack.Item grow>
-                <Input
-                  fluid
-                  placeholder="Search..."
-                  value={search}
-                  onChange={(e, value) => setSearch(value)}
-                />
+            <Stack vertical fill>
+              <Stack.Item>
+                <Stack wrap align="center">
+                  <Stack.Item grow>
+                    <Input
+                      fluid
+                      placeholder="Search..."
+                      value={search}
+                      onChange={(e, value) => setSearch(value)}
+                    />
+                  </Stack.Item>
+                  {has_older ? (
+                    <Stack.Item>
+                      <Button icon="arrow-up" onClick={() => act('load_older')}>
+                        Load older
+                      </Button>
+                    </Stack.Item>
+                  ) : null}
+                </Stack>
+                <Box mt={0.5}>
+                  {sources.map((source) => (
+                    <Chip
+                      key={source}
+                      color={colorOf(source)}
+                      active={!hiddenSources.includes(source)}
+                      onClick={() =>
+                        setHiddenSources(toggled(hiddenSources, source))
+                      }
+                    >
+                      {source}
+                    </Chip>
+                  ))}
+                </Box>
+                <Box mt={0.5}>
+                  {kinds.map((kind) => (
+                    <Chip
+                      key={kind}
+                      active={!hiddenKinds.includes(kind)}
+                      onClick={() => setHiddenKinds(toggled(hiddenKinds, kind))}
+                    >
+                      {kind}
+                    </Chip>
+                  ))}
+                </Box>
               </Stack.Item>
-              {has_older ? (
-                <Stack.Item>
-                  <Button icon="arrow-up" onClick={() => act('load_older')}>
-                    Load older
+              <Stack.Item grow position="relative">
+                <div
+                  ref={scroller}
+                  onScroll={onScroll}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    overflowY: 'auto',
+                    padding: '4px 8px',
+                    background: 'rgba(0,0,0,0.25)',
+                  }}
+                >
+                  {rows.map((row) => (
+                    <MessageRow
+                      key={row.entry.id}
+                      row={row}
+                      color={colorOf(row.entry.source)}
+                    />
+                  ))}
+                </div>
+                {!stick && (
+                  <Button
+                    icon="arrow-down"
+                    color="good"
+                    style={{
+                      position: 'absolute',
+                      right: '16px',
+                      bottom: '8px',
+                    }}
+                    onClick={() => setStick(true)}
+                  >
+                    Jump to latest
                   </Button>
-                </Stack.Item>
-              ) : null}
+                )}
+              </Stack.Item>
             </Stack>
-            <Box mt={0.5}>
-              {sources.map((source) => (
-                <Chip
-                  key={source}
-                  color={colorOf(source)}
-                  active={!hiddenSources.includes(source)}
-                  onClick={() =>
-                    setHiddenSources(toggled(hiddenSources, source))
-                  }
-                >
-                  {source}
-                </Chip>
-              ))}
-            </Box>
-            <Box mt={0.5}>
-              {kinds.map((kind) => (
-                <Chip
-                  key={kind}
-                  active={!hiddenKinds.includes(kind)}
-                  onClick={() => setHiddenKinds(toggled(hiddenKinds, kind))}
-                >
-                  {kind}
-                </Chip>
-              ))}
-            </Box>
-          </Stack.Item>
-          <Stack.Item grow position="relative">
-            <div
-              ref={scroller}
-              onScroll={onScroll}
-              style={{
-                position: 'absolute',
-                inset: 0,
-                overflowY: 'auto',
-                padding: '4px 8px',
-                background: 'rgba(0,0,0,0.25)',
-              }}
-            >
-              {rows.map((row) => (
-                <MessageRow
-                  key={row.entry.id}
-                  row={row}
-                  color={colorOf(row.entry.source)}
-                />
-              ))}
-            </div>
-            {!stick && (
-              <Button
-                icon="arrow-down"
-                color="good"
-                style={{ position: 'absolute', right: '16px', bottom: '8px' }}
-                onClick={() => setStick(true)}
-              >
-                Jump to latest
-              </Button>
-            )}
-          </Stack.Item>
-        </Stack>
           </Stack.Item>
           <Stack.Item width={SIDEBAR_WIDTH}>
             <Box height="100%" style={{ overflowY: 'auto' }}>

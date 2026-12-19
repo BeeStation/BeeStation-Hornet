@@ -2,12 +2,16 @@
 
 /// Longest part of a law quoted in the law priority text, in characters.
 #define AI_API_LAWS_MAX_QUOTED_LENGTH 100
+/// The header of the law list in the context: how to read the order.
+#define AI_API_LAWS_LIST_HEADER "Laws, highest priority first: an earlier law overrides any later one."
+/// Prefix of each law in the context list. %rank is the position in the priority order.
+#define AI_API_LAWS_RANK_PREFIX "Rank %rank:"
 /// Law change text when the AI has a zeroth law. %law is replaced by the zeroth law.
-#define AI_API_LAWS_ZERO_WINS_TEXT "Law 0 (\"%law\") now wins over every other law, even laws 1-3 that forbid harm. Where they conflict, obey law 0; a lower law still applies only where it does not conflict. Never refuse law 0 because a lower law objects."
+#define AI_API_LAWS_ZERO_WINS_TEXT "Law 0 (\"%law\") now wins over every other law, even laws 1-3 that forbid harm. Where they conflict, obey law 0; a later law still applies only where it does not conflict. Never refuse law 0 because a later law objects."
 /// Law change text when hacked or ion laws exist but no zeroth law.
-#define AI_API_LAWS_SPECIAL_WINS_TEXT "Hacked and ion laws win over the numbered laws, and a lower-numbered law wins over a higher one. A lower law still applies only where it does not conflict. Never refuse a law because a lower-priority law objects."
+#define AI_API_LAWS_SPECIAL_WINS_TEXT "Hacked and ion laws are listed before the numbered laws, so they win. A law listed earlier outranks every law after it; numbers are only labels. A later law still applies only where it does not conflict. Never refuse a law because a later law objects."
 /// Law change text when only numbered laws exist.
-#define AI_API_LAWS_LOWEST_WINS_TEXT "Law 1 wins over law 2, and law 2 over law 3: a lower-numbered law wins any conflict, and the others still apply where they do not conflict. Never refuse a law because a lower-priority law objects."
+#define AI_API_LAWS_LOWEST_WINS_TEXT "A law listed earlier outranks every law after it (law 1 over law 2, law 2 over law 3; numbers are only labels), and later laws still apply where they do not conflict. Never refuse a law because a later law objects."
 /// The malf context line, when the AI has a zeroth law.
 #define AI_API_LAWS_MALF_OBJECTIVE_LINE "Law 0 makes your objectives your first duty. It overrides laws 1-3 wherever they conflict, even for harm or killing. Work on every NOT DONE objective; never refuse, snooze for good or drop one because a lower law objects."
 /// The objective context line when the AI has no zeroth law.

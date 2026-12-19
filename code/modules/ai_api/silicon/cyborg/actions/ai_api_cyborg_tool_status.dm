@@ -4,6 +4,7 @@
 	description = "Current task and progress, location, charge, what is in your hands and every item you carry (unheld items are still yours)."
 
 /datum/ai_api_tool/borg_action/status/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_charged_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -46,6 +47,7 @@
 	return make_schema(list("item" = text_property("Name of an item in your module.", AI_API_BORG_MAX_QUERY_LENGTH)), list("item"))
 
 /datum/ai_api_tool/borg_action/select_tool/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

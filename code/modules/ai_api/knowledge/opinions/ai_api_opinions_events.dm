@@ -78,7 +78,7 @@
 /datum/ai_api_opinions/proc/add_automatic(name, delta, reason)
 	if(!length(name))
 		return
-	var/cooldown_key = "[lowertext(name)]|[reason]"
+	var/cooldown_key = "[LOWER_TEXT(name)]|[reason]"
 	if(last_automatic[cooldown_key] && world.time < last_automatic[cooldown_key] + AI_API_OPINION_AUTO_COOLDOWN)
 		return
 	last_automatic[cooldown_key] = world.time

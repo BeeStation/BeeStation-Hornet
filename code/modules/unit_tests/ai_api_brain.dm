@@ -16,6 +16,7 @@
 	description = "Test tool."
 
 /datum/ai_api_tool/test_echo/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	return success("echo: [input["text"]]")
 
 /// Checks that history is append-only: a later request repeats earlier messages byte for byte, and breakpoints sit on the ends of the last two requests.

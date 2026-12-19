@@ -18,6 +18,7 @@
 	return make_schema(properties, list("on"))
 
 /datum/ai_api_tool/awareness/interface/interface_set_power/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/wanted = get_bool_arg(input, "on")
 	if(isnull(wanted))
 		return error("[describe_bool_arg_problem(input, "on")] Say true to switch on, false to switch off.")

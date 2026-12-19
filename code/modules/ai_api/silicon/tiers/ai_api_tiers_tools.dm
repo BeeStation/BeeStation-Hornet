@@ -33,6 +33,7 @@
 		/datum/ai_api_tool/tiers/tell_front_desk,
 		/datum/ai_api_tool/planner_to_cyborgs,
 		/datum/ai_api_tool/set_duties,
+		/datum/ai_api_tool/check_agents,
 	)
 	return extra_types
 

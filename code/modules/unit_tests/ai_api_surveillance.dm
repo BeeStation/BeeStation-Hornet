@@ -41,14 +41,14 @@
 /datum/unit_test/ai_api_surveillance_base/toggle/Run()
 	. = ..()
 	brain.tap_intercom(intercom, "Test intercom")
-	TEST_ASSERT(intercom.broadcasting && intercom.listening, "Tapping an intercom must switch its microphone and speaker on.")
+	TEST_ASSERT(intercom.get_broadcasting() && intercom.get_listening(), "Tapping an intercom must switch its microphone and speaker on.")
 	var/datum/ai_api_tool/awareness/control/list_listening/lister = allocate(/datum/ai_api_tool/awareness/control/list_listening)
 	var/datum/ai_api_tool_result/result = lister.execute(brain, list())
 	TEST_ASSERT(!result.is_error && findtext(result.text, "Test intercom"), "list_listening must name the tapped intercom.")
 	var/datum/ai_api_tool/awareness/control/listen_intercom/tool = allocate(/datum/ai_api_tool/awareness/control/listen_intercom)
 	result = tool.execute(brain, list("intercom" = "Test", "enabled" = FALSE))
 	TEST_ASSERT(!result.is_error, "Turning off a tapped intercom must succeed, got: [result.text]")
-	TEST_ASSERT(!intercom.broadcasting && !intercom.listening, "Turning the intercom off must restore its microphone and speaker.")
+	TEST_ASSERT(!intercom.get_broadcasting() && !intercom.get_listening(), "Turning the intercom off must restore its microphone and speaker.")
 	TEST_ASSERT(!length(brain.tapped_intercoms), "A turned off intercom must no longer be listed.")
 
 /// Speech from a player near a tapped intercom reaches the brain, and speech from an NPC does not.
@@ -107,15 +107,15 @@
 
 /datum/unit_test/ai_api_surveillance_base/stealth/Run()
 	. = ..()
-	var/old_frequency = intercom.frequency
+	var/old_frequency = intercom.get_frequency()
 	brain.tap_intercom(intercom, "Test intercom", TRUE)
-	TEST_ASSERT_EQUAL(intercom.frequency, FREQ_AI_PRIVATE, "A stealth tap must tune the intercom to AI Private.")
-	TEST_ASSERT(intercom.broadcasting && !intercom.listening, "A stealth tap must turn the microphone on and the speaker off.")
+	TEST_ASSERT_EQUAL(intercom.get_frequency(), FREQ_AI_PRIVATE, "A stealth tap must tune the intercom to AI Private.")
+	TEST_ASSERT(intercom.get_broadcasting() && !intercom.get_listening(), "A stealth tap must turn the microphone on and the speaker off.")
 	speaker.ckey = "ai_api_surveillance_test"
 	TEST_ASSERT(brain.is_covered_by_stealth_tap(speaker), "A speaker near a stealth intercom must be covered, so its AI Private copy is not reported twice.")
 	brain.hear_speech(speaker, /datum/language/common, "hello", FREQ_AI_PRIVATE)
 	TEST_ASSERT_EQUAL(length(brain.events), 0, "The AI Private copy of speech heard by a stealth intercom must queue nothing.")
 	brain.untap_intercom("Test intercom")
-	TEST_ASSERT_EQUAL(intercom.frequency, old_frequency, "Ending the tap must restore the frequency.")
-	TEST_ASSERT(!intercom.broadcasting && !intercom.listening, "Ending the tap must restore the microphone and speaker.")
+	TEST_ASSERT_EQUAL(intercom.get_frequency(), old_frequency, "Ending the tap must restore the frequency.")
+	TEST_ASSERT(!intercom.get_broadcasting() && !intercom.get_listening(), "Ending the tap must restore the microphone and speaker.")
 	speaker.ckey = null

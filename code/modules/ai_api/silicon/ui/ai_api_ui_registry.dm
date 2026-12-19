@@ -31,6 +31,7 @@ GLOBAL_PROTECT(ai_api_ui_registry)
 
 /// Returns what is known about the interface of target: the entries of its type and every parent type, merged. Never null.
 /datum/ai_api_ui_registry/proc/get_info(datum/target)
+	RETURN_TYPE(/datum/ai_api_ui_info)
 	var/datum/ai_api_ui_info/info = new
 	if(!target)
 		return info

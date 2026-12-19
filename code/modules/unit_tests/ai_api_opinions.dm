@@ -57,7 +57,7 @@
 	var/list/feelings = list("A" = 4, "B" = 9, "C" = 6, "D" = -4, "E" = -9, "F" = -6)
 	for(var/entry in feelings)
 		opinions.set_score(entry, feelings[entry], "test")
-		present[lowertext(entry)] = TRUE
+		present[LOWER_TEXT(entry)] = TRUE
 	TEST_ASSERT_EQUAL(opinions.get_context_text(present), "[AI_API_OPINION_LINE_AI] liked B +9 and C +6; disliked E -9 and F -6.", "Only the top two of each side must be shown, strongest first.")
 	var/datum/ai_api_opinions/only_kind = allocate(/datum/ai_api_opinions)
 	only_kind.set_score("Kind", 5, "thanked you")
@@ -68,7 +68,7 @@
 
 /datum/unit_test/ai_api_opinions_repair/Run()
 	var/datum/ai_api_opinions/opinions = allocate(/datum/ai_api_opinions)
-	var/mob/living/carbon/human/helper = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/helper = allocate(/mob/living/carbon/human/consistent)
 	var/mob/living/silicon/ai/victim = allocate(/mob/living/silicon/ai)
 	helper.fully_replace_character_name(helper.real_name, "Test Helper")
 	helper.ckey = "unit_test_helper"
@@ -90,7 +90,7 @@
 
 /datum/unit_test/ai_api_opinions_forced_changes/Run()
 	var/datum/ai_api_opinions/opinions = allocate(/datum/ai_api_opinions)
-	var/mob/living/carbon/human/culprit = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/culprit = allocate(/mob/living/carbon/human/consistent)
 	var/mob/living/silicon/ai/victim = allocate(/mob/living/silicon/ai)
 	culprit.fully_replace_character_name(culprit.real_name, "Test Culprit")
 	culprit.ckey = "unit_test_culprit"
@@ -110,7 +110,7 @@
 
 /datum/unit_test/ai_api_opinions_attack/Run()
 	var/datum/ai_api_opinions/opinions = allocate(/datum/ai_api_opinions)
-	var/mob/living/carbon/human/attacker = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/attacker = allocate(/mob/living/carbon/human/consistent)
 	var/mob/living/silicon/ai/victim = allocate(/mob/living/silicon/ai)
 	attacker.fully_replace_character_name(attacker.real_name, "Test Attacker")
 	attacker.ckey = "unit_test_attacker"
@@ -168,7 +168,7 @@
 	test_store = new /datum/ai_api_opinions
 	GLOB.ai_api_opinions = test_store
 	ai = allocate_ai_api_test_ai()
-	marked = allocate(/mob/living/carbon/human, get_turf(ai.eyeobj || ai))
+	marked = allocate(/mob/living/carbon/human/consistent, get_turf(ai.eyeobj || ai))
 	marked.fully_replace_character_name(marked.real_name, "Test Marked")
 
 /datum/unit_test/ai_api_opinion_tools/Destroy()
@@ -189,6 +189,7 @@
 
 /// Returns the result of an opinion_mark call by a brain.
 /datum/unit_test/ai_api_opinion_tools/proc/mark(datum/ai_api_brain/brain, person, feeling, reason)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_tool/opinion_mark/tool = new
 	return tool.execute(brain, list("person" = person, "feeling" = feeling, "reason" = reason))
 

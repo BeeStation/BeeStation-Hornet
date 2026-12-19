@@ -55,7 +55,8 @@
 		var/datum/ai_api_ui_pruner/pruner = new
 		pruner.render(read["data"], AI_API_UI_MAX_DATA_CHARS)
 		var/list/flat = pruner.flatten(pruner.last_structure)
-		var/field = new /datum/ai_api_ui_changes().find_state_field(flat)
+		var/datum/ai_api_ui_changes/changes = new
+		var/field = changes.find_state_field(flat)
 		if(field)
 			states += flat[field] == AI_API_UI_FLAT_ON ? "on" : "off"
 	if(!machine.is_operational)

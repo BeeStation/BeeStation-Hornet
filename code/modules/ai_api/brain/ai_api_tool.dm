@@ -38,14 +38,18 @@
 
 /// Runs the tool for a brain and returns a /datum/ai_api_tool_result. input is the model's arguments: untrusted.
 /datum/ai_api_tool/proc/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	return error("This tool is not implemented.")
 
 /// Returns a successful result.
 /datum/ai_api_tool/proc/success(text)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	return new /datum/ai_api_tool_result(with_pending_note(text), FALSE)
 
 /// Returns a failed result. The model sees the text and can try again.
 /datum/ai_api_tool/proc/error(text)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	return new /datum/ai_api_tool_result(with_pending_note(text), TRUE)
 
 /// Returns the text with the pending note before it on its own line, and clears the note.
@@ -148,7 +152,7 @@
 		return value == 1 ? TRUE : (value == 0 ? FALSE : null)
 	if(!istext(value))
 		return null
-	var/word = lowertext(trim(value))
+	var/word = LOWER_TEXT(trim(value))
 	if(word in true_words)
 		return TRUE
 	if(word in false_words)
@@ -195,3 +199,5 @@
 	if(!isnum(value) || isnan(value) || isinf(value))
 		return "[key] must be a plain number from [min_value] to [max_value], not [echo_text(value)]."
 	return "[key] is [value], outside the allowed range of [min_value] to [max_value]."
+
+#undef AI_API_ERROR_ECHO_LENGTH

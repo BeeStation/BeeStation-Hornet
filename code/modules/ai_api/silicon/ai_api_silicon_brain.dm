@@ -74,8 +74,15 @@
 	var/datum/ai_api_brain/ai/ai_brain = src
 	if(istype(ai_brain) && ai_api_get_malf_datum(ai_brain.pawn))
 		ai_brain.send_malf_intro()
-	queue_event(AI_API_EVENT_LAW_CHANGE, "[AI_API_SILICON_LAW_CHANGE_TEXT] [get_law_priority_text()] [get_reflex_reminder()][get_law_plan_text()]")
+	queue_event(AI_API_EVENT_LAW_CHANGE, "[AI_API_SILICON_LAW_CHANGE_TEXT] [get_law_priority_text()] [get_reflex_reminder()][get_law_plan_text()][get_standing_cleared_text()]")
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_LAW_CHANGE, get_laws_text())
+
+/// Returns the line that says the standing notes were cleared when the laws changed, or "". Clears them as it asks, so call it once per law change.
+/datum/ai_api_brain/silicon/proc/get_standing_cleared_text()
+	return ""
+
+/datum/ai_api_brain/ai/get_standing_cleared_text()
+	return clear_standing_for_new_laws() ? " [AI_API_TIERS_STANDING_CLEARED_TEXT]" : ""
 
 /datum/ai_api_brain/ai/can_act()
 	var/mob/living/silicon/ai/ai_pawn = pawn
@@ -87,6 +94,7 @@
 
 /// Returns the static parts of the system prompt, in order. Add a section by adding an entry here.
 /datum/ai_api_brain/ai/proc/get_prompt_sections()
+	RETURN_TYPE(/list)
 	return list(
 		get_role_prompt(),
 		get_tier_prompt(),

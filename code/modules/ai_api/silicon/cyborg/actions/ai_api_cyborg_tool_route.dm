@@ -10,6 +10,7 @@
 	return make_schema(list("destination" = text_property("\"x,y\", visible thing, area name or \"[AI_API_BORG_DEST_AI_EYE]\".", AI_API_BORG_MAX_QUERY_LENGTH)), list("destination"))
 
 /datum/ai_api_tool/borg_action/route/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_charged_borg(brain)
 	if(!istype(borg))
 		return borg

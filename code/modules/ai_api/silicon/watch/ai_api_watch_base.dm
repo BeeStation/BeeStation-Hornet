@@ -77,6 +77,7 @@
 
 /// Returns the brain the watch belongs to.
 /datum/ai_api_watch/proc/get_brain()
+	RETURN_TYPE(/datum/ai_api_brain/silicon)
 	return watch_set?.brain
 
 /// Returns the body of the brain.

@@ -19,6 +19,7 @@
 	))
 
 /datum/ai_api_tool/awareness/sight/look/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_viewer(brain)
 	if(!viewer)
 		return error(missing_body_text)
@@ -111,6 +112,7 @@
 	return make_schema(list("name" = text_property("Name from look; unique prefix works.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("name"))
 
 /datum/ai_api_tool/awareness/sight/examine/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_viewer(brain)
 	if(!viewer)
 		return error(missing_body_text)

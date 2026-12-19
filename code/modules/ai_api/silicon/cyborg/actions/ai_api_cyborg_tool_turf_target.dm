@@ -13,7 +13,7 @@
 	var/query = get_text_arg(input, "target", AI_API_BORG_MAX_QUERY_LENGTH)
 	if(!query)
 		return null
-	query = lowertext(trim(query))
+	query = LOWER_TEXT(trim(query))
 	if(query == AI_API_TURF_TARGET_HERE)
 		var/turf/here = get_turf(borg)
 		return here ? list(here, "the [here.name] you stand on") : null

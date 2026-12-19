@@ -38,6 +38,7 @@ GLOBAL_VAR_INIT(ai_api_watch_passes, 0)
 
 /// Returns the watch with that id, or null.
 /datum/ai_api_watch_set/proc/find(id)
+	RETURN_TYPE(/datum/ai_api_watch)
 	for(var/datum/ai_api_watch/watch as anything in watches)
 		if(watch.id == id)
 			return watch
@@ -108,6 +109,7 @@ GLOBAL_VAR_INIT(ai_api_watch_passes, 0)
 
 /// Returns the watches of this brain, making the set on first use.
 /datum/ai_api_brain/silicon/proc/get_watches()
+	RETURN_TYPE(/datum/ai_api_watch_set)
 	if(!watch_set)
 		watch_set = new(src)
 	return watch_set

@@ -67,6 +67,7 @@
 
 /// Starts a mission against the test person with the rules and returns the tool result.
 /datum/unit_test/ai_api_missions_base/proc/start_mission(rules, list/extra)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/list/block = list("target" = AI_API_MISSIONS_TEST_PERSON, "rules" = rules)
 	if(extra)
 		block += extra
@@ -219,3 +220,6 @@
 	cyborg.laws.zeroth = null
 	cyborg.lawupdate = TRUE
 	start_ok(AI_API_MISSION_RULE_STUN)
+
+#undef AI_API_MISSIONS_TEST_CYBORG
+#undef AI_API_MISSIONS_TEST_PERSON

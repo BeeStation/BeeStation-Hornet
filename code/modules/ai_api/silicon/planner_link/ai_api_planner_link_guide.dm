@@ -27,9 +27,11 @@
 
 /// Returns the brain that holds the guide for this one: the AI's front desk for the planner, the brain itself otherwise.
 /datum/ai_api_brain/silicon/proc/get_law_guide_holder()
+	RETURN_TYPE(/datum/ai_api_brain/silicon)
 	return src
 
 /datum/ai_api_brain/ai/get_law_guide_holder()
+	RETURN_TYPE(/datum/ai_api_brain/silicon)
 	return get_primary()
 
 /// Stores a guide for the laws the brain has now, replacing the one it had. A guide from the planner replaces one the brain wrote itself.

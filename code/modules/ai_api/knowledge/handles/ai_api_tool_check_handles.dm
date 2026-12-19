@@ -18,6 +18,7 @@
 	return make_schema(list("handles" = handle_list), list("handles"))
 
 /datum/ai_api_tool/check_handles/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = brain.pawn
 	if(!istype(viewer))
 		return error("You have no body that can see things, so there is nothing to check.")

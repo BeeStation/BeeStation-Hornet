@@ -9,6 +9,7 @@
 	return make_schema(list("threat" = text_property("#handle, visible name or \"x,y\" of the threat to retreat from.", AI_API_BORG_MAX_QUERY_LENGTH)))
 
 /datum/ai_api_tool/borg_action/choke_points/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

@@ -3,7 +3,8 @@
 	var/turf/origin = run_loc_floor_bottom_left
 	for(var/offset_x in 1 to 3)
 		for(var/offset_y in 1 to 3)
-			locate(origin.x + offset_x, origin.y + offset_y, origin.z).ChangeTurf(/turf/open/space)
+			var/turf/to_change = locate(origin.x + offset_x, origin.y + offset_y, origin.z)
+			to_change.ChangeTurf(/turf/open/space)
 	return locate(origin.x + 2, origin.y + 2, origin.z)
 
 /// Puts the middle 3x3 of the test room back to floor.
@@ -11,7 +12,8 @@
 	var/turf/origin = run_loc_floor_bottom_left
 	for(var/offset_x in 1 to 3)
 		for(var/offset_y in 1 to 3)
-			locate(origin.x + offset_x, origin.y + offset_y, origin.z).ChangeTurf(/turf/open/floor/iron)
+			var/turf/to_change = locate(origin.x + offset_x, origin.y + offset_y, origin.z)
+			to_change.ChangeTurf(/turf/open/floor/iron)
 
 /// Checks that space with a lattice in it gives a full route through the lattice for a cyborg with no thrusters.
 /datum/unit_test/ai_api_cyborg_space_route_lattice

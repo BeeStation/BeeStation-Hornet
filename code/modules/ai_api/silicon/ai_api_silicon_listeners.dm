@@ -11,7 +11,7 @@
 
 /// Returns the key a person is stored under: the lowercase name.
 /datum/ai_api_brain/silicon/proc/get_listener_key(name)
-	return lowertext(trim(copytext("[name]", 1, AI_API_MAX_LISTENER_NAME_LENGTH + 1)))
+	return LOWER_TEXT(trim(copytext("[name]", 1, AI_API_MAX_LISTENER_NAME_LENGTH + 1)))
 
 /// Makes the named person an active listener, or extends their time. Returns FALSE if the name is empty or the list is full.
 /datum/ai_api_brain/silicon/proc/add_listener(name)

@@ -32,5 +32,6 @@
 	var/list/shown = list()
 	for(var/i in 1 to min(length(devices), AI_API_AWARE_MAX_CANDIDATES))
 		var/obj/machinery/device = devices[i]
-		shown += "[device.name] [ai_api_handle_tag(handles, device)] ([get_device_area(device).name])"
+		var/area/device_area = get_device_area(device)
+		shown += "[device.name] [ai_api_handle_tag(handles, device)] ([device_area.name])"
 	return english_list(shown)

@@ -254,7 +254,6 @@
 
 /// The stock version idles the controller, which this one never does. Go back to the normal rules instead.
 /datum/ai_controller/ai_api_cyborg/on_sentience_lost()
-	SIGNAL_HANDLER
 	UnregisterSignal(pawn, COMSIG_MOB_LOGOUT)
 	RegisterSignal(pawn, COMSIG_MOB_LOGIN, PROC_REF(on_sentience_gained))
 	reset_ai_status()

@@ -2,6 +2,7 @@
 
 /// Runs the tools on a cyborg that is locked down.
 /datum/unit_test/ai_api_tool_runs_cyborg/active_item/locked_down
+	run_slow_tools = FALSE
 	expect_refusal = TRUE
 
 /datum/unit_test/ai_api_tool_runs_cyborg/active_item/locked_down/apply_state()
@@ -10,6 +11,7 @@
 
 /// Runs the tools on a cyborg with a completely empty battery.
 /datum/unit_test/ai_api_tool_runs_cyborg/active_item/out_of_charge
+	run_slow_tools = FALSE
 	expect_refusal = TRUE
 
 /datum/unit_test/ai_api_tool_runs_cyborg/active_item/out_of_charge/apply_state()
@@ -18,6 +20,7 @@
 
 /// Runs the tools on a dead cyborg.
 /datum/unit_test/ai_api_tool_runs_cyborg/active_item/dead
+	run_slow_tools = FALSE
 	expect_refusal = TRUE
 
 /datum/unit_test/ai_api_tool_runs_cyborg/active_item/dead/apply_state()

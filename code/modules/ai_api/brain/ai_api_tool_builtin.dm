@@ -6,6 +6,7 @@
 	description = "Summarise old history to free memory, after this turn. Use when finished business piles up."
 
 /datum/ai_api_tool/compact_history/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	brain.request_compaction()
 	return success("Compaction scheduled.")
 
@@ -21,6 +22,7 @@
 	), list("seconds", "note"))
 
 /datum/ai_api_tool/set_reminder/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/seconds = get_number_arg(input, "seconds", AI_API_MIN_REMINDER_SECONDS, AI_API_MAX_REMINDER_SECONDS)
 	if(isnull(seconds))
 		return error("Reminder not set: [describe_number_arg_problem(input, "seconds", AI_API_MIN_REMINDER_SECONDS, AI_API_MAX_REMINDER_SECONDS)]")

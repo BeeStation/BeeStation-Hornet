@@ -107,3 +107,12 @@
 		area_name = escape_untrusted_text(get_area_name(dead, TRUE), AI_API_CREW_MAX_AREA_LENGTH)
 		area_text = " in [area_name]"
 	queue_event(AI_API_EVENT_CREW, "<crew_alert kind=\"[AI_API_CREW_ALERT_KIND_DEATH]\" name=\"[name]\" job=\"[job]\" area=\"[area_name]\">[AI_API_CREW_DEATH_TEXT]</crew_alert>")
+
+#undef AI_API_SILICON_CREW_CHECK_INTERVAL
+#undef AI_API_CREW_MAX_AREA_LENGTH
+#undef AI_API_CREW_ALERT_KIND_DEATH
+#undef AI_API_CREW_ALERT_KIND_GONE
+#undef AI_API_CREW_INVESTIGATE_TEXT
+#undef AI_API_CREW_SECRECY_TEXT
+#undef AI_API_CREW_DEATH_TEXT
+#undef AI_API_CREW_GONE_TEXT

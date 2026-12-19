@@ -17,6 +17,7 @@
 	), list("action"))
 
 /datum/ai_api_tool/reflexes/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/silicon/silicon_brain = brain
 	if(!istype(silicon_brain) || !silicon_brain.pawn)
 		return error("You have no body, so you have no reflexes.")

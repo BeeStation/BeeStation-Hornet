@@ -28,6 +28,7 @@
 	), list("query"))
 
 /datum/ai_api_tool/game_reference/search_game_data/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/query = get_text_arg(input, "query", AI_API_GAME_MAX_QUERY_LENGTH)
 	if(!query || length(query) < AI_API_GAME_MIN_QUERY_LENGTH)
 		return error("query is missing, not text, shorter than [AI_API_GAME_MIN_QUERY_LENGTH] characters or longer than [AI_API_GAME_MAX_QUERY_LENGTH]. Give a word such as 'crowbar' or 'plasma'.")
@@ -53,6 +54,7 @@
 	), list("typepath"))
 
 /datum/ai_api_tool/game_reference/get_game_data/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/path_text = get_text_arg(input, "typepath", AI_API_GAME_MAX_QUERY_LENGTH)
 	if(!path_text)
 		return error("typepath is missing, empty or not text. Call search_game_data first, then pass a typepath from its results.")
@@ -73,6 +75,7 @@
 	), list("typepath"))
 
 /datum/ai_api_tool/game_reference/list_subtypes/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/path_text = get_text_arg(input, "typepath", AI_API_GAME_MAX_QUERY_LENGTH)
 	var/category = path_text && GLOB.ai_api_game_index.get_category_for_text(path_text)
 	if(!category)

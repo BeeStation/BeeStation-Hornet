@@ -21,6 +21,7 @@
 	), list("action"))
 
 /datum/ai_api_tool/borg_action/use_tool_on/rpd/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -75,7 +76,7 @@
 	if(!query)
 		return recipe == rpd.recipe ? list(rpd.p_dir, rpd.p_flipped) : list(NORTH, FALSE)
 	var/list/directions = ai_api_rpd_get_directions(recipe)
-	var/word = lowertext(query)
+	var/word = LOWER_TEXT(query)
 	if(isnull(directions[word]))
 		return error("\"[recipe.name]\" cannot point \"[strip_html_simple(query, AI_API_BORG_MAX_QUERY_LENGTH)]\". It takes: [english_list(assoc_to_keys(directions))]. A diagonal bends a pipe, or flips a device.")
 	return list(text2dir(word), directions[word])
@@ -111,7 +112,7 @@
 	var/layer = resolve_layer(rpd, chosen[2], chosen[1], input)
 	if(istype(layer, /datum/ai_api_tool_result))
 		return layer
-	var/paint = lowertext(get_text_arg(input, "color", AI_API_BORG_MAX_QUERY_LENGTH) || rpd.paint_color)
+	var/paint = LOWER_TEXT(get_text_arg(input, "color", AI_API_BORG_MAX_QUERY_LENGTH) || rpd.paint_color)
 	if(isnull(GLOB.pipe_paint_colors[paint]))
 		return error("There is no pipe colour \"[strip_html_simple(paint, AI_API_BORG_MAX_QUERY_LENGTH)]\". Colours: [english_list(assoc_to_keys(GLOB.pipe_paint_colors))].")
 	rpd.category = chosen[1]

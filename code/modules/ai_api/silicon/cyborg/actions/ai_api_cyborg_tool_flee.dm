@@ -10,6 +10,7 @@
 	), list("from"))
 
 /datum/ai_api_tool/borg_action/flee/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -41,7 +42,7 @@
 
 /// Returns list(the danger's tile, the areas it counts as, its label) for what to flee from, or an error result. An area name means the whole area: the cyborg gets out of it, not to its nearest tile.
 /datum/ai_api_tool/borg_action/flee/proc/resolve_danger(mob/living/silicon/robot/borg, query)
-	if(lowertext(query) == AI_API_BORG_DEST_SUPERMATTER)
+	if(LOWER_TEXT(query) == AI_API_BORG_DEST_SUPERMATTER)
 		return resolve_supermatter(borg)
 	var/list/parsed = ai_api_cyborg_parse_coordinates(query)
 	if(parsed)

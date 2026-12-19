@@ -31,7 +31,7 @@
 /// Returns the text with the numbers taken out, so "Integrity: 41%" and "Integrity: 40%" are the same alert.
 /datum/ai_api_brain/silicon/proc/normalize_alert_text(raw_message)
 	var/static/regex/numbers = regex(@"[0-9.%]+", "g")
-	return lowertext(numbers.Replace("[raw_message]", ""))
+	return LOWER_TEXT(numbers.Replace("[raw_message]", ""))
 
 /// Queues a machine's radio line, marked as coming from a machine, unless the limiter holds it back.
 /datum/ai_api_brain/silicon/proc/queue_machine_radio(atom/movable/speaker, datum/language/message_language, raw_message, radio_freq)

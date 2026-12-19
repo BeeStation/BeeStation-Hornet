@@ -32,7 +32,7 @@
 /datum/unit_test/ai_api_sleeper/read
 
 /datum/unit_test/ai_api_sleeper/read/check()
-	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human/consistent, run_loc_floor_bottom_left)
 	sleeper.close_machine(patient)
 	var/datum/ai_api_tool_result/result = tool.execute(brain, list("sleeper" = sleeper.name))
 	TEST_ASSERT(!result.is_error, "Reading a sleeper in view must work: [result.text]")
@@ -43,7 +43,7 @@
 /datum/unit_test/ai_api_sleeper/inject
 
 /datum/unit_test/ai_api_sleeper/inject/check()
-	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
+	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human/consistent, run_loc_floor_bottom_left)
 	sleeper.close_machine(patient)
 	var/datum/ai_api_tool_result/result = tool.execute(brain, list("sleeper" = sleeper.name, "action" = AI_API_SLEEPER_INJECT, "chem" = "1"))
 	TEST_ASSERT(!result.is_error, "Injecting vial 1 must work: [result.text]")

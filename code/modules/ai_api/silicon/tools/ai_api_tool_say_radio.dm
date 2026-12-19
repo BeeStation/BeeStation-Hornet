@@ -18,6 +18,7 @@
 	)
 
 /datum/ai_api_tool/silicon_speech/say_radio/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/silicon/silicon_brain = get_silicon_brain(brain)
 	if(!silicon_brain)
 		return error("You are not playing a silicon body, so you cannot use the radio.")
@@ -72,7 +73,7 @@
 	var/target = get_text_arg(input, "to", AI_API_SILICON_MAX_NAME_LENGTH)
 	if(!target)
 		return ai_api_describe_binary_target_problem(targets, isnull(input["to"]) ? null : echo_text(input["to"]))
-	if(lowertext(trim(target)) == AI_API_BINARY_TARGET_ALL)
+	if(LOWER_TEXT(trim(target)) == AI_API_BINARY_TARGET_ALL)
 		return new /datum/ai_api_binary_route(silicon_brain.pawn, AI_API_BINARY_TARGET_ALL, important)
 	var/list/matches = ai_api_match_binary_targets(targets, target)
 	if(length(matches) > 1)

@@ -48,7 +48,8 @@
 	task_kind = AI_API_BORG_TASK_FOLLOW
 
 /datum/ai_behavior/ai_api_borg_task/follow/perform(seconds_per_tick, datum/ai_controller/controller, target_key)
-	if(QDELETED(controller.blackboard[target_key]))
+	var/atom/target = controller.blackboard[target_key]
+	if(QDELETED(target))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 	return AI_BEHAVIOR_DELAY
 

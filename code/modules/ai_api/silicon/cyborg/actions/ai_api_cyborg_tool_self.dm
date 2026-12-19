@@ -4,6 +4,7 @@
 	description = "Use your active item on its own, like pressing Z: toggle a baton, deploy or activate it. Works at once."
 
 /datum/ai_api_tool/borg_action/use_tool_self/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -19,6 +20,7 @@
 	description = "Switch your headlamp on or off. Works at once."
 
 /datum/ai_api_tool/borg_action/toggle_headlamp/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -31,6 +33,7 @@
 	description = "Walk into the nearest free recharging station. Leave with cyborg_leave_station. Returns at once; fails with an empty battery."
 
 /datum/ai_api_tool/borg_action/recharge/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -60,6 +63,7 @@
 	description = "Leave the recharging station you are in. Other containers or machines: cyborg_resist."
 
 /datum/ai_api_tool/borg_action/leave_station/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

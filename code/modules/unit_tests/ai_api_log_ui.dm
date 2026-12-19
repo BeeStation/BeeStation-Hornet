@@ -29,6 +29,6 @@
 	TEST_ASSERT_EQUAL(length(paged_ui.pending_older), 10, "Loading older must send the remaining entries.")
 	TEST_ASSERT(!paged_ui.has_older_entries(), "No older entries must remain after paging back to the start.")
 
-	var/mob/living/carbon/human/nobody = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/nobody = allocate(/mob/living/carbon/human/consistent)
 	TEST_ASSERT_EQUAL(GLOB.ai_api_activity_log_state.can_use_topic(log_ui, nobody), UI_CLOSE, "A user who is neither owner nor admin must not get access.")
 	TEST_ASSERT_EQUAL(length(log_ui.ui_data(nobody)), 0, "A user who is neither owner nor admin must get no entries.")

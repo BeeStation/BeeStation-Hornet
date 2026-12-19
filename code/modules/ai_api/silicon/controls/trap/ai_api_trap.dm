@@ -49,7 +49,8 @@
 	src.lethal = lethal
 	src.abort_on_bystanders = abort_on_bystanders
 	target_name = brain.escape_untrusted_text(target.name, AI_API_TRAP_MAX_NAME_LENGTH)
-	area_name = brain.escape_untrusted_text(ai_api_display_name(areas[1].name), AI_API_TRAP_MAX_NAME_LENGTH)
+	var/area/first_area = areas[1]
+	area_name = brain.escape_untrusted_text(ai_api_display_name(first_area.name), AI_API_TRAP_MAX_NAME_LENGTH)
 	expires_at = world.time + seconds * (1 SECONDS)
 	expiry_timer = addtimer(CALLBACK(src, PROC_REF(on_expired)), seconds * (1 SECONDS), TIMER_STOPPABLE)
 	brain.get_traps().Add(src)
@@ -138,6 +139,7 @@
 
 /// Returns the brain's traps, making the list on first use.
 /datum/ai_api_brain/silicon/proc/get_traps()
+	RETURN_TYPE(/list)
 	if(!traps)
 		traps = list()
 	return traps

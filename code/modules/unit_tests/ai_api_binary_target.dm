@@ -27,7 +27,7 @@
 
 /// A first word, a prefix and any case reach one silicon; a word two silicons share is refused with both listed.
 /datum/unit_test/ai_api_binary/target_names/proc/check_matching(datum/ai_api_tool/silicon_speech/say_radio/tool)
-	var/datum/ai_api_tool_result/exact = tool.execute(ai_brain, list("channel" = AI_API_BINARY_CHANNEL, "message" = "Report.", "to" = lowertext(AI_API_BINARY_TARGET_TEST_BORG_NAME)))
+	var/datum/ai_api_tool_result/exact = tool.execute(ai_brain, list("channel" = AI_API_BINARY_CHANNEL, "message" = "Report.", "to" = LOWER_TEXT(AI_API_BINARY_TARGET_TEST_BORG_NAME)))
 	TEST_ASSERT(!exact.is_error, "An exact name in any case works, got: [exact.text]")
 	TEST_ASSERT_EQUAL(length(borg_brain.events), 1, "The linked AI's order wakes its cyborg whoever it names.")
 	var/datum/ai_api_tool_result/shared = tool.execute(ai_brain, list("channel" = AI_API_BINARY_CHANNEL, "message" = "Report.", "to" = "Quasar"))

@@ -24,7 +24,7 @@ GLOBAL_DATUM(ai_api_binary_route, /datum/ai_api_binary_route)
 	. = ..()
 	src.speaker = speaker
 	src.important = important
-	if(length(target_name) && lowertext(target_name) != AI_API_BINARY_TARGET_ALL)
+	if(length(target_name) && LOWER_TEXT(target_name) != AI_API_BINARY_TARGET_ALL)
 		target_key = ai_api_binary_name_key(target_name)
 
 /// Returns TRUE if a silicon is meant to hear the line.
@@ -33,7 +33,7 @@ GLOBAL_DATUM(ai_api_binary_route, /datum/ai_api_binary_route)
 
 /// Returns the name in the form routes compare: lowercase, without surrounding spaces.
 /proc/ai_api_binary_name_key(name)
-	return lowertext(trim("[name]"))
+	return LOWER_TEXT(trim("[name]"))
 
 /// Says a line on Binary through a route, so the brains are woken as the route says. Players see the line as usual.
 /proc/ai_api_say_binary(mob/living/speaker, message, datum/ai_api_binary_route/route)

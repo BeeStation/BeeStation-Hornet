@@ -48,6 +48,7 @@
 
 /// Returns the tile at a pair of coordinates, looked up fresh because building replaces turfs.
 /datum/ai_api_cyborg_build_job/proc/tile_at(list/coordinates)
+	RETURN_TYPE(/turf)
 	return locate(coordinates[1], coordinates[2], level)
 
 /// Returns a text like "(112,98)" for a pair of coordinates.

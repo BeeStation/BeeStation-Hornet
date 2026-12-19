@@ -18,6 +18,7 @@
 	), list("message"))
 
 /datum/ai_api_tool/tiers/tell_planner/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/ai/front_desk = brain
 	if(!istype(front_desk) || !front_desk.planner)
 		return error("You have no planner: you play this AI alone, so decide yourself.")
@@ -48,6 +49,7 @@
 	), list())
 
 /datum/ai_api_tool/tiers/tell_front_desk/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/ai/planner/planner = brain
 	if(!istype(planner) || !planner.front_desk)
 		return error("You have no front desk: you play this AI alone.")

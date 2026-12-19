@@ -18,13 +18,14 @@
 	return make_schema(properties)
 
 /datum/ai_api_tool/awareness/sight/search_view/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_viewer(brain)
 	if(!viewer)
 		return error(missing_body_text)
 	var/problem = get_problem(viewer)
 	if(problem)
 		return error(problem)
-	var/query = lowertext(get_text_arg(input, "query", AI_API_AWARE_MAX_QUERY_LENGTH) || "")
+	var/query = LOWER_TEXT(get_text_arg(input, "query", AI_API_AWARE_MAX_QUERY_LENGTH) || "")
 	var/kind = get_choice_arg(input, "kind", AI_API_AWARE_SEARCH_KINDS) || AI_API_AWARE_SEARCH_KIND_ANY
 	if(!query && kind == AI_API_AWARE_SEARCH_KIND_ANY && !uncapped)
 		return error("Neither query nor kind was given. Set query to a name or type fragment, set kind, or call look for an overview.")
@@ -80,7 +81,7 @@
 /datum/ai_api_tool/awareness/sight/search_view/proc/matches_query(atom/movable/thing, query)
 	if(!query)
 		return TRUE
-	return findtext(lowertext(thing.name), query) || findtext("[thing.type]", query)
+	return findtext(LOWER_TEXT(thing.name), query) || findtext("[thing.type]", query)
 
 /// Returns TRUE if the thing is of the requested kind.
 /datum/ai_api_tool/awareness/sight/search_view/proc/matches_kind(atom/movable/thing, kind)

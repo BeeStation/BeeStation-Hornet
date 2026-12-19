@@ -14,6 +14,7 @@
 	), list("cyborg", "destination"))
 
 /datum/ai_api_tool/awareness/cyborg_route_check/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error(missing_body_text)

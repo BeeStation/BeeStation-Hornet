@@ -27,6 +27,7 @@
 	description = "List options of your active item (hypospray reagent, RCD mode) and which is set. Equip with cyborg_select_tool first."
 
 /datum/ai_api_tool/borg_action/item_option/list_options/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(!istype(borg))
 		return borg
@@ -51,6 +52,7 @@
 	return make_schema(list("option" = text_property("Name of one of the options listed by cyborg_item_options.", AI_API_BORG_MAX_QUERY_LENGTH)), list("option"))
 
 /datum/ai_api_tool/borg_action/item_option/set_option/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(!istype(borg))
 		return borg

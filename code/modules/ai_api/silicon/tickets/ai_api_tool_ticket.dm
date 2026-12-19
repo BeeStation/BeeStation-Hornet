@@ -23,6 +23,7 @@
 	return make_schema(list("question" = text_property("Question, with needed context.", AI_API_TICKET_MAX_LENGTH)), list("question"))
 
 /datum/ai_api_tool/ticket/mentor_help/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/question = get_text_arg(input, "question", AI_API_TICKET_MAX_LENGTH)
 	if(!question)
 		return error("Ticket not opened: [describe_text_arg_problem(input, "question", AI_API_TICKET_MAX_LENGTH)]")
@@ -44,6 +45,7 @@
 	)
 
 /datum/ai_api_tool/ticket/admin_help/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/kind = get_choice_arg(input, "kind", AI_API_TICKET_KINDS)
 	if(!kind)
 		return error("kind [echo_text(input?["kind"])] is not valid. Use exactly one of: [english_list(AI_API_TICKET_KINDS)].")
@@ -58,6 +60,7 @@
 	description = "List open help tickets and unseen staff replies."
 
 /datum/ai_api_tool/ticket/check_tickets/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/list/lines = list()
 	for(var/datum/ai_api_ticket/ticket as anything in GLOB.ai_api_tickets.get_for_brain(brain))
 		ticket.is_open()

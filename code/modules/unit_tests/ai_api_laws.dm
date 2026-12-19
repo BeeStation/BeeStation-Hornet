@@ -48,7 +48,7 @@
 	. = ..()
 	ai.laws_sanity_check()
 	ai.laws.clear_zeroth_law(TRUE)
-	TEST_ASSERT(findtext(ai_brain.get_law_priority_text(), "lower-numbered law wins"), "Numbered laws only: the lowest number wins.")
+	TEST_ASSERT(findtext(ai_brain.get_law_priority_text(), "listed earlier outranks every law after it"), "Numbered laws only: the earlier listed law wins.")
 	ai.set_zeroth_law(AI_API_LAWS_TEST_ZEROTH)
 	var/zeroth_text = ai_brain.get_law_priority_text()
 	TEST_ASSERT(findtext(zeroth_text, "Law 0"), "A zeroth law is named as the winner.")

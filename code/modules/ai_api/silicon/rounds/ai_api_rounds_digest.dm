@@ -23,6 +23,7 @@
 	if(world.time < next_rounds_time)
 		return
 	next_rounds_time = world.time + rounds_interval
+	queue_agent_check()
 	send_rounds_digest()
 
 /// Compares the station with the last snapshot and queues one event with the changes, or nothing if there are none.

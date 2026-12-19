@@ -11,6 +11,7 @@
 	), list("intercom", "enabled"))
 
 /datum/ai_api_tool/awareness/control/listen_intercom/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error(missing_body_text)
@@ -69,7 +70,7 @@
 /datum/ai_api_tool/awareness/control/listen_intercom/proc/get_intercom_problem(obj/item/radio/intercom/intercom, datum/ai_api_brain/ai/brain, stealth)
 	if(length(brain.tapped_intercoms) >= AI_API_SURVEILLANCE_MAX_TAPS)
 		return "You already listen through [AI_API_SURVEILLANCE_MAX_TAPS] intercoms, the most allowed. Turn one off first: [describe_candidates(assoc_to_keys(brain.tapped_intercoms))]."
-	if(!intercom.on || (intercom.obj_flags & EMPED))
+	if(!intercom.is_on() || (intercom.obj_flags & EMPED))
 		return "That intercom is switched off, unpowered or jammed, so its microphone does nothing. Try an intercom in an area with power."
 	if(stealth && intercom.freqlock)
 		return "That intercom's frequency is locked, so it cannot be tuned to AI Private. Set stealth to false to listen on its own frequency, or pick another intercom."
@@ -81,6 +82,7 @@
 	description = "List intercoms you listen through, with areas."
 
 /datum/ai_api_tool/awareness/control/list_listening/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error(missing_body_text)

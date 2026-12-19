@@ -25,6 +25,7 @@
 	return istype(thing, /obj/machinery/atmospherics/components)
 
 /datum/ai_api_tool/awareness/engineering/pipe_device/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_viewer(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

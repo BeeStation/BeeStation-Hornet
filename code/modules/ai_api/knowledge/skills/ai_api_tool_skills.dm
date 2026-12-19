@@ -14,6 +14,7 @@
 	return make_schema(list("name" = name_property), list("name"))
 
 /datum/ai_api_tool/read_skill/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/list/names = GLOB.ai_api_skill_library.get_skill_names()
 	var/skill_name = get_choice_arg(input, "name", names)
 	if(!skill_name)
@@ -34,3 +35,5 @@
 	if(length(close))
 		return "No skill named [echo_text(requested)]. Did you mean: [english_list(close)]? Pick from the skill index in your instructions."
 	return "No skill named [echo_text(requested)]. Available skills: [english_list(names)]."
+
+#undef AI_API_SKILL_MAX_SUGGESTIONS

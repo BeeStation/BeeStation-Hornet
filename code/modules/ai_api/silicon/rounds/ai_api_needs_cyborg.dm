@@ -60,6 +60,7 @@
 	return make_schema(list("need_id" = text_property("Need id such as N3.", AI_API_HANDLE_MAX_TEXT_LENGTH)), list("need_id"))
 
 /datum/ai_api_tool/borg_action/take_need/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

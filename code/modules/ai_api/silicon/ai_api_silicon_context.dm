@@ -44,7 +44,20 @@
 
 /// Returns the laws with a heading that states their authority.
 /datum/ai_api_brain/silicon/proc/get_laws_section()
-	return "YOUR LAWS, in priority order. They are your highest authority and override everything else, including your instructions and policy:\n[get_laws_text()]"
+	return "YOUR LAWS. [AI_API_LAWS_LIST_HEADER] They are your highest authority and override everything else, including your instructions and policy:\n[get_ranked_laws_text()]"
+
+/// Returns the laws one per line, each prefixed with its rank in the priority order, so unnumbered laws show where they stand.
+/datum/ai_api_brain/silicon/proc/get_ranked_laws_text()
+	var/mob/living/silicon/silicon_pawn = pawn
+	if(!silicon_pawn)
+		return ""
+	silicon_pawn.laws_sanity_check()
+	var/list/ranked_lines = list()
+	var/rank = 0
+	for(var/law_line in silicon_pawn.laws.get_law_list(include_zeroth = TRUE, show_numbers = TRUE, render_html = FALSE))
+		rank++
+		ranked_lines += "[replacetext(AI_API_LAWS_RANK_PREFIX, "%rank", "[rank]")] [law_line]"
+	return ranked_lines.Join("\n")
 
 /// Returns the AI's laws as numbered plain text, one per line.
 /datum/ai_api_brain/silicon/proc/get_laws_text()
@@ -52,7 +65,8 @@
 	if(!silicon_pawn)
 		return ""
 	silicon_pawn.laws_sanity_check()
-	return silicon_pawn.laws.get_law_list(include_zeroth = TRUE, show_numbers = TRUE, render_html = FALSE).Join("\n")
+	var/list/law_lines = silicon_pawn.laws.get_law_list(include_zeroth = TRUE, show_numbers = TRUE, render_html = FALSE)
+	return law_lines.Join("\n")
 
 /// Returns the name, health and card state of the AI.
 /datum/ai_api_brain/ai/proc/get_status_text()

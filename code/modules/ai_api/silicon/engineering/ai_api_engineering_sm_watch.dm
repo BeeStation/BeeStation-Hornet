@@ -40,6 +40,7 @@
 
 /// Returns the brain that hears this watch's events: the front desk when the planner started the watch, otherwise the brain itself. The front desk acts on checklist changes and escalates the real decisions.
 /datum/ai_api_sm_watch/proc/get_listener(datum/ai_api_brain/brain)
+	RETURN_TYPE(/datum/ai_api_brain)
 	var/datum/ai_api_brain/ai/ai_brain = brain
 	return istype(ai_brain) ? ai_brain.get_primary() : brain
 

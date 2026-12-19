@@ -7,6 +7,7 @@
 	return make_schema(list("name" = text_property("Name as cyborg_look shows it; exact, else prefix match.", AI_API_BORG_MAX_QUERY_LENGTH)), list("name"))
 
 /datum/ai_api_tool/borg_action/use_on_all/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -28,13 +29,13 @@
 
 /// Returns the visible objects the query matches, nearest first, capped. An exact name wins over names that only start with it.
 /datum/ai_api_tool/borg_action/use_on_all/proc/find_targets(mob/living/silicon/robot/borg, query)
-	var/lowered = lowertext(query)
+	var/lowered = LOWER_TEXT(query)
 	var/list/exact = list()
 	var/list/prefixed = list()
 	for(var/obj/thing in view(AI_API_BORG_VIEW_RANGE, borg))
 		if(thing.invisibility > borg.see_invisible)
 			continue
-		var/lowered_name = lowertext(thing.name)
+		var/lowered_name = LOWER_TEXT(thing.name)
 		if(lowered_name == lowered)
 			exact += thing
 		else if(findtext(lowered_name, lowered) == 1)
@@ -59,6 +60,7 @@
 	return make_schema(list("target" = text_property("Name of a creature or object you can see.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/borg_action/pull/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -79,6 +81,7 @@
 	description = "Let go of whatever you are pulling."
 
 /datum/ai_api_tool/borg_action/stop_pulling/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

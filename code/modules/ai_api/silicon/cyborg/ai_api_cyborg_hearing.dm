@@ -81,5 +81,5 @@
 /// Returns the text in lowercase with every run of characters other than a-z and 0-9 turned into one space.
 /datum/ai_api_brain/cyborg/proc/normalize_address_text(text)
 	var/static/regex/separators = regex(@"[^a-z0-9]+", "g")
-	return trim(separators.Replace(lowertext("[text]"), " "))
+	return trim(separators.Replace(LOWER_TEXT("[text]"), " "))
 

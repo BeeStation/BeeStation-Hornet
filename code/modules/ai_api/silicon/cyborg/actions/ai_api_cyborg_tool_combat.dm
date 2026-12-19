@@ -7,6 +7,7 @@
 	return make_schema(list("target" = text_property("Name of a creature or thing you can see.", AI_API_BORG_MAX_QUERY_LENGTH), "until" = make_until_schema()), list("target"))
 
 /datum/ai_api_tool/borg_action/engage/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -39,6 +40,7 @@
 	return make_schema(list("target" = text_property("Name of a creature or thing you can see.", AI_API_BORG_MAX_QUERY_LENGTH), "until" = make_until_schema()), list("target"))
 
 /datum/ai_api_tool/borg_action/fire_at/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

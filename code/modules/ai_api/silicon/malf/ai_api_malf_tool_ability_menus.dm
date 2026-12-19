@@ -2,7 +2,7 @@
 
 /// Rolls the core one tile in a direction (north, south, east or west), through the ability's own click handling.
 /datum/ai_api_tool/malf/use_ability/proc/use_roll(mob/living/silicon/ai/ai, datum/action/innate/ai/ranged/core_tilt/ability, direction_name)
-	var/direction = direction_name ? AI_API_MALF_ROLL_DIRECTIONS[lowertext(direction_name)] : null
+	var/direction = direction_name ? AI_API_MALF_ROLL_DIRECTIONS[LOWER_TEXT(direction_name)] : null
 	if(!direction)
 		return error("[ability.name] needs \"target\": a direction, one of [english_list(assoc_to_keys(AI_API_MALF_ROLL_DIRECTIONS))]. It crushes whatever is on the next tile.")
 	var/turf/destination = get_step(ai, direction)

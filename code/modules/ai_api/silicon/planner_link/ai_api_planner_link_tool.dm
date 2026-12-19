@@ -12,6 +12,7 @@
 	), list("message"))
 
 /datum/ai_api_tool/planner_to_cyborgs/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/ai/planner/planner = brain
 	if(!istype(planner) || !planner.front_desk || !isAI(planner.pawn))
 		return error("Only the planner of an AI can message cyborgs.")
@@ -40,7 +41,7 @@
 		return "Not sent: [describe_text_arg_problem(input, "to", AI_API_PLANNER_LINK_MAX_TARGET_LENGTH)] Name your cyborgs ([english_list(assoc_to_keys(by_name)) || "you have none"]) or give all."
 	if(!length(by_name))
 		return "Not sent: you have no cyborgs linked to you."
-	if(lowertext(to_text) == AI_API_PLANNER_LINK_TARGET_ALL)
+	if(LOWER_TEXT(to_text) == AI_API_PLANNER_LINK_TARGET_ALL)
 		return by_name.Copy()
 	var/list/named = list()
 	var/list/targets = list()

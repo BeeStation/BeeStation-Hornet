@@ -7,6 +7,7 @@
 	return make_schema(list("not_found" = list("type" = "boolean", "description" = "True if you went there and could not find it.")))
 
 /datum/ai_api_tool/borg_action/drop_need/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_charged_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

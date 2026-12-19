@@ -72,3 +72,6 @@
 		if(ring < 1 || ring > range + 1 || ring != round(ring))
 			Fail("Scan range [range] [where]: turf [seen.x],[seen.y],[seen.z] gives ring [ring] (get_dist [get_dist(center, seen)]), outside 1 to [range + 1].", __FILE__, __LINE__)
 			return
+
+#undef AI_API_TEST_SCAN_MAX_CAMERAS
+#undef AI_API_TEST_SCAN_MAX_DISTANCE

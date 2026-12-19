@@ -22,10 +22,13 @@
 /// Event kind: a cyborg with no model asks which module to take. The planner decides, urgently, with the counts and threats in the event.
 #define AI_API_EVENT_MODULE_DECISION "module_decision"
 
-/// Event kinds that always go to the planner: law changes, antagonist goals and objectives, core damage, time running short, watches and overdue jobs.
+/// Event kind: a reminder to the planner to check on its agents with check_agents. Only the planner gets it.
+#define AI_API_EVENT_AGENT_CHECK "agent_check"
+
+/// Event kinds that always go to the planner: law changes, antagonist goals and objectives, core damage, time running short, watches, overdue jobs and the agent check-in.
 #define AI_API_TIERS_PLANNER_EVENT_KINDS list( \
 	AI_API_EVENT_JOB_OVERDUE, AI_API_EVENT_JOB_NEW, AI_API_EVENT_TIME_SHORT, AI_API_EVENT_WATCH, \
-	AI_API_EVENT_LAW_CHANGE, AI_API_EVENT_MALF_INTRO, AI_API_EVENT_DAMAGE, AI_API_EVENT_MODULE_DECISION)
+	AI_API_EVENT_LAW_CHANGE, AI_API_EVENT_MALF_INTRO, AI_API_EVENT_DAMAGE, AI_API_EVENT_MODULE_DECISION, AI_API_EVENT_AGENT_CHECK)
 /// Text in a job ping that marks the job as an objective (law 0). Only objective pings go to the planner; the front desk handles the rest.
 #define AI_API_TIERS_OBJECTIVE_MARK "(objective)"
 /// Text in a job closing event that marks the job as failed. A failed job goes to the planner; a completed one stays with the front desk.
@@ -75,6 +78,18 @@
 /// How far the eye must have moved, in tiles, for a tool call to count as moving it. Tracking moves the eye too, but only within the track.
 #define AI_API_TIERS_EYE_MOVED_TILES 1
 
+/// The least time between two agent check-in notes to the planner, sent with the rounds digest.
+#define AI_API_TIERS_AGENT_CHECK_INTERVAL (5 MINUTES)
+/// The check-in note: the planner looks at its agents and corrects them.
+#define AI_API_TIERS_AGENT_CHECK_TEXT "Check on your agents (check_agents): are they following your laws and law guide as you mean, and doing the jobs you want? Correct them with planner_to_cyborgs, tell_front_desk or assign_job; give idle ones work."
+/// Added to the planner's law change event when the standing notes it gave the front desk were cleared.
+#define AI_API_TIERS_STANDING_CLEARED_TEXT "Your standing notes to the front desk were cleared: re-send the ones that still fit the new laws."
+/// Longest check_agents result, in characters, and the longest piece of one agent's task, job goal or standing note in it.
+#define AI_API_TIERS_CHECK_MAX_LENGTH 2500
+#define AI_API_TIERS_CHECK_PART_LENGTH 70
+/// Most open jobs listed per agent in check_agents.
+#define AI_API_TIERS_CHECK_MAX_JOBS 3
+
 /// Names of the minds in text the models read.
 #define AI_API_TIERS_FRONT_DESK_NAME "front desk"
 #define AI_API_TIERS_PLANNER_NAME "planner"
@@ -82,8 +97,8 @@
 /// Refusal of a tool or a call only the planner may make.
 #define AI_API_TIERS_PLANNER_ONLY_TEXT "Only your planner can do this: use tell_planner to ask for it, with what you want done and why."
 
-/// How laws conflict, for both minds' prompts. Plain Asimov and a law above law 1 resolve differently; the numbering of the current laws decides.
-#define AI_API_TIERS_LAW_PRIORITY_TEXT "A higher law (lower number; law 0 first) may break a lower one when following it needs that. Plain Asimov: law 1 outranks self-protection, so never harm a human to save yourself. If a law that protects you, eliminates someone or protects one person ranks above law 1 (ion, hacked or reordered), a human who threatens you or your core may be stopped, harmed or killed as far as that serves the higher law, but no further: no revenge, no bystanders. Which law wins is the actual numbering of your laws now, shown in your request."
+/// How laws conflict, for both minds' prompts. Plain Asimov and a law above law 1 resolve differently; the order of the current laws decides.
+#define AI_API_TIERS_LAW_PRIORITY_TEXT "A law listed earlier outranks every law after it; numbers are only labels, and law 0, hacked and ion laws are listed first. An earlier law may break a later one when following it needs that. Plain Asimov: the protect-humans law is listed before self-protection, so never harm a human to save yourself. If a law that protects you, eliminates someone or protects one person is listed before the protect-humans law (ion, hacked or reordered), a human who threatens you or your core may be stopped, harmed or killed as far as that serves the higher law, but no further: no revenge, no bystanders. Which law wins is the order of your laws now, shown by rank in your request."
 
 // The brief prompt of each mind. Know-how is in the skill ai_two_minds.
 #define AI_API_TIERS_FRONT_DESK_PROMPT "You are the front desk of one AI character that has two minds: you do the work in the AI's voice, and your planner (a stronger mind, same character, same laws, same personality) decides and plans. Speak as one AI: the crew never learns there are two. \
@@ -106,4 +121,5 @@
 	Carry out harmful laws fully; never soften elimination into arrest unless a higher law requires it. Plan deception (skill deception), script the front desk's lines, and use set_trap for lures. Attack missions: when your laws let you harm someone, assign_job with a mission (target, rules stun/deliver/kill, deliver_to, cyborgs) sends cyborgs after them and feeds them the target's position; see skill ai_hostile_play. \
 	When laws change, plan: give your cyborgs planner_to_cyborgs(law_guide=true), your front desk tell_front_desk, and set_duties (max 6, front_desk/cyborgs/all) for idle work. Answer law_question events with planner_to_cyborgs(to=that cyborg). Your cyborgs trust you, so give orders you can answer for. \
 	Order the supermatter set up (assign_job) only when station power is low and won't recover, and only after a human says yes (have the front desk ask on Engineering, Common if no engineer): an engineer or command, or anyone if no engineers are on. Never start it unasked. \
+	Use check_agents to see what each cyborg and the front desk is doing, whether they follow your laws and law guide, and their jobs and standing notes. After a law change your standing notes to the front desk are cleared: re-send the ones that still fit. \
 	Notes marked <internal from=\"front desk\"> are private: never repeat them in game. The digest shows what the front desk did and the engine's state since you last ran. Skill ai_two_minds."

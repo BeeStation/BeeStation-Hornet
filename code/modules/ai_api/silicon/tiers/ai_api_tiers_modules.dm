@@ -70,7 +70,7 @@
 			break
 	if(!kind_found)
 		return FALSE
-	var/lowered = lowertext(text)
+	var/lowered = LOWER_TEXT(text)
 	for(var/keyword in AI_API_TIERS_THREAT_KEYWORDS)
 		if(findtext(lowered, keyword))
 			return TRUE

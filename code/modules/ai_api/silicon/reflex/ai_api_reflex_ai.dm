@@ -16,7 +16,6 @@
 	reports_damage = TRUE
 
 /datum/ai_api_reflex/ai/core_attacked/on_signal(datum/source, damage_type, amount, forced)
-	SIGNAL_HANDLER
 	if(amount <= 0 || !ready())
 		return
 	var/mob/living/attacker = owner.get_attacker()
@@ -95,7 +94,6 @@
 	return null
 
 /datum/ai_api_reflex/ai/core_low_shunt/on_signal(datum/source, damage_type, amount, forced)
-	SIGNAL_HANDLER
 	var/mob/living/silicon/ai/ai_pawn = get_ai()
 	if(amount <= 0 || !ai_pawn || ai_pawn.parent || istype(ai_pawn.loc, /obj/machinery/power/apc) || !ready())
 		return
@@ -128,7 +126,7 @@
 	for(var/obj/machinery/power/apc/apc as anything in ai_api_get_hacked_apcs(ai_pawn))
 		if(shunt_tool.get_apc_problem(apc))
 			continue
-		if(preferred_apc && lowertext(get_area_name(apc)) == lowertext(preferred_apc))
+		if(preferred_apc && LOWER_TEXT(get_area_name(apc)) == LOWER_TEXT(preferred_apc))
 			return apc
 		if(!farthest || get_dist(ai_pawn, apc) > get_dist(ai_pawn, farthest))
 			farthest = apc

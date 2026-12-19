@@ -7,6 +7,7 @@
 	return make_schema(list("reason" = text_property("The emergency.", AI_API_CONTROL_MAX_REASON_LENGTH)), list("reason"))
 
 /datum/ai_api_tool/awareness/control/call_shuttle/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -36,6 +37,7 @@
 	description = "Recall the emergency shuttle, if recall is still possible."
 
 /datum/ai_api_tool/awareness/control/cancel_shuttle/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")

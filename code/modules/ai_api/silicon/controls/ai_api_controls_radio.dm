@@ -13,6 +13,7 @@
 	))
 
 /datum/ai_api_tool/awareness/control/radio_settings/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")

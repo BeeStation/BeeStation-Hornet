@@ -31,7 +31,9 @@
 	var/list/bad_gases = list()
 	var/total_moles = air.total_moles()
 	var/list/cached_gas_name = GAS_META[META_GAS_NAME]
-	var/bad = limits["pressure"].check_value(pressure) || limits["temperature"].check_value(air.return_temperature())
+	var/datum/tlv/pressure_limit = limits["pressure"]
+	var/datum/tlv/temperature_limit = limits["temperature"]
+	var/bad = pressure_limit.check_value(pressure) || temperature_limit.check_value(air.return_temperature())
 	for(var/gas_path, moles in air.moles)
 		var/datum/tlv/limit = limits[gas_path]
 		if(total_moles && limit?.check_value(pressure * moles / total_moles))

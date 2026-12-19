@@ -57,14 +57,14 @@
 	if(!istext(raw_name) || CHAT_FILTER_CHECK(raw_name))
 		return ""
 	var/valid_name = reject_bad_name(raw_name, allow_numbers = TRUE, max_length = AI_API_CYBORG_NAME_MAX_LENGTH, strict = TRUE)
-	if(!valid_name || lowertext(valid_name) != lowertext(trim(raw_name))) // reject_bad_name() silently drops characters and cuts the name short.
+	if(!valid_name || LOWER_TEXT(valid_name) != LOWER_TEXT(trim(raw_name))) // reject_bad_name() silently drops characters and cuts the name short.
 		return ""
 	return sanitize(valid_name)
 
 /// Returns TRUE if another cyborg or AI already has the name, ignoring case.
 /proc/ai_api_cyborg_name_is_taken(mob/living/silicon/robot/borg, clean_name)
 	for(var/mob/living/silicon/other as anything in GLOB.cyborg_list + GLOB.ai_list)
-		if(other != borg && lowertext(other.real_name) == lowertext(clean_name))
+		if(other != borg && LOWER_TEXT(other.real_name) == LOWER_TEXT(clean_name))
 			return TRUE
 	return FALSE
 
@@ -89,7 +89,7 @@
 	if(serial_number.Find(name))
 		return TRUE
 	var/list/generic_words = AI_API_CYBORG_GENERIC_NAME_WORDS
-	for(var/word in splittext(lowertext(letters_only), " "))
+	for(var/word in splittext(LOWER_TEXT(letters_only), " "))
 		if(word && !(word in generic_words))
 			return FALSE
 	return TRUE
@@ -120,6 +120,7 @@
 	return make_schema(list("name" = text_property("Your new name, e.g. Bolt or Sir Wrenchalot.", AI_API_CYBORG_NAME_MAX_LENGTH)), list("name"))
 
 /datum/ai_api_tool/borg_action/rename/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

@@ -49,7 +49,7 @@
 
 /// find_records finds crew by species and says when nobody matches.
 /datum/unit_test/ai_api_records/proc/check_find_by_species(datum/ai_api_tool/awareness/records/find_records/tool)
-	var/datum/ai_api_tool_result/result = tool.execute(brain, list("field" = AI_API_RECORD_FIELD_SPECIES, "value" = lowertext(AI_API_RECORDS_TEST_SPECIES)))
+	var/datum/ai_api_tool_result/result = tool.execute(brain, list("field" = AI_API_RECORD_FIELD_SPECIES, "value" = LOWER_TEXT(AI_API_RECORDS_TEST_SPECIES)))
 	TEST_ASSERT(!result.is_error && findtext(result.text, AI_API_RECORDS_TEST_NAME), "find_records must list the record by species but said: [result.text]")
 	result = tool.execute(brain, list("field" = "not_a_field", "value" = "x"))
 	TEST_ASSERT(result.is_error && findtext(result.text, AI_API_RECORD_FIELD_SPECIES), "An unknown field must be an error that lists the fields: [result.text]")

@@ -95,7 +95,7 @@ GLOBAL_LIST_EMPTY(ai_api_power_net_ids)
 
 /// Returns the direction a word names, NONE for the tile the viewer is on, or null if the word is not a direction.
 /datum/ai_api_tool/awareness/power/proc/parse_direction(word)
-	switch(lowertext(word))
+	switch(LOWER_TEXT(word))
 		if("north", "n")
 			return NORTH
 		if("south", "s")

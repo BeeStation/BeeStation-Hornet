@@ -135,7 +135,10 @@
 		use_all_done++
 	use_all_progress = AI_API_BORG_USE_ALL_READY
 	use_all_queue.Cut(1, 2)
-	while(length(use_all_queue) && QDELETED(use_all_queue[1]))
+	while(length(use_all_queue))
+		var/atom/queued = use_all_queue[1]
+		if(!QDELETED(queued))
+			break
 		use_all_queue.Cut(1, 2)
 	if(!length(use_all_queue))
 		finish_task(AI_API_BORG_TASK_USE_ALL, "Used it on [use_all_done] of [use_all_total] [use_all_name].")

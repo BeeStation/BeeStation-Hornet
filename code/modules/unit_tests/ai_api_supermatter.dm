@@ -57,6 +57,7 @@
 
 /// Returns the checker's step of the name, after running the checks again.
 /datum/unit_test/ai_api_supermatter_checklist/proc/run_step(step_name, datum/ai_api_sm_checker/checker)
+	RETURN_TYPE(/datum/ai_api_sm_step)
 	checker.run_checks()
 	for(var/datum/ai_api_sm_step/step as anything in checker.steps)
 		if(step.name == step_name)

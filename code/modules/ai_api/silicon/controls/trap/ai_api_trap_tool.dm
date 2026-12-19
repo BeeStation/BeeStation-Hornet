@@ -24,6 +24,7 @@
 	), list())
 
 /datum/ai_api_tool/awareness/control/set_trap/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_viewer(brain)
 	if(!ai)
 		return error(missing_body_text)
@@ -80,7 +81,8 @@
 	var/list/rooms = find_rooms(brain, area_query)
 	if(istext(rooms))
 		return error(rooms)
-	var/area_name = brain.escape_untrusted_text(ai_api_display_name(rooms[1].name), AI_API_TRAP_MAX_NAME_LENGTH)
+	var/area/first_room = rooms[1]
+	var/area_name = brain.escape_untrusted_text(ai_api_display_name(first_room.name), AI_API_TRAP_MAX_NAME_LENGTH)
 	problem = get_target_problem(brain, target, rooms, area_name)
 	if(problem)
 		return error(problem)

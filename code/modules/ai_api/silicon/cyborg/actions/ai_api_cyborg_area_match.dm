@@ -100,7 +100,7 @@
 /// Returns the lowercase words of the text, split at anything that is not a letter or digit.
 /proc/ai_api_cyborg_split_words(text)
 	var/static/regex/separators = regex(@"[^a-z0-9]+", "g")
-	var/list/words = splittext(trim(separators.Replace(lowertext(text), " ")), " ")
+	var/list/words = splittext(trim(separators.Replace(LOWER_TEXT(text), " ")), " ")
 	words -= ""
 	return words
 
@@ -217,7 +217,7 @@
 	for(var/datum/ai_api_cyborg_area_entry/entry as anything in entries)
 		var/shares = FALSE
 		for(var/word in query_words)
-			if(length(word) >= AI_API_BORG_MIN_WORD_LENGTH && findtext(lowertext(entry.name), word))
+			if(length(word) >= AI_API_BORG_MIN_WORD_LENGTH && findtext(LOWER_TEXT(entry.name), word))
 				shares = TRUE
 				break
 		if(shares)

@@ -49,7 +49,7 @@
 /datum/unit_test/ai_api_cyborg_failed_task_results/Run()
 	var/mob/living/silicon/robot/borg = allocate(/mob/living/silicon/robot, run_loc_floor_bottom_left)
 	var/datum/ai_controller/ai_api_cyborg/controller = ai_api_attach_cyborg_controller(borg)
-	var/mob/living/target = allocate(/mob/living/carbon/human, get_step(borg, EAST))
+	var/mob/living/target = allocate(/mob/living/carbon/human/consistent, get_step(borg, EAST))
 	TEST_ASSERT(controller.start_task(AI_API_BORG_TASK_FOLLOW, target, "Following Bob", "Stopped.", 0), "Following a real mob must start.")
 	controller.fail_task("Lost sight of Bob for 5 seconds. Use cyborg_search to find them, or cyborg_follow.")
 	var/follow_result = controller.take_last_result()

@@ -125,7 +125,7 @@
 		return "A list of gas ids is needed, at most [AI_API_AIR_ALARM_MAX_GASES]. Valid ids: [english_list(assoc_to_keys(paths))]."
 	var/list/found = list()
 	for(var/id in ids)
-		var/path = istext(id) ? paths[lowertext(trim(id))] : null
+		var/path = istext(id) ? paths[LOWER_TEXT(trim(id))] : null
 		if(!path)
 			return "[checker.echo_text(id)] is not a gas id. Valid ids: [english_list(assoc_to_keys(paths))]."
 		found |= path
@@ -152,7 +152,7 @@
 /datum/ai_api_air_alarm_plan/proc/parse_word(value, list/words, argument, variable)
 	if(isnull(value))
 		return null
-	var/word = istext(value) ? lowertext(trim(value)) : null
+	var/word = istext(value) ? LOWER_TEXT(trim(value)) : null
 	if(isnull(word) || isnull(words[word]))
 		return "[argument] must be one of: [english_list(assoc_to_keys(words))]."
 	vars[variable] = words[word]
@@ -182,7 +182,7 @@
 		var/datum/air_alarm_mode/mode = GLOB.air_alarm_modes[mode_path]
 		if(mode.emag && !(alarm.obj_flags & EMAGGED))
 			continue
-		if(lowertext(mode.name) == lowertext(wanted_mode))
+		if(LOWER_TEXT(mode.name) == LOWER_TEXT(wanted_mode))
 			return mode
 	return null
 
@@ -207,5 +207,5 @@
 	var/list/by_id = list()
 	var/list/ids = GLOB.meta_gas_info[META_GAS_ID]
 	for(var/path, id in ids)
-		by_id[lowertext("[id]")] = path
+		by_id[LOWER_TEXT("[id]")] = path
 	return by_id

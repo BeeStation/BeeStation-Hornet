@@ -26,13 +26,13 @@
 
 /// Returns the records whose name is the query, else those starting with it, else those containing it.
 /datum/ai_api_tool/awareness/records/proc/match_records(query)
-	var/lowered = lowertext(query)
+	var/lowered = LOWER_TEXT(query)
 	var/list/exact = list()
 	var/list/prefixed = list()
 	var/list/containing = list()
 	for(var/datum/record/crew/record as anything in GLOB.manifest.general)
-		var/position = findtext(lowertext("[record.name]"), lowered)
-		if(lowertext("[record.name]") == lowered)
+		var/position = findtext(LOWER_TEXT("[record.name]"), lowered)
+		if(LOWER_TEXT("[record.name]") == lowered)
 			exact += record
 		else if(position == 1)
 			prefixed += record
@@ -45,11 +45,11 @@
 /// Returns the names of records that share a word with the query, escaped, for an unknown name error. Falls back to the first names on the manifest.
 /datum/ai_api_tool/awareness/records/proc/get_close_names(datum/ai_api_brain/brain, query)
 	var/list/names = list()
-	for(var/token in splittext(lowertext(query), " "))
+	for(var/token in splittext(LOWER_TEXT(query), " "))
 		if(length(token) < AI_API_RECORD_MIN_TOKEN_LENGTH)
 			continue
 		for(var/datum/record/crew/record as anything in GLOB.manifest.general)
-			if(findtext(lowertext("[record.name]"), token))
+			if(findtext(LOWER_TEXT("[record.name]"), token))
 				names |= clean(brain, record.name, AI_API_RECORD_MAX_SHORT_LENGTH)
 	return length(names) ? names : get_names(brain)
 
@@ -79,6 +79,7 @@
 	return make_schema(list("name" = text_property("Crew name; unique prefix works. Empty lists names.", AI_API_AWARE_MAX_QUERY_LENGTH)))
 
 /datum/ai_api_tool/awareness/records/crew_record/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_tool_result/unavailable = get_unavailable(brain)
 	if(unavailable)
 		return unavailable
@@ -92,7 +93,7 @@
 	if(!length(matches))
 		return error("No crew record is named \"[clean(brain, query, AI_API_AWARE_MAX_QUERY_LENGTH)]\". Close names: [describe_candidates(get_close_names(brain, query))]. Call crew_record with no name to list them all.")
 	var/datum/record/crew/first_match = matches[1]
-	if(length(matches) > 1 && lowertext("[first_match.name]") != lowertext(query))
+	if(length(matches) > 1 && LOWER_TEXT("[first_match.name]") != LOWER_TEXT(query))
 		return error("[length(matches)] records match \"[clean(brain, query, AI_API_AWARE_MAX_QUERY_LENGTH)]\": [list_records(brain, matches, AI_API_AWARE_MAX_CANDIDATES)]. Call crew_record again with the full name.")
 	var/list/shown = list()
 	for(var/i in 1 to min(length(matches), AI_API_RECORD_MAX_SHOWN))
@@ -112,6 +113,7 @@
 	return make_schema(properties, list("field", "value"))
 
 /datum/ai_api_tool/awareness/records/find_records/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_tool_result/unavailable = get_unavailable(brain)
 	if(unavailable)
 		return unavailable
@@ -132,8 +134,8 @@
 
 /// Returns TRUE if the record's value for the field is the wanted value (ignoring case), or for rank contains it.
 /datum/ai_api_tool/awareness/records/find_records/proc/field_matches(datum/record/crew/record, field, value)
-	var/lowered = lowertext(value)
-	var/actual = lowertext(get_field_value(record, field))
+	var/lowered = LOWER_TEXT(value)
+	var/actual = LOWER_TEXT(get_field_value(record, field))
 	if(field == AI_API_RECORD_FIELD_RANK)
 		return !!findtext(actual, lowered)
 	return actual == lowered

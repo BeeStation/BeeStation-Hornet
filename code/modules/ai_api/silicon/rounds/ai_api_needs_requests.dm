@@ -139,7 +139,7 @@
 	if(!wants_request_need(words, words_address_me(words)))
 		return null
 	var/datum/ai_api_needs_board/board = SSai_api.get_needs_board()
-	var/speaker_key = lowertext(ai_api_request_clean(source.real_name || source.name, AI_API_REQUEST_MAX_NAME))
+	var/speaker_key = LOWER_TEXT(ai_api_request_clean(source.real_name || source.name, AI_API_REQUEST_MAX_NAME))
 	var/datum/ai_api_need/need
 	if(board.has_recent_request(speaker_key))
 		need = board.get_request_need(speaker_key)

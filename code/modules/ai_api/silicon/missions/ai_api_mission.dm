@@ -52,6 +52,7 @@ GLOBAL_LIST_EMPTY(ai_api_missions)
 
 /// Returns the AI brain that sent the mission, or null if it is gone.
 /datum/ai_api_mission/proc/get_owner()
+	RETURN_TYPE(/datum/ai_api_brain/ai)
 	var/datum/ai_api_brain/ai/found = owner?.resolve()
 	return QDELETED(found) ? null : found
 
@@ -101,5 +102,6 @@ GLOBAL_LIST_EMPTY(ai_api_missions)
 
 /// Returns the job, or null if it is gone.
 /datum/ai_api_mission_member/proc/get_job()
+	RETURN_TYPE(/datum/ai_api_job)
 	var/datum/ai_api_job/found = job?.resolve()
 	return QDELETED(found) ? null : found

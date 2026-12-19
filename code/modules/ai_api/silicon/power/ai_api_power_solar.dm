@@ -7,6 +7,7 @@
 	return make_schema(list("name" = text_property("Console name; omit for the nearest.", AI_API_AWARE_MAX_QUERY_LENGTH)))
 
 /datum/ai_api_tool/awareness/power/solar_status/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_viewer(brain)
 	if(!viewer)
 		return error(missing_body_text)

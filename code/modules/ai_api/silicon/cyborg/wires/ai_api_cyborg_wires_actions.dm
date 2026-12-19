@@ -48,7 +48,7 @@
 	var/color = get_text_arg(input, "wire", AI_API_WIRES_MAX_COLOR_LENGTH)
 	if(!color)
 		return error("[describe_text_arg_problem(input, "wire", AI_API_WIRES_MAX_COLOR_LENGTH)] Give a colour from action=list for \"[action]\". [AI_API_WIRES_USAGE]")
-	color = lowertext(color)
+	color = LOWER_TEXT(color)
 	if(!wire_set.get_wire(color))
 		return error("\"[strip_html_simple(color, AI_API_WIRES_MAX_COLOR_LENGTH)]\" is not a wire colour of [label]. Use action=list; the colours are [english_list(assoc_to_keys(wire_set.colors))].")
 	problem = get_wire_problem(borg, wire_set, color, action)

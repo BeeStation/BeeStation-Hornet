@@ -7,6 +7,7 @@
 	return make_schema(list("name" = text_property("Name of a creature you can see.", AI_API_BORG_MAX_QUERY_LENGTH)), list("name"))
 
 /datum/ai_api_tool/borg_action/follow/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -26,6 +27,7 @@
 	description = "Cancel the running task at once; says what was cancelled and where you stopped. Instant tools never cancel it."
 
 /datum/ai_api_tool/borg_action/stop/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -43,6 +45,7 @@
 	return make_schema(list("target" = text_property("Visible thing, or a direction or \"here\" for that tile.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/borg_action/use_tool_on/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -72,6 +75,7 @@
 	return make_schema(list("seconds" = number_property("Longest wait, seconds.", 1, AI_API_BORG_WAIT_MAX_SECONDS)), list("seconds"))
 
 /datum/ai_api_tool/borg_action/wait/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -110,6 +114,7 @@
 
 /// Returns the newest queued event of the brain, or null.
 /datum/ai_api_tool/borg_action/wait/proc/get_last_event(datum/ai_api_brain/brain)
+	RETURN_TYPE(/datum/ai_api_event)
 	return length(brain.events) ? brain.events[length(brain.events)] : null
 
 /// Returns how long the wait lasted so far, like "7 seconds".

@@ -90,7 +90,7 @@
 
 /// Returns a sentence saying whether the ability seems to have fired, judged by its uses and cooldown.
 /datum/ai_api_tool/malf/use_ability/proc/describe_outcome(mob/living/silicon/ai/ai, datum/action/innate/ai/ability, ability_name, uses_before, cooldown_before, target_name)
-	var/fired = QDELETED(ability) || ability.uses != uses_before || ability.next_use_time > world.time || ai.malf_cooldown != cooldown_before
+	var/fired = QDELETED(ability) || ability.uses != uses_before || ability.is_on_cooldown() || ai.malf_cooldown != cooldown_before
 	var/target_text = target_name ? " on [target_name]" : ""
 	if(!fired)
 		return error("[ability_name] did not seem to take effect[target_text]: the target may be invalid for it. Check malf_status, then try another target.")

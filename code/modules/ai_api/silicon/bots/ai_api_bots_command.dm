@@ -11,6 +11,7 @@
 	), list("bot", "command"))
 
 /datum/ai_api_tool/awareness/bots/bot_command/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")

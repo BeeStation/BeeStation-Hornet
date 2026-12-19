@@ -11,6 +11,7 @@ GLOBAL_PROTECT(ai_api_opinions)
 
 /// The one store that uses the real file. Created and loaded on first use.
 /proc/ai_api_get_opinions()
+	RETURN_TYPE(/datum/ai_api_opinions)
 	if(!GLOB.ai_api_opinions)
 		GLOB.ai_api_opinions = new /datum/ai_api_opinions(AI_API_OPINIONS_FILE)
 		GLOB.ai_api_opinions.load()
@@ -48,11 +49,11 @@ GENERAL_PROTECT_DATUM(/datum/ai_api_opinions)
 
 /// Returns the stored name that matches name ignoring case, or null if there is none.
 /datum/ai_api_opinions/proc/find_name(name)
-	var/wanted = lowertext(ai_api_opinion_clean_text(name, AI_API_OPINION_MAX_NAME_LENGTH))
+	var/wanted = LOWER_TEXT(ai_api_opinion_clean_text(name, AI_API_OPINION_MAX_NAME_LENGTH))
 	if(!length(wanted))
 		return null
 	for(var/stored in scores)
-		if(lowertext(stored) == wanted)
+		if(LOWER_TEXT(stored) == wanted)
 			return stored
 	return null
 
@@ -114,6 +115,7 @@ GENERAL_PROTECT_DATUM(/datum/ai_api_opinions)
 
 /// Returns every remembered name, strongest liked first and strongest disliked last.
 /datum/ai_api_opinions/proc/get_ranked_names()
+	RETURN_TYPE(/list)
 	if(!length(scores))
 		return list()
 	return ai_api_opinion_sort_names(scores)

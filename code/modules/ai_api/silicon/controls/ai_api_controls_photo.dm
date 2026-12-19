@@ -4,6 +4,7 @@
 	description = "Photograph the area at your eye. You get a text description only. Stored for list_photos."
 
 /datum/ai_api_tool/awareness/control/take_photo/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -46,6 +47,7 @@
 	description = "List recent photos with descriptions."
 
 /datum/ai_api_tool/awareness/control/list_photos/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")

@@ -59,7 +59,7 @@
 	brain.pawn = ai
 	TEST_ASSERT_EQUAL(brain.get_listeners_section(), "", "Without listeners the section is empty.")
 	TEST_ASSERT(brain.add_listener(AI_API_PRIORITY_TEST_NAME), "A name can be added.")
-	TEST_ASSERT(brain.is_listener(lowertext(AI_API_PRIORITY_TEST_NAME)), "Names are not case sensitive.")
+	TEST_ASSERT(brain.is_listener(LOWER_TEXT(AI_API_PRIORITY_TEST_NAME)), "Names are not case sensitive.")
 	TEST_ASSERT(findtext(brain.get_listeners_section(), "zephyrine quibble"), "The context line names the listener.")
 	brain.listeners[brain.get_listener_key(AI_API_PRIORITY_TEST_NAME)] = REALTIMEOFDAY - 1
 	TEST_ASSERT(!brain.is_listener(AI_API_PRIORITY_TEST_NAME), "A listener expires after its time.")
@@ -199,5 +199,26 @@
 	TEST_ASSERT_EQUAL(content[2]["type"], "text", "The events follow the results.")
 	TEST_ASSERT_EQUAL(length(brain.held_results), 0, "Held results are sent once.")
 
+/// Text of the ion law the law list test adds.
+#define AI_API_PRIORITY_TEST_ION_LAW "Priority test ion law."
+/// Text of the inherent law the law list test adds.
+#define AI_API_PRIORITY_TEST_INHERENT_LAW "Priority test inherent law."
+
+/// Checks that the context law list puts an ion law before law 1 and prefixes each law with its rank.
+/datum/unit_test/ai_api_laws_base/ranked_law_list
+
+/datum/unit_test/ai_api_laws_base/ranked_law_list/Run()
+	. = ..()
+	ai.laws_sanity_check()
+	ai.laws.inherent = list(AI_API_PRIORITY_TEST_INHERENT_LAW)
+	ai.laws.add_ion_law(AI_API_PRIORITY_TEST_ION_LAW)
+	var/laws_text = ai_brain.get_laws_section()
+	TEST_ASSERT(findtext(laws_text, AI_API_LAWS_LIST_HEADER), "The law list states that earlier laws win.")
+	TEST_ASSERT(findtext(laws_text, "Rank 1:"), "The first law shows its rank.")
+	TEST_ASSERT(findtext(laws_text, "Rank 2: 1: [AI_API_PRIORITY_TEST_INHERENT_LAW]"), "Law 1 is the second rank, after the ion law.")
+	TEST_ASSERT(findtext(laws_text, AI_API_PRIORITY_TEST_ION_LAW) < findtext(laws_text, AI_API_PRIORITY_TEST_INHERENT_LAW), "The ion law is listed before law 1.")
+
 #undef AI_API_PRIORITY_TEST_NAME
+#undef AI_API_PRIORITY_TEST_ION_LAW
+#undef AI_API_PRIORITY_TEST_INHERENT_LAW
 #undef AI_API_PRIORITY_TEST_CALL_ID

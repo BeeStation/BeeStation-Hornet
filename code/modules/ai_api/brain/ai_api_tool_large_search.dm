@@ -25,6 +25,7 @@
 	), list("goal", "source"))
 
 /datum/ai_api_tool/large_search/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/goal = get_text_arg(input, "goal", AI_API_FILTER_GOAL_MAX_LENGTH)
 	if(!goal)
 		return error("[describe_text_arg_problem(input, "goal", AI_API_FILTER_GOAL_MAX_LENGTH)] Say what you want in a few words.")

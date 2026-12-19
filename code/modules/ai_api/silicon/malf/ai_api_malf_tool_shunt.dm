@@ -16,8 +16,10 @@
 	), list())
 
 /datum/ai_api_tool/malf/shunt/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = brain?.pawn
-	if(!istype(ai) || !istype(brain, /datum/ai_api_brain/ai) || !ai.mind?.has_antag_datum(/datum/antagonist/malf_ai) || !(ai.parent || ai).malf_picker)
+	var/mob/living/silicon/ai/core = ai?.parent || ai
+	if(!istype(ai) || !istype(brain, /datum/ai_api_brain/ai) || !ai.mind?.has_antag_datum(/datum/antagonist/malf_ai) || !core.malf_picker)
 		return error(AI_API_MALF_NOT_MALF_ERROR)
 	var/action = AI_API_MALF_SHUNT_LIST
 	if(!isnull(input?["action"]))
@@ -46,7 +48,8 @@
 /datum/ai_api_tool/malf/shunt/proc/get_shunt_problem(mob/living/silicon/ai/ai)
 	if(ai.parent || istype(ai.loc, /obj/machinery/power/apc))
 		return "You are shunted already. Use malf_shunt return to go back to the core."
-	if(!(ai.parent || ai).can_shunt)
+	var/mob/living/silicon/ai/core = ai.parent || ai
+	if(!core.can_shunt)
 		return "You cannot shunt: the Robotic Factory module removed it."
 	if(ai.stat != CONSCIOUS)
 		return "You cannot shunt while unconscious or dead."

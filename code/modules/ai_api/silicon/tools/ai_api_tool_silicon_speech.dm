@@ -36,7 +36,7 @@
 	var/mob/living/silicon/ai/ai = speaker
 	if(istype(ai))
 		return ai.radio_enabled ? null : "Your radio transmitter is offline. Radio speech is impossible until it is switched back on."
-	return speaker.radio?.on ? null : "Your radio is switched off, so it cannot transmit. Radio speech is impossible until it is switched on."
+	return speaker.radio?.is_on() ? null : "Your radio is switched off, so it cannot transmit. Radio speech is impossible until it is switched on."
 
 /// Cuts the text to the normal say limit and removes characters that would change the channel or language it is said on.
 /datum/ai_api_tool/silicon_speech/proc/clean_message(text)

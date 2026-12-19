@@ -10,6 +10,7 @@
 	return make_schema(list("target" = text_property("A #handle, a visible name or \"x,y\" of who to shoot.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/borg_action/firing_spots/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

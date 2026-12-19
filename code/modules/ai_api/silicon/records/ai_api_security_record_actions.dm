@@ -1,4 +1,5 @@
 /datum/ai_api_tool/awareness/records/security_record/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_tool_result/unavailable = get_unavailable(brain)
 	if(unavailable)
 		return unavailable
@@ -59,7 +60,7 @@
 	if(!given)
 		return null
 	for(var/status in WANTED_STATUSES())
-		if(lowertext(status) == lowertext(given))
+		if(LOWER_TEXT(status) == LOWER_TEXT(given))
 			return status
 	return null
 

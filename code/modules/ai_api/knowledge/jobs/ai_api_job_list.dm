@@ -35,6 +35,7 @@ GLOBAL_LIST_EMPTY(ai_api_job_lists)
 
 /// Returns the open job with that id ("J1" or "#J1"), looking at the jobs this brain does first, then the ones it handed out. Null if none.
 /datum/ai_api_job_list/proc/find(raw_id)
+	RETURN_TYPE(/datum/ai_api_job)
 	if(!istext(raw_id))
 		return null
 	var/wanted = uppertext(trim(raw_id))
@@ -94,11 +95,13 @@ GLOBAL_LIST_EMPTY(ai_api_job_lists)
 
 /// Returns the jobs of this brain, making the list on first use.
 /datum/ai_api_brain/silicon/proc/get_jobs()
+	RETURN_TYPE(/datum/ai_api_job_list)
 	if(!jobs)
 		jobs = new(src)
 	return jobs
 
 /// Returns the brain the jobs belong to, or null if it is gone.
 /datum/ai_api_job_list/proc/get_brain()
+	RETURN_TYPE(/datum/ai_api_brain/silicon)
 	var/datum/ai_api_brain/silicon/found = brain_ref?.resolve()
 	return QDELETED(found) ? null : found

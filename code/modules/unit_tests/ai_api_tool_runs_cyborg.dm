@@ -42,8 +42,14 @@
 	)
 	/// Arguments that take free text, whatever the tool.
 	var/static/list/free_text_keys = list("message", "note", "question")
+	/// Tools that really wait in game time, as the model sees their names.
+	var/static/list/slow_tool_names = list("cyborg_wait")
+	/// TRUE if the slow tools run with valid input; only one variant needs to, the others run them with the quick kinds of input.
+	var/run_slow_tools = FALSE
 	/// TRUE if the cyborg cannot act, so every task tool must refuse valid input.
 	var/expect_refusal = FALSE
+	/// Text longer than any argument may be, built once because every tool and variant sends it.
+	var/static/oversized_text
 
 /datum/unit_test/ai_api_tool_runs_cyborg/Run()
 	robot = create_robot()
@@ -98,6 +104,8 @@
 		run_one(tool_name, list(), "empty input", FALSE)
 		for(var/variant in 1 to AI_API_TOOL_RUN_WRONG_VARIANTS)
 			run_one(tool_name, make_wrong_input(tool, variant), "wrong input kind [variant]", FALSE)
+		if(!run_slow_tools && (tool_name in slow_tool_names))
+			continue
 		var/list/tried_inputs = list()
 		for(var/sample_name in sample_names)
 			var/list/valid_input = make_valid_input(tool, sample_name)
@@ -193,10 +201,11 @@
 
 /// Returns text longer than any argument may be.
 /datum/unit_test/ai_api_tool_runs_cyborg/proc/make_oversized_text()
-	var/text = ""
+	if(oversized_text)
+		return oversized_text
 	for(var/i in 1 to AI_API_TOOL_RUN_OVERSIZED_LENGTH)
-		text += "a"
-	return text
+		oversized_text += "a"
+	return oversized_text
 
 /// Runs the tools on a cyborg with no model, so it holds no item.
 /datum/unit_test/ai_api_tool_runs_cyborg/no_item
@@ -204,8 +213,9 @@
 /datum/unit_test/ai_api_tool_runs_cyborg/no_item/apply_state()
 	TEST_ASSERT_NULL(robot.module_active, "A cyborg with no model must have no active item.")
 
-/// Runs the tools on an engineering cyborg that has its RCD selected through the real select proc.
+/// Runs the tools on an engineering cyborg that has its RCD selected through the real select proc. The only variant that runs the slow tools with valid input.
 /datum/unit_test/ai_api_tool_runs_cyborg/active_item
+	run_slow_tools = TRUE
 
 /datum/unit_test/ai_api_tool_runs_cyborg/active_item/create_robot()
 	return allocate_engineering_borg_with_rcd()

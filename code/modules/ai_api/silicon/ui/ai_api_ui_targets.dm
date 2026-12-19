@@ -14,6 +14,7 @@
 
 /// Collects the AI's own interfaces and what its eye sees. Returns the datum.
 /datum/ai_api_ui_targets/proc/collect(mob/living/silicon/viewer, need_eye = TRUE)
+	RETURN_TYPE(/datum/ai_api_ui_targets)
 	collect_own(viewer)
 	if(need_eye)
 		collect_seen(viewer)

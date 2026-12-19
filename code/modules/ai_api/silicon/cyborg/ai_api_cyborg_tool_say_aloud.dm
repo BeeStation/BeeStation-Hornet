@@ -8,6 +8,7 @@
 	return make_schema(list("message" = text_property("What to say.", MAX_MESSAGE_LEN)), list("message"))
 
 /datum/ai_api_tool/silicon_speech/say_aloud/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/silicon/silicon_brain = get_silicon_brain(brain)
 	if(!silicon_brain)
 		return error("You are not playing a silicon body, so you cannot speak aloud.")

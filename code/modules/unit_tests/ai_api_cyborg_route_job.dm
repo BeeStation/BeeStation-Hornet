@@ -1,5 +1,6 @@
 /// Test helper: plans the route as a job and drives it to its end, as the work subsystem would over several ticks. Returns the plan.
 /proc/ai_api_test_plan_route(mob/living/silicon/robot/borg, turf/goal)
+	RETURN_TYPE(/datum/ai_api_cyborg_route)
 	var/datum/ai_api_work/cyborg_route/job = new
 	job.owner = borg
 	job.borg = borg

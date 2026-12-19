@@ -26,6 +26,7 @@
 	return istype(thing, /obj/machinery/atmospherics/components) || istype(thing, /obj/machinery/atmospherics/pipe) || istype(thing, /obj/machinery/meter)
 
 /datum/ai_api_tool/awareness/engineering/pipe_trace/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_ready_viewer(brain)
 	if(istype(viewer, /datum/ai_api_tool_result))
 		return viewer
@@ -47,7 +48,7 @@
 		value = "[value]"
 	if(!istext(value) || !length(trim(value)))
 		return null
-	value = lowertext(trim(value))
+	value = LOWER_TEXT(trim(value))
 	var/obj/machinery/atmospherics/components/device = thing
 	if(!istype(device))
 		return "[thing.name] is a pipe or meter and has no ports. Leave port out, or name a pump, valve or other device."

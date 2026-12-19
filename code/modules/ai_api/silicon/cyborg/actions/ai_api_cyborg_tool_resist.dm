@@ -7,6 +7,7 @@
 	description = "Resist: struggle out of whatever holds you (sleeper, locker, crate, bin, bag, machine). Says if you got out or how long it takes."
 
 /datum/ai_api_tool/borg_action/resist/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

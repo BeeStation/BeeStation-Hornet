@@ -73,6 +73,7 @@
 
 /// Returns the lines that say what changed from the old snapshot to the new one. Empty when nothing did.
 /proc/ai_api_rounds_diff(list/old, list/current)
+	RETURN_TYPE(/list)
 	var/list/lines = list()
 	lines += ai_api_rounds_diff_crew(old?[AI_API_ROUNDS_PART_CREW], current?[AI_API_ROUNDS_PART_CREW])
 	lines += ai_api_rounds_diff_supermatter(old?[AI_API_ROUNDS_PART_SM], current?[AI_API_ROUNDS_PART_SM])

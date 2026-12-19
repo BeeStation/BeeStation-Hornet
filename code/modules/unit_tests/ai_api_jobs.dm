@@ -51,6 +51,7 @@
 
 /// Runs the job tool for a brain with the action and arguments, and returns the result.
 /datum/unit_test/ai_api_jobs_base/proc/run_job(datum/ai_api_brain/silicon/brain, action, list/extra)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/list/input = list("action" = action)
 	if(extra)
 		input += extra

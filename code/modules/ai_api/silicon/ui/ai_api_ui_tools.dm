@@ -105,6 +105,7 @@
 	description = "List usable interfaces: your own and those on machines and creatures in view. Names go to open_interface and interface_action."
 
 /datum/ai_api_tool/awareness/interface/list_interfaces/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_viewer(brain)
 	if(!viewer)
 		return error(missing_body_text)
@@ -140,6 +141,7 @@
 	return make_schema(list("target" = text_property("Name from list_interfaces; unique prefix works.", AI_API_UI_MAX_TARGET_LENGTH)), list("target"))
 
 /datum/ai_api_tool/awareness/interface/open_interface/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/list/resolved = resolve(brain, input)
 	if(resolved[3])
 		return error(resolved[3])
@@ -185,6 +187,7 @@
 	return make_schema(properties, list("target", "action"))
 
 /datum/ai_api_tool/awareness/interface/interface_action/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/list/resolved = resolve(brain, input)
 	if(resolved[3])
 		return error(resolved[3])

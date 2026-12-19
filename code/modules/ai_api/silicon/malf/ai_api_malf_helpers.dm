@@ -6,11 +6,11 @@
 
 /// Returns the index in names of the entry that wanted names: an exact match first, then a single partial match. Returns 0 if there is none or it is ambiguous.
 /proc/ai_api_match_name(list/names, wanted)
-	var/lowered = lowertext(wanted)
+	var/lowered = LOWER_TEXT(wanted)
 	var/partial_index = 0
 	var/partial_count = 0
 	for(var/index in 1 to length(names))
-		var/candidate = lowertext(names[index])
+		var/candidate = LOWER_TEXT(names[index])
 		if(candidate == lowered)
 			return index
 		if(findtext(candidate, lowered))

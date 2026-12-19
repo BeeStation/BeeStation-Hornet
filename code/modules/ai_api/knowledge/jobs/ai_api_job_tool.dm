@@ -36,6 +36,7 @@
 	return islist(input) && input["action"] == AI_API_JOB_ACTION_PROGRESS
 
 /datum/ai_api_tool/job/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/silicon/silicon_brain = brain
 	if(!istype(silicon_brain))
 		return error("Jobs are only for silicon brains.")

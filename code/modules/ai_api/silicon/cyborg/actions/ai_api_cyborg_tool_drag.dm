@@ -26,6 +26,7 @@
 	), list("target", "destination"))
 
 /datum/ai_api_tool/borg_action/drag_to/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

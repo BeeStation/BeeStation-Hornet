@@ -66,7 +66,6 @@
 	return null
 
 /datum/ai_api_watch/place/entry/enter/on_entered(datum/source, atom/movable/arrived, area/old_area)
-	SIGNAL_HANDLER
 	if(arrived != target)
 		return
 	fire("[name_of(target)] entered [get_area_name(source, TRUE)] ([ai_api_coord_text(target)]).")
@@ -89,7 +88,6 @@
 	return null
 
 /datum/ai_api_watch/place/entry/area_entered/on_entered(datum/source, atom/movable/arrived, area/old_area)
-	SIGNAL_HANDLER
 	if(!isliving(arrived) || arrived == get_viewer() || (except_silicons && issilicon(arrived)))
 		return
 	var/mob/living/visitor = arrived

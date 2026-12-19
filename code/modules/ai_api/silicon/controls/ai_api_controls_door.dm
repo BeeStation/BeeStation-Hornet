@@ -19,6 +19,7 @@
 	), list("action"))
 
 /datum/ai_api_tool/awareness/control/door_control/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_viewer(brain)
 	if(!viewer)
 		return error(missing_body_text)
@@ -126,6 +127,7 @@
 
 /// Control-clicks the door to toggle its bolts.
 /datum/ai_api_tool/awareness/control/door_control/proc/bolt_or_unbolt(mob/living/silicon/user, obj/machinery/door/airlock/door, bolt)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	if(bolt == door.locked)
 		return success("The [describe_door(door)] is already [bolt ? "bolted" : "unbolted"].")
 	if(door.wires.is_cut(WIRE_BOLTS))
@@ -139,6 +141,7 @@
 
 /// Alt-clicks the door to toggle its electrification.
 /datum/ai_api_tool/awareness/control/door_control/proc/set_electrified(mob/living/silicon/user, obj/machinery/door/airlock/door, electrify)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	if(electrify == door.isElectrified())
 		return success("The [describe_door(door)] is already [electrify ? "electrified" : "not electrified"].")
 	if(door.wires.is_cut(WIRE_SHOCK))

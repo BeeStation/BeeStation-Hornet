@@ -68,6 +68,7 @@
 
 /// Returns this brain's reference store, creating it on first use.
 /datum/ai_api_brain/proc/get_reference_store()
+	RETURN_TYPE(/datum/ai_api_reference_store)
 	if(!reference_store)
 		reference_store = new
 	return reference_store

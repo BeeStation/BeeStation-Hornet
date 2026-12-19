@@ -39,6 +39,7 @@
 
 /// Returns the lines that say what changed between the two reads, and sets changed and new_state.
 /datum/ai_api_ui_changes/proc/describe(action, list/before, list/after)
+	RETURN_TYPE(/list)
 	var/list/top = list()
 	var/list/nested = list()
 	for(var/path in assoc_to_keys(after) | assoc_to_keys(before))
@@ -63,6 +64,7 @@
 
 /// Returns the first max entries of a list, with a last entry that counts the rest.
 /datum/ai_api_ui_changes/proc/limited(list/entries, max)
+	RETURN_TYPE(/list)
 	if(length(entries) <= max)
 		return entries
 	var/list/shown = entries.Copy(1, max + 1)

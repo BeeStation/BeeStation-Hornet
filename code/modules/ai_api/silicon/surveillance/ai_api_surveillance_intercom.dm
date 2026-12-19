@@ -23,7 +23,7 @@
  * Stealth tunes it to AI Private with the speaker off, so only silicons on AI Private hear what the microphone picks up. Without stealth the microphone and speaker are both on and the frequency stays.
  */
 /datum/ai_api_brain/ai/proc/tap_intercom(obj/item/radio/intercom/intercom, label, stealth = FALSE)
-	LAZYSET(tapped_intercoms, label, list(intercom, intercom.broadcasting, intercom.listening, intercom.frequency, stealth))
+	LAZYSET(tapped_intercoms, label, list(intercom, intercom.get_broadcasting(), intercom.get_listening(), intercom.get_frequency(), stealth))
 	RegisterSignal(intercom, COMSIG_MOVABLE_HEAR, PROC_REF(on_intercom_hear))
 	RegisterSignal(intercom, COMSIG_QDELETING, PROC_REF(on_tapped_intercom_deleted))
 	if(stealth)
@@ -61,7 +61,7 @@
 /// Queues a speech event when a tapped intercom hears a player.
 /datum/ai_api_brain/ai/proc/on_intercom_hear(obj/item/radio/intercom/source, list/hearing_args)
 	SIGNAL_HANDLER
-	if(!pawn || !can_act() || length(hearing_args) < HEARING_RADIO_FREQ || !source.on || !source.broadcasting)
+	if(!pawn || !can_act() || length(hearing_args) < HEARING_RADIO_FREQ || !source.is_on() || !source.get_broadcasting())
 		return
 	var/atom/movable/speaker = hearing_args[HEARING_SPEAKER]
 	if(!speaker || hearing_args[HEARING_RADIO_FREQ] || get_dist(source, speaker) > source.canhear_range)
@@ -84,6 +84,6 @@
 	for(var/label in tapped_intercoms)
 		var/list/tap = tapped_intercoms[label]
 		var/obj/item/radio/intercom/intercom = tap[AI_API_TAP_INTERCOM]
-		if(tap[AI_API_TAP_STEALTH] && intercom.on && get_dist(intercom, source) <= intercom.canhear_range)
+		if(tap[AI_API_TAP_STEALTH] && intercom.is_on() && get_dist(intercom, source) <= intercom.canhear_range)
 			return TRUE
 	return FALSE

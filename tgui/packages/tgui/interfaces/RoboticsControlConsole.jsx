@@ -51,9 +51,7 @@ export const RoboticsControlConsole = (props) => {
         </Tabs>
         {tab === 1 && <Cyborgs cyborgs={cyborgs} can_hack={can_hack} />}
         {tab === 2 && <Drones drones={drones} />}
-        {tab === 3 && (
-          <Uploads uploads={uploads} is_silicon={is_silicon} />
-        )}
+        {tab === 3 && <Uploads uploads={uploads} is_silicon={is_silicon} />}
       </Window.Content>
     </Window>
   );
@@ -225,4 +223,3 @@ const Uploads = (props) => {
     );
   }
 };
-

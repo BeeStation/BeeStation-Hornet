@@ -52,6 +52,7 @@
 
 /// Returns the static parts of the system prompt, in order. Add a section by adding an entry here.
 /datum/ai_api_brain/cyborg/proc/get_prompt_sections()
+	RETURN_TYPE(/list)
 	return list(
 		get_role_prompt(),
 		get_skills_prompt(),
@@ -183,6 +184,7 @@
 
 /// Returns the group labels to the tools of each deferred group. A cyborg model group is offered only when the cyborg's items fit it.
 /datum/ai_api_brain/cyborg/proc/get_model_tool_groups()
+	RETURN_TYPE(/list)
 	var/static/list/groups = list(
 		AI_API_TOOL_GROUP_MODEL_CHOICE = list(/datum/ai_api_tool/borg_action/choose_model),
 		AI_API_TOOL_GROUP_SURGERY = list(/datum/ai_api_tool/borg_action/surgery/list_available, /datum/ai_api_tool/borg_action/surgery/start),

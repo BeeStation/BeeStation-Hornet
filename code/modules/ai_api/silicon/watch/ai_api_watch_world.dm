@@ -79,7 +79,7 @@
 	for(var/obj/machinery/power/supermatter_crystal/crystal as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/power/supermatter_crystal))
 		if(!crystal.include_in_cims || !isturf(crystal.loc))
 			continue
-		if(area_text && !findtext(lowertext(get_area_name(crystal, TRUE)), lowertext(area_text)))
+		if(area_text && !findtext(LOWER_TEXT(get_area_name(crystal, TRUE)), LOWER_TEXT(area_text)))
 			continue
 		if(isAI(viewer) ? (is_station_level(crystal.z) || is_mining_level(crystal.z)) : (crystal in view(AI_API_CYBORG_SIGHT_RANGE, viewer)))
 			return crystal

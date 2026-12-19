@@ -59,6 +59,7 @@
 
 /// Option name to the construction mode it selects, for the modes every RCD has.
 /datum/ai_api_cyborg_item_adapter/construction_device/proc/get_basic_modes()
+	RETURN_TYPE(/list)
 	var/static/list/basic_modes = list(
 		"Floors & Walls" = RCD_FLOORWALL,
 		"Airlock" = RCD_AIRLOCK,

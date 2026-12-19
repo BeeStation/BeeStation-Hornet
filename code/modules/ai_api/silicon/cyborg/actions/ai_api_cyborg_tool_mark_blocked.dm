@@ -13,6 +13,7 @@
 	), list("tile"))
 
 /datum/ai_api_tool/borg_action/mark_blocked/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -26,7 +27,7 @@
 	if(isnull(seconds))
 		return error("\"seconds\" must be a number from 0 to [AI_API_BORG_MARK_MAX_SECONDS]. Leave it out for [AI_API_BORG_MARK_DEFAULT_SECONDS], or use 0 to clear.")
 	var/datum/ai_api_cyborg_marks/marks = own.get_blocked_marks()
-	if(lowertext(query) == AI_API_BORG_MARK_ALL)
+	if(LOWER_TEXT(query) == AI_API_BORG_MARK_ALL)
 		if(seconds)
 			return error("\"[AI_API_BORG_MARK_ALL]\" only works with seconds 0, to clear every mark. To mark a tile, name it.")
 		return success("Cleared [marks.clear_all()] marked tiles. Routes may use them again.")
@@ -47,9 +48,9 @@
 	if(parsed)
 		var/list/clamped = ai_api_cyborg_clamp_coordinates(parsed)
 		return locate(clamped[1], clamped[2], borg.z) || "There is no tile at ([clamped[1]],[clamped[2]]) on your level."
-	var/direction = text2dir(lowertext(query))
+	var/direction = text2dir(LOWER_TEXT(query))
 	if(direction)
-		return get_step(borg, direction) || "There is no tile [lowertext(query)] of you."
+		return get_step(borg, direction) || "There is no tile [LOWER_TEXT(query)] of you."
 	var/handled = lookup_handle(borg, query)
 	if(isnull(handled))
 		return "\"[strip_html_simple(query, AI_API_BORG_MAX_QUERY_LENGTH)]\" is not a tile. Give \"x,y\", a direction such as north, or the #handle of the thing in your way."

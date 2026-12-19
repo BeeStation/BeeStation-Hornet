@@ -10,6 +10,7 @@
 
 /// Returns the opinions a brain reads and writes: the one store of the AI, which its cyborgs share, or the cyborg's own without an AI.
 /proc/ai_api_opinion_store_of(datum/ai_api_brain/silicon/brain)
+	RETURN_TYPE(/datum/ai_api_opinions)
 	var/datum/ai_api_brain/cyborg/borg_brain = brain
 	if(!istype(borg_brain) || borg_brain.has_claude_ai())
 		return ai_api_get_opinions()
@@ -33,18 +34,18 @@
 	if(!length(name))
 		return
 	for(var/known in names)
-		if(lowertext(known) == lowertext(name))
+		if(LOWER_TEXT(known) == LOWER_TEXT(name))
 			return
 	names += name
 
 /// Returns the known names that are the query, ignoring case, else the ones that contain it.
 /proc/ai_api_opinion_match_names(list/names, query)
-	var/lowered = lowertext(ai_api_opinion_clean_text(query, AI_API_OPINION_MAX_NAME_LENGTH))
+	var/lowered = LOWER_TEXT(ai_api_opinion_clean_text(query, AI_API_OPINION_MAX_NAME_LENGTH))
 	var/list/contains = list()
 	for(var/name in names)
-		if(lowertext(name) == lowered)
+		if(LOWER_TEXT(name) == lowered)
 			return list(name)
-		if(length(lowered) && findtext(lowertext(name), lowered))
+		if(length(lowered) && findtext(LOWER_TEXT(name), lowered))
 			contains += name
 	return contains
 
@@ -61,6 +62,7 @@
 	), list("person", "feeling", "reason"))
 
 /datum/ai_api_tool/opinion_mark/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	if(!istype(brain, /datum/ai_api_brain/silicon))
 		return error("Only the AI and its cyborgs keep opinions of people.")
 	var/feeling = get_choice_arg(input, "feeling", list(AI_API_OPINION_MARK_LIKE, AI_API_OPINION_MARK_DISLIKE))
@@ -94,6 +96,7 @@
 	), list("which"))
 
 /datum/ai_api_tool/opinion_list/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	if(!istype(brain, /datum/ai_api_brain/silicon))
 		return error("Only the AI and its cyborgs keep opinions of people.")
 	var/which = get_choice_arg(input, "which", list(AI_API_OPINION_WHICH_LIKED, AI_API_OPINION_WHICH_DISLIKED, AI_API_OPINION_WHICH_ALL))

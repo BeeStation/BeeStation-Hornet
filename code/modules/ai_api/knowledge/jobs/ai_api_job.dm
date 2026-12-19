@@ -62,6 +62,7 @@ GLOBAL_VAR_INIT(ai_api_job_next_id, 1)
 
 /// Returns the brain that does the job, or null if it is gone.
 /datum/ai_api_job/proc/get_assignee()
+	RETURN_TYPE(/datum/ai_api_brain)
 	var/datum/ai_api_brain/found = assignee?.resolve()
 	return QDELETED(found) ? null : found
 
@@ -76,6 +77,7 @@ GLOBAL_VAR_INIT(ai_api_job_next_id, 1)
 
 /// Returns the brain that gets told when the job closes, or null if it is gone.
 /datum/ai_api_job/proc/get_owner()
+	RETURN_TYPE(/datum/ai_api_brain)
 	var/datum/ai_api_brain/found = owner?.resolve()
 	return QDELETED(found) ? null : found
 

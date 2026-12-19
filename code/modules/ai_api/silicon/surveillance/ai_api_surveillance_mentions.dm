@@ -35,7 +35,7 @@
 /// Returns the lowercase words of the text, with everything that is not a letter or digit as a separator.
 /datum/ai_api_brain/silicon/proc/split_into_words(text)
 	var/regex/separators = regex("\[^a-z0-9]+", "g")
-	var/cleaned = separators.Replace(lowertext(html_decode("[text]")), " ")
+	var/cleaned = separators.Replace(LOWER_TEXT(html_decode("[text]")), " ")
 	return splittext(trim(cleaned), " ")
 
 /// Queues speech the silicon heard. Speech that mentions it goes to the front of the queue, unless the queue is full.

@@ -14,6 +14,7 @@
 	), list("kind", "summary"))
 
 /datum/ai_api_tool/report_issue/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/kind = get_choice_arg(input, "kind", AI_API_ISSUE_KINDS)
 	if(!kind)
 		return error("kind must be one of: [jointext(AI_API_ISSUE_KINDS, ", ")], not [echo_text(input?["kind"])]. summary is required (up to [AI_API_ISSUE_MAX_SUMMARY] characters); tool and details are optional.")

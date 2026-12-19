@@ -27,6 +27,7 @@
 
 /datum/unit_test/ai_api_trap_base/Run()
 	ai = allocate_ai_api_test_ai()
+	ai.requires_power = NONE // Other tests may leave the shared test area unpowered; the trap does not depend on core power.
 	brain = allocate(/datum/ai_api_brain/ai)
 	brain.pawn = ai
 	ai.ai_api_brain = brain
@@ -84,6 +85,7 @@
 
 /// Returns the first trap event the brain has queued, or null.
 /datum/unit_test/ai_api_trap_base/proc/find_trap_event()
+	RETURN_TYPE(/datum/ai_api_event)
 	for(var/datum/ai_api_event/event as anything in brain.events)
 		if(event.kind == AI_API_EVENT_TRAP)
 			return event
@@ -266,3 +268,5 @@
 	TEST_ASSERT(result.is_error, "A door that cannot be bolted must be refused.")
 	TEST_ASSERT(findtext(result.text, "bolt"), "The error must say about the bolts: [result.text]")
 	TEST_ASSERT(panel.enabled, "A refused trap must leave the turrets alone.")
+
+#undef AI_API_TRAP_TEST_UNKNOWN

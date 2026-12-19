@@ -19,6 +19,7 @@
 
 /// Returns one line per objective of an antagonist, with its completion state as the game reads it.
 /proc/ai_api_get_objective_lines(datum/antagonist/antag)
+	RETURN_TYPE(/list)
 	var/list/lines = list()
 	if(!length(antag.objectives))
 		return list("No objectives.")

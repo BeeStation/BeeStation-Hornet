@@ -18,6 +18,7 @@
 	), list("cyborg", "goal", "done_when"))
 
 /datum/ai_api_tool/job/assign/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/ai/ai_brain = brain
 	if(!istype(ai_brain) || !isAI(ai_brain.pawn))
 		return error("Only an AI can assign jobs. A cyborg opens its own with job start.")

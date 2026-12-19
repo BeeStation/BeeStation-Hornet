@@ -9,7 +9,7 @@
 
 /// Returns list(target atom, label) for the destination text, or an error result. Check with istype(, /datum/ai_api_tool_result).
 /datum/ai_api_tool/borg_action/proc/resolve_destination(mob/living/silicon/robot/borg, destination)
-	if(lowertext(destination) == AI_API_BORG_DEST_AI_EYE)
+	if(LOWER_TEXT(destination) == AI_API_BORG_DEST_AI_EYE)
 		return resolve_ai_eye(borg)
 	var/list/parsed = ai_api_cyborg_parse_coordinates(destination)
 	if(parsed)

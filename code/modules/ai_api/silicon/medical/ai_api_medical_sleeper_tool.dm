@@ -22,6 +22,7 @@
 	), list("sleeper"))
 
 /datum/ai_api_tool/awareness/control/sleeper/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_viewer(brain)
 	if(!viewer)
 		return error(missing_body_text)

@@ -4,6 +4,7 @@
 	description = "List connected cyborgs: name, module, health, charge, area, lockdown, controller. Claude cyborgs answer on binary by name."
 
 /datum/ai_api_tool/cyborg_list/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/ai/ai_brain = brain
 	if(!istype(ai_brain) || !istype(ai_brain.pawn, /mob/living/silicon/ai))
 		return error("This tool is only for AIs; you are not playing an AI body. Cyborgs cannot list other cyborgs.")

@@ -8,6 +8,7 @@
 	description = "Return your eye to your core; ends holopad projection and tracking."
 
 /datum/ai_api_tool/awareness/control/view_core/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -23,6 +24,7 @@
 	description = "Switch camera lights around your eye on or off."
 
 /datum/ai_api_tool/awareness/control/toggle_camera_light/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -43,6 +45,7 @@
 	return make_schema(list("mode" = choice_property("The new state.", modes)), list("mode"))
 
 /datum/ai_api_tool/awareness/control/set_sensor_hud/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -64,6 +67,7 @@
 	description = "Bolt your core to the floor or free it. An anchored core cannot be dragged."
 
 /datum/ai_api_tool/awareness/control/toggle_anchor/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")

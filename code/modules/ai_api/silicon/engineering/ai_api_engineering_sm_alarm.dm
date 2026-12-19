@@ -95,3 +95,5 @@
 		fixes += alarm_hint(find_alarm(engine.scrubbers[1]), "scrubbers {gases:\"all\", widenet:false}")
 	var/detail = length(wrong) ? "[length(wrong)] of [length(engine.scrubbers)] scrubbers wrong, they must take all gases with extended range off: [english_list(wrong.Copy(1, min(length(wrong), AI_API_SM_MAX_LISTED) + 1), nothing_text = "")]." : "all [length(engine.scrubbers)] scrubbers are on and take every gas, extended range off."
 	return hold_for_coolant(new /datum/ai_api_sm_step("Alarm scrubbers", length(wrong) ? AI_API_SM_MISSING : AI_API_SM_DONE, detail, fixes))
+
+#undef AI_API_SM_ALARM_WAIT_TEXT

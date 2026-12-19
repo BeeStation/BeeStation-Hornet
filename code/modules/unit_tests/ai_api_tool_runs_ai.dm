@@ -1,5 +1,3 @@
-/// Text run_tool() returns when a tool runtimes. No tool may ever produce it.
-#define AI_API_TEST_BUG_WORDING "failed because of a bug in the game"
 /// Length of the oversized text argument.
 #define AI_API_TEST_HUGE_TEXT_LENGTH 5000
 /// Number put in text arguments.
@@ -137,3 +135,7 @@
 		"request_mentor_help", "request_admin_help",
 		"malf_buy_module", "malf_use_ability", "malf_hack_apc",
 	)
+
+#undef AI_API_TEST_HUGE_TEXT_LENGTH
+#undef AI_API_TEST_WRONG_NUMBER
+#undef AI_API_TEST_PLAIN_TEXT

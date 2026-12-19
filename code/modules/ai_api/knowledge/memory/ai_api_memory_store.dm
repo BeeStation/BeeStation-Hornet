@@ -13,6 +13,7 @@ GLOBAL_PROTECT(ai_api_memory_store)
 
 /// The one store that uses the real memory directory. Created on first use.
 /proc/ai_api_memory_get_store()
+	RETURN_TYPE(/datum/ai_api_memory_store)
 	if(!GLOB.ai_api_memory_store)
 		GLOB.ai_api_memory_store = new /datum/ai_api_memory_store(AI_API_MEMORY_ROOT_DIR, TRUE)
 	return GLOB.ai_api_memory_store

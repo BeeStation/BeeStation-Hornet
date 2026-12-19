@@ -37,13 +37,15 @@
 	var/list/first_body = brain.build_request_body(length(brain.history), list(length(brain.history), brain.last_sent_count))
 	brain.note_request_sent()
 	var/first_count = length(brain.history)
-	var/list/first_prefix = first_body["messages"].Copy()
+	var/list/first_messages = first_body["messages"]
+	var/list/first_prefix = first_messages.Copy()
 
 	brain.history += list(list("role" = "assistant", "content" = list(list("type" = "tool_use", "id" = "toolu_1", "name" = "test_echo", "input" = list()))))
 	brain.queue_event(AI_API_EVENT_SPEECH, "arrived while the tool ran")
 	brain.history += list(brain.build_chain_message(list(ai_api_test_tool_result("toolu_1"))))
 	var/list/second_body = brain.build_request_body(length(brain.history), list(length(brain.history), brain.last_sent_count))
-	var/list/second_prefix = second_body["messages"].Copy(1, first_count + 1)
+	var/list/second_messages = second_body["messages"]
+	var/list/second_prefix = second_messages.Copy(1, first_count + 1)
 	TEST_ASSERT_EQUAL(json_encode(second_prefix), json_encode(first_prefix), "The messages of the first request must be repeated byte for byte.")
 	TEST_ASSERT_EQUAL(json_encode(second_body["tools"]), json_encode(first_body["tools"]), "Tool definitions must not change within a chain.")
 	TEST_ASSERT_EQUAL(json_encode(second_body["system"]), json_encode(first_body["system"]), "The system prompt must not change within a chain.")
@@ -95,6 +97,7 @@
 	return make_schema(list("target" = text_property("Where.", 20), "mode" = list("type" = "string", "enum" = list("fast", "slow"))), list("target"))
 
 /datum/ai_api_tool/test_usage/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	return error(input["text"] || "Bad input.")
 
 /// Checks that a failed tool result gets a usage line built from the schema, once.

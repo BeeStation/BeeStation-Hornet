@@ -39,7 +39,8 @@
 	var/hidden = length(names) - AI_API_MALF_MAX_LISTED_BORGS
 	if(hidden <= 0)
 		return names.Join(", ")
-	return "[names.Copy(1, AI_API_MALF_MAX_LISTED_BORGS + 1).Join(", ")] and [hidden] more"
+	var/list/shown = names.Copy(1, AI_API_MALF_MAX_LISTED_BORGS + 1)
+	return "[shown.Join(", ")] and [hidden] more"
 
 /// Returns the context section of a cyborg whose AI is malfunctioning, with the AI's objectives. "" otherwise.
 /datum/ai_api_brain/cyborg/proc/get_malf_ai_section()

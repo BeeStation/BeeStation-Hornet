@@ -11,7 +11,7 @@
 	var/problem = get_problem(ai)
 	if(problem)
 		return error(problem)
-	if(lowertext(destination) == AI_API_BOT_DEST_CAMERA)
+	if(LOWER_TEXT(destination) == AI_API_BOT_DEST_CAMERA)
 		return check_waypoint(ai, get_turf(ai.eyeobj), "Your eye's tile")
 	var/datum/ai_api_scan/scan = new
 	scan.scan(ai)

@@ -2,6 +2,7 @@
 
 /// Returns text lines describing the current state. Never includes the key.
 /datum/controller/subsystem/ai_api/proc/get_status_lines()
+	RETURN_TYPE(/list)
 	var/list/lines = list()
 	lines += "Enabled: [enabled ? "yes" : "no"]"
 	lines += "Killed: [killed ? "YES, owner must re-enable" : "no"]"

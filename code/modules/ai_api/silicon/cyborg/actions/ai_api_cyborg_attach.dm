@@ -14,6 +14,7 @@
 
 /// Returns the API task controller of a cyborg, or null if it has none.
 /proc/ai_api_get_cyborg_controller(mob/living/silicon/robot/borg)
+	RETURN_TYPE(/datum/ai_controller/ai_api_cyborg)
 	if(QDELETED(borg) || !istype(borg.ai_controller, /datum/ai_controller/ai_api_cyborg))
 		return null
 	return borg.ai_controller

@@ -31,6 +31,7 @@
 
 /// Returns the texts of the duties for the targets, escaped. Call it on the brain that holds them.
 /datum/ai_api_brain/silicon/proc/get_duties_for(list/targets)
+	RETURN_TYPE(/list)
 	var/list/texts = list()
 	for(var/datum/ai_api_duty/duty as anything in duties)
 		if(duty.target in targets)
@@ -39,6 +40,7 @@
 
 /// Returns the texts of the duties this brain does. Nothing for brains that have none.
 /datum/ai_api_brain/silicon/proc/get_duty_texts()
+	RETURN_TYPE(/list)
 	return list()
 
 /// Returns TRUE if the duties this brain would do were set for laws that are gone.
@@ -56,6 +58,7 @@
 
 /// The planner sets duties and does not do them: only the front desk, which holds them, and a brain that plays alone are given them.
 /datum/ai_api_brain/ai/get_duty_texts()
+	RETURN_TYPE(/list)
 	if(tier_role == AI_API_TIER_PLANNER || are_duties_stale())
 		return list()
 	return get_primary().get_duties_for(list(AI_API_DUTY_FRONT_DESK, AI_API_DUTY_ALL))
@@ -68,6 +71,7 @@
 
 /// Returns the front desk of the AI the cyborg takes duties from: its AI, when the AI's laws are the cyborg's, or null.
 /datum/ai_api_brain/cyborg/proc/get_duty_giver()
+	RETURN_TYPE(/datum/ai_api_brain/ai)
 	var/mob/living/silicon/robot/robot_pawn = pawn
 	var/mob/living/silicon/ai/linked_ai = robot_pawn.connected_ai
 	if(!linked_ai || ai_loss_reason || ai_api_planner_link_get_sync_problem(linked_ai, robot_pawn))
@@ -75,6 +79,7 @@
 	return linked_ai.get_ai_api_brain()?.get_primary()
 
 /datum/ai_api_brain/cyborg/get_duty_texts()
+	RETURN_TYPE(/list)
 	if(are_duties_stale())
 		return list()
 	if(must_write_own_guide())
@@ -116,6 +121,7 @@
 	))
 
 /datum/ai_api_tool/set_duties/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/ai/planner/planner = brain
 	if(!istype(planner) || !planner.front_desk || !isAI(planner.pawn))
 		return error("Only the planner of an AI sets duties.")
@@ -177,6 +183,7 @@
 	))
 
 /datum/ai_api_tool/set_duties/own/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_brain/cyborg/borg_brain = brain
 	if(!istype(borg_brain) || !borg_brain.pawn)
 		return error("Only a cyborg with no AI sets duties for itself.")

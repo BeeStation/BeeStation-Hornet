@@ -31,9 +31,11 @@
 
 /// Returns the brain that owns the state both minds share: the front desk, or the brain itself when it plays alone.
 /datum/ai_api_brain/ai/proc/get_primary()
+	RETURN_TYPE(/datum/ai_api_brain/ai)
 	return src
 
 /datum/ai_api_brain/ai/planner/get_primary()
+	RETURN_TYPE(/datum/ai_api_brain/ai)
 	return front_desk || src
 
 /// Returns the brain of the mind called role (AI_API_TIER_*), or null if this AI has no such mind.

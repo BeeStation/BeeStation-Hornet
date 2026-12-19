@@ -12,6 +12,7 @@
 	))
 
 /datum/ai_api_tool/ask_ai/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/robot = brain.pawn
 	if(!istype(robot))
 		return error("Only cyborgs can ask their AI.")

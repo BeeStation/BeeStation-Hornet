@@ -17,7 +17,7 @@
 			continue
 		var/shown = ai_api_opinion_name_of(person)
 		if(shown)
-			present[lowertext(shown)] = TRUE
+			present[LOWER_TEXT(shown)] = TRUE
 	return present
 
 /// Returns "Name +6 (reason), ..." text for a person.
@@ -41,11 +41,11 @@
 	var/list/liked = list()
 	var/list/disliked = list()
 	for(var/name in ranked)
-		if(present[lowertext(name)] && scores[name] >= AI_API_OPINION_STRONG && length(liked) < AI_API_OPINION_LINE_PER_SIDE)
+		if(present[LOWER_TEXT(name)] && scores[name] >= AI_API_OPINION_STRONG && length(liked) < AI_API_OPINION_LINE_PER_SIDE)
 			liked += describe_score(name)
 	for(var/i in length(ranked) to 1 step -1)
 		var/name = ranked[i]
-		if(present[lowertext(name)] && scores[name] <= -AI_API_OPINION_STRONG && length(disliked) < AI_API_OPINION_LINE_PER_SIDE)
+		if(present[LOWER_TEXT(name)] && scores[name] <= -AI_API_OPINION_STRONG && length(disliked) < AI_API_OPINION_LINE_PER_SIDE)
 			disliked += describe_score(name)
 	var/list/parts = list()
 	if(length(liked))

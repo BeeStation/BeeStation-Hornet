@@ -45,6 +45,7 @@
 	return crew
 
 /datum/ai_api_tool/awareness/control/set_hologram_appearance/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -86,6 +87,7 @@
 	return make_schema(list("choice" = choice_property("The display.", displays)), list("choice"))
 
 /datum/ai_api_tool/awareness/control/set_core_display/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")

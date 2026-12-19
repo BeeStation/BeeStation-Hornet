@@ -9,6 +9,7 @@
 
 /// Returns the cyborg's task controller, or null.
 /datum/ai_api_reflex/cyborg/proc/get_controller()
+	RETURN_TYPE(/datum/ai_controller/ai_api_cyborg)
 	var/mob/living/silicon/robot/borg = get_borg()
 	return borg ? ai_api_get_cyborg_controller(borg) : null
 
@@ -56,7 +57,6 @@
 	reports_damage = TRUE
 
 /datum/ai_api_reflex/cyborg/on_attacked/on_signal(datum/source, damage_type, amount, forced)
-	SIGNAL_HANDLER
 	if(amount <= 0 || !ready())
 		return
 	var/mob/living/attacker = owner.get_attacker()
@@ -100,7 +100,6 @@
 	var/armed = TRUE
 
 /datum/ai_api_reflex/cyborg/on_low_cell/on_signal(datum/source, delta_time, times_fired)
-	SIGNAL_HANDLER
 	var/mob/living/silicon/robot/borg = get_borg()
 	if(!borg?.cell)
 		return
@@ -131,7 +130,6 @@
 	response_options = list("step_away", "hold")
 
 /datum/ai_api_reflex/cyborg/on_fire/on_signal(datum/source)
-	SIGNAL_HANDLER
 	if(!ready())
 		return
 	start_cooldown()
@@ -153,7 +151,6 @@
 	response_options = list("stop", "hold")
 
 /datum/ai_api_reflex/cyborg/on_emp/on_signal(datum/source, severity, protection)
-	SIGNAL_HANDLER
 	if(!ready())
 		return
 	start_cooldown()
@@ -171,7 +168,6 @@
 	response_options = list("resist", "hold")
 
 /datum/ai_api_reflex/cyborg/on_grabbed/on_signal(datum/source, atom/puller)
-	SIGNAL_HANDLER
 	if(!isliving(puller) || !ready() || is_friendly(puller))
 		return
 	start_cooldown()
@@ -196,7 +192,6 @@
 	response_options = list("stop", "hold")
 
 /datum/ai_api_reflex/cyborg/on_flashed/on_signal(datum/source)
-	SIGNAL_HANDLER
 	if(!ready())
 		return
 	start_cooldown()

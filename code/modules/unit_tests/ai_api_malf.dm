@@ -51,4 +51,14 @@
 	TEST_ASSERT_EQUAL(ai.malf_picker.processing_time, 0, "A failed purchase must not change the processing power.")
 	TEST_ASSERT_EQUAL(length(ai.current_modules), 0, "A failed purchase must not grant a module.")
 
+/// Checks that area names match case-insensitively (exact first, then a unique partial) and that the suggestions list real names.
+/datum/unit_test/ai_api_malf_apc_name_match
+
+/datum/unit_test/ai_api_malf_apc_name_match/Run()
+	var/list/names = list("Engineering", "Engineering - Storage", "Chief Engineer's Office")
+	TEST_ASSERT_EQUAL(ai_api_match_name(names, "engineering"), 1, "An exact name must win over a longer name that contains it.")
+	TEST_ASSERT_EQUAL(ai_api_match_name(names, "chief engineer"), 3, "A unique partial name must match.")
+	TEST_ASSERT_EQUAL(ai_api_match_name(names, "Hallway"), 0, "A name that matches nothing must not match.")
+	TEST_ASSERT(findtext(ai_api_name_suggestions(names), "Engineering - Storage"), "The suggestions must list real area names.")
+
 #undef AI_API_TEST_OBJECTIVE_TEXT

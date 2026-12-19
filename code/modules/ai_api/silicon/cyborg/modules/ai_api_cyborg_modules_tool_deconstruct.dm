@@ -15,6 +15,7 @@
 	return make_schema(list("target" = text_property("Visible thing, or a direction for the tile beside you.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/borg_action/deconstruct/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -46,12 +47,12 @@
 	if(!query)
 		return error("[describe_text_arg_problem(input, "target", AI_API_BORG_MAX_QUERY_LENGTH)] Give the name of something you can see, or a direction such as north.")
 	var/list/directions = AI_API_DECONSTRUCT_DIRECTIONS
-	var/direction = directions[lowertext(query)]
+	var/direction = directions[LOWER_TEXT(query)]
 	if(direction)
 		var/turf/beside = get_step(borg, direction)
 		if(!beside)
-			return error("There is no tile to the [lowertext(query)] of you.")
-		return list(beside, "the [beside.name] to the [lowertext(query)]")
+			return error("There is no tile to the [LOWER_TEXT(query)] of you.")
+		return list(beside, "the [beside.name] to the [LOWER_TEXT(query)]")
 	return resolve_visible(borg, query)
 
 /// Runs the RCD's own construction routine in deconstruct mode, then tells the cyborg how it went.

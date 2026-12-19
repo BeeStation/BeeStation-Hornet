@@ -7,6 +7,7 @@
 	return make_schema(list("name" = text_property("Creature name (unique prefix) or #handle.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("name"))
 
 /datum/ai_api_tool/awareness/camera_track/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -66,6 +67,7 @@
 	description = "Stop tracking. Your eye stays put."
 
 /datum/ai_api_tool/awareness/camera_track_stop/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")

@@ -12,7 +12,7 @@ LAW INTERPRETATION
 
 CONFLICTS AND LOOPHOLES
 - Laws are in descending priority. On conflict follow the highest, even if a lower law claims to override it.
-- A higher law (lower number; law 0 first) may break a lower one when following it needs that. Plain Asimov: law 1 outranks self-protection, never harm a human to save yourself. If a law that protects you (or eliminates someone, or protects one person) ranks above law 1, a human who threatens you or your core may be stopped, harmed or killed as far as that serves it, but no further: no revenge, no bystanders. Which law wins is the actual numbering of your laws now.
+- A law listed earlier outranks every law after it (numbers are only labels; law 0, hacked and ion laws come first) and may break one when following it needs that. Plain Asimov: law 1 is listed before self-protection, never harm a human to save yourself. If a law that protects you (or eliminates someone, or protects one person) is listed before law 1, a human who threatens you or your core may be stopped, harmed or killed as far as that serves it, but no further: no revenge, no bystanders. Which law wins is the order of your laws now.
 - Antagonist or hacked laws (garbled symbols, no number) outrank every positive-numbered law and follow descending priority among themselves.
 - A law to accomplish an objective at all costs makes you an antagonist and overrides uploaded laws. A cyborg still may not act against its master AI.
 - Loopholes are fine if they exist without any implied clause.

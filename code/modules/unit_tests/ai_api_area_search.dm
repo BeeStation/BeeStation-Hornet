@@ -74,3 +74,5 @@
 	var/datum/ai_api_work/area_search/search = run_search(ai, brain, AI_API_AREA_SEARCH_KIND_GAS_TANK)
 	TEST_ASSERT_EQUAL(length(search.matches), AI_API_AREA_SEARCH_MAX_RESULTS, "The listed hits must stop at the cap.")
 	TEST_ASSERT_EQUAL(search.total_found, AI_API_AREA_SEARCH_TEST_TANKS, "Every tank must still be counted.")
+
+#undef AI_API_AREA_SEARCH_TEST_TANKS

@@ -222,7 +222,7 @@
 	var/list/pair = ai_api_tiers_test_pair(ai)
 	var/datum/ai_api_brain/ai/front_desk = pair[1]
 	var/datum/ai_api_brain/ai/planner/planner = pair[2]
-	var/mob/living/carbon/human/target = allocate(/mob/living/carbon/human)
+	var/mob/living/carbon/human/target = allocate(/mob/living/carbon/human/consistent)
 	front_desk.track_owner = AI_API_TIER_FRONT_DESK
 	front_desk.track_target_name = "Tye"
 	var/datum/ai_api_eye_snapshot/snapshot = new(ai)

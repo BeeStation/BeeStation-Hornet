@@ -127,7 +127,7 @@
 	protection = CONFIG_ENTRY_LOCKED
 
 /datum/config_entry/string/ai_api_effort/ValidateAndSet(str_val)
-	if(!(lowertext(trim(str_val)) in AI_API_EFFORT_LEVELS))
+	if(!(LOWER_TEXT(trim(str_val)) in AI_API_EFFORT_LEVELS))
 		return FALSE
 	return ..()
 
@@ -137,6 +137,6 @@
 	protection = CONFIG_ENTRY_LOCKED
 
 /datum/config_entry/string/ai_api_cyborg_effort/ValidateAndSet(str_val)
-	if(!(lowertext(trim(str_val)) in AI_API_EFFORT_LEVELS))
+	if(!(LOWER_TEXT(trim(str_val)) in AI_API_EFFORT_LEVELS))
 		return FALSE
 	return ..()

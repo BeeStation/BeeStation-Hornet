@@ -96,12 +96,15 @@
 
 /// Returns the brain that plays this mob, or null. Overridden by mobs a brain can play.
 /mob/proc/get_ai_api_brain()
+	RETURN_TYPE(/datum/ai_api_brain)
 	return null
 
 /mob/living/silicon/ai/get_ai_api_brain()
+	RETURN_TYPE(/datum/ai_api_brain/ai)
 	return ai_api_brain
 
 /mob/living/silicon/robot/get_ai_api_brain()
+	RETURN_TYPE(/datum/ai_api_brain/cyborg)
 	return ai_api_brain
 
 /// Hands a chat message to the brain of every clientless mob in a list of to_chat targets.

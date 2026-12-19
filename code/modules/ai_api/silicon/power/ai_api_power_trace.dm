@@ -7,6 +7,7 @@
 	return make_schema(list("target" = text_property("Power machine name (exact or unique start), or a direction or here for a cable.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/awareness/power/trace/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_viewer(brain)
 	if(!viewer)
 		return error(missing_body_text)

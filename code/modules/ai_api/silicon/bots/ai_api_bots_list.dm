@@ -4,6 +4,7 @@
 	description = "List controllable bots: id, type, state, activity, area. For bot settings use open_interface."
 
 /datum/ai_api_tool/awareness/bots/bot_list/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")

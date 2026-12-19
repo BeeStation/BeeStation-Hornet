@@ -7,6 +7,7 @@
 	return make_schema(list("range" = number_property("Tiles around you to scan.", 1, AI_API_POWER_MAX_RANGE)))
 
 /datum/ai_api_tool/awareness/power/cable_scan/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/viewer = get_viewer(brain)
 	if(!viewer)
 		return error(missing_body_text)

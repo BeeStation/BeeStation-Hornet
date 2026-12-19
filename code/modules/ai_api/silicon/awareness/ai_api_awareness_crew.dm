@@ -4,6 +4,7 @@
 	description = "The crew manifest: name and rank, by department."
 
 /datum/ai_api_tool/awareness/crew_manifest/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -38,13 +39,14 @@
 	return make_schema(list("filter" = text_property("Text a name, job or area must contain.", AI_API_AWARE_MAX_QUERY_LENGTH)))
 
 /datum/ai_api_tool/awareness/crew_monitor/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
 	var/problem = get_problem(ai, need_eye = FALSE)
 	if(problem)
 		return error(problem)
-	var/filter = lowertext(get_text_arg(input, "filter", AI_API_AWARE_MAX_QUERY_LENGTH))
+	var/filter = LOWER_TEXT(get_text_arg(input, "filter", AI_API_AWARE_MAX_QUERY_LENGTH))
 	if(!GLOB.crewmonitor)
 		return error("The crew monitor is not available right now. Try crew_manifest instead.")
 	var/list/data = GLOB.crewmonitor.ui_data(ai)
@@ -52,7 +54,7 @@
 	var/matched = 0
 	for(var/list/sensor as anything in data["sensors"])
 		var/line = describe_sensor(sensor)
-		if(filter && !findtext(lowertext(line), filter))
+		if(filter && !findtext(LOWER_TEXT(line), filter))
 			continue
 		if(matched++ < result_cap(AI_API_AWARE_MAX_CREW))
 			lines += line

@@ -15,7 +15,7 @@
 /// Returns the lowercase display name with runs of white space made one space: what two names are compared by.
 /proc/ai_api_name_key(name)
 	var/static/regex/white_space = regex(@"\s+", "g")
-	return trim(white_space.Replace(lowertext(ai_api_display_name(name)), " "))
+	return trim(white_space.Replace(LOWER_TEXT(ai_api_display_name(name)), " "))
 
 /// Returns TRUE if the word looks like the random id that ends machine names: exactly AI_API_SHORT_ID_LENGTH letters and digits, with a digit or a capital after the first character.
 /proc/ai_api_is_short_id(word)
@@ -32,7 +32,7 @@
 	var/id = length(words) ? words[length(words)] : null
 	if(!ai_api_is_short_id(id))
 		return found
-	var/ending = " [lowertext(id)]"
+	var/ending = " [LOWER_TEXT(id)]"
 	for(var/name as anything in names)
 		if(copytext(ai_api_name_key(name), -length(ending)) == ending)
 			found += name

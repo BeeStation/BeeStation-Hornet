@@ -7,20 +7,21 @@
 	return make_schema(list("area_filter" = text_property("Text the area name must contain.", AI_API_AWARE_MAX_QUERY_LENGTH)))
 
 /datum/ai_api_tool/awareness/camera_list/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
 	var/problem = get_problem(ai)
 	if(problem)
 		return error(problem)
-	var/area_filter = lowertext(get_text_arg(input, "area_filter", AI_API_AWARE_MAX_QUERY_LENGTH))
+	var/area_filter = LOWER_TEXT(get_text_arg(input, "area_filter", AI_API_AWARE_MAX_QUERY_LENGTH))
 	var/list/cameras = get_usable_cameras(ai)
 	var/list/tags_by_area = list()
 	var/shown = 0
 	var/skipped = 0
 	for(var/tag in cameras)
 		var/area_name = get_area_name(cameras[tag], TRUE)
-		if(area_filter && !findtext(lowertext(area_name), area_filter))
+		if(area_filter && !findtext(LOWER_TEXT(area_name), area_filter))
 			continue
 		if(shown >= result_cap(AI_API_AWARE_MAX_CAMERAS))
 			skipped++
@@ -31,7 +32,8 @@
 		return error(area_filter ? "No working camera is in an area containing \"[area_filter]\". Call camera_list without area_filter to see all areas." : "You have no working cameras to view. The camera network may be down.")
 	var/list/lines = list()
 	for(var/area_name in sort_list(assoc_to_keys(tags_by_area)))
-		lines += "[area_name]: [tags_by_area[area_name].Join("; ")]"
+		var/list/area_tags = tags_by_area[area_name]
+		lines += "[area_name]: [area_tags.Join("; ")]"
 	if(skipped)
 		lines += "...and [skipped] more cameras. Use area_filter to see them."
 		add_large_search_hint(lines, "cameras", skipped)
@@ -46,6 +48,7 @@
 	return make_schema(list("target" = text_property("\"x,y\", camera id or area name; unique prefix works.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/awareness/camera_goto/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")

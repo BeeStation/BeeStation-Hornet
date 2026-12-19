@@ -4,6 +4,7 @@
 	description = "Station overview: security level, alarms by area, shuttle, station time."
 
 /datum/ai_api_tool/awareness/station_status/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -61,6 +62,7 @@
 	return make_schema(list("area_name" = text_property("Area name; unique prefix works.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("area_name"))
 
 /datum/ai_api_tool/awareness/area_info/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -93,7 +95,7 @@
 	var/list/sharing = list()
 	for(var/area_name in areas)
 		for(var/word in query_words)
-			if(length(word) >= AI_API_AWARE_MIN_SUGGEST_WORD && findtext(lowertext(area_name), word))
+			if(length(word) >= AI_API_AWARE_MIN_SUGGEST_WORD && findtext(LOWER_TEXT(area_name), word))
 				sharing += area_name
 				break
 	return length(sharing) ? sharing : assoc_to_keys(areas)

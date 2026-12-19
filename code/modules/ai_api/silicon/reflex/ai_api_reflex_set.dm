@@ -91,7 +91,8 @@
 
 /// Returns the reflex of that name, or null.
 /datum/ai_api_reflex_set/proc/find(reflex_name)
-	return reflexes[lowertext("[reflex_name]")]
+	RETURN_TYPE(/datum/ai_api_reflex)
+	return reflexes[LOWER_TEXT("[reflex_name]")]
 
 /// Returns the settings that differ from the start as one line, or "" when there are none.
 /datum/ai_api_reflex_set/proc/get_state_line()
@@ -125,6 +126,7 @@
 
 /// Returns the reflexes of this brain, making them on first use.
 /datum/ai_api_brain/silicon/proc/get_reflexes()
+	RETURN_TYPE(/datum/ai_api_reflex_set)
 	if(!reflex_set)
 		reflex_set = new(src)
 	return reflex_set

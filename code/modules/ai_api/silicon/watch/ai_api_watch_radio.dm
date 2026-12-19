@@ -4,7 +4,7 @@
 /proc/ai_api_watch_normalise(text)
 	var/static/regex/junk = regex(@"[^a-z0-9' ]", "g")
 	var/static/regex/spaces = regex(@" +", "g")
-	return trim(spaces.Replace(junk.Replace(lowertext("[text]"), " "), " "))
+	return trim(spaces.Replace(junk.Replace(LOWER_TEXT("[text]"), " "), " "))
 
 /// Tells the watches of the brain about a line it heard. heard_text is what the brain understood, not yet escaped; place_text says where it was said.
 /datum/ai_api_watch_set/proc/heard(atom/movable/speaker, heard_text, place_text)

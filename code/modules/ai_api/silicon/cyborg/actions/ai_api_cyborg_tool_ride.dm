@@ -14,6 +14,7 @@
 	return make_schema(list("target" = text_property("Name of the person next to you to put on your back.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))
 
 /datum/ai_api_tool/borg_action/carry/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -65,6 +66,7 @@
 	description = "Gently unbuckle your rider, leaving them on your tile. Puts a rescued person down."
 
 /datum/ai_api_tool/borg_action/drop_rider/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg
@@ -84,6 +86,7 @@
 	description = "Spin: riders are thrown off and may be hurt. Only if your laws allow throwing someone; to set down use cyborg_drop_rider." + AI_API_BORG_RIDER_LAW_REMINDER
 
 /datum/ai_api_tool/borg_action/spin/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

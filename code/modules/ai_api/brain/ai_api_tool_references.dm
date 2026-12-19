@@ -3,7 +3,7 @@
 
 /// Returns the reference named in the input, or the error text as a string.
 /datum/ai_api_tool/reference/proc/find_reference(datum/ai_api_brain/brain, list/input)
-	var/id = lowertext(get_text_arg(input, "ref", AI_API_REFERENCE_MAX_ID_LENGTH) || "")
+	var/id = LOWER_TEXT(get_text_arg(input, "ref", AI_API_REFERENCE_MAX_ID_LENGTH) || "")
 	if(!id)
 		return "ref is missing or not text. Give a reference id such as ref-1, as shown in the tool result that mentioned it."
 	var/datum/ai_api_reference_store/store = brain.get_reference_store()
@@ -30,6 +30,7 @@
 	return make_schema(properties, list("ref", "query"))
 
 /datum/ai_api_tool/reference/search_reference/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_reference/reference = find_reference(brain, input)
 	if(istext(reference))
 		return error(reference)
@@ -63,6 +64,7 @@
 	return make_schema(properties, list("ref"))
 
 /datum/ai_api_tool/reference/read_reference/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/datum/ai_api_reference/reference = find_reference(brain, input)
 	if(istext(reference))
 		return error(reference)

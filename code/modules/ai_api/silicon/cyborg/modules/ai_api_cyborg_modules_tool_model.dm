@@ -7,6 +7,7 @@
 	return make_schema(list("model" = text_property("Model name, e.g. Engineering.", AI_API_BORG_MAX_QUERY_LENGTH)), list("model"))
 
 /datum/ai_api_tool/borg_action/choose_model/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
 	if(istype(borg, /datum/ai_api_tool_result))
 		return borg

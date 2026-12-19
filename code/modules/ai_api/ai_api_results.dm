@@ -38,7 +38,7 @@
 	if(!islist(headers))
 		return null
 	for(var/header_name in headers)
-		if(lowertext(header_name) == "retry-after")
+		if(LOWER_TEXT(header_name) == "retry-after")
 			return text2num("[headers[header_name]]")
 	return null
 

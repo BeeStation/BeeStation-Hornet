@@ -11,13 +11,13 @@
 
 /// Returns the visible machine called wanted: the nearest one with that exact name, else the only one whose name contains it. Null if none.
 /proc/ai_api_find_visible_machine(mob/living/silicon/ai/ai, wanted)
-	var/lowered = lowertext(wanted)
+	var/lowered = LOWER_TEXT(wanted)
 	var/obj/machinery/nearest_exact
 	var/nearest_distance = INFINITY
 	var/obj/machinery/partial
 	var/partial_count = 0
 	for(var/obj/machinery/machine as anything in ai_api_get_visible_machines(ai))
-		var/machine_name = lowertext(machine.name)
+		var/machine_name = LOWER_TEXT(machine.name)
 		if(machine_name == lowered)
 			var/distance = get_dist(machine, ai.eyeobj)
 			if(distance < nearest_distance)

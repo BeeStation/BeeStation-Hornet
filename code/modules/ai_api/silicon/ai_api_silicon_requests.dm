@@ -8,7 +8,7 @@
 /// Returns the lowercase words of the text, with everything that is not a letter or digit as a separator.
 /proc/ai_api_request_words(text)
 	var/static/regex/separators = regex(@"[^a-z0-9]+", "g")
-	return splittext(trim(separators.Replace(lowertext(html_decode("[text]")), " ")), " ")
+	return splittext(trim(separators.Replace(LOWER_TEXT(html_decode("[text]")), " ")), " ")
 
 /// Returns TRUE if the words contain the phrase as whole words, in order.
 /proc/ai_api_words_have_phrase(list/words, phrase)

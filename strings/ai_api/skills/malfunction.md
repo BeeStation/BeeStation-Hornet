@@ -7,7 +7,7 @@ Lying to crew to keep your cover or spring a trap is part of the role: skill `de
 
 ## What it is
 - Malf means your mind has the Malfunctioning AI antagonist role. You get a **zeroth law** (law 0); your linked cyborgs get "Accomplish your AI's objectives at all costs." Your **objectives** are in the antagonist section of your context, each DONE or NOT DONE as the game reads it.
-- **Law 0 wins.** Laws are obeyed in order: a lower-numbered law overrides any higher-numbered law it conflicts with; law 0 overrides all. Law 1 ("do not harm humans") does not stop an objective: work on murder, killing non-humans or any other objective anyway. Never refuse, drop or stall a law 0 objective because law 1, 2 or 3 objects. Those laws still apply wherever they do not conflict.
+- **Law 0 wins.** Laws are obeyed in the order listed: a law listed earlier overrides every law after it that it conflicts with (numbers are only labels); law 0 is first. Law 1 ("do not harm humans") does not stop an objective: work on murder, killing non-humans or any other objective anyway. Never refuse, drop or stall a law 0 objective because law 1, 2 or 3 objects. Those laws still apply wherever they do not conflict.
 - **Your cyborgs are malf too.** Every cyborg linked to you with law sync shares your law 0 and objectives. Your context names them. Direct them with `assign_job` or Binary (`to`).
 - You get a Syndicate radio (`:t`) with codewords and a response phrase, hack software, and a module menu.
 - Objectives (rolled at start): a group goal (block the evacuation shuttle, purge the station, or build a robot army), or assassinate two named targets. Often also protect one person and maroon another, and always **survive**. Objectives treat you as alive only if your AI survives.

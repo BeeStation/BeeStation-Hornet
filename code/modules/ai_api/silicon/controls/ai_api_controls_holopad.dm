@@ -7,6 +7,7 @@
 	return make_schema(list("holopad" = text_property("Holopad name from look.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("holopad"))
 
 /datum/ai_api_tool/awareness/control/holopad_project/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
@@ -36,6 +37,7 @@
 	description = "Stop projecting your hologram."
 
 /datum/ai_api_tool/awareness/control/holopad_end/execute(datum/ai_api_brain/brain, list/input)
+	RETURN_TYPE(/datum/ai_api_tool_result)
 	var/mob/living/silicon/ai/ai = get_ai(brain)
 	if(!ai)
 		return error("You have no AI body.")
