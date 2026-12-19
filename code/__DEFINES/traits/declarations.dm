@@ -117,6 +117,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_RADHEALER "rad_healer"
 /// Can't be given viruses
 #define TRAIT_VIRUSIMMUNE "virus_immunity"
+/// Can be given (and spread) viruses, but won't show symptoms
+#define TRAIT_ASYMPTOMATIC "asymptomatic"
 /// Won't become a husk under any circumstances
 #define TRAIT_UNHUSKABLE "trait_unhuskable"
 #define TRAIT_PIERCEIMMUNE		"pierce_immunity"

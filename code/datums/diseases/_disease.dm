@@ -86,6 +86,9 @@
 			cure()
 			return FALSE
 
+	if(HAS_TRAIT(L, TRAIT_ASYMPTOMATIC))
+		return
+
 	else if(DT_PROB(stage_prob, delta_time))
 		update_stage(min(stage + 1, max_stages))
 

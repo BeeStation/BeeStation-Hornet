@@ -36,6 +36,8 @@
 	var/contributes_to_ratcap = TRUE
 	/// Probability that, if we successfully bite a shocked cable, that we will die to it.
 	var/cable_zap_prob = 85
+	/// A list of diseases carried by this rat.
+	var/list/datum/disease/rat_diseases = list()
 	///list of pet commands we follow
 	var/static/list/pet_commands = list(
 		/datum/pet_command/idle,
@@ -70,6 +72,8 @@
 	held_state = "mouse_[body_color]" // not handled by variety element
 	AddElement(/datum/element/animal_variety, "mouse", body_color, FALSE)
 	AddComponent(/datum/component/squeak, list('sound/mobs/non-humanoids/mouse/mousesqueek.ogg' = 1), 100, extrarange = SHORT_RANGE_SOUND_EXTRARANGE) //as quiet as a mouse or whatever
+	if(prob(75))
+		rat_diseases += new /datum/disease/advance/random(rand(1, 6), 9, 1, infected = src)
 	var/static/list/loc_connections = list(
 		COMSIG_ATOM_ENTERED = PROC_REF(on_entered),
 	)
@@ -121,6 +125,7 @@
 	. = ..(TRUE)
 	// Now if we were't ACTUALLY gibbed, spawn the dead mouse
 	if(!gibbed)
+		var/list/data = list("viruses" = rat_diseases)
 		var/make_a_corpse = TRUE
 		var/place_to_make_corpse = loc
 		var/must_equip = FALSE
@@ -141,6 +146,8 @@
 		if(make_a_corpse)
 			var/obj/item/food/deadmouse/mouse = new(place_to_make_corpse)
 			mouse.copy_corpse(src)
+			if(CONFIG_GET(flag/biohazards_allowed))
+				mouse.reagents.add_reagent(/datum/reagent/blood, 2, data)
 			if(HAS_TRAIT(src, TRAIT_BEING_SHOCKED))
 				mouse.desc = "They're toast."
 				mouse.add_atom_colour("#3A3A3A", FIXED_COLOUR_PRIORITY)
