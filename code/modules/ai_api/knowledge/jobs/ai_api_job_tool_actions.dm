@@ -58,7 +58,7 @@
 
 /// Records progress, a finished step or a new plan.
 /datum/ai_api_tool/job/proc/progress_job(datum/ai_api_brain/silicon/brain, datum/ai_api_job/job, list/input)
-	if(job.get_assignee() != brain)
+	if(!job.is_managed_by(brain))
 		return error("Job [job.get_tag()] is assigned to another brain. Only it can report progress.")
 	var/note = isnull(input["note"]) ? "" : get_text_arg(input, "note", AI_API_JOB_MAX_NOTE)
 	if(isnull(note))
@@ -80,7 +80,7 @@
 
 /// Closes the job as done, after checking the game agrees.
 /datum/ai_api_tool/job/proc/complete_job(datum/ai_api_brain/silicon/brain, datum/ai_api_job/job, list/input)
-	if(job.get_assignee() != brain)
+	if(!job.is_managed_by(brain))
 		return error("Job [job.get_tag()] is assigned to [job.get_assignee_name()], who closes it. Use fail to cancel it.")
 	var/result = get_text_arg(input, "result", AI_API_JOB_MAX_NOTE)
 	if(!result)
@@ -106,7 +106,7 @@
 	var/seconds = get_number_arg(input, "seconds", AI_API_JOB_MIN_SNOOZE_SECONDS, AI_API_JOB_MAX_SNOOZE_SECONDS)
 	if(isnull(seconds))
 		return error("Not snoozed: [describe_number_arg_problem(input, "seconds", AI_API_JOB_MIN_SNOOZE_SECONDS, AI_API_JOB_MAX_SNOOZE_SECONDS)]")
-	if(job.get_assignee() != brain)
+	if(!job.is_managed_by(brain))
 		return error("Job [job.get_tag()] is assigned to [job.get_assignee_name()], who snoozes it.")
 	if(job.objective && ai_api_time_is_short())
 		return error("Time is short: [ai_api_get_round_clock_text()] Work on this objective now instead of snoozing it.")

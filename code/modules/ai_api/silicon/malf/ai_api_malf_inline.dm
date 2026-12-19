@@ -19,7 +19,7 @@
 	if(malf_intro_sent)
 		return
 	malf_intro_sent = TRUE
-	queue_event(AI_API_EVENT_MALF_INTRO, "You are now a malfunctioning AI. Reference, read it now:\n[get_inline_skill(AI_API_MALF_INTRO_SKILL)]")
+	queue_event(AI_API_EVENT_MALF_INTRO, "[AI_API_MALF_INTRO_TEXT]\n[get_inline_skill(AI_API_MALF_INTRO_SKILL)]")
 
 /// Returns the damage hint with the self defense skill inline, and remembers that it was given.
 /datum/ai_api_brain/ai/proc/get_first_malf_defense_hint(hint)

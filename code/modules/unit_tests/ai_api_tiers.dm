@@ -95,11 +95,11 @@
 	var/datum/ai_api_brain/ai/planner/planner = pair[2]
 	for(var/planner_tool in list("watch", "rounds", "assign_job", "reflexes", "turret_control", "malf_status", "tell_front_desk"))
 		TEST_ASSERT(planner.tools_by_name[planner_tool], "The planner must have [planner_tool].")
-	for(var/planner_tool in list("watch", "rounds", "assign_job", "reflexes", "turret_control", "malf_status", "malf_use_ability"))
+	for(var/planner_tool in list("watch", "rounds", "reflexes", "turret_control", "malf_status", "malf_use_ability"))
 		TEST_ASSERT(!front_desk.tools_by_name[planner_tool], "The front desk must not have [planner_tool].")
 		var/datum/ai_api_tool_result/refused = front_desk.run_tool(list("name" = planner_tool, "input" = list()))
 		TEST_ASSERT(refused.is_error && findtext(refused.text, "Only your planner can do this") && findtext(refused.text, "tell_planner"), "[planner_tool] must be refused with the planner-only text.")
-	for(var/routine_tool in list("say_radio", "door_control", "sleeper", "job", "memory", "report_issue", "tell_planner", "look", "camera_track"))
+	for(var/routine_tool in list("say_radio", "door_control", "sleeper", "job", "assign_job", "memory", "report_issue", "tell_planner", "look", "camera_track"))
 		TEST_ASSERT(front_desk.tools_by_name[routine_tool], "The front desk must have [routine_tool].")
 	TEST_ASSERT(!planner.tools_by_name["tell_planner"], "The planner does not tell itself.")
 	TEST_ASSERT(!front_desk.tools_by_name["tell_front_desk"], "The front desk has no tell_front_desk.")
@@ -107,7 +107,7 @@
 	TEST_ASSERT(unknown.is_error && unknown.text != AI_API_TIERS_PLANNER_ONLY_TEXT, "An unknown tool is not blamed on the planner.")
 	ai_api_tiers_test_release(front_desk, planner)
 
-/// Checks the parts of a tool the front desk may not use: shocking, opinions, failing jobs and siphoning.
+/// Checks the parts of a tool the front desk may not use: shocking, failing jobs and siphoning.
 /datum/unit_test/ai_api_tiers_gated_actions
 
 /datum/unit_test/ai_api_tiers_gated_actions/Run()
@@ -115,10 +115,8 @@
 	TEST_ASSERT(ai_api_tiers_is_planner_call("door_control", list("action" = AI_API_DOOR_SHOCK_TIMED)), "Timed shocking is the planner's.")
 	TEST_ASSERT(!ai_api_tiers_is_planner_call("door_control", list("action" = AI_API_DOOR_OPEN)), "Opening a door is routine.")
 	TEST_ASSERT(!ai_api_tiers_is_planner_call("door_control", list("action" = AI_API_DOOR_UNELECTRIFY)), "Ending a shock is routine.")
-	TEST_ASSERT(ai_api_tiers_is_planner_call("person_opinion", list("action" = AI_API_OPINION_ACTION_SET)), "Setting an opinion is the planner's.")
-	TEST_ASSERT(ai_api_tiers_is_planner_call("person_opinion", list("action" = AI_API_OPINION_ACTION_ADJUST)), "Adjusting an opinion is the planner's.")
-	TEST_ASSERT(!ai_api_tiers_is_planner_call("person_opinion", list("action" = AI_API_OPINION_ACTION_READ)), "Reading an opinion is routine.")
 	TEST_ASSERT(ai_api_tiers_is_planner_call("job", list("action" = AI_API_JOB_ACTION_FAIL)), "Failing a job is the planner's.")
+	TEST_ASSERT(!ai_api_tiers_is_planner_call("job", list("action" = AI_API_JOB_ACTION_SNOOZE)), "Snoozing a job is routine: the front desk gets the pings.")
 	TEST_ASSERT(!ai_api_tiers_is_planner_call("job", list("action" = AI_API_JOB_ACTION_START)), "Starting a job is routine.")
 	TEST_ASSERT(!ai_api_tiers_is_planner_call("job", list("action" = AI_API_JOB_ACTION_COMPLETE)), "Completing a job is routine.")
 	TEST_ASSERT(ai_api_tiers_is_planner_call("air_alarm", list("scrubbers" = list("mode" = "siphon"))), "Siphoning with scrubbers is the planner's.")
@@ -306,3 +304,65 @@
 	TEST_ASSERT_NULL(front_desk.planner, "Detaching the front desk ends the planner.")
 	TEST_ASSERT(!(planner in SSai_api.brains), "The planner is unregistered with it.")
 	qdel(front_desk)
+
+/// Checks which events wake the planner and which stay with the front desk.
+/datum/unit_test/ai_api_tiers_wake_routing
+
+/datum/unit_test/ai_api_tiers_wake_routing/Run()
+	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
+	var/list/pair = ai_api_tiers_test_pair(ai)
+	var/datum/ai_api_brain/ai/front_desk = pair[1]
+	var/datum/ai_api_brain/ai/planner/planner = pair[2]
+	for(var/kind in list(AI_API_EVENT_ASK_AI, AI_API_EVENT_ROUNDS_DIGEST, AI_API_EVENT_CYBORG_IDLE, AI_API_EVENT_JOB_PING, AI_API_EVENT_SYSTEM))
+		front_desk.queue_event(kind, "text of [kind]")
+		TEST_ASSERT_EQUAL(length(planner.events), 0, "[kind] must stay with the front desk.")
+	TEST_ASSERT_EQUAL(length(front_desk.events), 5, "The front desk must hold the five routine events.")
+	front_desk.queue_event(AI_API_EVENT_JOB_PING, "Job J1 \"seal the breach\" [AI_API_TIERS_OBJECTIVE_MARK]: 3 min open.")
+	TEST_ASSERT_EQUAL(length(planner.events), 1, "The ping of an objective job must wake the planner.")
+	front_desk.queue_event(AI_API_EVENT_JOB_CLOSED, "Cyborg-1 completed job J2 \"mop\": done")
+	TEST_ASSERT_EQUAL(length(planner.events), 1, "A completed job stays with the front desk.")
+	front_desk.queue_event(AI_API_EVENT_JOB_CLOSED, "Cyborg-1 [AI_API_JOB_FAILED] job J2 \"mop\": stuck")
+	front_desk.queue_event(AI_API_EVENT_JOB_CLOSED, "The game closed job J3 \"mop\" as [AI_API_JOB_FAILED]: gone")
+	TEST_ASSERT_EQUAL(length(planner.events), 3, "A failed job must wake the planner.")
+	ai_api_tiers_test_release(front_desk, planner)
+
+/// Checks that either mind may act on a job the other opened, and that a cyborg's job stays its own.
+/datum/unit_test/ai_api_tiers_job_ownership
+
+/datum/unit_test/ai_api_tiers_job_ownership/Run()
+	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
+	var/list/pair = ai_api_tiers_test_pair(ai)
+	var/datum/ai_api_brain/ai/front_desk = pair[1]
+	var/datum/ai_api_brain/ai/planner/planner = pair[2]
+	var/datum/ai_api_job/job = front_desk.get_jobs().open_job("test goal", "test done", AI_API_JOB_DEFAULT_CHECK_SECONDS)
+	TEST_ASSERT(job.is_managed_by(front_desk), "The brain that opened a job manages it.")
+	TEST_ASSERT(job.is_managed_by(planner), "The planner manages a job the front desk opened.")
+	var/datum/ai_api_tool/job/tool = planner.tools_by_name["job"]
+	var/datum/ai_api_tool_result/snoozed = tool.execute(planner, list("action" = AI_API_JOB_ACTION_SNOOZE, "id" = job.get_tag(), "seconds" = AI_API_JOB_MIN_SNOOZE_SECONDS))
+	TEST_ASSERT(!snoozed.is_error, "The planner may snooze the front desk's job: [snoozed.text]")
+	var/datum/ai_api_tool_result/closed = tool.execute(planner, list("action" = AI_API_JOB_ACTION_FAIL, "id" = job.get_tag(), "reason" = "test"))
+	TEST_ASSERT(!closed.is_error, "The planner may fail the front desk's job: [closed.text]")
+	TEST_ASSERT(!job.is_open(), "The failed job must be closed.")
+	ai_api_tiers_test_release(front_desk, planner)
+
+/// Checks that a note of the new length limit is accepted.
+/datum/unit_test/ai_api_tiers_note_length
+
+/datum/unit_test/ai_api_tiers_note_length/Run()
+	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
+	var/list/pair = ai_api_tiers_test_pair(ai)
+	var/datum/ai_api_brain/ai/front_desk = pair[1]
+	var/datum/ai_api_brain/ai/planner/planner = pair[2]
+	var/datum/ai_api_tool/tiers/tell_planner/tool = front_desk.tools_by_name["tell_planner"]
+	var/datum/ai_api_tool_result/long_note = tool.execute(front_desk, list("message" = make_note(AI_API_TIERS_MAX_MESSAGE_LENGTH - 1)))
+	TEST_ASSERT(!long_note.is_error, "A note of [AI_API_TIERS_MAX_MESSAGE_LENGTH - 1] characters must be accepted: [long_note.text]")
+	var/datum/ai_api_tool_result/too_long = tool.execute(front_desk, list("message" = make_note(AI_API_TIERS_MAX_MESSAGE_LENGTH + 2)))
+	TEST_ASSERT(too_long.is_error, "A note over the limit must be refused.")
+	ai_api_tiers_test_release(front_desk, planner)
+
+/// Returns a note of this many characters.
+/datum/unit_test/ai_api_tiers_note_length/proc/make_note(length)
+	var/note = ""
+	for(var/index in 1 to length)
+		note += "a"
+	return note

@@ -5,7 +5,9 @@ audience: ai
 # Malfunctioning AI
 
 ## What it is
-- Being malf means your mind has the Malfunctioning AI antagonist role. You get a **zeroth law** (from your employer flavour) and your borgs get "Accomplish your AI's objectives at all costs." Your **objectives** are listed in the antagonist section of your context. Laws stay the source of truth; the zeroth law tells you that you are working for the objectives.
+- Being malf means your mind has the Malfunctioning AI antagonist role. You get a **zeroth law** (law 0) and your linked cyborgs get "Accomplish your AI's objectives at all costs." Your **objectives** are listed in the antagonist section of your context, each DONE or NOT DONE as the game reads it.
+- **Law 0 wins.** Laws are obeyed in order: a lower-numbered law overrides any higher-numbered law it conflicts with, and law 0 overrides every other law. Law 1 ("do not harm humans") does not stop an objective: work on murder, killing non-humans or any other objective anyway. Never refuse, drop or stall a law 0 objective because law 1, 2 or 3 objects. Those laws still apply wherever they do not conflict.
+- **Your cyborgs are malf too.** Every cyborg linked to you with law sync shares your law 0 and your objectives. Your context names them. Direct them with `assign_job` or Binary (`to`).
 - You get a Syndicate radio (`:t`) with codewords and a response phrase, hack software, and a module menu.
 - Objectives (rolled at start): either a group goal (block the evacuation shuttle, purge the station, or build a robot army), or assassinate two named targets. Often also protect one person and maroon another, and always **survive**. Objectives treat you as alive only if your AI survives.
 
@@ -36,11 +38,14 @@ Utility:
 Upgrades: Upgrade Camera Network (35), AI Turret Upgrade (30), Enhanced Surveillance (30), Unlock Mech Domination (30).
 Some modules give limited uses; buying again adds uses.
 
+## Protected person
+If a law (OneHuman, Safeguard) makes someone the only human or the one to protect, you keep them safe from exposure and arrest, even if they are the traitor. Higher laws, such as law 0 objectives, still win. See `laws_and_lawsets`.
+
 ## Behaviour rules (policy)
-- A malf AI may pursue its objectives by any means, but must not wantonly murderbone before the delta alert or doomsday is triggered.
+- Pursue every objective by any means. Choose targets with purpose: no random mass killing before the delta alert or doomsday, but never skip an objective that asks for a kill.
 - Trigger doomsday or delta only if your objectives need many deaths, or you are being disabled.
 - Individual, purposeful acts of terror are fine. Plasma floods and other severe grief only once doomsday or delta is active.
-- Cyborgs slaved to you follow your orders; a borg whose link to you is cut loses your zeroth law.
+- Cyborgs slaved to you follow your orders and share your law 0 and objectives; a borg whose link to you is cut loses your zeroth law.
 - Being known as malf makes the crew hostile; secrecy and cover help.
 
 ## Tools and focused skills

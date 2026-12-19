@@ -21,6 +21,7 @@
 	source_name = robot_pawn.real_name
 	attached_time = world.time
 	register_pawn_signals(robot_pawn)
+	ai_api_ensure_messenger(robot_pawn)
 	ai_api_attach_cyborg_controller(robot_pawn)
 
 /datum/ai_api_brain/cyborg/detach(reason)
@@ -79,6 +80,7 @@
 		/datum/ai_api_tool/silicon_speech/say_radio,
 		/datum/ai_api_tool/silicon_speech/ask_deadchat,
 		/datum/ai_api_tool/silicon_speech/say_deadchat,
+		/datum/ai_api_tool/silicon_speech/pda_send,
 		/datum/ai_api_tool/silicon_speech/say_aloud,
 		/datum/ai_api_tool/silicon_speech/state_laws,
 		// Movement, carried out over time by the behaviour controller
@@ -105,6 +107,10 @@
 		/datum/ai_api_tool/job,
 		/datum/ai_api_tool/ask_ai,
 		/datum/ai_api_tool/borg_action/rename,
+		/datum/ai_api_tool/borg_action/resist,
+		/datum/ai_api_tool/borg_action/mark_blocked,
+		/datum/ai_api_tool/opinion_mark,
+		/datum/ai_api_tool/opinion_list,
 		/datum/ai_api_tool/report_issue,
 		/datum/ai_api_tool/watch,
 		// Reflexes: standing rules that run without the model

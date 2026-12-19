@@ -48,17 +48,9 @@
 		sorted[tag] = by_tag[tag]
 	return sorted
 
-/// Returns the entries of names that match the query: the exact name alone if there is one (ignoring case), else every name starting with the query.
+/// Returns the entries of names that match the query: the exact name alone if there is one, else every name starting with it, else the names ending in the short id it ends with. See ai_api_match_names().
 /datum/ai_api_tool/awareness/proc/find_matches(list/names, query)
-	var/lowered = lowertext(query)
-	var/list/prefixed = list()
-	for(var/name as anything in names)
-		var/lowered_name = lowertext(name)
-		if(lowered_name == lowered)
-			return list(name)
-		if(findtext(lowered_name, lowered) == 1)
-			prefixed += name
-	return prefixed
+	return ai_api_match_names(names, query)
 
 /// Returns the entries of matches as text, capped, for an error the model can act on.
 /datum/ai_api_tool/awareness/proc/describe_candidates(list/matches)

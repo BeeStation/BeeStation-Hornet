@@ -22,9 +22,9 @@
 		raise_request_need(speaker, raw_message)
 		queue_heard_line(AI_API_EVENT_SPEECH, build_nearby_event(speaker, message_language, raw_message), raise_for_request(speaker, raw_message, AI_API_PRIORITY_NORMAL))
 
-/// A binary line is wanted when a silicon addressed this cyborg, or when someone who is not a silicon spoke (the event labels it, so it is never taken for an order).
+/// A line with no route is wanted when its speaker is a human (a player or a human cyborg), who cannot address a brain, or when a Claude silicon named this cyborg. The event labels the speaker, so it is never taken for an order.
 /datum/ai_api_brain/cyborg/wants_binary_line(mob/living/speaker, raw_message)
-	return !issilicon(speaker) || is_addressed_to_me(speaker, raw_message)
+	return !speaker.get_ai_api_brain() || is_addressed_to_me(speaker, raw_message)
 
 /// Returns TRUE if whoever actually spoke (not the radio's virtual speaker) is a silicon: an AI or a cyborg.
 /datum/ai_api_brain/cyborg/proc/is_silicon_speaker(atom/movable/speaker)

@@ -31,9 +31,24 @@
 		if(entry.source != primary.source_name || !is_digest_entry(entry))
 			continue
 		lines.Insert(1, "[entry.station_time] [copytext(replacetext("[entry.kind]: [entry.text]", "\n", " "), 1, AI_API_TIERS_DIGEST_LINE_LENGTH + 1)]")
-	if(!length(lines))
+	var/engine_line = describe_engine_status()
+	if(!length(lines) && !engine_line)
 		return ""
+	if(engine_line)
+		lines += engine_line
 	return "Front desk since you last ran:\n[lines.Join("\n")]"
+
+/// Returns one line with the state of the station's supermatter, so the planner need not ask for it, or "" when there is none or the engine has never run.
+/datum/ai_api_brain/ai/proc/describe_engine_status()
+	var/list/readings = list()
+	for(var/obj/machinery/power/supermatter_crystal/crystal as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/power/supermatter_crystal))
+		if(!crystal.include_in_cims || !is_station_level(crystal.z) || length(readings) >= AI_API_TIERS_DIGEST_MAX_ENGINES)
+			continue
+		if(crystal.get_status() == SUPERMATTER_INACTIVE)
+			continue
+		var/list/data = crystal.sm_ui_data()
+		readings += "integrity [round(crystal.get_integrity_percent())]%, [round(data["gas_temperature"])] K of [round(data["temp_limit"])] K limit"
+	return length(readings) ? "Engine: [readings.Join("; ")]" : ""
 
 /// Returns TRUE if the activity entry is something the front desk did or heard that the planner should know: a tool call, a spoken line, or radio and speech it heard.
 /datum/ai_api_brain/ai/proc/is_digest_entry(datum/ai_api_activity_entry/entry)

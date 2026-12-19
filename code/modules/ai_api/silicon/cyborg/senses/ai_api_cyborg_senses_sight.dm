@@ -11,6 +11,9 @@
 	missing_body_text = "You have no cyborg body."
 	location_prefix = "You are in"
 
+/datum/ai_api_tool/awareness/sight/look/cyborg/build_input_schema()
+	return make_schema(list("range" = number_property("Tiles around you. Default [AI_API_AWARE_LOOK_DEFAULT_RANGE].", 1, AI_API_AWARE_LOOK_MAX_RANGE)))
+
 /// Searches everything the cyborg sees by name or type.
 /datum/ai_api_tool/awareness/sight/search_view/cyborg
 	name = "cyborg_search"

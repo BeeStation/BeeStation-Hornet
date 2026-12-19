@@ -58,6 +58,9 @@
 	var/turf/spot = ai_api_parse_coords(near, eye_turf.z) || ai_api_area_turf(near, eye_turf)
 	if(spot)
 		return spot
+	var/list/area_names = ai_api_close_area_names(near)
+	if(length(area_names) > 1)
+		return "\"near\" matches several areas: [describe_candidates(area_names)]. Use a longer or exact area name, or \"x,y\"."
 	var/datum/ai_api_scan/scan = viewer.ai_api_new_scan()
 	var/list/labelled = scan.label(scan.collect_all(viewer, AI_API_AWARE_SEARCH_MAX_RANGE))
 	var/handled = lookup_handle(viewer, near)

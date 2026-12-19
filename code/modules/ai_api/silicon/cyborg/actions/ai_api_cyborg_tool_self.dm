@@ -57,7 +57,7 @@
 /// Steps out of a recharging station.
 /datum/ai_api_tool/borg_action/leave_station
 	name = "cyborg_leave_station"
-	description = "Get out of the recharging station you are in."
+	description = "Get out of the recharging station you are in. For any other container or machine use cyborg_resist."
 
 /datum/ai_api_tool/borg_action/leave_station/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
@@ -65,6 +65,6 @@
 		return borg
 	var/obj/machinery/recharge_station/station = borg.loc
 	if(!istype(station))
-		return success("You are not in a recharging station.")
+		return success("You are not in a recharging station. If you are inside something else, use cyborg_resist.")
 	station.open_machine()
 	return success("You stepped out of the recharging station.")

@@ -1,10 +1,11 @@
 // Which mind hears which event. The game's hooks all end at the front desk's queue_event(), so the routing is decided here, by kind:
-// polls, watches, jobs, law changes, antagonist goals and core damage go to the planner (after a short wait, so wakes that are close
-// together go in one wave), and the front desk keeps a one-line copy that never wakes it. Everything else is the front desk's.
+// law changes, antagonist goals, objectives, core damage, watches and overdue or failed jobs go to the planner (after a short wait,
+// so wakes that are close together go in one wave), and the front desk keeps a one-line copy that never wakes it. Everything else is
+// the front desk's: radio, the rounds digest, cyborg questions and idle cyborgs, supermatter checklist changes and ordinary job pings.
 
 /// Sends an event to the planner when its kind belongs to it. Returns the event the front desk got, if any. Without a planner this is the plain queue.
 /datum/ai_api_brain/ai/queue_event(kind, text)
-	if(!planner || !(kind in AI_API_TIERS_PLANNER_EVENT_KINDS))
+	if(!planner || !is_planner_event(kind, text))
 		return ..()
 	if(planner.is_available())
 		planner.queue_event(kind, text)
@@ -14,6 +15,19 @@
 		planner.queue_event(kind, text)
 	note_planner_busy()
 	return ..()
+
+/// Returns TRUE if the event is the planner's: its kind always is, or its text marks an objective's job ping or a failed job.
+/datum/ai_api_brain/ai/proc/is_planner_event(kind, text)
+	if(kind in AI_API_TIERS_PLANNER_EVENT_KINDS)
+		return TRUE
+	if(kind == AI_API_EVENT_JOB_PING)
+		return !!findtext(text, AI_API_TIERS_OBJECTIVE_MARK)
+	if(kind != AI_API_EVENT_JOB_CLOSED)
+		return FALSE
+	for(var/failed_mark in AI_API_TIERS_FAILED_MARKS)
+		if(findtext(text, failed_mark))
+			return TRUE
+	return FALSE
 
 /// Gives the front desk a one-line copy of an event the planner got. It never starts a request on its own.
 /datum/ai_api_brain/ai/proc/queue_planner_info(kind, text)
@@ -58,7 +72,7 @@
 
 /// The kinds of the planner's events whose priority is not the default.
 /datum/ai_api_brain/ai/planner/get_event_priority(kind, list/data)
-	if(kind == AI_API_EVENT_INTERNAL || kind == AI_API_EVENT_CYBORG_IDLE)
+	if(kind == AI_API_EVENT_INTERNAL)
 		return AI_API_PRIORITY_NORMAL
 	return ..()
 

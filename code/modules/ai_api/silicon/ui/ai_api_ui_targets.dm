@@ -41,6 +41,8 @@
 		var/found = matcher.find_handled(handled, seen, "thing with an interface")
 		if(istext(found) && !istext(handled) && is_type_in_list(handled, AI_API_AREA_DEVICE_TYPES))
 			return list(handled, null) // An APC or air alarm that an area name listed, which the eye may not see.
+		if(istext(found) && !istext(handled) && !GLOB.ai_api_ui_registry.get_info(handled).has_actions())
+			return list(null, describe_no_interface(handled))
 		return istext(found) ? list(null, found) : list(found, null)
 	var/list/at_spot = find_at_coords(query, matcher)
 	if(at_spot)
@@ -63,6 +65,10 @@
 	if(length(matches) > 1)
 		return list(null, "\"[query]\" matches several things: [matcher.describe_candidates(matches)]. Use a longer name.")
 	return list(seen[matches[1]], null)
+
+/// Returns the reason a thing that no interface list names is not usable here: it has no interface at all, whatever the eye sees.
+/datum/ai_api_ui_targets/proc/describe_no_interface(atom/thing)
+	return "[ai_api_display_name(thing.name)] has no interface, so the interface tools cannot use it, in view or not. If a click works on it (an emitter, a valve, a button), use ai_click, or cyborg_click beside it."
 
 /// Returns the one machine with an interface on a tile that the query names and the eye does not see, or null if none or several are. Only an AI's eye can go to one.
 /datum/ai_api_ui_targets/proc/find_unseen(query, datum/ai_api_tool/awareness/matcher)

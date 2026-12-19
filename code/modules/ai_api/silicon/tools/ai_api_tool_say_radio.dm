@@ -1,7 +1,7 @@
 /// Lets the silicon speak on one or more of its radio channels.
 /datum/ai_api_tool/silicon_speech/say_radio
 	name = "say_radio"
-	description = "Speak on a channel, plus any in channels, a sentence or two. Binary reaches only silicons: set to a name or all. Channels are in the context."
+	description = "Speak on a channel, plus any in channels, a sentence or two. On Binary, to is required: a silicon's name, or all. Channels are in the context."
 	fire_and_forget = TRUE
 
 /// Returns the input schema of this tool.
@@ -11,7 +11,7 @@
 			"channel" = text_property("Channel, e.g. Common, Command."),
 			"message" = text_property("What to say.", MAX_MESSAGE_LEN),
 			"channels" = list("type" = "array", "items" = list("type" = "string"), "description" = "More channels for the same message."),
-			"to" = text_property("Binary only: a silicon's name, or all (default)."),
+			"to" = text_property("Binary only, required: a silicon's name, or all for every silicon."),
 			"important" = list("type" = "boolean", "description" = "Binary only: the AI hears it at once."),
 		),
 		list("channel", "message"),
@@ -63,28 +63,23 @@
 		names |= extra
 	return names
 
-/// Returns the route of a binary line from the to and important arguments, or the text of the problem with them.
+/// Returns the route of a binary line from the to and important arguments, or the text of the problem with them. to is required: a name, or all.
 /datum/ai_api_tool/silicon_speech/say_radio/proc/build_route(datum/ai_api_brain/silicon/silicon_brain, list/input)
 	var/important = get_bool_arg(input, "important", FALSE)
 	if(isnull(important))
 		return describe_bool_arg_problem(input, "important")
-	var/target = AI_API_BINARY_TARGET_ALL
-	if(!isnull(input["to"]))
-		var/list/names = get_binary_target_names(silicon_brain.pawn)
-		target = get_text_arg(input, "to", AI_API_SILICON_MAX_NAME_LENGTH)
-		var/match = target ? ai_api_find_name(names, target) : null
-		if(!match)
-			return "No silicon named [echo_text(input["to"])] to send binary to. Use all or one of: [english_list(names)]."
-		target = match
-	return new /datum/ai_api_binary_route(silicon_brain.pawn, target, important)
-
-/// Returns the names a binary line can be addressed to: every other AI and cyborg, then all.
-/datum/ai_api_tool/silicon_speech/say_radio/proc/get_binary_target_names(mob/living/silicon/speaker)
-	var/list/names = list(AI_API_BINARY_TARGET_ALL)
-	for(var/mob/living/silicon/silicon as anything in GLOB.silicon_mobs)
-		if(silicon != speaker && (isAI(silicon) || iscyborg(silicon)))
-			names += silicon.real_name
-	return names
+	var/list/targets = ai_api_get_binary_targets(silicon_brain.pawn)
+	var/target = get_text_arg(input, "to", AI_API_SILICON_MAX_NAME_LENGTH)
+	if(!target)
+		return ai_api_describe_binary_target_problem(targets, isnull(input["to"]) ? null : echo_text(input["to"]))
+	if(lowertext(trim(target)) == AI_API_BINARY_TARGET_ALL)
+		return new /datum/ai_api_binary_route(silicon_brain.pawn, AI_API_BINARY_TARGET_ALL, important)
+	var/list/matches = ai_api_match_binary_targets(targets, target)
+	if(length(matches) > 1)
+		return "[echo_text(target)] fits several silicons: [ai_api_describe_binary_names(matches)]. Give \"to\" the full name of one."
+	if(!length(matches))
+		return ai_api_describe_binary_target_problem(targets, echo_text(target))
+	return new /datum/ai_api_binary_route(silicon_brain.pawn, matches[1], important)
 
 /// Says the message on the channel. A binary line goes through its route, so only the brains it is for are woken.
 /datum/ai_api_tool/silicon_speech/say_radio/proc/say_on_channel(mob/living/silicon/speaker, channel, channel_key, message, datum/ai_api_binary_route/route)
@@ -92,11 +87,3 @@
 		ai_api_say_binary(speaker, message, route)
 		return
 	speaker.say("[channel_key] [message]", ignore_spam = TRUE)
-
-/// Returns the entry of names that matches the text, ignoring case, or null.
-/proc/ai_api_find_name(list/names, text)
-	var/key = ai_api_binary_name_key(text)
-	for(var/name in names)
-		if(ai_api_binary_name_key(name) == key)
-			return name
-	return null

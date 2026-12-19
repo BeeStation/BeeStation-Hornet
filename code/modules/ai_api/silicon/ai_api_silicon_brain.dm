@@ -74,7 +74,7 @@
 	var/datum/ai_api_brain/ai/ai_brain = src
 	if(istype(ai_brain) && ai_api_get_malf_datum(ai_brain.pawn))
 		ai_brain.send_malf_intro()
-	queue_event(AI_API_EVENT_LAW_CHANGE, "[AI_API_SILICON_LAW_CHANGE_TEXT] [get_reflex_reminder()]")
+	queue_event(AI_API_EVENT_LAW_CHANGE, "[AI_API_SILICON_LAW_CHANGE_TEXT] [get_law_priority_text()] [get_reflex_reminder()]")
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_LAW_CHANGE, get_laws_text())
 
 /datum/ai_api_brain/ai/can_act()
@@ -120,6 +120,7 @@
 		/datum/ai_api_tool/silicon_speech/ask_deadchat,
 		/datum/ai_api_tool/silicon_speech/say_deadchat,
 		/datum/ai_api_tool/silicon_speech/listeners,
+		/datum/ai_api_tool/silicon_speech/pda_send,
 		/datum/ai_api_tool/silicon_speech/announce,
 		/datum/ai_api_tool/silicon_speech/state_laws,
 		// Cameras and awareness
@@ -172,7 +173,8 @@
 		/datum/ai_api_tool/report_issue,
 		/datum/ai_api_tool/watch,
 		/datum/ai_api_tool/rounds,
-		/datum/ai_api_tool/person_opinion,
+		/datum/ai_api_tool/opinion_mark,
+		/datum/ai_api_tool/opinion_list,
 		// Out-of-character help tickets
 		/datum/ai_api_tool/ticket/mentor_help,
 		/datum/ai_api_tool/ticket/admin_help,

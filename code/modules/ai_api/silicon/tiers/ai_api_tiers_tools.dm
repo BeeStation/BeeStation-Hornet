@@ -1,12 +1,11 @@
 // Which tools each mind has. The AI's one tool list is filtered per mind, not duplicated: the front desk has the routine tools,
 // the planner has every tool. A call to something only the planner may do is refused with a text that says how to ask for it.
 
-/// Returns the typepaths of the tools only the planner has: watches, rounds, jobs for cyborgs, reflexes, malfunction tools (the factory included), turrets and the shuttle.
+/// Returns the typepaths of the tools only the planner has: watches, rounds, reflexes, malfunction tools (the factory included), turrets and the shuttle.
 /proc/ai_api_tiers_planner_only_tool_types()
 	var/static/list/planner_only_types = list(
 		/datum/ai_api_tool/watch,
 		/datum/ai_api_tool/rounds,
-		/datum/ai_api_tool/job/assign,
 		/datum/ai_api_tool/reflexes,
 		/datum/ai_api_tool/awareness/control/turret_control,
 		/datum/ai_api_tool/awareness/control/call_shuttle,
@@ -29,8 +28,8 @@
 	return kept
 
 /**
- * Returns TRUE if a call of a tool the front desk has is something only the planner may do: shocking a door, changing
- * an opinion, failing or snoozing a job, and switching an air alarm to siphon, flood or panic.
+ * Returns TRUE if a call of a tool the front desk has is something only the planner may do: shocking a door,
+ * failing a job, and switching an air alarm to siphon, flood or panic.
  */
 /proc/ai_api_tiers_is_planner_call(tool_name, list/input)
 	if(!islist(input))
@@ -38,10 +37,8 @@
 	switch(tool_name)
 		if("door_control")
 			return input["action"] in list(AI_API_DOOR_ELECTRIFY, AI_API_DOOR_SHOCK_TIMED)
-		if("person_opinion")
-			return input["action"] in list(AI_API_OPINION_ACTION_SET, AI_API_OPINION_ACTION_ADJUST)
 		if("job")
-			return input["action"] in list(AI_API_JOB_ACTION_FAIL, AI_API_JOB_ACTION_SNOOZE)
+			return input["action"] in list(AI_API_JOB_ACTION_FAIL)
 		if("air_alarm")
 			return ai_api_tiers_is_harmful_air_alarm_call(input)
 	return FALSE

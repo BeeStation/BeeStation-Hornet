@@ -70,7 +70,7 @@
 			middle = area_turf
 			best_squared = squared
 	var/datum/ai_api_cyborg_area_entry/entry = new
-	entry.name = strip_html_simple(candidate.name, AI_API_BORG_MAX_QUERY_LENGTH)
+	entry.name = ai_api_display_name(candidate.name)
 	entry.areas += candidate
 	entry.center_x = middle.x
 	entry.center_y = middle.y
@@ -141,8 +141,8 @@
 
 /// Returns how well the name matches the query as an AI_API_BORG_AREA_MATCH_* value, or 0 if it does not match. Ignores case.
 /proc/ai_api_cyborg_area_match_tier(name, query)
-	var/lowered_name = lowertext(name)
-	var/lowered_query = lowertext(trim(query))
+	var/lowered_name = ai_api_name_key(name)
+	var/lowered_query = ai_api_name_key(query)
 	if(!length(lowered_query))
 		return 0
 	if(lowered_name == lowered_query)
@@ -235,3 +235,8 @@
 	for(var/datum/ai_api_cyborg_area_entry/entry as anything in entries)
 		described += entry.describe()
 	return jointext(described, ", ")
+
+/// Returns TRUE if the name is the query or starts with it: close enough that the query names that area, so it outranks things whose names merely start with the same words.
+/proc/ai_api_area_name_is_close(name, query)
+	var/tier = ai_api_cyborg_area_match_tier(name, ai_api_strip_coordinate_suffix(query))
+	return tier && tier <= AI_API_BORG_AREA_MATCH_PREFIX

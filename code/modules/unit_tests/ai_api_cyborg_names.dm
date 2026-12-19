@@ -104,3 +104,45 @@
 	TEST_ASSERT_EQUAL(ai_brain.get_cyborg_control_label(borg, borg_brain), AI_API_CYBORG_LABEL_CLAUDE, "A cyborg with a Claude brain must be marked claude.")
 	TEST_ASSERT_EQUAL(ai_brain.get_cyborg_control_label(borg, null), AI_API_CYBORG_LABEL_HUMAN, "A cyborg with no Claude brain must be marked human.")
 	ai_brain.pawn = null
+
+/// Checks that an unlinked cyborg is told it is not linked, is shown its master, and gets no orders from the station AI.
+/datum/unit_test/ai_api_cyborg_unlinked
+
+/datum/unit_test/ai_api_cyborg_unlinked/Run()
+	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai, run_loc_floor_bottom_left, null, allocate(/mob/living/carbon/human/consistent))
+	var/mob/living/silicon/robot/borg = allocate(/mob/living/silicon/robot, run_loc_floor_bottom_left)
+	var/datum/ai_api_brain/cyborg/brain = allocate(/datum/ai_api_brain/cyborg)
+	brain.pawn = borg
+	borg.set_connected_ai(null)
+	borg.laws_sanity_check()
+	borg.laws.set_zeroth_law("Jane Doe is your master.")
+	var/context_line = brain.get_ai_context_line()
+	TEST_ASSERT(findtext(context_line, "Not linked to the station AI"), "An unlinked cyborg must be told it is not linked: [context_line]")
+	TEST_ASSERT(findtext(context_line, "Jane Doe is your master"), "The context must name the master its laws name: [context_line]")
+	TEST_ASSERT(!brain.is_order_from_linked_ai(ai), "The station AI's Binary must not be an order for an unlinked cyborg.")
+	TEST_ASSERT(!brain.is_order_from_linked_ai(borg), "A cyborg's own line must not be an order.")
+	brain.pawn = null // The brain never attached, so it must not detach.
+
+/// Checks that the AI's state marks a cyborg whose lawsync is off, and one it lost the link to.
+/datum/unit_test/ai_api_cyborg_state_unlinked
+
+/datum/unit_test/ai_api_cyborg_state_unlinked/Run()
+	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai, run_loc_floor_bottom_left, null, allocate(/mob/living/carbon/human/consistent))
+	var/datum/ai_api_brain/ai/ai_brain = allocate(/datum/ai_api_brain/ai)
+	ai_brain.pawn = ai
+	var/mob/living/silicon/robot/borg = allocate(/mob/living/silicon/robot, run_loc_floor_bottom_left)
+	var/datum/ai_api_brain/cyborg/borg_brain = allocate(/datum/ai_api_brain/cyborg)
+	borg_brain.pawn = borg
+	borg.ai_api_brain = borg_brain
+	borg.set_connected_ai(ai)
+	TEST_ASSERT(!findtext(ai_brain.get_cyborg_state_section(), AI_API_CYBORG_UNLINKED_MARK), "A synced, linked cyborg must not be marked.")
+	borg.lawupdate = FALSE
+	TEST_ASSERT(findtext(ai_brain.get_cyborg_state_section(), AI_API_CYBORG_UNLINKED_MARK), "A cyborg with lawsync off must be marked.")
+	borg.lawupdate = TRUE
+	borg_brain.known_ai_ref = WEAKREF(ai)
+	borg.set_connected_ai(null)
+	var/section = ai_brain.get_cyborg_state_section()
+	TEST_ASSERT(findtext(section, AI_API_CYBORG_UNLINKED_MARK), "A cyborg that lost its link to this AI must still be listed, marked: [section]")
+	borg.ai_api_brain = null
+	borg_brain.pawn = null
+	ai_brain.pawn = null

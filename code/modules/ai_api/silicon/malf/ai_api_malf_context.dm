@@ -2,26 +2,37 @@
 /proc/ai_api_get_antag_context(mob/living/silicon/ai/ai)
 	if(!istype(ai) || !ai.mind || !length(ai.mind.antag_datums))
 		return ""
-	var/list/lines = list("ANTAGONIST ROLES (your objectives; pursue them, within what your laws allow)")
+	var/list/lines = list("ANTAGONIST ROLES (your objectives)")
 	for(var/datum/antagonist/antag as anything in ai.mind.antag_datums)
 		lines += "Role: [antag.name]"
 		lines += ai_api_get_objective_lines(antag)
+		if(length(antag.objectives))
+			lines += ai_api_get_objective_law_line(ai)
 		if(istype(antag, /datum/antagonist/malf_ai))
 			ai.ai_api_brain?.send_malf_intro()
 			lines += ai_api_get_malf_context(ai, antag)
 	return copytext(lines.Join("\n"), 1, AI_API_MALF_MAX_CONTEXT_LENGTH)
 
-/// Returns one line per objective of an antagonist, with its completion state.
+/// Returns TRUE if the game reads the objective as done. The game's check_completion() decides, never the objective's text.
+/proc/ai_api_objective_is_done(datum/objective/objective)
+	return objective.completed || objective.check_completion()
+
+/// Returns one line per objective of an antagonist, with its completion state as the game reads it.
 /proc/ai_api_get_objective_lines(datum/antagonist/antag)
 	var/list/lines = list()
 	if(!length(antag.objectives))
 		return list("No objectives.")
 	var/number = 1
 	for(var/datum/objective/objective as anything in antag.objectives)
-		var/state = (objective.completed || objective.check_completion()) ? "complete" : "not complete"
-		lines += "Objective [number]: [objective.explanation_text] ([state])"
+		var/state = ai_api_objective_is_done(objective) ? AI_API_OBJECTIVE_STATE_DONE : AI_API_OBJECTIVE_STATE_OPEN
+		lines += "Objective [number]: [objective.explanation_text] [state]"
 		number++
 	return lines
+
+/// Returns the line that says how the AI's laws rank its objectives.
+/proc/ai_api_get_objective_law_line(mob/living/silicon/ai/ai)
+	ai.laws_sanity_check()
+	return ai.laws.zeroth ? AI_API_LAWS_MALF_OBJECTIVE_LINE : AI_API_LAWS_OBJECTIVE_NO_ZERO_LINE
 
 /// Returns the malf-only lines: processing power, abilities, cooldown, doomsday and code phrases.
 /proc/ai_api_get_malf_context(mob/living/silicon/ai/ai, datum/antagonist/malf_ai/malf)
@@ -29,7 +40,7 @@
 	var/mob/living/silicon/ai/core = ai.parent || ai // A shunted copy keeps no picker or abilities: the main core has them.
 	lines += "Processing power: [core.malf_picker?.processing_time || 0]. Gain more by hacking APCs (malf_hack_apc), spend with malf_buy_module. Malf: read_skill malfunction first."
 	lines += ai_api_get_shunt_line(ai)
-	lines += "Your objectives come from your zeroth law; the other laws still bind you unless that law says otherwise."
+	lines += ai_api_get_malf_borgs_line(ai)
 	var/list/ability_texts = list()
 	for(var/datum/action/innate/ai/ability as anything in ai_api_get_owned_abilities(core))
 		ability_texts += "[ability.name] ([ai_api_describe_uses(ability)])"

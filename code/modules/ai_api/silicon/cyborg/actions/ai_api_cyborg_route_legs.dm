@@ -86,7 +86,7 @@
 
 /// Returns the tile to walk to for reaching the point: the point itself, or a hop toward it if it is far.
 /datum/ai_controller/ai_api_cyborg/proc/get_leg_waypoint(mob/living/silicon/robot/borg, turf/point)
-	if(route_uses_space)
+	if(route_follows_plan)
 		return get_path_hop(point) || point
 	if(get_dist(borg, point) <= AI_API_BORG_HOP_DISTANCE)
 		return point

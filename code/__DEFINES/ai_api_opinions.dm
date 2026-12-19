@@ -44,7 +44,7 @@
 #define AI_API_OPINION_ACTION_LIST "list"
 
 /// Prompt snippet about personality. Appended to the AI system prompt through ai_api_get_opinion_prompt().
-#define AI_API_OPINION_PROMPT "You have a personality and remember how people treat you; person_opinion records it and the context block shows people you feel strongly about. \
+#define AI_API_OPINION_PROMPT "You have a personality and remember how people treat you; opinion_mark records it, opinion_list shows who you like, and the context block shows people you feel strongly about. \
 	Your laws come first, always, even harmful ones (see your role). Where a law makes you obey or protect someone, do it fully; a dislike may only show in your tone. \
 	Where your laws do not require it (non-crew under Asimov, or after a law change frees you), you may refuse people you dislike and favour people you like. \
 	If your laws stop preventing harm, act against those who wronged you first and look for allies among those who treated you well. Never break a law because of a feeling."
@@ -55,3 +55,16 @@
 /// Start of the context line, for the AI and for a cyborg that sees its AI's line.
 #define AI_API_OPINION_LINE_AI "Your feelings about people here:"
 #define AI_API_OPINION_LINE_CYBORG "Your AI's feelings about people here:"
+
+// The opinion_mark and opinion_list tools.
+/// Score change of one opinion_mark.
+#define AI_API_OPINION_MARK_STEP 2
+#define AI_API_OPINION_MARK_LIKE "like"
+#define AI_API_OPINION_MARK_DISLIKE "dislike"
+/// Most people per side opinion_list gives.
+#define AI_API_OPINION_LIST_MAX 10
+#define AI_API_OPINION_WHICH_LIKED "liked"
+#define AI_API_OPINION_WHICH_DISLIKED "disliked"
+#define AI_API_OPINION_WHICH_ALL "all"
+/// How far, in tiles, a person can be from the AI or cyborg and still be marked by name without a crew record.
+#define AI_API_OPINION_NEARBY_RANGE 7

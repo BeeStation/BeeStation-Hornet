@@ -42,10 +42,23 @@
 		visible = get_visible(viewer, thing_type)
 		matches = find_matches(assoc_to_keys(visible), query)
 	if(!length(matches))
-		return "No [noun] called \"[query]\" is in view of your eye. [describe_unseen_matches(viewer, thing_type, query)]In view: [length(visible) ? describe_candidates(assoc_to_keys(visible)) : "none"]."
+		return "No [noun] called \"[query]\" is in view of your eye. [describe_unseen_matches(viewer, thing_type, query)][describe_other_doors(viewer, thing_type, query)]In view: [length(visible) ? describe_candidates(assoc_to_keys(visible)) : "none"]."
 	if(length(matches) > 1)
 		return "\"[query]\" matches several: [describe_candidates(matches)]. Use a longer name."
 	return visible[matches[1]]
+
+/// Returns a sentence, ending in a space, naming the visible doors of another kind that the query names (a firelock given to the airlock tool, or the reverse), or an empty text.
+/datum/ai_api_tool/awareness/control/proc/describe_other_doors(mob/living/silicon/viewer, thing_type, query)
+	if(!ispath(thing_type, /obj/machinery/door) || thing_type == /obj/machinery/door)
+		return ""
+	var/list/doors = get_visible(viewer, /obj/machinery/door)
+	var/list/others = list()
+	for(var/label in find_matches(assoc_to_keys(doors), query))
+		if(!istype(doors[label], thing_type))
+			others += label
+	if(!length(others))
+		return ""
+	return "[english_list(others)] is a different kind of door: firelocks need firelock_control or cyborg_firelock_control, airlocks door_control or cyborg_door_control. "
 
 /// Returns the machines of the type named like the query that are on a tile (not carried or stored), capped.
 /datum/ai_api_tool/awareness/control/proc/get_named_machines(thing_type, query)

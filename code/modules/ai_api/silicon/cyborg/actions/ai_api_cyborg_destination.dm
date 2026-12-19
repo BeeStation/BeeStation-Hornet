@@ -2,8 +2,9 @@
  * Turns a destination the model names into a place the cyborg can walk to. Shared by the move, route and drag tools.
  *
  * In this order the destination is "ai_eye" (the tile under the eye of the connected AI), coordinates ("x,y" on the
- * cyborg's level), the name of something the cyborg can see (it walks up beside it), or an area name (the open tile
- * of that area nearest to it). Every label carries coordinates so the model and the AI can refer to the place.
+ * cyborg's level), a name that is exactly the name of something the cyborg can see (it walks up beside it), an area
+ * name (the open tile of that area nearest to it; one that is exact or starts with the query outranks things whose
+ * names merely start with it), then any other name of something it can see. Every label carries coordinates so the model and the AI can refer to the place.
  */
 
 /// Returns list(target atom, label) for the destination text, or an error result. Check with istype(, /datum/ai_api_tool_result).
@@ -18,12 +19,23 @@
 	if(!isnull(handled))
 		return resolve_handled_destination(borg, handled, visible)
 	var/list/matches = find_matches(assoc_to_keys(without_own_tile(borg, visible)), destination)
+	var/list/entries = ai_api_cyborg_area_entries(borg)
+	var/list/area_matches = ai_api_cyborg_match_areas(entries, destination)
+	var/datum/ai_api_cyborg_area_entry/best_area = length(area_matches) ? area_matches[1] : null
+	if(best_area && !is_exact_name(matches, destination) && ai_api_area_name_is_close(best_area.name, destination))
+		return resolve_area_entry(borg, best_area) // The name of an area outranks things whose names merely start with it.
 	if(length(matches) > 1)
 		return error("No single match: \"[strip_html_simple(destination, AI_API_BORG_MAX_QUERY_LENGTH)]\" matches several things you see: [describe_candidates(matches)]. Repeat it with a longer, exact name, or give coordinates like \"112,98\".")
 	if(length(matches))
 		var/atom/found = visible[matches[1]]
 		return list(found, "[matches[1]] [ai_api_cyborg_coordinate_text(found)]")
-	return resolve_area(borg, destination)
+	if(!best_area)
+		return error(describe_no_such_name(borg, entries, destination))
+	return resolve_area_entry(borg, best_area)
+
+/// Returns TRUE if the only match is a name equal to the query, so a thing called exactly that is meant.
+/datum/ai_api_tool/borg_action/proc/is_exact_name(list/matches, query)
+	return length(matches) == 1 && ai_api_name_key(matches[1]) == ai_api_name_key(query)
 
 /// Returns the visible things that are not on the cyborg's own tile. Walking "to" something under you is a walk of 0 steps that says nothing, so a name that only matches such a thing is an area name.
 /datum/ai_api_tool/borg_action/proc/without_own_tile(mob/living/silicon/robot/borg, list/visible)
@@ -78,13 +90,8 @@
 		return error("There is no open tile near your AI's eye at [ai_api_cyborg_coordinate_text(eye_turf)]. Ask your AI on binary to move the eye to a floor, or name an area or coordinates instead.")
 	return list(standable, "your AI's eye [ai_api_cyborg_coordinate_text(standable)]")
 
-/// Returns list(turf, label) for the open tile of the best matching area nearest to the cyborg, or an error result.
-/datum/ai_api_tool/borg_action/proc/resolve_area(mob/living/silicon/robot/borg, destination)
-	var/list/entries = ai_api_cyborg_area_entries(borg)
-	var/list/matches = ai_api_cyborg_match_areas(entries, destination)
-	if(!length(matches))
-		return error(describe_no_such_name(borg, entries, destination))
-	var/datum/ai_api_cyborg_area_entry/chosen = matches[1]
+/// Returns list(turf, label) for the open tile of the area entry nearest to the cyborg, or an error result.
+/datum/ai_api_tool/borg_action/proc/resolve_area_entry(mob/living/silicon/robot/borg, datum/ai_api_cyborg_area_entry/chosen)
 	var/list/candidate_turfs = list()
 	for(var/area/chosen_area as anything in chosen.areas)
 		for(var/turf/open/area_turf in chosen_area.get_turfs_by_zlevel(borg.z)) // Areas keep turfs in lists by level, not in contents.

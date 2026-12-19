@@ -12,6 +12,6 @@ Your state says "AI: <name> (human player)". A player plays it. It can read only
 - If an order is unclear, ask one short question on Binary and keep working on what is already clear.
 
 ## Reports
-- Report on Binary in one short line, and only when something changes: done, blocked, arrived, hurt. No play-by-play.
+- Report on Binary (`to` your AI's name) in one short line, and only when something changes: done, blocked, arrived, hurt. No play-by-play.
 - Do not repeat what it already knows. Do not ask it things you can find out yourself.
 - No orders for a while: work from the needs board and crew requests (skill borg_idle_work), and say one line about what you picked.

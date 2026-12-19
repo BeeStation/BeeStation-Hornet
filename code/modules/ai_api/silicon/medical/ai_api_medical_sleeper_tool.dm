@@ -25,16 +25,19 @@
 	var/mob/living/silicon/viewer = get_viewer(brain)
 	if(!viewer)
 		return error(missing_body_text)
-	var/query = get_text_arg(input, "sleeper", AI_API_SLEEPER_MAX_QUERY_LENGTH)
-	if(!query)
-		return error("\"sleeper\" is missing, empty or too long. Give the name of a sleeper in view (look or search_view), its #handle or its coordinates as \"x,y\".")
 	var/action = get_choice_arg(input, "action", actions)
 	if(!isnull(input["action"]) && !action)
 		return error("\"action\" is not valid. Use one of: [english_list(actions)], or leave it out to just read the sleeper.")
+	var/obj/machinery/sleeper/inside = get_sleeper_inside(viewer)
+	if(inside)
+		return act_from_inside(viewer, inside, action, input)
+	var/query = get_text_arg(input, "sleeper", AI_API_SLEEPER_MAX_QUERY_LENGTH)
+	if(!query)
+		return error("\"sleeper\" is missing, empty or too long. Give the name of a sleeper in view (look or search_view), its #handle (with or without the #) or its coordinates as \"x,y\".")
 	var/problem = action ? get_control_problem(viewer) : get_problem(viewer)
 	if(problem)
 		return error(problem)
-	var/obj/machinery/sleeper/sleeper = find_visible(viewer, /obj/machinery/sleeper, query, "sleeper")
+	var/obj/machinery/sleeper/sleeper = find_sleeper(viewer, query)
 	if(istext(sleeper))
 		return error(sleeper)
 	if(!action)
@@ -78,6 +81,8 @@
 /// Opens or closes the door through the sleeper's own door action. Returns an error text, or null if the door changed.
 /datum/ai_api_tool/awareness/control/sleeper/proc/toggle_door(mob/living/silicon/viewer, obj/machinery/sleeper/sleeper)
 	var/was_open = sleeper.state_open
+	if(was_open && get_turf(viewer) == get_turf(sleeper))
+		return "You are standing on the [sleeper.name]'s tile: closing its door would shut you inside it. Step off first (cyborg_move_to a tile beside it), then close it from there."
 	var/problem = run_sleeper_action(viewer, sleeper, AI_API_SLEEPER_UI_DOOR)
 	if(problem)
 		return problem

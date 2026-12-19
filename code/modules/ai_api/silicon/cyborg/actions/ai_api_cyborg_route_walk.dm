@@ -11,6 +11,8 @@
 	var/turf/route_start
 	/// TRUE if the planned route crosses space, so it is walked along its own tiles.
 	var/route_uses_space = FALSE
+	/// TRUE if the route is walked along its own tiles: it crosses space, or it goes around something the pathfinder would walk into.
+	var/route_follows_plan = FALSE
 	/// The tiles of the stretch walked to the current hop, handed to the movement loop as its path.
 	var/list/hop_walk_path
 	/// TRUE when the route has to be planned again from where the cyborg is.
@@ -24,6 +26,7 @@
 	route_path = plan.path.Copy()
 	route_start = plan.start
 	route_uses_space = plan.space_steps > 0
+	route_follows_plan = route_uses_space || plan.avoided_obstacle
 	route_replan_needed = FALSE
 	hop_walk_path = null
 
@@ -32,6 +35,7 @@
 	route_path = null
 	route_start = null
 	route_uses_space = FALSE
+	route_follows_plan = FALSE
 	hop_walk_path = null
 	route_replan_needed = FALSE
 	route_replans = 0

@@ -86,10 +86,11 @@
 /datum/ai_api_scan/proc/label(list/things)
 	var/list/labelled = list()
 	for(var/atom/thing as anything in things)
-		var/label = thing.name
+		var/base_name = ai_api_display_name(thing.name)
+		var/label = base_name
 		var/suffix = 1
 		while(labelled[label])
 			suffix++
-			label = "[thing.name] ([suffix])"
+			label = "[base_name] ([suffix])"
 		labelled[label] = thing
 	return labelled

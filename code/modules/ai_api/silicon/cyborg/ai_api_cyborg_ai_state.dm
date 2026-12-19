@@ -8,12 +8,18 @@
 /// Returns one line per linked cyborg, or "" when the AI has none.
 /datum/ai_api_brain/ai/proc/get_cyborg_state_section()
 	var/mob/living/silicon/ai/ai_pawn = pawn
-	if(!length(ai_pawn?.connected_robots))
+	var/list/cyborgs = list()
+	if(ai_pawn)
+		for(var/mob/living/silicon/robot/linked_cyborg as anything in ai_pawn.connected_robots) // Not +=: adding a null list would add a null entry.
+			if(!QDELETED(linked_cyborg))
+				cyborgs += linked_cyborg
+		cyborgs += get_unlinked_known_cyborgs()
+	if(!length(cyborgs))
 		return ""
 	var/list/lines = list()
 	var/any_idle = FALSE
 	var/any_order = FALSE
-	for(var/mob/living/silicon/robot/cyborg as anything in ai_pawn.connected_robots)
+	for(var/mob/living/silicon/robot/cyborg as anything in cyborgs)
 		var/datum/ai_api_brain/cyborg/cyborg_brain = cyborg.ai_api_brain
 		if(cyborg_brain?.last_order_time)
 			any_order = TRUE
@@ -37,6 +43,8 @@
 	if(cyborg.lockcharge)
 		parts += "locked down"
 	parts += get_cyborg_activity(cyborg, cyborg_brain)
+	if(is_cyborg_unlinked(cyborg))
+		parts += AI_API_CYBORG_UNLINKED_MARK
 	return "[escape_untrusted_text(cyborg.real_name, AI_API_SILICON_MAX_NAME_LENGTH)] ([get_cyborg_control_label(cyborg, cyborg_brain)]): [parts.Join(", ")]"
 
 /// Returns what the cyborg is doing, in words for the AI.
@@ -52,3 +60,16 @@
 /// Returns "human" for a cyborg a player plays, whose job, rename, reflex and direct-order tools do not work, else "claude".
 /datum/ai_api_brain/ai/proc/get_cyborg_control_label(mob/living/silicon/robot/cyborg, datum/ai_api_brain/cyborg/cyborg_brain)
 	return (cyborg.client || !cyborg_brain) ? AI_API_CYBORG_LABEL_HUMAN : AI_API_CYBORG_LABEL_CLAUDE
+
+/// Returns TRUE if the cyborg is not linked to this AI, or its laws no longer follow the AI's: it may be hacked.
+/datum/ai_api_brain/ai/proc/is_cyborg_unlinked(mob/living/silicon/robot/cyborg)
+	return cyborg.connected_ai != pawn || !cyborg.lawupdate
+
+/// Returns the Claude cyborgs that were linked to this AI and no longer are, so the AI is told they may not follow it.
+/datum/ai_api_brain/ai/proc/get_unlinked_known_cyborgs()
+	var/list/unlinked = list()
+	for(var/mob/living/silicon/robot/cyborg as anything in GLOB.cyborg_list)
+		var/mob/living/silicon/ai/former_ai = cyborg.ai_api_brain?.known_ai_ref?.resolve()
+		if(former_ai == pawn && cyborg.connected_ai != pawn)
+			unlinked += cyborg
+	return unlinked

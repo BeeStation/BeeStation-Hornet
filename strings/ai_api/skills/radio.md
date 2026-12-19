@@ -36,6 +36,6 @@ audience: both
 
 ## Etiquette and use
 - Use the department channel when only that department needs the news. Use Common for station-wide matters. Use Command for command-level orders and secrets.
-- Binary (`:b`) is for talking to your cyborgs without the crew hearing. Other silicons may hear it: no malf secrets in plain words.
+- Binary (`:b`) is for talking to your cyborgs without the crew hearing. `say_radio` on Binary needs `to`: one silicon's name, or "all" only for a message every silicon needs. Other silicons may hear it: no malf secrets in plain words.
 - Keep messages short. Many people hear everything on Common.
 - Your auto-announce setting decides which channel automatic announcements (such as stating laws or arrivals) use.

@@ -72,4 +72,7 @@
 		return plan.refusal
 	if(plan.partial_to)
 		return plan.describe_partial(TRUE)
-	return "A route of [length(plan.path)] steps exists, but the walk was cut off: something solid or a door closed in the way. Try cyborg_move_to again, or look with cyborg_look."
+	var/culprit = ai_api_cyborg_describe_path_blocker(borg, plan.path)
+	if(culprit)
+		return "A route of [length(plan.path)] steps exists, but the walk was cut off: [culprit] If you cannot get past it, mark that tile with cyborg_mark_blocked and call cyborg_move_to again for a route around it."
+	return "A route of [length(plan.path)] steps exists, but the walk was cut off and nothing on it blocks you now. Try cyborg_move_to again; if it repeats, look with cyborg_look and tell your AI on binary where you are stuck. If you know the tile you cannot enter, mark it with cyborg_mark_blocked and call cyborg_move_to again."

@@ -25,10 +25,20 @@
 		return error("\"command\" is missing or unknown. Use one of: [english_list(AI_API_BOT_COMMANDS)].")
 	var/mob/living/simple_animal/bot/bot = find_bot(ai, query)
 	if(istype(bot, /datum/ai_api_tool_result))
-		return bot
+		return get_cyborg_mistake(query) || bot
 	if(command == AI_API_BOT_COMMAND_SUMMON)
 		return summon(ai, bot, get_text_arg(input, "destination", AI_API_BOT_MAX_QUERY_LENGTH))
 	return run_panel_command(ai, bot, command)
+
+/// Returns an error if the query names a cyborg, since cyborgs are not bots, or null if it names none.
+/datum/ai_api_tool/awareness/bots/bot_command/proc/get_cyborg_mistake(query)
+	var/list/cyborg_names = list()
+	for(var/mob/living/silicon/robot/cyborg as anything in GLOB.cyborg_list)
+		cyborg_names[cyborg.real_name] = list()
+	var/list/matches = ai_api_match_binary_targets(cyborg_names, query)
+	if(!length(matches))
+		return null
+	return error("[echo_text(query)] is a cyborg, not a bot, so bot_command cannot move it. Give it a job with assign_job, or tell it what to do with say_radio on Binary with \"to\" set to [ai_api_describe_binary_names(matches)].")
 
 /// Sends the bot to the destination the way a waypoint click does: remember the bot, then call_bot.
 /datum/ai_api_tool/awareness/bots/bot_command/proc/summon(mob/living/silicon/ai/ai, mob/living/simple_animal/bot/bot, destination)

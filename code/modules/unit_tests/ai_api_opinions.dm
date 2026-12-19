@@ -148,3 +148,142 @@
 	fdel(AI_API_OPINIONS_TEST_FILE)
 
 #undef AI_API_OPINIONS_TEST_FILE
+
+/// Base of the tests that run opinion_mark and opinion_list. Swaps in a store that is never saved, and puts the real one back.
+/datum/unit_test/ai_api_opinion_tools
+	abstract_type = /datum/unit_test/ai_api_opinion_tools
+	/// The store of the real game, put back when the test ends.
+	var/datum/ai_api_opinions/real_store
+	/// The store the tools write to during the test.
+	var/datum/ai_api_opinions/test_store
+	/// The AI of the test.
+	var/mob/living/silicon/ai/ai
+	/// A person named so the tools find them.
+	var/mob/living/carbon/human/marked
+	/// Brains made by the test, let go of their pawn when it ends.
+	var/list/datum/ai_api_brain/brains = list()
+
+/datum/unit_test/ai_api_opinion_tools/Run()
+	real_store = GLOB.ai_api_opinions
+	test_store = new /datum/ai_api_opinions
+	GLOB.ai_api_opinions = test_store
+	ai = allocate_ai_api_test_ai()
+	marked = allocate(/mob/living/carbon/human, get_turf(ai.eyeobj || ai))
+	marked.fully_replace_character_name(marked.real_name, "Test Marked")
+
+/datum/unit_test/ai_api_opinion_tools/Destroy()
+	for(var/datum/ai_api_brain/brain as anything in brains)
+		brain.pawn = null
+	ai?.ai_api_brain = null
+	brains = null
+	GLOB.ai_api_opinions = real_store
+	test_store = null
+	return ..()
+
+/// Returns a new brain of a type that plays a pawn.
+/datum/unit_test/ai_api_opinion_tools/proc/make_brain(brain_type, mob/living/silicon/pawn)
+	var/datum/ai_api_brain/brain = allocate(brain_type)
+	brain.pawn = pawn
+	brains += brain
+	return brain
+
+/// Returns the result of an opinion_mark call by a brain.
+/datum/unit_test/ai_api_opinion_tools/proc/mark(datum/ai_api_brain/brain, person, feeling, reason)
+	var/datum/ai_api_tool/opinion_mark/tool = new
+	return tool.execute(brain, list("person" = person, "feeling" = feeling, "reason" = reason))
+
+/// Checks that marking steps the score up and down by the fixed step, clamps, and keeps the latest reason.
+/datum/unit_test/ai_api_opinion_tools/marking
+
+/datum/unit_test/ai_api_opinion_tools/marking/Run()
+	..()
+	var/datum/ai_api_brain/ai/brain = make_brain(/datum/ai_api_brain/ai, ai)
+	var/datum/ai_api_tool_result/liked = mark(brain, "test marked", AI_API_OPINION_MARK_LIKE, "thanked me")
+	TEST_ASSERT(!liked.is_error, "Marking a person by a lowercase name must work: [liked.text]")
+	TEST_ASSERT_EQUAL(test_store.get_score("Test Marked"), AI_API_OPINION_MARK_STEP, "Like must step up by the fixed step.")
+	mark(brain, "Test Marked", AI_API_OPINION_MARK_DISLIKE, "rude")
+	mark(brain, "Test Marked", AI_API_OPINION_MARK_DISLIKE, "asked me to break a law")
+	TEST_ASSERT_EQUAL(test_store.get_score("Test Marked"), -AI_API_OPINION_MARK_STEP, "Dislike must step down by the fixed step.")
+	TEST_ASSERT_EQUAL(test_store.get_reasons("Test Marked")[3][2], "asked me to break a law", "The latest reason must be kept.")
+	for(var/i in 1 to AI_API_OPINION_MAX * 2)
+		mark(brain, "Test Marked", AI_API_OPINION_MARK_LIKE, "very kind")
+	TEST_ASSERT_EQUAL(test_store.get_score("Test Marked"), AI_API_OPINION_MAX, "Marks must clamp at the maximum.")
+	for(var/i in 1 to AI_API_OPINION_MAX * 2)
+		mark(brain, "Test Marked", AI_API_OPINION_MARK_DISLIKE, "very rude")
+	TEST_ASSERT_EQUAL(test_store.get_score("Test Marked"), AI_API_OPINION_MIN, "Marks must clamp at the minimum.")
+
+/// Checks that a cyborg's mark lands in its AI's store, and a cyborg without an AI keeps its own.
+/datum/unit_test/ai_api_opinion_tools/cyborg_store
+
+/datum/unit_test/ai_api_opinion_tools/cyborg_store/Run()
+	..()
+	var/mob/living/silicon/robot/linked = allocate(/mob/living/silicon/robot, get_turf(marked))
+	var/mob/living/silicon/robot/alone = allocate(/mob/living/silicon/robot, get_turf(marked))
+	linked.connected_ai = ai
+	alone.set_connected_ai(null)
+	ai.ai_api_brain = make_brain(/datum/ai_api_brain/ai, ai)
+	var/datum/ai_api_brain/cyborg/linked_brain = make_brain(/datum/ai_api_brain/cyborg, linked)
+	var/datum/ai_api_brain/cyborg/alone_brain = make_brain(/datum/ai_api_brain/cyborg, alone)
+	mark(linked_brain, "Test Marked", AI_API_OPINION_MARK_LIKE, "fixed me")
+	TEST_ASSERT_EQUAL(test_store.get_score("Test Marked"), AI_API_OPINION_MARK_STEP, "A linked cyborg's mark must reach the AI's store.")
+	mark(alone_brain, "Test Marked", AI_API_OPINION_MARK_DISLIKE, "shoved me")
+	TEST_ASSERT_EQUAL(test_store.get_score("Test Marked"), AI_API_OPINION_MARK_STEP, "A cyborg without an AI must not touch the AI's store.")
+	TEST_ASSERT_EQUAL(alone_brain.own_opinions.get_score("Test Marked"), -AI_API_OPINION_MARK_STEP, "A cyborg without an AI keeps its own opinions.")
+
+/// Checks that opinion_list orders by score, filters by side, and respects the count.
+/datum/unit_test/ai_api_opinion_tools/listing
+
+/datum/unit_test/ai_api_opinion_tools/listing/Run()
+	..()
+	var/datum/ai_api_brain/ai/brain = make_brain(/datum/ai_api_brain/ai, ai)
+	test_store.set_score("Low Like", 2, "ok")
+	test_store.set_score("High Like", 8, "great")
+	test_store.set_score("Mild Hate", -3, "rude")
+	test_store.set_score("Deep Hate", -9, "attacked me")
+	var/datum/ai_api_tool/opinion_list/tool = new
+	var/datum/ai_api_tool_result/liked = tool.execute(brain, list("which" = AI_API_OPINION_WHICH_LIKED))
+	TEST_ASSERT(findtext(liked.text, "High Like") && findtext(liked.text, "High Like") < findtext(liked.text, "Low Like"), "The most liked must come first.")
+	TEST_ASSERT(!findtext(liked.text, "Deep Hate") && findtext(liked.text, "great"), "Liked must hold only liked people, with the latest reason.")
+	var/datum/ai_api_tool_result/disliked = tool.execute(brain, list("which" = AI_API_OPINION_WHICH_DISLIKED, "count" = 1))
+	TEST_ASSERT(findtext(disliked.text, "Deep Hate") && !findtext(disliked.text, "Mild Hate"), "Count 1 must give only the most disliked.")
+	var/datum/ai_api_tool_result/everyone = tool.execute(brain, list("which" = AI_API_OPINION_WHICH_ALL))
+	TEST_ASSERT(findtext(everyone.text, "Low Like") && findtext(everyone.text, "Mild Hate"), "All must show both sides.")
+
+/// Checks that bad arguments are refused with an error that says how to fix them.
+/datum/unit_test/ai_api_opinion_tools/bad_arguments
+
+/datum/unit_test/ai_api_opinion_tools/bad_arguments/Run()
+	..()
+	var/datum/ai_api_brain/ai/brain = make_brain(/datum/ai_api_brain/ai, ai)
+	TEST_ASSERT(mark(brain, "Test Marked", "adore", "x").is_error, "An unknown feeling must be refused.")
+	TEST_ASSERT(mark(brain, "Test Marked", AI_API_OPINION_MARK_LIKE, "").is_error, "An empty reason must be refused.")
+	TEST_ASSERT(mark(brain, "Test Marked", AI_API_OPINION_MARK_LIKE, "   ").is_error, "A blank reason must be refused.")
+	TEST_ASSERT(mark(brain, "Test Marked", AI_API_OPINION_MARK_LIKE, repeat_string(AI_API_OPINION_MAX_REASON_LENGTH + 1, "x")).is_error, "A reason that is too long must be refused.")
+	TEST_ASSERT(mark(brain, "Nobody Here", AI_API_OPINION_MARK_LIKE, "x").is_error, "A person who is not known must be refused, never looked up.")
+	TEST_ASSERT(mark(brain, 5, AI_API_OPINION_MARK_LIKE, "x").is_error, "A person that is not text must be refused.")
+	TEST_ASSERT(mark(null, "Test Marked", AI_API_OPINION_MARK_LIKE, "x").is_error, "A call without a brain must be refused.")
+	TEST_ASSERT_EQUAL(length(test_store.scores), 0, "Refused marks must leave no trace.")
+	var/datum/ai_api_tool/opinion_list/tool = new
+	TEST_ASSERT(tool.execute(brain, list("which" = "everybody")).is_error, "An unknown which must be refused.")
+	TEST_ASSERT(tool.execute(brain, list("which" = AI_API_OPINION_WHICH_ALL, "count" = AI_API_OPINION_LIST_MAX + 1)).is_error, "A count above the maximum must be refused.")
+
+/// Checks that the front desk has both tools and is never refused them, and that the planner has them too.
+/datum/unit_test/ai_api_opinion_tools/front_desk_access
+
+/datum/unit_test/ai_api_opinion_tools/front_desk_access/Run()
+	..()
+	var/list/pair = ai_api_tiers_test_pair(ai)
+	var/datum/ai_api_brain/ai/front_desk = pair[1]
+	var/datum/ai_api_brain/ai/planner/planner = pair[2]
+	for(var/tool_name in list("opinion_mark", "opinion_list"))
+		TEST_ASSERT(front_desk.tools_by_name[tool_name], "The front desk must have [tool_name].")
+		TEST_ASSERT(planner.tools_by_name[tool_name], "The planner must have [tool_name].")
+	var/list/mark_input = list("person" = "Test Marked", "feeling" = AI_API_OPINION_MARK_LIKE, "reason" = "thanked me")
+	var/list/list_input = list("which" = AI_API_OPINION_WHICH_ALL)
+	TEST_ASSERT_NULL(front_desk.get_tier_refusal("opinion_mark", mark_input), "The front desk must not be refused opinion_mark.")
+	TEST_ASSERT_NULL(front_desk.get_tier_refusal("opinion_list", list_input), "The front desk must not be refused opinion_list.")
+	var/datum/ai_api_tool_result/marked_result = front_desk.tools_by_name["opinion_mark"].execute(front_desk, mark_input)
+	TEST_ASSERT(!marked_result.is_error, "The front desk must be able to mark: [marked_result.text]")
+	var/datum/ai_api_tool_result/listed = front_desk.tools_by_name["opinion_list"].execute(front_desk, list_input)
+	TEST_ASSERT(!listed.is_error, "The front desk must be able to list: [listed.text]")
+	ai_api_tiers_test_release(front_desk, planner)

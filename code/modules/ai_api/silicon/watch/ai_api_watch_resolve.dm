@@ -1,13 +1,13 @@
 // Finds what a watch is about from the model's text. The text is untrusted: it is only ever compared with names the game
 // holds, never turned into a type or a reference.
 
-/// Returns the indexes of the names that equal the query, ignoring case, or if none do, the ones that start with it.
+/// Returns the indexes of the names that equal the query, ignoring case and \improper markers, or if none do, the ones that start with it.
 /proc/ai_api_watch_match(list/names, query)
-	var/lowered = lowertext(query)
+	var/lowered = ai_api_name_key(query)
 	var/list/exact = list()
 	var/list/prefixed = list()
 	for(var/i in 1 to length(names))
-		var/lowered_name = lowertext(names[i])
+		var/lowered_name = ai_api_name_key(names[i])
 		if(lowered_name == lowered)
 			exact += i
 		else if(findtext(lowered_name, lowered) == 1)

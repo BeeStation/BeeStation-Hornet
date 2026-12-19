@@ -65,6 +65,15 @@ GLOBAL_VAR_INIT(ai_api_job_next_id, 1)
 	var/datum/ai_api_brain/found = assignee?.resolve()
 	return QDELETED(found) ? null : found
 
+/// Returns TRUE if the brain may act on the job as its own: it is the assignee, or the other mind of the same AI. The front desk and the planner share their jobs.
+/datum/ai_api_job/proc/is_managed_by(datum/ai_api_brain/brain)
+	var/datum/ai_api_brain/found = get_assignee()
+	if(found == brain)
+		return TRUE
+	var/datum/ai_api_brain/ai/mind = brain
+	var/datum/ai_api_brain/ai/assigned_mind = found
+	return istype(mind) && istype(assigned_mind) && mind.get_primary() == assigned_mind.get_primary()
+
 /// Returns the brain that gets told when the job closes, or null if it is gone.
 /datum/ai_api_job/proc/get_owner()
 	var/datum/ai_api_brain/found = owner?.resolve()

@@ -24,12 +24,6 @@
 		if(!current)
 			to_chat(user, span_warning("You haven't selected anything to transmit laws to!"))
 			return
-		var/input = tgui_input_text(user, "Please enter the Upload code.", "Uplode Code Check")
-		if(!GLOB.upload_code)
-			GLOB.upload_code = random_code(4)
-		if(input != GLOB.upload_code)
-			to_chat(user, span_warning("Upload failed! The code inputted was incorrect!"))
-			return
 		if(!can_upload_to(current))
 			to_chat(user, span_warning("Upload failed! Check to make sure [current.name] is functioning properly."))
 			current = null
@@ -41,11 +35,6 @@
 			current = null
 			return
 		M.install(current.laws, user)
-		if(alert("Do you wish to scramble the upload code?", "Scramble Code", "Yes", "No") != "Yes")
-			return
-		message_admins("[ADMIN_LOOKUPFLW(usr)] has scrambled the upload code [GLOB.upload_code]!")
-		GLOB.upload_code = random_code(4)
-		to_chat(user, span_notice("You scramble the upload code"))
 	else
 		return ..()
 

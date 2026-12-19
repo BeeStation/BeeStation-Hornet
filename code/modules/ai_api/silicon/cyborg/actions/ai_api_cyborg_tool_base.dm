@@ -38,7 +38,7 @@
 	for(var/atom/thing as anything in things)
 		if(length(labelled) >= AI_API_BORG_MAX_VISIBLE)
 			break
-		var/base_name = strip_html_simple(thing.name, AI_API_BORG_MAX_QUERY_LENGTH)
+		var/base_name = ai_api_display_name(thing.name)
 		var/label = base_name
 		var/suffix = 1
 		while(labelled[label])
@@ -47,17 +47,9 @@
 		labelled[label] = thing
 	return labelled
 
-/// Returns the names that match the query: the exact name alone if there is one (ignoring case), else every name starting with it.
+/// Returns the names that match the query: the exact name alone if there is one, else every name starting with it, else the names ending in the short id it ends with. See ai_api_match_names().
 /datum/ai_api_tool/borg_action/proc/find_matches(list/names, query)
-	var/lowered = lowertext(query)
-	var/list/prefixed = list()
-	for(var/name as anything in names)
-		var/lowered_name = lowertext(name)
-		if(lowered_name == lowered)
-			return list(name)
-		if(findtext(lowered_name, lowered) == 1)
-			prefixed += name
-	return prefixed
+	return ai_api_match_names(names, query)
 
 /// Returns the matches as text, capped, for an error the model can act on.
 /datum/ai_api_tool/borg_action/proc/describe_candidates(list/matches, limit = AI_API_BORG_MAX_CANDIDATES)

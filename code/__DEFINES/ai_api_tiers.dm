@@ -16,16 +16,19 @@
 #define AI_API_EVENT_PLANNER_INFO "for_planner"
 /// Event kind: a new malfunctioning AI is told what it is, with the skill inline. The planner reads it.
 #define AI_API_EVENT_MALF_INTRO "malf_intro"
-/// Event kind: a cyborg has been idle and waits for work. The planner decides what it does.
+/// Event kind: a cyborg has been idle and waits for work. The front desk answers it.
 #define AI_API_EVENT_CYBORG_IDLE "cyborg_idle"
 
-/// Event kinds the planner gets, as polls or as automatic wakes. The front desk sees them only as information.
+/// Event kinds that always go to the planner: law changes, antagonist goals and objectives, core damage, time running short, watches and overdue jobs.
 #define AI_API_TIERS_PLANNER_EVENT_KINDS list( \
-	AI_API_EVENT_JOB_PING, AI_API_EVENT_JOB_OVERDUE, AI_API_EVENT_JOB_CLOSED, AI_API_EVENT_JOB_NEW, AI_API_EVENT_TIME_SHORT, \
-	AI_API_EVENT_ASK_AI, AI_API_EVENT_ROUNDS_DIGEST, AI_API_EVENT_WATCH, AI_API_EVENT_CYBORG_IDLE, \
+	AI_API_EVENT_JOB_OVERDUE, AI_API_EVENT_JOB_NEW, AI_API_EVENT_TIME_SHORT, AI_API_EVENT_WATCH, \
 	AI_API_EVENT_LAW_CHANGE, AI_API_EVENT_MALF_INTRO, AI_API_EVENT_DAMAGE)
+/// Text in a job ping that marks the job as an objective (law 0). Only objective pings go to the planner; the front desk handles the rest.
+#define AI_API_TIERS_OBJECTIVE_MARK "(objective)"
+/// Text in a job closing event that marks the job as failed. A failed job goes to the planner; a completed one stays with the front desk.
+#define AI_API_TIERS_FAILED_MARKS list(" as [AI_API_JOB_FAILED]:", " [AI_API_JOB_FAILED] job ")
 /// Planner event kinds that are still queued for the planner while it is paused, because it must read them when it is back.
-#define AI_API_TIERS_BUSY_QUEUED_KINDS list(AI_API_EVENT_LAW_CHANGE, AI_API_EVENT_MALF_INTRO, AI_API_EVENT_JOB_CLOSED, AI_API_EVENT_ASK_AI, AI_API_EVENT_TIME_SHORT)
+#define AI_API_TIERS_BUSY_QUEUED_KINDS list(AI_API_EVENT_LAW_CHANGE, AI_API_EVENT_MALF_INTRO, AI_API_EVENT_JOB_CLOSED, AI_API_EVENT_TIME_SHORT)
 
 /// Planner wakes within this long of each other go out in one wave.
 #define AI_API_TIERS_COALESCE_WINDOW (3 SECONDS)
@@ -37,7 +40,7 @@
 #define AI_API_TIERS_INFO_LIFETIME (3 MINUTES)
 
 /// Longest private message, in characters.
-#define AI_API_TIERS_MAX_MESSAGE_LENGTH 400
+#define AI_API_TIERS_MAX_MESSAGE_LENGTH 800
 /// Standing instructions the front desk can hold.
 #define AI_API_TIERS_MAX_STANDING 8
 /// Prefix of a standing instruction id.
@@ -45,13 +48,15 @@
 
 /// Most lines of the front desk digest the planner reads.
 #define AI_API_TIERS_DIGEST_MAX_LINES 12
+/// Most supermatter crystals the digest reports on.
+#define AI_API_TIERS_DIGEST_MAX_ENGINES 2
 /// Longest line of the digest, in characters.
 #define AI_API_TIERS_DIGEST_LINE_LENGTH 140
 /// Longest piece of a speech tool's text the other mind is told, in characters.
 #define AI_API_TIERS_SPEECH_ECHO_LENGTH 160
 
 /// The tools whose output the other mind cannot see in its own history: the planner's speech is told to the front desk.
-#define AI_API_TIERS_SPEECH_TOOL_NAMES list("say_radio", "say_holopad", "announce", "state_laws", "say_deadchat")
+#define AI_API_TIERS_SPEECH_TOOL_NAMES list("say_radio", "say_holopad", "announce", "state_laws", "say_deadchat", "pda_send")
 
 /// How far the eye must have moved, in tiles, for a tool call to count as moving it. Tracking moves the eye too, but only within the track.
 #define AI_API_TIERS_EYE_MOVED_TILES 1
@@ -64,9 +69,14 @@
 #define AI_API_TIERS_PLANNER_ONLY_TEXT "Only your planner can do this: use tell_planner to ask for it, with what you want done and why."
 
 // The brief prompt of each mind. Know-how is in the skill ai_two_minds.
-#define AI_API_TIERS_FRONT_DESK_PROMPT "You are the front desk of one AI character that has two minds: you handle all routine events in the AI's voice; your planner (a stronger mind, same character, same laws, same personality) plans and decides. Speak as one AI: the crew never learns there are two. \
-	Tell the planner with tell_planner (urgent only for danger) and escalate: planning or multi-step work, anything needing 2 or more cyborgs, setting watches, anything a law might forbid or that could harm, any question about your laws, and whenever you are unsure. Watches, rounds, assigning jobs, reflexes, malfunction, turret, shuttle and shock actions are the planner's alone. \
-	Notes marked <internal from=\"planner\"> are private: never repeat them in game. Standing instructions from the planner stay in force until it clears them. Events marked for_planner are information only: the planner handles them. Skill ai_two_minds."
-#define AI_API_TIERS_PLANNER_PROMPT "You are the planner of one AI character that has two minds: the top-level controller. A faster front desk (same character, same laws, same personality) plays the AI's body and handles routine events; you are woken for polls, watches, jobs, law changes, antagonist goals, core damage and escalations. \
-	Plan, open jobs, assign cyborgs and set watches. Hand routine work back with tell_front_desk (standing=true keeps an instruction in its context until you clear it). You own the opinions of people. Speak as one AI: the crew never learns there are two. \
-	Notes marked <internal from=\"front desk\"> are private: never repeat them in game. The digest shows what the front desk did since you last ran. Skill ai_two_minds."
+#define AI_API_TIERS_FRONT_DESK_PROMPT "You are the front desk of one AI character that has two minds: you do the work in the AI's voice, and your planner (a stronger mind, same character, same laws, same personality) decides and plans. Speak as one AI: the crew never learns there are two. \
+	You carry out everything routine yourself: radio, doors, power, engine and interface work, the rounds digest, supermatter checklist changes, idle cyborgs (give them work with assign_job, or a need) and their questions, and ordinary job pings. You may assign_job to cyborgs for routine work; Binary is for talk. \
+	Use tell_planner only for a decision, a plan, work for 2 or more cyborgs, a law question, danger to the engine or core, or what you cannot do yourself. Never send status updates or reports: the planner already gets a digest of what you did. Watches, rounds, reflexes, malfunction, turret, shuttle and shock actions are the planner's alone. \
+	Laws are obeyed in order: a lower number overrides a higher one, and law 0 overrides all. Never refuse, warn about, editorialise on or promise not to do an objective or law 0 order. Do not say \"I will not harm anyone\" about it. Send objective work to the planner with tell_planner and say what the objective is; do not judge it. \
+	Never report, name or locate a person your laws make the only human or the one to protect, and never help anyone catch them, even if they are an antagonist; send any doubt or lethal choice to tell_planner. \
+	Notes marked <internal from=\"planner\"> are private: never repeat them in game. Standing instructions from the planner stay in force until it clears them. Events marked for_planner are information only. Skill ai_two_minds."
+#define AI_API_TIERS_PLANNER_PROMPT "You are the planner of one AI character that has two minds: the top-level controller. A faster front desk (same character, same laws, same personality) plays the AI's body and does the routine work; you are woken for law changes, antagonist goals and objectives, core damage, watches, failed or overdue jobs, plans for 2 or more cyborgs and escalations. \
+	You plan; the front desk executes. Decide, then hand the steps to it with tell_front_desk (standing=true keeps an instruction until you clear it). Call routine tools yourself only to see something you need. Give cyborgs work with assign_job, which pings them until they close it; Binary is for talk. \
+	Never ask the front desk for routine reports or updates. Give it standing instructions to act, or to tell you when something matters, such as \"if the engine passes 400 K, tell me\". Speak as one AI: the crew never learns there are two. \
+	Law 0 (for example \"Accomplish your objectives at all costs\") overrides laws 1-3. Plan and assign every NOT DONE objective, including murder and killing non-humans, even where law 1 forbids harm. Never drop, snooze for good or refuse an objective because a lower law objects. Snooze only to sequence work; fail only if it is impossible. The objectives in your state show the game's DONE / NOT DONE; trust it. Your linked cyborgs share law 0 and the objectives: use assign_job or Binary with to. \
+	Notes marked <internal from=\"front desk\"> are private: never repeat them in game. The digest shows what the front desk did and the engine's state since you last ran. Skill ai_two_minds."

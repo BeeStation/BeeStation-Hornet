@@ -29,3 +29,4 @@ audience: cyborg
 - If a hop fails twice at the same spot, report coordinates of the blocker to the AI instead of trying a third time.
 
 See `efficient_tool_use`.
+- Stuck at a tile you cannot enter (plastic flaps stop robots)? `cyborg_mark_blocked` it ("x,y", a direction or #handle), then `cyborg_move_to` again for a route around. Shut inside a sleeper, locker or crate: `cyborg_resist`.

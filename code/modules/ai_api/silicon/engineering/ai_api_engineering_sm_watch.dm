@@ -38,6 +38,11 @@
 	brain.sm_watch = src
 	schedule()
 
+/// Returns the brain that hears this watch's events: the front desk when the planner started the watch, otherwise the brain itself. The front desk acts on checklist changes and escalates the real decisions.
+/datum/ai_api_sm_watch/proc/get_listener(datum/ai_api_brain/brain)
+	var/datum/ai_api_brain/ai/ai_brain = brain
+	return istype(ai_brain) ? ai_brain.get_primary() : brain
+
 /// Ends the watch and releases it from its brain.
 /datum/ai_api_sm_watch/proc/stop()
 	var/datum/ai_api_brain/brain = brain_ref?.resolve()
@@ -62,7 +67,7 @@
 		stop()
 		return
 	if(world.time >= ends_at)
-		brain.queue_event(AI_API_EVENT_SYSTEM, "The supermatter checklist watch ended after [DisplayTimeText(AI_API_SM_WATCH_DURATION)]. Call supermatter_checklist with watch true to start it again.")
+		get_listener(brain).queue_event(AI_API_EVENT_SYSTEM, "The supermatter checklist watch ended after [DisplayTimeText(AI_API_SM_WATCH_DURATION)]. Call supermatter_checklist with watch true to start it again.")
 		stop()
 		return
 	schedule()
@@ -85,7 +90,7 @@
 		changes += "step [step_number] [step_name] now [current[step_name]]"
 	statuses = current
 	if(length(changes))
-		brain.queue_event_with_priority(AI_API_EVENT_SYSTEM, "Supermatter checklist changed: [changes.Join(", ")]; [done]/[length(current)] done.", AI_API_PRIORITY_LOW)
+		get_listener(brain).queue_event_with_priority(AI_API_EVENT_SYSTEM, "Supermatter checklist changed: [changes.Join(", ")]; [done]/[length(current)] done.", AI_API_PRIORITY_LOW)
 	return done == length(current)
 
 /// Returns the step names, in order, each as a key of the status of that step.

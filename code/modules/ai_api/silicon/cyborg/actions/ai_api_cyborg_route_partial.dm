@@ -45,21 +45,28 @@
 
 /// Returns what stops the cyborg from getting past the nearest reached tile, and how to get further.
 /proc/ai_api_cyborg_describe_blocker(mob/living/silicon/robot/borg, datum/ai_api_cyborg_search/search, turf/start, turf/goal, list/access, turf/closest)
-	var/flags = AI_API_BORG_ROUTE_ALL_DOORS | AI_API_BORG_ROUTE_HAZARDS | AI_API_BORG_ROUTE_SPACE_ANY
+	var/flags = AI_API_BORG_ROUTE_ALL_DOORS | AI_API_BORG_ROUTE_HAZARDS | AI_API_BORG_ROUTE_SPACE_ANY | AI_API_BORG_ROUTE_IGNORE_OBSTACLES
 	var/datum/ai_api_cyborg_search/ideal = ai_api_cyborg_run_search(borg, start, goal, access, flags)
 	if(!ideal.reached_goal)
 		return ai_api_cyborg_describe_sealed(closest, goal)
+	var/turf/previous = start
 	for(var/turf/step as anything in ai_api_cyborg_search_path(ideal, start, goal))
 		if(isnull(search.cost[step]))
-			return ai_api_cyborg_describe_tile_blocker(borg, step, access)
+			return ai_api_cyborg_describe_tile_blocker(borg, step, access, previous)
+		previous = step
 	return "the way is too long to plan, or something moved in it. Walk it in shorter steps with cyborg_move_to to a nearer place first."
 
-/// Returns why the cyborg may not enter the tile of the way: a door it cannot pass, space, a hazard, or a solid thing.
-/proc/ai_api_cyborg_describe_tile_blocker(mob/living/silicon/robot/borg, turf/tile, list/access)
+/// Returns why the cyborg may not enter the tile of the way, coming from the tile before it: a door it cannot pass, a structure that stops robots, space, a hazard, or a solid thing.
+/proc/ai_api_cyborg_describe_tile_blocker(mob/living/silicon/robot/borg, turf/tile, list/access, turf/from)
 	for(var/obj/machinery/door/door in tile)
 		var/problem = ai_api_cyborg_door_problem(door, access)
 		if(problem)
 			return "[ai_api_cyborg_door_label(door)] is [problem]. To get past: ask your AI on binary to open or unbolt it, or go another way by picking a different destination (cyborg_list_areas)."
+	if(ai_api_cyborg_marked_tile(borg, tile))
+		return "[ai_api_cyborg_coordinate_text(tile)] is a tile you marked as blocked. Clear it with cyborg_mark_blocked (seconds 0), or pick another destination."
+	var/atom/obstacle = ai_api_cyborg_obstacle_on(borg, tile, from)
+	if(obstacle)
+		return ai_api_cyborg_describe_obstacle(obstacle)
 	if(isspaceturf(tile))
 		return "open space at [ai_api_cyborg_coordinate_text(tile)] with nothing to push off from. [ai_api_cyborg_space_advice()]"
 	var/hazard = ai_api_cyborg_route_hazard(borg, tile)

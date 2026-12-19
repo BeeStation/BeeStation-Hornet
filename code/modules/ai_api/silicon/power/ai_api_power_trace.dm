@@ -43,16 +43,30 @@
 		lines += trace_net(brain, nets[i], null)
 	return success(lines.Join("\n"))
 
-/// Traces the visible power machine the query names.
+/// Traces the visible power machine the query names, by name or #handle.
 /datum/ai_api_tool/awareness/power/trace/proc/trace_machine(datum/ai_api_brain/brain, datum/ai_api_scan/scan, list/things, query)
 	var/list/labelled = scan.label(filter_machines(things))
+	var/handled = lookup_handle(brain.pawn, query)
+	if(!isnull(handled))
+		var/found = find_handled(handled, labelled, "power machine")
+		return istext(found) ? error(found) : describe_machine(brain, scan, found, find_label(labelled, found))
 	var/list/matches = find_matches(assoc_to_keys(labelled), query)
 	if(!length(matches))
 		return error("No power machine called [echo_text(query)] is in view. [length(labelled) ? "Power machines in view: [describe_candidates(assoc_to_keys(labelled))]." : "No power machines are in view. [move_hint] to a place that has some."] Direction words (north, south, east, west, here) trace a cable instead.")
 	if(length(matches) > 1)
 		return error("[echo_text(query)] matches several power machines: [describe_candidates(matches)]. Use a longer or exact name.")
-	var/obj/machinery/power/machine = labelled[matches[1]]
-	var/list/lines = list("[clean_name(matches[1])], [get_kind_text(machine)] at [describe_offset(scan.center, machine)].")
+	return describe_machine(brain, scan, labelled[matches[1]], matches[1])
+
+/// Returns the label the machine has in the labelled list.
+/datum/ai_api_tool/awareness/power/trace/proc/find_label(list/labelled, obj/machinery/power/machine)
+	for(var/label in labelled)
+		if(labelled[label] == machine)
+			return label
+	return machine.name
+
+/// Returns the trace of one power machine: what it is, where, what is wrong with it and the net it is on.
+/datum/ai_api_tool/awareness/power/trace/proc/describe_machine(datum/ai_api_brain/brain, datum/ai_api_scan/scan, obj/machinery/power/machine, label)
+	var/list/lines = list("[clean_name(label)], [get_kind_text(machine)] at [describe_offset(scan.center, machine)].")
 	lines += get_machine_notes(machine)
 	if(istype(machine, /obj/machinery/power/smes))
 		var/obj/machinery/power/smes/smes = machine

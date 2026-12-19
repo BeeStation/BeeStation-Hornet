@@ -14,6 +14,8 @@
 	var/list/cost = list()
 	/// TRUE if the goal was reached.
 	var/reached_goal = FALSE
+	/// TRUE if a structure the pathfinder walks through but a robot cannot pass (plastic flaps) was kept out of the search, so the walk must follow this plan instead of the pathfinder.
+	var/avoided_obstacle = FALSE
 
 /// Returns the search from the start: the cheapest way to the goal if there is one, and every tile reached either way (up to the node limit).
 /proc/ai_api_cyborg_run_search(mob/living/silicon/robot/borg, turf/start, turf/goal, list/access, flags)
@@ -37,7 +39,7 @@
 				var/turf/next = get_step(current, direction)
 				if(!next)
 					continue
-				var/step_cost = ai_api_cyborg_step_cost(borg, next, goal, access, flags)
+				var/step_cost = ai_api_cyborg_step_cost(borg, next, goal, access, flags, current, search)
 				if(!step_cost)
 					continue
 				var/new_cost = level + step_cost
@@ -62,9 +64,13 @@
 		step = search.came_from[step]
 	return path
 
-/// Returns what stepping onto the tile costs, or 0 if the walk may not enter it.
-/proc/ai_api_cyborg_step_cost(mob/living/silicon/robot/borg, turf/next, turf/goal, list/access, flags)
-	if(!ai_api_cyborg_route_passable(borg, next, access, flags, next == goal))
+/// Returns what stepping from one tile onto the next costs, or 0 if the walk may not enter it. Notes in the search when a robot-blocking structure was refused.
+/proc/ai_api_cyborg_step_cost(mob/living/silicon/robot/borg, turf/next, turf/goal, list/access, flags, turf/from, datum/ai_api_cyborg_search/search)
+	if(!(flags & AI_API_BORG_ROUTE_IGNORE_OBSTACLES) && (ai_api_cyborg_marked_tile(borg, next) || (next != goal && ai_api_cyborg_obstacle_on(borg, next, from))))
+		if(search)
+			search.avoided_obstacle = TRUE
+		return 0
+	if(!ai_api_cyborg_route_passable(borg, next, access, flags, next == goal, from))
 		return 0
 	var/cost = 1
 	if(isspaceturf(next))
@@ -75,8 +81,8 @@
 			break
 	return cost
 
-/// Returns TRUE if the search may enter the turf: space the flags allow, no wall, no hazard (unless allowed), nothing solid but doors and creatures. The goal itself only has to meet the space rule.
-/proc/ai_api_cyborg_route_passable(mob/living/silicon/robot/borg, turf/candidate, list/access, flags, is_goal = FALSE)
+/// Returns TRUE if the search may enter the turf from the tile before it: space the flags allow, no wall, no hazard (unless allowed), nothing solid but doors, creatures and things whose own CanPass lets the cyborg in (a railing from its open side). The goal itself only has to meet the space rule.
+/proc/ai_api_cyborg_route_passable(mob/living/silicon/robot/borg, turf/candidate, list/access, flags, is_goal = FALSE, turf/from = null)
 	if(isspaceturf(candidate) && !ai_api_cyborg_space_allowed(candidate, flags))
 		return FALSE
 	if(is_goal)
@@ -89,7 +95,11 @@
 		if(!thing.density || ismob(thing))
 			continue
 		var/obj/machinery/door/door = thing
-		if(!istype(door) || !ai_api_cyborg_door_passable(door, access, flags))
+		if(istype(door))
+			if(!ai_api_cyborg_door_passable(door, access, flags))
+				return FALSE
+			continue
+		if(!from || !thing.CanPass(borg, get_dir(candidate, from)))
 			return FALSE
 	return TRUE
 

@@ -26,7 +26,7 @@
 	if(problem)
 		return error(problem)
 	var/range = round(get_number_arg(input, "range", 1, AI_API_AWARE_LOOK_MAX_RANGE) || AI_API_AWARE_LOOK_DEFAULT_RANGE)
-	var/target = get_text_arg(input, "target", AI_API_AWARE_MAX_QUERY_LENGTH)
+	var/target = isAI(viewer) ? get_text_arg(input, "target", AI_API_AWARE_MAX_QUERY_LENGTH) : null // A cyborg's look has no target: it sees from where it stands.
 	if(target)
 		problem = go_to_place(viewer, target)
 		if(problem)

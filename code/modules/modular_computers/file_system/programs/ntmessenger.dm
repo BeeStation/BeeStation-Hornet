@@ -298,11 +298,12 @@
 		return
 	return message
 
-/datum/computer_file/program/messenger/proc/send_message(mob/living/user, list/obj/item/modular_computer/targets, everyone = FALSE, fake_name = null, fake_job = null, multi_delay = 0)
+/// Sends a message to the targets. A message_text skips the text prompt: the AI API sends its silicons' messages that way.
+/datum/computer_file/program/messenger/proc/send_message(mob/living/user, list/obj/item/modular_computer/targets, everyone = FALSE, fake_name = null, fake_job = null, multi_delay = 0, message_text = null)
 	if(!length(targets))
 		return FALSE
 	var/target_name = length(targets) == 1 ? targets[1].saved_identification : "Everyone"
-	var/message = msg_input(user, target_name)
+	var/message = message_text || msg_input(user, target_name)
 	if(!message)
 		return FALSE
 	// notifying is done somewhere else, this is just a sanity check
@@ -425,6 +426,10 @@
 	//Maybe they are a pAI!
 	else if(computer)
 		L = get(computer, /mob/living/silicon)
+
+	if(issilicon(L))
+		var/mob/living/silicon/silicon_user = L
+		silicon_user.ai_api_receive_pda(signal)
 
 	if(L && L.stat < UNCONSCIOUS && L.is_literate())
 		var/reply = "(<a href='byond://?src=[REF(src)];choice=Message;skiprefresh=1;target=[signal.data["ref"]]'>Reply</a>)"

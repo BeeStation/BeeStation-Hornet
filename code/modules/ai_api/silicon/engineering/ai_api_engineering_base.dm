@@ -6,6 +6,8 @@
  * Not offered to the model itself, only its subtypes are.
  */
 /datum/ai_api_tool/awareness/engineering
+	/// Whether a name that is also an area's name gives the area's reading rather than one of the several devices called that. The air scan sets it.
+	var/prefer_area_reading = FALSE
 
 /// Returns the things the viewer sees by name, as an assoc list of label to thing. Nearest first.
 /datum/ai_api_tool/awareness/engineering/proc/get_named_view(mob/living/silicon/viewer)
@@ -39,10 +41,17 @@
 			candidates[label] = labelled[label]
 	var/list/matches = find_matches(assoc_to_keys(candidates), query)
 	if(length(matches) > 1)
-		return "\"[query]\" matches several things: [describe_candidates(matches)]. Use a longer or exact name, or give \"x,y\"."
+		return resolve_several(viewer, candidates, matches, query)
 	if(length(matches))
 		return candidates[matches[1]]
 	return resolve_in_cameras(viewer, query)
+
+/// Returns the nearest of several devices when the query is the name of an area they stand in, noting which, or text for an error that says how to pick one.
+/datum/ai_api_tool/awareness/engineering/proc/resolve_several(mob/living/silicon/viewer, list/candidates, list/matches, query)
+	if(!prefer_area_reading && length(ai_api_close_area_names(query)) == 1)
+		pending_note = "\"[query]\" is an area with [length(matches)] devices: using the nearest, [matches[1]]. Name another to trace a different network."
+		return candidates[matches[1]]
+	return "\"[query]\" matches several things: [describe_candidates(matches)]. Use a longer or exact name, or give \"x,y\"."
 
 /// Returns the thing a handle names if this tool can read it and the viewer sees its tile, else error text. handled is the result of lookup_handle.
 /datum/ai_api_tool/awareness/engineering/proc/resolve_handled(mob/living/silicon/viewer, handled)
@@ -100,8 +109,9 @@
 	var/list/labelled = get_named_view(viewer)
 	for(var/label in labelled)
 		var/area/seen_area = get_area(labelled[label])
-		if(seen_area && !areas[seen_area.name])
-			areas[seen_area.name] = seen_area
+		var/area_name = ai_api_display_name(seen_area?.name)
+		if(seen_area && !areas[area_name])
+			areas[area_name] = seen_area
 	return areas
 
 /// Returns the checks every engineering tool starts with: the viewer, or an error result if it cannot act. Returns the viewer on success.

@@ -27,4 +27,10 @@
 	var/datum/ai_api_job/job = open_job(goal_text || "Complete your objective", AI_API_OBJECTIVE_DONE_WHEN, AI_API_OBJECTIVE_CHECK_SECONDS)
 	job.objective = WEAKREF(objective)
 	var/clock_text = ai_api_time_is_short() ? " [ai_api_get_round_clock_text()] Time is short." : ""
-	job_brain.queue_event(AI_API_EVENT_JOB_NEW, "You have an objective that is not done: job [job.get_tag()] \"[job.goal]\".[clock_text] [AI_API_JOB_PLANNING_PROMPT]")
+	job_brain.queue_event(AI_API_EVENT_JOB_NEW, "You have an objective that is not done: job [job.get_tag()] \"[job.goal]\".[clock_text] [AI_API_JOB_PLANNING_PROMPT] [get_objective_law_prompt(job_brain)]")
+
+/// Returns what the AI's laws say about this job: law 0 requires it, or it may wait.
+/datum/ai_api_job_list/proc/get_objective_law_prompt(datum/ai_api_brain/silicon/job_brain)
+	var/mob/living/silicon/silicon_pawn = job_brain.pawn
+	silicon_pawn.laws_sanity_check()
+	return silicon_pawn.laws.zeroth ? AI_API_JOB_LAW_ZERO_PROMPT : AI_API_JOB_NO_ZERO_PROMPT

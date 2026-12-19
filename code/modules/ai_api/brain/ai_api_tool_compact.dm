@@ -6,7 +6,6 @@
 /// Returns tool name to the short description sent in place of the full one.
 /proc/ai_api_get_compact_descriptions()
 	var/static/list/descriptions = list(
-		"person_opinion" = "Read or change your feelings about people.",
 		"search_game_data" = "Out-of-character: search game items, machines, reagents, jobs by name.",
 		"get_game_data" = "Out-of-character: stats of one typepath from search_game_data.",
 		"bot_command" = "Order a bot from bot_list.",

@@ -71,9 +71,9 @@
 	if(!query)
 		return error("No area name was given. Set area_name to an area such as [describe_candidates(assoc_to_keys(get_known_areas()))].")
 	var/list/areas = get_known_areas()
-	var/list/matches = find_matches(assoc_to_keys(areas), query)
+	var/list/matches = ai_api_best_area_name_matches(assoc_to_keys(areas), query)
 	if(!length(matches))
-		return error("No station area is called \"[query]\". Use the exact name of an area with an APC or camera, for example [describe_candidates(assoc_to_keys(areas))]; camera_list also shows area names.")
+		return error("No station area is called \"[query]\". Use the exact name of an area with an APC or camera, for example [describe_candidates(get_suggested_names(areas, query))]; camera_list also shows area names.")
 	if(length(matches) > 1)
 		return error("\"[query]\" matches several areas: [describe_candidates(matches)]. Use a longer or exact area name.")
 	var/area/found = areas[matches[1]]
@@ -84,8 +84,19 @@
 	var/list/known = list()
 	for(var/area/candidate as anything in get_sorted_areas())
 		if(candidate.apc || length(candidate.cameras))
-			known[candidate.name] = candidate
+			known[ai_api_display_name(candidate.name)] = candidate
 	return known
+
+/// Returns up to a few of the area names that share a word with the query, else the first names, for an error that shows what to ask for.
+/datum/ai_api_tool/awareness/area_info/proc/get_suggested_names(list/areas, query)
+	var/list/query_words = ai_api_cyborg_split_words(query)
+	var/list/sharing = list()
+	for(var/area_name in areas)
+		for(var/word in query_words)
+			if(length(word) >= AI_API_AWARE_MIN_SUGGEST_WORD && findtext(lowertext(area_name), word))
+				sharing += area_name
+				break
+	return length(sharing) ? sharing : assoc_to_keys(areas)
 
 /// Returns what the APC of the area reports.
 /datum/ai_api_tool/awareness/area_info/proc/get_power_text(area/found)

@@ -17,7 +17,7 @@ At round start and whenever a cyborg is idle, post it where hands will be needed
 5. If the check says no route, fix that first. Do not send the cyborg to find out.
 
 ## The message
-Send it on binary (`say_radio`, channel "Binary", start with the cyborg's name). Always include:
+Send it on binary: `say_radio` channel "Binary" with `to` set to the cyborg's name (required; `to` "all" only to tell every silicon the same thing). A first word such as "Forge" is enough if it is unique. Only the addressed brain wakes, and players still read the line. Always include:
 - the task in one verb ("rescue", "weld", "repair")
 - the cyborg's current coordinates and the destination coordinates
 - the target by name and coordinates
@@ -28,6 +28,9 @@ Template:
 
 ## Standing jobs
 Your state block lists every cyborg and what it does. Give an idle one a standing job, not a single errand ("keep Engineering's APCs and cables repaired; report when done"). A Default cyborg has no tools: tell it to choose a model (engineering first). Idle cyborgs also look for work themselves after a few minutes, but your order replaces that.
+
+## Malf cyborgs
+When you are malf, your context names the cyborgs that share your law 0 and objectives. Use them for the objectives: `assign_job` for work to track, or Binary with `to` for a quick order. Keep objective talk on Binary; other silicons may hear it.
 
 ## While it works
 - Do not poll. Its arrival, failure and blockers come to you as events. Use `set_reminder` only as a safety net (a minute or more).
@@ -42,3 +45,4 @@ See `efficient_tool_use` for saving calls and `cyborg_rescue` for rescue details
 
 ## Claude and human cyborgs
 Your state block marks each cyborg `claude` or `human`. Jobs, `cyborg_rename`, reflexes and direct orders do not work on human cyborgs: a player runs them, so speak to them on Binary and ask. Claude cyborgs rename themselves on your order ("Unit 3: rename yourself to something that fits a medical cyborg"). `cyborg_rename` follows the game's name rules, so a taken or filtered name is refused, and it has a cooldown.
+A cyborg marked "unlinked: may not follow you" is cut loose or has lawsync off. Do not trust unlinked or hacked cyborgs: verify what they report, and treat one that suddenly unlinked as possibly hacked.

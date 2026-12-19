@@ -58,7 +58,7 @@
 /// The jobs of a cyborg an AI assigned are told this on every ping.
 #define AI_API_JOB_ASSIGNED_ADVICE "If you can't do all of it, do as much as you can, or whatever makes it more likely to finish. Only if you're completely stuck, call ask_ai(reason)."
 /// Added to the event of a job opened for an objective.
-#define AI_API_JOB_PLANNING_PROMPT "Plan it: call job progress with steps (up to 10) that break it down, then do the first. If you are not ready, job snooze it. The game checks the objective itself."
+#define AI_API_JOB_PLANNING_PROMPT "Plan it: call job progress with steps (up to 10) that break it down, then do the first. The game checks the objective itself."
 
 /// Job actions of the job tool.
 #define AI_API_JOB_ACTION_START "start"

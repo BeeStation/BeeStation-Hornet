@@ -54,25 +54,31 @@
 		parts += "disliked [english_list(disliked)]"
 	return length(parts) ? "[prefix] [parts.Join("; ")]." : ""
 
-/// Returns the AI's opinion line for a cyborg whose connected AI is played by Claude, or "" when it has none. Cyborgs keep no opinions of their own.
+/// Returns the opinion line for a cyborg: its connected AI's when that AI is played by Claude, else the cyborg's own. "" when there is nothing to say.
 /datum/ai_api_brain/cyborg/proc/get_opinion_text()
-	var/mob/living/silicon/robot/robot_pawn = pawn
-	if(!istype(robot_pawn) || !robot_pawn.connected_ai?.ai_api_brain)
-		return ""
-	return ai_api_get_opinions().get_context_text(ai_api_opinion_get_present_names(), AI_API_OPINION_LINE_CYBORG)
+	var/prefix = has_claude_ai() ? AI_API_OPINION_LINE_CYBORG : AI_API_OPINION_LINE_AI
+	return ai_api_opinion_store_of(src).get_context_text(ai_api_opinion_get_present_names(), prefix)
 
-/// Returns the text of the list action: the strongest likes, then the strongest dislikes.
-/datum/ai_api_opinions/proc/get_list_text()
+/**
+ * Returns the text of the list tool: which is liked, disliked or all, with up to count people per side, strongest first,
+ * each with the score and latest reason.
+ */
+/datum/ai_api_opinions/proc/get_list_text(which = AI_API_OPINION_WHICH_ALL, count = AI_API_OPINION_LIST_PER_SIDE)
 	var/list/ranked = get_ranked_names()
 	var/list/liked = list()
 	var/list/disliked = list()
 	for(var/name in ranked)
-		if(scores[name] >= AI_API_OPINION_NOTABLE && length(liked) < AI_API_OPINION_LIST_PER_SIDE)
+		if(scores[name] >= AI_API_OPINION_NOTABLE && length(liked) < count)
 			liked += describe_person(name)
 	for(var/i in length(ranked) to 1 step -1)
 		var/name = ranked[i]
-		if(scores[name] <= -AI_API_OPINION_NOTABLE && length(disliked) < AI_API_OPINION_LIST_PER_SIDE)
+		if(scores[name] <= -AI_API_OPINION_NOTABLE && length(disliked) < count)
 			disliked += describe_person(name)
+	var/list/sections = list()
+	if(which != AI_API_OPINION_WHICH_DISLIKED)
+		sections += "Liked:\n[length(liked) ? liked.Join("\n") : "nobody"]"
+	if(which != AI_API_OPINION_WHICH_LIKED)
+		sections += "Disliked:\n[length(disliked) ? disliked.Join("\n") : "nobody"]"
 	if(!length(liked) && !length(disliked))
 		return "You have no opinions of anyone yet."
-	return "Liked:\n[length(liked) ? liked.Join("\n") : "nobody"]\nDisliked:\n[length(disliked) ? disliked.Join("\n") : "nobody"]"
+	return sections.Join("\n")

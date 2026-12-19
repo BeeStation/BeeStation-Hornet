@@ -4,7 +4,7 @@
 #define AI_API_TURF_TARGET_HERE "here"
 
 /**
- * Returns list(turf, label) if the "target" argument names a tile (a direction, or "here"), otherwise null.
+ * Returns list(turf, label) if the "target" argument names a tile (a direction, "here" or "x,y"), otherwise null.
  *
  * Floors and walls are not things cyborg_look lists, so tools that click them (welder on a wall, tiles on plating,
  * cable on a floor) name the tile by direction instead, as cyborg_deconstruct does.
@@ -20,7 +20,7 @@
 	var/list/parsed = ai_api_cyborg_parse_coordinates(query)
 	if(parsed)
 		var/turf/tile = locate(clamp(parsed[1], 1, world.maxx), clamp(parsed[2], 1, world.maxy), borg.z)
-		return (tile && get_dist(borg, tile) <= 1) ? list(tile, "the [tile.name] at [ai_api_cyborg_coordinate_text(tile)]") : null // Only the tiles next to the cyborg can be clicked.
+		return tile ? list(tile, "the [tile.name] at [ai_api_cyborg_coordinate_text(tile)]") : null // A tile further away is walked up to, like a thing.
 	var/list/directions = AI_API_TURF_TARGET_DIRECTIONS
 	var/direction = directions[query]
 	if(!direction)

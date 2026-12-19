@@ -45,12 +45,20 @@
 		return "Only the AI's eye can look elsewhere. A cyborg looks from where it stands: move with cyborg_move_to."
 	var/turf/spot = get_query_turf(viewer, query, TRUE)
 	if(!spot)
-		return "\"[strip_html_simple(query, AI_API_AWARE_MAX_QUERY_LENGTH)]\" is not a place. Give coordinates \"x,y\", a #handle or an area name."
+		return describe_not_a_place(query)
 	if(follow_eye_to(viewer, spot))
 		return null
 	var/problem = pending_note
 	pending_note = null
 	return problem
+
+/// Returns why the query names no place the eye can go to: an area no camera covers, or nothing it knows.
+/datum/ai_api_tool/proc/describe_not_a_place(query)
+	var/list/areas = ai_api_find_areas(query)
+	if(length(areas))
+		var/area/found = areas[1]
+		return "[ai_api_display_name(found.name)] has no tile a camera covers, so your eye cannot go there. Call camera_list for the places cameras cover, or give coordinates \"x,y\" of a covered tile."
+	return "\"[strip_html_simple(query, AI_API_AWARE_MAX_QUERY_LENGTH)]\" is not a place. Give coordinates \"x,y\", a #handle or an area name."
 
 /// Puts the AI's eye on the thing the tool acts on, so spectators see it, and notes the move for the next result if the thing was out of the eye's view. Does nothing for a cyborg.
 /datum/ai_api_tool/proc/center_eye_on(mob/living/silicon/viewer, atom/target)

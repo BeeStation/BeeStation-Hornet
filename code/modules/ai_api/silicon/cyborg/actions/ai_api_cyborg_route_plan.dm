@@ -30,6 +30,8 @@
 	var/obj/structure/transit_tube/station/tube_to
 	/// Tiles of the path that are space with nothing to push off from: only thrusters get over them.
 	var/bare_space_steps = 0
+	/// TRUE if the search kept out a structure that stops robots but not the pathfinder, so the walk must follow this plan's tiles.
+	var/avoided_obstacle = FALSE
 
 /// Returns the plan for walking the cyborg to the goal tile.
 /proc/ai_api_cyborg_plan_route(mob/living/silicon/robot/borg, turf/goal)
@@ -48,6 +50,7 @@
 	var/list/access = ai_api_cyborg_access(borg)
 	var/flags = AI_API_BORG_ROUTE_ASSISTED_DOORS | ai_api_cyborg_space_flags(borg)
 	var/datum/ai_api_cyborg_search/search = ai_api_cyborg_run_search(borg, start, goal, access, flags)
+	plan.avoided_obstacle = search.avoided_obstacle
 	if(search.reached_goal)
 		plan.path = ai_api_cyborg_search_path(search, start, goal)
 		plan.finish(start)

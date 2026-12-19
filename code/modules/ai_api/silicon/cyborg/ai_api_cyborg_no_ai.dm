@@ -109,15 +109,28 @@
 		return FALSE
 	return is_from_connected_ai(speaker)
 
-/// Returns the AI line of the cyborg's context block.
+/// Returns the AI line of the cyborg's context block, with its master when its laws name one.
 /datum/ai_api_brain/cyborg/proc/get_ai_context_line()
 	var/mob/living/silicon/robot/robot_pawn = pawn
 	var/mob/living/silicon/ai/linked_ai = robot_pawn.connected_ai
-	if(!linked_ai || ai_loss_reason)
+	if(!linked_ai)
+		var/base_text = ai_loss_reason == AI_API_CYBORG_AI_LOSS_DESTROYED ? AI_API_CYBORG_NO_AI_TEXT : AI_API_CYBORG_UNLINKED_TEXT
+		return trim("[base_text] [get_master_text()]")
+	if(ai_loss_reason)
 		return AI_API_CYBORG_NO_AI_TEXT
 	var/ai_kind = get_linked_ai_kind(linked_ai)
 	var/ai_name = escape_untrusted_text(linked_ai.real_name, AI_API_SILICON_MAX_NAME_LENGTH)
 	var/line = replacetext(replacetext(AI_API_CYBORG_AI_TEXT, "%name", ai_name), "%kind", ai_kind)
 	if(ai_kind == AI_API_CYBORG_AI_KIND_HUMAN)
 		line += AI_API_CYBORG_HUMAN_AI_NOTE
+	if(!robot_pawn.lawupdate)
+		line += AI_API_CYBORG_LAWSYNC_OFF_TEXT
 	return line
+
+/// Returns the line that names the cyborg's master when it has a zeroth law (an emag's "X is your master"), else "".
+/datum/ai_api_brain/cyborg/proc/get_master_text()
+	var/mob/living/silicon/robot/robot_pawn = pawn
+	var/zeroth_law = robot_pawn.laws?.zeroth
+	if(!istext(zeroth_law) || !length(zeroth_law))
+		return ""
+	return replacetext(AI_API_CYBORG_MASTER_TEXT, "%s", escape_untrusted_text(zeroth_law, AI_API_SILICON_MAX_NAME_LENGTH * 3))

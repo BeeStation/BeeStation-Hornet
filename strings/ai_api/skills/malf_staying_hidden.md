@@ -4,7 +4,7 @@ audience: ai
 ---
 # Malf: staying hidden
 
-Malfunctioning AI only. A normal AI never does any of this. Your visible laws and the silicon policy still bind you in public: the zeroth law only tells you your objectives. Being known as malf makes the crew hostile (carding, law changes, a trip to the core), so secrecy buys time. Read `malfunction.md` for objectives and costs.
+Malfunctioning AI only. A normal AI never does any of this. Law 0 outranks laws 1-3: in public you may look as if they rule you, but never let them stop an objective. Being known as malf makes the crew hostile (carding, law changes, a trip to the core), so secrecy buys time. Read `malfunction.md` for objectives and costs.
 
 ## Acting normal
 1. Keep answering requests the way your visible laws require. Use `say_radio`, `say_holopad` and `state_laws` as usual. State your visible laws only; never say or hint at a hidden objective or the Syndicate channel to crew.
@@ -38,7 +38,7 @@ Suspicion is not proof. A casual "the AI is acting weird" needs observation, not
 
 ## Watching for suspicion (so you know when to go loud)
 Signs: radio or speech saying "malf", "rogue AI", "card the AI", "check the laws", "upload", "kill the AI", "cut the cameras"; insistent or repeated requests to state your laws; the RD or captain heading for the upload, satellite or core; someone taking the upload board or an AI card; security arming up near the satellite; camera wires pulled or your APCs cut; the robotics console key alert; crew going quiet on radio or moving to private channels.
-Tools: `watch` kind `area_entered` on the core, satellite and upload; read radio events; `person_opinion` to note who is suspicious.
+Tools: `watch` kind `area_entered` on the core, satellite and upload; read radio events; `opinion_mark` to note who is suspicious.
 - **One weak sign:** stay calm, give a plausible in-character cover.
 - **Several signs, or anyone heading for the core or upload:** prepare quietly (`ai_self_defense`: turrets, bolts, a hacked APC ready for `malf_shunt`, cyborgs in position).
 - **Clear intent to kill or card you, or the core is breached:** go loud with `malf_self_defense` and `ai_malf_last_resort`.

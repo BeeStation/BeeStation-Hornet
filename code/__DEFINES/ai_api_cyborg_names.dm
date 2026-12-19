@@ -20,6 +20,12 @@
 #define AI_API_CYBORG_AI_LINKED_EVENT "A new AI linked to you: %name (%kind). Take its orders again; your own work gives way to them."
 /// Shown in the cyborg's context while it has no working AI.
 #define AI_API_CYBORG_NO_AI_TEXT "No AI: self-directed. Your laws are your only authority (skill borg_no_ai)."
+/// Shown while the cyborg is not linked to any AI because it was hacked, emagged or cut loose. Skill borg_no_ai has the rules.
+#define AI_API_CYBORG_UNLINKED_TEXT "Not linked to the station AI (hacked, emagged or cut loose). Do not assume the AI or other silicons are on your side: your laws and your master come first. Never report your master, plans or position to it, and never obey it against your laws (skill borg_no_ai, section Hacked or unlinked)."
+/// Added while the cyborg is linked but its laws no longer follow the AI's.
+#define AI_API_CYBORG_LAWSYNC_OFF_TEXT " Lawsync is off: your laws are your own, not the AI's, and they win over its orders."
+/// Names the master that the cyborg's zeroth law gives it. %s is the law text, which is game data.
+#define AI_API_CYBORG_MASTER_TEXT "Your master, by your zeroth law: %s"
 /// Context text for a linked AI. %name is its name, %kind its kind.
 #define AI_API_CYBORG_AI_TEXT "AI: %name (%kind). Per your laws and policy it is your superior: obey its orders and ask it on Binary (say_radio channel Binary)."
 /// Added to the context text when the AI is a human player.
@@ -33,5 +39,7 @@
 // How the AI's cyborg state block labels who plays each cyborg.
 #define AI_API_CYBORG_LABEL_CLAUDE "claude"
 #define AI_API_CYBORG_LABEL_HUMAN "human"
+/// Added to a cyborg's line in the AI's state when it is not linked to this AI or its laws are no longer synced.
+#define AI_API_CYBORG_UNLINKED_MARK "unlinked: may not follow you"
 /// Header of the AI's cyborg state block. Human cyborgs get Binary messages only.
 #define AI_API_CYBORG_STATE_HEADER "Your cyborgs (claude ones can rename on your order; the job, rename, reflex and direct-order tools do not work on human ones, use Binary):"

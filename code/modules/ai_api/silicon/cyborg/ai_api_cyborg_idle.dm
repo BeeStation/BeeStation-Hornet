@@ -66,7 +66,7 @@
 	var/default_note = is_default_model() ? " It has no model yet. [get_existing_models_text()] Tell it which to choose." : ""
 	var/borg_name = ai_brain.escape_untrusted_text(robot_pawn.real_name, AI_API_SILICON_MAX_NAME_LENGTH)
 	var/area_name = ai_brain.escape_untrusted_text(get_area_name(robot_pawn, TRUE), AI_API_SILICON_MAX_NAME_LENGTH)
-	ai_brain.queue_event(AI_API_EVENT_CYBORG_IDLE, "[borg_name] is idle in [area_name]; give it a job.[default_note]")
+	ai_brain.queue_event(AI_API_EVENT_CYBORG_IDLE, "[borg_name] is idle in [area_name]. Give it work or a need, or leave it.[default_note]")
 
 /// Returns TRUE while the cyborg has the Default model, which holds almost no tools.
 /datum/ai_api_brain/cyborg/proc/is_default_model()

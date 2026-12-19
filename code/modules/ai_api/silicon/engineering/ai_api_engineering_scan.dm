@@ -7,6 +7,7 @@
 /datum/ai_api_tool/awareness/engineering/atmos_scan
 	name = "atmos_scan"
 	description = "Read the gas of something you see, like an analyzer: pressure, temperature, gas shares. Target: atmos device (a reading per port) or area name."
+	prefer_area_reading = TRUE
 
 /datum/ai_api_tool/awareness/engineering/atmos_scan/build_input_schema()
 	return make_schema(list("target" = text_property("Atmos device name, or an area name with an air alarm.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))

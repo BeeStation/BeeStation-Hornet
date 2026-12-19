@@ -65,28 +65,16 @@
 	ai.eyeobj.setLoc(spot)
 	return get_turf(ai.eyeobj) == spot
 
-/// Returns the walkable tile, on the same level as from_turf and nearest to it, of the one area whose name is the query (exactly, or by a unique start). Null if no or several areas match. With only_covered, only tiles the cameras show count.
+/// Returns the walkable tile, on the same level as from_turf and nearest to it, of the one area name the query best matches (see ai_api_find_areas(); the area's display name, apostrophes included). Null if no or several names match, or no tile qualifies. With only_covered, only tiles the cameras show count.
 /proc/ai_api_area_turf(query, turf/from_turf, only_covered = FALSE)
-	var/lowered = lowertext(query)
-	var/area/found
-	for(var/area/candidate as anything in get_sorted_areas())
-		var/lowered_name = lowertext(candidate.name)
-		if(lowered_name == lowered)
-			found = candidate
-			break
-		if(findtext(lowered_name, lowered) == 1)
-			if(found && found.name != candidate.name)
-				return null
-			found = candidate
-	if(!found)
-		return null
 	var/turf/nearest
-	for(var/turf/candidate in found.get_turfs_by_zlevel(from_turf.z)) // Areas keep turfs in lists by level, not in contents.
-		if(candidate.z != from_turf.z || candidate.density)
-			continue
-		if(nearest && get_dist(from_turf, candidate) >= get_dist(from_turf, nearest))
-			continue
-		if(only_covered && !ai_api_turf_covered(candidate))
-			continue
-		nearest = candidate
+	for(var/area/found as anything in ai_api_find_areas(query))
+		for(var/turf/candidate in found.get_turfs_by_zlevel(from_turf.z)) // Areas keep turfs in lists by level, not in contents.
+			if(candidate.z != from_turf.z || candidate.density)
+				continue
+			if(nearest && get_dist(from_turf, candidate) >= get_dist(from_turf, nearest))
+				continue
+			if(only_covered && !ai_api_turf_covered(candidate))
+				continue
+			nearest = candidate
 	return nearest

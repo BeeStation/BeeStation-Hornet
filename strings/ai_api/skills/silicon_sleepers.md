@@ -19,3 +19,5 @@ The `sleeper` tool reads a sleeper in view (name, `#handle` or "x,y"): door, occ
 - An emagged (scrambled) sleeper injects a RANDOM vial whatever you pick. The read says so.
 - No power or a broken machine refuses everything. A blocked vial means they already hold too much of it.
 - Laws: healing is fine. Sedating or trapping a human against their will needs laws that allow it (malf, or a law that names them); otherwise it harms them.
+- A cyborg must never close the door while standing on the sleeper's tile: it would shut itself in (the tool refuses). Step beside it first. If shut in anyway, `sleeper` with `door`, or `cyborg_leave_station`, gets it out.
+- Target the sleeper by name, `#handle`, bare handle number or "x,y".

@@ -48,7 +48,7 @@
 	. = ..()
 	TEST_ASSERT(AI_API_BINARY_CHANNEL in ai_brain.get_channel_names(), "The AI must be able to speak on Binary.")
 	var/datum/ai_api_tool/silicon_speech/say_radio/tool = allocate(/datum/ai_api_tool/silicon_speech/say_radio)
-	var/datum/ai_api_tool_result/result = tool.execute(ai_brain, list("channel" = AI_API_BINARY_CHANNEL, "message" = AI_API_BINARY_TEST_ORDER))
+	var/datum/ai_api_tool_result/result = tool.execute(ai_brain, list("channel" = AI_API_BINARY_CHANNEL, "message" = AI_API_BINARY_TEST_ORDER, "to" = AI_API_BINARY_TEST_BORG_NAME))
 	TEST_ASSERT(!result.is_error, "Speaking on Binary must succeed, got: [result.text]")
 	TEST_ASSERT_EQUAL(length(borg_brain.events), 1, "The cyborg brain must get the binary line from its AI.")
 	var/datum/ai_api_event/heard = borg_brain.events[1]
@@ -82,7 +82,7 @@
 	TEST_ASSERT(findtext(ai_heard.to_text(), AI_API_BINARY_LINK_OTHER_SILICON), "The AI event must mark the silicon as not linked.")
 	TEST_ASSERT(findtext(borg_heard.to_text(), AI_API_BINARY_LINK_OTHER_SILICON), "The cyborg event must mark the silicon as not linked.")
 
-/// A crew member cannot talk on or hear binary, and chatter that names nobody is not queued for a cyborg.
+/// A crew member cannot talk on or hear binary. A human cyborg's line has no route, because humans cannot address, so it wakes every Claude silicon.
 /datum/unit_test/ai_api_binary/crew_and_chatter
 
 /datum/unit_test/ai_api_binary/crew_and_chatter/Run()
@@ -90,7 +90,8 @@
 	var/mob/living/carbon/human/crew = allocate(/mob/living/carbon/human/consistent, run_loc_floor_bottom_left)
 	TEST_ASSERT(!crew.binarycheck(), "A human without an implant must not hear binary.")
 	stranger.robot_talk("Anyone there?")
-	TEST_ASSERT_EQUAL(length(borg_brain.events), 0, "Binary chatter that names no cyborg must not cost the cyborg tokens.")
+	TEST_ASSERT_EQUAL(length(borg_brain.events), 1, "A human cyborg's Binary line without a route wakes a Claude cyborg.")
+	TEST_ASSERT_EQUAL(length(ai_brain.events), 1, "A human cyborg's Binary line without a route wakes the Claude AI.")
 
 #undef AI_API_BINARY_TEST_CKEY
 #undef AI_API_BINARY_TEST_BORG_NAME

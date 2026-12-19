@@ -89,9 +89,9 @@ GLOBAL_LIST_EMPTY(ai_api_power_net_ids)
 		cables += cable
 	return cables
 
-/// Returns a name that is safe to put in a result: no markup and not too long.
+/// Returns a name that is safe to put in a result: no markers or markup and not too long.
 /datum/ai_api_tool/awareness/power/proc/clean_name(name)
-	return strip_html_simple("[name]", AI_API_POWER_MAX_NAME_LENGTH)
+	return copytext(ai_api_display_name(name), 1, AI_API_POWER_MAX_NAME_LENGTH)
 
 /// Returns the direction a word names, NONE for the tile the viewer is on, or null if the word is not a direction.
 /datum/ai_api_tool/awareness/power/proc/parse_direction(word)

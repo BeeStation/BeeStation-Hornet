@@ -75,7 +75,7 @@ GLOBAL_VAR(ai_api_job_timer)
 
 /// Returns the text of a ping: what the job is, how long it has been open, what is left and what to do.
 /datum/ai_api_job/proc/get_ping_text(overdue)
-	var/list/parts = list("Job [get_tag()] \"[goal]\": [get_minutes_open()] min open.")
+	var/list/parts = list("Job [get_tag()] \"[goal]\"[objective ? " [AI_API_TIERS_OBJECTIVE_MARK]" : ""]: [get_minutes_open()] min open.")
 	if(overdue)
 		parts += "No progress for [unanswered_pings - 1] checks: it is overdue."
 	parts += "Done when: [done_when]."

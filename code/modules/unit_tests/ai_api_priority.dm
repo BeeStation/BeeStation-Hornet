@@ -123,8 +123,9 @@
 	tool.execute(ai_brain, input)
 	TEST_ASSERT_EQUAL(length(borg_brain.events), 3, "A line for all wakes every silicon.")
 	input -= "to"
-	tool.execute(ai_brain, input)
-	TEST_ASSERT_EQUAL(length(borg_brain.events), 4, "A line without to counts as all.")
+	var/datum/ai_api_tool_result/missing = tool.execute(ai_brain, input)
+	TEST_ASSERT(missing.is_error, "A Binary line without to is refused.")
+	TEST_ASSERT_EQUAL(length(borg_brain.events), 3, "A refused line wakes nobody.")
 
 /// The AI hears an unimportant report of a Claude cyborg at low priority, an important one at normal priority.
 /datum/unit_test/ai_api_binary/addressed_priority/proc/check_report_priority(datum/ai_api_tool/silicon_speech/say_radio/tool)
@@ -151,11 +152,11 @@
 /// Wrong arguments come back as errors that say how to use the tool.
 /datum/unit_test/ai_api_binary/addressed_priority/proc/check_bad_arguments(datum/ai_api_tool/silicon_speech/say_radio/tool)
 	var/datum/ai_api_tool_result/unknown = tool.execute(ai_brain, list("channel" = AI_API_BINARY_CHANNEL, "message" = "x", "to" = "Nobody Atall"))
-	TEST_ASSERT(unknown.is_error && findtext(unknown.text, "Use all or one of"), "An unknown name lists the valid ones, got: [unknown.text]")
+	TEST_ASSERT(unknown.is_error && findtext(unknown.text, "Use a name"), "An unknown name lists the valid ones, got: [unknown.text]")
 	var/datum/ai_api_tool_result/bad_channels = tool.execute(ai_brain, list("channel" = RADIO_CHANNEL_COMMON, "channels" = list("Not A Channel"), "message" = "x"))
 	TEST_ASSERT(bad_channels.is_error, "An unknown extra channel is an error.")
 	var/before = length(borg_brain.events)
-	var/datum/ai_api_tool_result/both = tool.execute(ai_brain, list("channel" = RADIO_CHANNEL_COMMON, "channels" = list(AI_API_BINARY_CHANNEL), "message" = "News."))
+	var/datum/ai_api_tool_result/both = tool.execute(ai_brain, list("channel" = RADIO_CHANNEL_COMMON, "channels" = list(AI_API_BINARY_CHANNEL), "message" = "News.", "to" = AI_API_BINARY_TARGET_ALL))
 	TEST_ASSERT(!both.is_error && findtext(both.text, RADIO_CHANNEL_COMMON) && findtext(both.text, AI_API_BINARY_CHANNEL), "One message can go to several channels, got: [both.text]")
 	TEST_ASSERT_EQUAL(length(borg_brain.events), before + 1, "The binary part of a several channel message is heard once.")
 

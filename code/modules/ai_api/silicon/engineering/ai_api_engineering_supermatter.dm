@@ -55,13 +55,35 @@
 		crystals[unique] = crystal
 	return crystals
 
-/// Returns the crystals whose label contains the query, ignoring case.
+/// Returns the crystals the query names: those whose label contains it, else those in or near the area it names, else the only crystal there is.
 /datum/ai_api_tool/awareness/engineering/supermatter_status/proc/filter_crystals(list/crystals, query)
 	var/list/matching = list()
+	var/query_key = ai_api_name_key(query)
 	for(var/label in crystals)
-		if(findtext(lowertext(label), lowertext(query)))
+		if(findtext(ai_api_name_key(label), query_key))
 			matching[label] = crystals[label]
+	if(length(matching))
+		return matching
+	matching = filter_crystals_by_area(crystals, query)
+	if(!length(matching) && length(crystals) == 1)
+		return crystals
 	return matching
+
+/// Returns the crystals in the area the query names, else the crystals within a set range of it, else none.
+/datum/ai_api_tool/awareness/engineering/supermatter_status/proc/filter_crystals_by_area(list/crystals, query)
+	var/list/named_areas = ai_api_find_areas(query)
+	var/list/inside = list()
+	var/list/near = list()
+	for(var/label in crystals)
+		var/obj/machinery/power/supermatter_crystal/crystal = crystals[label]
+		if(get_area(crystal) in named_areas)
+			inside[label] = crystal
+			continue
+		var/turf/crystal_turf = get_turf(crystal)
+		var/turf/area_turf = crystal_turf ? ai_api_area_turf(query, crystal_turf) : null
+		if(area_turf && get_dist(area_turf, crystal_turf) <= AI_API_NAME_AREA_CRYSTAL_RANGE)
+			near[label] = crystal
+	return length(inside) ? inside : near
 
 /// Returns the full reading of each crystal.
 /datum/ai_api_tool/awareness/engineering/supermatter_status/proc/describe_all(list/crystals)

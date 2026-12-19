@@ -2,7 +2,7 @@
  * Machine broadcasts and station announcements for the AI.
  *
  * Players and Claude-played silicons are the only speakers worth an event, but some machines broadcast things the AI must know:
- * the robotics console reporting a stolen upload key, the supermatter reporting its integrity, a comms console alert.
+ * the supermatter reporting its integrity, a comms console alert.
  * A machine line is queued when a machine says it on a station radio channel (one the AI hears, so it already reached the station). Machines are chatty, so every
  * alert goes through a limiter: the same alert (numbers ignored) is queued once per window and the latest value replaces the
  * queued one, and one machine queues only a few different alerts per window.

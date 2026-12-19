@@ -59,10 +59,14 @@
 	brain.hear_speech(silicon_speaker, language, "Quasar 4471, report in.", FREQ_AI_PRIVATE)
 	brain.hear_speech(silicon_speaker, language, "Quasar 4471, report in.", FREQ_COMMON)
 	TEST_ASSERT_EQUAL(length(brain.events), 0, "Radio lines must be ignored by the cyborg.")
+	silicon_speaker.ai_api_brain = allocate(/datum/ai_api_brain/cyborg) // A Claude silicon: it can address, so unrouted chatter is ignored.
 	brain.hear_binary(silicon_speaker, "Hello everyone.")
-	TEST_ASSERT_EQUAL(length(brain.events), 0, "Unaddressed binary lines must be ignored.")
+	TEST_ASSERT_EQUAL(length(brain.events), 0, "Unaddressed binary lines between Claude silicons must be ignored.")
 	brain.hear_binary(silicon_speaker, "Quasar 4471, report in.")
-	TEST_ASSERT_EQUAL(length(brain.events), 1, "A binary line from a silicon that names the cyborg must be queued.")
+	TEST_ASSERT_EQUAL(length(brain.events), 1, "A binary line from a Claude silicon that names the cyborg must be queued.")
+	silicon_speaker.ai_api_brain = null
+	brain.hear_binary(silicon_speaker, "Hello everyone.")
+	TEST_ASSERT_EQUAL(length(brain.events), 2, "A human cyborg cannot address a brain, so its unrouted line wakes the cyborg.")
 
 /// Checks that a crew member heard on binary (an implant) is labelled as not a silicon and never as an order.
 /datum/unit_test/ai_api_cyborg_brain/overheard_binary
