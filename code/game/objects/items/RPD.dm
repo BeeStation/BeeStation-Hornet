@@ -422,7 +422,7 @@ GLOBAL_LIST_INIT(transit_tube_recipes, list(
 
 	//So that changing the menu settings doesn't affect the pipes already being built.
 	var/queued_pipe_type = recipe.id
-	var/queued_pipe_dir = p_dir
+	var/queued_pipe_dir = world_pipe_dir(user)
 	var/queued_pipe_flipped = p_flipped
 
 	//Unwrench pipe before we build one over/paint it, but only if we're not already running a do_after on it already to prevent a potential runtime.
@@ -442,6 +442,8 @@ GLOBAL_LIST_INIT(transit_tube_recipes, list(
 		return TRUE
 
 	if(mode & REPROGRAM_MODE)
+		// The UI toggles are screen directions; smart pipes store world directions.
+		var/world_init_dir = world_init_dirs(user)
 		// If this is a placed smart pipe, try to reprogram it
 		var/obj/machinery/atmospherics/pipe/smart/target_smart_pipe = attack_target
 		if(istype(target_smart_pipe))
@@ -449,11 +451,11 @@ GLOBAL_LIST_INIT(transit_tube_recipes, list(
 				balloon_alert(user, "has no unconnected directions!")
 				return TRUE
 			var/old_init_dir = target_smart_pipe.get_init_directions()
-			if(old_init_dir == p_init_dir)
+			if(old_init_dir == world_init_dir)
 				balloon_alert(user, "already configured!")
 				return TRUE
 			// Check for differences in unconnected directions
-			var/target_differences = (p_init_dir ^ old_init_dir) & ~target_smart_pipe.connections
+			var/target_differences = (world_init_dir ^ old_init_dir) & ~target_smart_pipe.connections
 			if(!target_differences)
 				balloon_alert(user, "already configured for its directions!")
 				return TRUE
@@ -471,7 +473,7 @@ GLOBAL_LIST_INIT(transit_tube_recipes, list(
 			var/current_init_dir = target_smart_pipe.get_init_directions()
 			// Access p_init_dir directly. The RPD can change target layer and initializable directions (though not pipe type or dir) while working to dispense and connect a component,
 			// and have it reflected in the final result. Reprogramming should be similarly consistent.
-			var/new_init_dir = (current_init_dir & ~target_differences) | (p_init_dir & target_differences)
+			var/new_init_dir = (current_init_dir & ~target_differences) | (world_init_dirs(user) & target_differences)
 			// Don't make a smart pipe with only one connection
 			if(ISSTUB(new_init_dir))
 				balloon_alert(user, "no one directional pipes allowed!")
@@ -498,15 +500,16 @@ GLOBAL_LIST_INIT(transit_tube_recipes, list(
 					connected_device.atmos_init()
 					connected_device.add_member(target_smart_pipe)
 				SSair.add_to_rebuild_queue(target_smart_pipe)
-			// Finally, update our internal state - update_pipe_icon also updates dir and connections
-			target_smart_pipe.update_pipe_icon()
+			// Finally, update our internal state - update_pipe_icon also updates dir and connections.
+			// Go through update_icon so the Brandish connection overlay is rebound as well.
+			target_smart_pipe.update_icon(UPDATE_ICON)
 			user.visible_message(span_notice("[user] reprograms  the [target_smart_pipe]."), span_notice("You reprogram  the [target_smart_pipe]."))
 			return TRUE
 		// If this is an unplaced smart pipe, try to reprogram it
 		var/obj/item/pipe/quaternary/target_unsecured_pipe = attack_target
 		if(istype(target_unsecured_pipe) && ispath(target_unsecured_pipe.pipe_type, /obj/machinery/atmospherics/pipe/smart))
 			// An unplaced pipe never has any existing connections, so just directly assign the new configuration
-			target_unsecured_pipe.p_init_dir = p_init_dir
+			target_unsecured_pipe.p_init_dir = world_init_dir
 			target_unsecured_pipe.update()
 			return TRUE
 
@@ -596,6 +599,18 @@ GLOBAL_LIST_INIT(transit_tube_recipes, list(
 	balloon_alert(user, "upgrade installed")
 	qdel(rpd_disk)
 
+/// The UI previews are drawn with screen north up, so a chosen direction is
+/// what the user sees on screen. Convert it for the user's camera facing.
+/obj/item/pipe_dispenser/proc/world_pipe_dir(mob/user)
+	switch(recipe.dirtype)
+		if(PIPE_ONEDIR, PIPE_ONEDIR_FLIPPABLE)
+			return p_dir
+	return camera_screen_dir_to_world(p_dir, camera_facing_of(user))
+
+/// Smart pipe connection toggles, converted from screen to world directions.
+/obj/item/pipe_dispenser/proc/world_init_dirs(mob/user)
+	return camera_screen_dirs_to_world(p_init_dir, camera_facing_of(user))
+
 /obj/item/pipe_dispenser/proc/activate()
 	playsound(get_turf(src), 'sound/items/deconstruct.ogg', 50, 1)
 
@@ -614,7 +629,7 @@ GLOBAL_LIST_INIT(transit_tube_recipes, list(
 /obj/item/pipe_dispenser/proc/do_pipe_build(atom/atom_to_target, mob/user)
 	//So that changing the menu settings doesn't affect the pipes already being built.
 	var/queued_pipe_type = recipe.id
-	var/queued_pipe_dir = p_dir
+	var/queued_pipe_dir = world_pipe_dir(user)
 	var/queued_pipe_flipped = p_flipped
 
 	var/can_make_pipe = check_can_make_pipe(atom_to_target)
@@ -651,7 +666,7 @@ GLOBAL_LIST_INIT(transit_tube_recipes, list(
 				queued_pipe_dir,
 				null,
 				GLOB.pipe_paint_colors[paint_color],
-				ispath(queued_pipe_type, /obj/machinery/atmospherics/pipe/smart) ? p_init_dir : null,
+				ispath(queued_pipe_type, /obj/machinery/atmospherics/pipe/smart) ? world_init_dirs(user) : null,
 			)
 			if(queued_pipe_flipped && istype(pipe_type, /obj/item/pipe/trinary/flippable))
 				var/obj/item/pipe/trinary/flippable/new_flippable_pipe = pipe_type

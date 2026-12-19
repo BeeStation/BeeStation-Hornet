@@ -36,8 +36,7 @@
 	for(var/area/A as anything in get_areas(/area, user.z))
 		for(var/turf/closed/mineral/M in A)
 			if(M.scan_state)
-				var/obj/effect/temp_visual/mining_overlay/C = new /obj/effect/temp_visual/mining_overlay(M)
-				C.icon_state = M.scan_state
+				new /obj/effect/temp_visual/mining_overlay(M, M.scan_state)
 	//qdel(src)
 
 /obj/item/t_scanner/adv_mining_scanner
@@ -103,8 +102,7 @@
 				var/obj/effect/temp_visual/mining_overlay/oldC = locate(/obj/effect/temp_visual/mining_overlay) in M
 				if(oldC)
 					qdel(oldC)
-				var/obj/effect/temp_visual/mining_overlay/C = new /obj/effect/temp_visual/mining_overlay(M)
-				C.icon_state = M.scan_state
+				new /obj/effect/temp_visual/mining_overlay(M, M.scan_state)
 		sleep(1)
 
 /proc/pulse_effect(turf/T, range = world.view)
@@ -135,10 +133,16 @@
 	icon = 'icons/effects/ore_visuals.dmi' //the icon states here have a 1 alpha pixel on all corners to make it render outside line of sight
 	appearance_flags = NONE //to avoid having TILE_BOUND in the flags, so that the 480x480 icon states let you see it no matter where you are
 	duration = 35
-	pixel_x = -224
-	pixel_y = -224
+	// Canvas origin of the 480x480 state: screen axes, so it stays centred on the
+	// turf for every camera facing (pixel_x/y would rotate with the map).
+	pixel_w = -224
+	pixel_z = -224
 
-/obj/effect/temp_visual/mining_overlay/Initialize(mapload)
+/// The ore state is set before the fade starts: changing icon_state while the
+/// fade runs left the screen-origin canvas invisible for the whole fade.
+/obj/effect/temp_visual/mining_overlay/Initialize(mapload, scan_state)
+	if(scan_state)
+		icon_state = scan_state
 	. = ..()
 	animate(src, alpha = 0, time = duration, easing = EASE_IN)
 
@@ -147,8 +151,9 @@
 	layer = FLASH_LAYER
 	icon = 'icons/effects/mining_scanner.dmi' //the icon state here has a 1 alpha pixel on all corners to make it render outside line of sight
 	appearance_flags = NONE
-	pixel_x = -224
-	pixel_y = -224
+	// Screen-axis canvas origin; see mining_overlay.
+	pixel_w = -224
+	pixel_z = -224
 	duration = 3
 	alpha = 100
 	icon_state = "mining_scan"

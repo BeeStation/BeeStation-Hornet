@@ -39,6 +39,43 @@
 /proc/camera_world_angle_to_screen(angle, facing = NORTH)
 	return angle - dir2angle(facing)
 
+/// Facing of the map as `viewer` sees it. Brandish and the normal-view
+/// direction trait both rotate through client.dir; anything else is NORTH.
+/proc/camera_facing_of(mob/viewer)
+	return viewer?.client?.dir || NORTH
+
+/// Direction that a world direction appears as on the viewer's screen.
+/// turn() is counter-clockwise while dir2angle() is clockwise, so the
+/// world-to-screen rotation is a positive turn. Diagonals rotate with it.
+/proc/camera_world_dir_to_screen(direction, facing = NORTH)
+	if(!direction || !facing || facing == NORTH)
+		return direction
+	return turn(direction, dir2angle(facing))
+
+/// World direction for a direction the viewer chose on screen (UI arrows).
+/proc/camera_screen_dir_to_world(direction, facing = NORTH)
+	if(!direction || !facing || facing == NORTH)
+		return direction
+	return turn(direction, -dir2angle(facing))
+
+/// Bitmask of cardinals: rotate each set bit from screen to world.
+/proc/camera_screen_dirs_to_world(directions, facing = NORTH)
+	if(!directions || !facing || facing == NORTH)
+		return directions
+	. = NONE
+	for(var/cardinal in GLOB.cardinals)
+		if(directions & cardinal)
+			. |= camera_screen_dir_to_world(cardinal, facing)
+
+/// Bitmask of cardinals: rotate each set bit from world to screen.
+/proc/camera_world_dirs_to_screen(directions, facing = NORTH)
+	if(!directions || !facing || facing == NORTH)
+		return directions
+	. = NONE
+	for(var/cardinal in GLOB.cardinals)
+		if(directions & cardinal)
+			. |= camera_world_dir_to_screen(cardinal, facing)
+
 /// screen-loc pixel coordinates measured from the map's bottom-left corner.
 /proc/camera_screen_pixels(list/modifiers)
 	var/location = LAZYACCESS(modifiers, SCREEN_LOC)

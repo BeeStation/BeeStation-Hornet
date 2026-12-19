@@ -154,7 +154,8 @@ GLOBAL_LIST_EMPTY(GPS_list)
 		signal["coords"] = "[pos.x], [pos.y], [pos.get_virtual_z_level()]"
 		if(pos.get_virtual_z_level() == curr.get_virtual_z_level()) //Distance/Direction calculations for same z-level only
 			signal["dist"] = max(get_dist(curr, pos), 0) //Distance between the src and remote GPS turfs
-			signal["degrees"] = round(get_angle(curr, pos)) //0-360 degree directional bearing, for more precision.
+			// Bearing arrow in the UI; draw it relative to the viewer's camera.
+			signal["degrees"] = round(SIMPLIFY_DEGREES(camera_world_angle_to_screen(get_angle(curr, pos), camera_facing_of(user))))
 		signals += list(signal) //Add this signal to the list of signals
 	data["signals"] = signals
 	return data

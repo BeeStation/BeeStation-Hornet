@@ -27,6 +27,8 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "AirlockElectronics")
+		// The direction toggles are drawn relative to the camera; refresh them when it turns.
+		ui.set_autoupdate(TRUE)
 		ui.open()
 
 /obj/item/electronics/airlock/ui_static_data(mob/user)
@@ -53,11 +55,12 @@
 	data["regions"] = regions
 	return data
 
-/obj/item/electronics/airlock/ui_data()
+/obj/item/electronics/airlock/ui_data(mob/user)
 	var/list/data = list()
 	data["accesses"] = accesses
 	data["oneAccess"] = one_access
-	data["unres_direction"] = unres_sides
+	// The North/South/East/West toggles are read as screen directions.
+	data["unres_direction"] = camera_world_dirs_to_screen(unres_sides, camera_facing_of(user))
 	data["passedName"] = passed_name
 	data["passedCycleId"] = passed_cycle_id
 	return data
@@ -84,7 +87,7 @@
 				accesses -= access
 			. = TRUE
 		if("direc_set")
-			var/unres_direction = text2num(params["unres_direction"])
+			var/unres_direction = camera_screen_dirs_to_world(text2num(params["unres_direction"]), camera_facing_of(usr))
 			unres_sides ^= unres_direction //XOR, toggles only the bit that was clicked
 			. = TRUE
 		if("grant_region")

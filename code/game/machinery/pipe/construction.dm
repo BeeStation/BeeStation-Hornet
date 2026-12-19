@@ -310,7 +310,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/pipe)
 					// We only get here if both smart pipes have two directions.
 					p_init_dir = opposing_dir
 					other_smart_pipe.set_init_directions(other_smart_pipe.connections)
-					other_smart_pipe.update_pipe_icon()
+					other_smart_pipe.update_icon(UPDATE_ICON) // Also rebinds the Brandish connection overlay.
 					return TRUE
 				// We're left with one or no available directions if we look at the complement of the other smart pipe's live connections.
 				// There's nothing further we can do.
@@ -327,7 +327,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/pipe)
 						return FALSE
 					p_init_dir = NORTH|SOUTH
 					other_smart_pipe.set_init_directions(EAST|WEST)
-					other_smart_pipe.update_pipe_icon()
+					other_smart_pipe.update_icon(UPDATE_ICON) // Also rebinds the Brandish connection overlay.
 					return TRUE
 				if (NSCOMPONENT(other_smart_pipe.dir))
 					if ((EAST|WEST) & ~p_init_dir)
@@ -338,7 +338,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/pipe)
 						return FALSE
 					p_init_dir = EAST|WEST
 					other_smart_pipe.set_init_directions(NORTH|SOUTH)
-					other_smart_pipe.update_pipe_icon()
+					other_smart_pipe.update_icon(UPDATE_ICON) // Also rebinds the Brandish connection overlay.
 					return TRUE
 			return FALSE
 		// We're not dealing with another smart pipe. See if we can become the complement of the conflicting machine.
@@ -358,7 +358,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/pipe)
 		if (ISNOTSTUB(opposing_dir))
 			// At least two directions remain for that smart pipe, reconfigure it
 			other_smart_pipe.set_init_directions(opposing_dir)
-			other_smart_pipe.update_pipe_icon()
+			other_smart_pipe.update_icon(UPDATE_ICON) // Also rebinds the Brandish connection overlay.
 			return TRUE
 		return FALSE
 	// No smart pipes involved, the conflict can't be solved this way.

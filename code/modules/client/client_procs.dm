@@ -604,6 +604,7 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		if(mob?.observers)
 			mob.sync_brandish_observers()
 		rotate_camera_parallax(old_dir, newdir)
+		refresh_navigation_images()
 		var/atom/movable/screen/fullscreen/near_light = mob?.screens["lighting_backdrop_seenear"]
 		near_light?.update_for_camera(src)
 

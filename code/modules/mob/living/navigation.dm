@@ -5,6 +5,29 @@
 /client
 	/// Images of the path created by navigate().
 	var/list/navigation_images = list()
+	/// World directions of each navigation image (image = list(dir_1, dir_2)).
+	/// The line art is fixed, so icon states are chosen in screen directions.
+	var/list/navigation_world_dirs = list()
+
+/// Icon state for a path segment joining two world directions, as this
+/// client's camera shows them. A zero (path end) stays first; otherwise the
+/// smaller direction comes first, matching the navigation.dmi state names.
+/client/proc/navigation_icon_state(dir_1, dir_2)
+	var/facing = dir || NORTH
+	var/screen_1 = camera_world_dir_to_screen(dir_1, facing)
+	var/screen_2 = camera_world_dir_to_screen(dir_2, facing)
+	if(screen_1 && screen_1 > screen_2)
+		var/swap = screen_1
+		screen_1 = screen_2
+		screen_2 = swap
+	return "[screen_1]-[screen_2]"
+
+/// Re-select path segment states after the camera heading changes.
+/client/proc/refresh_navigation_images()
+	for(var/image/path_image as anything in navigation_images)
+		var/list/world_dirs = navigation_world_dirs[path_image]
+		if(world_dirs)
+			path_image.icon_state = navigation_icon_state(world_dirs[1], world_dirs[2])
 
 /mob/living/verb/navigate()
 	set name = "Navigate"
@@ -108,7 +131,8 @@
 			if(dir_1 > dir_2)
 				dir_1 = dir_2
 				dir_2 = turn(angle2dir(get_angle(path[i+1], path[i])), 180)
-		path_image.icon_state = "[dir_1]-[dir_2]"
+		path_image.icon_state = client.navigation_icon_state(dir_1, dir_2)
+		client.navigation_world_dirs[path_image] = list(dir_1, dir_2)
 		client.images += path_image
 		client.navigation_images += path_image
 		animate(path_image, 0.5 SECONDS, alpha = 150)
@@ -129,6 +153,7 @@
 	for(var/image/navigation_path in client.navigation_images)
 		client.images -= navigation_path
 	client.navigation_images.Cut()
+	client.navigation_world_dirs.Cut()
 	UnregisterSignal(src, COMSIG_LIVING_DEATH)
 
 /**

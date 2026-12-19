@@ -121,6 +121,8 @@
 	if(get_dist_euclidean(here,there) <= minimum_range)
 		pin_xy_result = "direct"
 	else
+		// Keep the world direction: BYOND picks the arrow frame relative to
+		// each viewer's client.dir, on the map and in HUD slots alike.
 		setDir(get_dir(here, there))
 		switch(get_dist(here, there))
 			if(1 to 8)
