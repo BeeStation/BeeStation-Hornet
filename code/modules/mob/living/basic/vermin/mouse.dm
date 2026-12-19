@@ -36,6 +36,8 @@
 	var/contributes_to_ratcap = TRUE
 	/// Probability that, if we successfully bite a shocked cable, that we will die to it.
 	var/cable_zap_prob = 85
+	/// A list of diseases carried by this rat.
+	var/list/datum/disease/rat_diseases = list()
 	///list of pet commands we follow
 	var/static/list/pet_commands = list(
 		/datum/pet_command/idle,
@@ -70,6 +72,8 @@
 	held_state = "mouse_[body_color]" // not handled by variety element
 	AddElement(/datum/element/animal_variety, "mouse", body_color, FALSE)
 	AddComponent(/datum/component/squeak, list('sound/mobs/non-humanoids/mouse/mousesqueek.ogg' = 1), 100, extrarange = SHORT_RANGE_SOUND_EXTRARANGE) //as quiet as a mouse or whatever
+	if(prob(75))
+		rat_diseases += new /datum/disease/advance/random(rand(1, 6), 9, 1, infected = src)
 	var/static/list/loc_connections = list(
 		COMSIG_ATOM_ENTERED = PROC_REF(on_entered),
 	)
@@ -113,6 +117,7 @@
 // On death, remove the mouse from the ratcap, and turn it into an item if applicable
 /mob/living/basic/mouse/death(gibbed)
 	SSmobs.cheeserats -= src
+	var/list/data = list("viruses" = rat_diseases)
 	// Rats with a mind will not turn into a lizard snack on death
 	if(mind)
 		return ..()
