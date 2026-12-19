@@ -4,7 +4,7 @@
  */
 /datum/ai_api_tool/borg_action/build
 	name = "cyborg_build"
-	description = "Build a wall, girder, grille, window, reinforced_window, barricade or plating on up to 6 tiles in the background. what=stop cancels. Uses your stacks."
+	description = "Build wall, girder, grille, window, reinforced_window, barricade or plating on up to 6 tiles in the background. what=stop cancels. Uses your stacks."
 
 /datum/ai_api_tool/borg_action/build/build_input_schema()
 	var/list/kinds = assoc_to_keys(ai_api_cyborg_build_kinds()) + AI_API_BORG_BUILD_STOP

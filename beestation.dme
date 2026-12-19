@@ -91,6 +91,7 @@
 #include "code\__DEFINES\ai_api_tiers.dm"
 #include "code\__DEFINES\ai_api_tool_sets.dm"
 #include "code\__DEFINES\ai_api_trap.dm"
+#include "code\__DEFINES\ai_api_unlinked.dm"
 #include "code\__DEFINES\ai_api_watch.dm"
 #include "code\__DEFINES\ai_pet_commands.dm"
 #include "code\__DEFINES\airlock.dm"

@@ -4,7 +4,7 @@
  */
 /datum/ai_api_tool/borg_action/firing_spots
 	name = "cyborg_firing_spots"
-	description = "List up to 5 tiles you can reach with a clear laser line to a target, best first: behind glass (lasers pass windows, it cannot walk to you) before open ground."
+	description = "List up to 5 reachable tiles with a clear laser line to a target, best first: behind glass (lasers pass windows, it cannot walk to you) before open ground."
 
 /datum/ai_api_tool/borg_action/firing_spots/build_input_schema()
 	return make_schema(list("target" = text_property("A #handle, a visible name or \"x,y\" of who to shoot.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))

@@ -9,7 +9,7 @@ Command, Civilian, Service, Cargo, Science, Engineering, Medical, Security, Sili
 
 ## Jobs and who they answer to
 - **Command**: Captain (answers to CentCom and Space Law; has all access).
-- **Head of Personnel (HoP)**: answers to the Captain. Runs Service and Cargo staff and hands out ID access changes. Second in command.
+- **Head of Personnel (HoP)**: answers to the Captain. Runs Service and Cargo staff, hands out ID access changes. Second in command.
 - **Security** (head: Head of Security): Warden, Detective, Security Officer (alternate titles Medical/Engineering/Supply/Science Security Officer), Brig Physician. Deputy exists with 0 slots (HoS can deputize crew).
 - **Engineering** (head: Chief Engineer): Station Engineer, Atmospheric Technician.
 - **Medical** (head: Chief Medical Officer): Medical Doctor, Paramedic, Chemist, Geneticist, Virologist. Psychiatrist is a gimmick job.
@@ -26,11 +26,11 @@ Captain, then the heads (each runs their department), then department staff. The
 ## Access
 - Each ID card holds a list of numeric access codes (`ACCESS_*`). A door, console or locker opens if the ID has any required code. Examples: `ACCESS_SECURITY` equipment and records, `ACCESS_BRIG` cells, `ACCESS_ARMORY`, `ACCESS_MEDICAL`, `ACCESS_ENGINE`, `ACCESS_ENGINE_EQUIP` (APCs), `ACCESS_ATMOSPHERICS`, `ACCESS_RD`, `ACCESS_CE`, `ACCESS_CMO`, `ACCESS_HOS`, `ACCESS_HOP`, `ACCESS_HEADS` (bridge), `ACCESS_CAPTAIN`, `ACCESS_AI_UPLOAD`, `ACCESS_MAINT_TUNNELS`, `ACCESS_EXTERNAL_AIRLOCKS`, `ACCESS_CHANGE_IDS` (ID console).
 - Doors with `red_alert_access` lift all access requirements at security level red or higher.
-- Low population: "skeleton access" temporarily grants cover access (for example medbay or engineering doors) when a department has no staff. It ends when someone reports for duty or the crew grows to 10.
-- The ID console (identification console) changes jobs and access. It needs `ACCESS_CHANGE_IDS` (the HoP has it; whether others do depends on the ID).
+- Low population: "skeleton access" temporarily grants cover access (e.g. medbay or engineering doors) when a department has no staff. Ends when someone reports for duty or the crew grows to 10.
+- The ID console (identification console) changes jobs and access. Needs `ACCESS_CHANGE_IDS` (the HoP has it; whether others do depends on the ID).
 
 ## Telling who someone is
-- Their worn ID shows name and assignment; a human's face may be hidden by a mask, in which case they show as "Unknown".
+- Their worn ID shows name and assignment; a human's face may be hidden by a mask, then they show as "Unknown".
 - The crew manifest (via the data/records consoles) lists everyone by job, as set at spawn or by the ID console.
-- Uniforms and department radio headsets are strong hints but are not proof; antagonists can steal or forge IDs (convention).
+- Uniforms and department radio headsets are strong hints but not proof; antagonists can steal or forge IDs (convention).
 - Silicons show as AI or Cyborg and have no ID.

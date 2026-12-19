@@ -1,7 +1,7 @@
 /// Starts tracking a mob through the AI's own tracking code.
 /datum/ai_api_tool/awareness/camera_track
 	name = "camera_track"
-	description = "Track a creature on camera; your eye follows. Only creatures a player AI could track. Without a suit sensor it waits a few seconds for them to hold still."
+	description = "Track a creature on camera; your eye follows. Only creatures a player AI could track. Without a suit sensor, waits a few seconds for them to hold still."
 
 /datum/ai_api_tool/awareness/camera_track/build_input_schema()
 	return make_schema(list("name" = text_property("Creature name (unique prefix) or #handle.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("name"))

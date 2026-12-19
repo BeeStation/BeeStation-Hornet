@@ -1,7 +1,7 @@
 /// Lets the AI see which cyborgs are connected to it and in what state.
 /datum/ai_api_tool/cyborg_list
 	name = "cyborg_list"
-	description = "List connected cyborgs: name, module, health, charge, area, lockdown and controller. Claude cyborgs answer on binary by name."
+	description = "List connected cyborgs: name, module, health, charge, area, lockdown, controller. Claude cyborgs answer on binary by name."
 
 /datum/ai_api_tool/cyborg_list/execute(datum/ai_api_brain/brain, list/input)
 	var/datum/ai_api_brain/ai/ai_brain = brain

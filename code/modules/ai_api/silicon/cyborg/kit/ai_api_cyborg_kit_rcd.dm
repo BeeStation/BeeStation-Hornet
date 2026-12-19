@@ -6,11 +6,11 @@
  */
 /datum/ai_api_tool/borg_action/rcd
 	name = "cyborg_rcd"
-	description = "Use your RCD: floor, wall, airlock or deconstruct something next to you, or status for mode and matter. Equips it. Takes seconds; you are told when done."
+	description = "Use your RCD: floor, wall, airlock or deconstruct adjacent, or status for mode and matter. Equips it. Takes seconds; told when done."
 
 /datum/ai_api_tool/borg_action/rcd/build_input_schema()
 	return make_schema(list(
-		"action" = choice_property("floor (on space or plating), wall (on a floor), airlock, deconstruct, or status.", AI_API_RCD_ACTIONS),
+		"action" = choice_property("floor (on space/plating), wall (on floor), airlock, deconstruct, status.", AI_API_RCD_ACTIONS),
 		"target" = text_property("\"x,y\", a direction, \"here\", or a thing you see. Not needed for status.", AI_API_BORG_MAX_QUERY_LENGTH),
 	), list("action"))
 

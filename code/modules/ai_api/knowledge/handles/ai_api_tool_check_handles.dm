@@ -1,7 +1,7 @@
 /// Reads the state of several things the brain has handles for, one short line each, to verify what was just set.
 /datum/ai_api_tool/check_handles
 	name = "check_handles"
-	description = "Read the current state of things by their \[#id] handles, one line each: on/off, settings, open/closed, bolted, power. Only things in view."
+	description = "Read state of things by \[#id] handles, one line each: on/off, settings, open/closed, bolted, power. Only things in view."
 	/// Reads the state of each thing.
 	var/datum/ai_api_handle_state/state_reader
 

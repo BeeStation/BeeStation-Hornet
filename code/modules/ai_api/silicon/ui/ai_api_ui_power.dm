@@ -7,7 +7,7 @@
  */
 /datum/ai_api_tool/awareness/interface/interface_set_power
 	name = "interface_set_power"
-	description = "Set power on or off by name or handle, one machine (target) or many (targets). Idempotent, unlike toggling. Pumps, filters, thermomachines."
+	description = "Set power on/off by name or handle, one machine (target) or many (targets). Idempotent, unlike toggling. Pumps, filters, thermomachines."
 
 /datum/ai_api_tool/awareness/interface/interface_set_power/build_input_schema()
 	var/list/properties = list(

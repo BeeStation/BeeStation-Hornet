@@ -70,4 +70,4 @@
 #define AI_API_BORG_USE_ALL_ACTED 2
 
 /// Added to the description of the tools that hurt or stop a creature.
-#define AI_API_BORG_HARM_WARNING " Use only when your laws allow you to harm or stop the target."
+#define AI_API_BORG_HARM_WARNING " Only if your laws allow harming or stopping the target."

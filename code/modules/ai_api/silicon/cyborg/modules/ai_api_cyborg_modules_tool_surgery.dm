@@ -65,7 +65,7 @@
 /// Lists the surgeries available on a creature.
 /datum/ai_api_tool/borg_action/surgery/list_available
 	name = "cyborg_list_surgeries"
-	description = "List the surgeries you could start on a creature next to you at a body part. Needs an item that starts surgery (surgical drapes) as your active item."
+	description = "List surgeries you could start on an adjacent creature at a body part. Needs a surgery-starting item (surgical drapes) active."
 
 /datum/ai_api_tool/borg_action/surgery/list_available/build_input_schema()
 	return make_schema(list(
@@ -100,7 +100,7 @@
 /// Starts a surgery the way choosing it in the initiator's list does.
 /datum/ai_api_tool/borg_action/surgery/start
 	name = "cyborg_start_surgery"
-	description = "Start a surgery on a creature next to you. Names from cyborg_list_surgeries. Do each step with cyborg_select_tool and cyborg_use_tool_on on the same patient and body part."
+	description = "Start a surgery on an adjacent creature; names: cyborg_list_surgeries. Do each step with cyborg_select_tool and cyborg_use_tool_on on same patient and body part."
 
 /datum/ai_api_tool/borg_action/surgery/start/build_input_schema()
 	return make_schema(list(

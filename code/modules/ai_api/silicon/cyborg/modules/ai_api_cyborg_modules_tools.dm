@@ -24,7 +24,7 @@
 /// Lists the modes, reagents or other options of the active item and which one is set.
 /datum/ai_api_tool/borg_action/item_option/list_options
 	name = "cyborg_item_options"
-	description = "List the options of your active item, such as the reagent of a hypospray or the mode of an RCD, and which is set. Equip the item with cyborg_select_tool first."
+	description = "List options of your active item (hypospray reagent, RCD mode) and which is set. Equip with cyborg_select_tool first."
 
 /datum/ai_api_tool/borg_action/item_option/list_options/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
@@ -45,7 +45,7 @@
 /// Sets an option of the active item by name, as choosing it in the item's menu would.
 /datum/ai_api_tool/borg_action/item_option/set_option
 	name = "cyborg_set_item_option"
-	description = "Choose an option of your active item by name, as picking it from the item's menu would. Names are listed by cyborg_item_options."
+	description = "Choose an option of your active item by name, like its menu. Names: cyborg_item_options."
 
 /datum/ai_api_tool/borg_action/item_option/set_option/build_input_schema()
 	return make_schema(list("option" = text_property("Name of one of the options listed by cyborg_item_options.", AI_API_BORG_MAX_QUERY_LENGTH)), list("option"))

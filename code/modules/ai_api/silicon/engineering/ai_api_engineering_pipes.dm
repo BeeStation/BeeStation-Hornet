@@ -7,7 +7,7 @@
  */
 /datum/ai_api_tool/awareness/engineering/pipe_trace
 	name = "pipe_trace"
-	description = "Trace an atmos device: per port, its pipe network and the devices on it with settings and linked networks. Give port to follow one network."
+	description = "Trace an atmos device: per port, its pipe network and devices on it with settings and linked networks. port follows one network."
 	/// Name of this tool as the model calls it, for the hint on following a link.
 	var/trace_name = "pipe_trace"
 	/// Name of the tool that lists the vents and scrubbers of a network.

@@ -5,7 +5,7 @@
  */
 /datum/ai_api_tool/awareness/engineering/pipe_trace/vents
 	name = "pipe_vents"
-	description = "List the vents and scrubbers on a pipe network: handle, (x,y), area and state, nearest first. Give a device or pipe on it. Area filter, paged."
+	description = "List vents and scrubbers on a pipe network: handle, (x,y), area, state, nearest first. Give a device or pipe on it. Area filter, paged."
 
 /datum/ai_api_tool/awareness/engineering/pipe_trace/vents/build_input_schema()
 	return make_schema(list(

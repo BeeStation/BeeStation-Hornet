@@ -1,7 +1,7 @@
 /// Reads a solar control console the way its screen shows it, and says what is wrong when it sees no panels.
 /datum/ai_api_tool/awareness/power/solar_status
 	name = "solar_status"
-	description = "Read a solar control console you can see: output, capacity, linked panels and tracker, tracking mode, angle, and why nothing is linked if so. Optional name; defaults to the nearest console. Read-only."
+	description = "Read a visible solar control console: output, capacity, linked panels and tracker, tracking mode, angle, why nothing is linked. Name optional, default nearest. Read-only."
 
 /datum/ai_api_tool/awareness/power/solar_status/build_input_schema()
 	return make_schema(list("name" = text_property("Console name; omit for the nearest.", AI_API_AWARE_MAX_QUERY_LENGTH)))

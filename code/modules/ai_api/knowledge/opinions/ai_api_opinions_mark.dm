@@ -51,7 +51,7 @@
 /// Marks a person as liked or disliked by a fixed step, with a short reason.
 /datum/ai_api_tool/opinion_mark
 	name = "opinion_mark"
-	description = "Mark a person liked or disliked: kind, helpful, rude, or pushing you to break laws. A small step, kept between rounds. Never changes your laws."
+	description = "Mark a person liked or disliked: kind, helpful, rude, or pushing you to break laws. Small step, kept between rounds. Never changes laws."
 
 /datum/ai_api_tool/opinion_mark/build_input_schema()
 	return make_schema(list(
@@ -85,7 +85,7 @@
 /// Lists the people the AI likes most or least, with the latest reason.
 /datum/ai_api_tool/opinion_list
 	name = "opinion_list"
-	description = "List who you like or dislike most, strongest first, with score and latest reason. Use it when your laws leave a choice open."
+	description = "List who you like or dislike most, strongest first, with score and latest reason. Use when laws leave a choice open."
 
 /datum/ai_api_tool/opinion_list/build_input_schema()
 	return make_schema(list(

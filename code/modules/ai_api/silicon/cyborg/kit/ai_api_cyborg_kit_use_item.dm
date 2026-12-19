@@ -5,7 +5,7 @@
  */
 /datum/ai_api_tool/borg_action/use_tool_on/use_item
 	name = "cyborg_use_item"
-	description = "Use any item you carry on something you can see or a tile (direction, \"here\"). Equips it for you, stowing another if needed. Walks up first; returns at once."
+	description = "Use any carried item on a visible thing or tile (direction, \"here\"). Equips it, stowing another if needed. Walks up first; returns at once."
 
 /datum/ai_api_tool/borg_action/use_tool_on/use_item/build_input_schema()
 	return make_schema(list(

@@ -35,8 +35,18 @@
 #define AI_API_CYBORG_AI_KIND_CLAUDE "Claude"
 #define AI_API_CYBORG_AI_KIND_HUMAN "human player"
 
+/// What a good name is, repeated in the first prompt, the reminder and every refusal.
+#define AI_API_CYBORG_NAME_GUIDANCE "Pick a short, memorable name with personality that crew can tell apart: funny, cute, cold, robotic, silly or plain, whatever fits you (for example Bolt, Mopsy, UNIT ZERO, Sir Wrenchalot, Doris). No model names and no numbers."
 /// Event that suggests a first-tick name. The %s is the cooldown in minutes.
-#define AI_API_CYBORG_NAME_SUGGESTION_EVENT "You are connected. Pick a name that fits your model and laws with cyborg_rename (one free rename now, later ones %s minutes apart; your AI may order one). Keep it short."
+#define AI_API_CYBORG_NAME_SUGGESTION_EVENT "You are connected. " + AI_API_CYBORG_NAME_GUIDANCE + " Use cyborg_rename (one free rename now, later ones %s minutes apart; your AI may order one)."
+/// Sent once if the cyborg still has a numbered default name this long after it was asked.
+#define AI_API_CYBORG_NAME_REMINDER_TIME (3 MINUTES)
+/// The reminder for a cyborg that still has a default name.
+#define AI_API_CYBORG_NAME_REMINDER_EVENT "You still have a default name. Call cyborg_rename now. " + AI_API_CYBORG_NAME_GUIDANCE
+/// Words that name a model, job or machine. A name made only of these and digits says nothing about who the cyborg is.
+#define AI_API_CYBORG_GENERIC_NAME_WORDS list("borg", "cyborg", "robot", "unit", "model", "default", "standard", "engineering", "engineer", "medical", "medic", "miner", "mining", "service", "security", "janitor", "clown", "peacekeeper", "syndicate", "saboteur", "cargo", "science", "research", "ai", "shell")
+/// A name ending in this many digits in a row is a serial number, not a name.
+#define AI_API_CYBORG_NAME_SERIAL_DIGITS 2
 
 // How the AI's cyborg state block labels who plays each cyborg.
 #define AI_API_CYBORG_LABEL_CLAUDE "claude"

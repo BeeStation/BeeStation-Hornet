@@ -1,7 +1,7 @@
 /// Picks the cyborg's model by name, which a fresh cyborg does with a radial menu that a clientless cyborg cannot answer.
 /datum/ai_api_tool/borg_action/choose_model
 	name = "cyborg_choose_model"
-	description = "Your model is your module and its tool set. A Default cyborg should choose one now (Engineering, Medical...). Permanent. A wrong name lists the valid ones."
+	description = "Choose your model (module and tool set). A Default cyborg should choose now (Engineering, Medical...). Permanent. Wrong name lists valid ones."
 
 /datum/ai_api_tool/borg_action/choose_model/build_input_schema()
 	return make_schema(list("model" = text_property("Model name, e.g. Engineering.", AI_API_BORG_MAX_QUERY_LENGTH)), list("model"))

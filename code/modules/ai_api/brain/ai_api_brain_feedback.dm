@@ -56,10 +56,22 @@
 			return TRUE
 	return FALSE
 
+/// Returns TRUE if the chat line is part of a law change notice or law dump that an event already reports. Chat during a tool is kept: the tool asked for it.
+/datum/ai_api_brain/proc/is_repeated_law_feedback(text)
+	if(capturing_tool_feedback)
+		return FALSE
+	if(world.time == law_dump_time) // The law lines and the master line follow the header in the same tick.
+		return TRUE
+	for(var/header in AI_API_FEEDBACK_LAW_HEADERS)
+		if(findtext(text, header) == 1)
+			law_dump_time = world.time
+			return TRUE
+	return FALSE
+
 /// Takes a chat message sent to the mob this brain plays. Called from to_chat, so it must stay cheap.
 /datum/ai_api_brain/proc/note_feedback(html)
 	var/text = ai_api_chat_to_plain_text(html)
-	if(!length(text) || ai_api_is_noise_feedback(text))
+	if(!length(text) || ai_api_is_noise_feedback(text) || is_repeated_law_feedback(text))
 		return
 	var/datum/ai_api_feedback_buffer/buffer = capturing_tool_feedback ? tool_feedback : idle_feedback
 	buffer.add(text)
@@ -108,3 +120,5 @@
 	var/datum/ai_api_feedback_buffer/tool_feedback = new
 	/// TRUE while a tool executes.
 	var/capturing_tool_feedback = FALSE
+	/// world.time of the last law header chat line, so the law lines that follow it in the same tick are dropped too.
+	var/law_dump_time = -1

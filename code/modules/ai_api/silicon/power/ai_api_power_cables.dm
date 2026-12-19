@@ -1,7 +1,7 @@
 /// Lists the cables the viewer can see, which net each is on, and where a cable ends with nothing joined to it.
 /datum/ai_api_tool/awareness/power/cable_scan
 	name = "cable_scan"
-	description = "List the power cables you can see: nets with their machines, loose ends (a break is two facing loose ends) and each piece's position and links. Hidden under floor tiles. Net ids stay stable. Read-only."
+	description = "List visible power cables: nets with machines, loose ends (a break is two facing ones), each piece's position and links. Hidden under floor tiles. Net ids stay stable. Read-only."
 
 /datum/ai_api_tool/awareness/power/cable_scan/build_input_schema()
 	return make_schema(list("range" = number_property("Tiles around you to scan.", 1, AI_API_POWER_MAX_RANGE)))

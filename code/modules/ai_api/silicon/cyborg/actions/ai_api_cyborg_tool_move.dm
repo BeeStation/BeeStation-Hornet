@@ -11,7 +11,7 @@
  */
 /datum/ai_api_tool/borg_action/move_to
 	name = "cyborg_move_to"
-	description = "Walk somewhere over time. Destination: \"x,y\" coordinates (best), a visible thing, an area name, or \"" + AI_API_BORG_DEST_AI_EYE + "\". Opens firelocks and bolted airlocks; long trips go in hops. Returns at once; you are told when you arrive or fail."
+	description = "Walk somewhere over time. Destination: \"x,y\" (best), visible thing, area name or \"" + AI_API_BORG_DEST_AI_EYE + "\". Opens firelocks and bolted airlocks; long trips go in hops. Returns at once; told on arrival or failure."
 
 /datum/ai_api_tool/borg_action/move_to/build_input_schema()
 	return make_schema(list("destination" = text_property("\"x,y\", visible thing, area name or \"[AI_API_BORG_DEST_AI_EYE]\".", AI_API_BORG_MAX_QUERY_LENGTH)), list("destination"))

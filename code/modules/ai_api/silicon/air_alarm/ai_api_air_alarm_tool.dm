@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/interface/air_alarm
 	name = "air_alarm"
-	description = "Read or set an air alarm's vents and scrubbers in one call. Omit changes to just read the state; each device is listed with its #handle."
+	description = "Read or set an air alarm's vents and scrubbers in one call. Omit changes to just read; devices are listed with #handle."
 	viewer_type = /mob/living/silicon
 	missing_body_text = "You have no silicon body."
 

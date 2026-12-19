@@ -8,7 +8,7 @@
 /// Puts a person on the cyborg's back.
 /datum/ai_api_tool/borg_action/carry
 	name = "cyborg_carry"
-	description = "Pick up a person next to you onto your back. Only humanlike creatures with hands, if your model allows. Put them down with cyborg_drop_rider. Returns at once."
+	description = "Pick up an adjacent person onto your back (humanlike with hands, if your model allows). Put down with cyborg_drop_rider. Returns at once."
 
 /datum/ai_api_tool/borg_action/carry/build_input_schema()
 	return make_schema(list("target" = text_property("Name of the person next to you to put on your back.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))
@@ -62,7 +62,7 @@
 /// Puts the riders down without throwing them.
 /datum/ai_api_tool/borg_action/drop_rider
 	name = "cyborg_drop_rider"
-	description = "Gently unbuckle whoever rides on your back, leaving them on your tile. Use it to put a rescued person down."
+	description = "Gently unbuckle your rider, leaving them on your tile. Puts a rescued person down."
 
 /datum/ai_api_tool/borg_action/drop_rider/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
@@ -81,7 +81,7 @@
 /// Spins, which throws riders off.
 /datum/ai_api_tool/borg_action/spin
 	name = "cyborg_spin"
-	description = "Spin: anyone on your back is thrown off and may be hurt. Only when your laws allow throwing someone; to set a rider down use cyborg_drop_rider." + AI_API_BORG_RIDER_LAW_REMINDER
+	description = "Spin: riders are thrown off and may be hurt. Only if your laws allow throwing someone; to set down use cyborg_drop_rider." + AI_API_BORG_RIDER_LAW_REMINDER
 
 /datum/ai_api_tool/borg_action/spin/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)

@@ -35,7 +35,7 @@
 /// Stores a guide for the laws the brain has now, replacing the one it had. A guide from the planner replaces one the brain wrote itself.
 /datum/ai_api_brain/silicon/proc/store_law_guide(text, law_hash, own = FALSE)
 	var/datum/ai_api_brain/silicon/holder = get_law_guide_holder()
-	holder.law_guide = new /datum/ai_api_law_guide(copytext(text, 1, AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH + 1), law_hash, own)
+	holder.law_guide = new /datum/ai_api_law_guide(copytext(text, 1, AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH + 1), law_hash, own)
 	return holder.law_guide
 
 /// Returns TRUE if the stored guide was written for the laws this brain has now.
@@ -50,7 +50,7 @@
 		return ""
 	if(!is_law_guide_current())
 		return guide.own ? AI_API_PLANNER_LINK_STALE_OWN_TEXT : get_stale_guide_text()
-	return "[AI_API_PLANNER_LINK_GUIDE_HEADING][guide.own ? " [AI_API_PLANNER_LINK_OWN_MARK]" : ""]: [escape_untrusted_text(guide.text, AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH)]"
+	return "[AI_API_PLANNER_LINK_GUIDE_HEADING][guide.own ? " [AI_API_PLANNER_LINK_OWN_MARK]" : ""]: [escape_untrusted_text(guide.text, AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH)]"
 
 /// Returns what a brain is told about a guide from its AI that its laws have outgrown, including whom to ask.
 /datum/ai_api_brain/silicon/proc/get_stale_guide_text()
@@ -89,13 +89,5 @@
 /datum/ai_api_brain/ai/get_law_plan_text()
 	if(must_write_own_guide())
 		return AI_API_PLANNER_LINK_OWN_GUIDE_LINE
-	return "[AI_API_PLANNER_LINK_PLAN_TEXT][length(get_synced_cyborgs()) ? AI_API_PLANNER_LINK_GUIDE_LINE : ""]"
+	return AI_API_PLANNER_LINK_PLAN_TEXT
 
-/// Returns the Claude cyborgs the AI can give orders to now: linked, lawsynced and with its laws.
-/datum/ai_api_brain/ai/proc/get_synced_cyborgs()
-	var/mob/living/silicon/ai/ai_pawn = pawn
-	var/list/synced = list()
-	for(var/mob/living/silicon/robot/cyborg as anything in get_nameable_cyborgs())
-		if(!ai_api_planner_link_get_refusal(ai_pawn, cyborg))
-			synced += cyborg
-	return synced

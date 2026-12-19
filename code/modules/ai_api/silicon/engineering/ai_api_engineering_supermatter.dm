@@ -8,7 +8,7 @@
  */
 /datum/ai_api_tool/awareness/engineering/supermatter_status
 	name = "supermatter_status"
-	description = "Read the supermatter monitor: integrity, power, temperature and damage limit, pressure, gas shares, delamination and trend. Several crystals give a line each; name (part of the area name) gives one in full."
+	description = "Read the supermatter monitor: integrity, power, temperature, damage limit, pressure, gas shares, delamination, trend. Several crystals: a line each; name (part of area name) gives one in full."
 	/// Whether only crystals in the viewer's sight can be read. The cyborg's tool sets it.
 	var/requires_sight = FALSE
 	/// Last reading of each crystal, as an assoc list of the crystal's ref text to list(integrity, power, temperature, world.time).

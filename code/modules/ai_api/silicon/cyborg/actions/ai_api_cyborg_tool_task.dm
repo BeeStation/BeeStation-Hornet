@@ -1,7 +1,7 @@
 /// Follows a mob the cyborg can see until told to stop.
 /datum/ai_api_tool/borg_action/follow
 	name = "cyborg_follow"
-	description = "Follow a creature you can see, keeping close, until you use cyborg_stop or lose them. Returns at once."
+	description = "Follow a visible creature closely until cyborg_stop or lost. Returns at once."
 
 /datum/ai_api_tool/borg_action/follow/build_input_schema()
 	return make_schema(list("name" = text_property("Name of a creature you can see.", AI_API_BORG_MAX_QUERY_LENGTH)), list("name"))
@@ -23,7 +23,7 @@
 /// Ends whatever the cyborg is doing.
 /datum/ai_api_tool/borg_action/stop
 	name = "cyborg_stop"
-	description = "Cancel the running task at once. Says what was cancelled and where you stopped. Instant tools never cancel it."
+	description = "Cancel the running task at once; says what was cancelled and where you stopped. Instant tools never cancel it."
 
 /datum/ai_api_tool/borg_action/stop/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
@@ -37,7 +37,7 @@
 /// Walks to something and uses the active item on it.
 /datum/ai_api_tool/borg_action/use_tool_on
 	name = "cyborg_use_tool_on"
-	description = "Use your active item on something you can see, or on the tile in a direction or \"here\"; you walk up first. Equip with cyborg_select_tool. Returns at once."
+	description = "Use your active item on a visible thing, or the tile in a direction or \"here\"; walks up first. Equip with cyborg_select_tool. Returns at once."
 
 /datum/ai_api_tool/borg_action/use_tool_on/build_input_schema()
 	return make_schema(list("target" = text_property("Visible thing, or a direction or \"here\" for that tile.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))

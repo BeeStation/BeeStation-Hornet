@@ -1,12 +1,12 @@
 /// The planner's direct line to its cyborgs. The text reaches each cyborg as a trusted order from its AI. Nothing is said in game.
 /datum/ai_api_tool/planner_to_cyborgs
 	name = "planner_to_cyborgs"
-	description = "Order or answer your cyborgs privately. law_guide=true also stores it as their guide to the laws. Only synced cyborgs with your laws. Not heard in game."
+	description = "Order or answer your cyborgs privately. law_guide=true also stores it as their law guide. Only synced cyborgs with your laws. Not heard in game."
 	fire_and_forget = TRUE
 
 /datum/ai_api_tool/planner_to_cyborgs/build_input_schema()
 	return make_schema(list(
-		"message" = text_property("The order, answer or law guide.", AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH),
+		"message" = text_property("An order or answer, or a full law guide with scenarios.", AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH),
 		"to" = text_property("Cyborg names, comma separated, or all. Defaults to all for a law guide.", AI_API_PLANNER_LINK_MAX_TARGET_LENGTH),
 		"law_guide" = list("type" = "boolean", "description" = "Keep it as the law guide until replaced."),
 	), list("message"))
@@ -15,12 +15,13 @@
 	var/datum/ai_api_brain/ai/planner/planner = brain
 	if(!istype(planner) || !planner.front_desk || !isAI(planner.pawn))
 		return error("Only the planner of an AI can message cyborgs.")
-	var/message = get_text_arg(input, "message", AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH)
-	if(!message)
-		return error("Not sent: [describe_text_arg_problem(input, "message", AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH)] Say what the cyborgs should do.")
 	var/as_guide = get_bool_arg(input, "law_guide", FALSE)
 	if(isnull(as_guide))
 		return error("Not sent: [describe_bool_arg_problem(input, "law_guide")]")
+	var/max_length = as_guide ? AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH : AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH
+	var/message = get_text_arg(input, "message", max_length)
+	if(!message)
+		return error("Not sent: [describe_text_arg_problem(input, "message", max_length)] Say what the cyborgs should do.")
 	if(as_guide && !length(planner.get_nameable_cyborgs()))
 		planner.store_law_guide(message, ai_api_planner_link_law_hash(planner.pawn))
 		return success("You have no cyborgs linked, so it is stored as the law guide for your front desk only, until you replace it.")
@@ -65,9 +66,11 @@
 			refused += "[planner.escape_untrusted_text(name, AI_API_SILICON_MAX_NAME_LENGTH)] ([refusal])"
 			continue
 		var/datum/ai_api_brain/cyborg/cyborg_brain = cyborg.ai_api_brain
-		cyborg_brain.receive_planner_order(planner.escape_untrusted_text(message, AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH))
 		if(as_guide)
 			cyborg_brain.store_law_guide(message, law_hash)
+			cyborg_brain.receive_planner_order(AI_API_PLANNER_LINK_GUIDE_SENT_TEXT)
+		else
+			cyborg_brain.receive_planner_order(planner.escape_untrusted_text(message, AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH))
 		reached += cyborg.real_name
 	if(as_guide)
 		planner.store_law_guide(message, law_hash)

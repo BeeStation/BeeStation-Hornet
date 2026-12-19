@@ -1,7 +1,7 @@
 /// Lets the AI and the Claude cyborgs send a private message through the game's own messenger app, the way a player's PDA does.
 /datum/ai_api_tool/silicon_speech/pda_send
 	name = "pda_send"
-	description = "Send a private PDA message to one person by name from the messenger list. Replies arrive as pda events. Keep it short."
+	description = "Send a private PDA message to one person from the messenger list. Replies arrive as pda events. Keep it short."
 	fire_and_forget = TRUE
 
 /// Returns the input schema of this tool.

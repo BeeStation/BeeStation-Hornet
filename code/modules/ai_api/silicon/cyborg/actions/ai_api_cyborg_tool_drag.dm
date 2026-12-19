@@ -7,7 +7,7 @@
  */
 /datum/ai_api_tool/borg_action/drag_to
 	name = "cyborg_drag_to"
-	description = "Walk to a creature or object you can see (name or \"x,y\"), grab it and drag it to a destination (\"x,y\", area name, visible thing or \"" + AI_API_BORG_DEST_AI_EYE + "\"). Returns at once; you are told when you arrive or fail. Let go with cyborg_stop_pulling."
+	description = "Walk to a visible creature or object (name or \"x,y\"), grab it, drag it to a destination (\"x,y\", area, visible thing or \"" + AI_API_BORG_DEST_AI_EYE + "\"). Returns at once; told on arrival or failure. Release: cyborg_stop_pulling."
 	/// Resolves the destination text exactly as cyborg_move_to does.
 	var/datum/ai_api_tool/borg_action/move_to/destination_resolver
 

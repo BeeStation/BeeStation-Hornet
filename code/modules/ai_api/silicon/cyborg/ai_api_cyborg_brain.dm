@@ -70,6 +70,7 @@
 /datum/ai_api_brain/cyborg/get_tool_types()
 	. = ..()
 	. += get_always_tool_types()
+	. += get_self_planning_tool_types()
 	. += get_work_tool_types()
 	. += get_model_tool_groups_types()
 
@@ -119,6 +120,12 @@
 		// Reflexes: standing rules that run without the model
 		/datum/ai_api_tool/reflexes,
 	)
+
+/// Returns the tools of a cyborg that is its own planner (no AI, or lawsync off): standing duties for itself. Reminders, watches and the law guide are in the always tools.
+/datum/ai_api_brain/cyborg/proc/get_self_planning_tool_types()
+	if(!pawn || !must_write_own_guide())
+		return list()
+	return list(/datum/ai_api_tool/set_duties/own)
 
 /// Returns the tools of a cyborg that has chosen its model, whatever the model. Deferred until then.
 /datum/ai_api_brain/cyborg/proc/get_work_tool_types()

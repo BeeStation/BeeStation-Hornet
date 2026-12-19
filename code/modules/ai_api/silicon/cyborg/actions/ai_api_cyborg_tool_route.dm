@@ -4,7 +4,7 @@
  */
 /datum/ai_api_tool/borg_action/route
 	name = "cyborg_route"
-	description = "Plan a walk without walking. Same destinations as cyborg_move_to. Gives the steps, areas passed, closed doors with coordinates and walking time, or why there is no route. Use before long trips."
+	description = "Plan a walk without walking; destinations as cyborg_move_to. Gives steps, areas, closed doors with coordinates, time, or why no route. Use before long trips."
 
 /datum/ai_api_tool/borg_action/route/build_input_schema()
 	return make_schema(list("destination" = text_property("\"x,y\", visible thing, area name or \"[AI_API_BORG_DEST_AI_EYE]\".", AI_API_BORG_MAX_QUERY_LENGTH)), list("destination"))

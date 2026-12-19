@@ -9,7 +9,7 @@
 		list(
 			"question" = text_property("A short question, ideally with clear options.", AI_API_CONSULT_MAX_QUESTION),
 			"wait" = number_property("Seconds to wait for replies, 30 to 180. Default 90.", AI_API_CONSULT_MIN_WAIT, AI_API_CONSULT_MAX_WAIT),
-			"retry_after" = number_property("Optional seconds, 60 to 900: ask once more then if nobody answered.", AI_API_CONSULT_MIN_RETRY, AI_API_CONSULT_MAX_RETRY),
+			"retry_after" = number_property("Seconds, 60-900: ask again then if nobody answered.", AI_API_CONSULT_MIN_RETRY, AI_API_CONSULT_MAX_RETRY),
 		),
 		list("question"),
 	)

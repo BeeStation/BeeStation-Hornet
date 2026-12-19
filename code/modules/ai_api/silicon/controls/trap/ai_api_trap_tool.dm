@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/control/set_trap
 	name = "set_trap"
-	description = "Bait a person into a room: its turrets go off now; when they walk in, doors bolt and turrets arm at once. cancel=true ends a trap. Needs AI control."
+	description = "Bait a person into a room: its turrets go off now; when they enter, doors bolt and turrets arm. cancel=true ends a trap. Needs AI control."
 	/// The turret modes the tool accepts.
 	var/static/list/modes = list(AI_API_TRAP_MODE_STUN, AI_API_TRAP_MODE_LETHAL)
 	/// The bystander rules the tool accepts.

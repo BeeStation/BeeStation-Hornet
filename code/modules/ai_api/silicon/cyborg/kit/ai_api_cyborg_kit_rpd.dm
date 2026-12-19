@@ -6,15 +6,15 @@
  */
 /datum/ai_api_tool/borg_action/use_tool_on/rpd
 	name = "cyborg_rpd"
-	description = "Rapid pipe dispenser: set recipe, direction, layer, colour; status; build or destroy next to you; wrench_mode on/off. Equips it. Build returns at once."
+	description = "Rapid pipe dispenser: set recipe, direction, layer, colour; status; build or destroy adjacent; wrench_mode on/off. Equips it. Build returns at once."
 
 /datum/ai_api_tool/borg_action/use_tool_on/rpd/build_input_schema()
 	return make_schema(list(
 		"action" = choice_property("set, status, build, destroy or wrench_mode. Set first, then build.", AI_API_RPD_ACTIONS),
 		"category" = choice_property("set: atmos (default), disposal or transit.", assoc_to_keys(AI_API_RPD_CATEGORIES)),
-		"recipe" = text_property("set: piece name, e.g. Pipe, Gas Pump, Manifold. A wrong name lists them.", AI_API_BORG_MAX_QUERY_LENGTH),
-		"direction" = text_property("set: north, south, east, west (diagonals bend or flip). Wrong lists them.", AI_API_BORG_MAX_QUERY_LENGTH),
-		"layer" = number_property("set: atmos pipe layer 1 to 5. Default 3; 1 and 5 take few pieces.", AI_API_RPD_MIN_LAYER, AI_API_RPD_MAX_LAYER),
+		"recipe" = text_property("set: piece name, e.g. Pipe, Gas Pump, Manifold. Wrong name lists them.", AI_API_BORG_MAX_QUERY_LENGTH),
+		"direction" = text_property("set: north/south/east/west (diagonals bend or flip). Wrong lists them.", AI_API_BORG_MAX_QUERY_LENGTH),
+		"layer" = number_property("set: atmos layer 1-5, default 3; 1 and 5 take few pieces.", AI_API_RPD_MIN_LAYER, AI_API_RPD_MAX_LAYER),
 		"color" = text_property("set: pipe colour name, e.g. green, cyan, red.", AI_API_BORG_MAX_QUERY_LENGTH),
 		"target" = text_property("build/destroy: direction, \"here\", or a loose piece you see.", AI_API_BORG_MAX_QUERY_LENGTH),
 		"enabled" = list("type" = "boolean", "description" = "wrench_mode: true to wrench each piece down."),

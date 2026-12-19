@@ -4,11 +4,11 @@
  */
 /datum/ai_api_tool/borg_action/mark_blocked
 	name = "cyborg_mark_blocked"
-	description = "Mark a tile you cannot enter so routes avoid it for a while. Seconds 0 clears it; tile \"all\" with seconds 0 clears all. Then call cyborg_move_to again."
+	description = "Mark an impassable tile so routes avoid it for a while. Seconds 0 clears it; tile \"all\" with 0 clears all. Then call cyborg_move_to again."
 
 /datum/ai_api_tool/borg_action/mark_blocked/build_input_schema()
 	return make_schema(list(
-		"tile" = text_property("\"x,y\", a direction from you (north, southeast) or the #handle of the thing in the way.", AI_API_BORG_MAX_QUERY_LENGTH),
+		"tile" = text_property("\"x,y\", direction from you (north, southeast) or #handle of the blocker.", AI_API_BORG_MAX_QUERY_LENGTH),
 		"seconds" = number_property("How long to avoid it (default 120, most 600); 0 clears.", 0, AI_API_BORG_MARK_MAX_SECONDS),
 	), list("tile"))
 

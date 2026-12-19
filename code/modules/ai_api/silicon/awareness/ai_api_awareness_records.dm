@@ -107,7 +107,7 @@
 /datum/ai_api_tool/awareness/records/find_records/build_input_schema()
 	var/list/properties = list(
 		"field" = choice_property("Record field.", AI_API_RECORD_FIELDS),
-		"value" = text_property("Value, ignoring case. Wanted: None, Suspected, Arrest, Incarcerated, Parole, Discharged. Rank matches any part.", AI_API_AWARE_MAX_QUERY_LENGTH),
+		"value" = text_property("Value, any case. Wanted: None, Suspected, Arrest, Incarcerated, Parole, Discharged. Rank matches any part.", AI_API_AWARE_MAX_QUERY_LENGTH),
 	)
 	return make_schema(properties, list("field", "value"))
 

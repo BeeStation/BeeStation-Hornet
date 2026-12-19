@@ -9,13 +9,13 @@ Chief Engineer, Station Engineers (power, repair, construction), Atmospheric Tec
 
 ## Power
 - Every room has an **APC** (area power controller) with a cell. If the area loses power, machines and lights die. APC access: `ACCESS_ENGINE_EQUIP`.
-- **SMES** units store power from the engine and feed the grid. The **power monitoring console** lists grid usage and APCs.
-- **Solars**, **turbines**, a **gravity generator**, and these engines exist in code: **supermatter** (crystal; grows hot and radioactive, can delaminate and explode or cause a tesla), **singularity** with emitters, field generators and containment, **tesla** energy ball with coils, **RBMK** fission reactor with fuel rods, **condensate decay reactor (CDR)**. Which engine a map has varies by map. To upgrade the supermatter loop see `supermatter_basics`.
+- **SMES** units store engine power and feed the grid. The **power monitoring console** lists grid usage and APCs.
+- **Solars**, **turbines**, a **gravity generator**, and these engines exist in code: **supermatter** (crystal; grows hot and radioactive, can delaminate and explode or cause a tesla), **singularity** with emitters, field generators and containment, **tesla** energy ball with coils, **RBMK** fission reactor with fuel rods, **condensate decay reactor (CDR)**. The engine varies by map. To upgrade the supermatter loop see `supermatter_basics`.
 - A "Grid Check" event briefly cuts power; electrical storms and malf blackouts also hit APCs.
 - As an AI, losing power makes you run on backup, then shut down: tell engineering if your APC fails.
 
 ## Alarms you see
-You get text lines like "--- Atmosphere alarm detected in X! (camera name)" and "has been cleared". Categories: **Atmosphere, Fire, Power, Camera, Burglar, Motion**. Treat unknown alarms as real until a camera shows otherwise.
+Text lines like "--- Atmosphere alarm detected in X! (camera name)" and "has been cleared". Categories: **Atmosphere, Fire, Power, Camera, Burglar, Motion**. Treat unknown alarms as real until a camera shows otherwise.
 
 ## Atmospherics hazards
 - Normal pressure is 101.3 kPa. Above 550 kPa (hazard) or below 20 kPa (hazard) harms people; 325 kPa high warns.

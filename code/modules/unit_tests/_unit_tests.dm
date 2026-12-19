@@ -82,6 +82,7 @@
 #include "ai_api_doors.dm"
 #include "ai_api_eye_view.dm"
 #include "ai_api_feedback.dm"
+#include "ai_api_unlinked.dm"
 #include "ai_api_fixes.dm"
 #include "ai_api_handles.dm"
 #include "ai_api_issues.dm"

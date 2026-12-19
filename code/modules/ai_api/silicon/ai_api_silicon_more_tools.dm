@@ -57,7 +57,7 @@
  */
 /datum/ai_api_tool/more_tools
 	name = "more_tools"
-	description = "Offer more tools, from your next step on. holopad: hologram and speech; records: crew files; surveillance: intercoms, photos; appearance: eye and core; station: status, firelocks; reference: game data."
+	description = "Offer more tools from your next step. holopad: hologram, speech; records: crew files; surveillance: intercoms, photos; appearance: eye, core; station: status, firelocks; reference: game data."
 
 /datum/ai_api_tool/more_tools/build_input_schema()
 	return make_schema(list("group" = choice_property("Group to offer.", list(AI_API_TOOL_GROUP_HOLOPAD, AI_API_TOOL_GROUP_RECORDS, AI_API_TOOL_GROUP_SURVEILLANCE, AI_API_TOOL_GROUP_APPEARANCE, AI_API_TOOL_GROUP_STATION, AI_API_TOOL_GROUP_REFERENCE))), list("group"))

@@ -6,7 +6,7 @@
 /// Returns the text of one skill. Out-of-character reference.
 /datum/ai_api_tool/read_skill
 	name = "read_skill"
-	description = "Read a skill document on the game, your abilities or role. Names are in your skill index."
+	description = "Read a skill document on the game, your abilities or role. Names: your skill index."
 
 /datum/ai_api_tool/read_skill/build_input_schema()
 	var/list/names = GLOB.ai_api_skill_library.get_skill_names()

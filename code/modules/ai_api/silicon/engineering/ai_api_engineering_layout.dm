@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/engineering/pipe_trace/layout
 	name = "pipe_layout"
-	description = "Show where a pipe network physically runs: straight runs as (x,y)->(x,y) direction, devices by handle, and OPEN ENDs where a pipe goes nowhere (a break)."
+	description = "Show where a pipe network runs: straight runs as (x,y)->(x,y) direction, devices by handle, and OPEN ENDs where a pipe goes nowhere (a break)."
 
 /datum/ai_api_tool/awareness/engineering/pipe_trace/layout/build_input_schema()
 	return make_schema(list(

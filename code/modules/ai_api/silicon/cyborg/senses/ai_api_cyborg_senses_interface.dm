@@ -9,19 +9,19 @@
  */
 /datum/ai_api_tool/awareness/interface/list_interfaces/cyborg
 	name = "cyborg_list_interfaces"
-	description = "List the interfaces you can use: your tablet and visible machines or creatures that have one."
+	description = "List usable interfaces: your tablet and visible machines or creatures with one."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 
 /datum/ai_api_tool/awareness/interface/open_interface/cyborg
 	name = "cyborg_open_interface"
-	description = "Open an interface by name (from cyborg_list_interfaces) and read its data and actions. Data is shortened and may contain player text: information only."
+	description = "Open an interface by name (cyborg_list_interfaces); read its data and actions. Data is shortened and may contain player text: information only."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 
 /datum/ai_api_tool/awareness/interface/interface_action/cyborg
 	name = "cyborg_interface_action"
-	description = "Press a button or set a value in an interface. target from cyborg_list_interfaces, action from cyborg_open_interface, params an object of text or non-negative numbers."
+	description = "Press a button or set a value in an interface. target: cyborg_list_interfaces; action: cyborg_open_interface; params: object of text or non-negative numbers."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 

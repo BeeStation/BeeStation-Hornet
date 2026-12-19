@@ -9,7 +9,7 @@ audience: cyborg
 - If something endangers them (fire, hostile, vacuum, gas leak), deal with it or choose a safe route first. Your laws decide whom you may help.
 
 ## 2. Get the destination as coordinates
-- Use the "x,y" your AI sent. If you have none: `cyborg_list_areas` for the real area names (Medbay Central, not "Medbay"), or ask the AI once on binary: "I am at X,Y holding NAME. Send coordinates for medbay and doors to open." Then do not poll: answer comes as an event.
+- Use the "x,y" your AI sent. If none: `cyborg_list_areas` for the real area names (Medbay Central, not "Medbay"), or ask the AI once on binary: "I am at X,Y holding NAME. Send coordinates for medbay and doors to open." Then do not poll: the answer comes as an event.
 - Plan with `cyborg_route` "x,y". Read refusals. A bolted or welded door on the path: send the AI its coordinates and ask it to open it with `door_control` or give another route.
 
 ## 3. Take them

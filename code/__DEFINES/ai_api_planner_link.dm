@@ -7,8 +7,12 @@
 /// Event kind: a low-priority nudge that lists the standing duties of an idle front desk.
 #define AI_API_EVENT_IDLE "idle"
 
-/// Longest law guide or order the planner sends, in characters.
+/// Longest order or answer the planner sends, in characters.
 #define AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH 1200
+/// Longest law guide the planner sends or a brain stores, in characters: priority order, what each law means and example scenarios.
+#define AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH 2500
+/// Told to a cyborg in place of the guide text when a new guide was stored in its context.
+#define AI_API_PLANNER_LINK_GUIDE_SENT_TEXT "Your AI sent a new law guide. It is in your context: follow it."
 /// Longest cyborg name list in the "to" argument, in characters.
 #define AI_API_PLANNER_LINK_MAX_TARGET_LENGTH 300
 /// The word for "to" that means every cyborg linked to the AI.
@@ -57,9 +61,10 @@
 /// Told to a cyborg when it gets its AI's law guide after linking or lawsyncing. %s is the guide.
 #define AI_API_PLANNER_LINK_GUIDE_EVENT "Your AI's law guide is now in your context: %s"
 
+/// The shape of a law guide, for whoever writes one. The guide is kept in context by everyone it is sent to, so it is dense, not padded.
+#define AI_API_PLANNER_LINK_GUIDE_FORMAT "A guide of up to [AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH] characters: (1) one line with the priority order of the laws now; (2) what each law means in practice, one short line each; (3) 3-5 example scenarios that fit these laws, each \"If X: do Y, because law N outranks law M\", with at least one where two laws conflict and the higher one wins, even if that means harming a human when a law above law 1 allows it."
+
 /// Text added to the planner's law change event: what to think about and whom to tell.
-#define AI_API_PLANNER_LINK_PLAN_TEXT "\nPlan for these laws now: what should you, your front desk and your cyborgs do to follow them? Set reminders or watches for anything to check later; protect the core if your laws need you alive; scan for threats or injured crew (crew_monitor, camera_search) if your laws protect people. Then give orders: tell_front_desk for what to say or do, and set_duties for standing tasks to do when idle."
-/// Added to the plan text when the AI has synced cyborgs.
-#define AI_API_PLANNER_LINK_GUIDE_LINE " Then send your linked cyborgs a law guide: planner_to_cyborgs(law_guide=true), saying how to act under these laws."
+#define AI_API_PLANNER_LINK_PLAN_TEXT "\nWrite a law guide: [AI_API_PLANNER_LINK_GUIDE_FORMAT]\nPlan for these laws now: what should you, your front desk and your cyborgs do to follow them? Set reminders or watches for anything to check later; protect the core if your laws need you alive; scan for threats or injured crew (crew_monitor, camera_search) if your laws protect people. Store the guide with planner_to_cyborgs(law_guide=true, message=the guide): it reaches your synced cyborgs and your front desk. Then give orders: tell_front_desk for what to say or do, and set_duties for standing tasks to do when idle."
 /// Added to the law change event of a brain that has no AI or planner to write its guide.
-#define AI_API_PLANNER_LINK_OWN_GUIDE_LINE "\nYou have nobody to give you a guide: read your laws and write one with set_law_guide(text): how you act under them."
+#define AI_API_PLANNER_LINK_OWN_GUIDE_LINE "\nYou have nobody to give you a guide: write one with set_law_guide(text). [AI_API_PLANNER_LINK_GUIDE_FORMAT]"

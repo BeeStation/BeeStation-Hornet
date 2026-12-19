@@ -11,6 +11,12 @@
 	TEST_ASSERT(ai_api_cyborg_get_name_problem(borg, borg.real_name), "Keeping the same name must be refused.")
 	TEST_ASSERT(ai_api_cyborg_get_name_problem(borg, "Abcdefghijabcdefghijabcdefghijabcdefghijabcdefghij"), "A name over the length limit must be refused.")
 	TEST_ASSERT_NULL(ai_api_cyborg_get_name_problem(borg, "Ferris Wheel"), "A fresh, ordinary name must be accepted.")
+	TEST_ASSERT(ai_api_cyborg_get_name_problem(borg, "Engineering Cyborg-703"), "A model name with a number must be refused.")
+	TEST_ASSERT(ai_api_cyborg_get_name_problem(borg, "Borg 12"), "A generic name with a number must be refused.")
+	TEST_ASSERT(ai_api_cyborg_get_name_problem(borg, "Forge-291"), "A name ending in a serial number must be refused.")
+	TEST_ASSERT(ai_api_cyborg_get_name_problem(borg, "4471"), "A name of digits must be refused.")
+	TEST_ASSERT_NULL(ai_api_cyborg_get_name_problem(borg, "Sir Wrenchalot"), "A name with personality must be accepted.")
+	TEST_ASSERT_NULL(ai_api_cyborg_get_name_problem(borg, "UNIT ZERO"), "A generic word beside a real word must be accepted.")
 
 /// Checks that renaming uses the game's rename path, names the AI-visible name and starts the cooldown.
 /datum/unit_test/ai_api_cyborg_rename_cooldown
@@ -54,6 +60,11 @@
 	brain.suggest_name_once()
 	brain.suggest_name_once()
 	TEST_ASSERT_EQUAL(length(brain.events), 1, "A cyborg with a model must be told once.")
+	brain.name_suggested_time = world.time - AI_API_CYBORG_NAME_REMINDER_TIME
+	borg.real_name = "Engineering Cyborg-703"
+	brain.suggest_name_once()
+	brain.suggest_name_once()
+	TEST_ASSERT_EQUAL(length(brain.events), 2, "A cyborg with a default name must be reminded once.")
 	brain.pawn = null // The brain never attached, so it must not detach.
 
 /// Checks that losing an AI (dead, carded, unlinked) gives one event and self-directed work, and that a new AI gives one event naming it.

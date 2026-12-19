@@ -1,7 +1,7 @@
 /// Lets the AI change how often it gets the rounds digest, or turn it off.
 /datum/ai_api_tool/rounds
 	name = "rounds"
-	description = "Rounds digest: hurt crew, supermatter, new alarms, idle cyborgs, only when changed. interval_seconds 60-900 sets it; off true stops it."
+	description = "Rounds digest: hurt crew, supermatter, new alarms, idle cyborgs, only on change. interval_seconds 60-900 sets it; off true stops it."
 
 /datum/ai_api_tool/rounds/build_input_schema()
 	return make_schema(list(

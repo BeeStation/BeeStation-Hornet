@@ -7,7 +7,7 @@
  */
 /datum/ai_api_tool/large_search
 	name = "large_search"
-	description = "Big search: a cheap model picks the best entries of a long list for your goal. Costs a little and takes seconds."
+	description = "Cheap model picks the best entries of a long list for your goal. Small cost, takes seconds."
 	/// Source name to the name of the listing tool that supplies it.
 	var/list/sources = list(
 		"view" = "search_view",

@@ -7,7 +7,7 @@
  */
 /datum/ai_api_tool/awareness/control/turret_control
 	name = "turret_control"
-	description = "Read a turret control panel in view, by name or #handle, and turn it on or off, or set lethal or stun. Lists the turrets it covers."
+	description = "Read a turret control panel in view (name or #handle); turn on/off or set lethal/stun. Lists its turrets."
 	viewer_type = /mob/living/silicon
 	missing_body_text = "You have no silicon body."
 	/// The actions the tool accepts. Leaving the action out only reads the panel.

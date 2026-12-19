@@ -4,7 +4,7 @@
  */
 /datum/ai_api_tool/borg_action/resist
 	name = "cyborg_resist"
-	description = "Resist: struggle out of whatever you are inside (sleeper, locker, crate, bin, bag, any machine). Says whether you got out or how long it takes."
+	description = "Resist: struggle out of whatever holds you (sleeper, locker, crate, bin, bag, machine). Says if you got out or how long it takes."
 
 /datum/ai_api_tool/borg_action/resist/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)

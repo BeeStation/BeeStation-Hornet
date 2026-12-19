@@ -91,7 +91,7 @@
 /// Clicks a machine in view of the AI's eye with the AI's own click, for machines with no interface of their own.
 /datum/ai_api_tool/awareness/control/machine_click/ai_click
 	name = "ai_click"
-	description = "Click a machine in view, as the AI mouse does: emitters, valves, wall buttons, fire alarms. Interface machines need open_interface; hand-only ones a cyborg."
+	description = "Click a machine in view like the AI mouse: emitters, valves, wall buttons, fire alarms. Interface machines need open_interface; hand-only ones a cyborg."
 	/// The click kinds with what each does, for the model.
 	var/click_help = "click is the default action. shift, ctrl, alt are the AI's modifier clicks (ctrl toggles turrets and pumps, shift opens airlocks)."
 

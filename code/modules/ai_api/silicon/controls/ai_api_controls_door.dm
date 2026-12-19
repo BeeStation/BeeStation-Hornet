@@ -4,7 +4,7 @@
 	door_type = /obj/machinery/door/airlock
 	noun = "airlock"
 	name = "door_control"
-	description = "Open, close, bolt or electrify (shock) airlocks in view, by name, \"x,y\" or #handle. doors does up to 12 at once. Needs AI control, power and access."
+	description = "Open, close, bolt or electrify (shock) airlocks in view by name, \"x,y\" or #handle. doors: up to 12 at once. Needs AI control, power, access."
 	/// The actions the tool accepts.
 	var/static/list/actions = list(
 		AI_API_DOOR_OPEN, AI_API_DOOR_CLOSE, AI_API_DOOR_BOLT, AI_API_DOOR_UNBOLT,

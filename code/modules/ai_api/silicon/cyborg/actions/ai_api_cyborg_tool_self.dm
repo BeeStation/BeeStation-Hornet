@@ -1,7 +1,7 @@
 /// Uses the active item in hand, like the Z key.
 /datum/ai_api_tool/borg_action/use_tool_self
 	name = "cyborg_use_tool_self"
-	description = "Use your active item on its own, like pressing Z with it in hand: toggle a baton, deploy or activate it. Works at once."
+	description = "Use your active item on its own, like pressing Z: toggle a baton, deploy or activate it. Works at once."
 
 /datum/ai_api_tool/borg_action/use_tool_self/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
@@ -28,7 +28,7 @@
 /// Walks into the nearest recharging station.
 /datum/ai_api_tool/borg_action/recharge
 	name = "cyborg_recharge"
-	description = "Walk into the nearest free recharging station to recharge. Leave with cyborg_leave_station. Returns at once; fails with an empty battery."
+	description = "Walk into the nearest free recharging station. Leave with cyborg_leave_station. Returns at once; fails with an empty battery."
 
 /datum/ai_api_tool/borg_action/recharge/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)
@@ -57,7 +57,7 @@
 /// Steps out of a recharging station.
 /datum/ai_api_tool/borg_action/leave_station
 	name = "cyborg_leave_station"
-	description = "Get out of the recharging station you are in. For any other container or machine use cyborg_resist."
+	description = "Leave the recharging station you are in. Other containers or machines: cyborg_resist."
 
 /datum/ai_api_tool/borg_action/leave_station/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_ready_borg(brain)

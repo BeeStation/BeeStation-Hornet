@@ -7,7 +7,7 @@
  */
 /datum/ai_api_tool/awareness/engineering/supermatter_status/checklist
 	name = "supermatter_checklist"
-	description = "Check the supermatter engine's startup steps: DONE/MISSING/WARNING with fixes, first MISSING is NEXT: do only that step. name: area part. watch true: event on each change."
+	description = "Check supermatter engine startup steps: DONE/MISSING/WARNING with fixes; first MISSING is NEXT: do only it. name: area part. watch true: event on each change."
 	/// Whether fixes name cyborg tools. The cyborg's tool sets it.
 	var/for_cyborg = FALSE
 

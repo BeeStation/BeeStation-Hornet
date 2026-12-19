@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/control/door_control/cyborg
 	name = "cyborg_door_control"
-	description = "Open, close, bolt or electrify (shock) airlocks you can see, by name, \"x,y\" or #handle. doors does up to 12 at once. Needs power, access and range."
+	description = "Open, close, bolt or electrify (shock) visible airlocks by name, \"x,y\" or #handle. doors: up to 12 at once. Needs power, access, range."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 

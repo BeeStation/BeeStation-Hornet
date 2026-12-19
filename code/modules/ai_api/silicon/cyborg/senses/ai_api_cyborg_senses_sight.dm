@@ -17,7 +17,7 @@
 /// Searches everything the cyborg sees by name or type.
 /datum/ai_api_tool/awareness/sight/search_view/cyborg
 	name = "cyborg_search"
-	description = "Search everything you can see by name or type path, items and structures too, nearest first. Sight is limited to a player cyborg's screen."
+	description = "Search all visible things by name or type path, items and structures too, nearest first. Sight is limited to a player cyborg's screen."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 	location_prefix = "You are in"
@@ -29,7 +29,7 @@
 /// Gives the examine text of something the cyborg sees.
 /datum/ai_api_tool/awareness/sight/examine/cyborg
 	name = "cyborg_examine"
-	description = "Examine a creature or object you can see, using its name from cyborg_look or cyborg_search. Gives the normal examine text."
+	description = "Examine a visible creature or object by name from cyborg_look or cyborg_search. Gives normal examine text."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 	location_prefix = "You are in"

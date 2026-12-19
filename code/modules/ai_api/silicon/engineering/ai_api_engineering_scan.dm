@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/engineering/atmos_scan
 	name = "atmos_scan"
-	description = "Read the gas of something you see, like an analyzer: pressure, temperature, gas shares. Target: atmos device (a reading per port) or area name."
+	description = "Read gas of something you see, like an analyzer: pressure, temperature, gas shares. Target: atmos device (reading per port) or area name."
 	prefer_area_reading = TRUE
 
 /datum/ai_api_tool/awareness/engineering/atmos_scan/build_input_schema()

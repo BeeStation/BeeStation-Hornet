@@ -1,13 +1,13 @@
 /// A cyborg's way to reach its AI: when completely stuck, or to have it search the whole station. It arrives at normal priority.
 /datum/ai_api_tool/ask_ai
 	name = "ask_ai"
-	description = "Ask your AI for help: say what blocks you, search to find something station-wide, or law_question if unsure how your laws apply."
+	description = "Ask your AI for help: say what blocks you, search station-wide, or law_question if unsure how your laws apply."
 
 /datum/ai_api_tool/ask_ai/build_input_schema()
 	return make_schema(list(
 		"reason" = text_property("What is blocking you and what you need.", AI_API_JOB_MAX_NOTE),
 		"search" = text_property("Instead: what to find station-wide, e.g. full nitrogen canister.", AI_API_SEARCH_MAX_QUERY_LENGTH),
-		"law_question" = text_property("Instead: how your laws apply to something, if you are unsure. Your AI answers.", AI_API_PLANNER_LINK_MAX_QUESTION_LENGTH),
+		"law_question" = text_property("Instead: how your laws apply to something. Your AI answers.", AI_API_PLANNER_LINK_MAX_QUESTION_LENGTH),
 		"kind" = choice_property("With search: what sort of thing. machine covers canisters.", AI_API_SEARCH_KINDS),
 	))
 

@@ -20,7 +20,7 @@
 	if(law_guide && !law_guide.own && law_guide.stored_time >= offered.stored_time)
 		return FALSE
 	store_law_guide(offered.text, offered.law_hash)
-	var/datum/ai_api_event/news = queue_event(AI_API_EVENT_SYSTEM, replacetext(AI_API_PLANNER_LINK_GUIDE_EVENT, "%s", escape_untrusted_text(offered.text, AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH)))
+	var/datum/ai_api_event/news = queue_event(AI_API_EVENT_SYSTEM, replacetext(AI_API_PLANNER_LINK_GUIDE_EVENT, "%s", escape_untrusted_text(offered.text, AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH)))
 	if(news)
 		news.info_only = TRUE
 		news.priority = AI_API_PRIORITY_LOW
@@ -33,7 +33,7 @@
 
 /datum/ai_api_tool/set_law_guide/build_input_schema()
 	return make_schema(list(
-		"text" = text_property("How you act under your laws, short and concrete.", AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH),
+		"text" = text_property("Priority order, what each law means, 3-5 example scenarios.", AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH),
 	), list("text"))
 
 /datum/ai_api_tool/set_law_guide/execute(datum/ai_api_brain/brain, list/input)
@@ -42,9 +42,9 @@
 		return error("Only a cyborg or an AI can write a law guide.")
 	if(!silicon_brain.must_write_own_guide())
 		return error(AI_API_PLANNER_LINK_NOT_YOURS_TEXT)
-	var/text = get_text_arg(input, "text", AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH)
+	var/text = get_text_arg(input, "text", AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH)
 	if(!text)
-		return error("Not stored: [describe_text_arg_problem(input, "text", AI_API_PLANNER_LINK_MAX_MESSAGE_LENGTH)] Write how you act under your laws.")
+		return error("Not stored: [describe_text_arg_problem(input, "text", AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH)] Write how you act under your laws.")
 	silicon_brain.store_law_guide(ai_api_strip_control_chars(text), ai_api_planner_link_law_hash(silicon_brain.pawn), TRUE)
 	return success("Stored as your own guide. It stays in your context until your laws change or a guide from your AI replaces it.")
 

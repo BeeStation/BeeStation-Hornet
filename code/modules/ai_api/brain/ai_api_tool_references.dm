@@ -20,7 +20,7 @@
 /// Finds the lines of a reference that contain some text.
 /datum/ai_api_tool/reference/search_reference
 	name = "search_reference"
-	description = "Search a saved reference (e.g. ref-1) for lines containing text, case-insensitive. Read around matches with read_reference."
+	description = "Find lines containing text in a saved reference (e.g. ref-1), case-insensitive. Then read_reference around matches."
 
 /datum/ai_api_tool/reference/search_reference/build_input_schema()
 	var/list/properties = list(

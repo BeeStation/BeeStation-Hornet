@@ -1,7 +1,7 @@
 /// Reports the power net of a machine or a cable the viewer can see.
 /datum/ai_api_tool/awareness/power/trace
 	name = "power_trace"
-	description = "Trace the power net of a power machine you can see, or of the cable on a tile by direction. Shows supply, load, producers, consumers and whether it reaches the main grid. Read-only."
+	description = "Trace the power net of a visible power machine, or of the cable on a tile by direction: supply, load, producers, consumers, whether it reaches the main grid. Read-only."
 
 /datum/ai_api_tool/awareness/power/trace/build_input_schema()
 	return make_schema(list("target" = text_property("Power machine name (exact or unique start), or a direction or here for a cable.", AI_API_AWARE_MAX_QUERY_LENGTH)), list("target"))

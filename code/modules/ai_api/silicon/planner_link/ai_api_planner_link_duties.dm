@@ -17,20 +17,20 @@
 	src.text = text
 	src.target = target
 
-/// The standing duties the planner set, in order. Held by the front desk.
-/datum/ai_api_brain/ai/var/list/datum/ai_api_duty/duties = list()
+/// The standing duties, in order. The AI's front desk holds the ones its planner set; a cyborg with no AI holds the ones it set for itself.
+/datum/ai_api_brain/silicon/var/list/datum/ai_api_duty/duties = list()
 /// The fingerprint of the laws the duties were set for.
-/datum/ai_api_brain/ai/var/duties_law_hash = ""
+/datum/ai_api_brain/silicon/var/duties_law_hash = ""
 /// REALTIMEOFDAY of the last idle event the front desk got for its duties, or 0.
 /datum/ai_api_brain/ai/var/last_idle_duty_time = 0
 
-/// Replaces the duties with new ones, set for the laws the AI has now. Call it on the brain that holds them.
-/datum/ai_api_brain/ai/proc/store_duties(list/datum/ai_api_duty/new_duties)
+/// Replaces the duties with new ones, set for the laws the silicon has now. Call it on the brain that holds them.
+/datum/ai_api_brain/silicon/proc/store_duties(list/datum/ai_api_duty/new_duties)
 	duties = new_duties
 	duties_law_hash = ai_api_planner_link_law_hash(pawn)
 
-/// Returns the texts of the duties for the targets, escaped. Held by the front desk, so call it on that brain.
-/datum/ai_api_brain/ai/proc/get_duties_for(list/targets)
+/// Returns the texts of the duties for the targets, escaped. Call it on the brain that holds them.
+/datum/ai_api_brain/silicon/proc/get_duties_for(list/targets)
 	var/list/texts = list()
 	for(var/datum/ai_api_duty/duty as anything in duties)
 		if(duty.target in targets)
@@ -75,12 +75,15 @@
 	return linked_ai.get_ai_api_brain()?.get_primary()
 
 /datum/ai_api_brain/cyborg/get_duty_texts()
-	var/datum/ai_api_brain/ai/giver = get_duty_giver()
-	if(!giver || are_duties_stale())
+	if(are_duties_stale())
 		return list()
-	return giver.get_duties_for(list(AI_API_DUTY_CYBORGS, AI_API_DUTY_ALL))
+	if(must_write_own_guide())
+		return get_duties_for(list(AI_API_DUTY_CYBORGS)) // No AI to set them: the cyborg's own.
+	return get_duty_giver()?.get_duties_for(list(AI_API_DUTY_CYBORGS, AI_API_DUTY_ALL)) || list()
 
 /datum/ai_api_brain/cyborg/are_duties_stale()
+	if(must_write_own_guide())
+		return length(duties) && duties_law_hash != ai_api_planner_link_law_hash(pawn)
 	var/datum/ai_api_brain/ai/giver = get_duty_giver()
 	return giver && length(giver.duties) && giver.duties_law_hash != ai_api_planner_link_law_hash(giver.pawn)
 
@@ -101,7 +104,7 @@
 /// The planner's way to set what its front desk and cyborgs do when they are idle.
 /datum/ai_api_tool/set_duties
 	name = "set_duties"
-	description = "Set up to 6 standing duties for idle work, each for front_desk, cyborgs or all. Replaces the old ones; an empty list clears; no list shows them."
+	description = "Set up to 6 standing duties for idle work, each for front_desk, cyborgs or all. Replaces old ones; empty list clears; no list shows them."
 
 /datum/ai_api_tool/set_duties/build_input_schema()
 	var/list/duty_schema = make_schema(list(
@@ -116,15 +119,18 @@
 	var/datum/ai_api_brain/ai/planner/planner = brain
 	if(!istype(planner) || !planner.front_desk || !isAI(planner.pawn))
 		return error("Only the planner of an AI sets duties.")
-	var/datum/ai_api_brain/ai/front_desk = planner.front_desk
+	return set_duties_of(planner.front_desk, input)
+
+/// Shows or replaces the duties the holder keeps, as the input says. Returns the tool result.
+/datum/ai_api_tool/set_duties/proc/set_duties_of(datum/ai_api_brain/silicon/holder, list/input)
 	var/list/given = input?["duties"]
 	if(isnull(given))
-		return success(describe_duties(front_desk))
+		return success(describe_duties(holder))
 	var/list/parsed = parse_duties(given)
 	if(istext(parsed))
 		return error("Duties not set: [parsed]")
-	front_desk.store_duties(parsed)
-	return success("[length(parsed) ? "Set." : "Cleared."] [describe_duties(front_desk)]")
+	holder.store_duties(parsed)
+	return success("[length(parsed) ? "Set." : "Cleared."] [describe_duties(holder)]")
 
 /// Returns the duties as a list of /datum/ai_api_duty, or the text of what is wrong with the input.
 /datum/ai_api_tool/set_duties/proc/parse_duties(list/given)
@@ -144,11 +150,47 @@
 		parsed += new /datum/ai_api_duty(ai_api_strip_control_chars(text), target)
 	return parsed
 
-/// Returns the duties the front desk holds, one per line with its target, or that there are none.
-/datum/ai_api_tool/set_duties/proc/describe_duties(datum/ai_api_brain/ai/front_desk)
-	if(!length(front_desk.duties))
+/// Returns the duties the holder keeps, one per line with its target, or that there are none.
+/datum/ai_api_tool/set_duties/proc/describe_duties(datum/ai_api_brain/silicon/holder)
+	if(!length(holder.duties))
 		return "No standing duties are set."
 	var/list/lines = list()
-	for(var/datum/ai_api_duty/duty as anything in front_desk.duties)
-		lines += "[duty.target]: [front_desk.escape_untrusted_text(duty.text, AI_API_PLANNER_LINK_MAX_DUTY_LENGTH)]"
-	return "Standing duties: [lines.Join("; ")]. They show in the context of the front desk and of your synced cyborgs until you set new ones or the laws change."
+	for(var/datum/ai_api_duty/duty as anything in holder.duties)
+		lines += "[duty.target]: [holder.escape_untrusted_text(duty.text, AI_API_PLANNER_LINK_MAX_DUTY_LENGTH)]"
+	return "Standing duties: [lines.Join("; ")]. [get_duties_note()]"
+
+/// Returns where the duties show, for the end of the tool result.
+/datum/ai_api_tool/set_duties/proc/get_duties_note()
+	return "They show in the context of the front desk and of your synced cyborgs until you set new ones or the laws change."
+
+/// A cyborg with no AI, or with lawsync off, is its own planner: it sets standing duties for itself. A linked cyborg keeps its AI's.
+/datum/ai_api_tool/set_duties/own
+	name = "set_duties"
+	description = "Set up to 6 standing duties for your own idle work, when you have no AI. Replaces old ones; empty list clears; no list shows them."
+
+/datum/ai_api_tool/set_duties/own/build_input_schema()
+	var/list/duty_schema = make_schema(list(
+		"text" = text_property("What to do, in one short line.", AI_API_PLANNER_LINK_MAX_DUTY_LENGTH),
+	), list("text"))
+	return make_schema(list(
+		"duties" = list("type" = "array", "description" = "Your standing duties. Replaces the current ones.", "maxItems" = AI_API_PLANNER_LINK_MAX_DUTIES, "items" = duty_schema),
+	))
+
+/datum/ai_api_tool/set_duties/own/execute(datum/ai_api_brain/brain, list/input)
+	var/datum/ai_api_brain/cyborg/borg_brain = brain
+	if(!istype(borg_brain) || !borg_brain.pawn)
+		return error("Only a cyborg with no AI sets duties for itself.")
+	if(!borg_brain.must_write_own_guide())
+		return error(AI_API_UNLINKED_DUTIES_LINKED_TEXT)
+	return set_duties_of(borg_brain, input)
+
+/// Every duty a cyborg sets is its own: it has no target to choose.
+/datum/ai_api_tool/set_duties/own/parse_duties(list/given)
+	if(islist(given))
+		for(var/entry in given)
+			if(islist(entry))
+				entry["target"] = AI_API_DUTY_CYBORGS
+	return ..()
+
+/datum/ai_api_tool/set_duties/own/get_duties_note()
+	return AI_API_UNLINKED_DUTIES_NOTE

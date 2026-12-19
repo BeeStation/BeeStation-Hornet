@@ -1,7 +1,7 @@
 /// Reports the cyborg's current task, place, power and module items.
 /datum/ai_api_tool/borg_action/status
 	name = "cyborg_status"
-	description = "Your current task and how it is going, your location, charge, what is in your hands and every item you carry. Items you do not hold are still yours."
+	description = "Current task and progress, location, charge, what is in your hands and every item you carry (unheld items are still yours)."
 
 /datum/ai_api_tool/borg_action/status/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_charged_borg(brain)
@@ -40,7 +40,7 @@
 /// Takes an item from the cyborg's module into its hand and makes it the active one.
 /datum/ai_api_tool/borg_action/select_tool
 	name = "cyborg_select_tool"
-	description = "Equip a module item by name and make it the active item. If all three slots are full, an inactive item is put back. Names are listed by cyborg_status."
+	description = "Equip a module item by name as active item. If all three slots are full, an inactive item is put back. Names: cyborg_status."
 
 /datum/ai_api_tool/borg_action/select_tool/build_input_schema()
 	return make_schema(list("item" = text_property("Name of an item in your module.", AI_API_BORG_MAX_QUERY_LENGTH)), list("item"))

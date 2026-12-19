@@ -5,9 +5,9 @@ audience: both
 # Radio
 
 ## How to speak
-- Start your message with a key. `;` means the common channel. `:` or `.` followed by a letter picks a channel, for example `:c hello`.
-- Only channels your radio has will work. The AI radio (a "Subspace transceiver") has these channels: Command, Security, Engineering, Science, Medical, Supply, Service, Exploration and AI Private, plus Common.
-- Message without a key is spoken aloud near your body and is not a radio message.
+- Start with a key. `;` is the common channel. `:` or `.` plus a letter picks a channel, e.g. `:c hello`.
+- Only channels your radio has work. The AI radio (a "Subspace transceiver") has: Command, Security, Engineering, Science, Medical, Supply, Service, Exploration and AI Private, plus Common.
+- A message without a key is spoken aloud near your body, not on radio.
 
 ## Channel keys
 | Key | Channel | Who normally listens |
@@ -29,13 +29,13 @@ audience: both
 | `:y` | CentCom | only CentCom radios |
 
 ## Hearing
-- You hear channels that your radio is tuned to and enabled for. Anyone else with a headset for that channel also hears you.
-- A channel needs the right encryption key in a headset. The AI has a built-in key with all the department channels. Heads of staff have command plus their own department. Antagonist radios (Syndicate) and CentCom are separate and cannot be heard by normal radios.
-- Radios can be jammed by a signal jammer; jamming blocks both speaking and hearing.
-- The radio can be turned off or damaged; then the transmitter is offline and you cannot speak on radio.
+- You hear channels your radio is tuned to and enabled for. Anyone else with a headset for that channel hears you.
+- A channel needs the right encryption key in a headset. The AI has a built-in key with all department channels. Heads of staff have command plus their own department. Antagonist (Syndicate) and CentCom radios are separate and cannot be heard by normal radios.
+- A signal jammer jams radios: blocks both speaking and hearing.
+- A radio turned off or damaged has an offline transmitter: you cannot speak on radio.
 
 ## Etiquette and use
-- Use the department channel when only that department needs the news. Use Common for station-wide matters. Use Command for command-level orders and secrets.
-- Binary (`:b`) is for talking to your cyborgs without the crew hearing. `say_radio` on Binary needs `to`: one silicon's name, or "all" only for a message every silicon needs. Other silicons may hear it: no malf secrets in plain words.
-- Keep messages short. Many people hear everything on Common.
-- Your auto-announce setting decides which channel automatic announcements (such as stating laws or arrivals) use.
+- Department channel when only that department needs the news; Common for station-wide matters; Command for command-level orders and secrets.
+- Binary (`:b`) talks to your cyborgs without the crew hearing. `say_radio` on Binary needs `to`: one silicon's name, or "all" only for a message every silicon needs. Other silicons may hear it: no malf secrets in plain words.
+- Keep messages short; many people hear everything on Common.
+- Your auto-announce setting decides which channel automatic announcements (laws, arrivals) use.

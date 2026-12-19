@@ -97,7 +97,7 @@
 	ai_loss_reason = reason
 	self_directed = TRUE
 	if(was_working)
-		queue_event(AI_API_EVENT_SYSTEM, replacetext(AI_API_CYBORG_AI_LOST_EVENT, "%s", reason))
+		queue_event(AI_API_EVENT_SYSTEM, "[replacetext(AI_API_CYBORG_AI_LOST_EVENT, "%s", reason)] [AI_API_UNLINKED_PLAN_NOTE]")
 
 /// Returns whether a Claude brain or a human player plays the AI.
 /datum/ai_api_brain/cyborg/proc/get_linked_ai_kind(mob/living/silicon/ai/linked_ai)

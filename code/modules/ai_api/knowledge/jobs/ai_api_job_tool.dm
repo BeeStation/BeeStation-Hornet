@@ -5,7 +5,7 @@
  */
 /datum/ai_api_tool/job
 	name = "job"
-	description = "Track an order or promise until checked done. start, progress, complete, fail, snooze, list. A job pings you until you close it."
+	description = "Track an order or promise until checked done (start, progress, complete, fail, snooze, list). Pings you until closed."
 
 /datum/ai_api_tool/job/build_input_schema()
 	return make_schema(list(

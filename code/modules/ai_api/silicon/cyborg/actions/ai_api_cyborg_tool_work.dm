@@ -1,7 +1,7 @@
 /// Works through every visible thing with a name, nearest first.
 /datum/ai_api_tool/borg_action/use_on_all
 	name = "cyborg_use_on_all"
-	description = "Use your active item once on each visible thing with this name, nearest first (mop dirty tiles, fix lights). Objects only; max 15, gives up after 3 minutes. Returns at once."
+	description = "Use active item once on each visible thing with this name, nearest first (mop tiles, fix lights). Objects only; max 15, gives up after 3 minutes. Returns at once."
 
 /datum/ai_api_tool/borg_action/use_on_all/build_input_schema()
 	return make_schema(list("name" = text_property("Name as cyborg_look shows it; exact, else prefix match.", AI_API_BORG_MAX_QUERY_LENGTH)), list("name"))
@@ -53,7 +53,7 @@
 /// Walks up to something and grabs it so that moving drags it along.
 /datum/ai_api_tool/borg_action/pull
 	name = "cyborg_pull"
-	description = "Walk up to a creature or object you can see and pull it; cyborg_move_to then drags it along. Stop with cyborg_stop_pulling. Returns at once."
+	description = "Walk up to a visible creature or object and pull it; cyborg_move_to then drags it. Stop with cyborg_stop_pulling. Returns at once."
 
 /datum/ai_api_tool/borg_action/pull/build_input_schema()
 	return make_schema(list("target" = text_property("Name of a creature or object you can see.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))

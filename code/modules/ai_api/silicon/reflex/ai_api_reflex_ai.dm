@@ -10,7 +10,7 @@
 /// The core is hit by a mob: bolt or lock down the doors of its area.
 /datum/ai_api_reflex/ai/core_attacked
 	name = "core_attacked"
-	description = "A mob damages your core: bolt the airlocks of the core's area (bolt), also electrify them (lockdown, your choice only), or only report (none)."
+	description = "A mob damages your core: bolt the core area's airlocks (bolt), also electrify them (lockdown, your choice only), or only report (none)."
 	trigger_signals = COMSIG_LIVING_ADJUST_STANDARD_DAMAGE_TYPES
 	response_options = list("bolt", "none", "lockdown")
 	reports_damage = TRUE

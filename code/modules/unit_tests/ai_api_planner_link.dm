@@ -174,3 +174,26 @@
 	TEST_ASSERT(brain.take_guide_from_ai(), "The AI's guide must be taken when the cyborg links.")
 	TEST_ASSERT(!brain.law_guide.own && brain.law_guide.text == "The AI's guide.", "The AI's guide must replace the cyborg's own.")
 	ai_api_planner_link_test_release(ai, front_desk, planner, list(borg))
+
+/// Checks that a guide of about 2000 characters is stored and shown untruncated, and that one over the cap is refused with a clear note.
+/datum/unit_test/ai_api_planner_link_long_guide
+
+/datum/unit_test/ai_api_planner_link_long_guide/Run()
+	var/mob/living/silicon/ai/ai = allocate(/mob/living/silicon/ai, run_loc_floor_bottom_left, null, allocate(/mob/living/carbon/human/consistent))
+	var/list/pair = ai_api_tiers_test_pair(ai)
+	var/datum/ai_api_brain/ai/front_desk = pair[1]
+	var/datum/ai_api_brain/ai/planner/planner = pair[2]
+	ai.ai_api_brain = front_desk
+	var/mob/living/silicon/robot/borg = ai_api_planner_link_test_cyborg(src, ai)
+	var/datum/ai_api_tool/planner_to_cyborgs/tool = allocate(/datum/ai_api_tool/planner_to_cyborgs)
+	var/long_guide = trim(jointext(new /list(500), "abc "))
+	var/datum/ai_api_tool_result/stored = tool.execute(planner, list("message" = long_guide, "to" = "all", "law_guide" = TRUE))
+	TEST_ASSERT(!stored.is_error, "A guide of [length(long_guide)] characters must be accepted: [stored.text]")
+	TEST_ASSERT_EQUAL(length(borg.ai_api_brain.law_guide?.text), length(long_guide), "The guide must be stored untruncated.")
+	TEST_ASSERT(findtext(borg.ai_api_brain.get_planner_link_section(), long_guide), "The cyborg's context must show the whole guide.")
+	var/too_long = trim(jointext(new /list(AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH / 4 + 2), "abc "))
+	var/datum/ai_api_tool_result/refused = tool.execute(planner, list("message" = too_long, "to" = "all", "law_guide" = TRUE))
+	TEST_ASSERT(refused.is_error && findtext(refused.text, "over the limit of [AI_API_PLANNER_LINK_MAX_GUIDE_LENGTH]"), "A guide over the cap must be refused with the limit: [refused.text]")
+	var/datum/ai_api_tool_result/long_order = tool.execute(planner, list("message" = long_guide, "to" = "all"))
+	TEST_ASSERT(long_order.is_error, "A plain order may not be as long as a guide.")
+	ai_api_planner_link_test_release(ai, front_desk, planner, list(borg))

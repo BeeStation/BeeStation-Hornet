@@ -36,6 +36,8 @@
 
 /datum/ai_api_brain/ai/process(delta_time)
 	. = ..()
+	if(tier_role == AI_API_TIER_PLANNER)
+		return // The front desk watches the station for both minds: the planner's own checks reported each digest twice.
 	check_manifest_changes()
 	tick_rounds()
 	tick_power_watch()

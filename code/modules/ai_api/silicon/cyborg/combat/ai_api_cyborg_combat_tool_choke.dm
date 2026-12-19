@@ -3,7 +3,7 @@
  */
 /datum/ai_api_tool/borg_action/choke_points
 	name = "cyborg_choke_points"
-	description = "List up to 5 reachable one-tile-wide corridor tiles near you, away from a threat if given, to fight melee or stun enemies one at a time."
+	description = "List up to 5 reachable one-tile corridor tiles nearby, away from a threat if given, to fight or stun enemies one at a time."
 
 /datum/ai_api_tool/borg_action/choke_points/build_input_schema()
 	return make_schema(list("threat" = text_property("#handle, visible name or \"x,y\" of the threat to retreat from.", AI_API_BORG_MAX_QUERY_LENGTH)))

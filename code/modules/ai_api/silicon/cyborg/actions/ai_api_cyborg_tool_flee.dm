@@ -1,11 +1,11 @@
 /// Runs away from a danger to the nearest reachable tile far enough from it, crossing fire if that is the only way out.
 /datum/ai_api_tool/borg_action/flee
 	name = "cyborg_flee"
-	description = "Run from a danger (\"supermatter\", \"x,y\", a visible thing or an area name) to the nearest safe tile far from it, even through fire. Returns at once."
+	description = "Run from a danger (\"supermatter\", \"x,y\", visible thing or area name) to the nearest safe tile far from it, even through fire. Returns at once."
 
 /datum/ai_api_tool/borg_action/flee/build_input_schema()
 	return make_schema(list(
-		"from" = text_property("\"supermatter\", \"x,y\", a handle, a visible thing or an area name to get out of.", AI_API_BORG_MAX_QUERY_LENGTH),
+		"from" = text_property("\"supermatter\", \"x,y\", handle, visible thing or area name to flee.", AI_API_BORG_MAX_QUERY_LENGTH),
 		"distance" = number_property("Tiles away to get, default [AI_API_BORG_ESCAPE_DISTANCE].", AI_API_BORG_ESCAPE_MIN_DISTANCE, AI_API_BORG_ESCAPE_MAX_DISTANCE),
 	), list("from"))
 

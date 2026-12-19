@@ -3,7 +3,7 @@
 /// Lets any brain note a bug, a tool that misbehaves or a task it cannot do. Players never see it.
 /datum/ai_api_tool/report_issue
 	name = "report_issue"
-	description = "OUT OF CHARACTER note to the developers about a bug, misbehaving tool or task you can't do. Never shown to players; not a way to talk to the crew."
+	description = "OUT OF CHARACTER note to developers about a bug, misbehaving tool or task you can't do. Never shown to players; not for talking to the crew."
 
 /datum/ai_api_tool/report_issue/build_input_schema()
 	return make_schema(list(

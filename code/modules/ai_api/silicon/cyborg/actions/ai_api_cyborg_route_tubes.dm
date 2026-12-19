@@ -144,7 +144,7 @@
 /// Lists the tube stations of the level: where they are, whether the cyborg can walk to them, and where a ride from each ends.
 /datum/ai_api_tool/borg_action/list_transit
 	name = "cyborg_list_transit"
-	description = "List transit tube stations on your level: where, whether you can walk to each, and where a ride ends. The AI satellite is usually reached this way."
+	description = "List transit tube stations on your level: where, walkable or not, where a ride ends. The AI satellite is usually reached this way."
 
 /datum/ai_api_tool/borg_action/list_transit/build_input_schema()
 	return make_schema(list())

@@ -9,7 +9,7 @@
  */
 /datum/ai_api_tool/borg_action/deconstruct
 	name = "cyborg_deconstruct"
-	description = "Deconstruct a wall, floor, airlock, window, grille or girder next to you with the RCD in your active hand. Takes seconds and RCD charge; you are told when done."
+	description = "Deconstruct an adjacent wall, floor, airlock, window, grille or girder with the RCD in your active hand. Takes seconds and RCD charge; told when done."
 
 /datum/ai_api_tool/borg_action/deconstruct/build_input_schema()
 	return make_schema(list("target" = text_property("Visible thing, or a direction for the tile beside you.", AI_API_BORG_MAX_QUERY_LENGTH)), list("target"))

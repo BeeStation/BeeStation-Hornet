@@ -18,7 +18,7 @@
 
 /datum/ai_api_tool/game_reference/search_game_data
 	name = "search_game_data"
-	description = "Out-of-character. Search items, machines, structures, mobs, reagents, reactions, jobs, areas, designs, recipes and malf modules by name or typepath. Returns name | typepath | category | summary. Details: get_game_data."
+	description = "Out-of-character. Search items, machines, structures, mobs, reagents, reactions, jobs, areas, designs, recipes, malf modules by name or typepath. Returns name | typepath | category | summary. Details: get_game_data."
 
 /datum/ai_api_tool/game_reference/search_game_data/build_input_schema()
 	return make_schema(list(
@@ -45,7 +45,7 @@
 
 /datum/ai_api_tool/game_reference/get_game_data
 	name = "get_game_data"
-	description = "Out-of-character. Stats and description of one typepath from search_game_data: item damage, machine access, reagent effects, job access, design materials."
+	description = "Out-of-character. Stats and description of a search_game_data typepath: item damage, machine access, reagent effects, job access, design materials."
 
 /datum/ai_api_tool/game_reference/get_game_data/build_input_schema()
 	return make_schema(list(
@@ -64,7 +64,7 @@
 
 /datum/ai_api_tool/game_reference/list_subtypes
 	name = "list_subtypes"
-	description = "Out-of-character. List direct subtypes of a typepath to browse the type hierarchy (e.g. under /obj/item/clothing)."
+	description = "Out-of-character. List direct subtypes of a typepath (e.g. /obj/item/clothing) to browse the type hierarchy."
 
 /datum/ai_api_tool/game_reference/list_subtypes/build_input_schema()
 	return make_schema(list(

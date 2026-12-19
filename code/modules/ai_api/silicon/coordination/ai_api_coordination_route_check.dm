@@ -5,7 +5,7 @@
  */
 /datum/ai_api_tool/awareness/cyborg_route_check
 	name = "cyborg_route_check"
-	description = "Check a cyborg's walk to a destination without moving it: steps, waypoints and every door or firelock with (x,y), state and whether door_control can open it."
+	description = "Check a cyborg's walk to a destination without moving it: steps, waypoints, every door or firelock with (x,y), state, whether door_control can open it."
 
 /datum/ai_api_tool/awareness/cyborg_route_check/build_input_schema()
 	return make_schema(list(

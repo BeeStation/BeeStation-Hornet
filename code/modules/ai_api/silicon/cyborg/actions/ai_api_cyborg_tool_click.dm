@@ -5,7 +5,7 @@
  */
 /datum/ai_api_tool/awareness/control/machine_click/cyborg_click
 	name = "cyborg_click"
-	description = "Click an adjacent machine with your empty hand: toggle an emitter or valve, press a wall button, reset a fire alarm, open a firelock. Walk there first; interfaces need cyborg_open_interface."
+	description = "Click an adjacent machine, empty hand: toggle emitter/valve, press button, reset fire alarm, open firelock. Walk there first; interfaces: cyborg_open_interface."
 	interface_tool = "cyborg_open_interface"
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."

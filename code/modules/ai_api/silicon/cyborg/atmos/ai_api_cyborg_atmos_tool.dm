@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/engineering/pipe_device
 	name = "cyborg_pipe_device"
-	description = "Remove an adjacent pump, gate, valve, filter or mixer, or swap it for a straight pipe. Preview first: it says what changes. Needs wrench and RPD."
+	description = "Remove an adjacent pump, gate, valve, filter or mixer, or swap it for straight pipe. Preview first: says what changes. Needs wrench and RPD."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 	location_prefix = "You are in"

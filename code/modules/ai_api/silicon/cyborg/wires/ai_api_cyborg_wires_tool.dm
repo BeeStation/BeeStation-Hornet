@@ -8,7 +8,7 @@
  */
 /datum/ai_api_tool/borg_action/wires
 	name = "cyborg_wires"
-	description = "Work on the wires of a machine next to you, such as an airlock: open or close its maintenance panel (screwdriver), list its wires (colour, cut or intact, label if shown) and status lights, pulse a wire (multitool), cut or mend a wire (wirecutters). Select the tool with cyborg_select_tool first. Mending is safe; pulsing unknown wires can shock you or bolt the door. Reports the status lights that changed."
+	description = "Work on wires of an adjacent machine such as an airlock: open or close maintenance panel (screwdriver), list wires (colour, cut or intact, label if shown) and status lights, pulse (multitool), cut or mend (wirecutters). Select tool with cyborg_select_tool first. Mending is safe; pulsing unknown wires can shock you or bolt the door. Reports changed status lights."
 	/// The tool each wire action needs, by the tool quality the wire panel checks.
 	var/static/list/tool_for_action = list(
 		AI_API_WIRES_ACTION_PULSE = TOOL_MULTITOOL,
@@ -18,9 +18,9 @@
 
 /datum/ai_api_tool/borg_action/wires/build_input_schema()
 	return make_schema(list(
-		"target" = text_property("Name of a machine you can see, as cyborg_look shows it, or its coordinates \"x,y\". You must be next to it.", AI_API_BORG_MAX_QUERY_LENGTH),
-		"action" = choice_property("panel_open and panel_close need the screwdriver active; list needs the panel open; pulse needs the multitool; cut and mend need the wirecutters.", AI_API_WIRES_ACTIONS),
-		"wire" = text_property("Wire colour as list shows it, such as \"red\". Only for pulse, cut and mend.", AI_API_WIRES_MAX_COLOR_LENGTH),
+		"target" = text_property("Machine name as cyborg_look shows, or \"x,y\". Must be adjacent.", AI_API_BORG_MAX_QUERY_LENGTH),
+		"action" = choice_property("panel_open/close: screwdriver active; list: panel open; pulse: multitool; cut, mend: wirecutters.", AI_API_WIRES_ACTIONS),
+		"wire" = text_property("Wire colour from list, e.g. \"red\". Pulse, cut, mend only.", AI_API_WIRES_MAX_COLOR_LENGTH),
 	), list("target", "action"))
 
 /datum/ai_api_tool/borg_action/wires/execute(datum/ai_api_brain/brain, list/input)

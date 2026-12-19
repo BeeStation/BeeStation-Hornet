@@ -4,7 +4,7 @@
  */
 /datum/ai_api_tool/borg_action/list_areas
 	name = "cyborg_list_areas"
-	description = "List the areas of your level nearest first, with centre coordinates and distance. Use either as a destination. Optional name filter and page."
+	description = "List areas of your level nearest first, with centre coordinates and distance; either works as a destination. Optional name filter and page."
 
 /datum/ai_api_tool/borg_action/list_areas/build_input_schema()
 	return make_schema(list(

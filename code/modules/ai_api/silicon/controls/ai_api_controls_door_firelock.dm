@@ -2,7 +2,7 @@
 /datum/ai_api_tool/awareness/control/firelock_control
 	parent_type = /datum/ai_api_tool/awareness/control/door_base
 	name = "firelock_control"
-	description = "Open or close a firelock in view by name or \"x,y\". Fails if welded, unpowered or moving. An alarmed one re-closes in about 2 seconds."
+	description = "Open or close a firelock in view by name or \"x,y\". Fails if welded, unpowered or moving. Alarmed ones re-close in ~2s."
 	door_type = /obj/machinery/door/firedoor
 	noun = "firelock"
 	/// Plain words for each firelock alarm type, as the fire alarm lights show them.
@@ -83,7 +83,7 @@
 /// A cyborg's firelock tool: the same, from the cyborg's sight and its own click.
 /datum/ai_api_tool/awareness/control/firelock_control/cyborg
 	name = "cyborg_firelock_control"
-	description = "Open or close a firelock you can see by name or \"x,y\". Fails if welded, unpowered or moving. An alarmed one re-closes in about 2 seconds."
+	description = "Open or close a firelock you can see by name or \"x,y\". Fails if welded, unpowered or moving. Alarmed ones re-close in ~2s."
 	viewer_type = /mob/living/silicon/robot
 	missing_body_text = "You have no cyborg body."
 

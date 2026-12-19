@@ -31,7 +31,7 @@
 		"gas" = choice_property("area_air: watch this gas's share in percent, not pressure.", AI_API_WATCH_GASES),
 		"except_silicons" = list("type" = "boolean", "description" = "area_entered: ignore silicons."),
 		"words" = list("type" = "array", "description" = "words: up to [AI_API_WATCH_MAX_PHRASES] words or phrases.", "maxItems" = AI_API_WATCH_MAX_PHRASES, "items" = text_property("One word or phrase.", AI_API_WATCH_MAX_WORD_LENGTH)),
-		"expires" = number_property("Seconds it lasts, instead of minutes: [AI_API_WATCH_MIN_SECONDS] to [AI_API_WATCH_MAX_SECONDS].", AI_API_WATCH_MIN_SECONDS, AI_API_WATCH_MAX_SECONDS),
+		"expires" = number_property("Seconds it lasts, instead of minutes: [AI_API_WATCH_MIN_SECONDS]-[AI_API_WATCH_MAX_SECONDS].", AI_API_WATCH_MIN_SECONDS, AI_API_WATCH_MAX_SECONDS),
 		"note" = text_property("Reminder echoed in the event, such as \"spring the lure\".", AI_API_WATCH_MAX_NOTE_LENGTH),
 		"metric" = choice_property("supermatter_threshold: what to read.", AI_API_WATCH_SM_METRICS),
 		"recover" = list("type" = "boolean", "description" = "person_down: fire when they get up, not when they go down."),

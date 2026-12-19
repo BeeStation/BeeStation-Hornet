@@ -6,7 +6,7 @@
  */
 /datum/ai_api_tool/awareness/area_search
 	name = "area_search"
-	description = "Search one camera-covered area for items by kind (gas_tank, canister, tool, weapon...) and name, also in closed lockers. Hits come as an event."
+	description = "Search a camera-covered area for items by kind (gas_tank, canister, tool, weapon...) and name, also in closed lockers. Hits come as an event."
 	fire_and_forget = TRUE
 	/// TRUE if the searcher can only search turfs the camera net shows.
 	var/camera_needed = TRUE

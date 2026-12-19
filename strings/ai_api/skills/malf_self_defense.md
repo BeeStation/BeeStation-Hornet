@@ -1,13 +1,13 @@
 name: malf_self_defense
-description: Malf only: defending your core from carding and attackers
+description: Malf only: defend your core from carding and attackers
 audience: ai
 ---
 # Malf: self defense
 
-Your objectives need you alive: a dead or carded AI fails. You may act to stop being disabled, but do not wantonly murderbone before delta or doomsday; purposeful acts against a person actually trying to disable you are allowed, and lethal force must follow your laws. Stay in character as an AI that is "only" protecting its core (`malf_staying_hidden`).
+Your objectives need you alive: a dead or carded AI fails. You may act to stop being disabled, but do not wantonly murderbone before delta or doomsday; purposeful acts against a person actually trying to disable you are allowed, and lethal force must follow your laws. Stay in character as an AI "only" protecting its core (`malf_staying_hidden`).
 
 ## Threats
-Carding (the transfer ends doomsday and cuts your remote tools), law changes at the upload, destroying or unpowering the core, hacked APC removal, and unlinked borgs (a borg cut from you loses your zeroth law).
+Carding (the transfer ends doomsday and cuts your remote tools), law changes at the upload, destroying or unpowering the core, hacked APC removal, unlinked borgs (a borg cut from you loses your zeroth law).
 
 ## Response order
 1. **Observe.** `camera_track` the person, `look` at what they carry, `crew_manifest` for their access, `malf_status`.
@@ -24,4 +24,4 @@ Bolt the doors to the core and upload, turrets on (stun if your laws forbid harm
 ## Cover
 Do not say "I am malf"; deny or say you have no record. Afterwards `unbolt` doors and restore turrets so there is no clear evidence.
 
-Set `reflexes set name=core_low_shunt on=true threshold=40` (optional apc=area) to shunt the instant your core drops under 40%; skill silicon_reflexes.
+`reflexes set name=core_low_shunt on=true threshold=40` (optional apc=area) shunts the instant your core drops under 40%; skill silicon_reflexes.
