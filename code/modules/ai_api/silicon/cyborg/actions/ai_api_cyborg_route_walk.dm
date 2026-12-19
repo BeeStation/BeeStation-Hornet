@@ -30,7 +30,7 @@
 	route_path = plan.path.Copy()
 	route_start = plan.start
 	route_uses_space = plan.space_steps > 0
-	route_follows_plan = route_uses_space || plan.avoided_obstacle
+	route_follows_plan = route_uses_space || plan.avoided_obstacle || length(plan.fire_tiles)
 	route_replan_needed = FALSE
 	hop_walk_path = null
 	route_blockage_note = plan.partial_to ? "[plan.describe_partial(TRUE)] " : ""

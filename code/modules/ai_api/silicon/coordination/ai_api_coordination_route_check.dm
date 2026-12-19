@@ -87,9 +87,9 @@
 	var/list/lines = list()
 	if(plan.partial_to)
 		lines += "[header]: [plan.tube_from ? plan.describe_tube() : ""][plan.describe_partial(TRUE)]"
-		lines += "The walk is [length(path)] steps. Via [describe_waypoints(path)].[plan.describe_space()]"
+		lines += "The walk is [length(path)] steps. Via [describe_waypoints(path)].[plan.describe_crossings()]"
 	else
-		lines += "[header]: [length(path)] steps. [plan.tube_from ? plan.describe_tube() : ""]Via [describe_waypoints(path)].[plan.describe_space()]"
+		lines += "[header]: [length(path)] steps. [plan.tube_from ? plan.describe_tube() : ""]Via [describe_waypoints(path)].[plan.describe_crossings()]"
 	lines += ai_api_route_door_lines(ai, borg, path)
 	return lines.Join("\n")
 

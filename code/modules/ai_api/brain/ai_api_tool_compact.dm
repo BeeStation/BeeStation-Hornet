@@ -13,7 +13,7 @@
 		"cyborg_firelock_control" = "Open or close a firelock you can see.",
 		"cyborg_click" = "Click an adjacent machine with your empty hand.",
 		"cyborg_drag_to" = "Drag a creature or object to a destination.",
-		"cyborg_flee" = "Run away from a threat you can see.",
+		"cyborg_flee" = "Run far from a danger, even through fire.",
 		"cyborg_carry" = "Pick up a person next to you onto your back.",
 		"cyborg_select_tool" = "Equip a module item by name.",
 		"cyborg_follow" = "Follow a creature you can see.",

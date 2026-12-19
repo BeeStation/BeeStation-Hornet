@@ -66,7 +66,7 @@
 /// Waits without ever touching the running task.
 /datum/ai_api_tool/borg_action/wait
 	name = "cyborg_wait"
-	description = "Pause up to some seconds without stopping a running task. Ends when the task finishes or an event arrives. Only holds your place: if just waiting for a task or reply, end your turn instead."
+	description = "Pause up to some seconds, keeping the task. Ends on task end or a new event; refused while events are unread. To await a reply, end your turn instead."
 
 /datum/ai_api_tool/borg_action/wait/build_input_schema()
 	return make_schema(list("seconds" = number_property("Longest wait, seconds.", 1, AI_API_BORG_WAIT_MAX_SECONDS)), list("seconds"))
@@ -78,6 +78,9 @@
 	var/seconds = get_number_arg(input, "seconds", 1, AI_API_BORG_WAIT_MAX_SECONDS)
 	if(isnull(seconds))
 		return error("The \"seconds\" argument must be a number from 1 to [AI_API_BORG_WAIT_MAX_SECONDS].")
+	var/unread = describe_unread(brain)
+	if(unread)
+		return error(unread)
 	var/datum/ai_controller/ai_api_cyborg/controller = get_controller(borg)
 	var/had_task = !isnull(controller?.task_kind)
 	var/datum/ai_api_event/last_event_before = get_last_event(brain)
@@ -89,10 +92,21 @@
 		if(had_task && !controller.task_kind)
 			return success("Your task ended after [get_waited_text(deadline, seconds)]: [controller.take_last_result() || "it was stopped"]")
 		if(get_last_event(brain) != last_event_before)
-			return success("A new event arrived after [get_waited_text(deadline, seconds)], so the wait ended. [get_task_note(controller)]")
+			return success("Interrupted after [get_waited_text(deadline, seconds)]: a new [get_last_event(brain)?.kind || "unknown"] event arrived. End your turn to read it. [get_task_note(controller)]")
 		if(ai_api_cyborg_get_problem(borg))
 			return error("The wait ended because you cannot act now: [ai_api_cyborg_get_problem(borg)]")
 	return success("Waited [seconds] seconds. [get_task_note(controller)] Radio replies and task results arrive as events: end your turn to hear them instead of waiting again.")
+
+/// Returns the text that refuses a wait because events are queued that the model has not read yet, or null if there are none. Events that only inform do not count.
+/datum/ai_api_tool/borg_action/wait/proc/describe_unread(datum/ai_api_brain/brain)
+	var/list/unread = list()
+	for(var/datum/ai_api_event/event as anything in brain.events)
+		if(!event.info_only)
+			unread += event
+	if(!length(unread))
+		return null
+	var/datum/ai_api_event/newest = unread[length(unread)]
+	return "You have [length(unread)] unread event[length(unread) == 1 ? "" : "s"] (newest: [newest.kind]). End your turn to read them, then act on the newest order first."
 
 /// Returns the newest queued event of the brain, or null.
 /datum/ai_api_tool/borg_action/wait/proc/get_last_event(datum/ai_api_brain/brain)

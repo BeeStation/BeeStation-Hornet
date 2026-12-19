@@ -53,5 +53,5 @@
 	var/doors_text = length(plan.legs) ? ", opening [length(plan.legs)] door\s on the way" : ""
 	var/walk_text = "[steps] steps ([straight] tiles straight), about [ai_api_cyborg_travel_seconds(borg, steps)]s[doors_text]."
 	if(plan.partial_to)
-		return "[plan.describe_partial()] Walking there: [walk_text][plan.describe_space(switched_on)] You are told when you arrive or fail."
-	return "Moving to [label]: [walk_text][plan.describe_space(switched_on)] You are told when you arrive or fail."
+		return "[plan.describe_partial()] Walking there: [walk_text][plan.describe_crossings(switched_on)] You are told when you arrive or fail."
+	return "Moving to [label]: [walk_text][plan.describe_crossings(switched_on)] You are told when you arrive or fail."

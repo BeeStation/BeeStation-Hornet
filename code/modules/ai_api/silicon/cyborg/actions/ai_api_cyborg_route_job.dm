@@ -40,10 +40,16 @@
 	var/turf/explained_from
 	var/turf/explained_closest
 	var/explains_tube = FALSE
+	/// For an escape job: the tile to get away from, its areas, and how far away the cyborg must get. Null danger for a job that has a goal.
+	var/turf/danger
+	var/list/danger_areas
+	var/escape_distance = 0
 
 /datum/ai_api_work/cyborg_route/Destroy()
 	borg = null
 	goal = null
+	danger = null
+	danger_areas = null
 	search = null
 	main = null
 	best_search = null
@@ -84,6 +90,8 @@
 	flags = AI_API_BORG_ROUTE_ASSISTED_DOORS | ai_api_cyborg_space_flags(borg)
 	main = new
 	main.begin(borg, start, goal, access, flags)
+	if(danger)
+		main.seek_escape(danger, danger_areas, escape_distance)
 	stage = AI_API_BORG_JOB_MAIN
 	return FALSE
 
@@ -91,6 +99,8 @@
 /datum/ai_api_work/cyborg_route/proc/step_main()
 	if(!main.advance(step_budget))
 		return FALSE
+	if(danger)
+		return finish_escape()
 	if(reach_only)
 		result = main
 		return TRUE
@@ -100,6 +110,17 @@
 		plan.finish(plan.start)
 		return TRUE
 	return begin_partial()
+
+/// The escape search ended: the plan is the walk to the tile it chose, or a refusal that says what to try. Returns TRUE.
+/datum/ai_api_work/cyborg_route/proc/finish_escape()
+	if(!main.escape_to)
+		plan.refusal = "No tile at least [escape_distance] tiles from [ai_api_cyborg_coordinate_text(danger)] can be reached from here. Try a smaller distance, open a door with cyborg_door_control, or ask your AI on binary for a way out."
+		return TRUE
+	goal = main.escape_to
+	plan.avoided_obstacle = main.avoided_obstacle
+	plan.path = ai_api_cyborg_search_path(main, plan.start, goal)
+	plan.finish(plan.start)
+	return TRUE
 
 /// The goal cannot be walked to: tries the tube rides that start where the cyborg can walk, else explains the blockage.
 /datum/ai_api_work/cyborg_route/proc/begin_partial()
@@ -156,6 +177,7 @@
 	var/list/counted = ai_api_cyborg_count_space(plan.path)
 	plan.space_steps = counted[1]
 	plan.bare_space_steps = counted[2]
+	plan.fire_tiles = ai_api_cyborg_fire_tiles(plan.path)
 	plan.tube_from = best_ride[1]
 	plan.tube_to = best_ride[3]
 	if(best_end == goal)
@@ -207,6 +229,21 @@
 		return queued
 	return job
 
+/// Queues a job that finds the nearest reachable tile at least distance tiles from the danger, preferring one outside the danger's areas, and may cross fire to get there. Returns the job, or an error text.
+/proc/ai_api_cyborg_queue_escape(mob/living/silicon/robot/borg, turf/danger, list/danger_areas, distance, datum/callback/on_done)
+	var/datum/ai_api_work/cyborg_route/job = new
+	job.owner = borg
+	job.borg = borg
+	job.danger = danger
+	job.danger_areas = danger_areas
+	job.escape_distance = distance
+	job.on_done = on_done
+	var/queued = SSai_api_work.queue_work(job)
+	if(queued != TRUE)
+		qdel(job)
+		return queued
+	return job
+
 /// Cancels the route jobs of the cyborg without telling anyone: a new order replaces them.
 /proc/ai_api_cyborg_cancel_plans(mob/living/silicon/robot/borg)
 	SSai_api_work.cancel_for(borg, TRUE)
@@ -214,6 +251,11 @@
 /// Queues a route job whose end is told to the model as an event: continuation is called with the plan and returns the text to tell, or null to say nothing. Returns TRUE, or an error text.
 /proc/ai_api_cyborg_plan_then(mob/living/silicon/robot/borg, turf/goal, datum/callback/continuation)
 	var/job = ai_api_cyborg_queue_plan(borg, goal, CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(ai_api_cyborg_plan_finished), continuation))
+	return istext(job) ? job : TRUE
+
+/// Like ai_api_cyborg_plan_then, for an escape from the danger (see ai_api_cyborg_queue_escape). Returns TRUE, or an error text.
+/proc/ai_api_cyborg_escape_then(mob/living/silicon/robot/borg, turf/danger, list/danger_areas, distance, datum/callback/continuation)
+	var/job = ai_api_cyborg_queue_escape(borg, danger, danger_areas, distance, CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(ai_api_cyborg_plan_finished), continuation))
 	return istext(job) ? job : TRUE
 
 /// Runs the continuation of ai_api_cyborg_plan_then with the finished plan and tells the cyborg's brain what it returns.

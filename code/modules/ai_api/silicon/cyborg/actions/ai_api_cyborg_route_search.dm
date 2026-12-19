@@ -34,6 +34,17 @@
 	var/position = 1
 	/// Tiles expanded so far.
 	var/visited = 0
+	/// The tile to get away from, or null for a search that aims at a goal.
+	var/turf/danger
+	/// The areas of the danger: an escape tile outside them is preferred.
+	var/list/danger_areas
+	/// How far from the danger, in tiles, an escape tile must be.
+	var/escape_distance = 0
+	/// The tile the escape search chose, or null.
+	var/turf/escape_to
+	/// A far enough tile that is still in the danger's area, kept in case none outside it is found soon, and the cost level where it was found.
+	var/turf/escape_fallback
+	var/fallback_level = 0
 
 /// Sets the search up to run from the start. Nothing is searched until advance() is called.
 /datum/ai_api_cyborg_search/proc/begin(mob/living/silicon/robot/new_borg, turf/start, turf/new_goal, list/new_access, new_flags)
@@ -60,7 +71,11 @@
 				reached_goal = TRUE
 				finished = TRUE
 				return TRUE
+			if(danger && note_escape(current))
+				return TRUE
 			if(++visited > AI_API_BORG_PLAN_MAX_NODES)
+				if(escape_fallback)
+					settle_escape(escape_fallback)
 				finished = TRUE
 				return TRUE
 			expand(current)
@@ -68,8 +83,37 @@
 				return FALSE
 		level++
 		position = 1
+		if(escape_fallback && level > fallback_level + AI_API_BORG_ESCAPE_AREA_SLACK)
+			settle_escape(escape_fallback)
+			return TRUE
+	if(escape_fallback)
+		settle_escape(escape_fallback)
 	finished = TRUE
 	return TRUE
+
+/// Makes the search look for a tile at least distance tiles from the danger instead of a goal. The first one found, which is the cheapest to walk to, wins; one outside the danger's areas is preferred.
+/datum/ai_api_cyborg_search/proc/seek_escape(turf/new_danger, list/new_danger_areas, new_distance)
+	danger = new_danger
+	danger_areas = new_danger_areas
+	escape_distance = new_distance
+
+/// Looks at a tile the escape search expanded. Returns TRUE if it is the escape and the search is over.
+/datum/ai_api_cyborg_search/proc/note_escape(turf/current)
+	if(get_dist(current, danger) < escape_distance || isspaceturf(current) || !ai_api_cyborg_can_stand_on(borg, current))
+		return FALSE
+	if(get_area(current) in danger_areas)
+		if(!escape_fallback)
+			escape_fallback = current
+			fallback_level = level
+		return FALSE
+	settle_escape(current)
+	return TRUE
+
+/// Ends the escape search with the chosen tile.
+/datum/ai_api_cyborg_search/proc/settle_escape(turf/chosen)
+	escape_to = chosen
+	reached_goal = TRUE
+	finished = TRUE
 
 /// Adds the tiles around the tile that the walk may enter to the open tiles, if they are reached cheaper than before.
 /datum/ai_api_cyborg_search/proc/expand(turf/current)
@@ -109,6 +153,8 @@
 	if(!ai_api_cyborg_route_passable(borg, next, access, flags, next == goal, from))
 		return 0
 	var/cost = 1
+	if(ai_api_cyborg_tile_on_fire(next))
+		cost += AI_API_BORG_FIRE_STEP_COST
 	if(isspaceturf(next))
 		cost = AI_API_BORG_SPACE_STEP_COST
 	for(var/obj/machinery/door/door in next)
@@ -117,7 +163,7 @@
 			break
 	return cost
 
-/// Returns TRUE if the search may enter the turf from the tile before it: space the flags allow, no wall, no hazard (unless allowed), nothing solid but doors, creatures and things whose own CanPass lets the cyborg in (a railing from its open side). The goal itself only has to meet the space rule.
+/// Returns TRUE if the search may enter the turf from the tile before it: space the flags allow, no wall, no hazard but fire (unless allowed), nothing solid but doors, creatures and things whose own CanPass lets the cyborg in (a railing from its open side). The goal itself only has to meet the space rule.
 /proc/ai_api_cyborg_route_passable(mob/living/silicon/robot/borg, turf/candidate, list/access, flags, is_goal = FALSE, turf/from = null)
 	if(isspaceturf(candidate) && !ai_api_cyborg_space_allowed(candidate, flags))
 		return FALSE
@@ -125,8 +171,9 @@
 		return TRUE
 	if(candidate.density)
 		return FALSE
-	if(!(flags & AI_API_BORG_ROUTE_HAZARDS) && ai_api_cyborg_route_hazard(borg, candidate))
-		return FALSE
+	var/hazard = ai_api_cyborg_route_hazard(borg, candidate)
+	if(hazard && hazard != AI_API_BORG_HAZARD_FIRE && !(flags & AI_API_BORG_ROUTE_HAZARDS))
+		return FALSE // A fire is crossed at a cost (ai_api_cyborg_step_cost); any other hazard is a wall.
 	for(var/atom/movable/thing in candidate)
 		if(!thing.density || ismob(thing))
 			continue

@@ -19,3 +19,18 @@
 #define AI_API_BORG_JOB_TUBES 3
 /// Searching as if nothing could stop the cyborg, to find what does.
 #define AI_API_BORG_JOB_IDEAL 4
+
+// Hazards that cost instead of block, and escaping from a danger.
+/// The hazard text of a burning tile. A route may cross it when it must, at AI_API_BORG_FIRE_STEP_COST.
+#define AI_API_BORG_HAZARD_FIRE "fire"
+/// What stepping onto a burning tile adds to a route search: high enough that any way round wins, low enough that a fire on the only way out is crossed.
+#define AI_API_BORG_FIRE_STEP_COST 20
+/// How far from the danger, in tiles, an escape tile must be when no distance is given.
+#define AI_API_BORG_ESCAPE_DISTANCE 15
+/// Least and most distance an escape may ask for.
+#define AI_API_BORG_ESCAPE_MIN_DISTANCE 5
+#define AI_API_BORG_ESCAPE_MAX_DISTANCE 60
+/// How much further, in route cost, an escape search looks for a tile outside the danger's area once it has found a far tile inside it.
+#define AI_API_BORG_ESCAPE_AREA_SLACK 12
+/// The flee source that means the station's main supermatter.
+#define AI_API_BORG_DEST_SUPERMATTER "supermatter"

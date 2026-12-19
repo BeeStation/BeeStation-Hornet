@@ -28,5 +28,9 @@ audience: cyborg
 - Long trips are walked in hops: an arrival at a waypoint is not the end. Wait for "arrived at the destination".
 - If a hop fails twice at the same spot, report coordinates of the blocker to the AI instead of trying a third time.
 
+- A route crosses fire only when there is no other way, and says "Crosses fire at x,y". Burning is better than staying near a danger.
+- To get away from something, use `cyborg_flee` with `from` ("supermatter", "x,y", a handle, a visible thing or an area name) and an optional `distance`. It picks the nearest safe tile that far away, preferring another area. Do not use `cyborg_move_to` with an area name to escape: that goes to the area's nearest tile, which may be right beside the danger.
+- A newer order from your AI replaces older ones: act on the newest first. `cyborg_wait` is refused while unread events are queued: end your turn to read them. On "leave", "get out" or "evacuate", flee at once; never wait or ask first.
+
 See `efficient_tool_use`.
 - Stuck at a tile you cannot enter (plastic flaps stop robots)? `cyborg_mark_blocked` it ("x,y", a direction or #handle), then `cyborg_move_to` again for a route around. Shut inside a sleeper, locker or crate: `cyborg_resist`.

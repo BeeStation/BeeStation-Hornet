@@ -36,12 +36,16 @@
 		return "nowhere"
 	return "([place_turf.x],[place_turf.y])"
 
+/// Returns TRUE if the turf has a fire burning on it.
+/proc/ai_api_cyborg_tile_on_fire(turf/candidate)
+	return !isnull(locate(/obj/effect/hotspot) in candidate)
+
 /// Returns the hazard on the turf that a cyborg must not walk into, as text (open space, fire, or another danger), or null.
 /proc/ai_api_cyborg_tile_hazard(mob/living/silicon/robot/borg, turf/candidate)
 	if(isspaceturf(candidate))
 		return "open space"
-	if(locate(/obj/effect/hotspot) in candidate)
-		return "fire"
+	if(ai_api_cyborg_tile_on_fire(candidate))
+		return AI_API_BORG_HAZARD_FIRE
 	if(!candidate.can_cross_safely(borg))
 		return "a hazard ([strip_html_simple(candidate.name, AI_API_BORG_MAX_QUERY_LENGTH)])"
 	return null

@@ -12,8 +12,11 @@ Every station map (Box, Meta, Kilo, Delta, Cardinal, Flan, Rad, Echo) has exactl
 
 ## Upgrading the setup
 Upgrading by replacing pipes is safe and allowed. Do it with an engineering cyborg (`borg_pipe_laying`), and keep the loop complete while you work.
-- The space cooling loop and every thermomachine (freezer) cool all the gas in any pipenet they are connected to. So join pipes straight onto the cooling loop or thermomachines. That works much better than routing through pumps or valves, which slow the flow and split the pipenet.
-- The upgraded layout runs scrubbers, then filters, then vents. Put cooling on one of the pipenets between them: either between the scrubbers and the filters, or between the filters and the vents.
+- A cooler (the space cooling pipes or a thermomachine) cools all the gas in the pipenet it is on. So put it straight on the pipe, with no pumps or valves between it and the rest of that pipenet. That works much better than routing through pumps or valves.
+- The upgraded setup has exactly two pipenets, split by the filter(s). Gas flows scrubbers, then filter, then vents.
+  - **Pipenet 1:** scrubbers out, then the cooling (space cooling pipes or thermomachines), then the filter input. Cooling goes here, as straight pipe.
+  - **Pipenet 2:** filter output, then the vents.
+- Never join the scrubber pipenet to the vent pipenet directly, and never bypass the filter. A direct scrubber-to-vent link is a fault: find it with `pipe_trace` and `pipe_layout` and remove it.
 - Check `supermatter_checklist` afterwards.
 
 ## Integrity and alerts

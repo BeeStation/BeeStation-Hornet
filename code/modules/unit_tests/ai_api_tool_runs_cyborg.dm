@@ -108,6 +108,7 @@
  */
 /datum/unit_test/ai_api_tool_runs_cyborg/proc/run_one(tool_name, list/input, label, must_refuse)
 	var/list/block = list("type" = "tool_use", "id" = "test", "name" = tool_name, "input" = input)
+	brain.events.Cut()
 	var/datum/ai_api_tool_result/result = brain.run_tool(block)
 	TEST_ASSERT_NOTNULL(result, "[tool_name] gave no result with [label].")
 	TEST_ASSERT(length(result.text), "[tool_name] gave an empty result with [label].")
@@ -120,8 +121,17 @@
 	ai_api_test_finish_queued_plans() // A move tool queues its route search: let it finish, as the work subsystem would, so the walk has started.
 	var/datum/ai_controller/ai_api_cyborg/controller = ai_api_get_cyborg_controller(robot)
 	if(!result.is_error && !findtext(result.text, "already", 1, 0))
-		TEST_ASSERT(controller?.task_kind, "[tool_name] reported success with [label] but started no task: [result.text]")
+		TEST_ASSERT(controller?.task_kind || told_failure_of_queued_search(result), "[tool_name] reported success with [label] but started no task: [result.text]")
 	cleanup_tasks()
+
+/// Returns TRUE if the tool only queued a search and the search then ended without a walk, with an event that tells the cyborg why (a refusal the model can read).
+/datum/unit_test/ai_api_tool_runs_cyborg/proc/told_failure_of_queued_search(datum/ai_api_tool_result/result)
+	if(!findtext(result.text, "queued"))
+		return FALSE
+	for(var/datum/ai_api_event/event as anything in brain.events)
+		if(event.kind == AI_API_EVENT_TOOL_DONE && length(event.text))
+			return TRUE
+	return FALSE
 
 /// Stops any task and lets go of anything the cyborg pulls.
 /datum/unit_test/ai_api_tool_runs_cyborg/proc/cleanup_tasks()

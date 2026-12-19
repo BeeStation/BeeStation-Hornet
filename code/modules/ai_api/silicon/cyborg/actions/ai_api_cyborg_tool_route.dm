@@ -47,7 +47,7 @@
 	var/list/blockers = doors[2]
 	var/summary = "Route to [label]: [straight] tiles straight, [length(path)] steps, about [ai_api_cyborg_travel_seconds(borg, length(path))]s. Areas: [describe_areas(path)]."
 	if(plan)
-		summary += plan.describe_space(plan.needs_thrusters() && borg.ionpulse && !borg.ionpulse_on)
+		summary += plan.describe_crossings(plan.needs_thrusters() && borg.ionpulse && !borg.ionpulse_on)
 	if(length(blockers))
 		return error("[summary] Blocked by door: [english_list(blockers.Copy(1, min(length(blockers), AI_API_BORG_ROUTE_MAX_DOORS) + 1))]. To get past: ask your AI on binary to open or unbolt it, or pick another way (cyborg_list_areas).")
 	var/list/entries = doors[1]

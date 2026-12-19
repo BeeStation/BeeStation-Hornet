@@ -30,6 +30,8 @@
 	var/obj/structure/transit_tube/station/tube_to
 	/// Tiles of the path that are space with nothing to push off from: only thrusters get over them.
 	var/bare_space_steps = 0
+	/// Tiles of the path that are on fire: the walk crosses them because it has to.
+	var/list/fire_tiles = list()
 	/// TRUE if the search kept out a structure that stops robots but not the pathfinder, so the walk must follow this plan's tiles.
 	var/avoided_obstacle = FALSE
 
@@ -39,6 +41,7 @@
 	var/list/counted = ai_api_cyborg_count_space(path)
 	space_steps = counted[1]
 	bare_space_steps = counted[2]
+	fire_tiles = ai_api_cyborg_fire_tiles(path)
 
 /// Returns TRUE if the walk needs the ion thrusters on: some of its space has nothing to push off from.
 /datum/ai_api_cyborg_route/proc/needs_thrusters()
@@ -47,6 +50,25 @@
 /// Returns the sentence about a partial plan: where it ends, how short that is and what blocks the rest. Say would_move for a plan that is only being shown.
 /datum/ai_api_cyborg_route/proc/describe_partial(would_move = FALSE)
 	return "No full route; [would_move ? "would move" : "moving"] to [ai_api_cyborg_coordinate_text(partial_to)], the closest reachable tile, [short_by] tiles short. Blocked by: [blocker]"
+
+/// Returns the sentences about what the walk crosses: its space and its fire. Say switched_on if the thrusters were just switched on for it.
+/datum/ai_api_cyborg_route/proc/describe_crossings(switched_on = FALSE)
+	return "[describe_space(switched_on)][describe_fire()]"
+
+/// Returns a sentence naming the fire the walk crosses, or an empty text if it crosses none.
+/datum/ai_api_cyborg_route/proc/describe_fire()
+	if(!length(fire_tiles))
+		return ""
+	var/more = length(fire_tiles) > 1 ? " and [length(fire_tiles) - 1] more fire tile\s" : ""
+	return " Crosses fire at [ai_api_cyborg_coordinate_text(fire_tiles[1])][more]: it is the only way, and you may burn."
+
+/// Returns the tiles of the path that are on fire.
+/proc/ai_api_cyborg_fire_tiles(list/path)
+	var/list/burning = list()
+	for(var/turf/tile as anything in path)
+		if(ai_api_cyborg_tile_on_fire(tile))
+			burning += tile
+	return burning
 
 /// Returns a sentence about the space the walk crosses and what it relies on, or an empty text if it crosses none. Say switched_on if the thrusters were just switched on for it.
 /datum/ai_api_cyborg_route/proc/describe_space(switched_on = FALSE)
