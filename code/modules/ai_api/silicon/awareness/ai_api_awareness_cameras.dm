@@ -63,9 +63,10 @@
 	var/list/matches = find_matches(assoc_to_keys(cameras), target)
 	if(!length(matches))
 		return go_to_area(ai, cameras, target)
-	if(length(matches) > 1)
-		return error("\"[target]\" matches several cameras: [describe_candidates(matches)]. Use a longer or exact id.")
-	return move_to(ai, cameras[matches[1]])
+	var/list/choices = list()
+	for(var/match in matches)
+		choices[match] = cameras[match]
+	return move_to_nearest(ai, choices)
 
 /// Moves the eye onto the tile if a camera covers it, else says the nearest covered tile.
 /datum/ai_api_tool/awareness/camera_goto/proc/go_to_coords(mob/living/silicon/ai/ai, turf/spot)
@@ -81,14 +82,39 @@
 	var/list/cameras_by_area = list()
 	for(var/tag in cameras)
 		var/area_name = get_area_name(cameras[tag], TRUE)
-		if(!cameras_by_area[area_name])
+		var/obj/machinery/camera/known = cameras_by_area[area_name]
+		if(!known || get_eye_distance(ai, cameras[tag]) < get_eye_distance(ai, known))
 			cameras_by_area[area_name] = cameras[tag]
-	var/list/matches = find_matches(assoc_to_keys(cameras_by_area), area_query)
+	var/list/matches = ai_api_best_area_name_matches(assoc_to_keys(cameras_by_area), area_query)
 	if(!length(matches))
 		return error("No working camera or area is called \"[area_query]\". Call camera_list for valid names[length(cameras) ? ", for example [describe_candidates(assoc_to_keys(cameras))]" : ""].")
-	if(length(matches) > 1)
-		return error("\"[area_query]\" matches several areas: [describe_candidates(matches)]. Use a longer or exact area name.")
-	return move_to(ai, cameras_by_area[matches[1]])
+	var/list/choices = list()
+	for(var/match in matches)
+		choices[match] = cameras_by_area[match]
+	return move_to_nearest(ai, choices)
+
+/// Returns how far the camera is from the AI's eye in tiles, or a very large number on another level.
+/datum/ai_api_tool/awareness/camera_goto/proc/get_eye_distance(mob/living/silicon/ai/ai, obj/machinery/camera/camera)
+	var/turf/eye_turf = get_turf(ai.eyeobj)
+	var/turf/camera_turf = get_turf(camera)
+	if(!eye_turf || !camera_turf || eye_turf.z != camera_turf.z)
+		return AI_API_AWARE_FAR_DISTANCE
+	return get_dist(eye_turf, camera_turf)
+
+/// Moves the eye to the nearest of the cameras (assoc list of name to camera) and names the other matches in the result.
+/datum/ai_api_tool/awareness/camera_goto/proc/move_to_nearest(mob/living/silicon/ai/ai, list/choices)
+	var/best_name
+	var/best_distance
+	for(var/choice_name in choices)
+		var/distance = get_eye_distance(ai, choices[choice_name])
+		if(isnull(best_distance) || distance < best_distance)
+			best_name = choice_name
+			best_distance = distance
+	var/datum/ai_api_tool_result/result = move_to(ai, choices[best_name])
+	if(result.is_error || length(choices) < 2)
+		return result
+	var/list/others = assoc_to_keys(choices) - best_name
+	return success("[result.text] The nearest of [length(choices)] matches; the others are [describe_candidates(others)]. Name one of those to go there instead.")
 
 /// Switches the AI to the camera and reports where it is looking.
 /datum/ai_api_tool/awareness/camera_goto/proc/move_to(mob/living/silicon/ai/ai, obj/machinery/camera/camera)

@@ -19,7 +19,8 @@
 	if(radio_freq)
 		return
 	if(get_dist(speaker, pawn) <= AI_API_CYBORG_NEARBY_RANGE)
-		queue_event(AI_API_EVENT_SPEECH, build_nearby_event(speaker, message_language, raw_message))
+		raise_request_need(speaker, raw_message)
+		queue_heard_line(AI_API_EVENT_SPEECH, build_nearby_event(speaker, message_language, raw_message), raise_for_request(speaker, raw_message, AI_API_PRIORITY_NORMAL))
 
 /// A binary line is wanted when a silicon addressed this cyborg, or when someone who is not a silicon spoke (the event labels it, so it is never taken for an order).
 /datum/ai_api_brain/cyborg/wants_binary_line(mob/living/speaker, raw_message)

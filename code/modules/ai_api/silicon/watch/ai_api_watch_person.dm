@@ -3,7 +3,7 @@
 /// Base of the watches that follow one person. Reads target and sets the person as the thing watched.
 /datum/ai_api_watch/person
 	/// Passes of the shared timer between checks.
-	check_every = 1
+	check_every = AI_API_WATCH_PERSON_TICKS
 
 /// Finds the person the input names and starts watching them. Returns the person, or error text.
 /datum/ai_api_watch/person/proc/pick_person(datum/ai_api_tool/watch/tool, list/input)
@@ -61,8 +61,8 @@
 /// Fires once when the person dies, goes critical or drops below a health percentage, as far as the brain can read it.
 /datum/ai_api_watch/person/health
 	kind_name = "person_health"
-	help = "target = a person's name or #handle; threshold = health % (default 50). One event on death, crit or falling below it. Needs suit sensors on (cyborg: in view)."
-	check_every = AI_API_WATCH_SLOW_TICKS
+	help = "target = a person's name or #handle; threshold = health % (default 50; 0 = crit, down to -100). One event on death or falling below it; crit counts if threshold >= 0. Needs suit sensors on (cyborg: in view)."
+	check_every = AI_API_WATCH_THRESHOLD_TICKS
 	/// Health percentage below which the watch fires.
 	var/threshold = AI_API_WATCH_DEFAULT_HEALTH
 
@@ -71,9 +71,9 @@
 	if(istext(person))
 		return person
 	if(!isnull(input["threshold"]))
-		threshold = tool.get_number_arg(input, "threshold", 1, 100)
+		threshold = tool.get_number_arg(input, "threshold", AI_API_WATCH_MIN_HEALTH_THRESHOLD, 100)
 		if(isnull(threshold))
-			return tool.describe_number_arg_problem(input, "threshold", 1, 100)
+			return tool.describe_number_arg_problem(input, "threshold", AI_API_WATCH_MIN_HEALTH_THRESHOLD, 100)
 	if(sensor_level_of(person) < SENSOR_LIVING)
 		return "You cannot read [label]'s health: their suit sensors are off or missing, or they are out of view."
 	if(evaluate())
@@ -113,7 +113,8 @@
 /// Returns how the person is doing if it is critical or under the threshold, or null.
 /datum/ai_api_watch/person/health/proc/describe_decline(mob/living/person)
 	var/percent = person.maxHealth ? round(100 * person.health / person.maxHealth) : 0
-	if(person.stat == SOFT_CRIT || person.stat == HARD_CRIT || person.health <= HEALTH_THRESHOLD_CRIT)
+	var/in_crit = person.stat == SOFT_CRIT || person.stat == HARD_CRIT || person.health <= HEALTH_THRESHOLD_CRIT
+	if(in_crit && threshold >= 0)
 		return "is in critical condition, health [percent]%"
 	if(percent < threshold)
 		return "health fell to [percent]%, below [threshold]%"

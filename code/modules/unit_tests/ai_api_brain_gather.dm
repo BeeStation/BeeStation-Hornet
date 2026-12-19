@@ -7,7 +7,8 @@
 	TEST_ASSERT(!brain.is_gather_done(), "A single ordinary event must wait for the gather window.")
 	brain.queue_event(AI_API_EVENT_RADIO, "second line")
 	TEST_ASSERT(!brain.is_gather_done(), "A second event inside the window must not end it.")
-	brain.gather_started = REALTIMEOFDAY - AI_API_EVENT_GATHER_WINDOW
+	for(var/datum/ai_api_event/event as anything in brain.events)
+		event.queued_at = REALTIMEOFDAY - AI_API_EVENT_GATHER_WINDOW
 	TEST_ASSERT(brain.is_gather_done(), "Events go out once the window has passed.")
 
 	var/datum/ai_api_brain/test_brain/urgent_brain = allocate(/datum/ai_api_brain/test_brain)

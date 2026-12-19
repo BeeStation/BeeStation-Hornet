@@ -19,12 +19,16 @@
 		get_laws_section(),
 		get_connected_ai_text(),
 		get_model_text(),
+		get_module_items_text(),
 		get_status_text(),
 		get_location_text(),
 		get_task_text(),
-		task_list?.get_context_text(),
+		get_round_clock_section(),
+		get_jobs_section(),
+		get_needs_section(),
 		get_watch_section(),
 		get_reflex_section(),
+		get_opinion_text(),
 	)
 
 /**
@@ -36,26 +40,17 @@
 	var/datum/ai_controller/ai_api_cyborg/controller = ai_api_get_cyborg_controller(pawn)
 	return controller?.get_task_text() || ""
 
-/// Returns the name of the connected AI, who is the cyborg's superior.
+/// Returns the AI line: its name and whether Claude or a human player plays it, or that the cyborg is self-directed.
 /datum/ai_api_brain/cyborg/proc/get_connected_ai_text()
-	var/mob/living/silicon/robot/robot_pawn = pawn
-	var/mob/living/silicon/ai/connected_ai = robot_pawn.connected_ai
-	if(!connected_ai)
-		return AI_API_CYBORG_NO_AI_TEXT
-	return "Your connected AI is [escape_untrusted_text(connected_ai.real_name, AI_API_SILICON_MAX_NAME_LENGTH)]. Per your laws and policy it is your superior: obey its orders and ask it questions on binary (say_radio channel Binary)."
+	return get_ai_context_line()
 
-/// Returns the cyborg's name, module and the items it has equipped.
+/// Returns the cyborg's name and module. Its items are listed by get_module_items_text().
 /datum/ai_api_brain/cyborg/proc/get_model_text()
 	var/mob/living/silicon/robot/robot_pawn = pawn
 	if(robot_pawn.model?.type == /obj/item/robot_model)
 		return "You are [escape_untrusted_text(robot_pawn.real_name, AI_API_SILICON_MAX_NAME_LENGTH)]. [AI_API_CYBORG_DEFAULT_MODEL_TEXT]"
 	var/model_name = robot_pawn.model ? escape_untrusted_text(robot_pawn.model.name, AI_API_SILICON_MAX_NAME_LENGTH) : "none"
-	var/list/item_names = list()
-	for(var/obj/item/held_item in robot_pawn.held_items)
-		if(length(item_names) >= AI_API_CYBORG_MAX_CONTEXT_ITEMS)
-			break
-		item_names += escape_untrusted_text(held_item.name, AI_API_SILICON_MAX_NAME_LENGTH)
-	return "You are [escape_untrusted_text(robot_pawn.real_name, AI_API_SILICON_MAX_NAME_LENGTH)], a [model_name] cyborg. Active module items: [length(item_names) ? english_list(item_names) : "none"]."
+	return "You are [escape_untrusted_text(robot_pawn.real_name, AI_API_SILICON_MAX_NAME_LENGTH)], a [model_name] cyborg."
 
 /// Returns health, charge and whether the cyborg is locked down.
 /datum/ai_api_brain/cyborg/proc/get_status_text()

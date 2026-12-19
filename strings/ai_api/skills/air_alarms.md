@@ -7,7 +7,7 @@ audience: both
 Each room has an air alarm. As an AI you can use it (unless AI control is disabled on it: then your actions are refused). Its interface is `AirAlarm`, a machine in view shown by list_interfaces.
 
 ## Reading it
-1. `camera_goto` to the room, then `list_interfaces`; open the air alarm with `open_interface`.
+1. `list_interfaces`; open the air alarm with `open_interface` (your eye goes to it by itself).
 2. Read pressure, temperature and each gas against the limits in `atmospherics_basics`. `dangerLevel` and the lists of vents and scrubbers (with refs) show up in the data.
 3. Cross-check with `atmos_scan(target)` and `look` for fire, smoke or people.
 

@@ -1109,6 +1109,7 @@
 
 	var/mob/living/silicon/ai/old_ai = connected_ai
 	connected_ai = new_ai
+	SEND_SIGNAL(src, COMSIG_AI_API_ROBOT_AI_CHANGED, old_ai) // AI API: lets a Claude cyborg notice its AI changing.
 	if(old_ai)
 		old_ai.connected_robots -= src
 		// if the borg has a malf AI zeroth law and has been unsynced from the malf AI, then remove the law

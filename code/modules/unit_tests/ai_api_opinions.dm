@@ -42,10 +42,68 @@
 	opinions.set_score("Far Away", 9, "great")
 	opinions.set_score("Lukewarm", 1, "fine")
 	var/list/present = list("jane doe" = TRUE, "bob" = TRUE, "lukewarm" = TRUE)
-	TEST_ASSERT_EQUAL(opinions.get_context_text(present), "People you feel strongly about: Bob -7 (attacked your core) and Jane Doe +6 (fixed your borg).", "Only strong feelings about present people must be listed, strongest first.")
-	TEST_ASSERT_EQUAL(opinions.get_context_text(list()), "", "Nobody present must give no block.")
+	TEST_ASSERT_EQUAL(opinions.get_context_text(present), "[AI_API_OPINION_LINE_AI] liked Jane Doe +6; disliked Bob -7.", "Only strong feelings about present people must be listed, liked then disliked.")
+	TEST_ASSERT_EQUAL(opinions.get_context_text(list()), "", "Nobody present must give no line.")
+	TEST_ASSERT_EQUAL(opinions.get_context_text(present, AI_API_OPINION_LINE_CYBORG), "[AI_API_OPINION_LINE_CYBORG] liked Jane Doe +6; disliked Bob -7.", "A cyborg must get the same line with its own start.")
 	var/list_text = opinions.get_list_text()
 	TEST_ASSERT(findtext(list_text, "Far Away") && findtext(list_text, "Bob"), "The list action must show people who are not present too.")
+
+/// Checks that the context line keeps only the two most liked and two most disliked people, and nothing on one side when that side is empty.
+/datum/unit_test/ai_api_opinions_context_top_two
+
+/datum/unit_test/ai_api_opinions_context_top_two/Run()
+	var/datum/ai_api_opinions/opinions = allocate(/datum/ai_api_opinions)
+	var/list/present = list()
+	var/list/feelings = list("A" = 4, "B" = 9, "C" = 6, "D" = -4, "E" = -9, "F" = -6)
+	for(var/entry in feelings)
+		opinions.set_score(entry, feelings[entry], "test")
+		present[lowertext(entry)] = TRUE
+	TEST_ASSERT_EQUAL(opinions.get_context_text(present), "[AI_API_OPINION_LINE_AI] liked B +9 and C +6; disliked E -9 and F -6.", "Only the top two of each side must be shown, strongest first.")
+	var/datum/ai_api_opinions/only_kind = allocate(/datum/ai_api_opinions)
+	only_kind.set_score("Kind", 5, "thanked you")
+	TEST_ASSERT_EQUAL(only_kind.get_context_text(list("kind" = TRUE)), "[AI_API_OPINION_LINE_AI] liked Kind +5.", "An empty side must not appear.")
+
+/// Checks that repairing a damaged silicon earns favour, only with a repair tool, out of combat mode and when there is damage.
+/datum/unit_test/ai_api_opinions_repair
+
+/datum/unit_test/ai_api_opinions_repair/Run()
+	var/datum/ai_api_opinions/opinions = allocate(/datum/ai_api_opinions)
+	var/mob/living/carbon/human/helper = allocate(/mob/living/carbon/human)
+	var/mob/living/silicon/ai/victim = allocate(/mob/living/silicon/ai)
+	helper.fully_replace_character_name(helper.real_name, "Test Helper")
+	helper.ckey = "unit_test_helper"
+	helper.combat_mode = FALSE
+	var/obj/item/weldingtool/welder = allocate(/obj/item/weldingtool)
+	opinions.on_attackby(victim, welder, helper, list())
+	TEST_ASSERT_EQUAL(opinions.get_score("Test Helper"), 0, "Welding an undamaged silicon must earn nothing.")
+	victim.adjustBruteLoss(10)
+	opinions.on_attackby(victim, welder, helper, list())
+	TEST_ASSERT_EQUAL(opinions.get_score("Test Helper"), AI_API_OPINION_REPAIR_DELTA, "Welding a damaged silicon must earn favour.")
+	TEST_ASSERT_EQUAL(opinions.get_reasons("Test Helper")[1][2], AI_API_OPINION_REPAIR_CORE, "The reason must say the AI was repaired.")
+	opinions.last_automatic.Cut()
+	opinions.on_attackby(victim, allocate(/obj/item), helper, list())
+	TEST_ASSERT_EQUAL(opinions.get_score("Test Helper"), AI_API_OPINION_REPAIR_DELTA, "A tool that does not repair must earn nothing.")
+	helper.ckey = null
+
+/// Checks that carding the AI and changing its laws are held against the person who did it, but only for players.
+/datum/unit_test/ai_api_opinions_forced_changes
+
+/datum/unit_test/ai_api_opinions_forced_changes/Run()
+	var/datum/ai_api_opinions/opinions = allocate(/datum/ai_api_opinions)
+	var/mob/living/carbon/human/culprit = allocate(/mob/living/carbon/human)
+	var/mob/living/silicon/ai/victim = allocate(/mob/living/silicon/ai)
+	culprit.fully_replace_character_name(culprit.real_name, "Test Culprit")
+	culprit.ckey = "unit_test_culprit"
+	opinions.record_forced_change(culprit, AI_API_OPINION_CARD_DELTA, AI_API_OPINION_CARD)
+	TEST_ASSERT_EQUAL(opinions.get_score("Test Culprit"), AI_API_OPINION_CARD_DELTA, "Carding must be held against the person.")
+	opinions.record_law_change(victim, culprit)
+	TEST_ASSERT_EQUAL(opinions.get_score("Test Culprit"), AI_API_OPINION_CARD_DELTA, "A law change on an AI no Claude brain plays must not be scored.")
+	culprit.ckey = null
+	opinions.last_automatic.Cut()
+	opinions.record_forced_change(culprit, AI_API_OPINION_CARD_DELTA, AI_API_OPINION_CARD)
+	TEST_ASSERT_EQUAL(opinions.get_score("Test Culprit"), AI_API_OPINION_CARD_DELTA, "A mob without a player must not be scored.")
+	opinions.record_forced_change(null, AI_API_OPINION_CARD_DELTA, AI_API_OPINION_CARD)
+	TEST_ASSERT_EQUAL(length(opinions.scores), 1, "Something that is not a person must not be scored.")
 
 /// Checks that an attack on a silicon adds a negative entry once per cooldown.
 /datum/unit_test/ai_api_opinions_attack

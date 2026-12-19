@@ -13,7 +13,10 @@
 	description = "Describe what your eye sees: creatures, notable machines, open doors, fire, plasma. Nearest first."
 
 /datum/ai_api_tool/awareness/sight/look/build_input_schema()
-	return make_schema(list("range" = number_property("Tiles around the eye. Default [AI_API_AWARE_LOOK_DEFAULT_RANGE].", 1, AI_API_AWARE_LOOK_MAX_RANGE)))
+	return make_schema(list(
+		"range" = number_property("Tiles around the eye. Default [AI_API_AWARE_LOOK_DEFAULT_RANGE].", 1, AI_API_AWARE_LOOK_MAX_RANGE),
+		"target" = text_property("Look there instead: \"x,y\", #handle or area. Moves your eye.", AI_API_AWARE_MAX_QUERY_LENGTH),
+	))
 
 /datum/ai_api_tool/awareness/sight/look/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/viewer = get_viewer(brain)
@@ -23,6 +26,11 @@
 	if(problem)
 		return error(problem)
 	var/range = round(get_number_arg(input, "range", 1, AI_API_AWARE_LOOK_MAX_RANGE) || AI_API_AWARE_LOOK_DEFAULT_RANGE)
+	var/target = get_text_arg(input, "target", AI_API_AWARE_MAX_QUERY_LENGTH)
+	if(target)
+		problem = go_to_place(viewer, target)
+		if(problem)
+			return error(problem)
 	var/list/seen = see(viewer)
 	var/datum/ai_api_scan/scan = seen[1]
 	var/list/labelled = seen[2]
@@ -112,6 +120,7 @@
 	var/query = get_text_arg(input, "name", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!query)
 		return error("No name was given. Set name to a name shown by look or search_view.")
+	follow_with_eye(viewer, query)
 	var/handled = lookup_handle(viewer, query)
 	if(!isnull(handled))
 		return examine_handled(viewer, handled)
@@ -123,7 +132,7 @@
 		labelled = wide_scan.label(wide_scan.collect_all(viewer, AI_API_AWARE_SEARCH_MAX_RANGE))
 		matches = find_matches(assoc_to_keys(labelled), query)
 	if(!length(matches))
-		return error("Nothing called \"[query]\" is in view of your cameras. Call look or search_view for exact names, or move your eye with camera_goto.")
+		return error("Nothing called \"[query]\" is in view of your cameras. Call look or search_view for exact names, or give its #handle or \"x,y\" and your eye goes there.")
 	if(length(matches) > 1)
 		return error("\"[query]\" matches several things: [describe_candidates(matches)]. Use a longer or exact name.")
 	return success(examine_text(viewer, labelled[matches[1]]))

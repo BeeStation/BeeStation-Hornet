@@ -150,3 +150,21 @@
 	TEST_ASSERT(!second_pump.on, "The pump that was off must stay off: [result.text]")
 	result = tool.execute(brain, list("targets" = list(), "on" = TRUE))
 	TEST_ASSERT(result.is_error, "An empty targets list must be refused.")
+
+/// Checks handles written as our listings print them ("name [#n]") find the thing, in the shared lookup and the table.
+/datum/unit_test/ai_api_handles_base/decorated_handles
+
+/datum/unit_test/ai_api_handles_base/decorated_handles/Run()
+	. = ..()
+	var/id = table.issue(pump)
+	TEST_ASSERT_EQUAL(ai_api_extract_handle("[pump.name] \[[id]]"), id, "A name followed by [id] in brackets must give the handle.")
+	TEST_ASSERT_EQUAL(ai_api_extract_handle("\[[id]]"), id, "A bracketed handle must give the handle.")
+	TEST_ASSERT_EQUAL(ai_api_extract_handle(id), id, "A bare handle must give the handle.")
+	TEST_ASSERT_NULL(ai_api_extract_handle("Door #3"), "A name that merely ends in a number is not a handle.")
+	TEST_ASSERT_NULL(ai_api_extract_handle("[pump.name] (12)"), "A number without the hash is not a handle.")
+	TEST_ASSERT_NULL(ai_api_extract_handle(null), "No text is no handle.")
+	TEST_ASSERT_EQUAL(table.resolve("chem dispenser \[[id]]"), pump, "The table must resolve a decorated handle.")
+	var/datum/ai_api_tool/awareness/matcher = allocate(/datum/ai_api_tool/awareness)
+	TEST_ASSERT_EQUAL(matcher.lookup_handle(cyborg, "[pump.name] \[[id]]"), pump, "lookup_handle must accept a decorated handle.")
+	TEST_ASSERT_NULL(matcher.lookup_handle(cyborg, pump.name), "A plain name must still not be a handle.")
+	TEST_ASSERT(ai_api_is_bare_handle(id) && !ai_api_is_bare_handle("x \[[id]]"), "Only a bare handle is bare.")

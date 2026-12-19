@@ -102,6 +102,7 @@
 /// Fires once when the pressure or a gas share of an area crosses a limit, read through its air alarm as a player AI would.
 /datum/ai_api_watch/place/reading/air
 	kind_name = "area_air"
+	check_every = AI_API_WATCH_THRESHOLD_TICKS
 	help = "area = area name; threshold = kPa (default 80) or, with gas, percent (default 5); above = fire when over (default for gas); gas = a gas to watch. Needs a working air alarm."
 	/// The air alarm that is read.
 	var/obj/machinery/airalarm/alarm

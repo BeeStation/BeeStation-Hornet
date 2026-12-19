@@ -86,7 +86,7 @@
 		newline = findtext(text, "\n", newline + 1)
 	return line_number
 
-/// Inserts text after a line of a file. Line 0 inserts at the start.
+/// Inserts text after a line of a file. Line 0 inserts at the start, and a line past the end inserts at the end.
 /datum/ai_api_memory_store/proc/insert_text(list/parsed, insert_line, text_to_insert)
 	var/virtual_path = parsed[AI_API_MEMORY_PATH_TEXT]
 	var/content = parsed[AI_API_MEMORY_PATH_IS_FILE] ? read_file(virtual_path) : null
@@ -95,11 +95,12 @@
 	if(!istext(text_to_insert))
 		return fail_result("Error: insert_text is required and must be text: the line to insert.")
 	var/list/lines = split_lines(content)
-	if(!isnum(insert_line) || insert_line < 0 || insert_line > length(lines))
-		return fail_result("Error: Invalid `insert_line` parameter: [isnum(insert_line) ? insert_line : "not a number"]. It should be within the range of lines of the file: \[0, [length(lines)]]")
-	lines.Insert(round(insert_line) + 1, text_to_insert)
+	if(!isnum(insert_line) || insert_line < 0)
+		return fail_result("Error: Invalid `insert_line` parameter: [isnum(insert_line) ? insert_line : "not a number"]. It should be 0 or more: the line to insert after, or 0 for the start. A number past the end inserts at the end of the file (\[0, [length(lines)]]).")
+	var/clamped_line = min(round(insert_line), length(lines))
+	lines.Insert(clamped_line + 1, text_to_insert)
 	var/edited = "[jointext(lines, "\n")]\n"
-	return save_file(virtual_path, edited, "The file [virtual_path] has been edited.")
+	return save_file(virtual_path, edited, "The file [virtual_path] has been edited[clamped_line < insert_line ? ": line [insert_line] is past the end, so the text went at the end, after line [clamped_line]" : ""].")
 
 /// Deletes a file or a directory with its contents. /memories itself cannot be deleted.
 /datum/ai_api_memory_store/proc/delete_memory(list/parsed)

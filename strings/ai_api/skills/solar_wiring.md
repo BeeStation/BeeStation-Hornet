@@ -27,7 +27,7 @@ Area names: "Port Bow Solar Maintenance", "Port Bow Solar Array" and the same fo
 Roundstart: the maps carry a helper on each console (all but one on RadStation) that, when the round starts with no station engineer, links the panels and turns on auto tracking. With an engineer present, **nothing is linked and tracking is off** until someone does step 1 of "Set up the console".
 
 ## Check the state first
-1. AI: `camera_goto` to the solar maintenance room. Cyborg: `cyborg_move_to` its area name.
+1. AI: `look` with `target` set to the solar maintenance room. Cyborg: `cyborg_move_to` its area name.
 2. `solar_status` (no name = nearest console). Read it:
    - "Linked: N panels, tracker yes" and Output above 0 with "reaches the main grid" in the problems: working.
    - "Linked: 0 panels": either panels share the net but are unlinked ("press refresh") or no panel is on this net (a break).

@@ -16,25 +16,20 @@
 	var/mob/living/silicon/ai/ai_pawn = pawn
 	if(!istype(ai_pawn))
 		return
-	ai_pawn.ai_api_brain = src
-	rename_pawn(ai_pawn)
-	source_name = ai_pawn.real_name
-	register_pawn_signals(ai_pawn)
-	register_crew_watch()
+	bind_to_pawn(ai_pawn)
+	if(tier_role == AI_API_TIER_FRONT_DESK)
+		start_planner(ai_pawn)
 
 /datum/ai_api_brain/ai/detach(reason)
+	end_planner(reason)
 	var/mob/living/silicon/ai/ai_pawn = pawn
 	if(istype(ai_pawn))
-		unregister_pawn_signals(ai_pawn)
-		unregister_crew_watch()
-		clear_intercom_taps() // Puts tapped intercoms back as they were.
-		REMOVE_TRAIT(ai_pawn, TRAIT_PRESERVE_UI_WITHOUT_CLIENT, AI_API_UI_TRAIT_SOURCE)
-		ai_pawn.ai_api_brain = null
+		release_pawn(ai_pawn)
 	return ..()
 
 /// Gives the AI the display name of the configured model.
 /datum/ai_api_brain/ai/proc/rename_pawn(mob/living/silicon/ai/ai_pawn)
-	var/new_name = SSai_api.get_model_display_name(get_model())
+	var/new_name = SSai_api.get_model_display_name(SSai_api.model) // Named after the planner's model, the AI's own.
 	ai_pawn.fully_replace_character_name(ai_pawn.real_name, new_name)
 
 /// Starts listening for law changes and a player taking over.
@@ -94,6 +89,7 @@
 /datum/ai_api_brain/ai/proc/get_prompt_sections()
 	return list(
 		get_role_prompt(),
+		get_tier_prompt(),
 		get_skills_prompt(),
 		AI_API_SILICON_MEMORY_PROMPT,
 		ai_api_get_ticket_prompt(),
@@ -121,6 +117,9 @@
 	. += list(
 		// Speech and laws
 		/datum/ai_api_tool/silicon_speech/say_radio,
+		/datum/ai_api_tool/silicon_speech/ask_deadchat,
+		/datum/ai_api_tool/silicon_speech/say_deadchat,
+		/datum/ai_api_tool/silicon_speech/listeners,
 		/datum/ai_api_tool/silicon_speech/announce,
 		/datum/ai_api_tool/silicon_speech/state_laws,
 		// Cameras and awareness
@@ -168,9 +167,11 @@
 		/datum/ai_api_tool/read_skill,
 		/datum/ai_api_tool/large_search,
 		/datum/ai_api_tool/memory,
-		/datum/ai_api_tool/task_list,
+		/datum/ai_api_tool/job,
+		/datum/ai_api_tool/job/assign,
 		/datum/ai_api_tool/report_issue,
 		/datum/ai_api_tool/watch,
+		/datum/ai_api_tool/rounds,
 		/datum/ai_api_tool/person_opinion,
 		// Out-of-character help tickets
 		/datum/ai_api_tool/ticket/mentor_help,
@@ -186,6 +187,7 @@
 	// Deferred group: declared in every request, offered only while the AI is malfunctioning.
 	. += get_malf_tool_types()
 	. += get_extra_tool_types()
+	. = filter_tool_types_for_mind(.)
 
 /// Returns the malfunction tools: every subtype of /datum/ai_api_tool/malf, so a new malf tool joins the group by existing.
 /datum/ai_api_brain/ai/proc/get_malf_tool_types()

@@ -12,8 +12,14 @@
 	var/description
 	/// JSON schema of the input, as an assoc list. Built in New() by build_input_schema().
 	var/list/input_schema
+	/// TRUE if a successful call tells the model nothing new, so its result may wait for the next wave instead of starting a request.
+	var/fire_and_forget = FALSE
 	/// A note for the next result, such as "(eye moved to 3,4)". success() and error() add it to their text once.
 	var/pending_note
+
+/// Returns TRUE if a successful call with this input tells the model nothing new. A tool whose answer depends on the input overrides this, so the state of an earlier call never leaks into this one.
+/datum/ai_api_tool/proc/is_fire_and_forget(list/input)
+	return fire_and_forget
 
 /datum/ai_api_tool/New()
 	. = ..()
@@ -42,13 +48,13 @@
 /datum/ai_api_tool/proc/error(text)
 	return new /datum/ai_api_tool_result(with_pending_note(text), TRUE)
 
-/// Returns the text with the pending note on a new line, and clears the note.
+/// Returns the text with the pending note before it on its own line, and clears the note.
 /datum/ai_api_tool/proc/with_pending_note(text)
 	if(!pending_note)
 		return text
 	var/note = pending_note
 	pending_note = null
-	return "[text]\n[note]"
+	return "[note]\n[text]"
 
 /// Returns a compact usage line built from the input schema, such as "Usage: name(destination: string, required, note: string) - Does a thing." Capped at AI_API_USAGE_LINE_MAX_LENGTH.
 /datum/ai_api_tool/proc/get_usage_line()

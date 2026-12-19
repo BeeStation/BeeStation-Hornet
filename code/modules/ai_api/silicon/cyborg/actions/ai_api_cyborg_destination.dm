@@ -17,13 +17,22 @@
 	var/handled = lookup_handle(borg, destination)
 	if(!isnull(handled))
 		return resolve_handled_destination(borg, handled, visible)
-	var/list/matches = find_matches(assoc_to_keys(visible), destination)
+	var/list/matches = find_matches(assoc_to_keys(without_own_tile(borg, visible)), destination)
 	if(length(matches) > 1)
 		return error("No single match: \"[strip_html_simple(destination, AI_API_BORG_MAX_QUERY_LENGTH)]\" matches several things you see: [describe_candidates(matches)]. Repeat it with a longer, exact name, or give coordinates like \"112,98\".")
 	if(length(matches))
 		var/atom/found = visible[matches[1]]
 		return list(found, "[matches[1]] [ai_api_cyborg_coordinate_text(found)]")
 	return resolve_area(borg, destination)
+
+/// Returns the visible things that are not on the cyborg's own tile. Walking "to" something under you is a walk of 0 steps that says nothing, so a name that only matches such a thing is an area name.
+/datum/ai_api_tool/borg_action/proc/without_own_tile(mob/living/silicon/robot/borg, list/visible)
+	var/turf/own_turf = get_turf(borg)
+	var/list/elsewhere = list()
+	for(var/label in visible)
+		if(get_turf(visible[label]) != own_turf)
+			elsewhere[label] = visible[label]
+	return elsewhere
 
 /// Returns list(thing, label) for a handle's thing in sight, else the tile it is on as coordinates would give it (a handle is a name for a place the cyborg has seen), or an error result.
 /datum/ai_api_tool/borg_action/proc/resolve_handled_destination(mob/living/silicon/robot/borg, handled, list/visible)

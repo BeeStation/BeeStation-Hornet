@@ -9,7 +9,7 @@ Thresholds and causes: `supermatter_basics`. Readings: `supermatter_monitoring`.
 ## What you can and cannot do yourself
 - You CAN: `interface_set_power` (pumps, filters, freezers), `interface_action` (pump `pressure`, freezer `target`, air alarm vents and scrubbers), `ai_click` (emitters, digital valves, radiation shutter buttons, the Cardinal ejection button if you have access), `door_control`, `say_radio`, `announce`, `call_shuttle` and your cyborgs.
 - You CANNOT: wrench canisters or work manual valves. Ask an engineer, or send a cyborg with `cyborg_move_to`. A canister valve is not needed: a wrenched canister feeds the pipes by itself and its valve only vents to the room air.
-- Machines act only when your eye or a cyborg sees them: `camera_goto "x,y"` first. Power switches toggle: read the state, change it once, read it again.
+- Machines act only when your eye or a cyborg sees them: name them by `#handle` or "x,y" and your eye moves there by itself if a camera covers it. Power switches toggle: read the state, change it once, read it again.
 
 ## Flow
 1. **Run `supermatter_checklist` now.** It shows what is wrong: a pump or filter off, a bypass pump on, a valve shut, scrubbers or vents mis-set, emitters on. Then `supermatter_status` for the trend, and again in a minute. If a countdown is running, jump to step 7.
@@ -27,7 +27,14 @@ Thresholds and causes: `supermatter_basics`. Readings: `supermatter_monitoring`.
 8. **Call the shuttle** with `call_shuttle` if a tesla or singularity delamination looks certain, a lot of damage is expected, or the engineers are dead or absent and it cannot be recovered. Give a clear reason.
 9. **Aftermath.** A tesla ball or singularity may escape; anomalies appear around the room. Keep crew away, tell Security and Command, check power with `power_management`, and ask engineers for backup power (solars, SMES). Save a lesson with `memory`: what the cause was and what worked.
 
+## Fire on the crystal
+An engineering cyborg carries a fire extinguisher: it can put out a fire on the crystal. Send one (`cyborg_move_to` a tile **next to** the crystal, never onto it). It does `cyborg_select_tool` "fire extinguisher", `cyborg_use_tool_self` to take the safety off, then `cyborg_use_tool_on` the crystal's tile from where it stands. **Never touch the crystal**: it consumes anything that does. Leave if integrity is under 25% or the countdown runs. Details: `borg_breach_and_fire`.
+
+## Evacuation
+When you warn, also pull your cyborgs out and send some in for the hurt: `silicon_evacuation`.
+
 ## Do not
 - Max pressure is right for the `External Gas to Loop` injection pumps only. Do not raise other pumps blindly, and stop the injection if the chamber holds near 1800 moles: too much gas causes a singularity delamination.
+- Never run more than 1 emitter on the default loop.
 - Do not send crew or cyborgs into the chamber while zaps are happening (power over 5000), or when integrity is below 25%.
 - Do not announce a false alarm: check the reading first.

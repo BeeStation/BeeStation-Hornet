@@ -24,5 +24,6 @@
 	if(problem)
 		return error(problem)
 	speaker.say(message)
+	silicon_brain.note_addressed_people(message)
 	log_say(silicon_brain, "aloud", message)
 	return success("Said aloud.")

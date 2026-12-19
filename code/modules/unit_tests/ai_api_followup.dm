@@ -25,6 +25,7 @@
 	TEST_ASSERT_EQUAL(length(brain.events), 1, "A step changing must queue exactly one event.")
 	var/datum/ai_api_event/event = brain.events[1]
 	TEST_ASSERT(findtext(event.text, "Injection pumps now MISSING"), "The event must name the step and its new status: [event.text]")
+	TEST_ASSERT_EQUAL(event.priority, AI_API_PRIORITY_LOW, "A checklist change is low priority.")
 	watch.check(brain, crystal)
 	TEST_ASSERT_EQUAL(length(brain.events), 1, "The same state again must queue no further event.")
 	var/datum/ai_api_sm_watch/second = new(brain, crystal)

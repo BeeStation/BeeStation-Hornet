@@ -53,10 +53,30 @@
 		var/list/in_area = find_in_area(query, matcher, viewer)
 		if(in_area)
 			return in_area
-		return list(null, "Nothing called \"[query]\" with an interface is in view or among your own. Call list_interfaces for valid names (yours: [english_list(assoc_to_keys(own))]), or move your eye closer, or name an area (its APC or air alarm).")
+		var/obj/machinery/elsewhere = isAI(viewer) ? find_unseen(query, matcher) : null
+		if(elsewhere && matcher.follow_eye_to(viewer, elsewhere))
+			collect_seen(viewer) // The eye moved, so the view is a new one.
+			matches = matcher.find_matches(assoc_to_keys(seen), query)
+			if(length(matches) == 1)
+				return list(seen[matches[1]], null)
+		return list(null, "Nothing called \"[query]\" with an interface is in view or among your own. Call list_interfaces for valid names (yours: [english_list(assoc_to_keys(own))]), or name an area (its APC or air alarm), or give a #handle or \"x,y\" and the eye goes there.")
 	if(length(matches) > 1)
 		return list(null, "\"[query]\" matches several things: [matcher.describe_candidates(matches)]. Use a longer name.")
 	return list(seen[matches[1]], null)
+
+/// Returns the one machine with an interface on a tile that the query names and the eye does not see, or null if none or several are. Only an AI's eye can go to one.
+/datum/ai_api_ui_targets/proc/find_unseen(query, datum/ai_api_tool/awareness/matcher)
+	var/obj/machinery/found
+	for(var/obj/machinery/machine as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery))
+		if(QDELETED(machine) || !isturf(machine.loc) || !length(matcher.find_matches(list(machine.name), query)))
+			continue
+		var/datum/ai_api_ui_info/info = GLOB.ai_api_ui_registry.get_info(machine)
+		if(!info.has_actions() || info.restricted)
+			continue
+		if(found)
+			return null
+		found = machine
+	return found
 
 /// Returns list(object, null) or list(null, reason) if the query names an area with APCs or air alarms, else null. Several are listed with handles.
 /datum/ai_api_ui_targets/proc/find_in_area(query, datum/ai_api_tool/awareness/matcher, mob/living/silicon/viewer)

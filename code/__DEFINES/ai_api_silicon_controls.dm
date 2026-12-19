@@ -2,6 +2,8 @@
 
 /// How far from the eye, in tiles, a machine can be for the AI to click it.
 #define AI_API_CONTROL_RANGE AI_API_AWARE_LOOK_MAX_RANGE
+/// How far from the eye, in tiles, a target counts as already in the eye's view, so nothing moves the eye for it.
+#define AI_API_EYE_VIEW_RANGE AI_API_AWARE_LOOK_MAX_RANGE
 /// Control actions one silicon may make per AI_API_CONTROL_BUDGET_WINDOW: about what a player clicks, so a batch of bolts all work.
 #define AI_API_CONTROL_BUDGET 20
 /// Length of the control action budget window.
@@ -51,3 +53,5 @@
 /// Interface actions of the turret control panel's tgui window.
 #define AI_API_TURRET_UI_POWER "power"
 #define AI_API_TURRET_UI_MODE "mode"
+/// Most out-of-view machines an error names when a control is not in view.
+#define AI_API_CONTROL_MAX_UNSEEN_LISTED 3

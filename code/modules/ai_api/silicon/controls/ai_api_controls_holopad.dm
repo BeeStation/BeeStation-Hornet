@@ -12,7 +12,7 @@
 		return error("You have no AI body.")
 	var/query = get_text_arg(input, "holopad", AI_API_AWARE_MAX_QUERY_LENGTH)
 	if(!query)
-		return error("\"holopad\" is missing, empty or too long. Give the name of a holopad in view, as shown by look; move your eye with camera_goto if none is near.")
+		return error("\"holopad\" is missing, empty or too long. Give the name of a holopad, as shown by look or search_view.")
 	var/problem = get_control_problem(ai)
 	if(!problem && ai.current_holopad)
 		problem = "You are already projecting. Use holopad_end first."

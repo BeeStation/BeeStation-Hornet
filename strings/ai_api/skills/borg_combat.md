@@ -18,6 +18,7 @@ Laws first: fight only where your laws and your AI allow it. cyborg_status shows
 
 ## Engineering borgs
 - cyborg_build wall/girder/grille/window/reinforced_window/barricade/plating on up to 6 tiles "x,y; x,y". Wall off a corridor to stop attackers, or make windows to shoot through. Needs sheets and time; recharge refills them.
+- cyborg_rcd(action wall/floor/airlock/deconstruct, target "x,y") with the RCD builds or removes cover next to you. cyborg_use_item takes any carried item out and uses it at once (no select first).
 - It never builds on people or seals someone in. Any new task cancels it; what=stop cancels it.
 
 ## Together

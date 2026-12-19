@@ -22,6 +22,6 @@
 /// Said to the AI's brain when no cyborg has ever had an order and one is idle.
 #define AI_API_CYBORG_NUDGE_TEXT "Idle cyborgs: give them work."
 /// Event for a cyborg that has had no orders for a while.
-#define AI_API_CYBORG_SELF_DIRECT_EVENT "You have had no orders for a while. Find useful work for your model (read skill borg_idle_work) and say what you are doing on binary. Any order from your AI replaces it."
+#define AI_API_CYBORG_SELF_DIRECT_EVENT "You have had no orders for a while. Take an open station need (cyborg_take_need) or find useful work for your model (read skill borg_idle_work), and say what you are doing on binary. Any order from your AI replaces it."
 /// Event that tells a Default cyborg to ask before it chooses. The %s is filled with the models that exist.
 #define AI_API_CYBORG_ASK_MODEL_EVENT "You have no model. Before you choose, ask which module is needed: say it on Binary to your AI (if you have one) and on Common so crew can answer. %s"

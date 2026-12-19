@@ -77,6 +77,8 @@
 	return list(
 		// Speech and laws
 		/datum/ai_api_tool/silicon_speech/say_radio,
+		/datum/ai_api_tool/silicon_speech/ask_deadchat,
+		/datum/ai_api_tool/silicon_speech/say_deadchat,
 		/datum/ai_api_tool/silicon_speech/say_aloud,
 		/datum/ai_api_tool/silicon_speech/state_laws,
 		// Movement, carried out over time by the behaviour controller
@@ -100,7 +102,9 @@
 		// Out-of-character knowledge
 		/datum/ai_api_tool/read_skill,
 		/datum/ai_api_tool/large_search/cyborg,
-		/datum/ai_api_tool/task_list,
+		/datum/ai_api_tool/job,
+		/datum/ai_api_tool/ask_ai,
+		/datum/ai_api_tool/borg_action/rename,
 		/datum/ai_api_tool/report_issue,
 		/datum/ai_api_tool/watch,
 		// Reflexes: standing rules that run without the model
@@ -111,6 +115,8 @@
 /datum/ai_api_brain/cyborg/proc/get_work_tool_types()
 	return list(
 		/datum/ai_api_tool/borg_action/use_tool_on,
+		/datum/ai_api_tool/borg_action/use_tool_on/use_item,
+		/datum/ai_api_tool/borg_action/take_need,
 		/datum/ai_api_tool/borg_action/engage,
 		/datum/ai_api_tool/borg_action/fire_at,
 		/datum/ai_api_tool/borg_action/use_on_all,
@@ -132,6 +138,7 @@
 		/datum/ai_api_tool/awareness/engineering/pipe_trace/cyborg,
 		/datum/ai_api_tool/awareness/engineering/pipe_trace/vents/cyborg,
 		/datum/ai_api_tool/awareness/engineering/pipe_trace/layout/cyborg,
+		/datum/ai_api_tool/awareness/engineering/pipe_device,
 		/datum/ai_api_tool/awareness/engineering/supermatter_status/cyborg,
 		/datum/ai_api_tool/awareness/engineering/supermatter_status/checklist/cyborg,
 		/datum/ai_api_tool/awareness/power/trace/cyborg,
@@ -163,7 +170,7 @@
 	var/static/list/groups = list(
 		AI_API_TOOL_GROUP_MODEL_CHOICE = list(/datum/ai_api_tool/borg_action/choose_model),
 		AI_API_TOOL_GROUP_SURGERY = list(/datum/ai_api_tool/borg_action/surgery/list_available, /datum/ai_api_tool/borg_action/surgery/start),
-		AI_API_TOOL_GROUP_BUILD = list(/datum/ai_api_tool/borg_action/build),
+		AI_API_TOOL_GROUP_BUILD = list(/datum/ai_api_tool/borg_action/build, /datum/ai_api_tool/borg_action/rcd, /datum/ai_api_tool/borg_action/use_tool_on/rpd),
 		AI_API_TOOL_GROUP_DECONSTRUCT = list(/datum/ai_api_tool/borg_action/deconstruct),
 		AI_API_TOOL_GROUP_WIRES = list(/datum/ai_api_tool/borg_action/wires),
 	)

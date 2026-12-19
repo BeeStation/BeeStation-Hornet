@@ -85,7 +85,7 @@
 		changes += "step [step_number] [step_name] now [current[step_name]]"
 	statuses = current
 	if(length(changes))
-		brain.queue_event(AI_API_EVENT_SYSTEM, "Supermatter checklist changed: [changes.Join(", ")]; [done]/[length(current)] done.")
+		brain.queue_event_with_priority(AI_API_EVENT_SYSTEM, "Supermatter checklist changed: [changes.Join(", ")]; [done]/[length(current)] done.", AI_API_PRIORITY_LOW)
 	return done == length(current)
 
 /// Returns the step names, in order, each as a key of the status of that step.

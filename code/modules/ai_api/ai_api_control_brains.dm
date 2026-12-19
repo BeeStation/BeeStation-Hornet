@@ -28,7 +28,7 @@
 	if(QDELETED(ai) || ai.client || ai.ai_api_brain)
 		to_chat(user, span_warning("That AI is no longer available."))
 		return
-	var/datum/ai_api_brain/ai/brain = new
+	var/datum/ai_api_brain/ai/brain = ai_api_new_claude_ai_brain() // Both minds: the front desk, which makes its planner.
 	brain.attach(ai)
 	SSai_api.log_activity(AI_API_ACTIVITY_SOURCE_SYSTEM, AI_API_ACTIVITY_CONTROL, "[user.ckey] attached Claude to [ai.real_name].")
 	to_chat(user, span_notice("Claude now controls [ai.real_name].[SSai_api.is_active() ? "" : " The AI API is not active yet, so it will not act until it is enabled."]"))

@@ -28,3 +28,4 @@
 	if(!can_act())
 		return
 	pawn.say("[channel_key] [text]", ignore_spam = TRUE)
+	note_addressed_people(text)

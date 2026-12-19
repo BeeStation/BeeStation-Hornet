@@ -11,7 +11,7 @@
 		fixes += "Integrity is not full: read supermatter_emergency before starting anything."
 	if(!length(engine.vents) && !length(engine.scrubbers))
 		status = AI_API_SM_MISSING
-		fixes += "No vent or scrubber opens into the crystal's room on a pipe network. The engine's pipes may be unbuilt or cut: look at the chamber with camera_goto and ask engineers to fix the pipes."
+		fixes += "No vent or scrubber opens into the crystal's room on a pipe network. The engine's pipes may be unbuilt or cut: look at the chamber and ask engineers to fix the pipes."
 	return new /datum/ai_api_sm_step("Crystal and chamber", status, "integrity [integrity]%, [length(engine.vents)] coolant vents and [length(engine.scrubbers)] scrubbers in the room.", fixes)
 
 /// Step 2: the loop has coolant. A canister wrenched onto a connector feeds the pipes by itself, whatever its valve says (the valve vents to the air).

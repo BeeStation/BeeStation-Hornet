@@ -1,7 +1,7 @@
 /// Reports the cyborg's current task, place, power and module items.
 /datum/ai_api_tool/borg_action/status
 	name = "cyborg_status"
-	description = "Your current task and how it is going, your location, charge, the item in your hand and every item in your module."
+	description = "Your current task and how it is going, your location, charge, what is in your hands and every item you carry. Items you do not hold are still yours."
 
 /datum/ai_api_tool/borg_action/status/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/borg = get_charged_borg(brain)
@@ -19,8 +19,8 @@
 		lines += "Cannot act: [problem]"
 	lines += "Location: [describe_location(borg)]"
 	lines += "Charge: [borg.cell ? "[round(borg.cell.percent())]%" : "no cell"]"
-	lines += "Hand: [describe_hand(borg)]"
-	lines += "Module items: [describe_modules(borg)]"
+	lines += "In your hands now: [describe_hand(borg)]"
+	lines += "Everything you carry, hands first (you can use any of it with cyborg_use_item; it is taken out for you): [describe_modules(borg)]"
 	lines += "Weapons: [ai_api_cyborg_describe_weapons(borg)]"
 	return success(jointext(lines, "\n"))
 
@@ -33,16 +33,9 @@
 		return "nothing equipped"
 	return english_list(held)
 
-/// Returns the names of the items in the cyborg's module, capped.
+/// Returns the items in the cyborg's module, equipped ones first, capped.
 /datum/ai_api_tool/borg_action/status/proc/describe_modules(mob/living/silicon/robot/borg)
-	var/list/names = assoc_to_keys(label(borg.model?.modules))
-	if(!length(names))
-		return "none"
-	var/list/shown = list()
-	for(var/i in 1 to min(length(names), AI_API_BORG_MAX_LISTED_MODULES))
-		shown += names[i]
-	var/more = length(names) - length(shown)
-	return "[english_list(shown)][more > 0 ? " and [more] more" : ""]"
+	return ai_api_cyborg_module_items_text(borg, AI_API_BORG_MAX_QUERY_LENGTH, AI_API_BORG_MAX_LISTED_MODULES)
 
 /// Takes an item from the cyborg's module into its hand and makes it the active one.
 /datum/ai_api_tool/borg_action/select_tool
@@ -59,35 +52,13 @@
 	var/query = get_text_arg(input, "item", AI_API_BORG_MAX_QUERY_LENGTH)
 	if(!query)
 		return error("The \"item\" argument is missing or empty. Give the name of a module item, as listed by cyborg_status.")
-	if(!borg.model)
-		return error("You have no module yet, so you have no items. Choose a module first if you can.")
-	var/list/module_items = label(borg.model.modules)
-	var/list/matches = find_matches(assoc_to_keys(module_items), query)
-	if(!length(matches))
-		return error("Your module has no item called \"[strip_html_simple(query, AI_API_BORG_MAX_QUERY_LENGTH)]\". Your items: [describe_candidates(assoc_to_keys(module_items), AI_API_BORG_MAX_SUGGESTIONS)]. Use cyborg_status for the full list.")
-	if(length(matches) > 1)
-		return error("\"[strip_html_simple(query, AI_API_BORG_MAX_QUERY_LENGTH)]\" matches several items: [describe_candidates(matches)]. Repeat it with the full item name.")
-	var/obj/item/item = module_items[matches[1]]
-	if(!equip_and_select(borg, item))
-		return error("Could not equip [matches[1]]: it may be broken or in use. Try another item, or put one away by equipping a different one.")
-	return success("[matches[1]] is now your active item.")
+	var/list/found = resolve_module_item(borg, query)
+	if(istype(found, /datum/ai_api_tool_result))
+		return found
+	if(!equip_and_select(borg, found[1]))
+		return error("Could not equip [found[2]]: it may be broken or in use. Try another item, or put one away by equipping a different one.")
+	return success("[found[2]] is now your active item.")
 
 /// Equips the item if it is not held and selects its slot, the way the module buttons do. Returns TRUE if it ends up active.
 /datum/ai_api_tool/borg_action/select_tool/proc/equip_and_select(mob/living/silicon/robot/borg, obj/item/item)
-	if(!borg.activated(item))
-		make_room(borg)
-		if(!borg.activate_module(item))
-			return FALSE
-	borg.select_module(borg.held_items.Find(item))
-	return borg.module_active == item
-
-/// Puts the first inactive item back in the module if every slot is taken.
-/datum/ai_api_tool/borg_action/select_tool/proc/make_room(mob/living/silicon/robot/borg)
-	for(var/slot in 1 to AI_API_BORG_SLOT_COUNT)
-		if(!borg.held_items[slot])
-			return
-	for(var/slot in 1 to AI_API_BORG_SLOT_COUNT)
-		var/obj/item/held = borg.held_items[slot]
-		if(held != borg.module_active)
-			borg.uneq_module(held)
-			return
+	return ai_api_cyborg_equip_and_select(borg, item)

@@ -88,7 +88,9 @@
 
 	TEST_ASSERT_EQUAL(run_memory_command(list("command" = "insert", "path" = "/memories/notes/a.md", "insert_line" = 1, "insert_text" = "inserted")), "The file /memories/notes/a.md has been edited.", "insert text")
 	TEST_ASSERT_EQUAL(store.read_file("/memories/notes/a.md"), "one\ninserted\n2\nthree\n", "insert content")
-	TEST_ASSERT_FALSE(works(list("command" = "insert", "path" = "/memories/notes/a.md", "insert_line" = 99, "insert_text" = "x")), "insert past the end fails")
+	TEST_ASSERT(works(list("command" = "insert", "path" = "/memories/notes/a.md", "insert_line" = 99, "insert_text" = "x")), "insert past the end clamps to the end")
+	TEST_ASSERT_EQUAL(store.read_file("/memories/notes/a.md"), "one\ninserted\n2\nthree\nx\n", "insert past the end goes last")
+	TEST_ASSERT_FALSE(works(list("command" = "insert", "path" = "/memories/notes/a.md", "insert_line" = -1, "insert_text" = "x")), "insert before the start fails")
 
 	TEST_ASSERT_EQUAL(run_memory_command(list("command" = "rename", "old_path" = "/memories/notes/a.md", "new_path" = "/memories/notes/b.md")), "Error: The destination /memories/notes/b.md already exists", "rename onto existing")
 	TEST_ASSERT_EQUAL(run_memory_command(list("command" = "rename", "old_path" = "/memories/notes/a.md", "new_path" = "/memories/other/c.md")), "Successfully renamed /memories/notes/a.md to /memories/other/c.md", "rename file")

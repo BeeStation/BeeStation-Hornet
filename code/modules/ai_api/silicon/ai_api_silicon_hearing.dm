@@ -34,7 +34,10 @@
 	if(!radio_freq && !relayed && get_dist(speaker, pawn) > AI_API_SILICON_NEARBY_RANGE)
 		return
 	var/event_text = radio_freq ? build_radio_event(speaker, message_language, raw_message, radio_freq) : build_nearby_event(speaker, message_language, raw_message, relayed)
-	queue_heard_event(radio_freq ? AI_API_EVENT_RADIO : AI_API_EVENT_SPEECH, event_text)
+	if(mentions_me(raw_message))
+		add_listener(speaker.get_voice())
+	raise_request_need(speaker, raw_message)
+	queue_heard_line(radio_freq ? AI_API_EVENT_RADIO : AI_API_EVENT_SPEECH, event_text, raise_for_request(speaker, raw_message, radio_freq ? get_radio_priority(speaker) : AI_API_PRIORITY_NORMAL))
 
 /// Returns TRUE if the speaker is the AI itself, directly or through its radio.
 /datum/ai_api_brain/silicon/proc/is_own_speech(atom/movable/speaker)
@@ -46,13 +49,13 @@
 /datum/ai_api_brain/silicon/proc/build_radio_event(atom/movable/speaker, datum/language/message_language, raw_message, radio_freq)
 	var/channel = escape_untrusted_text(get_radio_name(radio_freq), AI_API_SILICON_MAX_NAME_LENGTH)
 	var/job = escape_untrusted_text(speaker.GetJob() || AI_API_SILICON_UNKNOWN_SPEAKER, AI_API_SILICON_MAX_NAME_LENGTH)
-	return "<radio channel=\"[channel]\" speaker=\"[get_speaker_name(speaker)]\" job=\"[job]\"[get_language_attributes(speaker, message_language)][get_mention_attribute(raw_message)]>[get_heard_text(speaker, message_language, raw_message)]</radio>"
+	return "<radio channel=\"[channel]\" speaker=\"[get_speaker_name(speaker)]\" job=\"[job]\"[get_language_attributes(speaker, message_language)][get_mention_attribute(raw_message)][get_request_attribute(speaker, raw_message)]>[get_heard_text(speaker, message_language, raw_message)]</radio>"
 
 /// Describes speech near the AI, for example: <speech speaker="Bob" area="Bridge">Hello</speech>
 /datum/ai_api_brain/silicon/proc/build_nearby_event(atom/movable/speaker, datum/language/message_language, raw_message, relayed = FALSE)
 	var/area/speaker_area = get_area(speaker)
 	var/area_name = escape_untrusted_text(speaker_area?.name || AI_API_SILICON_UNKNOWN_SPEAKER, AI_API_SILICON_MAX_NAME_LENGTH)
-	return "<speech[relayed ? " via=\"camera\"" : ""] speaker=\"[get_speaker_name(speaker)]\" area=\"[area_name]\"[get_language_attributes(speaker, message_language)][get_mention_attribute(raw_message)]>[get_heard_text(speaker, message_language, raw_message)]</speech>"
+	return "<speech[relayed ? " via=\"camera\"" : ""] speaker=\"[get_speaker_name(speaker)]\" area=\"[area_name]\"[get_language_attributes(speaker, message_language)][get_mention_attribute(raw_message)][get_request_attribute(speaker, raw_message)]>[get_heard_text(speaker, message_language, raw_message)]</speech>"
 
 /// Returns the escaped voice of the speaker.
 /datum/ai_api_brain/silicon/proc/get_speaker_name(atom/movable/speaker)

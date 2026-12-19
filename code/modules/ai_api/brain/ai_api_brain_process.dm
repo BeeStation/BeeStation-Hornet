@@ -3,10 +3,15 @@
 /// Called by SSai_api every fire. Starts a compaction or a turn if everything allows it.
 /datum/ai_api_brain/process(delta_time)
 	refresh_tools()
+	prune_info_events()
 	if(!can_start_request())
 		return
 	if(needs_compaction())
 		start_compaction()
+		return
+	if(length(held_results))
+		if(is_gather_done())
+			resume_held_turn()
 		return
 	if(length(events) && is_gather_done())
 		start_turn()

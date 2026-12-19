@@ -6,6 +6,8 @@ audience: ai
 
 The crystal sits in `Supermatter Chamber` (two `Supermatter Chamber` airlocks) inside the area `Atmospherics Engine`, not Engineering: the engine is run next to Atmospherics. The loop is the same idea as `supermatter_startup_standard` (vent pump in, scrubber out, `Gas to Filter` pump, two nitrogen filters, freezers, nitrogen canisters). Follow the steps and the safety rules there, and use these names. Read `supermatter_basics` for the numbers.
 
+**Only 1 emitter: the default pipes cannot cool more and it delaminates easily. Pump-free pipes cool better: `borg_pipe_laying`.**
+
 ## Machines (offsets from the crystal: east, south, in tiles)
 - Sensor: `supermatter engine chamber gas sensor` (0,1). It starts with ordinary air.
 - `Gas to Filter` pump (0,5): **on** at start. The checklist decides by the pipes whether it joins the input to the output network: if so it is the bypass and must be OFF.
@@ -22,5 +24,5 @@ The crystal sits in `Supermatter Chamber` (two `Supermatter Chamber` airlocks) i
 Follow `supermatter_startup_standard` exactly: `supermatter_checklist`, fix NEXT, check again, emitters last. The checklist finds these machines by following the pipes, so its names and (x,y) are the truth if they differ from the offsets above. Switch machines with `interface_set_power` (never press a power toggle twice).
 - Look at `Atmospherics Engine` and the turbine door `Turbine Generator Access`; tell Atmospherics as well as Engineering on the radio.
 - Both filters are set to nitrogen on the map: both must be on. `Gas Harvesting to Cooling Loop` is optional.
-- Digital valves are flipped with `ai_click` after `camera_goto "x,y"`; open `Cooling Loop Valve`, keep `Cooling Bypass Valve` and `Supplemental Cooling Valve` closed unless the checklist says otherwise. `Waste Release` stays closed.
-- Emitters: five. Start with one or two and add more only if power stays under about 3000.
+- Digital valves are flipped with `ai_click` (your eye moves there by itself); open `Cooling Loop Valve`, keep `Cooling Bypass Valve` and `Supplemental Cooling Valve` closed unless the checklist says otherwise. `Waste Release` stays closed.
+- Emitters: five. Turn on only one.

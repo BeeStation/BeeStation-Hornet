@@ -27,7 +27,7 @@
 		if(get_turf(candidate) == spot)
 			return candidate
 		seen_here += "[label] [ai_api_coord_text(candidate)]"
-	return "No [noun] at [ai_api_coord_text(spot)] is in view of your eye. In view: [length(seen_here) ? describe_candidates(seen_here) : "none"]. Coordinates are \"x,y\" on your eye's level. Move closer (camera_goto), or use the name shown by look."
+	return "No [noun] at [ai_api_coord_text(spot)] is in view of your eye. In view: [length(seen_here) ? describe_candidates(seen_here) : "none"]. Coordinates are \"x,y\" on your eye's level. Use the name shown by look."
 
 /// Returns the door's name and coordinates, as results and refusals call it.
 /datum/ai_api_tool/awareness/control/door_base/proc/describe_door(obj/machinery/door/door)

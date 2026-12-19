@@ -259,6 +259,8 @@
 #define AI_API_AWARE_MAX_CAMERAS 60
 /// Candidate names shown in an ambiguous or unknown name error.
 #define AI_API_AWARE_MAX_CANDIDATES 10
+/// Distance given to a camera on another level than the eye, so it is chosen last.
+#define AI_API_AWARE_FAR_DISTANCE 1000
 /// Farthest distance look and examine can reach from the eye. A camera view is about 7 tiles each way.
 #define AI_API_AWARE_LOOK_MAX_RANGE 7
 /// Default look range.

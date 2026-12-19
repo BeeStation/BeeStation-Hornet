@@ -118,7 +118,7 @@
 /datum/ai_api_sm_checker/proc/fix_click(obj/machinery/machine, goal)
 	if(for_cyborg)
 		return "[goal]: cyborg_move_to ([machine.x],[machine.y]), then cyborg_click on \"[target_name(machine)]\"."
-	return "[goal]: camera_goto \"[machine.x],[machine.y]\", then ai_click target \"[target_name(machine)]\" click plain."
+	return "[goal]: ai_click target \"[target_name(machine)]\" click plain."
 
 /// Returns the fix text for a manual valve or canister valve, which an AI cannot operate.
 /datum/ai_api_sm_checker/proc/fix_hands(obj/machinery/machine, goal)

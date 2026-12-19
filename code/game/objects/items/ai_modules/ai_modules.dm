@@ -87,6 +87,8 @@
 	if(law_datum.owner)
 		to_chat(user, span_notice("Upload complete. [law_datum.owner]'s laws have been modified."))
 		law_datum.owner.law_change_counter++
+		if(!overflow) // A refused upload changed nothing.
+			ai_api_get_opinions().record_law_change(law_datum.owner, user) // A Claude silicon remembers who changed its laws.
 	else
 		to_chat(user, span_notice("Upload complete."))
 

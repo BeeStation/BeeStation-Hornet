@@ -13,14 +13,21 @@
 
 /// Returns the tile at coordinates written as "x,y" or "(x,y)" on the given level, or null if the text is not coordinates or they are off the map.
 /proc/ai_api_parse_coords(text, z_level)
-	var/static/regex/coord_regex = regex(@"^\(?\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)?$")
-	if(!istext(text) || !coord_regex.Find(text))
+	var/static/regex/coord_regex = regex(@"^(?:.*\S\s*\(|\(?)\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)?$") // A name before the brackets is ignored: "Chemistry (103,102)".
+	if(!istext(text) || length(text) > AI_API_COORD_MAX_QUERY_LENGTH || !coord_regex.Find(text))
 		return null
 	var/x_coord = text2num(coord_regex.group[1])
 	var/y_coord = text2num(coord_regex.group[2])
 	if(x_coord < 1 || y_coord < 1 || x_coord > world.maxx || y_coord > world.maxy)
 		return null
 	return locate(x_coord, y_coord, z_level)
+
+/// Returns where a thing is as "Area name (x,y)" for an error that sends the model there, or "somewhere out of reach" if it is nowhere.
+/proc/ai_api_where_text(atom/thing)
+	var/turf/spot = get_turf(thing)
+	if(!spot)
+		return "somewhere out of reach"
+	return "[strip_html_simple(get_area_name(spot, TRUE), AI_API_COORD_MAX_QUERY_LENGTH)] ([spot.x],[spot.y])"
 
 /// Returns the first door of any kind on the tile, or null.
 /proc/ai_api_door_on_tile(turf/spot)
@@ -58,8 +65,8 @@
 	ai.eyeobj.setLoc(spot)
 	return get_turf(ai.eyeobj) == spot
 
-/// Returns the walkable tile, on the same level as from_turf and nearest to it, of the one area whose name is the query (exactly, or by a unique start). Null if no or several areas match.
-/proc/ai_api_area_turf(query, turf/from_turf)
+/// Returns the walkable tile, on the same level as from_turf and nearest to it, of the one area whose name is the query (exactly, or by a unique start). Null if no or several areas match. With only_covered, only tiles the cameras show count.
+/proc/ai_api_area_turf(query, turf/from_turf, only_covered = FALSE)
 	var/lowered = lowertext(query)
 	var/area/found
 	for(var/area/candidate as anything in get_sorted_areas())
@@ -77,6 +84,9 @@
 	for(var/turf/candidate in found.get_turfs_by_zlevel(from_turf.z)) // Areas keep turfs in lists by level, not in contents.
 		if(candidate.z != from_turf.z || candidate.density)
 			continue
-		if(!nearest || get_dist(from_turf, candidate) < get_dist(from_turf, nearest))
-			nearest = candidate
+		if(nearest && get_dist(from_turf, candidate) >= get_dist(from_turf, nearest))
+			continue
+		if(only_covered && !ai_api_turf_covered(candidate))
+			continue
+		nearest = candidate
 	return nearest

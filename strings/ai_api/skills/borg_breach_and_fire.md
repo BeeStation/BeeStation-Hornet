@@ -17,6 +17,9 @@ cyborg_look shows fire, plasma and open space. If crew are in danger or the area
 1. cyborg_select_tool "fire extinguisher", cyborg_use_tool_self (it starts with its safety on; the message tells you the state).
 2. cyborg_use_tool_on the burning tile. Repeat until cyborg_look shows no fire. Burns hurt you: keep distance and check your health with cyborg_status.
 
+## Fire on the supermatter crystal
+Same steps, but stand on a tile **next to** the crystal and spray its tile with cyborg_use_tool_on. Never walk into or touch it: it destroys what touches it. Leave if the AI orders it or the crystal is about to delaminate. See `supermatter_emergency`.
+
 ## Patch the breach
 1. Holofan across the gap first.
 2. cyborg_select_tool the RCD, cyborg_set_item_option "Floors & Walls".

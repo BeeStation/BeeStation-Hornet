@@ -22,6 +22,7 @@
 	var/last_self_direct_time = 0
 
 /datum/ai_api_brain/cyborg/process(delta_time)
+	refresh_ai_link()
 	track_idle()
 	return ..()
 
@@ -32,6 +33,7 @@
 		idle_since = 0
 		return
 	ask_for_model()
+	suggest_name_once()
 	if(controller.task_kind)
 		idle_since = 0
 		idle_reported = FALSE
@@ -42,6 +44,7 @@
 		return // It is thinking, or has news to think about: that is not idle.
 	report_idle_to_ai()
 	maybe_choose_model()
+	maybe_offer_need()
 	maybe_self_direct()
 
 /// Returns what the cyborg does now for the AI's state block: its task, or how long it has been idle.
@@ -63,7 +66,7 @@
 	var/default_note = is_default_model() ? " It has no model yet. [get_existing_models_text()] Tell it which to choose." : ""
 	var/borg_name = ai_brain.escape_untrusted_text(robot_pawn.real_name, AI_API_SILICON_MAX_NAME_LENGTH)
 	var/area_name = ai_brain.escape_untrusted_text(get_area_name(robot_pawn, TRUE), AI_API_SILICON_MAX_NAME_LENGTH)
-	ai_brain.queue_event(AI_API_EVENT_SYSTEM, "[borg_name] is idle in [area_name]; give it a job.[default_note]")
+	ai_brain.queue_event(AI_API_EVENT_CYBORG_IDLE, "[borg_name] is idle in [area_name]; give it a job.[default_note]")
 
 /// Returns TRUE while the cyborg has the Default model, which holds almost no tools.
 /datum/ai_api_brain/cyborg/proc/is_default_model()

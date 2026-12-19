@@ -6,6 +6,8 @@ audience: ai
 
 The crystal sits in `Supermatter Chamber` (airlocks at (-5,0) and (-2,0)) in the area `Supermatter Engine Room`. The loop idea matches `supermatter_startup_standard` (vent pump in, scrubber out, a pump into the filters, filters, freezers, nitrogen canisters), but the details differ. Follow its steps and rules with these names. Numbers: `supermatter_basics`.
 
+**Only 1 emitter: the default pipes cannot cool more and it delaminates easily. Pump-free pipes cool better: `borg_pipe_laying`.**
+
 ## Machines (offsets from the crystal: east, south, in tiles)
 - Sensor `supermatter engine chamber gas sensor` (-1,0). Ordinary air at start.
 - `Gas to Filter` here is a **volume pump** (-6,0), **off** at start: turn it on (`power`) and set `rate` (litres per second, up to 200).
@@ -22,4 +24,4 @@ Follow `supermatter_startup_standard` exactly: `supermatter_checklist`, fix NEXT
 - `Gas to Filter` is a volume pump here and is off at start: the waste pumps step covers it; set `rate` with `interface_action` action `rate` if flow is slow.
 - Valves are all closed by default: digital ones with `ai_click`, the manual `SM Coolant Loop` (-11,13) needs crew or a cyborg. Keep `Supplemental Cooling Valve` closed until the crystal is warm.
 - Three freezers, two close together at (0,12) and (1,12). Heaters nearby must stay off.
-- Emitters: six, start with one or two.
+- Emitters: six, but turn on only one.

@@ -36,4 +36,9 @@ Your state block lists every cyborg and what it does. Give an idle one a standin
 - If it is stuck on a name, answer at once with coordinates. Silence is what made the last one wait for minutes.
 - One order per message. Do not queue several tasks in one radio line.
 
+When an area must be cleared, move your cyborgs out too and send some in to haul the hurt: `silicon_evacuation`. For laying pipes use `borg_pipe_laying`.
+
 See `efficient_tool_use` for saving calls and `cyborg_rescue` for rescue details.
+
+## Claude and human cyborgs
+Your state block marks each cyborg `claude` or `human`. Jobs, `cyborg_rename`, reflexes and direct orders do not work on human cyborgs: a player runs them, so speak to them on Binary and ask. Claude cyborgs rename themselves on your order ("Unit 3: rename yourself to something that fits a medical cyborg"). `cyborg_rename` follows the game's name rules, so a taken or filtered name is refused, and it has a cooldown.

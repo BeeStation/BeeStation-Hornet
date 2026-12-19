@@ -6,6 +6,8 @@ audience: ai
 
 The crystal sits in `Supermatter Chamber` (two airlocks), in the area `Supermatter Engine` inside Engineering. The loop idea is the same as `supermatter_startup_standard` (vent pump in, scrubber out, `Gas to Filter` pump, filters, freezers, nitrogen canisters): follow its steps and rules and use these names. Numbers: `supermatter_basics`.
 
+**Only 1 emitter: the default pipes cannot cool more and it delaminates easily. Pump-free pipes cool better: `borg_pipe_laying`.**
+
 ## Machines (offsets from the crystal: east, south, in tiles)
 - Sensor `supermatter engine chamber gas sensor` (0,-1). The chamber starts with ordinary air.
 - `Gas to Filter` pump (0,-5): **on** at start. If the checklist says it joins the input to the output network it is the bypass: turn it OFF.

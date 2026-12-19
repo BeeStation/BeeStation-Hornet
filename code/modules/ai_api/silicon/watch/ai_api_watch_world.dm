@@ -42,7 +42,7 @@
 /datum/ai_api_watch/supermatter
 	kind_name = "supermatter_threshold"
 	help = "area = part of the crystal's area name (optional); metric = integrity (default, % below, default 80), temperature (K above) or power (above); threshold needed for those; above flips it."
-	check_every = AI_API_WATCH_SLOW_TICKS
+	check_every = AI_API_WATCH_THRESHOLD_TICKS
 	/// What is read: one of AI_API_WATCH_SM_METRICS.
 	var/metric = "integrity"
 	/// The limit.

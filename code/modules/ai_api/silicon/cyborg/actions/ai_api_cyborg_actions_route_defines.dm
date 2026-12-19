@@ -62,6 +62,10 @@
 #define AI_API_BORG_AREA_MATCH_PREFIX 2
 #define AI_API_BORG_AREA_MATCH_SUBSTRING 3
 #define AI_API_BORG_AREA_MATCH_WORDS 4
+/// Every word of the area's name starts a word of the query: "Supermatter Engine Chamber" finds "Supermatter Engine".
+#define AI_API_BORG_AREA_MATCH_NAME_IN_QUERY 5
+/// Shortest word of an area name that a longer query word may start, so "arrivals" finds "Arrival Shuttle Hallway".
+#define AI_API_BORG_MIN_STEM_LENGTH 5
 
 // Transit tubes
 /// What riding a transit tube adds to a route search, as a reason to prefer walking.

@@ -23,7 +23,7 @@
 			lines += describe_cyborg_state(cyborg, cyborg_brain)
 	if(any_idle && !any_order)
 		lines += AI_API_CYBORG_NUDGE_TEXT
-	return "Your cyborgs:\n[lines.Join("\n")]"
+	return "[AI_API_CYBORG_STATE_HEADER]\n[lines.Join("\n")]"
 
 /// Returns the state line of one cyborg: name, model, area, health if hurt, and what it does.
 /datum/ai_api_brain/ai/proc/describe_cyborg_state(mob/living/silicon/robot/cyborg, datum/ai_api_brain/cyborg/cyborg_brain)
@@ -37,7 +37,7 @@
 	if(cyborg.lockcharge)
 		parts += "locked down"
 	parts += get_cyborg_activity(cyborg, cyborg_brain)
-	return "[escape_untrusted_text(cyborg.real_name, AI_API_SILICON_MAX_NAME_LENGTH)]: [parts.Join(", ")]"
+	return "[escape_untrusted_text(cyborg.real_name, AI_API_SILICON_MAX_NAME_LENGTH)] ([get_cyborg_control_label(cyborg, cyborg_brain)]): [parts.Join(", ")]"
 
 /// Returns what the cyborg is doing, in words for the AI.
 /datum/ai_api_brain/ai/proc/get_cyborg_activity(mob/living/silicon/robot/cyborg, datum/ai_api_brain/cyborg/cyborg_brain)
@@ -48,3 +48,7 @@
 	if(!cyborg_brain)
 		return "no brain"
 	return escape_untrusted_text(cyborg_brain.get_activity_text(), AI_API_CYBORG_STATE_MAX_TASK_LENGTH)
+
+/// Returns "human" for a cyborg a player plays, whose job, rename, reflex and direct-order tools do not work, else "claude".
+/datum/ai_api_brain/ai/proc/get_cyborg_control_label(mob/living/silicon/robot/cyborg, datum/ai_api_brain/cyborg/cyborg_brain)
+	return (cyborg.client || !cyborg_brain) ? AI_API_CYBORG_LABEL_HUMAN : AI_API_CYBORG_LABEL_CLAUDE

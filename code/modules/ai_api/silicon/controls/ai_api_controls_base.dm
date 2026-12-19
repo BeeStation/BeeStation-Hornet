@@ -38,8 +38,42 @@
 	if(!isnull(handled))
 		return find_handled(handled, visible, noun)
 	var/list/matches = find_matches(assoc_to_keys(visible), query)
+	if(!length(matches) && follow_eye_to_unseen(viewer, thing_type, query))
+		visible = get_visible(viewer, thing_type)
+		matches = find_matches(assoc_to_keys(visible), query)
 	if(!length(matches))
-		return "No [noun] called \"[query]\" is in view of your eye. In view: [length(visible) ? describe_candidates(assoc_to_keys(visible)) : "none"]."
+		return "No [noun] called \"[query]\" is in view of your eye. [describe_unseen_matches(viewer, thing_type, query)]In view: [length(visible) ? describe_candidates(assoc_to_keys(visible)) : "none"]."
 	if(length(matches) > 1)
 		return "\"[query]\" matches several: [describe_candidates(matches)]. Use a longer name."
 	return visible[matches[1]]
+
+/// Returns the machines of the type named like the query that are on a tile (not carried or stored), capped.
+/datum/ai_api_tool/awareness/control/proc/get_named_machines(thing_type, query)
+	var/list/found = list()
+	if(!ispath(thing_type, /obj/machinery))
+		return found
+	for(var/obj/machinery/machine as anything in SSmachines.get_machines_by_type_and_subtypes(thing_type))
+		if(QDELETED(machine) || !isturf(machine.loc) || !length(find_matches(list(machine.name), query)))
+			continue
+		found += machine
+		if(length(found) >= AI_API_CONTROL_MAX_UNSEEN_LISTED)
+			break
+	return found
+
+/// Moves the AI's eye to the one machine of the type that the query names, when none of that name is in view. Returns TRUE if the eye is there afterwards. Never moves for a cyborg, for no match or for several.
+/datum/ai_api_tool/awareness/control/proc/follow_eye_to_unseen(mob/living/silicon/viewer, thing_type, query)
+	if(!isAI(viewer))
+		return FALSE
+	var/list/named = get_named_machines(thing_type, query)
+	return length(named) == 1 && follow_eye_to(viewer, named[1])
+
+/// Returns a sentence saying where machines of the type named like the query are, when they exist but are not in view, ending in a space. Empty if there are none.
+/datum/ai_api_tool/awareness/control/proc/describe_unseen_matches(mob/living/silicon/viewer, thing_type, query)
+	var/list/elsewhere = list()
+	for(var/obj/machinery/machine as anything in get_named_machines(thing_type, query))
+		elsewhere += "[strip_html_simple(machine.name, AI_API_COORD_MAX_QUERY_LENGTH)] [handle_tag(viewer, machine)] in [ai_api_where_text(machine)]"
+	if(!length(elsewhere))
+		return ""
+	if(isAI(viewer))
+		return "Exists elsewhere: [english_list(elsewhere)]. Give one #handle or \"x,y\" and your eye goes there if a camera covers it, then try again. "
+	return "Exists elsewhere: [english_list(elsewhere)]. Move there with cyborg_move_to \"x,y\", then try again. "

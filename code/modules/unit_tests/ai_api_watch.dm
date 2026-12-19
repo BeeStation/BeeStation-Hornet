@@ -235,3 +235,43 @@
 	pump.on = TRUE
 	run_pass()
 	TEST_ASSERT_EQUAL(length(brain.events), 1, "Switching the pump must fire the watch.")
+
+/// Checks person_health takes a threshold from 0 (crit) down to -100, and nothing below.
+/datum/unit_test/ai_api_watch_base/person_health_low_thresholds
+
+/datum/unit_test/ai_api_watch_base/person_health_low_thresholds/Run()
+	. = ..()
+	bring_person_near()
+	for(var/threshold in list(0, -50, AI_API_WATCH_MIN_HEALTH_THRESHOLD))
+		var/datum/ai_api_tool_result/result = start("person_health", list("target" = "Testy Watchee", "threshold" = threshold))
+		TEST_ASSERT(!result.is_error, "A threshold of [threshold] must be accepted: [result.text]")
+	var/datum/ai_api_tool_result/refused = start("person_health", list("target" = "Testy Watchee", "threshold" = AI_API_WATCH_MIN_HEALTH_THRESHOLD - 1))
+	TEST_ASSERT(refused.is_error, "A threshold under [AI_API_WATCH_MIN_HEALTH_THRESHOLD] must be refused.")
+
+/// Checks a person inside a machine in view can be watched, and that a threshold watch is checked every pass.
+/datum/unit_test/ai_api_watch_base/person_health_through_sleeper
+
+/datum/unit_test/ai_api_watch_base/person_health_through_sleeper/Run()
+	. = ..()
+	var/obj/machinery/sleeper/sleeper = allocate(/obj/machinery/sleeper, get_step(run_loc_floor_bottom_left, EAST))
+	person.forceMove(sleeper)
+	var/datum/ai_api_tool_result/result = start("person_health", list("target" = "Testy Watchee", "threshold" = 0))
+	TEST_ASSERT(!result.is_error, "A person inside a sleeper in view must be watchable: [result.text]")
+	var/datum/ai_api_watch/person/health/watch = brain.get_watches().watches[1]
+	TEST_ASSERT_EQUAL(watch.check_every, AI_API_WATCH_THRESHOLD_TICKS, "A threshold watch must be checked on every threshold pass.")
+	TEST_ASSERT(AI_API_WATCH_TICK * AI_API_WATCH_THRESHOLD_TICKS <= 1 SECONDS, "A threshold watch must be checked about once a second.")
+	person.forceMove(run_loc_floor_bottom_left) // Out of the machine and beyond the sleeper.
+	person.forceMove(locate(world.maxx - 1, world.maxy - 1, run_loc_floor_bottom_left.z))
+	qdel(brain.get_watches().watches[1])
+
+/// Checks supermatter and air threshold watches use the threshold pass too.
+/datum/unit_test/ai_api_watch_base/threshold_kinds_check_every_second
+
+/datum/unit_test/ai_api_watch_base/threshold_kinds_check_every_second/Run()
+	. = ..()
+	var/list/kinds = ai_api_watch_kinds()
+	for(var/kind in list("supermatter_threshold", "area_air", "person_health"))
+		var/watch_type = kinds[kind]
+		var/datum/ai_api_watch/watch = new watch_type()
+		TEST_ASSERT_EQUAL(watch.check_every, AI_API_WATCH_THRESHOLD_TICKS, "[kind] must be checked every threshold pass.")
+		qdel(watch)

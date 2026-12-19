@@ -10,6 +10,8 @@
 /datum/unit_test/ai_api_tool_sets_malf
 
 /datum/unit_test/ai_api_tool_sets_malf/Run()
+	if(!length(AI_API_INLINE_TOOL_MODELS))
+		return // Deferral is off for every model, and build_tools() turns it off again, so there is nothing deferred to check.
 	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
 	var/datum/ai_api_brain/ai/brain = allocate(/datum/ai_api_brain/ai)
 	brain.attach(ai)
@@ -41,6 +43,8 @@
 /datum/unit_test/ai_api_tool_sets_cyborg
 
 /datum/unit_test/ai_api_tool_sets_cyborg/Run()
+	if(!length(AI_API_INLINE_TOOL_MODELS))
+		return // Deferral is off for every model, and build_tools() turns it off again, so there is nothing deferred to check.
 	var/mob/living/silicon/robot/borg = allocate(/mob/living/silicon/robot, run_loc_floor_bottom_left)
 	var/datum/ai_api_brain/cyborg/brain = allocate(/datum/ai_api_brain/cyborg)
 	brain.attach(borg)
@@ -92,6 +96,8 @@
 /datum/unit_test/ai_api_tool_sets_more_tools
 
 /datum/unit_test/ai_api_tool_sets_more_tools/Run()
+	if(!length(AI_API_INLINE_TOOL_MODELS))
+		return // Deferral is off for every model, and build_tools() turns it off again, so there is nothing deferred to check.
 	var/mob/living/silicon/ai/ai = allocate_ai_api_test_ai()
 	var/datum/ai_api_brain/ai/brain = allocate(/datum/ai_api_brain/ai)
 	brain.attach(ai)

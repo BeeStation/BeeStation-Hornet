@@ -75,7 +75,7 @@
 /datum/ai_api_tool/awareness/interface/proc/perform_action(mob/living/silicon/viewer, datum/target, action, list/params, datum/ai_api_ui_session/session)
 	log_game("[key_name(viewer)] (AI API) used interface action [action] of [target.type] with [copytext(json_encode(params), 1, AI_API_UI_MAX_VALUE_LENGTH)].")
 	if(isAI(viewer) && isatom(target))
-		ai_api_move_eye_to(viewer, target) // Spectators follow the eye, so they see what the AI works on.
+		center_eye_on(viewer, target) // Spectators follow the eye, so they see what the AI works on.
 	var/list/before = session.snapshot
 	var/list/outcome = GLOB.ai_api_ui_bridge.run_action(viewer, target, action, params)
 	if(outcome["refused"])

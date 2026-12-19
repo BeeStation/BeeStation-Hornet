@@ -25,6 +25,7 @@
 	if(!ai.try_speak(message))
 		return error("The announcement was blocked: you cannot speak right now (check your laws and status).")
 	SScommunications.make_announcement(ai, TRUE, html_encode(message))
+	ai_brain.note_addressed_people(message)
 	deadchat_broadcast(" made a priority announcement from [span_name("[get_area_name(ai, TRUE)]")].", span_name("[ai.real_name]"), ai, message_type = DEADCHAT_ANNOUNCEMENT)
 	log_say(ai_brain, "announcement", message)
 	return success("Announcement made.")

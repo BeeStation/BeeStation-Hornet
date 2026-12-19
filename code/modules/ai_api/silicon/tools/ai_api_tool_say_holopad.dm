@@ -23,5 +23,6 @@
 	if(problem)
 		return error(problem)
 	ai.holopad_talk(message)
+	ai_brain.note_addressed_people(message)
 	log_say(ai_brain, "holopad", message)
 	return success("Said through the holopad.")

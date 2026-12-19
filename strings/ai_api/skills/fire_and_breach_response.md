@@ -11,11 +11,11 @@ Related: `atmospherics_basics`, `air_alarms`, `radio`, `engineering_basics`.
 - **Crew alerts**: `<crew_alert kind=...>` events when a crew member dies (with area) or disappears from the manifest. A body in an area with fire or bad air is a clue: investigate the area. Not every death is an atmos accident.
 - **Damage events** `<damage ...>` mean your own body was hurt (your core is damaged).
 - Cyborg reports and radio calls from crew.
-- Cameras: `camera_goto` the alarm area, then `look`. Smoke, flames, glowing plasma, a hole in the floor, or crew in sealed suits point to which.
+- Cameras: `look` with `target` set to the alarm area (your eye moves there). Smoke, flames, glowing plasma, a hole in the floor, or crew in sealed suits point to which.
 - `atmos_scan(target)` on the room's air alarm or area gives gas, pressure and temperature. For an engine fault use the supermatter skills.
 
 ## Fire
-1. `camera_goto` and `look`. Note people in the room and what is burning.
+1. `look` with `target` set to the area. Note people in the room and what is burning.
 2. `atmos_scan`: plasma, tritium, or high temperature mean a plasma fire; very high temperature is a severe fire.
 3. Radio the area and Engineering (`say_radio` channels Common for crew warning, Engineering for atmos): "Fire in X, leave the area".
 4. Open the way out with `door_control` for people inside; close and bolt outer airlocks around the fire once they are out (firelocks close automatically; there is no firelock tool).

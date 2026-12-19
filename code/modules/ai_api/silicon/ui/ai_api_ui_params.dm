@@ -33,8 +33,8 @@
 	var/known_key = find_known_key(key, allowed_keys)
 	if(!known_key && !dynamic)
 		return "Unknown param \"[key]\" for this action. Known params: [length(allowed_keys) ? english_list(allowed_keys) : "none"]."
-	if(ai_api_looks_like_handle(value))
-		return translate_handle(known_key || key, value, session)
+	if(ai_api_is_bare_handle(value))
+		return translate_handle(known_key || key, ai_api_extract_handle(value), session)
 	var/problem = check_value(key, value, session)
 	if(problem)
 		return problem

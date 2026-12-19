@@ -98,13 +98,20 @@
 		return who.can_track(viewer)
 	return who.invisibility <= viewer.see_invisible && (who in view(AI_API_CYBORG_SIGHT_RANGE, viewer))
 
+/// Returns TRUE if the creature is inside a machine (a sleeper, a cryo tube, a scanner) that the cyborg's body sees, so its health can be read through the machine.
+/datum/ai_api_watch/proc/is_occupant_in_view(mob/living/who)
+	var/mob/living/silicon/viewer = get_viewer()
+	if(QDELETED(who) || QDELETED(viewer) || !isobj(who.loc))
+		return FALSE
+	return who.loc in view(AI_API_CYBORG_SIGHT_RANGE, viewer)
+
 /// Returns what the brain may read of the creature as a suit sensor level: SENSOR_OFF to SENSOR_COORDS. The AI reads crew suit sensors, a cyborg sees everything in view.
 /datum/ai_api_watch/proc/sensor_level_of(mob/living/who)
 	var/mob/living/silicon/viewer = get_viewer()
 	if(QDELETED(who) || QDELETED(viewer))
 		return SENSOR_OFF
 	if(!isAI(viewer))
-		return can_see(who) ? SENSOR_COORDS : SENSOR_OFF
+		return (can_see(who) || is_occupant_in_view(who)) ? SENSOR_COORDS : SENSOR_OFF
 	var/datum/ai_api_brain/ai/ai_brain = get_brain()
 	return ishuman(who) ? ai_brain.get_crew_sensor_level(who) : SENSOR_OFF
 

@@ -6,6 +6,8 @@
 #define AI_API_HANDLE_MAX_STORED 400
 /// Longest handle text accepted, "#" and digits.
 #define AI_API_HANDLE_MAX_LENGTH 8
+/// Longest text accepted as a name carrying a handle, such as "chem dispenser [#73]".
+#define AI_API_HANDLE_MAX_TEXT_LENGTH 100
 /// Most handles check_handles and the batch form of interface_set_power take in one call.
 #define AI_API_HANDLE_MAX_BATCH 20
 /// Longest line a batch reports for one handle.

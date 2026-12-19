@@ -6,11 +6,15 @@
  */
 
 /// Returns list(x, y) if the text is coordinates, or null if it is not. Digits only: no signs, decimals or other text.
+/// A name followed by coordinates in brackets, as our listings print places ("Chemistry (103,102)"), gives those coordinates.
 /proc/ai_api_cyborg_parse_coordinates(text)
 	var/static/regex/coordinate_pattern = regex(@"^\(?\s*(\d{1,5})\s*,\s*(\d{1,5})\s*\)?$")
+	var/static/regex/suffix_pattern = regex(@"^.*\S\s*\(\s*(\d{1,5})\s*,\s*(\d{1,5})\s*\)$")
 	if(!istext(text))
 		return null
 	var/trimmed = trim(text)
+	if(length(trimmed) <= AI_API_BORG_MAX_QUERY_LENGTH && suffix_pattern.Find(trimmed))
+		return list(text2num(suffix_pattern.group[1]), text2num(suffix_pattern.group[2]))
 	if(!length(trimmed) || length(trimmed) > AI_API_BORG_MAX_COORD_TEXT)
 		return null
 	if((copytext(trimmed, 1, 2) == "(") != (copytext(trimmed, -1) == ")")) // A bracket must be closed, or not opened.

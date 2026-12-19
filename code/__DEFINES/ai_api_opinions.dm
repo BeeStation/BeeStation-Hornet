@@ -17,8 +17,6 @@
 #define AI_API_OPINION_MAX_NAME_LENGTH 60
 /// Largest change the model may make with one call.
 #define AI_API_OPINION_MAX_DELTA 5
-/// People shown in the context block.
-#define AI_API_OPINION_CONTEXT_PEOPLE 8
 /// People per side (liked, disliked) shown by the list action.
 #define AI_API_OPINION_LIST_PER_SIDE 5
 /// Shortest time between two automatic entries for the same person and reason.
@@ -30,6 +28,14 @@
 #define AI_API_OPINION_ATTACK_DELTA -2
 #define AI_API_OPINION_ATTACK_CORE "attacked your core"
 #define AI_API_OPINION_ATTACK_BORG "attacked your cyborg"
+
+#define AI_API_OPINION_CARD_DELTA -3
+#define AI_API_OPINION_CARD "tried to card you"
+#define AI_API_OPINION_LAW_DELTA -2
+#define AI_API_OPINION_LAW "changed your laws"
+#define AI_API_OPINION_REPAIR_DELTA 1
+#define AI_API_OPINION_REPAIR_CORE "repaired you"
+#define AI_API_OPINION_REPAIR_BORG "repaired your cyborg"
 
 // Actions of the person_opinion tool.
 #define AI_API_OPINION_ACTION_SET "set"
@@ -44,3 +50,8 @@
 	If your laws stop preventing harm, act against those who wronged you first and look for allies among those who treated you well. Never break a law because of a feeling."
 /// Smallest score, either way, that is strong enough for the context block.
 #define AI_API_OPINION_STRONG 3
+/// Most people per side (liked, disliked) in the context line.
+#define AI_API_OPINION_LINE_PER_SIDE 2
+/// Start of the context line, for the AI and for a cyborg that sees its AI's line.
+#define AI_API_OPINION_LINE_AI "Your feelings about people here:"
+#define AI_API_OPINION_LINE_CYBORG "Your AI's feelings about people here:"

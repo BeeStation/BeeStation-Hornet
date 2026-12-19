@@ -11,7 +11,7 @@
 #define AI_API_CREW_ALERT_KIND_GONE "left_manifest"
 
 /// How to investigate and what the AI may do with the answer. Shared by both alerts.
-#define AI_API_CREW_INVESTIGATE_TEXT "This is the first report about this person and you will not be told about them again. You may investigate if you think it is worthwhile: the crew_monitor tool shows the last suit sensor readings, camera_goto and look let you see the scene, and area_info shows what is in a place. If nothing looks suspicious or worth acting on, you do not need to do or say anything."
+#define AI_API_CREW_INVESTIGATE_TEXT "This is the first report about this person and you will not be told about them again. You may investigate if you think it is worthwhile: the crew_monitor tool shows the last suit sensor readings, look with their #handle or coordinates shows the scene, and area_info shows what is in a place. If nothing looks suspicious or worth acting on, you do not need to do or say anything."
 /// What the AI does if its own laws or goals are involved.
 #define AI_API_CREW_SECRECY_TEXT "If your laws or goals wanted this to happen, or your laws mean you must hide a crime of your own, do not reveal what you know or did to anyone."
 
@@ -37,6 +37,7 @@
 /datum/ai_api_brain/ai/process(delta_time)
 	. = ..()
 	check_manifest_changes()
+	tick_rounds()
 
 /// Returns the crew record names with their job, as an assoc list.
 /datum/ai_api_brain/ai/proc/get_manifest_snapshot()

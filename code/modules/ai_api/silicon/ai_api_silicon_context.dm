@@ -17,15 +17,19 @@
 /datum/ai_api_brain/ai/proc/get_context_sections()
 	return list(
 		get_laws_section(),
+		get_standing_section(),
 		get_cyborg_state_section(),
 		get_status_text(),
 		get_radio_text(),
+		get_listeners_section(),
 		get_location_text(),
 		get_awareness_line(),
 		get_sensor_text(),
 		get_station_text(),
+		get_round_clock_section(),
 		ai_api_get_antag_context(pawn),
-		task_list?.get_context_text(),
+		get_jobs_section(),
+		get_front_desk_digest_section(),
 		get_watch_section(),
 		get_reflex_section(),
 		get_opinion_text(),
@@ -66,7 +70,7 @@
 	var/mob/living/silicon/ai/ai_pawn = pawn
 	var/area/eye_area = ai_pawn.eyeobj ? get_area(ai_pawn.eyeobj) : null
 	var/holopad = ai_pawn.current_holopad ? "active at [get_area_name(ai_pawn.current_holopad)]" : "none active"
-	return "Camera eye: [eye_area ? eye_area.name : "unknown"]. Holopad: [holopad]."
+	return "Camera eye: [eye_area ? eye_area.name : "unknown"][get_eye_mover_text()]. Holopad: [holopad]."
 
 /// Returns the station time, round duration and security level.
 /datum/ai_api_brain/ai/proc/get_station_text()

@@ -107,3 +107,25 @@
 	playsound(device, 'sound/effects/pop.ogg', 50, FALSE)
 	to_chat(borg, span_notice("You change RCD's mode to '[option]'."))
 	return TRUE
+
+/// The option of a storage apparatus that lets go of what it holds, as its alt-click does.
+#define AI_API_APPARATUS_DROP_OPTION "Drop held item"
+
+/// Storage apparatuses (container, circuit, service grasper): dropping what they hold, which a player does with alt-click.
+/datum/ai_api_cyborg_item_adapter/storage_apparatus
+	handled_types = list(/obj/item/borg/apparatus)
+
+/datum/ai_api_cyborg_item_adapter/storage_apparatus/get_options(obj/item/borg/apparatus/apparatus, mob/living/silicon/robot/borg)
+	return apparatus.stored ? list(AI_API_APPARATUS_DROP_OPTION) : list()
+
+/datum/ai_api_cyborg_item_adapter/storage_apparatus/get_current_option(obj/item/borg/apparatus/apparatus, mob/living/silicon/robot/borg)
+	return apparatus.stored ? "holding [apparatus.stored.name]" : "empty"
+
+/// Puts what the apparatus holds on the floor where the cyborg is.
+/datum/ai_api_cyborg_item_adapter/storage_apparatus/set_option(obj/item/borg/apparatus/apparatus, mob/living/silicon/robot/borg, option)
+	if(option != AI_API_APPARATUS_DROP_OPTION || !apparatus.stored)
+		return FALSE
+	apparatus.stored.forceMove(borg.drop_location())
+	return TRUE
+
+#undef AI_API_APPARATUS_DROP_OPTION

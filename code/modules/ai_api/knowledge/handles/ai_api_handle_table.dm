@@ -34,7 +34,8 @@
 
 /// Returns the live thing the handle names, or null if the id was never issued, was dropped, or its thing is gone.
 /datum/ai_api_handle_table/proc/resolve(id)
-	if(!istext(id))
+	id = ai_api_extract_handle(id)
+	if(!id)
 		return null
 	var/datum/weakref/target = targets[id]
 	return target?.resolve()
@@ -45,10 +46,21 @@
 	ids_by_key -= keys_by_id[id]
 	keys_by_id -= id
 
-/// Returns TRUE if the text has the shape of a handle: the prefix and digits only.
+/// Returns the handle id ("#12") a text names, or null. Takes the id alone, "[#12]", or a name ending in "[#12]" as our listings print it.
+/proc/ai_api_extract_handle(text)
+	var/static/regex/handle_regex = regex(@"(?:^\s*\[?|\[)(#\d{1,6})\]?\s*$")
+	if(!istext(text) || length(text) > AI_API_HANDLE_MAX_TEXT_LENGTH || !handle_regex.Find(text))
+		return null
+	return handle_regex.group[1]
+
+/// Returns TRUE if the text names a handle, alone or at the end of a name as our listings print it ("chem dispenser [#73]").
 /proc/ai_api_looks_like_handle(text)
-	var/static/regex/handle_regex = regex(@"^#\d{1,6}$")
-	return istext(text) && length(text) <= AI_API_HANDLE_MAX_LENGTH && handle_regex.Find(text)
+	return !isnull(ai_api_extract_handle(text))
+
+/// Returns TRUE if the text is only a handle, "#12" or "[#12]". For values that may also be plain text.
+/proc/ai_api_is_bare_handle(text)
+	var/static/regex/bare_regex = regex(@"^\[?#\d{1,6}\]?$")
+	return istext(text) && length(text) <= AI_API_HANDLE_MAX_LENGTH + 2 && bare_regex.Find(text)
 
 /// Returns the handle text of the thing as "[#12]" for results, or an empty text if there is no table.
 /proc/ai_api_handle_tag(datum/ai_api_handle_table/table, atom/thing)

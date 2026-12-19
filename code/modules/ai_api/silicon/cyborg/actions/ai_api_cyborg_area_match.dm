@@ -42,6 +42,11 @@
 	var/length_difference = length(a.name) - length(b.name)
 	return length_difference || (a.distance - b.distance)
 
+/// Orders area entries by name length, longest first (the most specific name the query contains), then nearest first.
+/proc/cmp_ai_api_cyborg_area_longest(datum/ai_api_cyborg_area_entry/a, datum/ai_api_cyborg_area_entry/b)
+	var/length_difference = length(b.name) - length(a.name)
+	return length_difference || (a.distance - b.distance)
+
 /// Returns the entry for one area on the origin's level, or null if it has no open tile there.
 /proc/ai_api_cyborg_measure_area(area/candidate, turf/origin)
 	var/list/open_turfs = list()
@@ -99,7 +104,7 @@
 	words -= ""
 	return words
 
-/// Returns TRUE if every word of the query (words under the minimum length are ignored) starts a word of the name.
+/// Returns TRUE if every word of the query (words under the minimum length are ignored) starts a word of the name, or is a plural or longer form of one ("arrivals" for "arrival").
 /proc/ai_api_cyborg_words_match(name, query)
 	var/list/name_words = ai_api_cyborg_split_words(name)
 	var/list/query_words = list()
@@ -111,7 +116,23 @@
 	for(var/query_word in query_words)
 		var/found = FALSE
 		for(var/name_word in name_words)
-			if(findtext(name_word, query_word) == 1)
+			if(findtext(name_word, query_word) == 1 || (length(name_word) >= AI_API_BORG_MIN_STEM_LENGTH && findtext(query_word, name_word) == 1))
+				found = TRUE
+				break
+		if(!found)
+			return FALSE
+	return TRUE
+
+/// Returns TRUE if every word of the name is the start of a word of the query: the query is the name with more said, like "Supermatter Engine Chamber" for "Supermatter Engine".
+/proc/ai_api_cyborg_name_in_query(name, query)
+	var/list/query_words = ai_api_cyborg_split_words(query)
+	var/list/name_words = ai_api_cyborg_split_words(name)
+	if(!length(name_words))
+		return FALSE
+	for(var/name_word in name_words)
+		var/found = FALSE
+		for(var/query_word in query_words)
+			if(findtext(query_word, name_word) == 1)
 				found = TRUE
 				break
 		if(!found)
@@ -133,10 +154,41 @@
 		return AI_API_BORG_AREA_MATCH_SUBSTRING
 	if(ai_api_cyborg_words_match(lowered_name, lowered_query))
 		return AI_API_BORG_AREA_MATCH_WORDS
+	if(ai_api_cyborg_name_in_query(lowered_name, lowered_query))
+		return AI_API_BORG_AREA_MATCH_NAME_IN_QUERY
 	return 0
+
+/// Returns the text with a trailing "(x,y)" and the space before it removed, as our listings print places.
+/proc/ai_api_strip_coordinate_suffix(text)
+	var/static/regex/suffix_pattern = regex(@"\s*\(\s*\d{1,5}\s*,\s*\d{1,5}\s*\)\s*$")
+	return trim(suffix_pattern.Replace(text, ""))
+
+/// Returns the names that match the area query at the best quality that has any, the closest in name first. Empty if none match.
+/proc/ai_api_best_area_name_matches(list/names, query)
+	query = ai_api_strip_coordinate_suffix(query)
+	var/best_tier = 0
+	var/list/matches = list()
+	for(var/name as anything in names)
+		var/tier = ai_api_cyborg_area_match_tier(name, query)
+		if(!tier || (best_tier && tier > best_tier))
+			continue
+		if(!best_tier || tier < best_tier)
+			best_tier = tier
+			matches = list()
+		matches += name
+	return sortTim(matches, best_tier == AI_API_BORG_AREA_MATCH_NAME_IN_QUERY ? GLOBAL_PROC_REF(cmp_ai_api_text_length_desc) : GLOBAL_PROC_REF(cmp_ai_api_text_length_asc))
+
+/// Orders texts longest first.
+/proc/cmp_ai_api_text_length_desc(a, b)
+	return length(b) - length(a)
+
+/// Orders texts shortest first.
+/proc/cmp_ai_api_text_length_asc(a, b)
+	return length(a) - length(b)
 
 /// Returns the entries of the best match quality that has any, the closest in name first. Empty if nothing matches.
 /proc/ai_api_cyborg_match_areas(list/entries, query)
+	query = ai_api_strip_coordinate_suffix(query)
 	var/best_tier = 0
 	var/list/matches = list()
 	for(var/datum/ai_api_cyborg_area_entry/entry as anything in entries)
@@ -147,7 +199,7 @@
 			best_tier = tier
 			matches = list()
 		matches += entry
-	return sortTim(matches, GLOBAL_PROC_REF(cmp_ai_api_cyborg_area_closeness))
+	return sortTim(matches, best_tier == AI_API_BORG_AREA_MATCH_NAME_IN_QUERY ? GLOBAL_PROC_REF(cmp_ai_api_cyborg_area_longest) : GLOBAL_PROC_REF(cmp_ai_api_cyborg_area_closeness))
 
 /// Returns every entry that matches the query in any way, nearest first.
 /proc/ai_api_cyborg_filter_areas(list/entries, query)

@@ -15,11 +15,7 @@
 
 /// Longest list of cyborgs cyborg_list prints.
 #define AI_API_CYBORG_MAX_LISTED 30
-/// Most active module items named in the context block.
-#define AI_API_CYBORG_MAX_CONTEXT_ITEMS 6
 
-/// Event text for a cyborg's own controller notes, kept here so the wording is in one place.
-#define AI_API_CYBORG_NO_AI_TEXT "You have no connected AI. Your laws are your only authority."
 /// System prompt snippet for the AI that has cyborgs.
 #define AI_API_CYBORG_AI_PROMPT "Your cyborgs may be cheaper Claude subagents. Command them on binary (:b) by name or \"all cyborgs\"; they ask questions there. cyborg_list shows them. Keep orders short and specific."
 

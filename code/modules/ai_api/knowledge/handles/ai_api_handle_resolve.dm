@@ -10,11 +10,12 @@
  * that the viewer may see and reach it, as it does for a name.
  */
 /datum/ai_api_tool/proc/lookup_handle(mob/viewer, query)
-	if(!ai_api_looks_like_handle(query))
+	var/handle = ai_api_extract_handle(query)
+	if(!handle)
 		return null
-	var/atom/thing = ai_api_handle_table_of(viewer)?.resolve(query)
+	var/atom/thing = ai_api_handle_table_of(viewer)?.resolve(handle)
 	if(!thing)
-		return "Handle [query] is gone: it was never issued, was dropped, or its thing no longer exists. Search again (look or search_view) for a new handle."
+		return "Handle [handle] is gone: it was never issued, was dropped, or its thing no longer exists. Search again (look or search_view) for a new handle."
 	return thing
 
 /// Returns the thing a handle names if it is among the candidates (an assoc list of label to thing the viewer may use), else error text. found is the result of lookup_handle.
@@ -25,4 +26,4 @@
 		if(candidates[label] == found)
 			return found
 	var/atom/thing = found
-	return "[thing.name] is not a [noun] in view right now: it moved, is out of sight, or is not the right kind. Move closer or search again for a fresh handle."
+	return "[thing.name] is not a [noun] in view right now: it is in [ai_api_where_text(thing)], out of sight, not covered by a camera or not the right kind. A cyborg can go there with cyborg_move_to \"x,y\". Or search again for a fresh handle."

@@ -14,14 +14,14 @@ Malfunctioning AI only. Hacked APCs give processing power (the currency for modu
 
 ## Choosing APCs
 1. List candidates with `camera_list` and `area_info`. `malf_hack_apc` only accepts APCs whose tile your cameras can see on the station z-level.
-2. Prefer areas with no crew traffic: maintenance, storage, disposals, empty hallways, unused offices, solars rooms. Check with `camera_goto` and `look` that nobody is there.
+2. Prefer areas with no crew traffic: maintenance, storage, disposals, empty hallways, unused offices, solars rooms. Check with `look` and `target` set to the area that nobody is there.
 3. Avoid the bridge, security, engineering and atmospherics: they have active crew, and engineers react to a flickering hacked APC. Heads' quarters give +20 but are watched; only do it when the head is away.
 4. Avoid your own core's area APC: if it breaks, you lose power and can start to die.
 5. Do not hack in view of players who can reach the APC and have a crowbar.
 
 ## Flow with `malf_hack_apc`
 1. `malf_status` to see processing power and whether you are already hacking.
-2. `camera_goto` to the chosen area. `look` to confirm it is empty and the APC exists.
+2. `look` with `target` set to the chosen area to confirm it is empty and the APC exists.
 3. Call `malf_hack_apc` with `area_name` (matched against the area name, a unique partial is enough).
    - Success text: "Hacking the ... APC. It finishes in about a minute."
    - Errors and fixes: "already hacking" (wait); "No single camera-visible station area ... matches" (use one of the suggested names); "broken" or "not responding to AI control" (pick another); "cannot be hacked by you right now" (already yours, or you are shunted).

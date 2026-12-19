@@ -50,6 +50,9 @@
 		add_results_message(results)
 		return
 	if(execute && length(results))
+		if(!limit_reached && should_hold_results(content, results))
+			hold_results(results)
+			return
 		history += list(build_chain_message(results, limit_reached))
 		if(limit_reached)
 			wrapping_up = TRUE
@@ -62,8 +65,8 @@
 		return
 	if(stop_reason == AI_API_STOP_MAX_TOKENS || stop_reason == AI_API_STOP_REFUSAL)
 		SSai_api.log_activity(source_name, AI_API_ACTIVITY_ERROR, "The response ended with stop reason [stop_reason].")
-	if(can_act() && has_waiting_events() && !needs_compaction())
-		start_next_turn() // Events arrived meanwhile: no need to wait for the poll interval.
+	if(can_act() && has_waiting_events() && is_gather_done() && is_wave_open() && !needs_compaction())
+		start_next_turn() // Events that are ready arrived meanwhile: no need to wait for the poll interval.
 		return
 	end_turn()
 

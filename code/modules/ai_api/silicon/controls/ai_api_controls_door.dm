@@ -60,7 +60,7 @@
 	if(problem)
 		return error(problem)
 	if(isAI(viewer))
-		ai_api_move_eye_to(viewer, door) // Spectators follow the eye, so they see what the AI works on.
+		center_eye_on(viewer, door) // Spectators follow the eye, so they see what the AI works on.
 	usr = viewer
 	return apply_action(viewer, door, action)
 

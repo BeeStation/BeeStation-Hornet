@@ -26,7 +26,7 @@
 		"target" = text_property("Person name or #handle, a device #handle, or phrases, as the kind needs.", AI_API_WATCH_MAX_TARGET_LENGTH),
 		"area" = text_property("Area name, for the kinds that watch a place.", AI_API_WATCH_MAX_TARGET_LENGTH),
 		"minutes" = number_property("How long it lasts. Default [AI_API_WATCH_DEFAULT_MINUTES], max [AI_API_WATCH_MAX_MINUTES].", 1, AI_API_WATCH_MAX_MINUTES),
-		"threshold" = number_property("Health %, pressure kPa, gas % or APC charge % to cross. Depends on the kind.", 0, AI_API_WATCH_MAX_THRESHOLD),
+		"threshold" = number_property("Health % (-100 up), pressure kPa, gas %, APC charge % or SM reading to cross.", AI_API_WATCH_MIN_HEALTH_THRESHOLD, AI_API_WATCH_MAX_THRESHOLD),
 		"above" = list("type" = "boolean", "description" = "area_air: fire when the value rises above threshold, not falls below."),
 		"gas" = choice_property("area_air: watch this gas's share in percent, not pressure.", AI_API_WATCH_GASES),
 		"except_silicons" = list("type" = "boolean", "description" = "area_entered: ignore silicons."),

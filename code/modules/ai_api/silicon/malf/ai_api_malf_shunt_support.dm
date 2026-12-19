@@ -27,5 +27,6 @@
 	RegisterSignal(new_pawn, COMSIG_QDELETING, PROC_REF(on_pawn_qdeleting))
 	new_pawn.ai_api_brain = src
 	register_pawn_signals(new_pawn)
+	planner?.follow_pawn(new_pawn) // The planner thinks with the same body.
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_CONTROL, "The brain moved from [old_pawn] to [new_pawn].")
 	return TRUE

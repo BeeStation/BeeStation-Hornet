@@ -65,7 +65,7 @@
 
 /// Clicks the firelock as the viewer's own click does: attack_ai for an AI, which goes on to attack_silicon.
 /datum/ai_api_tool/awareness/control/firelock_control/proc/press_click(mob/living/silicon/user, obj/machinery/door/firedoor/firelock)
-	ai_api_move_eye_to(user, firelock) // Spectators follow the eye, so they see what the AI works on.
+	center_eye_on(user, firelock) // Spectators follow the eye, so they see what the AI works on.
 	firelock.attack_ai(user)
 
 /// Returns a warning, with a leading space, if the firelock is holding something back, or an empty text.

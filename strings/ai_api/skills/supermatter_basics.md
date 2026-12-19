@@ -6,6 +6,10 @@ audience: both
 
 Every station map (Box, Meta, Kilo, Delta, Cardinal, Flan, Rad, Echo) has exactly one main crystal, `supermatter crystal` (a shard on some variants), in the area `Supermatter Engine` (Flan: `Supermatter Engine Room`), inside the airlocked `Supermatter Chamber`. Other skills: `supermatter_startup_*` (one per map group, see your skill index), `supermatter_monitoring`, `supermatter_emergency`. For pumps, filters and gas basics see `atmospherics_basics`.
 
+## Lasers and the loop (engineer know-how)
+- **The default pipe layout supports only 1 emitter (laser) firing.** More than one adds power faster than the loop cools it, and the crystal delaminates easily. Run one emitter, never all.
+- **Pumps on the cooling loop slow it.** Replacing them with plain pipes moves gas instantly and cools far better. Do it with an engineering cyborg before the engine is hot: see `borg_pipe_laying`.
+
 ## Integrity and alerts
 - Integrity % = 100 minus damage. The crystal delaminates when damage goes above 100 (integrity 0).
 - Damage 5 or more (integrity 95% or less) is **warning**; 60 or more (40% or less) **danger**; 75 or more (25% or less) **emergency**.
@@ -51,4 +55,4 @@ All three irradiate every creature within 20 tiles and give hallucinations; on t
 - Explosion size: S = 35 x max(heat power gain, 0.205) x min(minutes since first power / 45, 2). Devastation range S/2, heavy S+2, light S+4. A fresh or nitrogen-cooled engine is small; a long-running oxygen/plasma engine reaches 17 devastation and about 37 heavy.
 - The crystal also releases radiation within 8 tiles that grows as integrity falls; radiation shutters (id `engsm`, `smrad` on Cardinal) shield the chamber windows.
 - A **sliver** can be cut with a supermatter scalpel (a traitor tool): it adds power, and the countdown becomes 5 seconds. When it happens the crystal announces that projected delamination time is far lower than expected and asks for a sabotage inspection: treat that as sabotage and tell security.
-- Anything that touches the crystal is consumed and adds power and damage. Do not send borgs near it.
+- Anything that touches the crystal is consumed and adds power and damage. Never touch it. Borgs may stand on an adjacent tile only to spray it (see `supermatter_emergency`).

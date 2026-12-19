@@ -71,7 +71,7 @@
 	qdel(placeholder)
 	if(QDELETED(ai))
 		return null
-	var/datum/ai_api_brain/ai/brain = new
+	var/datum/ai_api_brain/ai/brain = ai_api_new_claude_ai_brain() // Both minds: the front desk, which makes its planner.
 	brain.attach(ai)
 	ai_api_finish_roundstart_ai(ai)
 	return ai

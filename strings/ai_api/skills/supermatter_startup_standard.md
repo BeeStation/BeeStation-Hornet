@@ -8,9 +8,10 @@ Numbers and dangers: `supermatter_basics`. Do the setup yourself whenever a tool
 
 ## The loop (what a finished engine looks like)
 Canisters wrenched onto the connectors feed the pipes **by themselves**: gas goes from a wrenched canister through its `External Gas to Loop` pump into the loop. The canister **valve is not part of this**: it releases into the room air, so never ask for it to be opened (close it if it is open). A drained canister after the fill is fine: the gas is in the loop. The coolant vents blow nitrogen into the chamber, scrubbers pull gas out, a filter set to **nitrogen** only returns coolant to the loop, and the gas passes the freezers and the space cooling loop before it reaches the vents again. The **bypass** (on Box the `Gas to Filter` pump, which pumps straight from the vent network to the scrubber network) must be OFF, or the coolant skips the chamber. The chamber air alarm sets the vents (internal pressure 0, so they always emit) and the scrubbers (all gases, extended range off). The loop must be complete: valves between the pieces open.
-Optional engineer task: replacing a loop valve with a pipe makes one pipenet, so the gas mixes and cools faster. Suggest it to an engineer once the engine runs; do not ask for it before.
+**Improving the loop:** replacing the loop's pumps (and plain valves) with straight pipes makes the system much more efficient: gas moves through pipes instantly. Have an engineering cyborg do it with `borg_pipe_laying` while the engine is cold or off (the pump must be off, and pressure low). Keep the injection pumps; the loop must stay complete. Check `supermatter_checklist` afterwards.
 
 ## Rules
+0. **Only 1 emitter. The default pipes cannot cool more, and it delaminates easily.** Do not start a second.
 1. Run `supermatter_checklist` first, and again after every change. Never trust your memory of a state. Its Fix lines name the handle, the (x,y) and the exact tool call: copy them.
 2. Fix only the step marked NEXT, then run `supermatter_checklist` again. Do not skip ahead. Several machines of one step go in one call: `interface_set_power` takes `targets`.
    After asking the crew or a cyborg to do a step, call `supermatter_checklist` with `watch` true instead of re-checking: you get one event when a step changes.
@@ -22,7 +23,7 @@ Optional engineer task: replacing a loop valve with a pipe makes one pipenet, so
 ## Steps (the checklist reports them in this order)
 1. **Crystal and chamber**: integrity 100, vents and scrubbers found. If integrity is below 95, stop and read `supermatter_emergency`.
 2. **Coolant source**: a full nitrogen canister wrenched onto a connector, or the loop already holding the nitrogen. You cannot wrench: ask crew or a cyborg to wrench a full N2 canister onto connector #N at (x,y). Never open the canister valve (it vents into the air).
-3. **Loop valves**: digital valves are opened with `ai_click` (click plain) after `camera_goto "x,y"`; manual valves need crew or a cyborg. The bypass and supplemental valves stay closed unless the checklist says otherwise.
+3. **Loop valves**: digital valves are opened with `ai_click` (click plain; your eye moves there by itself); manual valves need crew or a cyborg. The bypass and supplemental valves stay closed unless the checklist says otherwise.
 4. **Injection pumps** (`External Gas to Loop`, canister to loop): on **and at max pressure**, `interface_action` action `pressure` params `{pressure:4500}`. Max is correct for these pumps only: it pushes the canister gas into the loop. `Atmos to Loop` pumps stay off unless the canisters run out. Do not raise other pumps' pressures blindly.
 5. **Bypass off**: the checklist names every pump or valve joining the input to the output network. `interface_set_power` on false.
 6. **Freezers**: on, with `target` at their minimum (`interface_action` action `target`). Check the temperature falls.
@@ -33,7 +34,7 @@ Optional engineer task: replacing a loop valve with a pipe makes one pipenet, so
 11. **Waste pumps** (a pump that pulls gas from the scrubbers toward the filters, if the map has one): on. A pump that joins the vents' network to the scrubbers' network is the bypass, not this.
 12. **Filters**: on and set to nitrogen only. If the filter shows another gas, press `toggle_filter` once for that gas, not for nitrogen.
 13. **Chamber air**: no plasma, tritium, CO2, water vapor, BZ or nitrium; pressure under 2500 kPa.
-14. **Emitters**: only now. They have no interface: `camera_goto "x,y"` then `ai_click` click plain on each, one or two first.
+14. **Emitters**: only now, **one only**. They have no interface: `ai_click` click plain on the one emitter (use its `#handle`).
 15. **Crystal vitals**: watch `supermatter_status` every minute for ten minutes. Power under 4000, temperature under its limit, integrity 100. If not, switch emitters off and read `supermatter_emergency`.
 
 When it is all DONE, tell `Engineering`, check the SMES with `power_management`, set a `set_reminder`, and save the machine names and what worked with `memory`.

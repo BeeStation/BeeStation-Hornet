@@ -10,9 +10,9 @@
 /// Longest watch the model may ask for, in minutes.
 #define AI_API_WATCH_MAX_MINUTES 30
 /// Time between two passes of the shared watch timer.
-#define AI_API_WATCH_TICK (2 SECONDS)
+#define AI_API_WATCH_TICK (1 SECONDS)
 /// Passes between two checks of a watch that reads air, power or health, so it costs a fraction of a person watch.
-#define AI_API_WATCH_SLOW_TICKS 5
+#define AI_API_WATCH_SLOW_TICKS 10
 /// Shortest time between two events of the same repeating watch.
 #define AI_API_WATCH_REPEAT_COOLDOWN (10 SECONDS)
 
@@ -54,4 +54,10 @@
 /// What supermatter_threshold may read.
 #define AI_API_WATCH_SM_METRICS list("integrity", "temperature", "power")
 /// Passes of the shared timer between checks of a watch that reads a device or a list of people.
-#define AI_API_WATCH_QUICK_TICKS 2
+#define AI_API_WATCH_QUICK_TICKS 4
+/// Passes between two checks of a watch that waits for a reading to cross a limit, so it fires within about a second of crossing.
+#define AI_API_WATCH_THRESHOLD_TICKS 1
+/// Passes between two checks of a watch that follows one person.
+#define AI_API_WATCH_PERSON_TICKS 2
+/// Lowest health percentage person_health may be set to (a person can sit far below crit).
+#define AI_API_WATCH_MIN_HEALTH_THRESHOLD -100
