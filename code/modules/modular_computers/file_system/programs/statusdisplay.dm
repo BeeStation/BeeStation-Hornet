@@ -29,7 +29,7 @@
 		if("message")
 			status_signal.data["top_text"] = data1
 			status_signal.data["bottom_text"] = data2
-			message_admins("[ADMIN_LOOKUPFLW(usr)] changed the Status Message to - [data1], [data2] - From the Status Display app.")
+			message_admins("[ADMIN_LOOKUPFLW(usr)] changed the Status Message to - [html_encode(data1)], [html_encode(data2)] - From the Status Display app.")
 			log_game("[key_name(usr)] changed the Status Message to - [data1], [data2] - From the Status Display app.")
 		if("alert")
 			status_signal.data["picture_state"] = data1

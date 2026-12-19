@@ -82,7 +82,7 @@
 	///Are you forbidden from teleporting to the area? (centcom, mobs, wizard, hand teleporter)
 	var/teleport_restriction = TELEPORT_ALLOW_ALL
 
-	var/parallax_movedir = 0
+	var/parallax_movedir = NONE
 
 	var/ambience_index = AMBIENCE_GENERIC
 	///Regular
@@ -419,6 +419,13 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	set_fire_effect(TRUE)
 	for(var/obj/machinery/door/door in src)
 		close_and_lock_door(door)
+
+/// Sets the area's parallax movedir (the direction parallax will animate in while in the area)
+/area/proc/set_parallax_movedir(new_dir)
+	if(parallax_movedir == new_dir)
+		return
+	parallax_movedir = new_dir
+	SEND_SIGNAL(src, COMSIG_AREA_PARALLAX_DIR_CHANGED, parallax_movedir)
 
 /**
  * Set the fire alarm visual affects in an area
