@@ -5680,6 +5680,7 @@
 	pixel_y = 6
 	},
 /obj/effect/turf_decal/trimline/dark_red/filled/corner,
+/obj/item/pen,
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/security/brig)
 "bVm" = (
@@ -7748,10 +7749,10 @@
 /area/station/command/bridge)
 "cIr" = (
 /obj/effect/turf_decal/siding/thinplating/dark,
-/obj/effect/landmark/start/security_officer,
 /obj/structure/chair/office{
 	dir = 8
 	},
+/obj/effect/landmark/start/security_officer,
 /turf/open/floor/iron/dark/textured_large,
 /area/station/security/office)
 "cIs" = (
@@ -25371,13 +25372,14 @@
 	pixel_x = -4;
 	pixel_y = 12
 	},
-/obj/item/pen,
 /obj/item/folder/red{
 	pixel_x = 8
 	},
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 10
 	},
+/obj/item/paper_bin,
+/obj/item/pen,
 /turf/open/floor/iron/dark/textured_large,
 /area/station/security/office)
 "iVb" = (
@@ -41818,12 +41820,17 @@
 /obj/structure/table/reinforced{
 	color = "#ff4c00"
 	},
-/obj/item/folder/red,
+/obj/item/folder/red{
+	pixel_x = 9
+	},
 /obj/structure/platform/black{
 	dir = 8
 	},
 /obj/item/storage/fancy/donut_box{
 	pixel_y = 18
+	},
+/obj/item/paper_bin{
+	pixel_x = -5
 	},
 /turf/open/floor/iron/dark/smooth_large,
 /area/station/security/brig)
@@ -59889,13 +59896,14 @@
 	pixel_x = -4;
 	pixel_y = 12
 	},
-/obj/item/pen,
-/obj/item/folder/red{
-	pixel_x = 8
-	},
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 8
 	},
+/obj/item/folder/red{
+	pixel_x = 8
+	},
+/obj/item/paper_bin,
+/obj/item/pen,
 /turf/open/floor/iron/dark/textured_large,
 /area/station/security/office)
 "wfA" = (
