@@ -86,7 +86,7 @@
 			cure()
 			return FALSE
 
-	if(islizard(L))
+	if(HAS_TRAIT(L, TRAIT_ASYMPTOMATIC))
 		return
 
 	else if(DT_PROB(stage_prob, delta_time))
