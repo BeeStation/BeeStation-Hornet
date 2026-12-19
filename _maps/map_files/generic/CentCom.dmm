@@ -27,11 +27,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/item/kirbyplants{
-	icon_state = "plant-25";
-	pixel_x = -4;
-	pixel_y = -1
-	},
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/weather/dirt/corner{
 	dir = 1
 	},
@@ -431,7 +427,7 @@
 /turf/open/floor/pod/light,
 /area/centcom/syndicate_mothership/control)
 "abg" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/structure/extinguisher_cabinet/directional/west,
 /obj/effect/turf_decal/tile/red/anticorner/contrasted{
 	dir = 8
@@ -497,10 +493,7 @@
 /obj/structure/filingcabinet{
 	pixel_x = 9
 	},
-/obj/item/kirbyplants{
-	icon_state = "plant-22";
-	pixel_x = -5
-	},
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -1158,7 +1151,7 @@
 	},
 /area/centcom/tdome/observation)
 "acM" = (
-/obj/machinery/seed_extractor,
+/obj/machinery/seeder,
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/holding)
@@ -1184,7 +1177,7 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 8
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
 "acT" = (
@@ -1439,7 +1432,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/ferry)
 "adw" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/control)
 "adx" = (
@@ -1679,7 +1672,7 @@
 /area/centcom/central_command_areas/supplypod/loading/ert)
 "aed" = (
 /obj/machinery/status_display/ai/directional/north,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "aee" = (
@@ -1706,10 +1699,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/siding/dark/corner,
-/obj/item/kirbyplants/dead{
-	pixel_y = 21;
-	pixel_x = -8
-	},
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark/textured_corner{
 	dir = 8
 	},
@@ -1943,7 +1933,7 @@
 /turf/open/floor/iron/smooth_large,
 /area/centcom/central_command_areas/evacuation/ship)
 "aeH" = (
-/obj/machinery/hydroponics/constructable,
+/obj/item/plant_tray,
 /obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /turf/open/floor/iron/white,
@@ -2248,7 +2238,7 @@
 "afr" = (
 /obj/effect/turf_decal/tile/brown/anticorner/contrasted,
 /obj/structure/extinguisher_cabinet/directional/east,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supply)
 "afs" = (
@@ -3090,9 +3080,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
 "ahY" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-10"
-	},
+/obj/item/plant_tray/pot/random,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/sign/warning/secure_area/directional/north,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
@@ -3365,7 +3353,7 @@
 /area/centcom/central_command_areas/supply)
 "aiQ" = (
 /obj/structure/railing,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/supply)
 "aiR" = (
@@ -3427,7 +3415,7 @@
 /area/centcom/central_command_areas/supply)
 "aiZ" = (
 /obj/machinery/firealarm/directional/south,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/control)
 "aja" = (
@@ -4210,7 +4198,7 @@
 /obj/structure/railing{
 	dir = 4
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/control)
 "ald" = (
@@ -5474,7 +5462,7 @@
 	dir = 9
 	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/control)
 "aoJ" = (
@@ -5724,9 +5712,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/item/kirbyplants{
-	icon_state = "plant-21"
-	},
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -5992,7 +5978,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/tdome/observation)
 "aqe" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/light_switch{
 	pixel_y = -24
 	},
@@ -6425,7 +6411,7 @@
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "arv" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/light/directional/north,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
@@ -7209,7 +7195,7 @@
 /turf/open/floor/plating,
 /area/centcom/central_command_areas/ferry)
 "atJ" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/brown/anticorner{
 	dir = 1
 	},
@@ -7239,7 +7225,7 @@
 	},
 /area/centcom/central_command_areas/control)
 "atO" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/red/anticorner{
 	dir = 4
 	},
@@ -7264,7 +7250,7 @@
 /turf/closed/indestructible/riveted,
 /area/centcom/central_command_areas/evacuation/ship)
 "atS" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -7438,9 +7424,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/ctf)
 "auo" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-21"
-	},
+/obj/item/plant_tray/pot/random,
 /obj/machinery/airalarm/directional/west,
 /turf/open/floor/iron/dark/textured,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -7961,7 +7945,7 @@
 /obj/effect/turf_decal/tile/red/half/contrasted{
 	dir = 8
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 1
 	},
@@ -8170,7 +8154,7 @@
 	},
 /area/centcom/central_command_areas/supplypod/loading/two)
 "awj" = (
-/obj/machinery/hydroponics/constructable,
+/obj/item/plant_tray,
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/holding)
@@ -8500,7 +8484,7 @@
 /turf/open/floor/plating,
 /area/centcom/central_command_areas/ferry)
 "axi" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/ferry)
@@ -8541,9 +8525,7 @@
 /turf/open/floor/iron/edge,
 /area/centcom/central_command_areas/control)
 "axp" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-21"
-	},
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark/textured,
 /area/centcom/central_command_areas/evacuation/ship)
 "axq" = (
@@ -8565,7 +8547,7 @@
 /turf/open/floor/plating,
 /area/centcom/central_command_areas/evacuation/ship)
 "axs" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
@@ -8943,7 +8925,7 @@
 "ayM" = (
 /obj/structure/table/wood/bar,
 /obj/structure/safe/floor,
-/obj/item/seeds/cherry/bomb,
+/obj/item/plant_seeds/preset/cherry_bomb,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "ayN" = (
@@ -9022,7 +9004,7 @@
 /obj/structure/railing{
 	dir = 8
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/control)
 "aza" = (
@@ -9458,7 +9440,7 @@
 /turf/open/floor/iron/dark,
 /area/centcom/ctf)
 "aAm" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/red/anticorner{
 	dir = 8
 	},
@@ -9476,7 +9458,7 @@
 /turf/open/floor/iron/cafeteria,
 /area/centcom/tdome/observation)
 "aAp" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/blue/anticorner,
 /turf/open/floor/iron/corner{
 	dir = 1
@@ -9719,7 +9701,7 @@
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/evacuation/ship)
 "aBa" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/stripes/line,
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -10550,10 +10532,7 @@
 	dir = 5
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/item/kirbyplants{
-	icon_state = "plant-22";
-	pixel_x = -11
-	},
+/obj/item/plant_tray/pot/random,
 /obj/machinery/vending/cola/black{
 	pixel_x = 6
 	},
@@ -10826,9 +10805,7 @@
 	},
 /area/centcom/tdome/administration)
 "aDU" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-21"
-	},
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "aDV" = (
@@ -11377,7 +11354,7 @@
 /area/centcom/tdome/observation)
 "aFG" = (
 /obj/effect/turf_decal/tile/red,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/corner,
 /area/centcom/tdome/observation)
 "aFI" = (
@@ -11421,7 +11398,7 @@
 /obj/effect/turf_decal/tile/neutral{
 	dir = 4
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/corner{
 	dir = 4
 	},
@@ -11445,7 +11422,7 @@
 /obj/effect/turf_decal/tile/green{
 	dir = 8
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/corner{
 	dir = 8
 	},
@@ -11550,7 +11527,7 @@
 /obj/effect/turf_decal/tile/red{
 	dir = 1
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/corner{
 	dir = 1
 	},
@@ -11594,7 +11571,7 @@
 /obj/effect/turf_decal/tile/green{
 	dir = 4
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/corner{
 	dir = 4
 	},
@@ -11709,11 +11686,7 @@
 	},
 /obj/effect/turf_decal/siding/dark,
 /obj/effect/turf_decal/trimline/neutral/warning,
-/obj/item/kirbyplants{
-	icon_state = "plant-21";
-	pixel_x = -6;
-	pixel_y = 17
-	},
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/control)
 "aGH" = (
@@ -11807,7 +11780,7 @@
 	},
 /area/centcom/tdome/administration)
 "aGU" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/ferry)
 "aGV" = (
@@ -11912,7 +11885,7 @@
 /obj/effect/turf_decal/tile/neutral{
 	dir = 1
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/corner{
 	dir = 1
 	},
@@ -12261,7 +12234,7 @@
 /area/centcom/syndicate_mothership/control)
 "aHZ" = (
 /obj/effect/turf_decal/tile/neutral,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/corner,
 /area/centcom/tdome/observation)
 "aIa" = (
@@ -12318,7 +12291,7 @@
 /obj/effect/turf_decal/tile/neutral{
 	dir = 8
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/corner{
 	dir = 8
 	},
@@ -13314,7 +13287,7 @@
 /turf/open/floor/iron/tech,
 /area/centcom/central_command_areas/ferry)
 "aKM" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/ferry)
 "aKN" = (
@@ -13325,7 +13298,7 @@
 /area/centcom/syndicate_mothership/control)
 "aKO" = (
 /obj/effect/turf_decal/tile/red/half,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/edge{
 	dir = 4
 	},
@@ -13460,7 +13433,7 @@
 /obj/effect/turf_decal/tile/green/half{
 	dir = 4
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/edge{
 	dir = 1
 	},
@@ -13874,9 +13847,7 @@
 	},
 /area/centcom/central_command_areas/ferry)
 "aMs" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-10"
-	},
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aMu" = (
@@ -14300,7 +14271,7 @@
 	dir = 8
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/item/kirbyplants,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
@@ -14568,7 +14539,7 @@
 	},
 /area/centcom/tdome/administration)
 "aOl" = (
-/obj/machinery/plantgenes/seedvault,
+/obj/machinery/plant_machine/plant_analyser,
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /turf/open/floor/iron/white,
 /area/centcom/central_command_areas/holding)
@@ -14642,10 +14613,7 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/item/kirbyplants{
-	icon_state = "plant-25";
-	pixel_x = -8
-	},
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/monotile/dark,
 /area/centcom/syndicate_mothership/control)
 "aOw" = (
@@ -15810,7 +15778,7 @@
 /obj/structure/railing{
 	dir = 5
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/edge{
 	dir = 1
 	},
@@ -16693,7 +16661,7 @@
 /area/centcom/central_command_areas/supplypod/loading/four)
 "aTQ" = (
 /obj/machinery/firealarm/directional/south,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/dark/smooth_edge{
 	dir = 1
 	},
@@ -17943,7 +17911,7 @@
 /obj/structure/railing{
 	dir = 4
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/light/directional/south,
 /turf/open/floor/iron/edge{
 	dir = 4
@@ -18244,7 +18212,7 @@
 /obj/structure/railing{
 	dir = 9
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/edge{
 	dir = 1
 	},
@@ -18636,7 +18604,7 @@
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/holding)
 "aZb" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/siding/thinplating_new{
 	dir = 4
 	},
@@ -18666,7 +18634,7 @@
 /area/centcom/central_command_areas/control)
 "aZg" = (
 /obj/structure/table,
-/obj/item/seeds/pumpkin/blumpkin,
+/obj/item/plant_seeds/preset/pumpkin,
 /obj/item/paper/guides/jobs/hydroponics,
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /turf/open/floor/iron/white,
@@ -18765,14 +18733,6 @@
 /obj/machinery/door/airlock/titanium,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/central_command_areas/evacuation/ship)
-"aZs" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-21";
-	pixel_x = -3;
-	pixel_y = 3
-	},
-/turf/open/floor/wood,
-/area/centcom/central_command_areas/holding)
 "aZt" = (
 /obj/machinery/light/directional/south,
 /turf/open/floor/wood,
@@ -19907,7 +19867,7 @@
 "hkB" = (
 /obj/machinery/light/directional/west,
 /obj/structure/window/reinforced/spawner/directional/south,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/siding/wood{
 	dir = 10
 	},
@@ -22824,7 +22784,7 @@
 "wWd" = (
 /obj/machinery/light/directional/east,
 /obj/structure/window/reinforced/spawner/directional/south,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
 	},
@@ -47701,7 +47661,7 @@ aXk
 aXk
 aTn
 aNT
-aZs
+aMs
 aXk
 aXk
 aNT

@@ -159,7 +159,7 @@
 /turf/open/floor/iron/cafeteria,
 /area/template_noop)
 "aN" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/wood,
 /area/template_noop)
 "aO" = (
