@@ -1,4 +1,4 @@
-/// Steps 1 to 5 of the checklist: the crystal, the coolant source, the valves, the loop pumps and the freezers.
+/// Steps 1 to 4 and 6 of the checklist: the crystal, the coolant source, the valves, the loop pumps and the freezers.
 
 /// Step 1: the crystal exists, is intact and is not already delaminating.
 /datum/ai_api_sm_checker/proc/check_crystal()
@@ -133,7 +133,7 @@
 		return pump_step("Injection pumps", atmos_pumps, "no pump found between the coolant source and the vents. Use pipe_network on a coolant vent to see the loop.")
 	return pump_step("Injection pumps", canister_pumps, "", atmos_pumps, TRUE)
 
-/// Step 5: the freezers are on and set to cool.
+/// Step 6: the freezers are on and set to cool.
 /datum/ai_api_sm_checker/proc/check_freezers()
 	var/list/machines = engine.get_devices(/obj/machinery/atmospherics/components/unary/thermomachine)
 	if(!length(machines))

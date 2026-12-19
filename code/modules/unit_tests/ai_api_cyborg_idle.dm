@@ -1,6 +1,3 @@
-/// How long a model change takes to finish, in deciseconds.
-#define BORG_IDLE_TRANSFORM_WAIT (5 SECONDS)
-
 /// Checks that a Default cyborg picks one of the priority models, and that a cyborg that has one refuses.
 /datum/unit_test/ai_api_cyborg_idle_pick_model
 
@@ -17,11 +14,9 @@
 	brain.pawn = null // The brain never attached, so it must not detach.
 	var/chosen_name = ai_api_cyborg_pick_needed_model(borg)
 	TEST_ASSERT(chosen_name in AI_API_CYBORG_MODEL_PRIORITY, "A Default cyborg must pick a model from the priority list, got [chosen_name].")
-	sleep(BORG_IDLE_TRANSFORM_WAIT)
+	wait_for_borg_model_transform(borg)
 	TEST_ASSERT(borg.model.type != /obj/item/robot_model, "The cyborg must have changed model.")
 	TEST_ASSERT_NULL(ai_api_cyborg_pick_needed_model(borg), "A cyborg that has a model must not pick another.")
-
-#undef BORG_IDLE_TRANSFORM_WAIT
 
 /// Checks that an order from the AI ends self-directed work and is remembered, and that an idle cyborg is described as idle.
 /datum/unit_test/ai_api_cyborg_idle_order

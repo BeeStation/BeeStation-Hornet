@@ -19,6 +19,8 @@ Every call is paid for and its result stays in your history. The playtest used 1
 ## Search once
 - One `search_view` with a good query and `range` beats many `camera_goto` and `camera_list` hops. Use `camera_list` with a tight `area_filter` once, then go to the camera you need.
 - Use `large_search` (a cheap model reads the whole list and returns the best 10 for your `goal`) when a source has many items: a crowded area, a long crew list, any list a tool said it cut. It costs a little and takes a few seconds, so use the normal tool for small searches.
+- Cyborg: things lying around or in lockers in your room or one within 10 tiles: `area_search` with `kind` (gas_tank, canister, tool, weapon, medical, cell, sheet, any...), optional `name` such as n2, and `containers` true for closed lockers and crates. Results arrive as an event with #handles and coordinates.
+- Cyborg: `ask_ai` with `search` (what to find, plus `kind`) when `cyborg_search` or `large_search` finds nothing near you, or you do not know where a thing is. Your AI can search the whole station through its cameras and answers on Binary with coordinates. Ask once, then do other work; do not repeat the same search nearby. Items on the floor and in lockers are not shown by cameras: say what you need and the AI tells you where the nearest one is, or that none was seen.
 - Prefer coordinates and `area_info`/`cyborg_list_areas` over guessing names.
 - For multi-step procedures, call `supermatter_checklist` once and follow it, rather than rediscovering the steps.
 

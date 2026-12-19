@@ -4,6 +4,8 @@
 #define AI_API_TOOL_RUN_OVERSIZED_LENGTH 5000
 /// Number of kinds of malformed input make_wrong_input can build.
 #define AI_API_TOOL_RUN_WRONG_VARIANTS 5
+/// Most model items tried as the target of every tool; the rest add time and no new code paths.
+#define AI_API_TOOL_RUN_MAX_MODULE_SAMPLES 3
 /// A number far outside every range a tool allows.
 #define AI_API_TOOL_RUN_HUGE_NUMBER 99999999
 
@@ -83,7 +85,10 @@
 	dirt = allocate(/obj/effect/decal/cleanable/dirt, get_turf(robot))
 	var/area/robot_area = get_area(robot)
 	sample_names = list(airlock.name, station.name, recharger.name, bystander.name, dirt.name, AI_API_BORG_DEST_AI_EYE, robot_area.name, "zzzz no such thing")
+	var/module_samples = 0
 	for(var/obj/item/module_item in robot.model?.modules)
+		if(module_samples++ >= AI_API_TOOL_RUN_MAX_MODULE_SAMPLES)
+			break
 		sample_names += module_item.name
 
 /// Runs every tool with empty, wrong and plausible input.
@@ -93,8 +98,14 @@
 		run_one(tool_name, list(), "empty input", FALSE)
 		for(var/variant in 1 to AI_API_TOOL_RUN_WRONG_VARIANTS)
 			run_one(tool_name, make_wrong_input(tool, variant), "wrong input kind [variant]", FALSE)
+		var/list/tried_inputs = list()
 		for(var/sample_name in sample_names)
-			run_one(tool_name, make_valid_input(tool, sample_name), "valid input aimed at [sample_name]", expect_refusal)
+			var/list/valid_input = make_valid_input(tool, sample_name)
+			var/encoded_input = json_encode(valid_input)
+			if(encoded_input in tried_inputs) // A tool with no name argument gets the same input for every sample: once is enough (cyborg_wait sleeps for real).
+				continue
+			tried_inputs += encoded_input
+			run_one(tool_name, valid_input, "valid input aimed at [sample_name]", expect_refusal)
 		cleanup_tasks()
 
 /**
@@ -212,3 +223,4 @@
 #undef AI_API_TOOL_RUN_OVERSIZED_LENGTH
 #undef AI_API_TOOL_RUN_WRONG_VARIANTS
 #undef AI_API_TOOL_RUN_HUGE_NUMBER
+#undef AI_API_TOOL_RUN_MAX_MODULE_SAMPLES

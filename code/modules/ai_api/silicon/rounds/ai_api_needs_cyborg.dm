@@ -64,6 +64,9 @@
 	if(!need)
 		return error("No such need. Use an id from your context or an offer, like N3. Usage: cyborg_take_need with need_id.")
 	var/datum/ai_api_brain/cyborg/borg_brain = brain
+	var/datum/ai_api_tool_result/refusal = get_order_only_refusal(need)
+	if(refusal)
+		return refusal
 	if(!need.fits_model(borg_brain.get_model_name()))
 		return error("[need.id] needs a [english_list(need.models, and_text = " or ")] cyborg, and you are a [borg_brain.get_model_name()]. Take a need from your context instead.")
 	var/atom/target = need.get_target()
@@ -85,6 +88,12 @@
 		board.release(need)
 		return error("You cannot reach [need.id] now: [walk.text]")
 	return success("Took [borg_brain.describe_need(need)]. Target [handle_tag(borg, target)]. [walk.text] [get_kind_hint(need)][get_job_note(borg_brain.open_request_job(need))]")
+
+/// Returns an error result if only the AI may order the need, or null if a cyborg may take it.
+/datum/ai_api_tool/borg_action/take_need/proc/get_order_only_refusal(datum/ai_api_need/need)
+	if(!need.ai_order_only)
+		return null
+	return error("[need.id] [AI_API_NEEDS_ORDER_ONLY_TEXT]")
 
 /// Takes a request whose place is unknown: there is nowhere to walk, so the cyborg must ask the person where they are.
 /datum/ai_api_tool/borg_action/take_need/proc/take_request_without_place(datum/ai_api_needs_board/board, datum/ai_api_need/need, datum/ai_api_brain/cyborg/borg_brain)

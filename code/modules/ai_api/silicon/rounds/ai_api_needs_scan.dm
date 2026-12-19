@@ -8,11 +8,10 @@
 /datum/ai_api_work/needs_scan
 	/// Findings so far. Each is list(kind, summary, target, models, breach place or null).
 	var/list/findings = list()
-	/// Cheap scans still to run, as proc names, one per step. Then the area sweep starts.
+	/// Cheap scans still to run, as proc names, one per step. Then the area sweep starts. There is no supermatter scan on purpose: engine setup is dangerous, so it is never a need a cyborg is offered (the AI orders it).
 	var/list/pending_scans = list(
 		"scan_crew",
 		"scan_apcs",
-		"scan_supermatter",
 	)
 	/// Areas the sweep has not started yet. Null until the area sweep starts.
 	var/list/areas_left
@@ -60,8 +59,6 @@
 			return scan_crew()
 		if("scan_apcs")
 			return scan_apcs()
-		if("scan_supermatter")
-			return scan_supermatter()
 	return 1
 
 /// Returns the areas to sweep: the override, or the station's own areas, leaving out solars and the outdoors.
@@ -166,19 +163,6 @@
 		if(problem)
 			add_finding(AI_API_NEED_ENGINEERING, "APC in [get_area_name(apc, TRUE)] [problem]", apc, AI_API_NEED_MODELS_ENGINEERING)
 	return length(apcs)
-
-/// Adds a finding for each supermatter checklist step that is a warning. Returns the work it cost.
-/datum/ai_api_work/needs_scan/proc/scan_supermatter()
-	var/list/crystals = SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/power/supermatter_crystal)
-	for(var/obj/machinery/power/supermatter_crystal/crystal as anything in crystals)
-		if(!crystal.include_in_cims || !isturf(crystal.loc) || !is_station_level(crystal.z))
-			continue
-		var/datum/ai_api_sm_checker/checker = new(new /datum/ai_api_sm_engine(crystal), TRUE)
-		var/warnings = 0
-		for(var/datum/ai_api_sm_step/step as anything in checker.run_checks())
-			if(step.status == AI_API_SM_WARNING && warnings++ < AI_API_ROUNDS_MAX_LISTED)
-				add_finding(AI_API_NEED_ENGINEERING, "Supermatter checklist warning in [get_area_name(crystal, TRUE)]: [step.name]", crystal, AI_API_NEED_MODELS_ENGINEERING)
-	return length(crystals) * AI_API_NEEDS_SM_CHECK_COST
 
 /// Adds a finding for each damaged window and each mess on the turf.
 /datum/ai_api_work/needs_scan/proc/scan_turf_contents(turf/place, area/station_area)

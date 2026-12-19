@@ -130,3 +130,70 @@
 	filter.filter_type = list(/datum/gas/nitrogen)
 	filter_step = run_step("Filters", checker)
 	TEST_ASSERT(!findtext(filter_step.detail, "OFF") && !findtext(filter_step.detail, "not set to nitrogen"), "A powered filter set to nitrogen must pass those checks: [filter_step.detail]")
+
+/// Checks that the chamber air alarm steps come last before the emitters, wait while coolant does not flow, and are asked for once it does.
+/datum/unit_test/ai_api_supermatter_alarm_order
+	parent_type = /datum/unit_test/ai_api_supermatter_checklist
+
+/// Makes the test engine's vent wrong for the chamber air alarm and returns it, so the alarm step has something to ask for.
+/datum/unit_test/ai_api_supermatter_alarm_order/proc/spoil_vent(datum/ai_api_sm_engine/engine)
+	var/obj/machinery/atmospherics/components/unary/vent_pump/vent = engine.vents[1]
+	vent.internal_pressure_bound = 100
+	return vent
+
+/// Sets the test engine up so coolant flows: a canister with gas, the injection pump on at max, and nitrogen in the loop.
+/datum/unit_test/ai_api_supermatter_alarm_order/proc/start_coolant()
+	canister.valve_open = FALSE
+	pump.set_is_operational(TRUE)
+	pump.set_on(TRUE)
+	pump.target_pressure = MAX_OUTPUT_PRESSURE
+	bypass.set_is_operational(TRUE)
+	bypass.set_on(FALSE)
+	supply_network.air.moles[/datum/gas/nitrogen] = AI_API_SM_LOOP_N2_MIN * 2
+
+/datum/unit_test/ai_api_supermatter_alarm_order/Run()
+	build_engine()
+	var/datum/ai_api_sm_engine/engine = new(crystal)
+	var/datum/ai_api_sm_checker/checker = new(engine)
+	spoil_vent(engine)
+	start_coolant()
+	pump.set_on(FALSE)
+	checker.run_checks()
+	var/count = length(checker.steps)
+	TEST_ASSERT_EQUAL(checker.steps[count - 3].name, "Alarm vents", "The chamber alarm vents must come just before the scrubbers and the emitters.")
+	TEST_ASSERT_EQUAL(checker.steps[count - 2].name, "Alarm scrubbers", "The chamber alarm scrubbers must come right before the emitters.")
+	TEST_ASSERT_EQUAL(checker.steps[count - 1].name, "Emitters", "The emitters must follow the air alarm steps.")
+	var/datum/ai_api_sm_step/waiting = run_step("Alarm vents", checker)
+	TEST_ASSERT_EQUAL(waiting?.status, AI_API_SM_WAIT, "The alarm step must be WAIT while the injection pump is off: [waiting?.detail].")
+	TEST_ASSERT(findtext(waiting.detail, "until coolant flows"), "The WAIT step must give the reason: [waiting.detail]")
+	TEST_ASSERT(checker.get_next_step() != waiting, "A WAIT step must never be NEXT.")
+	TEST_ASSERT(findtext(checker.render(), "Do only the NEXT step"), "The checklist must tell the reader to do only the NEXT step: [checker.render()]")
+	start_coolant()
+	var/datum/ai_api_sm_step/ready = run_step("Alarm vents", checker)
+	TEST_ASSERT_EQUAL(ready?.status, AI_API_SM_MISSING, "The alarm step must be asked for once coolant flows, was [ready?.status]: [ready?.detail].")
+
+/// Checks that the air_alarm tool refuses to drain the chamber while coolant does not flow, and allows it once it does.
+/datum/unit_test/ai_api_supermatter_alarm_guard
+	parent_type = /datum/unit_test/ai_api_supermatter_alarm_order
+
+/datum/unit_test/ai_api_supermatter_alarm_guard/Run()
+	build_engine()
+	var/datum/ai_api_sm_engine/engine = new(crystal)
+	var/datum/ai_api_tool/awareness/interface/air_alarm/tool = allocate(/datum/ai_api_tool/awareness/interface/air_alarm)
+	start_coolant()
+	pump.set_on(FALSE)
+	var/datum/ai_api_air_alarm_plan/siphon = new(tool)
+	siphon.wanted_direction = ATMOS_DIRECTION_SIPHONING
+	var/refusal = tool.get_chamber_refusal(siphon, engine.vents, engine.scrubbers)
+	TEST_ASSERT(findtext(refusal, "finish the coolant steps first (supermatter_checklist)"), "Siphoning chamber vents without coolant must be refused: [refusal]")
+	var/datum/ai_api_air_alarm_plan/internal_zero = new(tool)
+	internal_zero.wanted_internal = 0
+	TEST_ASSERT(tool.get_chamber_refusal(internal_zero, engine.vents, engine.scrubbers), "Internal pressure 0 without coolant must be refused.")
+	var/datum/ai_api_air_alarm_plan/scrub_all = new(tool)
+	scrub_all.wanted_gases = assoc_to_values(scrub_all.get_gas_paths())
+	TEST_ASSERT(tool.get_chamber_refusal(scrub_all, engine.vents, engine.scrubbers), "Scrubbing every gas without coolant must be refused.")
+	var/datum/ai_api_air_alarm_plan/harmless = new(tool)
+	harmless.wanted_widenet = FALSE
+	TEST_ASSERT_NULL(tool.get_chamber_refusal(harmless, engine.vents, engine.scrubbers), "A change that does not drain the chamber must not be refused.")
+	start_coolant()
+	TEST_ASSERT_NULL(tool.get_chamber_refusal(siphon, engine.vents, engine.scrubbers), "With coolant flowing the same change must be allowed.")

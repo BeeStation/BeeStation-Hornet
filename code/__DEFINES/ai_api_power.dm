@@ -31,3 +31,12 @@
 #define AI_API_POWER_DIRECTION_HERE "here"
 /// What a machine or cable that is on no net is called in a listing.
 #define AI_API_POWER_NO_NET "no net"
+
+// Low station power watch (code/modules/ai_api/silicon/power/ai_api_power_watch.dm).
+
+/// SMES charge, as a percent of the station's total SMES capacity, below which the AI is told power is low.
+#define AI_API_POWER_LOW_PERCENT 25
+/// How often the SMES are read.
+#define AI_API_POWER_WATCH_INTERVAL (30 SECONDS)
+/// Least time between two low power events.
+#define AI_API_POWER_LOW_REPEAT (6 MINUTES)

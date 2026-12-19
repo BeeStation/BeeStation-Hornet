@@ -1,4 +1,24 @@
-/// Steps 9 and 10 of the checklist: the chamber's air alarm, which sets its vents and scrubbers.
+/// Steps 12 and 13 of the checklist: the chamber's air alarm, which sets its vents and scrubbers. It is the last setup before the emitters and waits for coolant.
+
+/// Why the chamber air alarm must wait.
+#define AI_API_SM_ALARM_WAIT_TEXT "Do not set the chamber air alarm until coolant flows, or chamber pressure drops and the crystal breaks."
+
+/// Returns whether coolant is flowing: the source holds gas, the loop valves are open, the injection pumps run and the bypass is off, and the loop pipes hold nitrogen.
+/datum/ai_api_sm_checker/proc/is_coolant_flowing()
+	if(!isnull(coolant_flowing))
+		return coolant_flowing
+	coolant_flowing = FALSE
+	for(var/datum/ai_api_sm_step/step as anything in list(check_coolant_source(), check_valves(), check_loop_pumps(), check_bypass()))
+		if(step.status != AI_API_SM_DONE)
+			return coolant_flowing
+	coolant_flowing = engine.get_loop_nitrogen() > 0
+	return coolant_flowing
+
+/// Returns the step, turned into a WAIT without fixes if it is MISSING while coolant does not flow.
+/datum/ai_api_sm_checker/proc/hold_for_coolant(datum/ai_api_sm_step/step)
+	if(step.status != AI_API_SM_MISSING || is_coolant_flowing())
+		return step
+	return new /datum/ai_api_sm_step(step.name, AI_API_SM_WAIT, "[AI_API_SM_ALARM_WAIT_TEXT] ([step.detail])")
 
 /// Returns the air alarm that controls a vent or scrubber, or null.
 /datum/ai_api_sm_checker/proc/find_alarm(obj/machinery/atmospherics/components/unary/device)
@@ -16,7 +36,7 @@
 		return "Air alarm \"[alarm.name]\" ([alarm.x],[alarm.y]): cyborg_move_to it, then cyborg_open_interface and set each machine with cyborg_interface_action."
 	return "Air alarm \"[alarm.name]\" [ai_api_handle_tag(handles, alarm)] ([alarm.x],[alarm.y]): air_alarm target \"[handles?.issue(alarm) || alarm.name]\" [settings]"
 
-/// Step 9: the chamber vents are on, releasing, with internal pressure 0 and no external check, so they always emit gas.
+/// Step 12: the chamber vents are on, releasing, with internal pressure 0 and no external check, so they always emit gas.
 /datum/ai_api_sm_checker/proc/check_alarm_vents()
 	var/list/fixes = list()
 	var/list/wrong = list()
@@ -41,7 +61,7 @@
 	if(length(wrong))
 		fixes += alarm_hint(find_alarm(engine.vents[1]), "vents {checks:\"internal\", internal_target:0}")
 	var/detail = length(wrong) ? "[length(wrong)] of [length(engine.vents)] vents wrong, they need internal pressure 0 so they always emit: [english_list(wrong.Copy(1, min(length(wrong), AI_API_SM_MAX_LISTED) + 1), nothing_text = "")]." : "all [length(engine.vents)] vents are on, releasing, internal pressure 0."
-	return new /datum/ai_api_sm_step("Alarm vents", length(wrong) ? AI_API_SM_MISSING : AI_API_SM_DONE, detail, fixes)
+	return hold_for_coolant(new /datum/ai_api_sm_step("Alarm vents", length(wrong) ? AI_API_SM_MISSING : AI_API_SM_DONE, detail, fixes))
 
 /// Returns the gas ids a scrubber still has to take, as text, or "" if it takes every gas.
 /datum/ai_api_sm_checker/proc/get_missing_gases(obj/machinery/atmospherics/components/unary/vent_scrubber/scrubber)
@@ -52,7 +72,7 @@
 			missing += gas_ids[gas_path]
 	return missing.Join(", ")
 
-/// Step 10: the chamber scrubbers are on, scrubbing every gas, with extended range off.
+/// Step 13: the chamber scrubbers are on, scrubbing every gas, with extended range off.
 /datum/ai_api_sm_checker/proc/check_alarm_scrubbers()
 	if(!length(engine.scrubbers))
 		return new /datum/ai_api_sm_step("Alarm scrubbers", AI_API_SM_MISSING, "no scrubber in the chamber.")
@@ -74,4 +94,4 @@
 	if(length(wrong))
 		fixes += alarm_hint(find_alarm(engine.scrubbers[1]), "scrubbers {gases:\"all\", widenet:false}")
 	var/detail = length(wrong) ? "[length(wrong)] of [length(engine.scrubbers)] scrubbers wrong, they must take all gases with extended range off: [english_list(wrong.Copy(1, min(length(wrong), AI_API_SM_MAX_LISTED) + 1), nothing_text = "")]." : "all [length(engine.scrubbers)] scrubbers are on and take every gas, extended range off."
-	return new /datum/ai_api_sm_step("Alarm scrubbers", length(wrong) ? AI_API_SM_MISSING : AI_API_SM_DONE, detail, fixes)
+	return hold_for_coolant(new /datum/ai_api_sm_step("Alarm scrubbers", length(wrong) ? AI_API_SM_MISSING : AI_API_SM_DONE, detail, fixes))

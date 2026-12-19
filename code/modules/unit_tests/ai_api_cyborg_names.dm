@@ -40,9 +40,6 @@
 	TEST_ASSERT(missing.is_error, "A missing name must give an error.")
 	brain.pawn = null // The brain never attached, so it must not detach.
 
-/// How long a model change takes to finish, in deciseconds.
-#define BORG_NAME_TRANSFORM_WAIT (5 SECONDS)
-
 /// Checks the first-tick name suggestion: not for a Default cyborg, once for a cyborg with a model.
 /datum/unit_test/ai_api_cyborg_name_suggestion
 
@@ -53,13 +50,11 @@
 	brain.suggest_name_once()
 	TEST_ASSERT_EQUAL(length(brain.events), 0, "A cyborg with no model yet must not be told to pick a name.")
 	borg.model.transform_to(/obj/item/robot_model/engineering)
-	sleep(BORG_NAME_TRANSFORM_WAIT)
+	wait_for_borg_model_transform(borg)
 	brain.suggest_name_once()
 	brain.suggest_name_once()
 	TEST_ASSERT_EQUAL(length(brain.events), 1, "A cyborg with a model must be told once.")
 	brain.pawn = null // The brain never attached, so it must not detach.
-
-#undef BORG_NAME_TRANSFORM_WAIT
 
 /// Checks that losing an AI (dead, carded, unlinked) gives one event and self-directed work, and that a new AI gives one event naming it.
 /datum/unit_test/ai_api_cyborg_no_ai

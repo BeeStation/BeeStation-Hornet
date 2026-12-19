@@ -86,4 +86,19 @@
 #define AI_API_SEARCH_USAGE_TEXT "Give at least one of kind, name, equipment, area. Examples: camera_search(kind=\"human\", equipment=\"syndicate|blood-red|energy sword\"), camera_search(kind=\"nuke_disk\"), camera_search(kind=\"mob\", area=\"Medbay\"), camera_search(kind=\"machine\", name=\"APC\", area=\"Engineering\")."
 
 /// What the machine_type argument may be: a word and the machine type it names. A machine search with one needs no name or area.
-#define AI_API_SEARCH_MACHINE_TYPES list("door" = /obj/machinery/door, "apc" = /obj/machinery/power/apc, "turret" = /obj/machinery/porta_turret, "camera" = /obj/machinery/camera, "vent" = /obj/machinery/atmospherics/components/unary/vent_pump)
+#define AI_API_SEARCH_MACHINE_TYPES list("door" = /obj/machinery/door, "apc" = /obj/machinery/power/apc, "turret" = /obj/machinery/porta_turret, "camera" = /obj/machinery/camera, "vent" = /obj/machinery/atmospherics/components/unary/vent_pump, "canister" = /obj/machinery/portable_atmospherics/canister, "portable" = /obj/machinery/portable_atmospherics)
+
+/// How an empty search_view answer starts, which the cyborg hint and large_search look for.
+#define AI_API_SEARCH_EMPTY_PREFIX "Nothing visible"
+/// Added to a cyborg's empty search.
+#define AI_API_SEARCH_ASK_AI_HINT "Not near you: ask your AI to search the whole station (ask_ai search)."
+/// Added instead once the cyborg keeps searching for the same thing and finding nothing.
+#define AI_API_SEARCH_ASK_AI_FIRM_HINT "You have searched for this several times and found nothing: it is not near you. Stop searching here: call ask_ai with search now, then carry on with other work."
+/// How many empty searches for a similar query in the window make the hint firm.
+#define AI_API_SEARCH_FIRM_AFTER 3
+/// How long an empty search is remembered.
+#define AI_API_SEARCH_EMPTY_WINDOW (5 MINUTES)
+/// Most empty searches a brain remembers.
+#define AI_API_SEARCH_EMPTY_MEMORY_MAX 8
+/// Longest query a brain remembers for an empty search.
+#define AI_API_SEARCH_EMPTY_KEY_LENGTH 40

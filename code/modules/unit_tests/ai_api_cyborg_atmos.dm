@@ -28,9 +28,6 @@
 	var/obj/machinery/atmospherics/components/trinary/filter/filter = allocate(/obj/machinery/atmospherics/components/trinary/filter, origin)
 	TEST_ASSERT(findtext(ai_api_pipe_device_dropped_text(filter, AI_API_PIPE_DEVICE_KIND_FILTER), "filtered output"), "A filter replacement must name the dropped side port.")
 
-/// How long a model change takes to finish, in deciseconds: the borg is locked down and half built until then.
-#define ATMOS_BORG_TRANSFORM_WAIT (5 SECONDS)
-
 /// A pump between two pipes, an engineering cyborg next to it, and the tool: the setup of the refusal and replace tests.
 /datum/unit_test/ai_api_engineering/pipe_links/cyborg_atmos
 	abstract_type = /datum/unit_test/ai_api_engineering/pipe_links/cyborg_atmos
@@ -42,7 +39,7 @@
 	build_row()
 	borg = allocate(/mob/living/silicon/robot, locate(pump.x, pump.y + 1, pump.z))
 	borg.model.transform_to(/obj/item/robot_model/engineering)
-	sleep(ATMOS_BORG_TRANSFORM_WAIT) // The change finishes asynchronously: a test that ends first leaves a half-built robot behind.
+	wait_for_borg_model_transform(borg)
 
 /// Takes the pipe off the pump's input port and fills the pump far above the room's pressure: the game only counts the pressure of a port with no pipe.
 /datum/unit_test/ai_api_engineering/pipe_links/cyborg_atmos/proc/pressurise_pump()

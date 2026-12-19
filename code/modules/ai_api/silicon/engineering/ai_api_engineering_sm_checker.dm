@@ -29,6 +29,8 @@
 	var/for_cyborg = FALSE
 	/// The reader's handles, so machines in the report carry the handle the reader can use as a target.
 	var/datum/ai_api_handle_table/handles
+	/// Whether coolant is flowing, worked out once per run of the checks. Null until needed.
+	var/coolant_flowing
 
 /datum/ai_api_sm_checker/New(datum/ai_api_sm_engine/engine, for_cyborg = FALSE, datum/ai_api_handle_table/handles)
 	src.engine = engine
@@ -38,6 +40,7 @@
 /// Runs every check and returns the steps in order.
 /datum/ai_api_sm_checker/proc/run_checks()
 	steps = list()
+	coolant_flowing = null
 	steps += check_crystal()
 	steps += check_coolant_source()
 	steps += check_valves()
@@ -46,11 +49,11 @@
 	steps += check_freezers()
 	steps += check_space_cooling()
 	steps += check_loop_complete()
-	steps += check_alarm_vents()
-	steps += check_alarm_scrubbers()
 	steps += check_waste_pumps()
 	steps += check_filters()
 	steps += check_chamber_air()
+	steps += check_alarm_vents()
+	steps += check_alarm_scrubbers()
 	steps += check_emitters()
 	steps += check_vitals()
 	return steps
@@ -62,6 +65,13 @@
 			return step
 	return null
 
+/// Returns the first step that is WAIT, or null.
+/datum/ai_api_sm_checker/proc/get_waiting_step()
+	for(var/datum/ai_api_sm_step/step as anything in steps)
+		if(step.status == AI_API_SM_WAIT)
+			return step
+	return null
+
 /// Returns the checklist as text: a header, then one numbered line per step with its fixes under it.
 /datum/ai_api_sm_checker/proc/render()
 	var/done = 0
@@ -70,7 +80,13 @@
 			done++
 	var/datum/ai_api_sm_step/next = get_next_step()
 	var/turf/crystal_turf = get_turf(engine.crystal)
-	var/list/lines = list("Supermatter at ([crystal_turf.x],[crystal_turf.y]) in [get_area_name(engine.crystal, TRUE)]: [done]/[length(steps)] steps DONE. [next ? "NEXT: step [steps.Find(next)], [next.name]." : "No step is MISSING."]")
+	var/datum/ai_api_sm_step/waiting = get_waiting_step()
+	var/next_text = "No step is MISSING."
+	if(next)
+		next_text = "NEXT: step [steps.Find(next)], [next.name]. Do only the NEXT step; later steps can depend on it."
+	else if(waiting)
+		next_text = "No step is MISSING, but step [steps.Find(waiting)], [waiting.name], is WAIT: fix the WARNING steps before it first."
+	var/list/lines = list("Supermatter at ([crystal_turf.x],[crystal_turf.y]) in [get_area_name(engine.crystal, TRUE)]: [done]/[length(steps)] steps DONE. [next_text]")
 	for(var/i in 1 to length(steps))
 		var/datum/ai_api_sm_step/step = steps[i]
 		lines += "[i]. [step.status][step == next ? " [AI_API_SM_NEXT]" : ""] [step.name]: [step.detail]"
@@ -80,7 +96,7 @@
 			lines += "   Fix: [step.fixes[fix_index]]"
 		if(length(step.fixes) > AI_API_SM_MAX_FIXES)
 			lines += "   ...and [length(step.fixes) - AI_API_SM_MAX_FIXES] more of the same kind after these."
-	lines += "Run this again after each fix. Emitters only once steps 1 to [length(steps) - 2] are DONE."
+	lines += "Run this again after each fix. The chamber air alarm is the last step before the emitters, and only once coolant flows. Emitters only once steps 1 to [length(steps) - 2] are DONE."
 	return lines.Join("\n")
 
 /// Returns "name (x,y)" for a thing, the way the model should name it.

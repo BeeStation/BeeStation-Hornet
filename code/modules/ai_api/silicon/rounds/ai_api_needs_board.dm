@@ -33,8 +33,9 @@
  *
  * kind: one of the AI_API_NEED_* kinds. target: what to go to, or null. models: model names that can do it, empty for every model.
  * external: TRUE keeps the need until it expires or is removed; the scan only keeps needs it sees again. lifetime: deciseconds an external need lasts.
+ * ai_order_only: TRUE marks dangerous work that cyborgs are never offered and cannot take (see /datum/ai_api_need/var/ai_order_only).
  */
-/datum/ai_api_needs_board/proc/add_need(kind, summary, atom/target, list/models, external = FALSE, lifetime = AI_API_NEEDS_EXTERNAL_LIFETIME)
+/datum/ai_api_needs_board/proc/add_need(kind, summary, atom/target, list/models, external = FALSE, lifetime = AI_API_NEEDS_EXTERNAL_LIFETIME, ai_order_only = FALSE)
 	if(!istext(summary) || !length(summary) || !istext(kind))
 		return null
 	summary = copytext(replacetext(ai_api_strip_control_chars(summary), "\n", " "), 1, AI_API_NEEDS_MAX_SUMMARY + 1)
@@ -54,6 +55,7 @@
 	need.place = target ? get_area_name(target, TRUE) : null
 	need.target_ref = target ? WEAKREF(target) : null
 	need.models = islist(models) ? models.Copy() : list()
+	need.ai_order_only = ai_order_only
 	need.last_seen = rebuild_number
 	if(external)
 		need.external = TRUE
@@ -224,7 +226,7 @@
 	var/list/distances = list()
 	for(var/need_id in needs)
 		var/datum/ai_api_need/need = needs[need_id]
-		if(!need.is_unclaimed() || need.skip_until > world.time || !need.fits_model(model_name) || !need.is_open_to(asker))
+		if(need.ai_order_only || !need.is_unclaimed() || need.skip_until > world.time || !need.fits_model(model_name) || !need.is_open_to(asker))
 			continue
 		open += need
 		distances[need] = need.is_preferred_for(asker) ? -1 : need.get_distance_from(origin) // A request that names the asker comes first.

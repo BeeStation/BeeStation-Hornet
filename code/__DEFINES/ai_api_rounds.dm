@@ -55,8 +55,8 @@
 /// Needs listed in a cyborg's context.
 #define AI_API_NEEDS_CONTEXT_LISTED 3
 
-/// Units of work the checklist of one supermatter costs the scan job.
-#define AI_API_NEEDS_SM_CHECK_COST 50
+/// What a cyborg is told when it tries to take a need that only the AI may order. Dangerous work (supermatter setup or startup, engines, venting, plasma) is never a cyborg's own to start.
+#define AI_API_NEEDS_ORDER_ONLY_TEXT "is dangerous work that only your AI may order. Do not start it on your own: ask your AI on Binary, or take a different need."
 
 // Hull breaches. A breach is a space turf that touches an open station floor on a cardinal side with nothing blocking air between them.
 

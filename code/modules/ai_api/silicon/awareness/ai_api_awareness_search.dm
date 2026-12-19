@@ -43,12 +43,16 @@
 		if(found++ < result_cap(AI_API_AWARE_SEARCH_MAX_RESULTS))
 			lines += "[label] [handle_tag(viewer, thing)] | [thing.type] | [describe_offset(scan.center, thing)]"
 	if(!found)
-		return success("Nothing visible within [range] tiles matches. Try these together in one response: another kind, range [AI_API_AWARE_SEARCH_MAX_RANGE], near set to an area name, or a shorter query.")
+		return success(get_empty_text(brain, query, range))
 	if(found > length(lines))
 		var/hidden = found - length(lines)
 		lines += "...and [hidden] more. Narrow the query or range."
 		add_large_search_hint(lines, "view", hidden)
 	return success("[location_prefix] [get_eye_area_name(viewer)]. [found] match[found == 1 ? "" : "es"]:\n[lines.Join("\n")]")
+
+/// Returns the answer for a search that found nothing. Overridden for cyborgs, which are told about their AI.
+/datum/ai_api_tool/awareness/sight/search_view/proc/get_empty_text(datum/ai_api_brain/brain, query, range)
+	return "[AI_API_SEARCH_EMPTY_PREFIX] within [range] tiles matches. Try these together in one response: another kind, range [AI_API_AWARE_SEARCH_MAX_RANGE], near set to an area name, or a shorter query."
 
 /// Returns the tile "near" names, null if none was given, or error text. Coordinates, then areas, then things the eye sees.
 /datum/ai_api_tool/awareness/sight/search_view/proc/resolve_near(mob/living/silicon/viewer, near)

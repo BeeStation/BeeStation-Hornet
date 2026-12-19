@@ -53,6 +53,9 @@
 	if(plan.selected_devices)
 		vents &= plan.selected_devices
 		scrubbers &= plan.selected_devices
+	var/refusal = plan.has_changes() ? get_chamber_refusal(plan, vents, scrubbers) : null
+	if(refusal)
+		return error(refusal)
 	var/list/lines = list("Air alarm [alarm.name] [ai_api_handle_tag(handles, alarm)] controls [length(vents)] vents and [length(scrubbers)] scrubbers of [alarm_area.name]. Mode: [alarm.selected_mode?.name || "none"].")
 	if(plan.has_changes())
 		lines += change_devices(viewer, alarm, plan, vents, scrubbers)
@@ -62,6 +65,21 @@
 /// Returns the area whose vents and scrubbers the alarm's interface lists and changes.
 /datum/ai_api_tool/awareness/interface/air_alarm/proc/get_alarm_area(obj/machinery/airalarm/alarm)
 	return alarm.connected_sensor ? get_area(alarm.connected_sensor) : get_area(alarm)
+
+/// Returns the reason the plan is refused, or null: it would drain a supermatter chamber's vents or scrubbers while coolant is not flowing.
+/datum/ai_api_tool/awareness/interface/air_alarm/proc/get_chamber_refusal(datum/ai_api_air_alarm_plan/plan, list/vents, list/scrubbers)
+	var/drains_vents = plan.changes_vents_to_drain()
+	var/drains_scrubbers = plan.changes_scrubbers_to_drain()
+	if(!(drains_vents || drains_scrubbers) || !(length(vents) || length(scrubbers)))
+		return null
+	var/atom/place = length(vents) ? vents[1] : scrubbers[1]
+	for(var/obj/machinery/power/supermatter_crystal/crystal in range(AI_API_SM_ENGINE_RANGE, place))
+		var/datum/ai_api_sm_engine/engine = new(crystal)
+		var/in_chamber = (drains_vents && length(vents & engine.vents)) || (drains_scrubbers && length(scrubbers & engine.scrubbers))
+		if(!in_chamber || new /datum/ai_api_sm_checker(engine).is_coolant_flowing())
+			continue
+		return "Refused: this alarm controls the supermatter chamber's vents, and coolant is not flowing. Siphoning, internal pressure 0 or scrubbing every gas now would drop the chamber pressure and break the crystal. Finish the coolant steps first (supermatter_checklist), then set the air alarm last."
+	return null
 
 /// Applies the plan and returns the line that says how it went. A refusal of the game ends it and is reported.
 /datum/ai_api_tool/awareness/interface/air_alarm/proc/change_devices(mob/living/silicon/viewer, obj/machinery/airalarm/alarm, datum/ai_api_air_alarm_plan/plan, list/vents, list/scrubbers)

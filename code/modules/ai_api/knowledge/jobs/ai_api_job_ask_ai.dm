@@ -1,29 +1,37 @@
-/// A cyborg's way to reach its AI when it is completely stuck. It arrives at normal priority.
+/// A cyborg's way to reach its AI: when completely stuck, or to have it search the whole station. It arrives at normal priority.
 /datum/ai_api_tool/ask_ai
 	name = "ask_ai"
-	description = "Ask your AI for help when completely stuck on a job. Say what blocks you. Do as much as you can first."
+	description = "Ask your AI for help: say what blocks you, or give search to have it find something anywhere on the station."
 
 /datum/ai_api_tool/ask_ai/build_input_schema()
 	return make_schema(list(
 		"reason" = text_property("What is blocking you and what you need.", AI_API_JOB_MAX_NOTE),
-	), list("reason"))
+		"search" = text_property("Instead: what to find station-wide, e.g. full nitrogen canister.", AI_API_SEARCH_MAX_QUERY_LENGTH),
+		"kind" = choice_property("With search: what sort of thing. machine covers canisters.", AI_API_SEARCH_KINDS),
+	))
 
 /datum/ai_api_tool/ask_ai/execute(datum/ai_api_brain/brain, list/input)
 	var/mob/living/silicon/robot/robot = brain.pawn
 	if(!istype(robot))
 		return error("Only cyborgs can ask their AI.")
+	var/search = get_text_arg(input, "search", AI_API_SEARCH_MAX_QUERY_LENGTH)
 	var/reason = get_text_arg(input, "reason", AI_API_JOB_MAX_NOTE)
-	if(!reason)
-		return error("Not sent: [describe_text_arg_problem(input, "reason", AI_API_JOB_MAX_NOTE)] Say what blocks you.")
+	if(!search && !reason)
+		return error("Not sent: give reason (what blocks you) or search (what to find station-wide). [describe_text_arg_problem(input, "reason", AI_API_JOB_MAX_NOTE)]")
 	var/mob/living/silicon/ai/ai = robot.connected_ai
 	if(!ai || ai.stat == DEAD)
 		return error("You have no working AI to ask. Do what you can yourself, or say it on the radio.")
+	var/message = search ? describe_search_request(robot, search, get_choice_arg(input, "kind", AI_API_SEARCH_KINDS)) : "[robot.real_name] is stuck and asks for help[get_job_tags(brain)]: [reason]"
 	var/datum/ai_api_brain/ai/ai_brain = ai.ai_api_brain
 	if(ai_brain)
-		ai_brain.queue_event(AI_API_EVENT_ASK_AI, "[robot.real_name] is stuck and asks for help[get_job_tags(brain)]: [reason]")
-		return success("Your AI was told. Carry on with what you can do.")
-	ai_api_binary_send(robot, reason, list())
+		ai_brain.queue_event(AI_API_EVENT_ASK_AI, message)
+		return success(search ? "Your AI was asked to search. Its answer comes on Binary: carry on with other work until then." : "Your AI was told. Carry on with what you can do.")
+	ai_api_binary_send(robot, search ? "Please search the whole station for: [ai_api_display_name(search)]. Tell me where it is." : reason, list())
 	return success("Your AI is a player: your message was posted in Binary for them. Carry on with what you can do.")
+
+/// Returns the event text that tells the AI to search for the cyborg and answer it on Binary.
+/datum/ai_api_tool/ask_ai/proc/describe_search_request(mob/living/silicon/robot/robot, search, kind)
+	return "[robot.real_name] cannot find \"[ai_api_display_name(search)]\"[kind ? " (kind [kind])" : ""] near it and asks you to search the whole station. Run camera_search for it (skill camera_search), then send [robot.real_name] the result on Binary with coordinates, or say it was not found."
 
 /// Returns " (jobs #J1, #J2)" for the jobs the cyborg was given, or "".
 /datum/ai_api_tool/ask_ai/proc/get_job_tags(datum/ai_api_brain/silicon/brain)

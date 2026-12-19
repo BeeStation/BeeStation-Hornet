@@ -22,6 +22,10 @@
 	missing_body_text = "You have no cyborg body."
 	location_prefix = "You are in"
 
+/datum/ai_api_tool/awareness/sight/search_view/cyborg/get_empty_text(datum/ai_api_brain/brain, query, range)
+	var/datum/ai_api_brain/cyborg/borg_brain = brain
+	return "[..()] [istype(borg_brain) ? borg_brain.note_empty_search(query) : AI_API_SEARCH_ASK_AI_HINT]"
+
 /// Gives the examine text of something the cyborg sees.
 /datum/ai_api_tool/awareness/sight/examine/cyborg
 	name = "cyborg_examine"

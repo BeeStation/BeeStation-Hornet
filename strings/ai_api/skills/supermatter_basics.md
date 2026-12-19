@@ -6,6 +6,9 @@ audience: both
 
 Every station map (Box, Meta, Kilo, Delta, Cardinal, Flan, Rad, Echo) has exactly one main crystal, `supermatter crystal` (a shard on some variants), in the area `Supermatter Engine` (Flan: `Supermatter Engine Room`), inside the airlocked `Supermatter Chamber`. Other skills: `supermatter_startup_*` (one per map group, see your skill index), `supermatter_monitoring`, `supermatter_emergency`. For pumps, filters and gas basics see `atmospherics_basics`.
 
+## When to start it (the AI decides; cyborgs only follow orders)
+The supermatter is dangerous: nobody starts or sets it up unprompted. The AI orders the startup only when station power is low and will not recover, and only after a human agrees. Ask on the Engineering channel, or Common if no engineer is on. A yes from an engineer or a command member counts, or from anyone if no engineers are on. Then order a cyborg with `assign_job`. A cyborg never starts it, or touches its vents, scrubbers, pumps or emitters, without that order. Without a yes, do not start it: keep checking the power and tell the planner if it worsens.
+
 ## Lasers and the loop (engineer know-how)
 - **The default pipe layout supports only 1 emitter (laser) firing.** More than one adds power faster than the loop cools it, and the crystal delaminates easily. Run one emitter, never all.
 - **Pumps on the cooling loop slow it.** See "Upgrading the setup" below.

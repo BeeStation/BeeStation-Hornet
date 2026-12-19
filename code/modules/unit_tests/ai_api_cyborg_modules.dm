@@ -4,14 +4,27 @@
 /datum/ai_api_brain/borg_module_test_brain/can_act()
 	return TRUE
 
-/// How long a model change takes to finish, in deciseconds: the borg is locked down until then.
-#define BORG_MODEL_TRANSFORM_WAIT (5 SECONDS)
+/// Ticks after a model change before its animation has locked the cyborg down.
+#define BORG_MODEL_TRANSFORM_START_WAIT 2
+/// Most ticks a model change animation can take; the real one is about 30.
+#define BORG_MODEL_TRANSFORM_MAX_WAIT 100
+
+/**
+ * Waits for the asynchronous model change animation of the cyborg to release it, and no longer. The change locks the
+ * cyborg down while it plays and a test that ends first leaves a half-built robot behind.
+ */
+/datum/unit_test/proc/wait_for_borg_model_transform(mob/living/silicon/robot/borg)
+	sleep(BORG_MODEL_TRANSFORM_START_WAIT)
+	for(var/tick in 1 to BORG_MODEL_TRANSFORM_MAX_WAIT)
+		if(!HAS_TRAIT(borg, TRAIT_NO_TRANSFORM))
+			return
+		sleep(1)
 
 /// Creates an engineering cyborg with its RCD in hand. Returns the cyborg; the RCD is the cyborg's active item.
 /datum/unit_test/proc/allocate_engineering_borg_with_rcd()
 	var/mob/living/silicon/robot/borg = allocate(/mob/living/silicon/robot, run_loc_floor_bottom_left)
 	borg.model.transform_to(/obj/item/robot_model/engineering)
-	sleep(BORG_MODEL_TRANSFORM_WAIT)
+	wait_for_borg_model_transform(borg)
 	var/obj/item/construction/rcd/rcd = locate(/obj/item/construction/rcd) in borg.model.modules
 	TEST_ASSERT_NOTNULL(rcd, "The engineering model must hold an RCD.")
 	TEST_ASSERT(borg.activate_module(rcd), "The RCD must go into a module slot.")
@@ -70,4 +83,5 @@
 	TEST_ASSERT(!result.is_error, "A unique name prefix must pick the option: [result.text]")
 	TEST_ASSERT_EQUAL(rcd.construction_mode, RCD_FLOORWALL, "The RCD must build floors and walls again.")
 
-#undef BORG_MODEL_TRANSFORM_WAIT
+#undef BORG_MODEL_TRANSFORM_START_WAIT
+#undef BORG_MODEL_TRANSFORM_MAX_WAIT

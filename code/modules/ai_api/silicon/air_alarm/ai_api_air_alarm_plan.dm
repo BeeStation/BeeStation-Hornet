@@ -38,6 +38,14 @@
 	return !isnull(wanted_gases) || !isnull(wanted_widenet) || !isnull(wanted_scrub_mode) || !isnull(wanted_direction) \
 		|| !isnull(wanted_checks) || !isnull(wanted_internal) || !isnull(wanted_external) || !isnull(wanted_mode)
 
+/// Returns whether the plan switches vents to siphon or sets their internal pressure to 0: what pulls a supermatter chamber down without coolant.
+/datum/ai_api_air_alarm_plan/proc/changes_vents_to_drain()
+	return wanted_direction == ATMOS_DIRECTION_SIPHONING || (!isnull(wanted_internal) && wanted_internal == 0)
+
+/// Returns whether the plan makes scrubbers siphon or scrub every gas.
+/datum/ai_api_air_alarm_plan/proc/changes_scrubbers_to_drain()
+	return wanted_scrub_mode == ATMOS_DIRECTION_SIPHONING || (islist(wanted_gases) && length(wanted_gases) >= length(get_gas_paths()))
+
 /// Reads the arguments of the call. Returns null if they are fine, else the reason for the model.
 /datum/ai_api_air_alarm_plan/proc/parse(list/input, datum/ai_api_handle_table/handles, list/area_devices)
 	var/problem = parse_devices(input?["devices"], handles, area_devices)

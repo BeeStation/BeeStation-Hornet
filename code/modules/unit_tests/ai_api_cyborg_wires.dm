@@ -1,8 +1,3 @@
-/// How long a model change takes to finish, in deciseconds: the borg is locked down until then.
-#define WIRES_TEST_MODEL_WAIT (5 SECONDS)
-/// Longer than a cyborg's click cooldown, in deciseconds.
-#define WIRES_TEST_CLICK_WAIT (2 SECONDS)
-
 /// A brain that is always allowed to act, so the wire tool can run against a cyborg without a request.
 /datum/ai_api_brain/borg_wires_test_brain
 
@@ -13,7 +8,7 @@
 /datum/unit_test/proc/allocate_wire_borg(turf/spot)
 	var/mob/living/silicon/robot/borg = allocate(/mob/living/silicon/robot, spot)
 	borg.model.transform_to(/obj/item/robot_model/engineering)
-	sleep(WIRES_TEST_MODEL_WAIT)
+	wait_for_borg_model_transform(borg)
 	var/obj/item/screwdriver = locate(/obj/item/screwdriver) in borg.model.modules
 	var/obj/item/cutters = locate(/obj/item/wirecutters) in borg.model.modules
 	var/obj/item/multitool = locate(/obj/item/multitool) in borg.model.modules
@@ -58,7 +53,7 @@
 	TEST_ASSERT(airlock.canAIControl(), "The AI must control the door again.")
 	result = tool.execute(brain, list("target" = target, "action" = AI_API_WIRES_ACTION_MEND, "wire" = ai_color))
 	TEST_ASSERT(result.is_error, "Mending a wire that is not cut must fail with an explanation: [result.text]")
-	sleep(WIRES_TEST_CLICK_WAIT) // The cyborg's click cooldown from opening the panel.
+	sleep(2 SECONDS) // The cyborg's click cooldown from opening the panel.
 	result = tool.execute(brain, list("target" = target, "action" = AI_API_WIRES_ACTION_PANEL_CLOSE))
 	TEST_ASSERT(!result.is_error && !airlock.panel_open, "Closing the panel must work: [result.text]")
 
@@ -79,6 +74,3 @@
 	result = tool.execute(brain, list("target" = "[far_spot.x],[far_spot.y]", "action" = AI_API_WIRES_ACTION_PANEL_OPEN))
 	TEST_ASSERT(result.is_error, "A door out of reach or sight must be refused: [result.text]")
 	TEST_ASSERT(!airlock.panel_open, "A refused action must not open the panel.")
-
-#undef WIRES_TEST_MODEL_WAIT
-#undef WIRES_TEST_CLICK_WAIT

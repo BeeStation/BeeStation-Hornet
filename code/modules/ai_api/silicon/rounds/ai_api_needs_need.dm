@@ -32,6 +32,8 @@
 	/// For a hull breach, the place of the space turf that leaks as list(x, y, z), or null for every other need. The need's target is the floor beside it.
 	/// Kept as a place and not as the turf, because a turf that changes type is a new datum.
 	var/list/breach_place
+	/// TRUE for dangerous work (supermatter setup or startup, engines, venting, plasma). A cyborg is never offered it and cannot take it: only the AI orders it, with assign_job.
+	var/ai_order_only = FALSE
 	/// How many cyborgs said they could not find this need.
 	var/not_found_reports = 0
 	/// world.time until which the need is not offered, after a cyborg could not find it.

@@ -2,6 +2,8 @@
 #define AI_API_SM_DONE "DONE"
 #define AI_API_SM_MISSING "MISSING"
 #define AI_API_SM_WARNING "WARNING"
+/// A step that must not be done yet because something before it is not working.
+#define AI_API_SM_WAIT "WAIT"
 /// Marks the first step that is MISSING.
 #define AI_API_SM_NEXT "NEXT"
 /// Most turfs of the crystal's room that the checklist walks through to find the chamber's vents.

@@ -1,16 +1,16 @@
-/// Steps 11 to 15 of the checklist: the waste pumps, the filters, the chamber air, the emitters and the crystal's vitals.
+/// Steps 9 to 15 of the checklist: the waste pumps, the filters, the chamber air, (the chamber air alarm, in sm_alarm), the emitters and the crystal's vitals.
 
 /// Gases the chamber must not hold much of, by path.
 GLOBAL_LIST_INIT(ai_api_sm_hazard_gases, list(/datum/gas/plasma, /datum/gas/tritium, /datum/gas/carbon_dioxide, /datum/gas/water_vapor, /datum/gas/bz, /datum/gas/nitrium))
 
-/// Step 11: the pumps that pull waste gas out of the chamber toward the filters are on.
+/// Step 9: the pumps that pull waste gas out of the chamber toward the filters are on.
 /datum/ai_api_sm_checker/proc/check_waste_pumps()
 	var/list/pumps = engine.get_waste_pumps()
 	if(!length(pumps))
 		return new /datum/ai_api_sm_step("Waste pumps", AI_API_SM_DONE, "no separate waste pump: the scrubbers' pipes feed the filters directly.")
 	return pump_step("Waste pumps", pumps, "")
 
-/// Step 12: each filter is on, set to nitrogen only, and has its outputs connected.
+/// Step 10: each filter is on, set to nitrogen only, and has its outputs connected.
 /datum/ai_api_sm_checker/proc/check_filters()
 	var/list/filters = engine.get_devices(/obj/machinery/atmospherics/components/trinary/filter)
 	if(!length(filters))
@@ -40,7 +40,7 @@ GLOBAL_LIST_INIT(ai_api_sm_hazard_gases, list(/datum/gas/plasma, /datum/gas/trit
 	var/detail = length(wrong) ? "[english_list(wrong.Copy(1, min(length(wrong), AI_API_SM_MAX_LISTED) + 1), nothing_text = "")]." : "[length(filters)] filters on, set to nitrogen."
 	return new /datum/ai_api_sm_step("Filters", length(wrong) ? AI_API_SM_MISSING : AI_API_SM_DONE, detail, fixes)
 
-/// Step 13: the chamber's pressure is sane and its gas is not full of fuel or waste gases.
+/// Step 11: the chamber's pressure is sane and its gas is not full of fuel or waste gases.
 /datum/ai_api_sm_checker/proc/check_chamber_air()
 	var/datum/gas_mixture/air = engine.crystal.loc?.return_air()
 	if(!air || air.total_moles() <= 0)
@@ -72,7 +72,7 @@ GLOBAL_LIST_INIT(ai_api_sm_hazard_gases, list(/datum/gas/plasma, /datum/gas/trit
 		return new /datum/ai_api_sm_step("Emitters", AI_API_SM_WARNING, "no welded emitter near the crystal.")
 	var/blocked = FALSE
 	for(var/datum/ai_api_sm_step/step as anything in steps)
-		if(step.status == AI_API_SM_MISSING)
+		if(step.status == AI_API_SM_MISSING || step.status == AI_API_SM_WAIT)
 			blocked = TRUE
 	var/list/active = list()
 	var/list/idle = list()

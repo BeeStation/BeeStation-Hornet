@@ -122,6 +122,7 @@
 		/datum/ai_api_tool/silicon_speech/listeners,
 		/datum/ai_api_tool/silicon_speech/pda_send,
 		/datum/ai_api_tool/awareness/camera_search,
+		/datum/ai_api_tool/awareness/area_search,
 		/datum/ai_api_tool/awareness/records/security_record,
 		/datum/ai_api_tool/silicon_speech/announce,
 		/datum/ai_api_tool/silicon_speech/state_laws,

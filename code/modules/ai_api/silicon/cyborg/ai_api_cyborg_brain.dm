@@ -98,6 +98,7 @@
 		// Sight and doors
 		/datum/ai_api_tool/awareness/sight/look/cyborg,
 		/datum/ai_api_tool/awareness/sight/search_view/cyborg,
+		/datum/ai_api_tool/awareness/area_search/cyborg,
 		/datum/ai_api_tool/awareness/sight/examine/cyborg,
 		/datum/ai_api_tool/awareness/control/door_control/cyborg,
 		/datum/ai_api_tool/check_handles,

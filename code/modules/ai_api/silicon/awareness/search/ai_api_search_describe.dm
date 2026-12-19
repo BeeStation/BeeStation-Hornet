@@ -63,7 +63,11 @@
 		return null
 	return length(note) > AI_API_SEARCH_NOTE_MAX_LENGTH ? "[copytext(note, 1, AI_API_SEARCH_NOTE_MAX_LENGTH)]..." : note
 
-/// Returns the state of a machine as a camera or a look shows it: unpowered, broken, emagged. Null if nothing is wrong.
+/// Returns the pressure a canister's gauge shows, so a full one is told from an empty one.
+/datum/ai_api_tool/awareness/camera_search/proc/describe_canister(obj/machinery/portable_atmospherics/canister/canister)
+	return "[round(canister.air_contents.return_pressure())] kPa"
+
+/// Returns the state of a machine as a camera or a look shows it: unpowered, broken, emagged, or a canister's pressure. Null if there is nothing to say.
 /datum/ai_api_tool/awareness/camera_search/proc/describe_machine(obj/machinery/machine)
 	var/list/states = list()
 	if(machine.machine_stat & NOPOWER)
@@ -72,4 +76,6 @@
 		states += "broken"
 	if(machine.obj_flags & EMAGGED)
 		states += "emagged"
+	if(istype(machine, /obj/machinery/portable_atmospherics/canister))
+		states += describe_canister(machine)
 	return length(states) ? states.Join(", ") : null
