@@ -1,15 +1,14 @@
 // Which mind hears which event. The game's hooks all end at the front desk's queue_event(), so the routing is decided here, by kind:
 // law changes, antagonist goals, objectives, core damage, watches and overdue or failed jobs go to the planner (after a short wait,
-// so wakes that are close together go in one wave), and the front desk keeps a one-line copy that never wakes it. Everything else is
-// the front desk's: radio, the rounds digest, cyborg questions and idle cyborgs, supermatter checklist changes and ordinary job pings.
+// so wakes that are close together go in one wave). Each event has one recipient: the front desk gets no copy of a planner event.
+// Everything else is the front desk's: radio, the rounds digest, cyborg questions and idle cyborgs, supermatter checklist changes and ordinary job pings.
 
-/// Sends an event to the planner when its kind belongs to it. Returns the event the front desk got, if any. Without a planner this is the plain queue.
+/// Sends an event to the planner when its kind belongs to it, and to nobody else. Returns the planner's event. Without a planner this is the plain queue.
 /datum/ai_api_brain/ai/queue_event(kind, text)
 	if(!planner || !is_planner_event(kind, text))
 		return ..()
 	if(planner.is_available())
-		planner.queue_event(kind, text)
-		return queue_planner_info(kind, text)
+		return planner.queue_event(kind, text)
 	// The planner is paused: the front desk carries on alone and sees the event as it would have without a planner.
 	if(kind in AI_API_TIERS_BUSY_QUEUED_KINDS)
 		planner.queue_event(kind, text)
@@ -28,18 +27,6 @@
 		if(findtext(text, failed_mark))
 			return TRUE
 	return FALSE
-
-/// Gives the front desk a one-line copy of an event the planner got. It never starts a request on its own.
-/datum/ai_api_brain/ai/proc/queue_planner_info(kind, text)
-	var/line = copytext(text, 1, findtext(text, "\n") || 0)
-	line = copytext(line, 1, AI_API_TIERS_INFO_MAX_LENGTH + 1)
-	var/datum/ai_api_event/info = queue_event(AI_API_EVENT_PLANNER_INFO, "[kind]: [line] (your planner handles this)")
-	if(!info)
-		return null
-	info.info_only = TRUE
-	info.priority = AI_API_PRIORITY_LOW
-	trim_info_events()
-	return info
 
 /// Keeps at most AI_API_TIERS_INFO_MAX_EVENTS information events waiting, dropping the oldest.
 /datum/ai_api_brain/ai/proc/trim_info_events()

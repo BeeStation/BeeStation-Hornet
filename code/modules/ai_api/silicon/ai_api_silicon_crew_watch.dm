@@ -39,6 +39,7 @@
 	check_manifest_changes()
 	tick_rounds()
 	tick_power_watch()
+	tick_idle_duties()
 
 /// Returns the crew record names with their job, as an assoc list.
 /datum/ai_api_brain/ai/proc/get_manifest_snapshot()

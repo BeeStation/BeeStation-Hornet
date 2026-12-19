@@ -19,7 +19,7 @@
 	planner.pawn = null
 	qdel(front_desk)
 
-/// Checks which kinds of events go to the planner, that the front desk keeps only an information copy that never wakes it, and that game events stay with the front desk.
+/// Checks which kinds of events go to the planner and only to it, that game events stay with the front desk, and that a paused planner leaves its events to the front desk.
 /datum/unit_test/ai_api_tiers_routing
 
 /datum/unit_test/ai_api_tiers_routing/Run()
@@ -32,18 +32,21 @@
 		planner.events.Cut()
 		front_desk.queue_event(kind, "text of [kind]")
 		TEST_ASSERT_EQUAL(length(planner.events), 1, "The planner must get [kind].")
-		TEST_ASSERT_EQUAL(length(front_desk.events), 1, "The front desk must get one copy of [kind].")
-		var/datum/ai_api_event/info = front_desk.events[1]
-		TEST_ASSERT_EQUAL(info.kind, AI_API_EVENT_PLANNER_INFO, "The front desk copy of [kind] must be information.")
-		TEST_ASSERT(info.info_only, "The copy of [kind] must be marked information only.")
-		info.queued_at = REALTIMEOFDAY - AI_API_TIERS_INFO_LIFETIME + 1
-		TEST_ASSERT(!front_desk.is_gather_done(), "An information event must never start a request on its own.")
+		TEST_ASSERT_EQUAL(length(front_desk.events), 0, "The front desk must get no copy of [kind]: one event, one recipient.")
 	front_desk.events.Cut()
 	planner.events.Cut()
 	front_desk.queue_event(AI_API_EVENT_RADIO, "<radio>hello</radio>")
 	front_desk.queue_event(AI_API_EVENT_CREW, "someone died")
 	TEST_ASSERT_EQUAL(length(front_desk.events), 2, "Radio and crew events stay with the front desk.")
 	TEST_ASSERT_EQUAL(length(planner.events), 0, "The planner must not hear the game.")
+	// A paused planner: the front desk carries on and gets the event itself.
+	front_desk.events.Cut()
+	planner.events.Cut()
+	planner.paused = TRUE
+	front_desk.queue_event(AI_API_EVENT_WATCH, "watch fired")
+	TEST_ASSERT_EQUAL(length(planner.events), 0, "A paused planner is not given a watch.")
+	TEST_ASSERT(length(front_desk.events) >= 1, "The front desk must get the event of a paused planner.")
+	planner.paused = FALSE
 	ai_api_tiers_test_release(front_desk, planner)
 
 /// Checks that information events expire, and that they ride along with a request that is sent anyway.
@@ -55,7 +58,7 @@
 	var/datum/ai_api_brain/ai/front_desk = pair[1]
 	var/datum/ai_api_brain/ai/planner/planner = pair[2]
 	for(var/count in 1 to AI_API_TIERS_INFO_MAX_EVENTS + 5)
-		front_desk.queue_event(AI_API_EVENT_WATCH, "watch [count]")
+		planner.note_planner_told_cyborgs("told [count]")
 	TEST_ASSERT_EQUAL(length(front_desk.events), AI_API_TIERS_INFO_MAX_EVENTS, "The front desk keeps at most [AI_API_TIERS_INFO_MAX_EVENTS] information events.")
 	var/datum/ai_api_event/old = front_desk.events[1]
 	old.queued_at = REALTIMEOFDAY - AI_API_TIERS_INFO_LIFETIME - 1
@@ -102,6 +105,8 @@
 	for(var/routine_tool in list("say_radio", "door_control", "sleeper", "job", "assign_job", "memory", "report_issue", "tell_planner", "look", "camera_track"))
 		TEST_ASSERT(front_desk.tools_by_name[routine_tool], "The front desk must have [routine_tool].")
 	TEST_ASSERT(!planner.tools_by_name["tell_planner"], "The planner does not tell itself.")
+	for(var/speech_tool in list("say_radio", "say_holopad", "announce", "state_laws", "say_deadchat", "pda_send"))
+		TEST_ASSERT(!planner.tools_by_name[speech_tool], "The planner never speaks in game: it must not have [speech_tool].")
 	TEST_ASSERT(!front_desk.tools_by_name["tell_front_desk"], "The front desk has no tell_front_desk.")
 	var/datum/ai_api_tool_result/unknown = front_desk.run_tool(list("name" = "no_such_tool", "input" = list()))
 	TEST_ASSERT(unknown.is_error && unknown.text != AI_API_TIERS_PLANNER_ONLY_TEXT, "An unknown tool is not blamed on the planner.")
@@ -390,11 +395,7 @@
 	TEST_ASSERT(findtext(decision.text, "Modules in use:") && findtext(decision.text, "Threat signs:") && findtext(decision.text, "Alert level:"), "The decision shows the counts, threats and alert level.")
 	front_desk.hear_binary(borg, "hello?")
 	TEST_ASSERT_EQUAL(length(planner.events), 1, "The same cyborg asking again within the cooldown must not wake the planner twice.")
-	var/found_info = FALSE
-	for(var/datum/ai_api_event/event as anything in front_desk.events)
-		if(event.kind == AI_API_EVENT_PLANNER_INFO && findtext(event.text, AI_API_EVENT_MODULE_DECISION))
-			found_info = TRUE
-	TEST_ASSERT(found_info, "The front desk must be told its planner handles the module decision.")
+	TEST_ASSERT_EQUAL(length(front_desk.events), 0, "The front desk must not hear a question the planner has.")
 	ai_api_tiers_test_release(front_desk, planner)
 
 /// Checks the module counts, and the words that count as a threat sign.

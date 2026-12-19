@@ -68,6 +68,7 @@
 #include "ai_api_skills.dm"
 #include "ai_api_tickets.dm"
 #include "ai_api_tiers.dm"
+#include "ai_api_planner_link.dm"
 #include "ai_api_thinking.dm"
 #include "ai_api_trap.dm"
 #include "ai_api_tool_schemas.dm"

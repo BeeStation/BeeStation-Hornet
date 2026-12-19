@@ -23,6 +23,7 @@
 
 /datum/ai_api_brain/cyborg/process(delta_time)
 	refresh_ai_link()
+	take_guide_from_ai()
 	track_idle()
 	return ..()
 

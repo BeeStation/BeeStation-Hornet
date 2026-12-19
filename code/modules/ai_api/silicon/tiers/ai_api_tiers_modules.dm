@@ -1,33 +1,36 @@
 // The module decision. A cyborg with no model asks its AI which module to take. The front desk must not answer that itself: the
 // planner is woken at once with what it needs to choose well (modules in use, threat signs, the alert level), and the front desk
-// is told to have the cyborg stand by. The cyborg is found by its state (no model), never by the words it said.
+// does not hear the cyborg's line while the planner has it. The cyborg is found by its state (no model), never by the words it said.
 
 /// When each cyborg last asked, as an assoc list of the cyborg's weakref to world.time. Held by the front desk.
 /datum/ai_api_brain/ai/var/list/module_ask_times = list()
 
-/// A modelless cyborg of this AI that speaks on Binary has its question sent to the planner.
+/// A modelless cyborg of this AI that speaks on Binary has its question sent to the planner, and only to it: the front desk does not hear that line.
 /datum/ai_api_brain/ai/hear_binary(mob/living/speaker, raw_message)
-	ask_planner_about_module(speaker)
+	if(ask_planner_about_module(speaker))
+		return
 	return ..()
 
 /// Wakes the planner with the module decision when the speaker is a cyborg of this AI that has no model, at most once per cooldown per cyborg.
+/// Returns TRUE if the planner has the cyborg's line (new or pending within the cooldown), so the front desk must not hear it as well.
 /datum/ai_api_brain/ai/proc/ask_planner_about_module(mob/living/speaker)
 	if(tier_role != AI_API_TIER_FRONT_DESK || !planner || !pawn || !iscyborg(speaker))
-		return
+		return FALSE
 	var/mob/living/silicon/robot/borg = speaker
 	if(borg.connected_ai != pawn || !ai_api_tiers_is_modelless(borg))
-		return
+		return FALSE
 	var/datum/weakref/borg_ref = WEAKREF(borg)
 	var/last_ask = module_ask_times[borg_ref]
-	if(last_ask && world.time - last_ask < AI_API_TIERS_MODULE_ASK_COOLDOWN)
-		return
-	module_ask_times[borg_ref] = world.time
-	queue_event(AI_API_EVENT_MODULE_DECISION, get_module_decision_text(borg))
+	if(!last_ask || world.time - last_ask >= AI_API_TIERS_MODULE_ASK_COOLDOWN)
+		module_ask_times[borg_ref] = world.time
+		queue_event(AI_API_EVENT_MODULE_DECISION, get_module_decision_text(borg))
+	// A paused planner leaves the decision with the front desk, which then hears the line.
+	return planner.is_available()
 
 /// Returns the event text that asks the planner to choose a module for the cyborg: a one-line summary, then the data it decides with.
 /datum/ai_api_brain/ai/proc/get_module_decision_text(mob/living/silicon/robot/borg)
 	var/borg_name = escape_untrusted_text(borg.real_name, AI_API_SILICON_MAX_NAME_LENGTH)
-	var/list/lines = list("[borg_name] has no module and asks which to take: decide, and tell it on Binary.")
+	var/list/lines = list("[borg_name] has no module and asks which to take: decide, and tell it with planner_to_cyborgs.")
 	lines += "Modules in use: [ai_api_tiers_describe_module_counts(borg)]."
 	lines += "Alert level: [SSsecurity_level.get_current_level_as_text()]."
 	var/list/signs = get_threat_signs()

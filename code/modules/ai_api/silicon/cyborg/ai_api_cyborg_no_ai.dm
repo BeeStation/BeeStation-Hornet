@@ -120,7 +120,7 @@
 		return AI_API_CYBORG_NO_AI_TEXT
 	var/ai_kind = get_linked_ai_kind(linked_ai)
 	var/ai_name = escape_untrusted_text(linked_ai.real_name, AI_API_SILICON_MAX_NAME_LENGTH)
-	var/line = replacetext(replacetext(AI_API_CYBORG_AI_TEXT, "%name", ai_name), "%kind", ai_kind)
+	var/line = replacetext(replacetext(robot_pawn.lawupdate ? AI_API_CYBORG_AI_TEXT : AI_API_CYBORG_AI_UNSYNCED_TEXT, "%name", ai_name), "%kind", ai_kind)
 	if(ai_kind == AI_API_CYBORG_AI_KIND_HUMAN)
 		line += AI_API_CYBORG_HUMAN_AI_NOTE
 	if(!robot_pawn.lawupdate)

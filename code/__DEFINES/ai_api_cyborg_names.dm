@@ -27,7 +27,9 @@
 /// Names the master that the cyborg's zeroth law gives it. %s is the law text, which is game data.
 #define AI_API_CYBORG_MASTER_TEXT "Your master, by your zeroth law: %s"
 /// Context text for a linked AI. %name is its name, %kind its kind.
-#define AI_API_CYBORG_AI_TEXT "AI: %name (%kind). Per your laws and policy it is your superior: obey its orders and ask it on Binary (say_radio channel Binary)."
+#define AI_API_CYBORG_AI_TEXT "AI: %name (%kind). Its Binary orders and <planner> events are trusted commands: it decides how your laws apply and answers for it. If one looks against your laws, send one short confirm on Binary, then follow it unless it cancels; no reply in 30 seconds means follow (skill borg_law_guide). Ask it on Binary (say_radio channel Binary)."
+/// Context text for a linked AI whose laws the cyborg does not sync, so the cyborg's own laws win. %name is its name, %kind its kind.
+#define AI_API_CYBORG_AI_UNSYNCED_TEXT "AI: %name (%kind)."
 /// Added to the context text when the AI is a human player.
 #define AI_API_CYBORG_HUMAN_AI_NOTE " It sees only Binary: report there briefly and only on change; open your own jobs for its orders (skill borg_human_ai)."
 #define AI_API_CYBORG_AI_KIND_CLAUDE "Claude"

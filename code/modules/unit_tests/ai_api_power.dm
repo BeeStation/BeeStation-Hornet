@@ -125,6 +125,20 @@
 	assert_error(/datum/ai_api_tool/awareness/power/cable_scan, list(), "AI")
 	assert_error(/datum/ai_api_tool/awareness/power/trace, list("target" = "here"), "AI")
 
+/// Checks that a cable end under a grille is expected, as it electrifies the grille, and one on bare floor is a loose end.
+/datum/unit_test/ai_api_power/grille_cable_end
+
+/datum/unit_test/ai_api_power/grille_cable_end/Run()
+	. = ..()
+	var/obj/structure/cable/bare = lay_cable(AI_API_POWER_TEST_FIRST_STEP)
+	var/obj/structure/cable/under_grille = lay_cable(AI_API_POWER_TEST_LAST_STEP)
+	allocate(/obj/structure/grille, get_turf(under_grille))
+	var/datum/ai_api_tool/awareness/power/cable_scan/scan_tool = allocate(/datum/ai_api_tool/awareness/power/cable_scan/cyborg)
+	TEST_ASSERT(scan_tool.is_loose_end(bare), "A cable end on bare floor must be reported as a loose end.")
+	TEST_ASSERT(!scan_tool.is_loose_end(under_grille), "A cable end under a grille must not be reported as a loose end.")
+	TEST_ASSERT(ai_api_cable_end_expected(get_turf(under_grille)), "A turf with a grille must expect a cable end.")
+	TEST_ASSERT(!ai_api_cable_end_expected(get_turf(bare)), "A bare floor turf must not expect a cable end.")
+
 #undef AI_API_POWER_TEST_UNKNOWN
 #undef AI_API_POWER_TEST_EXPOSED
 #undef AI_API_POWER_TEST_FIRST_STEP

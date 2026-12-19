@@ -7,7 +7,7 @@ audience: ai
 ## Relationship to the AI
 - A cyborg can be **slaved** to an AI (`connected_ai`). A slaved cyborg with `lawupdate` on copies the laws of its AI (lawsync) whenever the AI's laws change. If the AI has a zeroth law, the cyborg gets the borg version of it instead.
 - When the AI is malf, every cyborg slaved to it with law sync on has its law 0 "Accomplish your AI's objectives at all costs", so it serves the AI's objectives and law 0 overrides its other laws.
-- Under policy, a slaved cyborg defers to its master AI on law interpretation and actions, unless their commands conflict with its laws.
+- A slaved, lawsynced cyborg trusts its master AI on law interpretation and actions: you answer for how its laws apply. If your order looks against its laws, it sends you a short confirm on Binary, then follows it unless you cancel (about 30 seconds without a reply counts as yes). Cyborgs that are unlinked, unsynced or have another master keep their own laws first.
 - An unslaved cyborg ("scrambled codes", often rogue or made by antagonists) cannot be controlled by an AI or the robotics console.
 - You can talk to cyborgs privately on binary (`:b`, say_radio channel Binary, `to` the cyborg's name or "all"). Crew cannot hear it, but other silicons can (rogue or emagged cyborgs, other AIs' cyborgs, pAIs).
 - You can see your cyborgs' health, charge, model, location and status in your status list.

@@ -1,5 +1,5 @@
 // Which tools each mind has. The AI's one tool list is filtered per mind, not duplicated: the front desk has the routine tools,
-// the planner has every tool. A call to something only the planner may do is refused with a text that says how to ask for it.
+// the planner has every tool except speech in game. A call to something only the planner may do is refused with a text that says how to ask for it.
 
 /// Returns the typepaths of the tools only the planner has: watches, rounds, reflexes, malfunction tools (the factory included), turrets and the shuttle.
 /proc/ai_api_tiers_planner_only_tool_types()
@@ -14,12 +14,34 @@
 	)
 	return planner_only_types + subtypesof(/datum/ai_api_tool/malf)
 
-/// Returns the tool types a mind has out of all of them: the planner gets every tool, the front desk the routine ones. A solo AI gets all.
+/// Returns the typepaths of the tools only the planner has to talk to the crew or the silicons in game: it never speaks, so it has none of these.
+/proc/ai_api_tiers_planner_speech_tool_types()
+	var/static/list/speech_types = list(
+		/datum/ai_api_tool/silicon_speech/say_radio,
+		/datum/ai_api_tool/silicon_speech/say_holopad,
+		/datum/ai_api_tool/silicon_speech/announce,
+		/datum/ai_api_tool/silicon_speech/state_laws,
+		/datum/ai_api_tool/silicon_speech/say_deadchat,
+		/datum/ai_api_tool/silicon_speech/pda_send,
+		/datum/ai_api_tool/set_law_guide,
+	)
+	return speech_types
+
+/// Returns the tools the planner has to talk to its linked cyborgs, which are not speech in game. Add the typepath of planner_to_cyborgs here.
+/proc/ai_api_tiers_planner_extra_tool_types()
+	var/static/list/extra_types = list(
+		/datum/ai_api_tool/tiers/tell_front_desk,
+		/datum/ai_api_tool/planner_to_cyborgs,
+		/datum/ai_api_tool/set_duties,
+	)
+	return extra_types
+
+/// Returns the tool types a mind has out of all of them: the planner gets every tool but the speech ones, the front desk the routine ones. A solo AI gets all.
 /datum/ai_api_brain/ai/proc/filter_tool_types_for_mind(list/tool_types)
 	if(tier_role == AI_API_TIER_SOLO)
 		return tool_types
 	if(tier_role == AI_API_TIER_PLANNER)
-		return tool_types + /datum/ai_api_tool/tiers/tell_front_desk
+		return (tool_types - ai_api_tiers_planner_speech_tool_types()) + ai_api_tiers_planner_extra_tool_types()
 	var/list/planner_only = ai_api_tiers_planner_only_tool_types()
 	var/list/kept = list()
 	for(var/tool_type in tool_types)

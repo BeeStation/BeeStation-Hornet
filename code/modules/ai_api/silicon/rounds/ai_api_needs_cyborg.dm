@@ -20,11 +20,15 @@
 	var/datum/ai_api_needs_board/board = SSai_api.get_needs_board()
 	board.refresh_if_due()
 	var/list/open = board.get_open_needs(get_model_name(), get_turf(pawn), 1, src)
-	if(!length(open))
+	var/duties_text = get_duties_section()
+	if(!length(open) && !length(get_duty_texts()))
 		return
 	last_need_offer_time = world.time
-	var/datum/ai_api_need/offered = open[1]
-	queue_event(AI_API_EVENT_SYSTEM, "You are idle. Nearest open need: [describe_need(offered)]. Take it with cyborg_take_need(\"[offered.id]\"), or skip it if your laws or your AI say otherwise. Say one line on Binary when you start and one when you finish, nothing in between.")
+	var/need_text = ""
+	if(length(open))
+		var/datum/ai_api_need/offered = open[1]
+		need_text = " Nearest open need: [describe_need(offered)]. Take it with cyborg_take_need(\"[offered.id]\"), or skip it if your laws or your AI say otherwise."
+	queue_event(AI_API_EVENT_SYSTEM, "You are idle. [length(get_duty_texts()) ? "[duties_text]." : ""][need_text] Say one line on Binary when you start and one when you finish, nothing in between.")
 
 /// Returns the need as an escaped line with its distance, such as "N3 medical: Pat is critical in Cargo (12 tiles)".
 /datum/ai_api_brain/cyborg/proc/describe_need(datum/ai_api_need/need)

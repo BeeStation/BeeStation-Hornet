@@ -107,6 +107,7 @@
 		/datum/ai_api_tool/large_search/cyborg,
 		/datum/ai_api_tool/job,
 		/datum/ai_api_tool/ask_ai,
+		/datum/ai_api_tool/set_law_guide,
 		/datum/ai_api_tool/borg_action/rename,
 		/datum/ai_api_tool/borg_action/resist,
 		/datum/ai_api_tool/borg_action/mark_blocked,

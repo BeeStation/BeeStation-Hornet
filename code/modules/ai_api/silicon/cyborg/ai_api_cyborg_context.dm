@@ -18,6 +18,7 @@
 	return list(
 		get_laws_section(),
 		get_connected_ai_text(),
+		get_planner_link_section(),
 		get_malf_ai_section(),
 		get_model_text(),
 		get_module_items_text(),

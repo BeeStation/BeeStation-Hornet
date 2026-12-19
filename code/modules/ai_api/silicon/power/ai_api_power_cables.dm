@@ -108,13 +108,14 @@
 		links++
 	return links
 
-/// Returns TRUE if the cable joins at most one other cable and has no power machine on its tile to end at.
+/// Returns TRUE if the cable joins at most one other cable and has nothing on its tile it is meant to end at: a power machine, or a grille it electrifies.
 /datum/ai_api_tool/awareness/power/cable_scan/proc/is_loose_end(obj/structure/cable/cable)
 	if(count_links(cable) > 1)
 		return FALSE
-	if(locate(/obj/machinery/power) in get_turf(cable))
+	var/turf/place = get_turf(cable)
+	if(locate(/obj/machinery/power) in place)
 		return FALSE
-	return TRUE
+	return !ai_api_cable_end_expected(place)
 
 /// Returns the line about one loose end: where it is, which way it is open and what is next to it.
 /datum/ai_api_tool/awareness/power/cable_scan/proc/describe_loose_end(mob/living/silicon/viewer, datum/ai_api_scan/scan, obj/structure/cable/cable)

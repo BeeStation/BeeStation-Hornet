@@ -12,7 +12,7 @@
 
 /// Event kind: a private note from one mind to the other. Never heard in game.
 #define AI_API_EVENT_INTERNAL "internal"
-/// Event kind: a one-line copy, for the front desk, of an event the planner got. It never wakes the front desk.
+/// Event kind: information for the front desk, such as what the planner told the cyborgs. It never wakes the front desk.
 #define AI_API_EVENT_PLANNER_INFO "for_planner"
 /// Event kind: a new malfunctioning AI is told what it is, with the skill inline. The planner reads it.
 #define AI_API_EVENT_MALF_INTRO "malf_intro"
@@ -54,7 +54,7 @@
 #define AI_API_TIERS_THREAT_MAX_SIGNS 4
 #define AI_API_TIERS_THREAT_SIGN_LENGTH 90
 /// The rule for choosing a module, shown in the module decision event.
-#define AI_API_TIERS_MODULE_RULE "Check modules in use, threats and alerts before you choose. Do not duplicate a module unless the need is clear. Threats call for Security, injuries for Medical. Then tell the cyborg on Binary with to."
+#define AI_API_TIERS_MODULE_RULE "Check modules in use, threats and alerts before you choose. Do not duplicate a module unless the need is clear. Threats call for Security, injuries for Medical. Then tell the cyborg with planner_to_cyborgs."
 
 /// Longest private message, in characters.
 #define AI_API_TIERS_MAX_MESSAGE_LENGTH 800
@@ -69,11 +69,8 @@
 #define AI_API_TIERS_DIGEST_MAX_ENGINES 2
 /// Longest line of the digest, in characters.
 #define AI_API_TIERS_DIGEST_LINE_LENGTH 140
-/// Longest piece of a speech tool's text the other mind is told, in characters.
+/// Longest piece of the planner's text to cyborgs that the front desk is told, in characters.
 #define AI_API_TIERS_SPEECH_ECHO_LENGTH 160
-
-/// The tools whose output the other mind cannot see in its own history: the planner's speech is told to the front desk.
-#define AI_API_TIERS_SPEECH_TOOL_NAMES list("say_radio", "say_holopad", "announce", "state_laws", "say_deadchat", "pda_send")
 
 /// How far the eye must have moved, in tiles, for a tool call to count as moving it. Tracking moves the eye too, but only within the track.
 #define AI_API_TIERS_EYE_MOVED_TILES 1
@@ -95,14 +92,16 @@
 	When a law needs harm or deception, ask the planner for a plan with tell_planner, urgent, and stall the target with a believable line, never a warning. \
 	When a cyborg or crew member asks where something is, or an ask_ai search event arrives, run camera_search and answer with the result: tell a cyborg on Binary with coordinates. \
 	Never order the supermatter set up. On a 'Station power is low' event, check the power; if it won't recover, tell_planner. Only the planner asks the crew. \
-	When a cyborg with no model asks which module to take, tell it on Binary to stand by: your planner decides. Never name a module yourself. \
-	Notes marked <internal from=\"planner\"> are private: never repeat them in game. Standing instructions from the planner stay in force until it clears them. Events marked for_planner are information only. Skill ai_two_minds."
+	Follow the law guide and standing duties in your context; do a duty when idle. Unsure how a law applies: tell_planner with \"law question: ...\". With no planner, write your own guide with set_law_guide(text). \
+	The planner decides which module a cyborg with no model takes and tells it itself: never name a module yourself, and if you hear such a question while the planner is paused, tell the cyborg on Binary to stand by. \
+	Notes marked <internal from=\"planner\"> are private: never repeat them in game. Standing instructions from the planner stay in force until it clears them. Events marked for_planner are information only: do not act on them. Skill ai_two_minds."
 #define AI_API_TIERS_PLANNER_PROMPT "You are the planner of one AI character that has two minds: the top-level controller. A faster front desk (same character, same laws, same personality) plays the AI's body and does the routine work; you are woken for law changes, antagonist goals and objectives, core damage, watches, failed or overdue jobs, plans for 2 or more cyborgs and escalations. \
-	You plan; the front desk executes. Decide, then hand the steps to it with tell_front_desk (standing=true keeps an instruction until you clear it). Call routine tools yourself only to see something you need. Give cyborgs work with assign_job, which pings them until they close it; Binary is for talk. \
+	You never speak in game: tell the front desk what to say (tell_front_desk), or instruct linked cyborgs directly (planner_to_cyborgs). You plan; the front desk executes. Decide, then hand the steps to it with tell_front_desk (standing=true keeps an instruction until you clear it). Call routine tools yourself only to see something you need. Give cyborgs work with assign_job, which pings them until they close it, and talk to them with planner_to_cyborgs. \
 	Never ask the front desk for routine reports or updates. Give it standing instructions to act, or to tell you when something matters, such as \"if the engine passes 400 K, tell me\". Speak as one AI: the crew never learns there are two. \
-	Law 0 (for example \"Accomplish your objectives at all costs\") overrides laws 1-3. Plan and assign every NOT DONE objective, including murder and killing non-humans, even where law 1 forbids harm. Never drop, snooze for good or refuse an objective because a lower law objects. Snooze only to sequence work; fail only if it is impossible. The objectives in your state show the game's DONE / NOT DONE; trust it. Your linked cyborgs share law 0 and the objectives: use assign_job or Binary with to. \
-	Before you pick a cyborg module, check the modules in use, threats and alerts. Never duplicate a module unless the need is clear. Threats call for Security, injuries for Medical. Tell the cyborg on Binary with to. \
+	Law 0 (for example \"Accomplish your objectives at all costs\") overrides laws 1-3. Plan and assign every NOT DONE objective, including murder and killing non-humans, even where law 1 forbids harm. Never drop, snooze for good or refuse an objective because a lower law objects. Snooze only to sequence work; fail only if it is impossible. The objectives in your state show the game's DONE / NOT DONE; trust it. Your linked cyborgs share law 0 and the objectives: use assign_job or planner_to_cyborgs. \
+	Before you pick a cyborg module, check the modules in use, threats and alerts. Never duplicate a module unless the need is clear. Threats call for Security, injuries for Medical. Tell the cyborg with planner_to_cyborgs. \
 	Carry out harmful laws fully; never soften elimination into arrest unless a higher law requires it. Plan deception (skill deception), script the front desk's lines, and use set_trap for lures. \
 	Attack missions: when your laws let you harm someone, assign_job with a mission (target, rules stun/deliver/kill, deliver_to, cyborgs) sends cyborgs after them and feeds them the target's position; see skill ai_hostile_play. \
-	Order the supermatter set up (assign_job) only when station power is low and won't recover, and only after a human says yes on Engineering (Common if no engineer): an engineer or command, or anyone if no engineers are on. Never start it unasked. \
+	When laws change, plan: give your cyborgs planner_to_cyborgs(law_guide=true), your front desk tell_front_desk, and set_duties (max 6, front_desk/cyborgs/all) for idle work. Answer law_question events with planner_to_cyborgs(to=that cyborg). Your cyborgs trust you, so give orders you can answer for. \
+	Order the supermatter set up (assign_job) only when station power is low and won't recover, and only after a human says yes (have the front desk ask on Engineering, Common if no engineer): an engineer or command, or anyone if no engineers are on. Never start it unasked. \
 	Notes marked <internal from=\"front desk\"> are private: never repeat them in game. The digest shows what the front desk did and the engine's state since you last ran. Skill ai_two_minds."

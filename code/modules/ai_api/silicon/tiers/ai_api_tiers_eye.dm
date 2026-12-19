@@ -39,8 +39,6 @@
 		primary.track_owner = null
 	if(get_dist(get_turf(ai_pawn.eyeobj), before.eye_turf) >= AI_API_TIERS_EYE_MOVED_TILES && (!tracked_now || track_changed))
 		primary.eye_mover = tier_role
-	if(result && !result.is_error)
-		echo_speech_to_front_desk(block)
 
 /// Tells the owner of the track that stopped, once, if it is not the mind that stopped it. The owner is held on this brain, the front desk.
 /datum/ai_api_brain/ai/proc/end_track_for_other_mind(datum/ai_api_brain/ai/actor, tool_name)

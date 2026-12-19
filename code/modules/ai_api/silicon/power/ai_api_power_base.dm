@@ -132,3 +132,7 @@ GLOBAL_LIST_EMPTY(ai_api_power_net_ids)
 /// Returns the opening sentences of a result: where the viewer is and what the offsets mean.
 /datum/ai_api_tool/awareness/power/proc/describe_header(mob/living/silicon/viewer)
 	return "[location_prefix] [get_eye_area_name(viewer)]. Offsets are tiles east,north from where you look from."
+
+/// Returns TRUE if a cable ending on this turf is meant to: a grille here (alone or under a window) shocks through the cable on its tile.
+/proc/ai_api_cable_end_expected(turf/place)
+	return !!(locate(/obj/structure/grille) in place)

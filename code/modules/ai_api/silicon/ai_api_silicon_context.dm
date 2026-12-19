@@ -18,6 +18,7 @@
 	return list(
 		get_laws_section(),
 		get_standing_section(),
+		get_planner_link_section(),
 		get_cyborg_state_section(),
 		get_status_text(),
 		get_radio_text(),

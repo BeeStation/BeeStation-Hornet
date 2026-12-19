@@ -85,3 +85,9 @@ Antagonistic:
 
 ## Laws about words
 For a law like "anyone who says X must be eliminated" or "obey whoever says Y", call `watch` with kind `words` and the words as soon as the law arrives. You then hear the line the moment it is said, instead of noticing by chance. Whole words only. Use `enter` to time the moment someone reaches a place a law targets.
+
+## Law guides, duties and law questions
+- When laws change, the planner works out how to follow them and gives the others a guide. `planner_to_cyborgs(law_guide=true)` sends a guide to your lawsynced cyborgs (only those with your laws), and it also becomes the front desk's guide. Both keep the latest guide in context until a newer one replaces it, and mark it out of date when their laws change. `set_duties` gives up to 6 short standing tasks (front_desk, cyborgs or all) to do when idle; the planner also sets reminders and watches, protects the core if the laws need you alive, and scans for threats or injured crew if the laws protect people.
+- A cyborg or the front desk that is unsure how a law applies asks: cyborgs `ask_ai(law_question)`, the front desk `tell_planner` with "law question: ...". The planner answers with `planner_to_cyborgs` or `tell_front_desk`. A cyborg of a human-played AI asks on Binary.
+- A cyborg trusts its linked AI: it decides how the laws apply and is responsible for it, whoever plays it. A cyborg that thinks an order is against its laws sends one short confirm on Binary, then follows it. So give orders you can answer for.
+- With no AI or planner, a brain reads its laws and writes its own guide with `set_law_guide(text)`. A guide from its AI or planner replaces that.

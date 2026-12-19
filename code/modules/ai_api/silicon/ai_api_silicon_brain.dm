@@ -74,7 +74,7 @@
 	var/datum/ai_api_brain/ai/ai_brain = src
 	if(istype(ai_brain) && ai_api_get_malf_datum(ai_brain.pawn))
 		ai_brain.send_malf_intro()
-	queue_event(AI_API_EVENT_LAW_CHANGE, "[AI_API_SILICON_LAW_CHANGE_TEXT] [get_law_priority_text()] [get_reflex_reminder()]")
+	queue_event(AI_API_EVENT_LAW_CHANGE, "[AI_API_SILICON_LAW_CHANGE_TEXT] [get_law_priority_text()] [get_reflex_reminder()][get_law_plan_text()]")
 	SSai_api.log_activity(source_name, AI_API_ACTIVITY_LAW_CHANGE, get_laws_text())
 
 /datum/ai_api_brain/ai/can_act()
@@ -154,6 +154,7 @@
 		/datum/ai_api_tool/awareness/control/machine_click/ai_click,
 		/datum/ai_api_tool/awareness/control/call_shuttle,
 		/datum/ai_api_tool/awareness/control/set_trap,
+		/datum/ai_api_tool/set_law_guide,
 		/datum/ai_api_tool/awareness/control/cancel_shuttle,
 		// Bots
 		/datum/ai_api_tool/awareness/bots/bot_list,
