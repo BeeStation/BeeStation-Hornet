@@ -7,3 +7,6 @@
 
 ///from base of /obj/item/mmi/set_brainmob(): (mob/living/brain/new_brainmob)
 #define COMSIG_MMI_SET_BRAINMOB "mmi_set_brainmob"
+
+///from base of /mob/living/silicon/proc/post_lawchange(): (announce)
+#define COMSIG_SILICON_LAWS_CHANGED "silicon_laws_changed"

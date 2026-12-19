@@ -42,6 +42,9 @@
 	if(!text)
 		return
 
+	if(players == GLOB.player_list)
+		ai_api_relay_announcement(title, text) // A clientless AI is not in the player list.
+
 	if(encode_title && length(title))
 		title = html_encode(title)
 	if(encode_text)
@@ -145,6 +148,9 @@
 	if(!message)
 		return
 
+	if(!players)
+		ai_api_relay_announcement(title, message) // A clientless AI is not in the player list.
+
 	if (html_encode)
 		title = html_encode(title)
 		message = html_encode(message)
@@ -182,6 +188,8 @@
 	else
 		title = "Attention! Security level lowered to [current_level_name]:"
 		message = selected_level.lowering_to_announcement
+
+	ai_api_relay_announcement(title, message) // A clientless AI is not in the player list.
 
 	var/list/level_announcement_strings = list()
 	level_announcement_strings += ANNOUNCEMENT_HEADER(MINOR_ANNOUNCEMENT_TITLE(title))

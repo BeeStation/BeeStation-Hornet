@@ -149,6 +149,7 @@
 
 /mob/living/silicon/robot/flash_act(intensity = 1, override_blindness_check = 0, affect_silicon = 0, visual = 0, type = /atom/movable/screen/fullscreen/flash/static)
 	if(affect_silicon)
+		SEND_SIGNAL(src, COMSIG_AI_API_SILICON_FLASHED) // AI API reflex: lets a Claude cyborg react to being flashed.
 		trigger_malfunction(FALSE)
 		return ..()
 

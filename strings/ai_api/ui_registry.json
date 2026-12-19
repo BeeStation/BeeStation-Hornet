@@ -1,0 +1,5932 @@
+{
+ "types": {
+  "/datum": {
+   "actions": {
+    "change_ui_state": [
+     "new_state"
+    ]
+   },
+   "file": "code/modules/tgui/external.dm",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/datum/achievement_data": {
+   "file": "code/datums/achievements/_achievement_data.dm",
+   "interface": "Achievements",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/action/innate/swap_body": {
+   "actions": {
+    "swap": [
+     "ref"
+    ]
+   },
+   "file": "code/modules/mob/living/carbon/human/species_types/jellypeople.dm",
+   "interface": "SlimeBodySwapper",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/action/martial_info": {
+   "file": "code/datums/martial/_martial.dm",
+   "interface": "MartialInfo",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/admin_player_panel": {
+   "actions": {
+    "check_antagonists": [
+     "who"
+    ],
+    "check_silicon_laws": [
+     "who"
+    ],
+    "follow": [
+     "who"
+    ],
+    "force_cryo": [
+     "who"
+    ],
+    "headset_message": [
+     "who"
+    ],
+    "init_mind": [
+     "who"
+    ],
+    "jail": [
+     "who"
+    ],
+    "jump_to": [
+     "coords",
+     "who"
+    ],
+    "kick": [
+     "who"
+    ],
+    "narrate_to": [
+     "who"
+    ],
+    "open_ban": [
+     "who"
+    ],
+    "open_centcom_bans_database": [
+     "who"
+    ],
+    "open_cyborg_panel": [
+     "who"
+    ],
+    "open_hours": [
+     "who"
+    ],
+    "open_language_panel": [
+     "who"
+    ],
+    "open_logs": [
+     "who"
+    ],
+    "open_notes": [
+     "who"
+    ],
+    "open_player_panel": [
+     "who"
+    ],
+    "open_telemetry": [
+     "who"
+    ],
+    "open_traitor_panel": [
+     "who"
+    ],
+    "open_view_variables": [
+     "who"
+    ],
+    "pm": [
+     "who"
+    ],
+    "revive": [
+     "who"
+    ],
+    "select_player": [
+     "who"
+    ],
+    "send_to_lobby": [
+     "who"
+    ],
+    "set_search_text": [
+     "text",
+     "who"
+    ],
+    "set_update_interval": [
+     "value",
+     "who"
+    ],
+    "smite": [
+     "who"
+    ],
+    "subtle_message": [
+     "who"
+    ],
+    "update": [
+     "who"
+    ]
+   },
+   "file": "code/modules/admin/player_panel.dm",
+   "interface": "PlayerPanel",
+   "restricted": true,
+   "state": [
+    "GLOB.admin_holder_state"
+   ]
+  },
+  "/datum/admin_secrets": {
+   "actions": {
+    "DNA": [],
+    "admin_log": [],
+    "all_light_toggle": [],
+    "allspecies": [],
+    "ancap": [],
+    "animalsentience": [],
+    "anime": [],
+    "aussify": [],
+    "blackout": [],
+    "changebombcap": [],
+    "clear_virus": [],
+    "ctfbutton": [],
+    "custommovement": [],
+    "customportal": [],
+    "delayed_onlyone": [],
+    "delete_virus": [],
+    "dorf": [],
+    "dumbify": [],
+    "eagles": [],
+    "events": [],
+    "fingerprints": [],
+    "flipmovement": [],
+    "floorlava": [],
+    "guns": [],
+    "infinite_sec": [],
+    "list_bombers": [],
+    "list_lawchanges": [],
+    "list_signalers": [],
+    "magic": [],
+    "maint_access_brig": [],
+    "maint_access_engiebrig": [],
+    "manifest": [],
+    "massimmerse": [],
+    "masspurrbation": [],
+    "massremovepurrbation": [],
+    "mentor_log": [],
+    "monkey": [],
+    "moveferry": [],
+    "movelaborshuttle": [],
+    "moveminingshuttle": [],
+    "night_shift_set": [],
+    "onlyone": [],
+    "power": [],
+    "quickpower": [],
+    "randommovement": [],
+    "reset_name": [],
+    "resetmovement": [],
+    "set_name": [],
+    "show_admins": [],
+    "showailaws": [],
+    "tdomereset": [],
+    "togglearrivals": [],
+    "traitor_all": [],
+    "tripleAI": [],
+    "unmassimmerse": [],
+    "unpower": [],
+    "virus": [],
+    "whiteout": []
+   },
+   "file": "code/modules/admin/secrets.dm",
+   "interface": "AdminSecretsPanel",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/antagonist": {
+   "file": "code/modules/antagonists/_common/antag_datum.dm",
+   "interface": "AntagInfoGeneric",
+   "state": [
+    "GLOB.always_state"
+   ],
+   "vars": {
+    "ui_name": "AntagInfoGeneric"
+   }
+  },
+  "/datum/antagonist/abductor/agent": {
+   "file": "code/modules/antagonists/abductor/abductor.dm",
+   "vars": {
+    "ui_name": "AntagInfoAbductorAgent"
+   }
+  },
+  "/datum/antagonist/abductor/scientist": {
+   "file": "code/modules/antagonists/abductor/abductor.dm",
+   "vars": {
+    "ui_name": "AntagInfoAbductorScientist"
+   }
+  },
+  "/datum/antagonist/blob": {
+   "file": "code/modules/antagonists/blob/blob.dm",
+   "vars": {
+    "ui_name": "AntagInfoBlob"
+   }
+  },
+  "/datum/antagonist/brainwashed": {
+   "file": "code/modules/antagonists/brainwashing/brainwashing.dm",
+   "vars": {
+    "ui_name": "AntagInfoBrainwashed"
+   }
+  },
+  "/datum/antagonist/brother": {
+   "file": "code/modules/antagonists/brother/brother.dm",
+   "vars": {
+    "ui_name": "AntagInfoBrother"
+   }
+  },
+  "/datum/antagonist/changeling": {
+   "file": "code/modules/antagonists/changeling/changeling.dm",
+   "vars": {
+    "ui_name": "AntagInfoChangeling"
+   }
+  },
+  "/datum/antagonist/cult": {
+   "file": "code/modules/antagonists/cult/cult.dm",
+   "vars": {
+    "ui_name": "AntagInfoBloodCult"
+   }
+  },
+  "/datum/antagonist/heretic": {
+   "actions": {
+    "research": [
+     "path"
+    ]
+   },
+   "file": "code/modules/antagonists/heretic/heretic_antag.dm",
+   "vars": {
+    "ui_name": "AntagInfoHeretic"
+   }
+  },
+  "/datum/antagonist/holoparasite": {
+   "file": "code/modules/antagonists/holoparasite/holoparasite_antag.dm",
+   "vars": {
+    "ui_name": "AntagInfoHoloparasite"
+   }
+  },
+  "/datum/antagonist/malf_ai": {
+   "file": "code/modules/antagonists/malf_ai/malf_ai.dm",
+   "vars": {
+    "ui_name": "AntagInfoMalf"
+   }
+  },
+  "/datum/antagonist/morph": {
+   "file": "code/modules/antagonists/morph/morph_antag.dm",
+   "vars": {
+    "ui_name": "AntagInfoMorph"
+   }
+  },
+  "/datum/antagonist/nightmare": {
+   "file": "code/modules/antagonists/nightmare/nightmare.dm",
+   "vars": {
+    "ui_name": "AntagInfoNightmare"
+   }
+  },
+  "/datum/antagonist/nukeop": {
+   "file": "code/modules/antagonists/nukeop/nukeop.dm",
+   "vars": {
+    "ui_name": "AntagInfoNukeOp"
+   }
+  },
+  "/datum/antagonist/spider": {
+   "file": "code/modules/antagonists/spider/spider.dm",
+   "vars": {
+    "ui_name": "AntagInfoSpider"
+   }
+  },
+  "/datum/antagonist/traitor": {
+   "actions": {
+    "select_backstory": [
+     "backstory"
+    ]
+   },
+   "file": "code/modules/antagonists/traitor/backstory/traitor_backstory_ui.dm",
+   "vars": {
+    "ui_name": "TraitorBackstoryMenu"
+   }
+  },
+  "/datum/antagonist/vampire": {
+   "file": "code/modules/antagonists/vampire/datum_vampire.dm",
+   "vars": {
+    "ui_name": "AntagInfoVampire"
+   }
+  },
+  "/datum/antagonist/wizard": {
+   "file": "code/modules/antagonists/wizard/wizard.dm",
+   "vars": {
+    "ui_name": "AntagInfoWizard"
+   }
+  },
+  "/datum/banning_panel": {
+   "actions": {
+    "set_ban_type": [
+     "type"
+    ],
+    "set_duration_type": [
+     "type"
+    ],
+    "set_time_units": [
+     "units"
+    ],
+    "submit_ban": [],
+    "toggle_applies_to_admins": [],
+    "toggle_cid": [],
+    "toggle_cryo": [],
+    "toggle_group": [
+     "group"
+    ],
+    "toggle_ip": [],
+    "toggle_key": [],
+    "toggle_role": [
+     "selected_role"
+    ],
+    "toggle_suppressed": [],
+    "toggle_use_last_connection": [],
+    "update_cid": [
+     "cid"
+    ],
+    "update_duration": [
+     "duration"
+    ],
+    "update_ip": [
+     "ip"
+    ],
+    "update_key": [
+     "key"
+    ],
+    "update_reason": [
+     "reason"
+    ]
+   },
+   "file": "code/modules/admin/sql_ban_system.dm",
+   "interface": "BanningPanel",
+   "restricted": true,
+   "state": [
+    "GLOB.admin_holder_state"
+   ]
+  },
+  "/datum/beaker_panel": {
+   "actions": {
+    "spawn": [
+     "spawn_info"
+    ],
+    "spawngrenade": [
+     "grenade_info",
+     "spawn_info"
+    ]
+   },
+   "file": "code/modules/admin/verbs/beakerpanel.dm",
+   "interface": "BeakerPanel",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/borgpanel": {
+   "actions": {
+    "change_cell": [],
+    "remove_cell": [],
+    "rename": [],
+    "set_charge": [],
+    "setmodule": [
+     "module"
+    ],
+    "slavetoai": [
+     "slavetoai"
+    ],
+    "toggle_emagged": [],
+    "toggle_lawupdate": [],
+    "toggle_lockdown": [],
+    "toggle_radio": [
+     "channel"
+    ],
+    "toggle_scrambledcodes": [],
+    "toggle_upgrade": [
+     "upgrade"
+    ]
+   },
+   "file": "code/modules/admin/verbs/borgpanel.dm",
+   "interface": "BorgPanel",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/cellular_emporium": {
+   "actions": {
+    "evolve": [
+     "path"
+    ],
+    "readapt": []
+   },
+   "file": "code/modules/antagonists/changeling/cellular_emporium.dm",
+   "interface": "CellularEmporium",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/centcom_podlauncher": {
+   "actions": {
+    "buildMode": [],
+    "clearBay": [],
+    "clearDropoffTurf": [],
+    "damageCustom": [],
+    "damageGib": [],
+    "editTiming": [
+     "reverse",
+     "timer",
+     "value"
+    ],
+    "effectAnnounce": [],
+    "effectBluespace": [],
+    "effectBurst": [],
+    "effectCircle": [],
+    "effectLimb": [],
+    "effectMissile": [],
+    "effectName": [],
+    "effectOrgans": [],
+    "effectQuiet": [],
+    "effectReverse": [],
+    "effectShrapnel": [],
+    "effectStealth": [],
+    "effectStun": [],
+    "effectTarget": [],
+    "explosionBus": [],
+    "explosionCustom": [],
+    "fallingSound": [],
+    "gamePanel": [],
+    "giveLauncher": [],
+    "landingSound": [],
+    "launchAll": [],
+    "launchClone": [],
+    "launchOrdered": [],
+    "launchRandomItem": [],
+    "launchRandomTurf": [],
+    "launchWholeTurf": [],
+    "leavingSound": [],
+    "loadDataFromPreset": [
+     "payload"
+    ],
+    "openingSound": [],
+    "pickDropoffTurf": [],
+    "refresh": [],
+    "refreshView": [],
+    "renderLighting": [],
+    "resetTiming": [],
+    "reverseOption": [
+     "reverseOption"
+    ],
+    "setStyle": [
+     "style"
+    ],
+    "soundVolume": [],
+    "switchBay": [
+     "bayNumber"
+    ],
+    "tabSwitch": [
+     "tabIndex"
+    ],
+    "teleportBack": [],
+    "teleportCentcom": [],
+    "teleportDropoff": [],
+    "toggleRevDelays": []
+   },
+   "file": "code/modules/cargo/centcom_podlauncher.dm",
+   "interface": "CentcomPodLauncher",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE",
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/changelog": {
+   "actions": {
+    "get_month": [
+     "date"
+    ]
+   },
+   "file": "code/datums/changelog/changelog.dm",
+   "interface": "Changelog",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/circuit_admin_panel": {
+   "actions": {
+    "duplicate_circuit": [
+     "circuit"
+    ],
+    "follow_circuit": [
+     "circuit"
+    ],
+    "open_circuit": [
+     "circuit"
+    ],
+    "open_player_panel": [
+     "circuit"
+    ],
+    "save_circuit": [
+     "circuit"
+    ],
+    "vv_circuit": [
+     "circuit"
+    ]
+   },
+   "file": "code/modules/wiremod/core/admin_panel.dm",
+   "interface": "CircuitAdminPanel",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/color_matrix_editor": {
+   "actions": {
+    "confirm": [],
+    "transition_color": [
+     "color"
+    ]
+   },
+   "file": "code/modules/admin/view_variables/color_matrix_editor.dm",
+   "interface": "ColorMatrixEditor",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/component/gps/item": {
+   "actions": {
+    "globalmode": [],
+    "power": [],
+    "rename": [],
+    "updating": []
+   },
+   "file": "code/datums/components/gps.dm",
+   "interface": "Gps",
+   "state": [
+    "state"
+   ]
+  },
+  "/datum/component/personal_crafting": {
+   "actions": {
+    "make": [
+     "recipe"
+    ],
+    "make_mass": [
+     "recipe"
+    ],
+    "toggle_compact": [],
+    "toggle_mode": [],
+    "toggle_recipes": []
+   },
+   "file": "code/datums/components/crafting/crafting.dm",
+   "interface": "PersonalCrafting",
+   "state": [
+    "GLOB.not_incapacitated_turf_state"
+   ]
+  },
+  "/datum/component/religious_tool": {
+   "actions": {
+    "perform_rite": [
+     "path"
+    ],
+    "sect_select": [
+     "path"
+    ]
+   },
+   "file": "code/datums/components/religious_tool.dm",
+   "interface": "ReligiousTool",
+   "restricted": true,
+   "state": [
+    "GLOB.default_state",
+    "GLOB.never_state"
+   ]
+  },
+  "/datum/component/surgery_initiator": {
+   "actions": {
+    "change_zone": [
+     "new_zone"
+    ],
+    "start_surgery": [
+     "surgery_name"
+    ]
+   },
+   "file": "code/datums/components/surgery_initiator.dm",
+   "interface": "SurgeryInitiator"
+  },
+  "/datum/component/uplink": {
+   "actions": {
+    "buy": [
+     "name"
+    ],
+    "compact_toggle": [],
+    "directive_action": [],
+    "lock": [],
+    "select": [
+     "category"
+    ]
+   },
+   "file": "code/datums/components/uplink.dm",
+   "interface": "Uplink",
+   "state": [
+    "GLOB.inventory_state"
+   ]
+  },
+  "/datum/computer_file/program/aidiag": {
+   "actions": {
+    "PRG_beginReconstruction": [],
+    "PRG_eject": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/airestorer.dm",
+   "vars": {
+    "tgui_id": "NtosAiRestorer"
+   }
+  },
+  "/datum/computer_file/program/alarm_monitor": {
+   "file": "code/modules/modular_computers/file_system/programs/alarm.dm",
+   "vars": {
+    "tgui_id": "NtosStationAlertConsole"
+   }
+  },
+  "/datum/computer_file/program/arcade": {
+   "actions": {
+    "Attack": [],
+    "Heal": [],
+    "Recharge_Power": [],
+    "Start_Game": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/arcade.dm",
+   "vars": {
+    "tgui_id": "NtosArcade"
+   }
+  },
+  "/datum/computer_file/program/atmosscan": {
+   "actions": {
+    "scantoggle": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/atmosscan.dm",
+   "vars": {
+    "tgui_id": "NtosGasAnalyzer"
+   }
+  },
+  "/datum/computer_file/program/borg_monitor": {
+   "actions": {
+    "messagebot": [
+     "ref"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/borg_monitor.dm",
+   "vars": {
+    "tgui_id": "NtosCyborgRemoteMonitor"
+   }
+  },
+  "/datum/computer_file/program/borg_monitor/syndicate": {
+   "file": "code/modules/modular_computers/file_system/programs/borg_monitor.dm",
+   "vars": {
+    "tgui_id": "NtosCyborgRemoteMonitorSyndicate"
+   }
+  },
+  "/datum/computer_file/program/borg_self_monitor": {
+   "actions": {
+    "alertPower": [],
+    "cameraRadius": [
+     "ref"
+    ],
+    "coverunlock": [],
+    "lampIntensity": [
+     "ref"
+    ],
+    "lawchannel": [],
+    "lawstate": [],
+    "printImage": [],
+    "selfDestruct": [],
+    "toggleSensors": [],
+    "toggleThrusters": [],
+    "viewImage": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/borg_self_monitor.dm",
+   "vars": {
+    "tgui_id": "NtosCyborgSelfMonitor"
+   }
+  },
+  "/datum/computer_file/program/bounty": {
+   "actions": {
+    "ClaimBounty": [
+     "bounty"
+    ],
+    "Print": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/cargobounty.dm",
+   "vars": {
+    "tgui_id": "NtosBountyConsole"
+   }
+  },
+  "/datum/computer_file/program/breacher_virus": {
+   "actions": {
+    "Detonate": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/disk_viruses.dm",
+   "vars": {
+    "tgui_id": "virus_breacher"
+   }
+  },
+  "/datum/computer_file/program/budgetorders": {
+   "actions": {
+    "add": [
+     "id"
+    ],
+    "approve": [
+     "id"
+    ],
+    "clear": [],
+    "deny": [
+     "id"
+    ],
+    "denyall": [],
+    "loan": [],
+    "remove": [
+     "id"
+    ],
+    "send": [],
+    "toggleprivate": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/budgetordering.dm",
+   "vars": {
+    "tgui_id": "NtosCargo"
+   }
+  },
+  "/datum/computer_file/program/card_mod": {
+   "actions": {
+    "PRG_access": [
+     "access_target"
+    ],
+    "PRG_assign": [
+     "assign_target",
+     "custom_name"
+    ],
+    "PRG_authenticate": [],
+    "PRG_denyall": [],
+    "PRG_denyregion": [
+     "region"
+    ],
+    "PRG_edit": [
+     "name"
+    ],
+    "PRG_eject": [],
+    "PRG_grantall": [],
+    "PRG_grantregion": [
+     "region"
+    ],
+    "PRG_logout": [],
+    "PRG_print": [],
+    "PRG_terminate": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/card.dm",
+   "vars": {
+    "tgui_id": "NtosCard"
+   }
+  },
+  "/datum/computer_file/program/cdr_monitor": {
+   "actions": {
+    "refresh": [],
+    "select_cdr": [
+     "select_cdr"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/cdr_monitor.dm",
+   "vars": {
+    "tgui_id": "NtosCdr"
+   }
+  },
+  "/datum/computer_file/program/chatclient": {
+   "actions": {
+    "PRG_changename": [
+     "new_name"
+    ],
+    "PRG_deletechannel": [],
+    "PRG_joinchannel": [
+     "id"
+    ],
+    "PRG_leavechannel": [],
+    "PRG_mute_user": [
+     "ref"
+    ],
+    "PRG_newchannel": [
+     "new_channel_name"
+    ],
+    "PRG_ping_user": [
+     "ref"
+    ],
+    "PRG_renamechannel": [
+     "new_name"
+    ],
+    "PRG_savelog": [
+     "log_name"
+    ],
+    "PRG_setpassword": [
+     "new_password"
+    ],
+    "PRG_speak": [
+     "message"
+    ],
+    "PRG_toggleadmin": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/ntnrc_client.dm",
+   "vars": {
+    "tgui_id": "NtosNetChat"
+   }
+  },
+  "/datum/computer_file/program/coil_virus": {
+   "actions": {
+    "Detonate": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/disk_viruses.dm",
+   "vars": {
+    "tgui_id": "virus_coil"
+   }
+  },
+  "/datum/computer_file/program/computerconfig": {
+   "actions": {
+    "PC_select_theme": [
+     "theme"
+    ],
+    "PC_set_classic_color": [],
+    "PC_toggle_component": [
+     "name"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/configurator.dm",
+   "vars": {
+    "tgui_id": "NtosConfiguration"
+   }
+  },
+  "/datum/computer_file/program/contract_uplink": {
+   "actions": {
+    "PRG_call_extraction": [],
+    "PRG_clear_error": [],
+    "PRG_contract-accept": [
+     "contract_id"
+    ],
+    "PRG_contract_abort": [],
+    "PRG_login": [],
+    "PRG_redeem_TC": [],
+    "PRG_set_first_load_finished": [],
+    "PRG_toggle_info": [],
+    "buy_hub": [
+     "item"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/contract_uplink.dm",
+   "vars": {
+    "tgui_id": "SyndicateContractor"
+   }
+  },
+  "/datum/computer_file/program/crew_manifest": {
+   "actions": {
+    "PRG_print": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/crewmanifest.dm",
+   "vars": {
+    "tgui_id": "NtosCrewManifest"
+   }
+  },
+  "/datum/computer_file/program/databank_uplink": {
+   "file": "code/modules/modular_computers/file_system/programs/wiki_uplink.dm",
+   "vars": {
+    "tgui_id": "NtosDatabank"
+   }
+  },
+  "/datum/computer_file/program/emag_console": {
+   "actions": {},
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/emag.dm",
+   "vars": {
+    "tgui_id": "NtosEmagConsole"
+   }
+  },
+  "/datum/computer_file/program/filemanager": {
+   "actions": {
+    "PRG_copyfromusb": [
+     "name"
+    ],
+    "PRG_copytousb": [
+     "name"
+    ],
+    "PRG_deletefile": [
+     "name"
+    ],
+    "PRG_renamefile": [
+     "name",
+     "new_name"
+    ],
+    "PRG_togglesilence": [
+     "name"
+    ],
+    "PRG_usbdeletefile": [
+     "name"
+    ],
+    "PRG_usbrenamefile": [
+     "name",
+     "new_name"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/file_browser.dm",
+   "vars": {
+    "tgui_id": "NtosFileManager"
+   }
+  },
+  "/datum/computer_file/program/gasrig_monitor": {
+   "actions": {},
+   "file": "code/modules/modular_computers/file_system/programs/gasrig_monitor.dm",
+   "vars": {
+    "tgui_id": "NtosAtmosGasRig"
+   }
+  },
+  "/datum/computer_file/program/ipc_self_monitor": {
+   "actions": {
+    "eject_control": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/ipc_self_monitor.dm",
+   "vars": {
+    "tgui_id": "NtosIpcSelfMonitor"
+   }
+  },
+  "/datum/computer_file/program/job_management": {
+   "actions": {
+    "PRG_close_job": [
+     "target"
+    ],
+    "PRG_open_job": [
+     "target"
+    ],
+    "PRG_priority": [
+     "target"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/jobmanagement.dm",
+   "vars": {
+    "tgui_id": "NtosJobManager"
+   }
+  },
+  "/datum/computer_file/program/log_viewer": {
+   "actions": {
+    "DownloadRemote": [
+     "name"
+    ],
+    "EditInNotepad": [
+     "data"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/log_viewer.dm",
+   "vars": {
+    "tgui_id": "NtosLogViewer"
+   }
+  },
+  "/datum/computer_file/program/messenger": {
+   "actions": {
+    "PDA_changeSortStyle": [],
+    "PDA_clearMessages": [],
+    "PDA_clearPhoto": [],
+    "PDA_ringSet": [],
+    "PDA_ringer_status": [],
+    "PDA_sAndR": [],
+    "PDA_selectPhoto": [],
+    "PDA_sendEveryone": [],
+    "PDA_sendMessage": [
+     "job",
+     "name",
+     "ref"
+    ],
+    "PDA_toggleVirus": [],
+    "PDA_viewMessages": [],
+    "PDA_viewPhotos": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/ntmessenger.dm",
+   "vars": {
+    "tgui_id": "NtosMessenger"
+   }
+  },
+  "/datum/computer_file/program/newscaster": {
+   "actions": {},
+   "file": "code/modules/modular_computers/file_system/programs/newscaster.dm",
+   "vars": {
+    "tgui_id": "NtosNewscaster"
+   }
+  },
+  "/datum/computer_file/program/notepad": {
+   "actions": {
+    "PRG_savelog": [
+     "log_name"
+    ],
+    "PrintNote": [],
+    "ShowPaper": [],
+    "UpdateNote": [
+     "newnote"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/notepad.dm",
+   "vars": {
+    "tgui_id": "NtosNotepad"
+   }
+  },
+  "/datum/computer_file/program/ntnet_dos": {
+   "actions": {
+    "PRG_execute": [],
+    "PRG_reset": [],
+    "PRG_target_relay": [
+     "targid"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/dos.dm",
+   "vars": {
+    "tgui_id": "NtosNetDos"
+   }
+  },
+  "/datum/computer_file/program/ntnetdownload": {
+   "actions": {
+    "PRG_downloadfile": [
+     "filename"
+    ],
+    "PRG_reseterror": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/ntdownloader.dm",
+   "vars": {
+    "tgui_id": "NtosNetDownloader"
+   }
+  },
+  "/datum/computer_file/program/ntnetdownload/syndicate": {
+   "file": "code/modules/modular_computers/file_system/programs/ntdownloader.dm",
+   "vars": {
+    "tgui_id": "NtosNetDownloader"
+   }
+  },
+  "/datum/computer_file/program/ntnetmonitor": {
+   "actions": {
+    "purgelogs": [],
+    "resetIDS": [],
+    "toggleIDS": [],
+    "toggle_mass_pda": [
+     "ref"
+    ],
+    "toggle_relay": [
+     "ref"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/ntmonitor.dm",
+   "vars": {
+    "tgui_id": "NtosNetMonitor"
+   }
+  },
+  "/datum/computer_file/program/nuclear_monitor": {
+   "actions": {
+    "PRG_focus": [
+     "focus_uid"
+    ],
+    "PRG_refresh": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/rbmk_monitor.dm",
+   "vars": {
+    "tgui_id": "NtosRbmk"
+   }
+  },
+  "/datum/computer_file/program/phys_scanner": {
+   "file": "code/modules/modular_computers/file_system/programs/phys_scanner.dm",
+   "vars": {
+    "tgui_id": "NtosPhysScanner"
+   }
+  },
+  "/datum/computer_file/program/portrait_printer": {
+   "actions": {
+    "change_search_mode": [],
+    "search": [
+     "to_search"
+    ],
+    "select": [
+     "selected"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/portrait_printer.dm",
+   "vars": {
+    "tgui_id": "NtosPortraitPrinter"
+   }
+  },
+  "/datum/computer_file/program/power_monitor": {
+   "file": "code/modules/modular_computers/file_system/programs/powermonitor.dm",
+   "vars": {
+    "tgui_id": "NtosPowerMonitor"
+   }
+  },
+  "/datum/computer_file/program/radar": {
+   "actions": {
+    "scan": [],
+    "selecttarget": [
+     "ref"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/radar.dm",
+   "vars": {
+    "tgui_id": "NtosRadar"
+   }
+  },
+  "/datum/computer_file/program/radar/fission360": {
+   "file": "code/modules/modular_computers/file_system/programs/radar.dm",
+   "vars": {
+    "tgui_id": "NtosRadarSyndicate"
+   }
+  },
+  "/datum/computer_file/program/readme": {
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/disk_viruses.dm",
+   "vars": {
+    "tgui_id": "antivirus_readme"
+   }
+  },
+  "/datum/computer_file/program/readme/antivirus_readme": {
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/disk_viruses.dm",
+   "vars": {
+    "tgui_id": "antivirus_readme"
+   }
+  },
+  "/datum/computer_file/program/readme/breacher_readme": {
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/disk_viruses.dm",
+   "vars": {
+    "tgui_id": "VirusReadme_Breacher"
+   }
+  },
+  "/datum/computer_file/program/readme/coil_readme": {
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/disk_viruses.dm",
+   "vars": {
+    "tgui_id": "VirusReadme_Coil"
+   }
+  },
+  "/datum/computer_file/program/readme/sledge_readme": {
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/disk_viruses.dm",
+   "vars": {
+    "tgui_id": "VirusReadme_Sledge"
+   }
+  },
+  "/datum/computer_file/program/records": {
+   "file": "code/modules/modular_computers/file_system/programs/records.dm",
+   "vars": {
+    "tgui_id": "NtosRecords"
+   }
+  },
+  "/datum/computer_file/program/remote_airlock": {
+   "actions": {
+    "airlock_control": [
+     "id"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/remote_airlock.dm",
+   "vars": {
+    "tgui_id": "NtosAirlockControl"
+   }
+  },
+  "/datum/computer_file/program/revelation": {
+   "actions": {
+    "PRG_activate": [],
+    "PRG_arm": [],
+    "PRG_obfuscate": [
+     "new_name"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/revelation.dm",
+   "vars": {
+    "tgui_id": "NtosRevelation"
+   }
+  },
+  "/datum/computer_file/program/robocontrol": {
+   "actions": {
+    "ejectcard": [
+     "robot"
+    ],
+    "summon": [
+     "robot"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/robocontrol.dm",
+   "vars": {
+    "tgui_id": "NtosRoboControl"
+   }
+  },
+  "/datum/computer_file/program/secureye": {
+   "actions": {
+    "switch_camera": [
+     "camera"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/secureye.dm",
+   "vars": {
+    "tgui_id": "NtosSecurEye"
+   }
+  },
+  "/datum/computer_file/program/signaller": {
+   "actions": {
+    "code": [
+     "code"
+    ],
+    "freq": [
+     "freq"
+    ],
+    "reset": [
+     "reset"
+    ],
+    "signal": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/signaller.dm",
+   "vars": {
+    "tgui_id": "NtosSignaller"
+   }
+  },
+  "/datum/computer_file/program/sledge_virus": {
+   "actions": {
+    "Detonate": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/antagonist/disk_viruses.dm",
+   "vars": {
+    "tgui_id": "virus_sledge"
+   }
+  },
+  "/datum/computer_file/program/status": {
+   "actions": {
+    "setStatusMessage": [
+     "lowerText",
+     "upperText"
+    ],
+    "setStatusPicture": [
+     "picture"
+    ]
+   },
+   "file": "code/modules/modular_computers/file_system/programs/statusdisplay.dm",
+   "vars": {
+    "tgui_id": "NtosStatus"
+   }
+  },
+  "/datum/computer_file/program/supermatter_monitor": {
+   "actions": {
+    "PRG_focus": [
+     "focus_uid"
+    ],
+    "PRG_refresh": []
+   },
+   "file": "code/modules/modular_computers/file_system/programs/sm_monitor.dm",
+   "vars": {
+    "tgui_id": "NtosSupermatter"
+   }
+  },
+  "/datum/controller/subsystem/air": {
+   "actions": {
+    "move-to-target": [
+     "spot"
+    ],
+    "toggle-freeze": [],
+    "toggle_show_all": [],
+    "toggle_show_group": [
+     "group"
+    ],
+    "toggle_user_display": []
+   },
+   "file": "code/controllers/subsystem/air.dm",
+   "interface": "AtmosControlPanel",
+   "restricted": true,
+   "state": [
+    "GLOB.debug_state"
+   ]
+  },
+  "/datum/controller/subsystem/pai": {
+   "actions": {
+    "delete": [
+     "candidate"
+    ],
+    "save": [
+     "candidate"
+    ],
+    "submit": [
+     "candidate"
+    ]
+   },
+   "file": "code/controllers/subsystem/pai.dm",
+   "interface": "PaiSubmit",
+   "state": [
+    "GLOB.observer_state"
+   ]
+  },
+  "/datum/controller/subsystem/shuttle": {
+   "actions": {
+    "fast_travel": [
+     "id",
+     "shuttle_id"
+    ],
+    "fly": [
+     "id",
+     "shuttle_id"
+    ],
+    "jump_to": [
+     "id",
+     "shuttle_id",
+     "type"
+    ],
+    "load": [
+     "shuttle_id"
+    ],
+    "preview": [
+     "shuttle_id"
+    ],
+    "select_template": [
+     "shuttle_id"
+    ]
+   },
+   "file": "code/controllers/subsystem/shuttle.dm",
+   "interface": "ShuttleManipulator",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/controller/subsystem/vote": {
+   "actions": {
+    "callVote": [
+     "anonymous",
+     "voteName"
+    ],
+    "cancel": [],
+    "endNow": [],
+    "resetCooldown": [],
+    "toggleDeadVote": [],
+    "toggleVote": [
+     "voteName"
+    ],
+    "voteMulti": [
+     "voteOption"
+    ],
+    "voteSingle": [
+     "voteOption"
+    ]
+   },
+   "file": "code/controllers/subsystem/vote.dm",
+   "interface": "VotePanel",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/crew_manifest": {
+   "file": "code/modules/mob/dead/crew_manifest.dm",
+   "interface": "CrewManifest",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/crewmonitor": {
+   "actions": {
+    "select_person": [
+     "name"
+    ]
+   },
+   "file": "code/game/machinery/computer/crew.dm",
+   "interface": "CrewConsole",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/datum/dynamic_panel": {
+   "actions": {
+    "execute_midround_ruleset": [],
+    "force_gamemode_ruleset": [
+     "forced_roundstart_ruleset"
+    ],
+    "force_roundstart_ruleset": [
+     "forced_roundstart_ruleset"
+    ],
+    "reload_storytellers": [],
+    "set_latejoin_ruleset": [
+     "new_latejoin_ruleset"
+    ],
+    "set_midround_dead_delta": [
+     "new_dead_delta"
+    ],
+    "set_midround_dead_security_delta": [
+     "new_dead_security_delta"
+    ],
+    "set_midround_failure_stallout": [
+     "new_midround_stallout"
+    ],
+    "set_midround_grace_period": [
+     "new_grace_period"
+    ],
+    "set_midround_linear_delta": [
+     "new_linear_delta"
+    ],
+    "set_midround_linear_delta_forced": [
+     "new_linear_delta_forced"
+    ],
+    "set_midround_living_delta": [
+     "new_living_delta"
+    ],
+    "set_midround_observer_delta": [
+     "new_observer_delta"
+    ],
+    "set_midround_points": [
+     "new_points"
+    ],
+    "set_midround_ruleset": [
+     "new_midround_ruleset"
+    ],
+    "set_roundstart_divergence_lower": [
+     "new_divergence_lower"
+    ],
+    "set_roundstart_divergence_upper": [
+     "new_divergence_upper"
+    ],
+    "set_storyteller": [
+     "new_storyteller"
+    ],
+    "set_supplementary_points": [
+     "new_supplementary_points"
+    ],
+    "set_supplementary_points_per_observer": [
+     "new_points_per_observer"
+    ],
+    "set_supplementary_points_per_ready": [
+     "new_points_per_ready"
+    ],
+    "set_supplementary_points_per_unready": [
+     "new_points_per_unready"
+    ],
+    "toggle_forced_extended": [],
+    "toggle_gamemode_blacklist_forced": [],
+    "toggle_gamemode_whitelist_forced": [],
+    "toggle_roundstart_points_override": [
+     "forced_roundstart_points"
+    ],
+    "toggle_supplementary_blacklist_forced": [],
+    "toggle_supplementary_whitelist_forced": [],
+    "vv": []
+   },
+   "file": "code/controllers/subsystem/dynamic/dynamic_panel.dm",
+   "interface": "DynamicPanel"
+  },
+  "/datum/emote_panel": {
+   "actions": {
+    "play_emote": [
+     "emote_key",
+     "use_params"
+    ]
+   },
+   "dynamic_actions": [
+    "play_emote"
+   ],
+   "file": "code/modules/emote_panel/emote_panel.dm",
+   "interface": "EmotePanel",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/fax_panel_interface": {
+   "actions": {
+    "createPaper": [
+     "faxName"
+    ],
+    "follow": [
+     "faxName"
+    ],
+    "preview": [
+     "faxName"
+    ],
+    "save": [
+     "faxName",
+     "fromWho",
+     "paperName",
+     "rawText",
+     "stamp",
+     "stampAngle",
+     "stampX",
+     "stampY"
+    ],
+    "send": [
+     "faxName"
+    ]
+   },
+   "file": "code/modules/admin/admin_fax_panel.dm",
+   "interface": "AdminFax",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/filter_editor": {
+   "actions": {
+    "add_filter": [
+     "name",
+     "priority",
+     "type"
+    ],
+    "change_priority": [
+     "name",
+     "new_priority"
+    ],
+    "edit_filter": [
+     "name",
+     "new_filter",
+     "priority"
+    ],
+    "mass_apply": [
+     "path"
+    ],
+    "modify_color_value": [
+     "name"
+    ],
+    "modify_filter_value": [
+     "name",
+     "new_data"
+    ],
+    "modify_icon_value": [
+     "name"
+    ],
+    "remove_filter": [
+     "name"
+    ],
+    "rename_filter": [
+     "name",
+     "new_name"
+    ],
+    "transition_filter_value": [
+     "name",
+     "new_data"
+    ]
+   },
+   "file": "code/modules/admin/view_variables/filterrific.dm",
+   "interface": "Filteriffic",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/ghost_pool_menu": {
+   "actions": {
+    "all_roles": [],
+    "apply_settings": [],
+    "no_roles": [],
+    "toggle_events_or_midrounds": [],
+    "toggle_minigames": [],
+    "toggle_silicons": [],
+    "toggle_spawners": [],
+    "toggle_station_sentience": []
+   },
+   "file": "code/modules/admin/verbs/ghost_pool_protection.dm",
+   "interface": "GhostPoolProtection",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/greyscale_modify_menu": {
+   "actions": {
+    "apply": [],
+    "load_config_from_string": [
+     "config_string"
+    ],
+    "pick_color": [
+     "color_index"
+    ],
+    "random_all_colors": [],
+    "random_color": [
+     "color_index"
+    ],
+    "recolor": [
+     "color_index",
+     "new_color"
+    ],
+    "recolor_from_string": [
+     "color_string"
+    ],
+    "refresh_file": [],
+    "select_config": [],
+    "select_icon_state": [
+     "new_icon_state"
+    ],
+    "toggle_full_preview": []
+   },
+   "file": "code/modules/admin/greyscale_modify_menu.dm",
+   "interface": "GreyscaleModifyMenu",
+   "restricted": true,
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/help_ticket": {
+   "actions": {
+    "reject": [],
+    "reopen": [],
+    "resolve": [],
+    "retitle": [],
+    "sendpm": [
+     "text"
+    ]
+   },
+   "file": "code/modules/admin/verbs/_help.dm",
+   "interface": "TicketMessenger",
+   "restricted": true,
+   "state": [
+    "GLOB.never_state"
+   ]
+  },
+  "/datum/help_ticket/admin": {
+   "file": "code/modules/admin/verbs/adminhelp.dm",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/help_ticket/mentor": {
+   "file": "code/modules/admin/verbs/mentorhelp.dm",
+   "restricted": true,
+   "state": [
+    "GLOB.mentor_state"
+   ]
+  },
+  "/datum/help_ui": {
+   "actions": {
+    "claim": [
+     "id"
+    ],
+    "pm": [
+     "id"
+    ],
+    "reject": [
+     "id"
+    ],
+    "reopen": [
+     "id"
+    ],
+    "resolve": [
+     "id"
+    ],
+    "view": [
+     "id"
+    ]
+   },
+   "file": "code/modules/admin/verbs/_help.dm",
+   "interface": "TicketBrowser",
+   "restricted": true,
+   "state": [
+    "GLOB.never_state"
+   ]
+  },
+  "/datum/help_ui/admin": {
+   "file": "code/modules/admin/verbs/adminhelp.dm",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/help_ui/mentor": {
+   "file": "code/modules/admin/verbs/mentorhelp.dm",
+   "restricted": true,
+   "state": [
+    "GLOB.mentor_state"
+   ]
+  },
+  "/datum/holoparasite_builder": {
+   "actions": {
+    "ability:lesser:add": [
+     "path"
+    ],
+    "ability:lesser:take": [
+     "path"
+    ],
+    "ability:major:clear": [],
+    "ability:major:set": [
+     "path"
+    ],
+    "ability:major:take": [],
+    "ability:weapon:set": [
+     "path"
+    ],
+    "random": [],
+    "reset": [],
+    "set:color": [
+     "color"
+    ],
+    "set:name": [
+     "name"
+    ],
+    "set:notes": [
+     "notes"
+    ],
+    "set:stat": [
+     "level",
+     "stat"
+    ],
+    "spawn": []
+   },
+   "file": "code/modules/holoparasite/holoparasite_builder.dm",
+   "interface": "HoloparasiteBuilder",
+   "state": [
+    "GLOB.always_state",
+    "GLOB.inventory_state"
+   ]
+  },
+  "/datum/holoparasite_builder/admin": {
+   "file": "code/modules/holoparasite/holoparasite_builder.dm",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/interview": {
+   "actions": {
+    "adminpm": [],
+    "approve": [],
+    "deny": [],
+    "submit": [],
+    "update_answer": [
+     "answer",
+     "qidx"
+    ]
+   },
+   "file": "code/modules/interview/interview.dm",
+   "interface": "Interview",
+   "restricted": true,
+   "state": [
+    "GLOB.always_state",
+    "GLOB.new_player_state"
+   ]
+  },
+  "/datum/interview_manager": {
+   "actions": {
+    "open": [
+     "id"
+    ]
+   },
+   "file": "code/modules/interview/interview_manager.dm",
+   "interface": "InterviewManager",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/job_report_menu": {
+   "actions": {
+    "toggle_exempt": []
+   },
+   "file": "code/modules/jobs/job_report.dm",
+   "interface": "TrackedPlaytime",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/language_menu": {
+   "actions": {
+    "grant_language": [
+     "language_name"
+    ],
+    "remove_language": [
+     "language_name"
+    ],
+    "select_default": [
+     "language_name"
+    ],
+    "toggle_omnitongue": [
+     "language_name"
+    ]
+   },
+   "file": "code/modules/language/_language_menu.dm",
+   "interface": "LanguageMenu",
+   "state": [
+    "GLOB.language_menu_state"
+   ]
+  },
+  "/datum/latejoin_menu": {
+   "actions": {
+    "select_job": [
+     "job"
+    ],
+    "ui_mounted_with_no_bluescreen": []
+   },
+   "file": "code/modules/mob/dead/new_player/latejoin_menu.dm",
+   "interface": "JobSelection",
+   "restricted": true,
+   "state": [
+    "GLOB.new_player_state"
+   ]
+  },
+  "/datum/module_picker": {
+   "actions": {
+    "buy": [
+     "name"
+    ],
+    "compact_toggle": [],
+    "select": [
+     "category"
+    ]
+   },
+   "file": "code/modules/antagonists/malf_ai/malf_ai_module_picker.dm",
+   "interface": "MalfunctionModulePicker",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/morph_stomach": {
+   "actions": {
+    "disguise": [
+     "id"
+    ],
+    "drop": [
+     "id"
+    ],
+    "favorite": [
+     "id"
+    ],
+    "throw": [
+     "id"
+    ],
+    "unthrow": [
+     "id"
+    ]
+   },
+   "file": "code/modules/antagonists/morph/morph_stomach.dm",
+   "interface": "Morph",
+   "state": [
+    "GLOB.self_state"
+   ]
+  },
+  "/datum/newspanel": {
+   "actions": {
+    "author_censor": [
+     "messageID"
+    ],
+    "cancelCreation": [],
+    "channelDNotice": [
+     "channel"
+    ],
+    "clearWantedIssue": [],
+    "createChannel": [
+     "lockedmode"
+    ],
+    "createComment": [],
+    "createStory": [
+     "current"
+    ],
+    "editWanted": [],
+    "setChannel": [
+     "channel"
+    ],
+    "setChannelDesc": [
+     "channeldesc"
+    ],
+    "setChannelLocked": [
+     "channellocked"
+    ],
+    "setChannelName": [
+     "channeltext"
+    ],
+    "setCommentBody": [
+     "commenttext"
+    ],
+    "setCrimeData": [],
+    "setCriminalName": [],
+    "showWanted": [],
+    "startComment": [
+     "messageID"
+    ],
+    "startCreateChannel": [],
+    "startEditChannel": [],
+    "storyCensor": [
+     "messageID"
+    ],
+    "submitWantedIssue": [],
+    "togglePhoto": []
+   },
+   "file": "code/modules/admin/verbs/admin_newscaster.dm",
+   "interface": "PhysicalNewscaster",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/nobody_wants_to_learn_matrix_math": {
+   "actions": {
+    "change_var": [
+     "var_name",
+     "var_value"
+    ],
+    "scale": [
+     "x",
+     "y"
+    ],
+    "shear": [
+     "x",
+     "y"
+    ],
+    "toggle_pixel": [],
+    "translate": [
+     "x",
+     "y"
+    ],
+    "turn": [
+     "angle"
+    ]
+   },
+   "file": "code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm",
+   "interface": "MatrixMathTester",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/orbit_menu": {
+   "actions": {
+    "orbit": [
+     "auto_observe",
+     "ref"
+    ],
+    "refresh": []
+   },
+   "file": "code/modules/mob/dead/observer/orbit.dm",
+   "interface": "Orbit",
+   "state": [
+    "GLOB.observer_state"
+   ]
+  },
+  "/datum/orbital_map_tgui": {
+   "file": "code/modules/shuttle/super_cruise/interface/orbital_map_interface.dm",
+   "interface": "OrbitalMap",
+   "state": [
+    "GLOB.observer_state"
+   ]
+  },
+  "/datum/outfit_editor": {
+   "actions": {
+    "clear": [
+     "slot"
+    ],
+    "click": [
+     "slot"
+    ],
+    "ctrlClick": [
+     "slot"
+    ],
+    "delete": [
+     "slot"
+    ],
+    "rename": [
+     "slot"
+    ],
+    "save": [
+     "slot"
+    ],
+    "vv": [
+     "slot"
+    ]
+   },
+   "file": "code/modules/admin/outfit_editor.dm",
+   "interface": "OutfitEditor",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/outfit_manager": {
+   "actions": {
+    "copy": [
+     "outfit"
+    ],
+    "delete": [
+     "outfit"
+    ],
+    "edit": [
+     "outfit"
+    ],
+    "load": [
+     "outfit"
+    ],
+    "new": [
+     "outfit"
+    ],
+    "save": [
+     "outfit"
+    ]
+   },
+   "file": "code/modules/admin/outfit_manager.dm",
+   "interface": "OutfitManager",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/paintings_manager": {
+   "actions": {
+    "add_tag": [
+     "ref"
+    ],
+    "delete": [
+     "ref"
+    ],
+    "dumpit": [
+     "ref"
+    ],
+    "remove_tag": [
+     "ref",
+     "tag"
+    ],
+    "rename": [
+     "ref"
+    ],
+    "rename_author": [
+     "ref"
+    ]
+   },
+   "file": "code/modules/admin/painting_manager.dm",
+   "interface": "PaintingAdminPanel",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/particle_editor": {
+   "actions": {
+    "add_particle": [],
+    "modify_color_value": [],
+    "modify_icon_value": [],
+    "modify_particle_value": [
+     "new_data"
+    ],
+    "remove_particle": []
+   },
+   "file": "code/modules/particles/byond_particles/particool.dm",
+   "interface": "Particool",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/portrait_picker": {
+   "actions": {
+    "change_search_mode": [],
+    "search": [
+     "to_search"
+    ],
+    "select": [
+     "selected"
+    ]
+   },
+   "file": "code/modules/mob/living/silicon/ai/ai_portrait_picker.dm",
+   "interface": "PortraitPicker",
+   "state": [
+    "GLOB.conscious_state"
+   ]
+  },
+  "/datum/preferences": {
+   "actions": {
+    "change_slot": [
+     "slot"
+    ],
+    "open_character_preferences": [],
+    "open_game_preferences": [],
+    "rotate": [
+     "direction"
+    ],
+    "set_color_preference": [
+     "preference"
+    ],
+    "set_preference": [
+     "preference",
+     "value"
+    ]
+   },
+   "file": "code/modules/client/preferences/preferences.dm",
+   "interface": "PreferencesMenu",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/request_manager": {
+   "actions": {
+    "flw": [
+     "id"
+    ],
+    "logs": [
+     "id"
+    ],
+    "pp": [
+     "id"
+    ],
+    "rply": [
+     "id"
+    ],
+    "setcode": [
+     "id"
+    ],
+    "show": [
+     "id"
+    ],
+    "sm": [
+     "id"
+    ],
+    "smite": [
+     "id"
+    ],
+    "tp": [
+     "id"
+    ],
+    "vv": [
+     "id"
+    ]
+   },
+   "file": "code/modules/requests/request_manager.dm",
+   "interface": "RequestManager",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/robot_control": {
+   "actions": {
+    "callbot": [
+     "ref"
+    ],
+    "interface": [
+     "ref"
+    ]
+   },
+   "file": "code/modules/mob/living/silicon/ai/robot_control.dm",
+   "interface": "RemoteRobotControl",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/select_equipment": {
+   "actions": {
+    "applyoutfit": [
+     "path"
+    ],
+    "customoutfit": [],
+    "preview": [
+     "path"
+    ],
+    "togglefavorite": [
+     "path"
+    ]
+   },
+   "file": "code/modules/admin/verbs/selectequipment.dm",
+   "interface": "SelectEquipment",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/spawn_menu": {
+   "actions": {
+    "cancel": [],
+    "setFancyTypes": [
+     "fancyTypes"
+    ],
+    "setIncludeAbstracts": [
+     "includeAbstracts"
+    ],
+    "setNameSearch": [
+     "searchNames"
+    ],
+    "setRegexSearch": [
+     "regexSearch"
+    ],
+    "spawn": [
+     "amount",
+     "type"
+    ]
+   },
+   "file": "code/modules/admin/spawn_menu.dm",
+   "interface": "SpawnSearch",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/spawners_menu": {
+   "actions": {
+    "jump": [
+     "name"
+    ],
+    "spawn": [
+     "name"
+    ]
+   },
+   "file": "code/datums/spawners_menu.dm",
+   "interface": "SpawnersMenu",
+   "state": [
+    "GLOB.observer_state"
+   ]
+  },
+  "/datum/spawnpanel": {
+   "actions": {
+    "create-atom-action": [
+     "atom_amount",
+     "atom_dir",
+     "atom_icon_size",
+     "atom_name",
+     "offset",
+     "offset_type",
+     "selected_atom_icon",
+     "selected_atom_icon_state",
+     "where_target_type"
+    ],
+    "get-icon-states": [],
+    "reset-DMI-icon": [],
+    "reset-icon-size": [],
+    "reset-icon-state": [],
+    "select-new-DMI": [],
+    "select-new-icon-state": [
+     "new_state"
+    ],
+    "selected-atom-changed": [
+     "newObj"
+    ],
+    "set-apply-icon-override": [
+     "value"
+    ],
+    "set-icon-size": [
+     "size"
+    ],
+    "toggle-precise-mode": [
+     "newPreciseType",
+     "where_target_type"
+    ],
+    "update-settings": [
+     "atom_amount",
+     "atom_dir",
+     "atom_icon_size",
+     "atom_name",
+     "offset",
+     "offset_type",
+     "selected_atom_icon",
+     "selected_atom_icon_state",
+     "where_target_type"
+    ]
+   },
+   "file": "code/modules/admin/spawn_panel/spawn_panel.dm",
+   "interface": "SpawnPanel",
+   "restricted": true,
+   "state": [
+    "ADMIN_STATE"
+   ]
+  },
+  "/datum/station_alert": {
+   "actions": {
+    "select_camera": [
+     "alert"
+    ]
+   },
+   "file": "code/datums/station_alert.dm",
+   "interface": "StationAlertConsole"
+  },
+  "/datum/station_traits_panel": {
+   "actions": {
+    "clear_future_traits": [],
+    "revert": [
+     "ref"
+    ],
+    "setup_future_traits": [
+     "station_traits"
+    ]
+   },
+   "file": "code/datums/station_traits/station_traits_panel.dm",
+   "interface": "StationTraitsPanel"
+  },
+  "/datum/strip_menu": {
+   "actions": {
+    "alt": [
+     "key"
+    ],
+    "extra_act": [
+     "action",
+     "key"
+    ],
+    "use": [
+     "key"
+    ]
+   },
+   "file": "code/datums/elements/strippable.dm",
+   "interface": "StripMenu",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/tgui_color_picker": {
+   "actions": {
+    "cancel": [],
+    "submit": [
+     "entry"
+    ]
+   },
+   "file": "code/modules/tgui_input/color.dm",
+   "interface": "ColorPickerModal",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/tgui_input_emoji": {
+   "actions": {
+    "cancel": [],
+    "submit": [
+     "entry"
+    ]
+   },
+   "file": "code/modules/tgui_input/specialized/tgui_input_emoji.dm",
+   "interface": "EmojiInputModal",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/tgui_input_keycombo": {
+   "actions": {
+    "cancel": [],
+    "submit": [
+     "entry"
+    ]
+   },
+   "file": "code/modules/tgui_input/keycombo.dm",
+   "interface": "KeyComboModal",
+   "state": [
+    "state"
+   ]
+  },
+  "/datum/tgui_input_number": {
+   "actions": {
+    "cancel": [],
+    "submit": [
+     "entry"
+    ]
+   },
+   "file": "code/modules/tgui_input/number.dm",
+   "interface": "NumberInputModal",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/tgui_input_pda_message": {
+   "actions": {
+    "cancel": [],
+    "photo": [],
+    "select": [],
+    "send_all": [],
+    "set_job": [
+     "value"
+    ],
+    "set_message": [
+     "value"
+    ],
+    "set_name": [
+     "value"
+    ],
+    "submit": []
+   },
+   "file": "code/modules/tgui_input/specialized/tgui_input_pda_message.dm",
+   "interface": "PDAInputModal",
+   "state": [
+    "tgui_input_pda_state"
+   ]
+  },
+  "/datum/tgui_input_text": {
+   "actions": {
+    "cancel": [],
+    "submit": [
+     "entry"
+    ]
+   },
+   "file": "code/modules/tgui_input/text.dm",
+   "interface": "TextInputModal",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/tgui_list_input": {
+   "actions": {
+    "cancel": [],
+    "submit": [
+     "entry"
+    ]
+   },
+   "file": "code/modules/tgui_input/list.dm",
+   "interface": "ListInputModal",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/tgui_login": {
+   "actions": {
+    "login": [
+     "method"
+    ]
+   },
+   "file": "code/modules/client/login/tgui_login.dm",
+   "interface": "GameLogin",
+   "restricted": true,
+   "state": [
+    "GLOB.pre_auth_state"
+   ]
+  },
+  "/datum/tgui_modal": {
+   "actions": {
+    "cancel": [],
+    "choose": [
+     "choice"
+    ]
+   },
+   "file": "code/modules/tgui_input/alert.dm",
+   "interface": "AlertModal",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/tgui_select_picture": {
+   "actions": {
+    "submit": [
+     "entry"
+    ]
+   },
+   "file": "code/modules/tgui_input/specialized/tgui_select_picture.dm",
+   "interface": "PictureSelectModal",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/datum/wires": {
+   "actions": {
+    "attach": [
+     "wire"
+    ],
+    "cut": [
+     "wire"
+    ],
+    "pulse": [
+     "wire"
+    ]
+   },
+   "file": "code/datums/wires/_wires.dm",
+   "interface": "Wires",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/datum/wires/mecha": {
+   "actions": {},
+   "file": "code/datums/wires/mecha.dm"
+  },
+  "/datum/wires/mod": {
+   "actions": {},
+   "file": "code/datums/wires/mod.dm"
+  },
+  "/mob/living/silicon/pai": {
+   "actions": {
+    "atmosphere_sensor": [],
+    "buy": [
+     "selection"
+    ],
+    "camera_zoom": [],
+    "change_image": [],
+    "check_dna": [],
+    "crew_manifest": [],
+    "digital_messenger": [],
+    "door_jack": [
+     "jack"
+    ],
+    "encryption_keys": [],
+    "host_scan": [
+     "scan"
+    ],
+    "internal_gps": [],
+    "loudness_booster": [],
+    "medical_hud": [],
+    "newscaster": [],
+    "photography_module": [],
+    "printer_module": [],
+    "radio": [],
+    "refresh": [
+     "list"
+    ],
+    "remote_signaler": [],
+    "security_hud": [],
+    "universal_translator": [],
+    "wipe_core": []
+   },
+   "file": "code/modules/mob/living/silicon/pai/software.dm",
+   "interface": "PaiInterface"
+  },
+  "/mob/living/simple_animal/bot": {
+   "actions": {
+    "airplane": [],
+    "eject_pai": [],
+    "hack": [],
+    "maintenance": [],
+    "patrol": [],
+    "power": []
+   },
+   "file": "code/modules/mob/living/simple_animal/bot/bot.dm",
+   "interface": "SimpleBot"
+  },
+  "/mob/living/simple_animal/bot/atmosbot": {
+   "actions": {
+    "breach_pressure": [
+     "pressure"
+    ],
+    "ideal_temperature": [
+     "temperature"
+    ],
+    "radio_alerts": [],
+    "scrub_gasses": [
+     "id"
+    ],
+    "temperature_control": []
+   },
+   "file": "code/modules/mob/living/simple_animal/bot/atmosbot.dm"
+  },
+  "/mob/living/simple_animal/bot/cleanbot": {
+   "actions": {
+    "clean_blood": [],
+    "clean_graffiti": [],
+    "clean_trash": [],
+    "pest_control": []
+   },
+   "file": "code/modules/mob/living/simple_animal/bot/cleanbot.dm"
+  },
+  "/mob/living/simple_animal/bot/ed209": {
+   "actions": {
+    "arrest_alert": [],
+    "check_id": [],
+    "check_warrants": [],
+    "check_weapons": [],
+    "handcuff_targets": []
+   },
+   "file": "code/modules/mob/living/simple_animal/bot/ed209bot.dm"
+  },
+  "/mob/living/simple_animal/bot/firebot": {
+   "actions": {
+    "extinguish_fires": [],
+    "extinguish_people": [],
+    "stationary_mode": []
+   },
+   "file": "code/modules/mob/living/simple_animal/bot/firebot.dm"
+  },
+  "/mob/living/simple_animal/bot/floorbot": {
+   "actions": {
+    "eject_tiles": [],
+    "line_mode": [],
+    "place_custom": [],
+    "place_tiles": [],
+    "repair_damage": [],
+    "tile_hull": [],
+    "traction_magnets": []
+   },
+   "file": "code/modules/mob/living/simple_animal/bot/floorbot.dm"
+  },
+  "/mob/living/simple_animal/bot/medbot": {
+   "actions": {
+    "crit_alerts": [],
+    "eject": [],
+    "heal_threshold_type": [
+     "damage_type",
+     "threshold"
+    ],
+    "heal_type": [
+     "damage_type"
+    ],
+    "injection_amount": [
+     "inject"
+    ],
+    "speaker": [],
+    "stationary_mode": [],
+    "sync_tech": [],
+    "synth_epi": []
+   },
+   "file": "code/modules/mob/living/simple_animal/bot/medbot.dm"
+  },
+  "/mob/living/simple_animal/bot/mulebot": {
+   "actions": {
+    "power": []
+   },
+   "dynamic_actions": [
+    "power"
+   ],
+   "file": "code/modules/mob/living/simple_animal/bot/mulebot.dm",
+   "interface": "Mule",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/mob/living/simple_animal/bot/secbot": {
+   "actions": {
+    "arrest_alert": [],
+    "check_id": [],
+    "check_warrants": [],
+    "check_weapons": [],
+    "handcuff_targets": []
+   },
+   "file": "code/modules/mob/living/simple_animal/bot/secbot.dm"
+  },
+  "/obj/item": {
+   "actions": {},
+   "file": "code/game/objects/items.dm"
+  },
+  "/obj/item/aicard": {
+   "actions": {
+    "radio": [],
+    "wipe": [],
+    "wireless": []
+   },
+   "file": "code/game/objects/items/devices/aicard.dm",
+   "interface": "Intellicard",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/airlock_painter/decal": {
+   "actions": {
+    "pick custom color": [],
+    "select color": [
+     "color"
+    ],
+    "select decal": [
+     "decal",
+     "dir"
+    ]
+   },
+   "file": "code/game/objects/items/airlock_painter.dm",
+   "interface": "DecalPainter"
+  },
+  "/obj/item/analyzer": {
+   "file": "code/game/objects/items/devices/scanners/gas_analyzer.dm",
+   "interface": "GasAnalyzer"
+  },
+  "/obj/item/assembly": {
+   "file": "code/modules/assembly/assembly.dm",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/assembly/infra": {
+   "actions": {
+    "power": [],
+    "visibility": []
+   },
+   "file": "code/modules/assembly/infrared.dm",
+   "interface": "InfraredEmitter"
+  },
+  "/obj/item/assembly/prox_sensor": {
+   "actions": {
+    "input": [
+     "adjust"
+    ],
+    "scanning": [],
+    "sense": [
+     "range"
+    ],
+    "time": []
+   },
+   "file": "code/modules/assembly/proximity.dm",
+   "interface": "ProximitySensor",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/assembly/signaler": {
+   "actions": {
+    "code": [
+     "code"
+    ],
+    "freq": [
+     "freq"
+    ],
+    "reset": [
+     "reset"
+    ],
+    "signal": []
+   },
+   "file": "code/modules/assembly/signaler.dm",
+   "interface": "Signaler"
+  },
+  "/obj/item/assembly/signaler/internal": {
+   "file": "code/modules/assembly/signaler.dm",
+   "state": [
+    "GLOB.inventory_state"
+   ]
+  },
+  "/obj/item/assembly/timer": {
+   "actions": {
+    "input": [
+     "adjust"
+    ],
+    "repeat": [],
+    "time": []
+   },
+   "file": "code/modules/assembly/timer.dm",
+   "interface": "Timer",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/book/fish_catalog": {
+   "file": "code/modules/aquarium/misc.dm",
+   "interface": "FishCatalog"
+  },
+  "/obj/item/book/kindred": {
+   "file": "code/modules/library/lib_codex_gigas.dm",
+   "interface": "KindredBook"
+  },
+  "/obj/item/canvas": {
+   "actions": {
+    "change_palette": [
+     "color_index",
+     "old_color"
+    ],
+    "finalize": [],
+    "paint": [
+     "data"
+    ],
+    "patronage": [],
+    "select_color": [
+     "selected_color"
+    ],
+    "select_color_from_coords": [
+     "px",
+     "py"
+    ],
+    "toggle_grid": []
+   },
+   "file": "code/modules/art/paintings.dm",
+   "interface": "Canvas",
+   "state": [
+    "GLOB.default_state",
+    "GLOB.physical_obscured_state"
+   ]
+  },
+  "/obj/item/circuit_component/module": {
+   "actions": {
+    "add_input_port": [],
+    "add_output_port": [],
+    "open_internal_circuit": [],
+    "remove_input_port": [
+     "port_id"
+    ],
+    "remove_output_port": [
+     "port_id"
+    ],
+    "set_port_name": [
+     "is_input",
+     "port_id",
+     "port_name",
+     "port_type"
+    ],
+    "set_port_type": [
+     "is_input",
+     "port_id",
+     "port_name",
+     "port_type"
+    ]
+   },
+   "file": "code/modules/wiremod/components/abstract/module.dm",
+   "interface": "CircuitModule"
+  },
+  "/obj/item/clipboard": {
+   "actions": {
+    "edit_paper": [
+     "ref"
+    ],
+    "move_top_paper": [
+     "ref"
+    ],
+    "remove_paper": [
+     "ref"
+    ],
+    "remove_pen": [],
+    "rename_paper": [
+     "ref"
+    ]
+   },
+   "file": "code/modules/paperwork/clipboard.dm",
+   "interface": "Clipboard"
+  },
+  "/obj/item/clockwork/clockwork_slab": {
+   "actions": {
+    "invoke": [
+     "scriptureName"
+    ],
+    "quickbind": [
+     "scriptureName"
+    ]
+   },
+   "file": "code/modules/antagonists/clock_cult/items/clockwork_slab.dm",
+   "interface": "ClockworkSlab",
+   "state": [
+    "GLOB.clockcult_held_state"
+   ]
+  },
+  "/obj/item/debug/omnitool": {
+   "actions": {
+    "change_selection": [
+     "chosen_category",
+     "chosen_selection"
+    ]
+   },
+   "file": "code/game/objects/items/debug_items.dm",
+   "interface": "ToolSelection"
+  },
+  "/obj/item/electronics/airlock": {
+   "actions": {
+    "clear_all": [],
+    "deny_region": [
+     "region"
+    ],
+    "direc_set": [
+     "unres_direction"
+    ],
+    "grant_all": [],
+    "grant_region": [
+     "region"
+    ],
+    "one_access": [],
+    "passedCycleId": [
+     "passedCycleId"
+    ],
+    "passedName": [
+     "passedName"
+    ],
+    "set": [
+     "access"
+    ]
+   },
+   "file": "code/game/machinery/doors/airlock_electronics.dm",
+   "interface": "AirlockElectronics",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/electropack": {
+   "actions": {
+    "code": [
+     "code"
+    ],
+    "freq": [
+     "freq"
+    ],
+    "power": [],
+    "reset": [
+     "reset"
+    ]
+   },
+   "file": "code/game/objects/items/devices/radio/electropack.dm",
+   "interface": "Electropack",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/folder": {
+   "actions": {
+    "examine": [
+     "ref"
+    ],
+    "remove": [
+     "ref"
+    ]
+   },
+   "file": "code/modules/paperwork/folders.dm",
+   "interface": "Folder"
+  },
+  "/obj/item/healthanalyzer/rad_laser": {
+   "actions": {
+    "irradiate": [],
+    "radintensity": [
+     "adjust",
+     "target"
+    ],
+    "radwavelength": [
+     "adjust",
+     "target"
+    ],
+    "scanmode": [],
+    "stealth": []
+   },
+   "file": "code/game/objects/items/devices/traitordevices.dm",
+   "interface": "RadioactiveMicrolaser",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/integrated_circuit": {
+   "actions": {
+    "add_connection": [
+     "input_component_id",
+     "input_port_id",
+     "output_component_id",
+     "output_port_id"
+    ],
+    "add_setter_or_getter": [
+     "is_setter"
+    ],
+    "add_variable": [
+     "variable_datatype",
+     "variable_name"
+    ],
+    "detach_component": [
+     "component_id"
+    ],
+    "get_component_value": [
+     "component_id",
+     "port_id"
+    ],
+    "move_screen": [
+     "screen_x",
+     "screen_y"
+    ],
+    "perform_action": [
+     "action_name",
+     "component_id"
+    ],
+    "remove_connection": [
+     "component_id",
+     "is_input",
+     "port_id"
+    ],
+    "remove_examined_component": [],
+    "remove_variable": [
+     "variable_name"
+    ],
+    "save_circuit": [],
+    "set_component_coordinates": [
+     "component_id",
+     "rel_x",
+     "rel_y"
+    ],
+    "set_component_input": [
+     "component_id",
+     "input",
+     "marked_atom",
+     "port_id",
+     "set_null"
+    ],
+    "set_display_name": [
+     "display_name"
+    ],
+    "set_examined_component": [
+     "component_id",
+     "x",
+     "y"
+    ]
+   },
+   "file": "code/modules/wiremod/core/integrated_circuit.dm",
+   "interface": "IntegratedCircuit",
+   "state": [
+    "GLOB.hands_state",
+    "GLOB.physical_obscured_state"
+   ]
+  },
+  "/obj/item/launchpad_remote": {
+   "actions": {
+    "launch": [],
+    "move_pos": [
+     "x",
+     "y"
+    ],
+    "pull": [],
+    "remove": [],
+    "rename": [
+     "name"
+    ],
+    "set_pos": [
+     "x",
+     "y"
+    ]
+   },
+   "file": "code/game/machinery/launch_pad.dm",
+   "interface": "LaunchpadRemote",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/item/locator": {
+   "file": "code/game/objects/items/teleportation.dm",
+   "interface": "BluespaceLocator"
+  },
+  "/obj/item/mecha_parts/mecha_equipment": {
+   "actions": {
+    "detach": [],
+    "repair": [],
+    "toggle": []
+   },
+   "file": "code/modules/vehicles/mecha/equipment/mecha_equipment.dm"
+  },
+  "/obj/item/mecha_parts/mecha_equipment/ejector": {
+   "actions": {
+    "eject": [
+     "cargoref"
+    ]
+   },
+   "file": "code/modules/vehicles/mecha/working/ripley.dm"
+  },
+  "/obj/item/mecha_parts/mecha_equipment/orebox_manager": {
+   "actions": {
+    "dump": []
+   },
+   "file": "code/modules/vehicles/mecha/working/clarke.dm"
+  },
+  "/obj/item/mod/control": {
+   "actions": {
+    "activate": [],
+    "call": [],
+    "change_label": [],
+    "configure": [
+     "key",
+     "ref",
+     "value"
+    ],
+    "deploy": [
+     "ref"
+    ],
+    "eject_pai": [],
+    "lock": [],
+    "pin": [
+     "ref"
+    ],
+    "select": [
+     "ref"
+    ]
+   },
+   "file": "code/modules/mod/mod_ui.dm",
+   "interface": "MODsuit",
+   "state": [
+    "..",
+    "GLOB.contained_state"
+   ]
+  },
+  "/obj/item/mod/module/health_analyzer": {
+   "file": "code/modules/mod/modules/modules_medical.dm",
+   "vars": {
+    "tgui_id": "health_analyzer"
+   }
+  },
+  "/obj/item/mod/module/rad_protection": {
+   "file": "code/modules/mod/modules/modules_engineering.dm",
+   "vars": {
+    "tgui_id": "rad_counter"
+   }
+  },
+  "/obj/item/mod/module/status_readout": {
+   "file": "code/modules/mod/modules/modules_general.dm",
+   "vars": {
+    "tgui_id": "status_readout"
+   }
+  },
+  "/obj/item/mod/paint": {
+   "actions": {
+    "confirm": [],
+    "transition_color": [
+     "color"
+    ]
+   },
+   "file": "code/modules/mod/mod_paint.dm",
+   "interface": "MODpaint"
+  },
+  "/obj/item/modular_computer": {
+   "actions": {
+    "PC_Eject_Disk": [
+     "name"
+    ],
+    "PC_Imprint_ID": [],
+    "PC_Pai_Interact": [
+     "option"
+    ],
+    "PC_Toggle_Auto_Imprint": [],
+    "PC_exit": [],
+    "PC_killprogram": [
+     "name"
+    ],
+    "PC_light_color": [],
+    "PC_minimize": [],
+    "PC_runprogram": [
+     "is_disk",
+     "name"
+    ],
+    "PC_shutdown": [],
+    "PC_toggle_light": []
+   },
+   "file": "code/modules/modular_computers/computers/item/computer_ui.dm",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/item/modular_computer/tablet/integrated": {
+   "file": "code/modules/modular_computers/computers/item/tablet.dm",
+   "state": [
+    "GLOB.reverse_contained_state"
+   ]
+  },
+  "/obj/item/nanite_remote": {
+   "actions": {
+    "load": [
+     "save_id"
+    ],
+    "lock": [],
+    "remove_save": [
+     "save_id"
+    ],
+    "save": [],
+    "select_mode": [
+     "mode"
+    ],
+    "set_code": [
+     "code"
+    ],
+    "set_relay_code": [
+     "code"
+    ],
+    "update_name": [
+     "name"
+    ]
+   },
+   "file": "code/modules/research/nanites/nanite_remote.dm",
+   "interface": "NaniteRemote",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/nanite_remote/comm": {
+   "actions": {
+    "set_message": [
+     "value"
+    ]
+   },
+   "file": "code/modules/research/nanites/nanite_remote.dm"
+  },
+  "/obj/item/organ/eyes/robotic/glow": {
+   "actions": {
+    "enter_color": [
+     "new_color",
+     "to_update"
+    ],
+    "pick_color": [
+     "to_update"
+    ],
+    "random_color": [
+     "to_update"
+    ],
+    "set_range": [
+     "new_range"
+    ],
+    "toggle_eye_color": []
+   },
+   "file": "code/modules/surgery/organs/internal/eyes.dm",
+   "interface": "HighLuminosityEyesMenu"
+  },
+  "/obj/item/pai_card": {
+   "actions": {
+    "download": [
+     "ckey"
+    ],
+    "fix_speech": [],
+    "request": [],
+    "set_dna": [],
+    "set_laws": [],
+    "toggle_holo": [],
+    "toggle_radio": [
+     "option"
+    ],
+    "wipe_pai": []
+   },
+   "file": "code/game/objects/items/devices/paicard.dm",
+   "interface": "PaiCard",
+   "state": [
+    "GLOB.paicard_state"
+   ]
+  },
+  "/obj/item/paper": {
+   "actions": {
+    "add_stamp": [
+     "rotation",
+     "x",
+     "y"
+    ],
+    "add_text": [
+     "text"
+    ],
+    "fill_input_field": [
+     "field_data"
+    ]
+   },
+   "file": "code/modules/paperwork/paper.dm",
+   "interface": "PaperSheet",
+   "state": [
+    "..",
+    "GLOB.reverse_contained_state"
+   ]
+  },
+  "/obj/item/pipe_dispenser": {
+   "actions": {
+    "category": [
+     "category"
+    ],
+    "color": [
+     "paint_color"
+    ],
+    "ducting_layer": [
+     "ducting_layer"
+    ],
+    "init_dir_setting": [
+     "dir_flag"
+    ],
+    "init_reset": [],
+    "mode": [
+     "mode"
+    ],
+    "pipe_layers": [
+     "pipe_layers"
+    ],
+    "pipe_type": [
+     "category",
+     "pipe_type"
+    ],
+    "setdir": [
+     "dir",
+     "flipped"
+    ],
+    "toggle_multi_layer": []
+   },
+   "file": "code/game/objects/items/RPD.dm",
+   "interface": "RapidPipeDispenser"
+  },
+  "/obj/item/radio": {
+   "actions": {
+    "broadcast": [],
+    "channel": [
+     "channel"
+    ],
+    "command": [],
+    "enable": [],
+    "frequency": [
+     "adjust",
+     "tune"
+    ],
+    "listen": [],
+    "subspace": []
+   },
+   "file": "code/game/objects/items/devices/radio/radio.dm",
+   "interface": "Radio",
+   "state": [
+    "GLOB.hands_state",
+    "GLOB.inventory_state"
+   ]
+  },
+  "/obj/item/radio/intercom": {
+   "actions": {},
+   "file": "code/game/objects/items/devices/radio/intercom.dm",
+   "state": [
+    "GLOB.default_state",
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/item/robot_suit": {
+   "actions": {
+    "aisync": [],
+    "lawsync": [],
+    "locomotion": [],
+    "panel": [],
+    "rename": [
+     "new_name"
+    ],
+    "set_ai": []
+   },
+   "file": "code/game/objects/items/robot/robot_parts.dm",
+   "interface": "CyborgBootDebug",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/item/shuttle_creator": {
+   "actions": {
+    "current_direction": [
+     "direction"
+    ],
+    "preferred_direction": [
+     "direction"
+    ]
+   },
+   "file": "code/modules/shuttle/shuttle_creation/shuttle_creator.dm",
+   "interface": "ShuttleDesignator"
+  },
+  "/obj/item/spellbook": {
+   "actions": {
+    "purchase": [
+     "spellref"
+    ],
+    "purchase_loadout": [
+     "id"
+    ],
+    "randomize": [],
+    "refund": [
+     "spellref"
+    ]
+   },
+   "file": "code/modules/antagonists/wizard/equipment/wizard_spellbook.dm",
+   "interface": "Spellbook"
+  },
+  "/obj/item/stack": {
+   "actions": {
+    "make": [
+     "multiplier",
+     "ref"
+    ]
+   },
+   "file": "code/game/objects/items/stacks/stack.dm",
+   "interface": "StackCrafting",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/tank": {
+   "actions": {
+    "pressure": [
+     "pressure"
+    ]
+   },
+   "file": "code/game/objects/items/tanks/tanks.dm",
+   "interface": "Tank",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/toy/crayon": {
+   "actions": {
+    "enter_text": [],
+    "select_colour": [],
+    "select_stencil": [
+     "item"
+    ],
+    "toggle_cap": []
+   },
+   "file": "code/game/objects/items/crayons.dm",
+   "interface": "Crayon",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/toy/eightball/haunted": {
+   "actions": {
+    "vote": [
+     "answer"
+    ]
+   },
+   "file": "code/game/objects/items/eightball.dm",
+   "interface": "EightBallVote",
+   "state": [
+    "GLOB.observer_state"
+   ]
+  },
+  "/obj/item/transfer_valve": {
+   "actions": {
+    "device": [],
+    "remove_device": [],
+    "tankone": [],
+    "tanktwo": [],
+    "toggle": []
+   },
+   "file": "code/game/objects/items/devices/transfer_valve.dm",
+   "interface": "TransferValve",
+   "state": [
+    "GLOB.hands_state"
+   ]
+  },
+  "/obj/item/xenoarchaeology_labeler": {
+   "actions": {
+    "clear_traits": [],
+    "print_traits": [],
+    "toggle_filter": [
+     "filter"
+    ],
+    "toggle_trait": [
+     "select",
+     "trait_name"
+    ]
+   },
+   "file": "code/modules/xenoarchaeology/tools/xenoarchaeology_labeler.dm",
+   "interface": "XenoartifactLabeler"
+  },
+  "/obj/machinery": {
+   "actions": {},
+   "file": "code/game/machinery/_machinery.dm"
+  },
+  "/obj/machinery/abductor/console": {
+   "actions": {
+    "buy": [
+     "name"
+    ],
+    "compact_toggle": [],
+    "flip_vest": [],
+    "select": [
+     "category"
+    ],
+    "select_disguise": [],
+    "teleporter_retrieve": [],
+    "teleporter_send": [],
+    "toggle_vest": []
+   },
+   "file": "code/modules/antagonists/abductor/machinery/console.dm",
+   "interface": "AbductorConsole",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/abductor/experiment": {
+   "actions": {
+    "door": [],
+    "experiment": [
+     "experiment_type"
+    ]
+   },
+   "file": "code/modules/antagonists/abductor/machinery/experiment.dm",
+   "interface": "ProbingConsole",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/abductor/gland_dispenser": {
+   "actions": {
+    "dispense": [
+     "gland_id"
+    ]
+   },
+   "file": "code/modules/antagonists/abductor/machinery/dispenser.dm",
+   "interface": "GlandDispenser",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/ai_voicechanger": {
+   "actions": {
+    "look": [
+     "look"
+    ],
+    "name": [
+     "name"
+    ],
+    "power": [],
+    "verb": [
+     "verb"
+    ]
+   },
+   "file": "code/modules/antagonists/malf_ai/malf_ai_modules.dm",
+   "interface": "AiVoiceChanger"
+  },
+  "/obj/machinery/airalarm": {
+   "actions": {
+    "alarm": [
+     "ref"
+    ],
+    "direction": [
+     "ref",
+     "val"
+    ],
+    "disconnect_sensor": [
+     "ref"
+    ],
+    "excheck": [
+     "ref",
+     "val"
+    ],
+    "incheck": [
+     "ref",
+     "val"
+    ],
+    "lock": [
+     "ref"
+    ],
+    "mode": [
+     "mode",
+     "ref"
+    ],
+    "overclock": [
+     "ref"
+    ],
+    "power": [
+     "ref",
+     "val"
+    ],
+    "reset": [
+     "ref"
+    ],
+    "reset_external_pressure": [
+     "ref"
+    ],
+    "reset_external_temperature": [
+     "ref"
+    ],
+    "reset_internal_pressure": [
+     "ref"
+    ],
+    "reset_threshold": [
+     "ref",
+     "threshold",
+     "threshold_type"
+    ],
+    "scrubbing": [
+     "ref",
+     "val"
+    ],
+    "set_external_pressure": [
+     "ref",
+     "value"
+    ],
+    "set_external_temperature": [
+     "ref",
+     "value"
+    ],
+    "set_internal_pressure": [
+     "ref",
+     "value"
+    ],
+    "set_threshold": [
+     "ref",
+     "threshold",
+     "threshold_type",
+     "value"
+    ],
+    "toggle_filter": [
+     "ref",
+     "val"
+    ],
+    "widenet": [
+     "ref",
+     "val"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm",
+   "interface": "AirAlarm"
+  },
+  "/obj/machinery/airlock_controller": {
+   "actions": {
+    "abort": [],
+    "cycleClosed": [],
+    "cycleExterior": [],
+    "cycleInterior": []
+   },
+   "file": "code/game/machinery/embedded_controller/airlock_controller.dm",
+   "interface": "AirlockController"
+  },
+  "/obj/machinery/announcement_system": {
+   "actions": {
+    "Text": [
+     "entryRef",
+     "lineKey",
+     "newText"
+    ],
+    "Toggle": [
+     "entryRef"
+    ]
+   },
+   "file": "code/game/machinery/announcement_system.dm",
+   "interface": "AutomatedAnnouncement"
+  },
+  "/obj/machinery/atmospherics/components/binary/passive_gate": {
+   "actions": {
+    "power": [],
+    "pressure": [
+     "pressure"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm",
+   "interface": "AtmosPump"
+  },
+  "/obj/machinery/atmospherics/components/binary/pressure_valve": {
+   "actions": {
+    "power": [],
+    "pressure": [
+     "pressure"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm",
+   "interface": "AtmosPump"
+  },
+  "/obj/machinery/atmospherics/components/binary/pump": {
+   "actions": {
+    "power": [],
+    "pressure": [
+     "pressure"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/components/binary_devices/pump.dm",
+   "interface": "AtmosPump",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/atmospherics/components/binary/temperature_gate": {
+   "actions": {
+    "power": [],
+    "temperature": [
+     "temperature"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm",
+   "interface": "AtmosTempGate"
+  },
+  "/obj/machinery/atmospherics/components/binary/temperature_pump": {
+   "actions": {
+    "power": [],
+    "rate": [
+     "rate"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm",
+   "interface": "AtmosTempPump"
+  },
+  "/obj/machinery/atmospherics/components/binary/volume_pump": {
+   "actions": {
+    "power": [],
+    "rate": [
+     "rate"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm",
+   "interface": "AtmosPump",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/atmospherics/components/trinary/filter": {
+   "actions": {
+    "power": [],
+    "rate": [
+     "rate"
+    ],
+    "toggle_filter": [
+     "val"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/components/trinary_devices/filter.dm",
+   "interface": "AtmosFilter"
+  },
+  "/obj/machinery/atmospherics/components/trinary/mixer": {
+   "actions": {
+    "node1": [
+     "concentration"
+    ],
+    "node2": [
+     "concentration"
+    ],
+    "power": [],
+    "pressure": [
+     "pressure"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm",
+   "interface": "AtmosMixer",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/atmospherics/components/unary/cdr": {
+   "actions": {
+    "activate": [],
+    "change_input": [
+     "change_input"
+    ],
+    "change_metal_ratio": [
+     "change_metal_ratio"
+    ],
+    "change_parabolic_setting": [
+     "change_parabolic_setting"
+    ]
+   },
+   "file": "code/modules/power/condensate_decay_reactor/condensate_decay_reactor.dm",
+   "interface": "AtmosCdr"
+  },
+  "/obj/machinery/atmospherics/components/unary/gasrig": {
+   "actions": {},
+   "file": "code/modules/atmospherics/machinery/gasrig.dm",
+   "interface": "AtmosGasRig"
+  },
+  "/obj/machinery/atmospherics/components/unary/outlet_injector": {
+   "actions": {
+    "power": [],
+    "rate": [
+     "rate"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm",
+   "interface": "AtmosPump",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/atmospherics/components/unary/rbmk/core": {
+   "file": "code/modules/power/rbmk/rbmk_core.dm",
+   "interface": "Rbmk"
+  },
+  "/obj/machinery/atmospherics/components/unary/thermomachine": {
+   "actions": {
+    "power": [],
+    "target": [
+     "adjust",
+     "target"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm",
+   "interface": "ThermoMachine"
+  },
+  "/obj/machinery/atmospherics/gasrig/core": {
+   "actions": {},
+   "file": "code/modules/atmospherics/machinery/gasrig.dm",
+   "interface": "AtmosGasRig"
+  },
+  "/obj/machinery/atmospherics/gasrig/dummy": {
+   "actions": {},
+   "file": "code/modules/atmospherics/machinery/gasrig.dm",
+   "interface": "AtmosGasRig"
+  },
+  "/obj/machinery/biogenerator": {
+   "actions": {
+    "activate": [],
+    "create": [
+     "amount",
+     "design_path"
+    ],
+    "eject": [],
+    "select": [
+     "category"
+    ]
+   },
+   "file": "code/modules/hydroponics/biogenerator.dm",
+   "interface": "Biogenerator",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/chem_dispenser": {
+   "actions": {
+    "amount": [
+     "target"
+    ],
+    "dispense": [
+     "multiplier",
+     "reagent"
+    ],
+    "eject": [],
+    "remove": [
+     "amount"
+    ]
+   },
+   "file": "code/modules/reagents/chemistry/machinery/chem_dispenser.dm",
+   "interface": "ChemDispenser",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/chem_dispenser/chem_synthesizer": {
+   "actions": {
+    "amount": [
+     "amount"
+    ],
+    "ejectBeaker": [],
+    "input": [],
+    "makecup": []
+   },
+   "file": "code/modules/reagents/chemistry/machinery/chem_synthesizer.dm",
+   "interface": "ChemDebugSynthesizer",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/chem_heater": {
+   "actions": {
+    "eject": [],
+    "power": [],
+    "temperature": [
+     "target"
+    ]
+   },
+   "file": "code/modules/reagents/chemistry/machinery/chem_heater.dm",
+   "interface": "ChemHeater",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/chem_master": {
+   "actions": {
+    "analyze": [
+     "id"
+    ],
+    "condiStyle": [
+     "id"
+    ],
+    "create": [
+     "amount",
+     "name",
+     "type",
+     "volume"
+    ],
+    "eject": [],
+    "ejectPillBottle": [],
+    "goScreen": [
+     "screen"
+    ],
+    "patchStyle": [
+     "id"
+    ],
+    "pillStyle": [
+     "id"
+    ],
+    "setSavedName": [
+     "name"
+    ],
+    "setSavedNameState": [
+     "name_state"
+    ],
+    "setSavedVolume": [
+     "volume"
+    ],
+    "setSavedVolumeState": [
+     "volume_state"
+    ],
+    "toggleMode": [],
+    "transfer": [
+     "amount",
+     "id",
+     "to"
+    ]
+   },
+   "file": "code/modules/reagents/chemistry/machinery/chem_master.dm",
+   "interface": "ChemMaster",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/aifixer": {
+   "actions": {
+    "PRG_beginReconstruction": []
+   },
+   "file": "code/game/machinery/computer/aifixer.dm",
+   "interface": "AiRestorer",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/atmos_alert": {
+   "actions": {
+    "clear": [
+     "zone"
+    ]
+   },
+   "file": "code/game/machinery/computer/atmos_alert.dm",
+   "interface": "AtmosAlertConsole",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/atmos_control": {
+   "actions": {
+    "adjust_input": [
+     "chamber",
+     "rate"
+    ],
+    "adjust_output": [
+     "chamber",
+     "rate"
+    ],
+    "reconnect": [
+     "chamber"
+    ],
+    "toggle_input": [
+     "chamber"
+    ],
+    "toggle_output": [
+     "chamber"
+    ]
+   },
+   "file": "code/game/machinery/computer/atmos_computers/_atmos_control.dm",
+   "interface": "AtmosControlConsole"
+  },
+  "/obj/machinery/computer/bank_machine": {
+   "actions": {
+    "halt": [],
+    "siphon": []
+   },
+   "file": "code/game/machinery/bank_machine.dm",
+   "interface": "BankMachine",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/bounty": {
+   "actions": {
+    "ClaimBounty": [
+     "bounty"
+    ],
+    "Print": []
+   },
+   "file": "code/modules/cargo/bounty_console.dm",
+   "interface": "CargoBountyConsole"
+  },
+  "/obj/machinery/computer/bsa_control": {
+   "actions": {
+    "build": [],
+    "fire": [],
+    "set_target": [
+     "chosen_target"
+    ]
+   },
+   "file": "code/modules/station_goals/bsa.dm",
+   "interface": "BluespaceArtillery",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/computer/cargo": {
+   "actions": {
+    "add": [
+     "id"
+    ],
+    "approve": [
+     "id"
+    ],
+    "clear": [],
+    "deny": [
+     "id"
+    ],
+    "denyall": [],
+    "loan": [],
+    "remove": [
+     "id"
+    ],
+    "send": [],
+    "toggleprivate": []
+   },
+   "file": "code/modules/cargo/orderconsole.dm",
+   "interface": "Cargo",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/cargo/express": {
+   "actions": {
+    "LZBeacon": [],
+    "LZCargo": [],
+    "express_add": [
+     "id"
+    ],
+    "printBeacon": []
+   },
+   "file": "code/modules/cargo/expressconsole.dm",
+   "interface": "CargoExpress"
+  },
+  "/obj/machinery/computer/cloning": {
+   "actions": {
+    "clone": [
+     "target"
+    ],
+    "delrecord": [
+     "target"
+    ],
+    "eject": [],
+    "load": [],
+    "save": [
+     "target"
+    ],
+    "scan": [],
+    "scan_body_only": [],
+    "toggle_lock": []
+   },
+   "file": "code/game/machinery/computer/cloning.dm",
+   "interface": "CloningConsole"
+  },
+  "/obj/machinery/computer/communications": {
+   "actions": {
+    "answerMessage": [
+     "answer",
+     "message"
+    ],
+    "callShuttle": [
+     "reason"
+    ],
+    "changeSecurityLevel": [
+     "newSecurityLevel"
+    ],
+    "deleteMessage": [
+     "message"
+    ],
+    "makePriorityAnnouncement": [],
+    "messageAssociates": [
+     "message"
+    ],
+    "purchaseShuttle": [
+     "shuttle"
+    ],
+    "recallShuttle": [],
+    "requestNukeCodes": [
+     "reason"
+    ],
+    "requestSafeCodes": [],
+    "restoreBackupRoutingData": [],
+    "sendToOtherSector": [
+     "message"
+    ],
+    "setState": [
+     "state"
+    ],
+    "setStatusMessage": [
+     "lowerText",
+     "upperText"
+    ],
+    "setStatusPicture": [
+     "picture"
+    ],
+    "toggleAuthentication": [],
+    "toggleEmergencyAccess": []
+   },
+   "file": "code/game/machinery/computer/communications.dm",
+   "interface": "CommunicationsConsole"
+  },
+  "/obj/machinery/computer/emergency_shuttle": {
+   "actions": {
+    "abort": [],
+    "authorize": [],
+    "repeal": []
+   },
+   "file": "code/modules/shuttle/emergency.dm",
+   "interface": "EmergencyShuttleConsole",
+   "state": [
+    "GLOB.human_adjacent_state"
+   ]
+  },
+  "/obj/machinery/computer/fugitive_capture_computer": {
+   "actions": {
+    "capture": [],
+    "scan": [],
+    "toggle_lock": [],
+    "toggle_open": []
+   },
+   "file": "code/modules/antagonists/fugitive/fugitive_ship.dm",
+   "interface": "FugitiveCaptureConsole"
+  },
+  "/obj/machinery/computer/holodeck": {
+   "actions": {
+    "load_program": [
+     "id"
+    ],
+    "safety": []
+   },
+   "file": "code/modules/holodeck/computer.dm",
+   "interface": "Holodeck"
+  },
+  "/obj/machinery/computer/holodeck/prison": {
+   "actions": {
+    "load_program": [
+     "id"
+    ],
+    "shutdown": []
+   },
+   "file": "code/modules/security/workshop.dm",
+   "interface": "Workshop"
+  },
+  "/obj/machinery/computer/launchpad": {
+   "actions": {
+    "launch": [],
+    "move_pos": [
+     "x",
+     "y"
+    ],
+    "pull": [],
+    "remove": [],
+    "rename": [
+     "name"
+    ],
+    "select_pad": [
+     "id"
+    ],
+    "set_pos": [
+     "x",
+     "y"
+    ],
+    "set_recall": []
+   },
+   "file": "code/game/machinery/computer/launchpad_control.dm",
+   "interface": "LaunchpadConsole"
+  },
+  "/obj/machinery/computer/mech_bay_power_console": {
+   "actions": {
+    "reconnect": []
+   },
+   "file": "code/modules/vehicles/mecha/mech_bay.dm",
+   "interface": "MechBayPowerConsole",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/mecha": {
+   "actions": {
+    "send_message": [
+     "tracker_ref"
+    ],
+    "shock": [
+     "tracker_ref"
+    ]
+   },
+   "file": "code/modules/vehicles/mecha/mecha_control_console.dm",
+   "interface": "ExosuitControlConsole",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/message_monitor": {
+   "actions": {
+    "admin_message": [],
+    "clear_logs": [
+     "type"
+    ],
+    "delete_log": [
+     "ref",
+     "type"
+    ],
+    "hack": [],
+    "link": [],
+    "login": [],
+    "logout": [],
+    "power": [],
+    "reset_key": []
+   },
+   "file": "code/game/machinery/telecomms/computers/message.dm",
+   "interface": "MessageMonitor"
+  },
+  "/obj/machinery/computer/monitor": {
+   "file": "code/modules/power/monitor.dm",
+   "interface": "PowerMonitor"
+  },
+  "/obj/machinery/computer/nanite_chamber_control": {
+   "actions": {
+    "connect_chamber": [],
+    "nanite_injection": [],
+    "remove_nanites": [],
+    "set_cloud": [
+     "value"
+    ],
+    "set_safety": [
+     "value"
+    ],
+    "toggle_lock": []
+   },
+   "file": "code/modules/research/nanites/nanite_chamber_computer.dm",
+   "interface": "NaniteChamberControl",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/nanite_cloud_controller": {
+   "actions": {
+    "add_rule": [
+     "program_id"
+    ],
+    "combine_rules": [
+     "op",
+     "program_id",
+     "rule_ids"
+    ],
+    "create_backup": [
+     "value"
+    ],
+    "delete_backup": [],
+    "eject": [],
+    "remove_program": [
+     "program_id"
+    ],
+    "remove_rule": [
+     "program_id",
+     "rule_id"
+    ],
+    "set_view": [
+     "view"
+    ],
+    "upload_program": []
+   },
+   "file": "code/modules/research/nanites/nanite_cloud_controller.dm",
+   "interface": "NaniteCloudControl",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/objective": {
+   "actions": {},
+   "file": "code/modules/shuttle/super_cruise/orbital_poi_generator/objective_computer.dm",
+   "interface": "Objective"
+  },
+  "/obj/machinery/computer/operating": {
+   "actions": {
+    "sync": []
+   },
+   "file": "code/game/machinery/computer/operating_computer.dm",
+   "interface": "OperatingComputer",
+   "state": [
+    "GLOB.not_incapacitated_state"
+   ]
+  },
+  "/obj/machinery/computer/pandemic": {
+   "actions": {
+    "create_culture_bottle": [
+     "index"
+    ],
+    "create_vaccine_bottle": [
+     "index"
+    ],
+    "eject_beaker": [],
+    "empty_beaker": [],
+    "empty_eject_beaker": [],
+    "rename_disease": [
+     "index",
+     "name"
+    ]
+   },
+   "file": "code/modules/reagents/chemistry/machinery/pandemic.dm",
+   "interface": "Pandemic",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/piratepad_control": {
+   "actions": {
+    "recalc": [],
+    "send": [],
+    "stop": []
+   },
+   "file": "code/modules/antagonists/pirate/pirate_threat.dm",
+   "interface": "CargoHoldTerminal",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/prisoner/gulag_teleporter_computer": {
+   "actions": {
+    "handle_id": [],
+    "scan_beacon": [],
+    "scan_teleporter": [],
+    "set_goal": [
+     "value"
+    ],
+    "set_permanent": [],
+    "teleport": [],
+    "teleporter_lock": [],
+    "toggle_open": []
+   },
+   "file": "code/game/machinery/computer/prisoner/gulag_teleporter.dm",
+   "interface": "GulagTeleporterConsole",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/rdconsole": {
+   "actions": {
+    "compactify": [],
+    "ejectDisk": [
+     "type"
+    ],
+    "loadTech": [],
+    "researchNode": [
+     "node_path"
+    ],
+    "toggleLock": [],
+    "uploadDisk": [
+     "type"
+    ]
+   },
+   "file": "code/modules/research/rdconsole.dm",
+   "interface": "Techweb"
+  },
+  "/obj/machinery/computer/rdservercontrol": {
+   "actions": {
+    "lock_console": [
+     "selected_console"
+    ],
+    "toggle_server": [
+     "selected_server"
+    ]
+   },
+   "file": "code/modules/research/server_control.dm",
+   "interface": "ServerControl"
+  },
+  "/obj/machinery/computer/reactor_control_rods": {
+   "actions": {
+    "input": [
+     "target"
+    ]
+   },
+   "file": "code/modules/power/rbmk/rbmk_parts.dm",
+   "interface": "RbmkControlRods"
+  },
+  "/obj/machinery/computer/records": {
+   "actions": {
+    "anonymize_record": [
+     "record_ref"
+    ],
+    "edit_field": [
+     "field",
+     "record_ref",
+     "value"
+    ],
+    "logout": [
+     "record_ref"
+    ],
+    "purge_records": [
+     "record_ref"
+    ],
+    "view_record": [
+     "character_preview_view",
+     "record_ref"
+    ]
+   },
+   "file": "code/game/machinery/computer/records/records.dm"
+  },
+  "/obj/machinery/computer/records/medical": {
+   "actions": {
+    "add_note": [
+     "content",
+     "record_ref"
+    ],
+    "delete_note": [
+     "note_ref",
+     "record_ref"
+    ],
+    "set_mental_status": [
+     "mental_status",
+     "record_ref"
+    ],
+    "set_physical_status": [
+     "physical_status",
+     "record_ref"
+    ]
+   },
+   "file": "code/game/machinery/computer/records/medical.dm",
+   "interface": "MedicalRecords"
+  },
+  "/obj/machinery/computer/records/security": {
+   "actions": {
+    "add_crime": [
+     "details",
+     "fine",
+     "name",
+     "new_amount",
+     "record_ref"
+    ],
+    "delete_crime": [
+     "crime_ref",
+     "new_amount",
+     "record_ref"
+    ],
+    "delete_record": [
+     "new_amount",
+     "record_ref"
+    ],
+    "edit_crime": [
+     "crime_ref",
+     "description",
+     "name",
+     "new_amount",
+     "record_ref"
+    ],
+    "invalidate_crime": [
+     "crime_ref",
+     "new_amount",
+     "record_ref"
+    ],
+    "print_record": [
+     "alias",
+     "desc",
+     "head",
+     "new_amount",
+     "record_ref",
+     "type"
+    ],
+    "set_note": [
+     "new_amount",
+     "record_ref",
+     "security_note"
+    ],
+    "set_wanted": [
+     "new_amount",
+     "record_ref",
+     "status"
+    ]
+   },
+   "file": "code/game/machinery/computer/records/security.dm",
+   "interface": "SecurityRecords"
+  },
+  "/obj/machinery/computer/robotics": {
+   "actions": {
+    "extract": [],
+    "killbot": [
+     "ref"
+    ],
+    "killdrone": [
+     "ref"
+    ],
+    "magbot": [
+     "ref"
+    ],
+    "stopbot": [
+     "ref"
+    ]
+   },
+   "file": "code/game/machinery/computer/robot.dm",
+   "interface": "RoboticsControlConsole",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/sat_control": {
+   "actions": {
+    "toggle": [
+     "id"
+    ]
+   },
+   "file": "code/game/machinery/meteor_satellites.dm",
+   "interface": "SatelliteControl",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/scan_consolenew": {
+   "actions": {
+    "activate_mutation": [
+     "alias"
+    ],
+    "add_advinj_mut": [
+     "advinj",
+     "mutref",
+     "source"
+    ],
+    "add_mutation": [
+     "mutref",
+     "source"
+    ],
+    "all_check_discovery": [],
+    "apply_chromo": [
+     "chromo",
+     "mutref"
+    ],
+    "cancel_delay": [],
+    "check_discovery": [
+     "alias"
+    ],
+    "combine_console": [
+     "firstref",
+     "secondref"
+    ],
+    "combine_disk": [
+     "firstref",
+     "secondref"
+    ],
+    "connect_scanner": [],
+    "del_adv_inj": [
+     "name"
+    ],
+    "del_makeup_console": [
+     "index"
+    ],
+    "del_makeup_disk": [],
+    "delete_console_mut": [
+     "mutref"
+    ],
+    "delete_disk_mut": [
+     "mutref"
+    ],
+    "delete_injector_mut": [
+     "mutref"
+    ],
+    "eject_chromo": [
+     "chromo"
+    ],
+    "eject_disk": [],
+    "load_makeup_disk": [
+     "index"
+    ],
+    "makeup_apply": [
+     "index"
+    ],
+    "makeup_delay": [
+     "index"
+    ],
+    "makeup_injector": [
+     "index"
+    ],
+    "makeup_pulse": [
+     "index",
+     "type"
+    ],
+    "new_adv_inj": [
+     "name"
+    ],
+    "nullify": [
+     "mutref"
+    ],
+    "print_adv_inj": [
+     "name"
+    ],
+    "print_injector": [
+     "is_activator",
+     "is_nullifier",
+     "mutref",
+     "source"
+    ],
+    "pulse_gene": [
+     "alias",
+     "gene",
+     "pos"
+    ],
+    "save_console": [
+     "mutref",
+     "source"
+    ],
+    "save_disk": [
+     "mutref",
+     "source"
+    ],
+    "save_makeup_console": [
+     "index"
+    ],
+    "save_makeup_disk": [
+     "index"
+    ],
+    "scramble_dna": [],
+    "select_makeup_type": [
+     "type"
+    ],
+    "set_pulse_duration": [
+     "val"
+    ],
+    "set_pulse_strength": [
+     "val"
+    ],
+    "set_view": [],
+    "toggle_door": [],
+    "toggle_lock": []
+   },
+   "dynamic_actions": [
+    "set_view"
+   ],
+   "file": "code/game/machinery/computer/dna_console.dm",
+   "interface": "DnaConsole"
+  },
+  "/obj/machinery/computer/security": {
+   "actions": {
+    "switch_camera": [
+     "camera"
+    ]
+   },
+   "file": "code/game/machinery/computer/camera.dm",
+   "interface": "CameraConsole",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/security/telescreen/entertainment": {
+   "file": "code/game/machinery/computer/camera.dm",
+   "state": [
+    "GLOB.not_incapacitated_state"
+   ]
+  },
+  "/obj/machinery/computer/shuttle_flight": {
+   "actions": {
+    "callShuttle": [
+     "altKey",
+     "angle",
+     "port",
+     "target",
+     "thrust",
+     "x",
+     "y"
+    ]
+   },
+   "file": "code/modules/shuttle/super_cruise/shuttle_components/shuttle_console.dm",
+   "interface": "OrbitalMap"
+  },
+  "/obj/machinery/computer/shuttle_flight/custom_shuttle": {
+   "actions": {
+    "updateDesignatorId": [],
+    "updateLinkedId": []
+   },
+   "file": "code/modules/shuttle/custom_shuttle.dm"
+  },
+  "/obj/machinery/computer/shuttle_flight/syndicate": {
+   "actions": {},
+   "file": "code/modules/shuttle/syndicate.dm"
+  },
+  "/obj/machinery/computer/station_alert": {
+   "file": "code/game/machinery/computer/station_alert.dm",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/telecomms/monitor": {
+   "actions": {
+    "change_network": [
+     "network_name"
+    ]
+   },
+   "file": "code/game/machinery/telecomms/computers/telemonitor.dm",
+   "interface": "Telemonitor"
+  },
+  "/obj/machinery/computer/telecomms/server": {
+   "actions": {
+    "clear_buffer": [],
+    "delete_packet": [
+     "ref"
+    ],
+    "return_home": [],
+    "scan_network": [
+     "network_id"
+    ],
+    "view_server": [
+     "server"
+    ]
+   },
+   "file": "code/game/machinery/telecomms/computers/logbrowser.dm",
+   "interface": "ServerMonitor"
+  },
+  "/obj/machinery/computer/teleporter": {
+   "actions": {
+    "calibrate": [],
+    "regimeset": [],
+    "settarget": []
+   },
+   "file": "code/game/machinery/computer/teleporter.dm",
+   "interface": "Teleporter",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/computer/terminal": {
+   "file": "code/game/machinery/computer/terminal.dm",
+   "interface": "Terminal"
+  },
+  "/obj/machinery/computer/turbine_computer": {
+   "actions": {
+    "reconnect": [],
+    "toggle_power": []
+   },
+   "file": "code/modules/power/turbine.dm",
+   "interface": "TurbineComputer"
+  },
+  "/obj/machinery/computer/vaultcontroller": {
+   "actions": {
+    "togglelock": []
+   },
+   "file": "code/modules/ruins/spaceruin_code/TheDerelict.dm",
+   "interface": "VaultController"
+  },
+  "/obj/machinery/computer/warrant": {
+   "actions": {
+    "pay": [],
+    "print": [],
+    "refresh": []
+   },
+   "dynamic_actions": [
+    "pay",
+    "print"
+   ],
+   "file": "code/game/machinery/computer/warrant.dm",
+   "interface": "WarrantConsole"
+  },
+  "/obj/machinery/computer/xenoarchaeology_console": {
+   "actions": {
+    "stock_purchase": [
+     "item_id",
+     "seller_id"
+    ],
+    "toggle_purchase_audio": [],
+    "toggle_solved_audio": []
+   },
+   "file": "code/modules/xenoarchaeology/tools/console/xenoarchaeology_console.dm",
+   "interface": "XenoartifactConsole"
+  },
+  "/obj/machinery/cryo_cell": {
+   "actions": {
+    "autoeject": [],
+    "door": [],
+    "ejectbeaker": [],
+    "power": []
+   },
+   "file": "code/modules/atmospherics/machinery/components/unary_devices/cryo.dm",
+   "interface": "Cryo",
+   "state": [
+    "GLOB.notcontained_state"
+   ]
+  },
+  "/obj/machinery/disposal/bin": {
+   "actions": {
+    "eject": [],
+    "handle-0": [],
+    "handle-1": [],
+    "pump-0": [],
+    "pump-1": []
+   },
+   "file": "code/modules/recycling/disposal/bin.dm",
+   "interface": "DisposalUnit",
+   "state": [
+    "GLOB.notcontained_state"
+   ]
+  },
+  "/obj/machinery/dna_vault": {
+   "actions": {
+    "gene": [
+     "choice"
+    ]
+   },
+   "file": "code/modules/station_goals/dna_vault.dm",
+   "interface": "DnaVault",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/door/airlock": {
+   "actions": {
+    "bolt-toggle": [],
+    "disrupt-backup": [],
+    "disrupt-main": [],
+    "emergency-toggle": [],
+    "idscan-toggle": [],
+    "light-toggle": [],
+    "open-close": [],
+    "safe-toggle": [],
+    "shock-perm": [],
+    "shock-restore": [],
+    "shock-temp": [],
+    "speed-toggle": []
+   },
+   "file": "code/game/machinery/doors/airlock.dm",
+   "interface": "AiAirlock",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/doppler_array": {
+   "actions": {
+    "delete_record": [
+     "ref"
+    ],
+    "print_record": [
+     "ref"
+    ]
+   },
+   "file": "code/game/machinery/doppler_array.dm",
+   "interface": "TachyonArray",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/elevator_interface": {
+   "actions": {},
+   "file": "code/modules/elevator/elevator_interface.dm",
+   "interface": "Elevator"
+  },
+  "/obj/machinery/fax": {
+   "actions": {
+    "history_clear": [],
+    "remove": [],
+    "send": [
+     "id",
+     "name"
+    ],
+    "send_special": [
+     "id",
+     "name"
+    ]
+   },
+   "file": "code/modules/paperwork/fax.dm",
+   "interface": "Fax"
+  },
+  "/obj/machinery/gear_requisition": {
+   "actions": {
+    "purchase": [],
+    "vend": [
+     "ref"
+    ]
+   },
+   "dynamic_actions": [
+    "purchase"
+   ],
+   "file": "code/modules/mining/machine_vending.dm",
+   "interface": "GearRequisition",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/genpop_interface": {
+   "actions": {
+    "adjust_time": [
+     "adjust",
+     "id"
+    ],
+    "edit_details": [],
+    "escaped": [
+     "id"
+    ],
+    "print": [
+     "desired_crime",
+     "desired_sentence"
+    ],
+    "prisoner_name": [],
+    "release": [
+     "id"
+    ]
+   },
+   "file": "code/modules/security/genpop.dm",
+   "interface": "GenPop",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/gravity_generator/main": {
+   "actions": {
+    "gentoggle": []
+   },
+   "file": "code/modules/power/gravitygenerator.dm",
+   "interface": "GravityGenerator"
+  },
+  "/obj/machinery/gulag_item_reclaimer": {
+   "actions": {
+    "release_items": [
+     "mobref"
+    ]
+   },
+   "file": "code/game/machinery/gulag_item_reclaimer.dm",
+   "interface": "GulagItemReclaimer",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/holopad": {
+   "actions": {
+    "AIrequest": [],
+    "connectcall": [
+     "holopad"
+    ],
+    "disconnectcall": [
+     "holopad"
+    ],
+    "disk_eject": [],
+    "hang_up": [],
+    "holocall": [
+     "headcall"
+    ],
+    "loop_mode": [],
+    "offset": [],
+    "record_clear": [],
+    "record_mode": [],
+    "rejectall": [],
+    "replay_mode": []
+   },
+   "file": "code/game/machinery/hologram.dm",
+   "interface": "Holopad"
+  },
+  "/obj/machinery/implantchair": {
+   "actions": {
+    "door": [],
+    "implant": []
+   },
+   "file": "code/game/objects/items/implants/implantchair.dm",
+   "interface": "implantchair"
+  },
+  "/obj/machinery/jukebox": {
+   "actions": {
+    "loop": [
+     "looping"
+    ],
+    "select_track": [
+     "track"
+    ],
+    "set_volume": [
+     "volume"
+    ],
+    "toggle": []
+   },
+   "file": "code/game/machinery/dance_machine.dm",
+   "interface": "Jukebox"
+  },
+  "/obj/machinery/keycard_auth": {
+   "actions": {
+    "auth_swipe": [],
+    "black_alert": [],
+    "bsa_unlock": [],
+    "emergency_maint": [],
+    "red_alert": []
+   },
+   "file": "code/modules/security_levels/keycard_authentication.dm",
+   "interface": "KeycardAuth",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/mineral/labor_claim_console": {
+   "actions": {
+    "claim_points": [],
+    "move_shuttle": []
+   },
+   "file": "code/modules/mining/laborcamp/laborstacker.dm",
+   "interface": "LaborClaimConsole",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/mineral/mint": {
+   "actions": {
+    "changematerial": [
+     "material_name"
+    ],
+    "startpress": [],
+    "stoppress": []
+   },
+   "file": "code/modules/mining/mint.dm",
+   "interface": "Mint",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/mineral/ore_redemption": {
+   "actions": {
+    "Claim": [],
+    "Release": [
+     "ref",
+     "sheets"
+    ],
+    "Smelt": [
+     "path",
+     "sheets"
+    ]
+   },
+   "file": "code/modules/mining/machine_redemption.dm",
+   "interface": "OreRedemptionMachine",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/mineral/processing_unit_console": {
+   "actions": {
+    "Alloy": [
+     "path"
+    ],
+    "Material": [
+     "ref"
+    ],
+    "Redeem": [],
+    "Toggle_on": [],
+    "set_smelt_amount": [
+     "amount"
+    ],
+    "toggle_auto_shutdown": []
+   },
+   "file": "code/modules/mining/machine_processing.dm",
+   "interface": "Smelter"
+  },
+  "/obj/machinery/modular_fabricator": {
+   "actions": {
+    "begin_process": [],
+    "build": [
+     "amount",
+     "design_path",
+     "designs",
+     "now",
+     "ref"
+    ],
+    "build_queue": [],
+    "clear_item": [
+     "design_path"
+    ],
+    "clear_queue": [],
+    "del_queue_part": [
+     "index"
+    ],
+    "eject_disk": [],
+    "queue_category": [
+     "category_name"
+    ],
+    "queue_item": [
+     "amount",
+     "design_path"
+    ],
+    "queue_remove_one": [
+     "design_path"
+    ],
+    "queue_repeat": [
+     "repeating"
+    ],
+    "remove_mat": [
+     "amount",
+     "ref"
+    ],
+    "stop_queue": [],
+    "toggle_lock": [],
+    "toggle_safety": [],
+    "upload_disk": []
+   },
+   "file": "code/game/machinery/fabricators/modular_fabricator.dm",
+   "interface": "ModularFabricator"
+  },
+  "/obj/machinery/modular_fabricator/autolathe": {
+   "file": "code/game/machinery/fabricators/autolathe.dm",
+   "interface": "ModularFabricator"
+  },
+  "/obj/machinery/modular_fabricator/exosuit_fab": {
+   "file": "code/game/machinery/fabricators/exosuit_fab.dm",
+   "interface": "ExosuitFabricator"
+  },
+  "/obj/machinery/module_duplicator": {
+   "actions": {
+    "print": [
+     "designId"
+    ],
+    "remove_mat": [
+     "amount",
+     "ref"
+    ]
+   },
+   "file": "code/game/machinery/fabricators/component_printer.dm",
+   "interface": "ComponentPrinter"
+  },
+  "/obj/machinery/nanite_program_hub": {
+   "actions": {
+    "clear": [],
+    "download": [
+     "program_path"
+    ],
+    "eject": [],
+    "refresh": [],
+    "toggle_details": []
+   },
+   "file": "code/modules/research/nanites/nanite_program_hub.dm",
+   "interface": "NaniteProgramHub",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/nanite_programmer": {
+   "actions": {
+    "eject": [],
+    "set_code": [
+     "code",
+     "target_code"
+    ],
+    "set_extra_setting": [
+     "target_setting",
+     "value"
+    ],
+    "set_restart_timer": [
+     "delay"
+    ],
+    "set_shutdown_timer": [
+     "delay"
+    ],
+    "set_timer_trigger_delay": [
+     "delay"
+    ],
+    "set_trigger_timer": [
+     "delay"
+    ],
+    "toggle_active": []
+   },
+   "file": "code/modules/research/nanites/nanite_programmer.dm",
+   "interface": "NaniteProgrammer",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/newscaster": {
+   "actions": {
+    "apply": [
+     "applicant",
+     "request"
+    ],
+    "authorCensor": [
+     "applicant",
+     "messageID",
+     "request"
+    ],
+    "bountyText": [
+     "applicant",
+     "bountytext",
+     "request"
+    ],
+    "bountyVal": [
+     "applicant",
+     "bountyval",
+     "request"
+    ],
+    "cancelCreation": [
+     "applicant",
+     "request"
+    ],
+    "channelDNotice": [
+     "applicant",
+     "channel",
+     "request"
+    ],
+    "clearWantedIssue": [
+     "applicant",
+     "request"
+    ],
+    "createBounty": [
+     "applicant",
+     "request"
+    ],
+    "createChannel": [
+     "applicant",
+     "request"
+    ],
+    "createComment": [
+     "applicant",
+     "request"
+    ],
+    "createStory": [
+     "applicant",
+     "current",
+     "request"
+    ],
+    "deleteRequest": [
+     "applicant",
+     "request"
+    ],
+    "editWanted": [
+     "applicant",
+     "request"
+    ],
+    "payApplicant": [
+     "applicant",
+     "request"
+    ],
+    "printNewspaper": [
+     "applicant",
+     "request"
+    ],
+    "setChannel": [
+     "applicant",
+     "channel",
+     "request"
+    ],
+    "setChannelDesc": [
+     "applicant",
+     "channeldesc",
+     "request"
+    ],
+    "setChannelLocked": [
+     "applicant",
+     "channellocked",
+     "request"
+    ],
+    "setChannelName": [
+     "applicant",
+     "channeltext",
+     "request"
+    ],
+    "setCommentBody": [
+     "applicant",
+     "commenttext",
+     "request"
+    ],
+    "setCrimeData": [
+     "applicant",
+     "request"
+    ],
+    "setCriminalName": [
+     "applicant",
+     "request"
+    ],
+    "showWanted": [
+     "applicant",
+     "request"
+    ],
+    "startComment": [
+     "applicant",
+     "messageID",
+     "request"
+    ],
+    "startCreateChannel": [
+     "applicant",
+     "request"
+    ],
+    "startEditChannel": [
+     "applicant",
+     "request"
+    ],
+    "storyCensor": [
+     "applicant",
+     "messageID",
+     "request"
+    ],
+    "submitWantedIssue": [
+     "applicant",
+     "request"
+    ],
+    "togglePhoto": [
+     "applicant",
+     "request"
+    ]
+   },
+   "file": "code/game/machinery/newscaster/newscaster_machine.dm",
+   "interface": "PhysicalNewscaster"
+  },
+  "/obj/machinery/newscaster/pai": {
+   "file": "code/modules/mob/living/silicon/pai/software.dm",
+   "state": [
+    "GLOB.reverse_contained_state"
+   ]
+  },
+  "/obj/machinery/ntnet_relay": {
+   "actions": {
+    "restart": [],
+    "toggle": []
+   },
+   "file": "code/modules/NTNet/relays.dm",
+   "interface": "NtnetRelay"
+  },
+  "/obj/machinery/nuclearbomb": {
+   "actions": {
+    "anchor": [],
+    "arm": [],
+    "eject_disk": [],
+    "keypad": [
+     "digit"
+    ]
+   },
+   "file": "code/modules/antagonists/nukeop/equipment/nuclearbomb.dm",
+   "interface": "NuclearBomb",
+   "state": [
+    "..",
+    "GLOB.conscious_state",
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/ore_silo": {
+   "actions": {
+    "eject": [
+     "amount",
+     "ref"
+    ],
+    "hold": [
+     "id"
+    ],
+    "remove": [
+     "id"
+    ],
+    "toggle_ban": [
+     "entry"
+    ],
+    "toggle_restrict": []
+   },
+   "file": "code/modules/mining/machine_silo.dm",
+   "interface": "OreSilo",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/particle_accelerator/control_box": {
+   "actions": {
+    "add_strength": [],
+    "power": [],
+    "remove_strength": [],
+    "scan": []
+   },
+   "file": "code/modules/power/singularity/particle_accelerator/particle_control.dm",
+   "interface": "ParticleAccelerator",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/photocopier": {
+   "actions": {
+    "ai_photo": [],
+    "choose_category": [
+     "category"
+    ],
+    "color_mode": [
+     "mode"
+    ],
+    "make_copy": [],
+    "print_blank": [
+     "info",
+     "name"
+    ],
+    "remove": [],
+    "remove_toner": [],
+    "set_copies": [
+     "num_copies"
+    ]
+   },
+   "file": "code/modules/paperwork/photocopier.dm",
+   "interface": "Photocopier"
+  },
+  "/obj/machinery/plantgenes": {
+   "actions": {
+    "abort": [],
+    "confirm": [],
+    "eject_insert_disk": [],
+    "eject_insert_seed": [],
+    "extract": [
+     "gene_id"
+    ],
+    "insert": [],
+    "remove": [
+     "gene_id"
+    ],
+    "replace": [
+     "gene_id"
+    ],
+    "toggle_skip_confirmation": []
+   },
+   "file": "code/modules/hydroponics/gene_modder.dm",
+   "interface": "PlantDNAManipulator"
+  },
+  "/obj/machinery/plumbing/acclimator": {
+   "actions": {
+    "change_volume": [
+     "volume"
+    ],
+    "set_allowed_temperature_difference": [
+     "temperature"
+    ],
+    "set_target_temperature": [
+     "temperature"
+    ],
+    "toggle_power": []
+   },
+   "file": "code/modules/plumbing/plumbers/acclimator.dm",
+   "interface": "ChemAcclimator",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/plumbing/filter": {
+   "actions": {
+    "add": [
+     "name",
+     "which"
+    ],
+    "remove": [
+     "reagent",
+     "which"
+    ]
+   },
+   "file": "code/modules/plumbing/plumbers/filter.dm",
+   "interface": "ChemFilter",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/plumbing/reaction_chamber": {
+   "actions": {
+    "add": [
+     "amount",
+     "chem"
+    ],
+    "remove": [
+     "chem"
+    ]
+   },
+   "file": "code/modules/plumbing/plumbers/reaction_chamber.dm",
+   "interface": "ChemReactionChamber",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/plumbing/splitter": {
+   "actions": {
+    "set_amount": [
+     "amount",
+     "target"
+    ]
+   },
+   "file": "code/modules/plumbing/plumbers/splitters.dm",
+   "interface": "ChemSplitter",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/plumbing/synthesizer": {
+   "actions": {
+    "amount": [
+     "target"
+    ],
+    "select": [
+     "reagent"
+    ]
+   },
+   "file": "code/modules/plumbing/plumbers/synthesizer.dm",
+   "interface": "ChemSynthesizer",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/portable_atmospherics/canister": {
+   "actions": {
+    "eject": [],
+    "pressure": [
+     "pressure"
+    ],
+    "relabel": [],
+    "shielding": [],
+    "valve": []
+   },
+   "file": "code/modules/atmospherics/machinery/portable/canister.dm",
+   "interface": "Canister",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/portable_atmospherics/pump": {
+   "actions": {
+    "direction": [],
+    "eject": [],
+    "power": [],
+    "pressure": [
+     "pressure"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/portable/pump.dm",
+   "interface": "PortablePump",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/portable_atmospherics/scrubber": {
+   "actions": {
+    "eject": [],
+    "power": [],
+    "toggle_filter": [
+     "val"
+    ]
+   },
+   "file": "code/modules/atmospherics/machinery/portable/scrubber.dm",
+   "interface": "PortableScrubber",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/portable_thermomachine": {
+   "actions": {
+    "eject": [],
+    "mode": [
+     "mode"
+    ],
+    "power": [],
+    "target": [
+     "target"
+    ]
+   },
+   "file": "code/game/machinery/portable_thermomachine.dm",
+   "interface": "PortableThermomachine",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/power/apc": {
+   "actions": {
+    "breaker": [],
+    "channel": [
+     "env",
+     "eqp",
+     "lgt"
+    ],
+    "charge": [],
+    "cover": [],
+    "deoccupy": [],
+    "emergency_lighting": [],
+    "hack": [],
+    "lock": [],
+    "occupy": [],
+    "overload": [],
+    "reboot": [],
+    "toggle_nightshift": []
+   },
+   "file": "code/modules/power/apc/apc_main.dm",
+   "interface": "Apc",
+   "state": [
+    "GLOB.conscious_state",
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/power/bluespace_tap": {
+   "actions": {
+    "decrease": [],
+    "increase": [],
+    "set": [
+     "set_level"
+    ],
+    "vend": [
+     "target"
+    ]
+   },
+   "file": "code/modules/station_goals/bluespace_tap.dm",
+   "interface": "BluespaceTap"
+  },
+  "/obj/machinery/power/port_gen/pacman": {
+   "actions": {
+    "eject": [],
+    "higher_power": [],
+    "lower_power": [],
+    "toggle_power": []
+   },
+   "file": "code/modules/power/port_gen.dm",
+   "interface": "PortableGenerator"
+  },
+  "/obj/machinery/power/smes": {
+   "actions": {
+    "input": [
+     "adjust",
+     "target"
+    ],
+    "output": [
+     "adjust",
+     "target"
+    ],
+    "tryinput": [],
+    "tryoutput": []
+   },
+   "file": "code/modules/power/smes.dm",
+   "interface": "Smes",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/power/solar_control": {
+   "actions": {
+    "azimuth": [
+     "adjust",
+     "value"
+    ],
+    "azimuth_rate": [
+     "adjust",
+     "value"
+    ],
+    "refresh": [],
+    "tracking": [
+     "mode"
+    ]
+   },
+   "file": "code/modules/power/solar.dm",
+   "interface": "SolarControl"
+  },
+  "/obj/machinery/power/supermatter_crystal": {
+   "file": "code/modules/power/supermatter/supermatter.dm",
+   "interface": "Supermatter"
+  },
+  "/obj/machinery/power/turbine": {
+   "actions": {
+    "reconnect": [],
+    "toggle_power": []
+   },
+   "file": "code/modules/power/turbine.dm",
+   "interface": "TurbineComputer",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/rnd/destructive_analyzer": {
+   "actions": {
+    "deconstruct": [
+     "deconstruct_path"
+    ],
+    "eject_item": []
+   },
+   "file": "code/modules/research/destructive_analyzer.dm",
+   "interface": "DestructiveAnalyzer"
+  },
+  "/obj/machinery/rnd/production": {
+   "actions": {
+    "build": [
+     "amount",
+     "design_path",
+     "ref"
+    ],
+    "dispose": [
+     "reagent_id"
+    ],
+    "disposeall": [],
+    "remove_mat": [
+     "amount",
+     "material_id",
+     "ref"
+    ],
+    "sync_rnd": []
+   },
+   "file": "code/modules/research/machinery/_production.dm",
+   "interface": "Fabricator"
+  },
+  "/obj/machinery/scanner_gate": {
+   "actions": {
+    "set_disease_threshold": [
+     "new_threshold"
+    ],
+    "set_mode": [
+     "new_mode"
+    ],
+    "set_nanite_cloud": [
+     "new_cloud"
+    ],
+    "set_target_nutrition": [
+     "new_nutrition"
+    ],
+    "set_target_species": [
+     "new_species"
+    ],
+    "toggle_lock": [],
+    "toggle_reverse": []
+   },
+   "file": "code/game/machinery/scan_gate.dm",
+   "interface": "ScannerGate",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/seed_extractor": {
+   "actions": {
+    "select": [
+     "item"
+    ]
+   },
+   "file": "code/modules/hydroponics/seed_extractor.dm",
+   "interface": "SeedExtractor",
+   "state": [
+    "GLOB.notcontained_state"
+   ]
+  },
+  "/obj/machinery/sleeper": {
+   "actions": {
+    "door": [],
+    "eject": [
+     "chem"
+    ],
+    "inject": [
+     "chem"
+    ]
+   },
+   "file": "code/game/machinery/sleeper.dm",
+   "interface": "Sleeper",
+   "state": [
+    "GLOB.default_state",
+    "GLOB.notcontained_state"
+   ]
+  },
+  "/obj/machinery/smartfridge": {
+   "actions": {
+    "Release": [
+     "amount",
+     "path"
+    ]
+   },
+   "file": "code/modules/food_and_drinks/kitchen_machinery/smartfridge.dm",
+   "interface": "SmartVend"
+  },
+  "/obj/machinery/smartfridge/abductor": {
+   "file": "code/modules/antagonists/abductor/machinery/dispenser.dm",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/machinery/smartfridge/drying": {
+   "actions": {
+    "Dry": []
+   },
+   "file": "code/modules/food_and_drinks/kitchen_machinery/smartfridge.dm"
+  },
+  "/obj/machinery/smoke_machine": {
+   "actions": {
+    "power": [],
+    "purge": [],
+    "setting": [
+     "amount"
+    ]
+   },
+   "file": "code/modules/reagents/chemistry/machinery/smoke_machine.dm",
+   "interface": "SmokeMachine",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/machinery/status_display/door_timer": {
+   "actions": {
+    "flash": [],
+    "preset": [
+     "preset"
+    ],
+    "start": [],
+    "stop": [],
+    "time": [
+     "adjust"
+    ]
+   },
+   "file": "code/game/machinery/doors/brigdoors.dm",
+   "interface": "BrigTimer"
+  },
+  "/obj/machinery/telecomms": {
+   "actions": {
+    "buffer": [],
+    "delete": [
+     "value"
+    ],
+    "flush": [],
+    "freq": [],
+    "id": [
+     "value"
+    ],
+    "link": [],
+    "network": [
+     "value"
+    ],
+    "tempfreq": [
+     "value"
+    ],
+    "toggle": [],
+    "unlink": [
+     "value"
+    ]
+   },
+   "file": "code/game/machinery/telecomms/machine_interactions.dm",
+   "interface": "Telecomms"
+  },
+  "/obj/machinery/turretid": {
+   "actions": {
+    "lock": [],
+    "mode": [],
+    "power": [],
+    "shoot_silicons": []
+   },
+   "file": "code/game/machinery/porta_turret/portable_turret.dm",
+   "interface": "TurretControl"
+  },
+  "/obj/machinery/vending": {
+   "actions": {
+    "select_colors": [],
+    "vend": []
+   },
+   "dynamic_actions": [
+    "select_colors",
+    "vend"
+   ],
+   "file": "code/modules/vending/_vending.dm",
+   "interface": "Vending"
+  },
+  "/obj/machinery/vending/custom": {
+   "actions": {
+    "dispense": [
+     "item"
+    ]
+   },
+   "file": "code/modules/vending/_vending.dm"
+  },
+  "/obj/structure": {
+   "actions": {},
+   "file": "code/game/objects/structures.dm"
+  },
+  "/obj/structure/aquarium": {
+   "actions": {
+    "allow_breeding": [],
+    "fluid": [
+     "fluid"
+    ],
+    "remove": [
+     "ref"
+    ],
+    "temperature": [
+     "temperature"
+    ]
+   },
+   "file": "code/modules/aquarium/aquarium.dm",
+   "interface": "Aquarium"
+  },
+  "/obj/structure/chess_board": {
+   "actions": {
+    "ItemClick": [
+     "SlotKey"
+    ]
+   },
+   "file": "code/game/objects/structures/chess_board.dm",
+   "interface": "ChessBoard"
+  },
+  "/obj/structure/chisel_message": {
+   "actions": {
+    "delete": [],
+    "dislike": [],
+    "like": [],
+    "neutral": []
+   },
+   "file": "code/modules/library/soapstone.dm",
+   "interface": "EngravedMessage",
+   "state": [
+    "GLOB.always_state"
+   ]
+  },
+  "/obj/structure/displaycase/forsale": {
+   "actions": {
+    "Adjust": [],
+    "Buy": [],
+    "Open": [],
+    "Register": []
+   },
+   "file": "code/game/objects/structures/displaycase.dm",
+   "interface": "Vendatray"
+  },
+  "/obj/structure/noticeboard": {
+   "actions": {
+    "examine": [
+     "ref"
+    ],
+    "remove": [
+     "ref"
+    ]
+   },
+   "file": "code/game/objects/structures/noticeboard.dm",
+   "interface": "NoticeBoard",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/structure/ore_box": {
+   "actions": {
+    "removeall": []
+   },
+   "file": "code/modules/mining/satchel_ore_box.dm",
+   "interface": "OreBox",
+   "state": [
+    "GLOB.default_state"
+   ]
+  },
+  "/obj/structure/reflector": {
+   "actions": {
+    "calculate": [
+     "rotation_angle"
+    ],
+    "rotate": [
+     "rotation_angle"
+    ]
+   },
+   "file": "code/game/objects/structures/reflector.dm",
+   "interface": "Reflector",
+   "state": [
+    "GLOB.physical_state"
+   ]
+  },
+  "/obj/structure/uplink_beacon": {
+   "actions": {},
+   "file": "code/modules/antagonists/traitor/directives/deploy_beacon/beacon.dm",
+   "interface": "UplinkBeacon"
+  },
+  "/obj/structure/wall_closet": {
+   "actions": {
+    "ItemClick": [
+     "SlotKey"
+    ]
+   },
+   "file": "code/game/objects/structures/crates_lockers/wall_closets.dm",
+   "interface": "WallCloset"
+  },
+  "/obj/vehicle/sealed/mecha": {
+   "actions": {
+    "changename": [],
+    "clear_all": [],
+    "deny_region": [
+     "region"
+    ],
+    "equip_act": [
+     "gear_action",
+     "ref"
+    ],
+    "grant_all": [],
+    "grant_region": [
+     "region"
+    ],
+    "one_access": [],
+    "repair_int_damage": [
+     "flag"
+    ],
+    "select_module": [
+     "index"
+    ],
+    "set": [
+     "access"
+    ],
+    "toggle_cabin_seal": [],
+    "toggle_id_lock": [],
+    "toggle_lights": [],
+    "toggle_overclock": [],
+    "toggle_safety": []
+   },
+   "dynamic_actions": [
+    "equip_act"
+   ],
+   "file": "code/modules/vehicles/mecha/mecha_ui.dm",
+   "interface": "Mecha"
+  }
+ },
+ "version": 1
+}

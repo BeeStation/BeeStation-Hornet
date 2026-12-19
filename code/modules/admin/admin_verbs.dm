@@ -26,6 +26,9 @@ GLOBAL_LIST_INIT(admin_verbs_admin, list(
 	/client/proc/playerpanel,
 	/client/proc/game_panel,			/*game panel, allows to change game-mode etc*/
 	/client/proc/check_ai_laws,			/*shows AI and borg laws*/
+	/client/proc/ai_api_activity_log,	/*log of what the Claude-controlled AI has done*/
+	/client/proc/reply_to_claude_ai,	/*answer help tickets opened by the Claude-controlled AI*/
+	/client/proc/ai_api_control,		/*status and kill switch for the Claude-controlled AI*/
 	/client/proc/ghost_pool_protection,	/*opens a menu for toggling ghost roles*/
 	/datum/admins/proc/toggleooc,		/*toggles ooc on/off for everyone*/
 	/datum/admins/proc/toggleoocdead,	/*toggles ooc on/off for everyone who is dead*/

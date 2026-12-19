@@ -512,6 +512,10 @@
 
 	start_cooldown_self(override_cooldown_time)
 
+/// Returns TRUE while the action is on cooldown.
+/datum/action/proc/is_on_cooldown()
+	return next_use_time > world.time
+
 /// Starts a cooldown time for this ability only
 /// Will use default cooldown time if an override is not specified
 /datum/action/proc/start_cooldown_self(override_cooldown_time)

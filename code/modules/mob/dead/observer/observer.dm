@@ -958,7 +958,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 	if(client && mob_eye && ismob(mob_eye))
 		observetarget = mob_eye
 		LAZYOR(observetarget.observers, src)
-		set_mob_eye_to(observetarget)
+		set_mob_eye_to(observetarget.get_observer_eye()) // Usually the mob itself, the camera eye for a Claude-controlled AI
 		to_chat(src, span_notice("You started observing [observetarget]"))
 		if(observetarget.hud_used)
 			client.screen = list()

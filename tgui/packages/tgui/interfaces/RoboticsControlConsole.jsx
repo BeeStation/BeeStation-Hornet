@@ -16,7 +16,6 @@ export const RoboticsControlConsole = (props) => {
   const {
     can_hack,
     is_silicon,
-    extracting,
     cyborgs = [],
     drones = [],
     uploads = [],
@@ -52,12 +51,7 @@ export const RoboticsControlConsole = (props) => {
         </Tabs>
         {tab === 1 && <Cyborgs cyborgs={cyborgs} can_hack={can_hack} />}
         {tab === 2 && <Drones drones={drones} />}
-        {tab === 3 && (
-          <>
-            <Uploads uploads={uploads} is_silicon={is_silicon} />
-            <Extracting is_silicon={is_silicon} extracting={extracting} />
-          </>
-        )}
+        {tab === 3 && <Uploads uploads={uploads} is_silicon={is_silicon} />}
       </Window.Content>
     </Window>
   );
@@ -226,21 +220,6 @@ const Uploads = (props) => {
       <NoticeBox>
         For security reasons silicon forms are not permitted access
       </NoticeBox>
-    );
-  }
-};
-
-const Extracting = (props) => {
-  const { is_silicon, extracting } = props;
-  const { act } = useBackend();
-  if (!is_silicon) {
-    return (
-      <Button
-        icon={extracting ? 'sync' : 'list'}
-        content={extracting ? 'Extraction in progress' : 'Extract Upload Key'}
-        selected={extracting}
-        onClick={() => act('extract')}
-      />
     );
   }
 };

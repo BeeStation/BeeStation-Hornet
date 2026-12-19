@@ -128,14 +128,8 @@
 	UnregisterSignal(src, list(COMSIG_ATOM_ON_EMAG, COMSIG_ATOM_SHOULD_EMAG))
 	return ..()
 
-/mob/living/silicon/robot/proc/pick_model()
-	if(model.type != /obj/item/robot_model)
-		return
-
-	if(wires.is_cut(WIRE_RESET_MODEL))
-		to_chat(src, span_userdanger("ERROR: Model installer reply timeout. Please check internal connections."))
-		return
-
+/// Returns the models a fresh cyborg can pick as an assoc list of name to model type, honouring the config. Shared by the radial and the AI API tool.
+/mob/living/silicon/robot/proc/get_selectable_models()
 	var/list/model_list = list(
 		"Standard" = /obj/item/robot_model/standard,
 		"Engineering" = /obj/item/robot_model/engineering,
@@ -150,6 +144,17 @@
 
 	if(!CONFIG_GET(flag/disable_guardianborg))
 		model_list["Guardian"] = /obj/item/robot_model/guard
+	return model_list
+
+/mob/living/silicon/robot/proc/pick_model()
+	if(model.type != /obj/item/robot_model)
+		return
+
+	if(wires.is_cut(WIRE_RESET_MODEL))
+		to_chat(src, span_userdanger("ERROR: Model installer reply timeout. Please check internal connections."))
+		return
+
+	var/list/model_list = get_selectable_models()
 
 	// Create radial menu for choosing borg model
 	var/list/module_icons = list()
@@ -624,14 +629,14 @@
 	if(!(update_color && lamp_enabled) && (turn_off || lamp_enabled || update_color || !lamp_functional || stat || low_power_mode))
 		set_light_on(FALSE)
 		lamp_enabled = FALSE
-		lampButton.update_icon()
+		lampButton?.update_icon() // Only exists once a HUD was made.
 		update_icons()
 		return
 	set_light_range(lamp_intensity)
 	set_light_color(lamp_color)
 	set_light_on(TRUE)
 	lamp_enabled = TRUE
-	lampButton.update_icon()
+	lampButton?.update_icon()
 	update_icons()
 
 ///Completely deconstructs the borg, dropping the MMI/posibrain, removing applied upgrades and stripping the exoskeleton of all limbs,
@@ -1104,6 +1109,7 @@
 
 	var/mob/living/silicon/ai/old_ai = connected_ai
 	connected_ai = new_ai
+	SEND_SIGNAL(src, COMSIG_AI_API_ROBOT_AI_CHANGED, old_ai) // AI API: lets a Claude cyborg notice its AI changing.
 	if(old_ai)
 		old_ai.connected_robots -= src
 		// if the borg has a malf AI zeroth law and has been unsynced from the malf AI, then remove the law

@@ -80,6 +80,11 @@
 	. = ..()
 	UnregisterSignal(user, COMSIG_IN_RANGE_OF_IRRADIATION)
 
+/// A cyborg putting the counter back in its module does not drop it, so the signal is released here.
+/obj/item/geiger_counter/cyborg_unequip(mob/user)
+	UnregisterSignal(user, COMSIG_IN_RANGE_OF_IRRADIATION)
+	return ..()
+
 /obj/item/geiger_counter/proc/on_pre_potential_irradiation(datum/source, datum/radiation_pulse_information/pulse_information, insulation_to_target)
 	SIGNAL_HANDLER
 

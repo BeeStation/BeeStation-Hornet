@@ -1,0 +1,25 @@
+// Defines for the Claude-API-controlled cyborg (/datum/ai_api_brain/cyborg).
+
+/// Setting name used by set_setting() for the model that cyborg brains use.
+#define AI_API_SETTING_CYBORG_MODEL "cyborg_model"
+
+/// Non-radio speech is only passed to a cyborg brain when the speaker is within this many tiles.
+#define AI_API_CYBORG_NEARBY_RANGE 4
+/// Words that address every cyborg on binary, matched case-insensitively.
+#define AI_API_CYBORG_BROADCAST_ADDRESSES list("all cyborgs", "all units")
+/// Shortest word of a cyborg's name that counts as addressing it, and only when no other cyborg has that word in its name.
+#define AI_API_CYBORG_MIN_NAME_PART 3
+
+/// Path of the static system prompt of cyborgs.
+#define AI_API_CYBORG_PROMPT_FILE "strings/ai_api/cyborg_system_prompt.txt"
+
+/// Longest list of cyborgs cyborg_list prints.
+#define AI_API_CYBORG_MAX_LISTED 30
+
+/// System prompt snippet for the AI that has cyborgs.
+#define AI_API_CYBORG_AI_PROMPT "Your cyborgs may be cheaper Claude subagents. Command them on binary (:b) by name or \"all cyborgs\"; they ask questions there. cyborg_list shows them. Keep orders short and specific."
+
+// Who controls a cyborg, as shown by cyborg_list.
+#define AI_API_CYBORG_CONTROL_PLAYER "player"
+#define AI_API_CYBORG_CONTROL_CLAUDE "Claude"
+#define AI_API_CYBORG_CONTROL_NONE "nobody"

@@ -131,6 +131,7 @@
 	log_talk(message, LOG_SAY, tag="DEAD")
 	if(SEND_SIGNAL(src, COMSIG_MOB_DEADSAY, message) & MOB_DEADSAY_SIGNAL_INTERCEPT)
 		return
+	SEND_GLOBAL_SIGNAL(COMSIG_AI_API_DEADCHAT_SAID, name, message) // AI API ask_deadchat: collects what ghosts say after a Claude silicon asks.
 	var/displayed_key = key
 	if(client?.holder?.fakekey)
 		displayed_key = null

@@ -6,29 +6,6 @@
 	req_access = list(ACCESS_RD)
 	circuit = /obj/item/circuitboard/computer/robotics
 	light_color = LIGHT_COLOR_PINK
-	var/extracting = FALSE
-	var/obj/item/radio/radio
-	var/timerid
-
-/obj/machinery/computer/robotics/Initialize(mapload)
-	. = ..()
-	radio = new(src)
-	radio.subspace_transmission = TRUE
-	radio.canhear_range = 0
-	radio.recalculateChannels()
-
-/obj/machinery/computer/robotics/Destroy()
-	QDEL_NULL(radio)
-	if(timerid)
-		deltimer(timerid)
-	return ..()
-
-/obj/machinery/computer/robotics/proc/extraction(mob/user)
-	var/obj/item/paper/paper = new /obj/item/paper(loc)
-	paper.name = "Silicon Upload key"
-	paper.add_raw_text("Current Upload key is: [GLOB.upload_code]")
-	extracting = FALSE
-	ui_update()
 
 /obj/machinery/computer/robotics/proc/can_control(mob/user, mob/living/silicon/robot/robot)
 	. = FALSE
@@ -60,7 +37,6 @@
 
 	data["can_hack"] = FALSE
 	data["is_silicon"] = FALSE
-	data["extracting"] = extracting
 	if(issilicon(user))
 		var/mob/living/silicon/silicon = user
 		if(silicon.hack_software)
@@ -121,9 +97,6 @@
 /obj/machinery/computer/robotics/ui_act(action, params)
 	if(..())
 		return
-	if(extracting)
-		say("The machine is busy!")
-		return
 
 	switch(action)
 		if("killbot")
@@ -170,32 +143,3 @@
 					robot.visible_message(span_danger("\the [robot] self-destructs!"))
 					robot.investigate_log("has been gibbed by a robotics console.", INVESTIGATE_DEATHS)
 					robot.gib()
-		if("extract")
-			var/area/current_area = get_area(src)
-			if(!GLOB.the_station_areas.Find(current_area.type))
-				say("Unable to establish a connection to station.")
-				return
-
-			if(!GLOB.upload_code)
-				GLOB.upload_code = random_code(4)
-
-			message_admins("[ADMIN_LOOKUPFLW(usr)] is extracting the upload key!")
-			extracting = TRUE
-			ui_update()
-
-			var/time = 60 SECONDS
-			if(allowed(usr))
-				say("Credentials successfully verified, commencing extraction.")
-				time = 30 SECONDS
-			else
-				radio.talk_into(src, "ALERT: UNAUTHORIZED UPLOAD KEY EXTRACTION AT [get_area_name(loc, TRUE)]")
-
-			timerid = addtimer(CALLBACK(src, PROC_REF(extraction),usr), time, TIMER_STOPPABLE)
-
-			// Alert silicons
-			for(var/mob/player in GLOB.player_list)
-				if(player.binarycheck())
-					var/message = span_srtradiobinarysay("Robotic Talk, \the [span_name(name)] states, \
-						An upload key is being extracted at [get_area_name(loc, TRUE)] \
-						and will be finished in [time / (1 SECONDS)] seconds.")
-					to_chat(player, message)

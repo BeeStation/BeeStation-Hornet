@@ -1,0 +1,60 @@
+## Claude API controlled AI. See code/controllers/subsystem/ai_api.dm
+##
+## !!! WARNING !!!
+## NEVER put AI_API_KEY in this file. This file is committed to git.
+## Put it in config/dev_overrides.txt (gitignored) or in the server's private config.
+
+## Allow the API controlled AI. It does nothing unless a key is also set.
+#AI_API_ENABLED
+
+## Anthropic API key. Put this in config/dev_overrides.txt, NOT here.
+#AI_API_KEY
+
+## Ckey of the person paying for the API. They get the control verbs and the kill switch, and need not be an admin.
+#AI_API_OWNER ckey
+
+## Messages API endpoint. Must be https://, or http://localhost / http://127.0.0.1 for testing against a mock server.
+#AI_API_ENDPOINT https://api.anthropic.com/v1/messages
+
+## Model id. The AI is named after the model.
+#AI_API_MODEL claude-sonnet-5-5
+
+## Model id used by Claude-controlled cyborgs. Defaults to Haiku, which is much cheaper than the AI's model.
+#AI_API_CYBORG_MODEL claude-haiku-5-5
+
+## Minimum time between request starts, in deciseconds (10 = once per second). Minimum 5.
+#AI_API_POLL_INTERVAL 10
+
+## How many queued events are combined into a single request.
+#AI_API_MAX_BATCH 30
+
+## max_tokens sent with each request. Thinking tokens count toward it, so keep it generous.
+#AI_API_MAX_TOKENS 8000
+
+## Most requests in flight at once.
+#AI_API_MAX_CONCURRENT 3
+
+## Seconds before a request is abandoned.
+#AI_API_REQUEST_TIMEOUT 60
+
+## Total spend in USD at which the system shuts itself off. Decimals allowed. 0 disables the limit.
+#AI_API_COST_LIMIT 0
+
+## Price overrides in USD per million tokens. 0 uses the built-in table for the model.
+#AI_API_PRICE_INPUT 0
+#AI_API_PRICE_OUTPUT 0
+#AI_API_PRICE_CACHE_WRITE 0
+#AI_API_PRICE_CACHE_READ 0
+
+## Prompt cache lifetime: 5m (writes cost 1.25x input) or 1h (writes cost 2x input).
+#AI_API_CACHE_TTL 5m
+
+## Token count (input + cache + output of the last response) above which the AI compacts its history into a summary.
+#AI_API_COMPACT_THRESHOLD 40000
+
+## Most tool-use round trips in one run. At the limit the model is told to wrap up and gets one final request. The cost limit is the real safety net.
+#AI_API_MAX_TOOL_ITERATIONS 80
+
+## Effort (low, medium, high, xhigh, max) of the AI and of cyborgs. Fixed per brain, because changing effort mid-conversation breaks the prompt cache.
+#AI_API_EFFORT medium
+#AI_API_CYBORG_EFFORT low

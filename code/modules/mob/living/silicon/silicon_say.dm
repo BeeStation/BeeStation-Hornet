@@ -6,6 +6,7 @@
 		to_chat(usr, span_warning("Your message contains forbidden words."))
 		return
 	log_sayverb_talk(message, message_mods, tag="binary")
+	ai_api_relay_binary(src, message)
 
 	var/designation = "Default Cyborg"
 	spans |= SPAN_ROBOT
