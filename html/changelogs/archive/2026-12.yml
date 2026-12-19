@@ -209,3 +209,6 @@
   - refactor: Cleaned up parallax code.
   - config: Since parallax has been greatly optimized, the parallax pop performance
       config settings have been disabled.
+2026-12-18:
+  VmpOS2NHSkhkejA9:
+  - bugfix: fixed missing engi-vend and engi-drobe on boxstation
