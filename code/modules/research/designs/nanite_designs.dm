@@ -399,7 +399,7 @@
 	category = list(RND_CATEGORY_SUPPRESSION_NANITES)
 
 /datum/design/nanites/blinding
-	name = "Blindness"
+	name = "Optical Disruption"
 	desc = "The nanites suppress the host's ocular nerves, blinding them while they're active."
 	program_type = /datum/nanite_program/blinding
 	category = list(RND_CATEGORY_SUPPRESSION_NANITES)

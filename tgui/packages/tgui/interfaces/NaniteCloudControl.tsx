@@ -695,6 +695,7 @@ function ProgramExtraInfo(props) {
             <Input
               value={setting.value}
               width="170px"
+              expensive
               onChange={(event, value) => updateSetting(setting.name, value)}
             />
           ) : (
