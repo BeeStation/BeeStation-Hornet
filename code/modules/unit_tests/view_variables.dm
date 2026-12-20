@@ -195,7 +195,7 @@
 	for(var/command in list("Add", "Remove", "Clear", "Max Vol", "Temp"))
 		TEST_ASSERT(findtext(html, ">[command]</a>"), "Missing reagent command [command]")
 	TEST_ASSERT(!findtext(subject.get_vv_grand_summary(), "summary_edit"), "Unexpected controls in plain summary")
-	subject.atom_integrity = null
+	subject.vars["atom_integrity"] = null
 	TEST_ASSERT(!findtext(subject.get_vv_grand_summary(), "Integrity:"), "Missing integrity must be omitted")
 	var/obj/item/card/id/card = allocate(/obj/item/card/id)
 	card.access = list(ACCESS_SECURITY)
