@@ -33,6 +33,8 @@
 #define VV_MSG_DELETED "<br><font size='1' color='red'><b>Deleted</b></font>"
 
 #define VV_BIG_SIZED_LIST_THRESHOLD 50
+#define VV_LIST_PAGE_SIZE 500
+#define VV_MAX_NESTED_LIST_DEPTH 2
 
 //#define IS_VALID_ASSOC_KEY(V) (istext(V) || ispath(V) || isdatum(V) || islist(V))
 #define IS_VALID_ASSOC_KEY(V) (!IS_FINITE(V))		//hhmmm..
@@ -192,6 +194,8 @@
 /// ALWAYS render a reduced list, useful for fuckoff big datums that need to be condensed for the sake of client load
 #define VV_ALWAYS_CONTRACT_LIST (1<<0)
 #define VV_READ_ONLY (1<<1)
+/// The owner is a BYOND special list, which may fail islist().
+#define VV_SPECIAL_LIST_ENTRY (1<<2)
 
 #define VV_LIST_PROTECTED (1) //! Can not vv the list. Doing vv this list is not safe.
 #define VV_LIST_READ_ONLY (2) //! Can vv the list, but can not edit.

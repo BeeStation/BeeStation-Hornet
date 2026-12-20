@@ -67,10 +67,10 @@ CREATION_TEST_IGNORE_SELF(/image/appearance)
 	try
 		value = locate_appearance_variable(var_name, appearance)
 	catch
-		return "<li style='backgroundColor:white'>(READ ONLY) <font color='blue'>[var_name] = (untrackable)</font></li>"
+		return "<li>(READ ONLY) <font color='blue'>[var_name] = (untrackable)</font></li>"
 	if(value == RESULT_VARIABLE_NOT_FOUND)
-		return "<li style='backgroundColor:white'>(READ ONLY) [var_name] <font color='blue'>(Undefined var name in switch)</font></li>"
-	return "<li style='backgroundColor:white'>(READ ONLY) [var_name] = [_debug_variable_value(var_name, value, 0, appearance, sanitize = TRUE, display_flags = NONE)]</li>"
+		return "<li>(READ ONLY) [var_name] <font color='blue'>(Undefined var name in switch)</font></li>"
+	return "<li>(READ ONLY) [var_name] = [_debug_variable_value(var_name, value, 0, appearance, sanitize = TRUE, display_flags = NONE)]</li>"
 
 /// manually locate a variable through string value.
 /// appearance type needs a manual var referencing because it doesn't have "vars" variable internally.

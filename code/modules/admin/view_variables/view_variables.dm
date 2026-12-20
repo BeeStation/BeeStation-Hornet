@@ -11,7 +11,10 @@
 /client/proc/debug_variables(datum/thing in world)
 	set category = "Debug"
 	set name = "View Variables"
-	//set src in world
+	vv_show_variables(thing)
+
+/// Keep the admin verb single-argument so it never prompts for a page.
+/client/proc/vv_show_variables(datum/thing, vv_page = 1)
 	var/static/cookieoffset = rand(1, 9999) //to force cookies to reset after the round.
 
 	if(!usr.client || !usr.client.holder) //This is usr because admins can call the proc on other clients, even if they're not admins, to show them VVs.
@@ -21,29 +24,27 @@
 	if(!thing)
 		return
 
-	var/datum/asset/asset_cache_datum = get_asset_datum(/datum/asset/simple/vv)
-	asset_cache_datum.send(usr)
-
-
-	// --------------------------------------------------------------
-	// ------------         Preparation part             ------------
-	// --------------------------------------------------------------
-
-	// vv_ghost part. exotique abyss code.
-	var/static/datum/vv_ghost/vv_spectre = new() /// internal purpose
-	var/special_list_secure_level /// secure level of a special list
+	// Consume the shared carrier before asset delivery or any other possible yield.
+	var/static/datum/vv_ghost/vv_spectre = new()
+	var/special_origin
+	var/special_name
+	var/special_list_secure_level
 	if(thing == GLOB.vv_ghost)
 		if(GLOB.vv_ghost.dmlist_origin_ref)
 			thing = vv_spectre.deliver_special()
-			special_list_secure_level = GLOB.vv_special_lists[vv_spectre.dmlist_varname]
-			if(special_list_secure_level == VV_LIST_PROTECTED) // investigating this is not recommended. force return.
-				vv_spectre.reset()
+			special_origin = vv_spectre.dmlist_origin_ref
+			special_name = vv_spectre.dmlist_varname
+			vv_spectre.reset()
+			special_list_secure_level = GLOB.vv_special_lists[special_name]
+			if(!thing || !special_list_secure_level || special_list_secure_level == VV_LIST_PROTECTED)
 				return
 		else if(GLOB.vv_ghost.list_holder)
 			thing = vv_spectre.deliver_list()
 		else
-			return // vv_ghost is not meant to be vv'ed
+			return
 
+	var/datum/asset/asset_cache_datum = get_asset_datum(/datum/asset/simple/vv)
+	asset_cache_datum.send(src)
 
 	// Prepares often-used-values into variables
 	var/isappearance = isappearance(thing) // TG has a version of handling /appearance stuff, by mirroring the appearance. Our version is accessing /appearance directly. Just be noted.
@@ -57,7 +58,7 @@
 	// Prepares '/fake_type' for better readibility.
 	var/type = \
 		isappearance ? "/appearance" \
-		: vv_spectre.dmlist_varname ? "/special_list ([vv_spectre.dmlist_varname])" \
+		: special_name ? "/special_list ([special_name])" \
 		: islist ? /list \
 		: thing.type
 
@@ -161,15 +162,15 @@
 		if(STYLE_READ_ONLY_LIST)
 			dropdown_options = list(
 				"---",
-				"Show VV To Player" = VV_HREF_SPECIAL_MENU(vv_spectre.dmlist_origin_ref, VV_HK_EXPOSE, vv_spectre.dmlist_varname),
+				"Show VV To Player" = VV_HREF_SPECIAL_MENU(special_origin, VV_HK_EXPOSE, special_name),
 				"---"
 			)
 		if(STYLE_SPECIAL_LIST)
 			dropdown_options = list(
 				"---",
-				"Add Item" = VV_HREF_SPECIAL_MENU(vv_spectre.dmlist_origin_ref, VV_HK_LIST_ADD, vv_spectre.dmlist_varname),
-				"Remove Nulls" = VV_HREF_SPECIAL_MENU(vv_spectre.dmlist_origin_ref, VV_HK_LIST_ERASE_NULLS, vv_spectre.dmlist_varname),
-				"Show VV To Player" = VV_HREF_SPECIAL_MENU(vv_spectre.dmlist_origin_ref, VV_HK_EXPOSE, vv_spectre.dmlist_varname),
+				"Add Item" = VV_HREF_SPECIAL_MENU(special_origin, VV_HK_LIST_ADD, special_name),
+				"Remove Nulls" = VV_HREF_SPECIAL_MENU(special_origin, VV_HK_LIST_ERASE_NULLS, special_name),
+				"Show VV To Player" = VV_HREF_SPECIAL_MENU(special_origin, VV_HK_EXPOSE, special_name),
 				"---"
 			)
 		if(STYLE_LIST)
@@ -183,68 +184,67 @@
 				"Show VV To Player" = VV_HREF_TARGETREF_INTERNAL(refid, VV_HK_EXPOSE),
 				"---"
 			)
-	// Finalize dropdown-options for /list
-	if(islist)
-		for(var/idx in 1 to length(dropdown_options))
-			var/assoc_key = dropdown_options[idx]
-			var/assoc_val = dropdown_options[assoc_key]
-			var/href_string = assoc_val ? "value='[assoc_val]'" : null
-			dropdown_options[idx] = "<option [href_string]>[assoc_key]</option>"
-
-
-	// ------------------------------------------------------
-	// Builds var-name list: gathers names of each variable in the thing you're editing.
-	var/list/varname_list = list()
-	switch(debug_output_style)
-		if(STYLE_DATUM)
-			for(var/each_varname in thing.vars)
-				varname_list += each_varname
-		if(STYLE_APPEARANCE)
-			var/static/list/virtual_appearance_vars = build_virtual_appearance_vars()
-			varname_list = virtual_appearance_vars.Copy()
-		// Does nothing to LIST STYLE defines
-
 	sleep(1 TICKS)
 
 	var/list/variable_html = list()
+	var/page_param
+	var/pagination
+	var/first_index = 1
+	var/special_params = special_name ? "dmlist_origin_ref=[special_origin];dmlist_varname=[special_name]" : null
+	var/refresh_url = "byond://?_src_=vars;[HrefToken()];[special_params || "Vars=[refid]"]"
 	switch(debug_output_style)
 		if(STYLE_DATUM)
-			varname_list = sort_list(varname_list)
-			for(var/each_varname in varname_list)
-				if(thing.can_vv_get(each_varname))
-					variable_html += thing.vv_get_var(each_varname)
+			// DM declares names per type. Only cache names, never values or access decisions.
+			var/static/list/sorted_names_by_type = list()
+			var/list/var_names = sorted_names_by_type[type]
+			if(!var_names)
+				var_names = list()
+				for(var/var_name in thing.vars)
+					var_names += var_name
+				var_names = sort_list(var_names)
+				sorted_names_by_type[type] = var_names
+			for(var/var_name in var_names)
+				if(thing.can_vv_get(var_name))
+					variable_html += thing.vv_get_var(var_name)
 		if(STYLE_APPEARANCE)
-			varname_list = sort_list(varname_list)
-			for(var/each_varname in varname_list)
-				variable_html += debug_variable_appearance(each_varname, thing)
+			var/static/list/virtual_appearance_vars = sort_list(build_virtual_appearance_vars())
+			for(var/var_name in virtual_appearance_vars)
+				variable_html += debug_variable_appearance(var_name, thing)
 		if(STYLE_LIST, STYLE_SPECIAL_LIST, STYLE_READ_ONLY_LIST)
-			// There is only VV_READ_ONLY for now
-			var/list_flags = (read_only_special_list ? VV_READ_ONLY : null)
-			// If TRUE, instead of sending actual '/special_list' instance, we send 'vv_spectre' which delegates that /special_list
-			var/should_delegate_list = (special_list_secure_level ? TRUE : FALSE)
-
 			var/list/list_value = thing
-			for(var/i in 1 to list_value.len)
+			var/total_pages = max(1, CEILING(length(list_value) / VV_LIST_PAGE_SIZE, 1))
+			vv_page = IS_FINITE(vv_page) ? clamp(round(vv_page), 1, total_pages) : 1
+			first_index = (vv_page - 1) * VV_LIST_PAGE_SIZE + 1
+			if(total_pages > 1)
+				page_param = ";vv_page=[vv_page]"
+				var/page_url = "[refresh_url];vv_page="
+				pagination = "<div align='center'>"
+				if(vv_page > 1)
+					pagination += "<a href='[page_url]1'>First</a> <a href='[page_url][vv_page - 1]'>Prev</a> "
+				pagination += "Page [vv_page] of [total_pages]"
+				if(vv_page < total_pages)
+					pagination += " <a href='[page_url][vv_page + 1]'>Next</a> <a href='[page_url][total_pages]'>Last</a>"
+				pagination += "<br>Search filters this page only.</div>"
+
+			for(var/idx in 1 to length(dropdown_options))
+				var/assoc_key = dropdown_options[idx]
+				var/assoc_val = dropdown_options[assoc_key]
+				var/href_string = assoc_val ? "value='[assoc_val][page_param]'" : null
+				dropdown_options[idx] = "<option [href_string]>[assoc_key]</option>"
+
+			var/list_flags = special_name ? VV_SPECIAL_LIST_ENTRY : NONE
+			if(read_only_special_list)
+				list_flags |= VV_READ_ONLY
+			var/is_normal_list = IS_NORMAL_LIST(list_value)
+			var/last_index = min(length(list_value), vv_page * VV_LIST_PAGE_SIZE)
+			for(var/i in first_index to last_index)
 				var/key = list_value[i]
 				var/value
-				if(IS_NORMAL_LIST(list_value) && IS_VALID_ASSOC_KEY(key))
+				if(is_normal_list && IS_VALID_ASSOC_KEY(key))
 					value = list_value[key]
-				variable_html += debug_variable(i, value, 0, (should_delegate_list ? vv_spectre : thing), display_flags = list_flags)
+				variable_html += debug_variable(i, value, 0, list_value, display_flags = list_flags)
 
-	// ------------------------------------------------------
-	// Builds text: 'href string' based on the existence of 'vv_spectre' (which remembers actual refID of a special list)
-	var/href_reference_string = \
-		vv_spectre.dmlist_varname \
-		? "dmlist_origin_ref=[vv_spectre.dmlist_origin_ref];dmlist_varname=[vv_spectre.dmlist_varname]" \
-		: "Vars=[refid]"
-	/*
-		href key "Vars" only does refreshing. I hate that name because it's contextless.
-		"dmlist_origin_ref" and "dmlist_varname" must exist at the same time, to access a special list directly, because such special list is not possible to be accessed through 'locate(refID)'
-		You can't access /client/images (internal variable) by 'locate(that_client_images_list_ref)'. Yes, This sucks
-	*/
-
-
-	// ------------------------------------------------------
+	var/edit_target = special_params || "[VV_HK_TARGET]=[refid]"
 	// Builds html text - finalization
 	var/html = {"
 <!DOCTYPE html>
@@ -254,7 +254,7 @@
 		<title>[title]</title>
 		<link rel="stylesheet" type="text/css" href="[SSassets.transport.get_asset_url("view_variables.css")]">
 	</head>
-	<body onload='selectTextField()' onkeydown='return handle_keydown()' onkeyup='handle_keyup()'>
+	<body onload='selectTextField()' onkeydown='return handle_keydown(event)'>
 		<script type="text/javascript">
 			// onload
 			function selectTextField() {
@@ -263,7 +263,11 @@
 				filter_text.select();
 				var lastsearch = getCookie("[refid][cookieoffset]search");
 				if (lastsearch) {
-					filter_text.value = lastsearch;
+					try {
+						filter_text.value = decodeURIComponent(lastsearch);
+					} catch (err) {
+						filter_text.value = lastsearch;
+					}
 					updateSearch();
 				}
 			}
@@ -280,58 +284,41 @@
 
 			// main search functionality
 			var last_filter = "";
-			function updateSearch() {
-				var filter = document.getElementById('filter').value.toLowerCase();
-				var vars_ol = document.getElementById("vars");
-
-				if (filter === last_filter) {
-					// An event triggered an update but nothing has changed.
-					return;
-				} else if (filter.indexOf(last_filter) === 0) {
-					// The new filter starts with the old filter, fast path by removing only.
-					var children = vars_ol.childNodes;
-					for (var i = children.length - 1; i >= 0; --i) {
-						try {
-							var li = children\[i];
-							if (li.innerText.toLowerCase().indexOf(filter) == -1) {
-								vars_ol.removeChild(li);
-							}
-						} catch(err) {}
-					}
-				} else {
-					// Remove everything and put back what matches.
-					while (vars_ol.hasChildNodes()) {
-						vars_ol.removeChild(vars_ol.lastChild);
-					}
-
-					for (var i = 0; i < complete_list.length; ++i) {
-						try {
-							var li = complete_list\[i];
-							if (!filter || li.innerText.toLowerCase().indexOf(filter) != -1) {
-								vars_ol.appendChild(li);
-							}
-						} catch(err) {}
-					}
+			var search_timer;
+			function filterRow(row, filter) {
+				if (filter && row.searchText === undefined) {
+					row.searchText = row.textContent.toLowerCase();
 				}
-
+				row.classList.toggle("hidden", !!filter && row.searchText.indexOf(filter) === -1);
+			}
+			function updateSearch() {
+				clearTimeout(search_timer);
+				var filter = document.getElementById('filter').value.toLowerCase();
+				if (filter === last_filter) return;
+				var rows = document.getElementById("vars").children;
+				for (var i = 0; i < rows.length; i++) {
+					filterRow(rows\[i], filter);
+				}
 				last_filter = filter;
 				document.cookie="[refid][cookieoffset]search="+encodeURIComponent(filter);
-
+			}
+			function queueSearch(event) {
+				clearTimeout(search_timer);
+				if (!event.target.value || event.keyCode === 13) {
+					updateSearch();
+				} else {
+					search_timer = setTimeout(updateSearch, 100);
+				}
 			}
 
 			// onkeydown
-			function handle_keydown() {
+			function handle_keydown(event) {
 				if(event.keyCode == 116) {  //F5 (to refresh properly)
 					document.getElementById("refresh_link").click();
 					event.preventDefault ? event.preventDefault() : (event.returnValue = false);
 					return false;
 				}
 				return true;
-			}
-
-			// onkeyup
-			function handle_keyup() {
-				updateSearch();
 			}
 
 			// onchange
@@ -347,7 +334,15 @@
 			// byjax
 			function replace_span(what) {
 				var idx = what.indexOf(':');
-				document.getElementById(what.substr(0, idx)).innerHTML = what.substr(idx + 1);
+				var node = document.getElementById(what.substr(0, idx));
+				if (!node) return;
+				node.innerHTML = what.substr(idx + 1);
+				var vars = document.getElementById("vars");
+				while (node && node.parentNode !== vars) node = node.parentNode;
+				if (node) {
+					node.searchText = undefined;
+					filterRow(node, last_filter);
+				}
 			}
 		</script>
 		<div align='center'>
@@ -375,7 +370,7 @@
 					</td>
 					<td width='50%'>
 						<div align='center'>
-							<a id='refresh_link' href='byond://?_src_=vars;[HrefToken()];[href_reference_string]'>Refresh</a>
+							<a id='refresh_link' href='[refresh_url][page_param]'>Refresh</a>
 							<form>
 								<select name="file" size="1"
 									onchange="handle_dropdown(this)"
@@ -404,25 +399,37 @@
 					</div>
 				</td>
 				<td width='80%'>
-					<input type='text' id='filter' name='filter_text' value='' style='width:100%;'>
+					<input type='text' id='filter' name='filter_text' oninput='queueSearch(event)' onkeyup='queueSearch(event)' value='' style='width:100%;'>
 				</td>
 			</tr>
 		</table>
 		<hr>
-		<ol id='vars'>
+		[pagination]
+		<ol id='vars' start='[first_index]' data-target='[html_encode(edit_target)][page_param]'>
 			[variable_html.Join()]
 		</ol>
 		<script type='text/javascript'>
-			var complete_list = \[\];
-			var lis = document.getElementById("vars").children;
-			for(var i = lis.length; i--;) complete_list\[i\] = lis\[i\];
+			var vars = document.getElementById("vars");
+			var actions = \["[islist ? VV_HK_LIST_EDIT : VV_HK_BASIC_EDIT]", "[islist ? VV_HK_LIST_CHANGE : VV_HK_BASIC_CHANGE]", "[islist ? VV_HK_LIST_REMOVE : VV_HK_BASIC_MASSEDIT]"];
+			// Prepare real hrefs on demand for context menus and middle clicks too.
+			function prepareEdit(event) {
+				var link = event.target;
+				var row = link.parentNode;
+				if (link.tagName !== "A" || row.parentNode !== vars || !link.hasAttribute("data-a")) return;
+				var action = actions\[link.getAttribute("data-a")];
+				link.href = "byond://?_src_=vars;[HrefToken()];" + action + "=TRUE;" + vars.getAttribute("data-target") + ";[VV_HK_VARNAME]=" + row.getAttribute("data-v");
+				if (event.type === "click") {
+					event.preventDefault();
+					window.location.href = link.href;
+				}
+			}
+			vars.addEventListener("mousedown", prepareEdit);
+			vars.addEventListener("click", prepareEdit);
 		</script>
 	</body>
 </html>
 "}
 
-	// Resets vv_spectre, and shows it to user
-	vv_spectre.reset()
 	src << browse(html, "window=variables[refid];size=475x650")
 
 /client/proc/vv_update_display(datum/thing, span, content)

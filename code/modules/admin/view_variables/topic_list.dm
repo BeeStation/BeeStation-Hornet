@@ -20,6 +20,9 @@
 				message_admins("[key_name_admin(src)] attempted to edit a special list ([dmlist_varname]), but denied due to the Security-level:[dmlist_secure_level]. Bonk this guy.")
 				return
 		if(target_index)
+			// The visible page may have disappeared since the window was opened.
+			if(!IS_FINITE(target_index) || target_index != round(target_index) || target_index < 1 || target_index > length(target))
+				return
 			if(href_list[VV_HK_LIST_EDIT])
 				mod_list(target, null, "list", "contents", target_index, autodetect_class = TRUE)
 			if(href_list[VV_HK_LIST_CHANGE])
@@ -27,7 +30,7 @@
 			if(href_list[VV_HK_LIST_REMOVE])
 				var/variable = target[target_index]
 				var/prompt = alert("Do you want to remove item number [target_index] from list?", "Confirm", "Yes", "No")
-				if (prompt != "Yes")
+				if(prompt != "Yes" || target_index > length(target) || target[target_index] != variable)
 					return
 				target.Cut(target_index, target_index+1)
 				log_world("### ListVarEdit by [src]: /list's contents: REMOVED=[html_encode("[variable]")]")

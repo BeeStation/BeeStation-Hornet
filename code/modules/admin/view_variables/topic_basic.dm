@@ -26,20 +26,8 @@
 			if(href_list[VV_HK_BASIC_MASSEDIT])
 				cmd_mass_modify_object_variables(target, target_var)
 
-	if(check_rights(R_DEBUG) && href_list[VV_HK_EXPOSE])
-		var/value = vv_get_value(VV_CLIENT)
-		if(value["class"] != VV_CLIENT)
-			return
-		var/client/C = value["value"]
-		if(!C)
-			return
-		if(!target)
-			to_chat(usr, span_warning("The object you tried to expose to [C] no longer exists (nulled or hard-deled)"))
-			return
-		message_admins("[key_name_admin(usr)] Showed [key_name_admin(C)] a <a href='byond://?_src_=vars;Vars=[REF(target)]'>VV window</a>")
-		log_admin("Admin [key_name(usr)] Showed [key_name(C)] a VV window of a [target]")
-		to_chat(C, "[holder.fakekey ? "an Administrator" : "[usr.client.key]"] has granted you access to view a View Variables window")
-		C.debug_variables(target)
+	if(href_list[VV_HK_EXPOSE])
+		vv_expose(target, text2num(href_list["vv_page"]))
 
 	if(check_rights(R_DEBUG) && href_list[VV_HK_DELETE])
 		var/X
@@ -102,3 +90,24 @@
 	if(href_list[VV_HK_CALLPROC])
 		usr.client.callproc_datum(target)
 
+/// For a special list, keep its validated owner until the recipient has been chosen.
+/client/proc/vv_expose(datum/target, vv_page, special_name)
+	if(!check_rights(R_DEBUG))
+		return
+	var/value = vv_get_value(VV_CLIENT)
+	if(value["class"] != VV_CLIENT)
+		return
+	var/client/C = value["value"]
+	if(!C)
+		return
+	if(!target)
+		to_chat(usr, span_warning("The object you tried to expose to [C] no longer exists (nulled or hard-deled)"))
+		return
+	var/reference = special_name ? "dmlist_origin_ref=[REF(target)];dmlist_varname=[special_name]" : "Vars=[REF(target)]"
+	message_admins("[key_name_admin(usr)] Showed [key_name_admin(C)] a <a href='byond://?_src_=vars;[reference]'>VV window</a>")
+	log_admin("Admin [key_name(usr)] Showed [key_name(C)] a VV window of [target][special_name ? ".[special_name]" : ""]")
+	to_chat(C, "[holder.fakekey ? "an Administrator" : "[usr.client.key]"] has granted you access to view a View Variables window")
+	if(special_name)
+		GLOB.vv_ghost.mark_special(REF(target), special_name)
+		target = GLOB.vv_ghost
+	C.vv_show_variables(target, vv_page)

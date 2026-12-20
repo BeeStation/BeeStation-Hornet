@@ -1,70 +1,38 @@
 #define VV_HTML_ENCODE(thing) ( sanitize ? html_encode(thing) : thing )
 
-// defines of hints for how a proc should build strings
-#define STYLE_READ_ONLY (1)
-#define STYLE_NORMAL (2)
-#define STYLE_LIST (3)
-#define STYLE_SPECIAL (4)
-#define STYLE_EMPTY (5)
-
-/// Get displayed variable in VV variable list
-/proc/debug_variable(name, value, level, datum/owner, sanitize = TRUE, display_flags = NONE) //if D is a list, name will be index, and value will be assoc value.
-	// variables to store values
-	var/index
+/// Render one row inside #vars. The window supplies the edit actions and target.
+/// List rows use the absolute index for edits, even when displaying an associative key.
+/proc/debug_variable(name, value, depth = 0, datum/owner, sanitize = TRUE, display_flags = NONE)
 	var/list/owner_list
-	var/datum/vv_ghost/vv_spectre
+	var/index
+	if(islist(owner) || (display_flags & VV_SPECIAL_LIST_ENTRY))
+		owner_list = owner
+		index = name
+		if(!isnull(value))
+			name = owner_list[index]
+		else
+			value = owner_list[index]
 
-	// ------------------------------------------------------------
-	// checks if a thing is /list, or /vv_ghost to deliver a special list, and then reassign name/value
-	if(owner)
-		if(istype(owner, /datum/vv_ghost))
-			vv_spectre = owner
-		if(islist(owner) || vv_spectre)
-			index = name
-			owner_list = vv_spectre?.dmlist_holder || owner
-			if (value)
-				name = owner_list[name] //name is really the index until this line
-			else
-				value = owner_list[name]
+	var/special_list_secure_level = (istext(name) && isdatum(owner)) ? GLOB.vv_special_lists[name] : null
+	var/is_read_only = (display_flags & VV_READ_ONLY) || (special_list_secure_level && special_list_secure_level <= VV_LIST_READ_ONLY)
+	if(depth || !owner)
+		. = "<li>"
+	else if(is_read_only)
+		. = "<li>(Disabled) "
+	else
+		var/edit_key = owner_list ? index : html_encode(url_encode(name))
+		. = "<li data-v='[edit_key]'>(<a href=# data-a=0>E</a>) (<a href=# data-a=1>C</a>) (<a href=# data-a=2>[owner_list ? "-" : "M"]</a>) "
 
-	// ------------------------------------------------------------
-	// Builds hyperlink strings with edit options
-	var/special_list_secure_level = (istext(name) && (isdatum(owner) || vv_spectre) ) ? GLOB.vv_special_lists[name] : null
-	var/is_read_only = CHECK_BITFIELD(display_flags, VV_READ_ONLY) || (special_list_secure_level && (special_list_secure_level <= VV_LIST_READ_ONLY))
-	var/hyperlink_style =\
-		(is_read_only && level) ? STYLE_EMPTY \
-		: is_read_only ? STYLE_READ_ONLY \
-		: vv_spectre ? STYLE_SPECIAL \
-		: owner_list ? STYLE_LIST \
-		: owner ? STYLE_NORMAL \
-		: STYLE_EMPTY
-
-	switch(hyperlink_style)
-		if(STYLE_READ_ONLY)
-			. = "<li style='backgroundColor:white'>(Disabled) "
-		if(STYLE_NORMAL)
-			. = "<li style='backgroundColor:white'>([VV_HREF_TARGET_1V(owner, VV_HK_BASIC_EDIT, "E", name)]) ([VV_HREF_TARGET_1V(owner, VV_HK_BASIC_CHANGE, "C", name)]) ([VV_HREF_TARGET_1V(owner, VV_HK_BASIC_MASSEDIT, "M", name)]) "
-		if(STYLE_LIST)
-			. = "<li style='backgroundColor:white'>([VV_HREF_TARGET_1V(owner_list, VV_HK_LIST_EDIT, "E", index)]) ([VV_HREF_TARGET_1V(owner_list, VV_HK_LIST_CHANGE, "C", index)]) ([VV_HREF_TARGET_1V(owner_list, VV_HK_LIST_REMOVE, "-", index)]) "
-		if(STYLE_SPECIAL)
-			. = "<li style='backgroundColor:white'>([VV_HREF_SPECIAL(vv_spectre.dmlist_origin_ref, VV_HK_LIST_EDIT, "E", index, vv_spectre.dmlist_varname)]) ([VV_HREF_SPECIAL(vv_spectre.dmlist_origin_ref, VV_HK_LIST_CHANGE, "C", index, vv_spectre.dmlist_varname)]) ([VV_HREF_SPECIAL(vv_spectre.dmlist_origin_ref, VV_HK_LIST_REMOVE, "-", index, vv_spectre.dmlist_varname)]) "
-		if(STYLE_EMPTY)
-			. = "<li>"
-
-	// ------------------------------------------------------------
 	var/name_part = VV_HTML_ENCODE(name)
-	if(level > 0 || islist(owner)) //handling keys in assoc lists
+	if(depth || owner_list) //handling keys in assoc lists
 		if(istype(name,/datum))
 			name_part = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(name)]'>[VV_HTML_ENCODE(name)] [REF(name)]</a>"
 		else if(islist(name))
 			var/list/list_value = name
 			name_part = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(name)]'> /list ([length(list_value)]) [REF(name)]</a>"
 
-	. = "[.][name_part] = "
-
-	var/item = _debug_variable_value(name, value, level, owner, sanitize, display_flags)
-
-	return "[.][item]</li>"
+	var/item = _debug_variable_value(name, value, depth, owner, sanitize, display_flags)
+	return "[.][name_part] = [item]</li>"
 
 // This is split into a seperate proc mostly to make errors that happen not break things too much
 /proc/_debug_variable_value(name, datum/value, level, datum/owner, sanitize, display_flags)
@@ -151,15 +119,16 @@
 			a_close = "</a>"
 
 		var/should_fold_list_items = (display_flags & VV_ALWAYS_CONTRACT_LIST) || length(list_value) > VV_BIG_SIZED_LIST_THRESHOLD
-		if(can_open_list_window && should_fold_list_items)
+		if(level >= VV_MAX_NESTED_LIST_DEPTH || (can_open_list_window && should_fold_list_items))
 			return "[a_open][list_type] ([length(list_value)])[a_close]"
 		else
 			var/flag = (special_list_secure_level && (special_list_secure_level <= VV_LIST_READ_ONLY)) ? VV_READ_ONLY : null
 			var/list/items = list()
+			var/is_normal_list = IS_NORMAL_LIST(list_value)
 			for (var/i in 1 to length(list_value))
 				var/key = list_value[i]
 				var/val
-				if (IS_NORMAL_LIST(list_value) && !isnum(key))
+				if (is_normal_list && !isnum(key))
 					val = list_value[key]
 				if (isnull(val)) // we still want to display non-null false values, such as 0 or ""
 					val = key
@@ -193,8 +162,3 @@
 			</table></td><td class='rbrak'>&nbsp;</td></tr></tbody></table></span>"} //TODO link to modify_transform wrapper for all matrices
 
 #undef VV_HTML_ENCODE
-#undef STYLE_READ_ONLY
-#undef STYLE_NORMAL
-#undef STYLE_LIST
-#undef STYLE_SPECIAL
-#undef STYLE_EMPTY
