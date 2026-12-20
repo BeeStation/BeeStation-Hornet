@@ -3,9 +3,19 @@
 	SHOULD_NOT_OVERRIDE(TRUE)
 	var/list/rows = get_vv_summary_data()
 	var/atom_info = isatom(src) && !isarea(src) ? vv_render_atom_summary(src, viewer) : ""
-	if(length(rows) || atom_info)
-		var/datum/editor_owner = viewer?.holder && viewer == usr?.client && check_rights_for(viewer, R_VAREDIT) ? src : null
-		return "<details[summary_open ? " open" : ""]><summary>Summary</summary><ul class='data-column'>[atom_info][vv_render_summary_rows(rows, editor_owner)][vv_summary_controls(editor_owner, src)]</ul></details>"
+	var/interactive = viewer?.holder && viewer == usr?.client
+	if(length(rows) || atom_info || interactive)
+		var/quick = interactive ? vv_summary_quick(src, check_rights_for(viewer, R_ADMIN | R_VAREDIT)) : ""
+		var/datum/editor_owner = interactive && check_rights_for(viewer, R_VAREDIT) ? src : null
+		return "<details[summary_open ? " open" : ""]><summary>Summary</summary><ul class='data-column'>[quick][atom_info][vv_render_summary_rows(rows, editor_owner)][vv_summary_controls(editor_owner, src)]</ul></details>"
+
+/proc/vv_summary_quick(datum/target, can_speak)
+	var/list/links = list(VV_HREF_TARGET(target, VV_HK_CALLPROC, "\[Call Proc\]"))
+	if(can_speak && ismovable(target))
+		links += vv_summary_link(target, target, "say", "Say")
+		if(isliving(target))
+			links += vv_summary_link(target, target, "emote", "Emote")
+	return "<li>Quick: [links.Join(" ")]</li>"
 
 /// Append a group without flattening it into the parent list.
 /proc/vv_summary_group(list/rows, title, list/children, datum/editor)
@@ -32,15 +42,16 @@
 	else if(can_edit)
 		area_link = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(location)]'>[area_link]</a>"
 	if(!(can_edit || can_debug) || !ismovable(subject))
-		return "<li>Location: [location.x], [location.y], [location.z] [area_link]</li>"
+		return "<li>Location: [location.x], [location.y], [location.z]<br>[area_link]</li>"
 	var/url = "byond://[VV_HREF_TARGET_INTERNAL(subject, VV_HK_MOVE)]"
 	if(!can_edit)
-		return "<li>Location: [location.x], [location.y], [location.z] [area_link] <a href='[url];get=1'>\[Get\]</a></li>"
+		return "<li>Location: [location.x], [location.y], [location.z]<br>[area_link] <a href='[url];get=1'>\[Get\]</a></li>"
 	var/list/coordinates = list()
 	for(var/axis in list("x", "y", "z"))
 		var/link = "[url];axis=[axis]"
 		coordinates += "<a href='[link];delta=-1'>\[-\]</a> <b><a href='[link]'>[location.vars[axis]]</a></b> <a href='[link];delta=1'>\[+\]</a>"
-	return "<li>Location: [coordinates.Join(", ")] [area_link] <a href='[url];get=1'>\[Get\]</a></li>"
+	var/arrows = "<a href='[url];axis=x;delta=-1'>\[◀\]</a> <a href='[url];axis=y;delta=1'>\[▲\]</a> <a href='[url];axis=y;delta=-1'>\[▼\]</a> <a href='[url];axis=x;delta=1'>\[▶\]</a>"
+	return "<li>Location: [coordinates.Join(", ")]<br>[arrows] [area_link] <a href='[url];get=1'>\[Get\]</a></li>"
 
 /proc/vv_summary_view_link(datum/target)
 	return " <a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(target)]'>\[VV\]</a>"
@@ -523,6 +534,20 @@
 
 /// view_var_Topic checks the client's holder and CheckAdminHref before vv_do_topic.
 /datum/proc/vv_edit_summary(action, target_ref, gas_type)
+	if(action == "say" || action == "emote")
+		if(!check_rights(R_ADMIN | R_VAREDIT) || QDELETED(src) || !ismovable(src) || (action == "emote" && !isliving(src)))
+			return
+		var/message = tgui_input_text(usr, "What should [src] [action]?", "VV summary", max_length = MAX_MESSAGE_LEN)
+		if(!message || QDELETED(src) || !usr?.client?.holder || !check_rights(R_ADMIN | R_VAREDIT))
+			return
+		log_admin("[key_name(usr)] used VV [action] on [src] ([REF(src)]): [vv_summary_text(message)]")
+		if(action == "say")
+			var/atom/movable/speaker = src
+			speaker.say(html_decode(message), forced = "admin speech")
+		else
+			var/mob/living/actor = src
+			actor.emote("me", EMOTE_AUDIBLE, html_encode(html_decode(message)), intentional = TRUE)
+		return
 	if(!check_rights(R_VAREDIT))
 		return
 	var/datum/target = vv_summary_target(target_ref)

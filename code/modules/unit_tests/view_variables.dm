@@ -120,6 +120,11 @@
 	var/mob/living/carbon/human/subject = allocate(/mob/living/carbon/human/consistent)
 	subject.name = {"<script>"<div id="vars"><a data-a="1">"}
 	var/html = subject.get_vv_grand_summary()
+	TEST_ASSERT(!findtext(html, "Quick:"), "Plain summary exposed quick actions")
+	var/quick = vv_summary_quick(subject, TRUE)
+	for(var/command in list("Call Proc", "Say", "Emote"))
+		TEST_ASSERT(findtext(quick, "\[[command]\]"), "Missing quick action [command]")
+	TEST_ASSERT(findtext(quick, VV_HK_CALLPROC) && !findtext(vv_summary_quick(subject, FALSE), "\[Say\]"), "Incorrect quick action permissions")
 	TEST_ASSERT(findtext(html, "<details><summary>Summary</summary>") == 1 && findtext(html, "</ul></details>"), "Missing collapsed summary")
 	TEST_ASSERT_EQUAL(subject.get_vv_grand_summary(TRUE), replacetext(html, "<details>", "<details open>"), "Expanding the summary should only add the open attribute")
 	TEST_ASSERT(findtext(html, html_encode({"<script>"<div"})) && findtext(html, "STAM"), "Missing escaped name or damage")
@@ -183,6 +188,9 @@
 	var/turf/open/floor_tile = run_loc_floor_bottom_left
 	var/obj/movable_target = allocate(/obj, floor_tile)
 	var/location_row = vv_render_location(movable_target, TRUE, TRUE)
+	TEST_ASSERT(findtext(location_row, "<br>"), "Location controls should span two lines")
+	for(var/arrow in list("x;delta=-1'>\[◀\]", "y;delta=1'>\[▲\]", "y;delta=-1'>\[▼\]", "x;delta=1'>\[▶\]"))
+		TEST_ASSERT(findtext(location_row, ";axis=[arrow]"), "Missing direction control [arrow]")
 	for(var/axis in list("x", "y", "z"))
 		TEST_ASSERT(findtext(location_row, ";axis=[axis]'>[floor_tile.vars[axis]]</a>") && findtext(location_row, ";axis=[axis];delta=-1'>\[-\]</a>") && findtext(location_row, ";axis=[axis];delta=1'>\[+\]</a>"), "Missing [axis] location controls")
 	TEST_ASSERT(findtext(location_row, ";get=1'>\[Get\]</a>") && findtext(location_row, VV_HK_SUMMARY_JUMP) && findtext(location_row, "(FW: "), "Missing Get or area jump")
