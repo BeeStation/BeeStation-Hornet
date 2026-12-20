@@ -111,6 +111,7 @@
 #define VV_HK_EDIT_FILTERS "edit_filters"
 #define VV_HK_EDIT_COLOR_MATRIX "edit_color_matrix"
 #define VV_HK_VIEW_FILE "vv_view_file"
+#define VV_HK_SUMMARY_JUMP "summary_jump"
 #define VV_HK_MOVE "vv_move"
 #define VV_HK_PLAY_SOUND "vv_play_sound"
 #define VV_HK_SUMMARY_EDIT "summary_edit"

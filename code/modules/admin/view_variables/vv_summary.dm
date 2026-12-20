@@ -21,19 +21,21 @@
 	return replacetext(encoded, "\n", "<br>")
 
 /// Build links from the actual subject only. Summary overrides never supply URLs or markup.
-/proc/vv_render_location(atom/subject, can_edit, can_jump)
+/proc/vv_render_location(atom/subject, can_edit, can_jump, can_debug = FALSE)
 	var/turf/location = get_turf(subject)
 	if(!location)
 		return "<li>Location: nullspace</li>"
 	var/area/current_area = get_area(location)
 	var/area_link = "(FW: [vv_summary_text(current_area?.name)])"
-	if(can_jump)
-		area_link = "<a href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[location.x];Y=[location.y];Z=[location.z]'>[area_link]</a>"
+	if(can_jump || can_debug)
+		area_link = VV_HREF_TARGET(location, VV_HK_SUMMARY_JUMP, area_link)
 	else if(can_edit)
 		area_link = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(location)]'>[area_link]</a>"
-	if(!can_edit || !ismovable(subject))
+	if(!(can_edit || can_debug) || !ismovable(subject))
 		return "<li>Location: [location.x], [location.y], [location.z] [area_link]</li>"
 	var/url = "byond://[VV_HREF_TARGET_INTERNAL(subject, VV_HK_MOVE)]"
+	if(!can_edit)
+		return "<li>Location: [location.x], [location.y], [location.z] [area_link] <a href='[url];get=1'>\[Get\]</a></li>"
 	var/list/coordinates = list()
 	for(var/axis in list("x", "y", "z"))
 		var/link = "[url];axis=[axis]"
@@ -46,7 +48,7 @@
 /proc/vv_render_atom_summary(atom/target, client/viewer)
 	var/interactive = viewer?.holder && viewer == usr?.client
 	var/can_edit = interactive && check_rights_for(viewer, R_VAREDIT)
-	var/where = vv_render_location(target, can_edit, interactive && check_rights_for(viewer, R_ADMIN))
+	var/where = vv_render_location(target, can_edit, interactive && check_rights_for(viewer, R_ADMIN), interactive && check_rights_for(viewer, R_DEBUG))
 	if(!ismob(target))
 		return where
 	var/mob/subject = target
@@ -83,11 +85,13 @@
 
 /// Called through view_var_Topic after CheckAdminHref. Recheck after either modal.
 /atom/movable/proc/vv_move_location(list/href_list)
-	if(!check_rights(R_VAREDIT) || QDELETED(src))
+	var/is_get = href_list["get"] == "1"
+	var/required_rights = is_get ? (R_VAREDIT | R_DEBUG) : R_VAREDIT
+	if(!check_rights(required_rights) || QDELETED(src))
 		return
 	var/turf/origin = get_turf(src)
 	var/turf/destination
-	if(href_list["get"] == "1")
+	if(is_get)
 		destination = get_turf(usr)
 	else
 		var/axis = href_list["axis"]
@@ -114,7 +118,7 @@
 			if(tgui_alert(usr, "Change Z-level from [origin.z] to [coords[axis]]? (Target: [src])", "Confirm Z-Level Change", list("Yes", "Cancel")) != "Yes")
 				return
 		destination = locate(coords["x"], coords["y"], coords["z"])
-	if(!destination || QDELETED(src) || get_turf(src) != origin || !usr?.client?.holder || !check_rights(R_VAREDIT))
+	if(!destination || QDELETED(src) || get_turf(src) != origin || !usr?.client?.holder || !check_rights(required_rights))
 		return
 	if(forceMove(destination))
 		log_admin("[key_name(usr)] moved [src] from [AREACOORD(origin)] to [AREACOORD(destination)] via VV.")

@@ -127,6 +127,17 @@ CREATION_TEST_IGNORE_SELF(/turf)
 
 /turf/vv_do_topic(href_list)
 	. = ..()
+	if(href_list[VV_HK_SUMMARY_JUMP])
+		if(!. || !check_rights(R_ADMIN | R_DEBUG))
+			return
+		var/client/viewer = usr.client
+		if(!isobserver(viewer.mob))
+			viewer.admin_ghost()
+			sleep(2)
+		if(!isobserver(viewer?.mob) || !check_rights_for(viewer, R_ADMIN | R_DEBUG) || QDELETED(src))
+			return
+		log_admin("[key_name(viewer)] jumped to [AREACOORD(src)] via VV.")
+		return viewer.jumptocoord(x, y, z)
 	if(href_list[VV_HK_UPDATE_ACTIVE_TURF])
 		if(isspaceturf(src))
 			return

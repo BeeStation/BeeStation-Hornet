@@ -185,9 +185,11 @@
 	var/location_row = vv_render_location(movable_target, TRUE, TRUE)
 	for(var/axis in list("x", "y", "z"))
 		TEST_ASSERT(findtext(location_row, ";axis=[axis]'>[floor_tile.vars[axis]]</a>") && findtext(location_row, ";axis=[axis];delta=-1'>\[-\]</a>") && findtext(location_row, ";axis=[axis];delta=1'>\[+\]</a>"), "Missing [axis] location controls")
-	TEST_ASSERT(findtext(location_row, ";get=1'>\[Get\]</a>") && findtext(location_row, "adminplayerobservecoodjump") && findtext(location_row, "(FW: "), "Missing Get or area jump")
+	TEST_ASSERT(findtext(location_row, ";get=1'>\[Get\]</a>") && findtext(location_row, VV_HK_SUMMARY_JUMP) && findtext(location_row, "(FW: "), "Missing Get or area jump")
 	TEST_ASSERT(!findtext(vv_render_location(floor_tile, TRUE, TRUE), VV_HK_MOVE), "Turf cannot be moved")
-	TEST_ASSERT(!findtext(vv_render_location(movable_target, FALSE, TRUE), VV_HK_MOVE), "Movement requires varedit")
+	TEST_ASSERT(!findtext(vv_render_location(movable_target, FALSE, TRUE), VV_HK_MOVE), "Jump alone must not allow Get")
+	location_row = vv_render_location(movable_target, FALSE, FALSE, TRUE)
+	TEST_ASSERT(findtext(location_row, ";get=1") && findtext(location_row, VV_HK_SUMMARY_JUMP) && !findtext(location_row, ";axis="), "Debug should allow Get and jump without coordinate edits")
 	var/datum/gas_mixture/turf/saved_air = floor_tile.air
 	TEST_ASSERT(findtext(floor_tile.get_vv_grand_summary(), "Turf atmosphere"), "Missing turf air")
 	TEST_ASSERT(findtext(vv_render_summary_rows(floor_tile.get_vv_summary_data(), floor_tile), "target=[REF(floor_tile)];summary_edit=gas;summary_ref=[REF(saved_air)]"), "Turf gas editor lost its owner")
