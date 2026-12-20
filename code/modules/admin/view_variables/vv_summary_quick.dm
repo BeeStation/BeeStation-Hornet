@@ -3,45 +3,30 @@
 	return list("type" = target_type, "rights" = rights, "label" = label, "tip" = tip, "confirm" = confirm)
 
 /proc/vv_quick_actions()
+	// Display order after filtering by type and rights. Keep generic damage actions last.
 	var/static/list/actions = list(
 		VV_HK_CALLPROC = vv_quick_action(/datum, R_DEBUG, "Call Proc", "Choose a proc and arguments to run on this datum."),
+		"icon" = vv_quick_action(/atom, R_VAREDIT | R_DEBUG, "Update Icon", "Refresh this atom's appearance."),
 
 		"say" = vv_quick_action(/atom/movable, R_ADMIN | R_VAREDIT, "Say", "Make this target speak a message."),
-
-		"icon" = vv_quick_action(/atom, R_VAREDIT | R_DEBUG, "Update Icon", "Refresh this atom's appearance."),
-		"ex" = vv_quick_action(/atom, R_FUN | R_ADMIN, "Ex", "Apply explosion damage at a chosen severity.", TRUE),
-		"emp" = vv_quick_action(/atom, R_FUN | R_ADMIN, "EMP", "Apply an EMP at a chosen severity.", TRUE),
-
 		"emote" = vv_quick_action(/mob/living, R_ADMIN | R_VAREDIT, "Emote", "Make this mob perform a custom emote."),
-		"revive" = vv_quick_action(/mob/living, R_ADMIN | R_VAREDIT, "Revive", "Revive the dead or fully heal a living mob."),
+
+		"revive" = vv_quick_action(/mob/living, R_ADMIN | R_VAREDIT, "Aheal", "Fully heal and revive this mob (admin heal)."),
+		"heart" = vv_quick_action(/mob/living/carbon/human, R_ADMIN, "Cure Heart", "Stop this human's heart attack."),
 		"paralyze" = vv_quick_action(/mob/living, R_FUN | R_ADMIN, "Paralyze", "Paralyze this mob for a chosen number of seconds."),
-		"death" = vv_quick_action(/mob/living, R_ADMIN | R_FUN, "Death", "Kill this mob.", TRUE),
-		"gib" = vv_quick_action(/mob/living, R_FUN, "Gib", "Tear this mob into gibs.", TRUE),
-		"dust" = vv_quick_action(/mob/living, R_FUN, "Dust", "Reduce this mob to dust.", TRUE),
 
 		"laws" = vv_quick_action(/mob/living/silicon, R_ADMIN, "State Laws", "Make this silicon state its laws."),
-
 		"lockdown" = vv_quick_action(/mob/living/silicon/robot, R_ADMIN, "Lockdown", "Toggle cyborg lockdown."),
+		"power" = vv_quick_action(/mob/living/silicon/ai, R_ADMIN, "Restore Power", "End the AI's power restoration routine."),
+		"core" = vv_quick_action(/mob/living/silicon/ai, R_ADMIN, "Core Return", "Return the AI's view to its core."),
 		"emag" = vv_quick_action(/mob/living/silicon/robot, R_ADMIN | R_FUN, "Emag", "Toggle the cyborg's emagged state.", TRUE),
 		"reset_model" = vv_quick_action(/mob/living/silicon/robot, R_ADMIN, "Reset Model", "Reset the cyborg's model.", TRUE),
 
-		"power" = vv_quick_action(/mob/living/silicon/ai, R_ADMIN, "Restore Power", "End the AI's power restoration routine."),
-		"core" = vv_quick_action(/mob/living/silicon/ai, R_ADMIN, "Core Return", "Return the AI's view to its core."),
-
-		"heart" = vv_quick_action(/mob/living/carbon/human, R_ADMIN, "Cure Heart", "Stop this human's heart attack."),
-
-		"antags" = vv_quick_action(/datum/mind, R_ADMIN, "Clear Antags", "Remove all antagonist roles from this mind.", TRUE),
 		"transfer" = vv_quick_action(/datum/mind, R_ADMIN, "Transfer To…", "Move this mind and its key to another mob.", TRUE),
+		"antags" = vv_quick_action(/datum/mind, R_ADMIN, "Clear Antags", "Remove all antagonist roles from this mind.", TRUE),
 
 		"reset_fire" = vv_quick_action(/datum/controller/subsystem, R_DEBUG, "Reset Fire", "Recalculate the next fire time from now."),
 		"postpone" = vv_quick_action(/datum/controller/subsystem, R_DEBUG, "Postpone", "Skip a chosen number of subsystem cycles."),
-
-		"evac" = vv_quick_action(/datum/controller/subsystem/shuttle, R_ADMIN, "Cancel Evac", "Recall the emergency shuttle if possible.", TRUE),
-
-		"stop" = vv_quick_action(/obj/docking_port/mobile, R_ADMIN, "Stop", "Cancel this shuttle's current call."),
-
-		"break" = vv_quick_action(/obj/machinery, R_DEBUG | R_VAREDIT, "Break", "Break this machine.", TRUE),
-		"fix" = vv_quick_action(/obj/machinery, R_DEBUG | R_VAREDIT, "Fix", "Repair this machine."),
 
 		"open" = vv_quick_action(/obj/machinery/door/airlock, R_DEBUG | R_ADMIN | R_VAREDIT, "Open", "Open this airlock."),
 		"close" = vv_quick_action(/obj/machinery/door/airlock, R_DEBUG | R_ADMIN | R_VAREDIT, "Close", "Close this airlock."),
@@ -56,16 +41,16 @@
 		"restore" = vv_quick_action(/obj/machinery/power/smes, R_DEBUG | R_VAREDIT, "Restore", "Reclaim unused output from the power network."),
 
 		"valve" = vv_quick_action(/obj/machinery/portable_atmospherics/canister, R_DEBUG | R_ADMIN, "Toggle Valve", "Open or close the canister valve."),
-		"rupture" = vv_quick_action(/obj/machinery/portable_atmospherics/canister, R_DEBUG | R_FUN, "Break", "Break the canister and release its gas.", TRUE),
-		"eject" = vv_quick_action(/obj/machinery/portable_atmospherics/canister, R_DEBUG | R_ADMIN, "Eject Tank", "Eject the canister's attached tank."),
 		"disconnect" = vv_quick_action(/obj/machinery/portable_atmospherics/canister, R_DEBUG | R_ADMIN, "Disconnect", "Disconnect the canister from its port."),
+		"eject" = vv_quick_action(/obj/machinery/portable_atmospherics/canister, R_DEBUG | R_ADMIN, "Eject Tank", "Eject the canister's attached tank."),
+		"rupture" = vv_quick_action(/obj/machinery/portable_atmospherics/canister, R_DEBUG | R_FUN, "Break", "Break the canister and release its gas.", TRUE),
 
-		"trigger" = vv_quick_action(/obj/item/xenoartifact, R_FUN | R_DEBUG, "Trigger", "Force the artifact to activate.", TRUE),
 		"calibrate" = vv_quick_action(/obj/item/xenoartifact, R_FUN | R_DEBUG, "Calibrate", "Calibrate the artifact."),
 		"calcify" = vv_quick_action(/obj/item/xenoartifact, R_FUN | R_DEBUG, "Calcify", "Calcify the artifact, ignoring cooldown."),
+		"trigger" = vv_quick_action(/obj/item/xenoartifact, R_FUN | R_DEBUG, "Trigger", "Force the artifact to activate.", TRUE),
 
-		"prime" = vv_quick_action(/obj/item/grenade, R_FUN, "Prime", "Trigger the grenade immediately.", TRUE),
 		"arm" = vv_quick_action(/obj/item/grenade, R_FUN, "Arm 3s", "Arm the grenade with a three-second fuse.", TRUE),
+		"prime" = vv_quick_action(/obj/item/grenade, R_FUN, "Prime", "Trigger the grenade immediately.", TRUE),
 
 		"toggle" = vv_quick_action(/obj/structure/closet, R_ADMIN | R_DEBUG, "Open/Close", "Open or close this closet."),
 		"lock" = vv_quick_action(/obj/structure/closet, R_ADMIN | R_DEBUG, "Lock", "Lock or unlock this closet."),
@@ -73,6 +58,17 @@
 
 		"repair" = vv_quick_action(/datum/wires, R_ADMIN | R_DEBUG, "Repair All", "Repair all cut wires."),
 		"cut" = vv_quick_action(/datum/wires, R_ADMIN | R_FUN, "Cut All", "Cut all wires on this device.", TRUE),
+
+		"evac" = vv_quick_action(/datum/controller/subsystem/shuttle, R_ADMIN, "Cancel Evac", "Recall the emergency shuttle if possible.", TRUE),
+		"stop" = vv_quick_action(/obj/docking_port/mobile, R_ADMIN, "Stop", "Cancel this shuttle's current call."),
+
+		"fix" = vv_quick_action(/obj/machinery, R_DEBUG | R_VAREDIT, "Fix", "Repair this machine."),
+		"break" = vv_quick_action(/obj/machinery, R_DEBUG | R_VAREDIT, "Break", "Break this machine.", TRUE),
+		"ex" = vv_quick_action(/atom, R_FUN | R_ADMIN, "Ex", "Apply explosion damage at a chosen severity.", TRUE),
+		"emp" = vv_quick_action(/atom, R_FUN | R_ADMIN, "EMP", "Apply an EMP at a chosen severity.", TRUE),
+		"death" = vv_quick_action(/mob/living, R_ADMIN | R_FUN, "Death", "Kill this mob.", TRUE),
+		"gib" = vv_quick_action(/mob/living, R_FUN, "Gib", "Tear this mob into gibs.", TRUE),
+		"dust" = vv_quick_action(/mob/living, R_FUN, "Dust", "Reduce this mob to dust.", TRUE),
 	)
 	return actions
 
@@ -111,7 +107,7 @@
 		if(!(rights & spec["rights"]) || !target.vv_quick_matches(action, spec))
 			continue
 		tips[action] = spec["tip"]
-		links += "<a data-q='[action]' href='[url][action]'>\[[target.vv_quick_label(action, spec)]\]</a>"
+		links += "<a class='vv-btn' data-q='[action]' href='[url][action]'>[target.vv_quick_label(action, spec)]</a>"
 	if(!length(links))
 		return ""
 	return "<li id='vv-quick' data-tips='[html_encode(json_encode(tips))]'>Quick: [links.Join(" ")]</li>"
@@ -168,7 +164,7 @@
 	if(spec["confirm"])
 		if(QDELETED(src) || !usr?.client?.holder)
 			return
-		if(tgui_alert(usr, "[spec["tip"]]\nTarget: [src] ([REF(src)])[detail]", spec["label"], list("Cancel", "Confirm")) != "Confirm")
+		if(!vv_confirm("[spec["tip"]]\nTarget: [src] ([REF(src)])[detail]", spec["label"]))
 			return
 
 	// Prompts can sleep. Revalidate the target, component, destination and permissions.

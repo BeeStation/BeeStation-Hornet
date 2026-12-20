@@ -230,7 +230,7 @@
 		if(STYLE_LIST, STYLE_SPECIAL_LIST, STYLE_READ_ONLY_LIST)
 			var/list/list_value = thing
 			if(vv_show_all && holder && length(list_value) > VV_LIST_CONFIRM_SIZE)
-				if(tgui_alert(usr, "This list has [num2text(length(list_value), 12)] entries. Showing all at once may freeze your VV window. Continue?", "Show All", list("Show All", "Cancel")) != "Show All")
+				if(!vv_confirm("This list has [num2text(length(list_value), 12)] entries. Showing all at once may freeze your VV window. Continue?", "Show All"))
 					return
 				if(!holder || usr?.client != src)
 					return
@@ -440,7 +440,7 @@
 		return list("first" = 1, "last" = total)
 	var/count = num2text(total, 12)
 	if(show_all && can_show_all)
-		var/html = "<div align='center'><b>Showing all [count] entries</b> <a href='[refresh_url];vv_page=1'>\[Paginate ([VV_LIST_PAGE_SIZE])\]</a></div>"
+		var/html = "<div align='center'><b>Showing all [count] entries</b> <a class='vv-btn' data-tip='paginate' href='[refresh_url];vv_page=1'>Paginate ([VV_LIST_PAGE_SIZE])</a></div>"
 		return list("first" = 1, "last" = total, "param" = ";vv_show_all=1", "html" = html)
 
 	var/pages = CEILING(total / VV_LIST_PAGE_SIZE, 1)
@@ -450,25 +450,25 @@
 	var/url = "[refresh_url];vv_page="
 	var/list/links = list()
 	if(page > 1)
-		links += "<a href='[url]1'>First</a> <a href='[url][page - 1]'>Prev</a>"
+		links += "<a data-tip='first' href='[url]1'>First</a> <a data-tip='prev' href='[url][page - 1]'>Prev</a>"
 	// Jump over omitted ranges so even huge lists need at most ten numbered links.
 	var/start = pages <= 10 ? 1 : max(1, page - 2)
 	var/end = pages <= 10 ? pages : min(pages, page + 2)
 	if(start > 1)
-		links += "<a href='[url]1'>\[1\]</a>"
+		links += "<a data-tip='page' href='[url]1'>\[1\]</a>"
 		if(start > 2)
 			links += "&hellip;"
 	for(var/i in start to end)
-		links += i == page ? "<b>\[[i]\]</b>" : "<a href='[url][i]'>\[[i]\]</a>"
+		links += i == page ? "<b>\[[i]\]</b>" : "<a data-tip='page' href='[url][i]'>\[[i]\]</a>"
 	if(end < pages)
 		if(end < pages - 1)
 			links += "&hellip;"
-		links += "<a href='[url][pages]'>\[[pages]\]</a>"
+		links += "<a data-tip='page' href='[url][pages]'>\[[pages]\]</a>"
 	if(page < pages)
-		links += "<a href='[url][page + 1]'>Next</a> <a href='[url][pages]'>Last</a>"
+		links += "<a data-tip='next' href='[url][page + 1]'>Next</a> <a data-tip='last' href='[url][pages]'>Last</a>"
 	var/indicator = "<b>Page [page] of [pages] ([num2text(first, 12)]-[num2text(last, 12)] of [count])</b>"
 	if(can_show_all)
-		indicator += " <a href='[refresh_url];vv_show_all=1'>\[Show All\]</a>"
+		indicator += " <a class='vv-btn' data-tip='all' href='[refresh_url];vv_show_all=1'>Show All</a>"
 	var/bar = "<div align='center'>[indicator]<br>[links.Join(" ")]</div>"
 	return list("first" = first, "last" = last, "param" = ";vv_page=[page]", "html" = bar)
 
@@ -496,23 +496,79 @@
 				tooltip.style.left = Math.max(0, Math.min(event.clientX + 12, window.innerWidth - tooltip.offsetWidth)) + "px";
 				tooltip.style.top = Math.max(0, Math.min(event.clientY + 16, window.innerHeight - tooltip.offsetHeight)) + "px";
 			}
+			var tips = {
+				"x-": "Move one tile west (X - 1).",
+				"x+": "Move one tile east (X + 1).",
+				"y-": "Move one tile south (Y - 1).",
+				"y+": "Move one tile north (Y + 1).",
+				"z-": "Warning: move down one Z-level after confirmation.",
+				"z+": "Warning: move up one Z-level after confirmation.",
+				x: "Enter a new X coordinate.",
+				y: "Enter a new Y coordinate.",
+				z: "Warning: enter a new Z-level and confirm the move.",
+				jump: "Jump to this turf as a ghost.",
+				turf: "View variables for this turf.",
+				get: "Bring this target to your location.",
+				vv: "View variables for this datum.",
+				pp: "Open the player panel.",
+				hurt: "Adjust this type of damage. Negative values heal.",
+				damage: "Set the damage on this organ.",
+				add: "Choose a reagent and how many units to add.",
+				remove: "Choose a reagent and how many units to remove.",
+				clear: "Remove all contents of this mixture after confirmation.",
+				volume: "Set the maximum volume in units.",
+				temperature: "Set the temperature in kelvin.",
+				charge: "Set the current charge.",
+				full: "Charge to full capacity.",
+				empty: "Drain all charge.",
+				capacity: "Set the maximum charge.",
+				adjust: "Positive moles add gas. Negative moles subtract it, removing the gas at zero or below.",
+				remove_gas: "Remove all of this gas after confirmation.",
+				gas: "Choose a gas and how many moles to add.",
+				react: "Run gas reactions and wake the atmosphere for processing.",
+				rot_ccw: "Rotate 90 degrees counterclockwise.",
+				rot_cw: "Rotate 90 degrees clockwise.",
+				scale_up: "Double the current size.",
+				scale_down: "Halve the current size.",
+				scale_custom: "Scale by a custom factor.",
+				rotate_custom: "Rotate by a custom angle in degrees.",
+				flip_x: "Flip horizontally.",
+				flip_y: "Flip vertically.",
+				reset: "Reset the transform to the identity matrix.",
+				tester: "Open the transformation matrix tester.",
+				filters: "Edit appearance filters in Filteriffic.",
+				color: "Open the color matrix editor.",
+				log: "View this log file.",
+				play: "Play a sound preview for yourself.",
+				silence: "Stop the sound preview.",
+				first: "Go to the first page.",
+				prev: "Go to the previous page.",
+				page: "Go to this page.",
+				next: "Go to the next page.",
+				last: "Go to the last page.",
+				all: "Show every entry at once. Large lists may freeze this window.",
+				paginate: "Return to pages of [VV_LIST_PAGE_SIZE] entries."
+			};
 			var quick = document.querySelector("body > details > ul > li#vv-quick");
-			if (quick) {
-				var quickTips = JSON.parse(quick.getAttribute("data-tips"));
-				quick.addEventListener("mouseover", function(event) {
-					var link = event.target;
-					if (link.tagName !== "A" || link.parentNode !== quick) return;
-					var key = link.getAttribute("data-q");
-					if (!Object.prototype.hasOwnProperty.call(quickTips, key)) return;
-					tooltip.textContent = quickTips\[key];
-					tooltip.style.display = "block";
-					moveTooltip(event);
-				});
-				quick.addEventListener("mousemove", moveTooltip);
-				quick.addEventListener("mouseout", hideTooltip);
-			}
-			vars.addEventListener("mousemove", moveTooltip);
-			vars.addEventListener("mouseout", hideTooltip);
+			var quickTips = quick && JSON.parse(quick.getAttribute("data-tips"));
+			document.addEventListener("mouseover", function(event) {
+				var link = event.target.closest("a");
+				if (!link) return;
+				var key = link.getAttribute("data-q");
+				var titles = tips;
+				if (key) {
+					if (link.parentNode !== quick) return;
+					titles = quickTips;
+				} else {
+					key = link.getAttribute("data-tip");
+				}
+				if (!key || !Object.prototype.hasOwnProperty.call(titles, key)) return;
+				tooltip.textContent = titles\[key];
+				tooltip.style.display = "block";
+				moveTooltip(event);
+			});
+			document.addEventListener("mousemove", moveTooltip);
+			document.addEventListener("mouseout", hideTooltip);
 			window.addEventListener("scroll", hideTooltip, true);
 			window.addEventListener("blur", hideTooltip);
 			// Prepare real hrefs on demand for context menus and middle clicks too.

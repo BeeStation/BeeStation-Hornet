@@ -23,9 +23,9 @@
 		var/path = "[value]"
 		var/action = vv_preview_kind(path)
 		if(action == VV_HK_PLAY_SOUND && fexists(path))
-			item += " <span data-s='[path]'><a href=#>\[Play\]</a> <a href=#>\[Stop\]</a></span>"
+			item += " <span data-s='[path]'><a class='vv-btn' data-tip='play' href=#>Play</a> <a class='vv-btn' data-tip='silence' href=#>Stop</a></span>"
 		else if(action == VV_HK_VIEW_FILE && check_rights(R_ADMIN | R_DEBUG, FALSE) && fexists(path))
-			item += " <a href='byond://?_src_=vars;[HrefToken()];[action]=[url_encode(path)]'>\[View\]</a>"
+			item += " <a class='vv-btn' data-tip='log' href='byond://?_src_=vars;[HrefToken()];[action]=[url_encode(path)]'>View</a>"
 
 	var/special_list_secure_level = (istext(name) && isdatum(owner)) ? GLOB.vv_special_lists[name] : null
 	var/is_read_only = (display_flags & VV_READ_ONLY) || (special_list_secure_level && special_list_secure_level <= VV_LIST_READ_ONLY)
@@ -42,10 +42,10 @@
 	if((display_flags & VV_APPEARANCE_EDITORS) && !depth && isatom(owner))
 		switch(name)
 			if("filters", "filter_data")
-				item += "<br>[VV_HREF_TARGET(owner, VV_HK_EDIT_FILTERS, "\[Filteriffic\]")]"
+				item += "<br><a class='vv-btn' data-tip='filters' href='byond://[VV_HREF_TARGET_INTERNAL(owner, VV_HK_EDIT_FILTERS)]'>Filteriffic</a>"
 			if("color")
 				if(!is_read_only && (iscolortext(value) || (islist(value) && length(value) == 20)))
-					item += "<br>[VV_HREF_TARGET(owner, VV_HK_EDIT_COLOR_MATRIX, "\[Color Editor\]")]"
+					item += "<br><a class='vv-btn' data-tip='color' href='byond://[VV_HREF_TARGET_INTERNAL(owner, VV_HK_EDIT_COLOR_MATRIX)]'>Color Editor</a>"
 
 	var/name_part = (owner_list && isnum(name)) ? num2text(index, 12) : VV_HTML_ENCODE(name)
 	if(depth || owner_list) //handling keys in assoc lists
@@ -198,7 +198,7 @@
 		. += vv_player_panel_link(mob)
 
 /proc/vv_player_panel_link(mob/target)
-	return " <a href='byond://?_src_=holder;[HrefToken()];adminplayeropts=[REF(target)]'>\[PP\]</a>"
+	return " <a class='vv-btn' data-tip='pp' href='byond://?_src_=holder;[HrefToken()];adminplayeropts=[REF(target)]'>PP</a>"
 
 /datum/weakref/debug_variable_value(name, level, datum/owner, sanitize, display_flags)
 	. = ..()
@@ -229,12 +229,12 @@
 	return "scale [round(sx, 0.001)]×[round(sy, 0.001)] rot [round(angle, 0.1)]° shift ([c], [f])[tags]"
 
 /proc/vv_transform_controls(atom/target)
-	var/static/list/buttons = list("rot_ccw" = "90°↺", "rot_cw" = "90°↻", "scale_up" = "×2", "scale_down" = "×0.5", "scale_custom" = "\[×N\]", "rotate_custom" = "\[Rotate N°\]", "flip_x" = "⇄ Flip X", "flip_y" = "⇅ Flip Y", "reset" = "Reset")
+	var/static/list/buttons = list("rot_ccw" = "90°↺", "rot_cw" = "90°↻", "scale_up" = "×2", "scale_down" = "×0.5", "scale_custom" = "×N", "rotate_custom" = "Rotate N°", "flip_x" = "⇄ Flip X", "flip_y" = "⇅ Flip Y", "reset" = "Reset")
 	var/list/links = list()
 	for(var/action in buttons)
-		links += "<a href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(target)];[VV_HK_QUICK_TRANSFORM]=[action]'>[buttons[action]]</a>"
-	links += VV_HREF_TARGET(target, VV_HK_TEST_MATRIXES, "Tester")
-	return "<br><span class='vv-transform'>[links.Join(" ")]</span>"
+		links += "<a class='vv-btn' data-tip='[action]' href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(target)];[VV_HK_QUICK_TRANSFORM]=[action]'>[buttons[action]]</a>"
+	links += "<a class='vv-btn' data-tip='tester' href='byond://[VV_HREF_TARGET_INTERNAL(target, VV_HK_TEST_MATRIXES)]'>Tester</a>"
+	return "<br>[links.Join(" ")]"
 
 /// The same exact, case-sensitive allowlist applies at render time and on click.
 /proc/vv_preview_kind(path)

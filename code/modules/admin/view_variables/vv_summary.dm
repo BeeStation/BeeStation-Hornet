@@ -1,3 +1,7 @@
+/// Default to cancellation, including when using native BYOND alerts.
+/proc/vv_confirm(message, title)
+	return tgui_alert(usr, message, title, list("CANCEL", "CONFIRM")) == "CONFIRM"
+
 /// Only the renderer emits HTML. Rows can include a datum for a renderer-defined editor.
 /datum/proc/get_vv_grand_summary(summary_open = FALSE, client/viewer)
 	SHOULD_NOT_OVERRIDE(TRUE)
@@ -30,23 +34,23 @@
 	var/area/current_area = get_area(location)
 	var/area_link = "(FW: [vv_summary_text(current_area?.name)])"
 	if(can_jump || can_debug)
-		area_link = VV_HREF_TARGET(location, VV_HK_SUMMARY_JUMP, area_link)
+		area_link = "<a data-tip='jump' href='byond://[VV_HREF_TARGET_INTERNAL(location, VV_HK_SUMMARY_JUMP)]'>[area_link]</a>"
 	else if(can_edit)
-		area_link = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(location)]'>[area_link]</a>"
+		area_link = "<a data-tip='turf' href='byond://?_src_=vars;[HrefToken()];Vars=[REF(location)]'>[area_link]</a>"
 	if(!(can_edit || can_debug) || !ismovable(subject))
 		return "<li>Location: [location.x], [location.y], [location.z]<br>[area_link]</li>"
 	var/url = "byond://[VV_HREF_TARGET_INTERNAL(subject, VV_HK_MOVE)]"
 	if(!can_edit)
-		return "<li>Location: [location.x], [location.y], [location.z]<br>[area_link] <a href='[url];get=1'>\[Get\]</a></li>"
+		return "<li>Location: [location.x], [location.y], [location.z]<br>[area_link] <a class='vv-btn' data-tip='get' href='[url];get=1'>Get</a></li>"
 	var/list/coordinates = list()
 	for(var/axis in list("x", "y", "z"))
 		var/link = "[url];axis=[axis]"
-		coordinates += "<a href='[link];delta=-1'>\[-\]</a> <b><a href='[link]'>[location.vars[axis]]</a></b> <a href='[link];delta=1'>\[+\]</a>"
-	var/arrows = "<a href='[url];axis=x;delta=-1'>\[◀\]</a> <a href='[url];axis=y;delta=1'>\[▲\]</a> <a href='[url];axis=y;delta=-1'>\[▼\]</a> <a href='[url];axis=x;delta=1'>\[▶\]</a>"
-	return "<li>Location: [coordinates.Join(", ")]<br>[arrows] [area_link] <a href='[url];get=1'>\[Get\]</a></li>"
+		coordinates += "<a class='vv-btn' data-tip='[axis]-' href='[link];delta=-1'>-</a> <b><a data-tip='[axis]' href='[link]'>[location.vars[axis]]</a></b> <a class='vv-btn' data-tip='[axis]+' href='[link];delta=1'>+</a>"
+	var/arrows = "<a class='vv-btn' data-tip='x-' href='[url];axis=x;delta=-1'>◀</a> <a class='vv-btn' data-tip='y+' href='[url];axis=y;delta=1'>▲</a> <a class='vv-btn' data-tip='y-' href='[url];axis=y;delta=-1'>▼</a> <a class='vv-btn' data-tip='x+' href='[url];axis=x;delta=1'>▶</a>"
+	return "<li>Location: [coordinates.Join(", ")]<br>[arrows] [area_link] <a class='vv-btn' data-tip='get' href='[url];get=1'>Get</a></li>"
 
 /proc/vv_summary_view_link(datum/target)
-	return " <a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(target)]'>\[VV\]</a>"
+	return " <a class='vv-btn' data-tip='vv' href='byond://?_src_=vars;[HrefToken()];Vars=[REF(target)]'>VV</a>"
 
 /proc/vv_render_atom_summary(atom/target, client/viewer)
 	var/interactive = viewer?.holder && viewer == usr?.client
@@ -82,7 +86,7 @@
 		var/amount = vv_summary_text(damage[kind])
 		var/label = "[labels[kind]] [amount]"
 		if(can_edit && (kind != "stamina" || living.stamina))
-			label = "<a href='byond://?_src_=vars;[HrefToken()];mobToDamage=[REF(living)];adjustDamage=[kind]'>[labels[kind]] <span id='summary-[kind]'>[amount]</span></a>"
+			label = "<a data-tip='hurt' href='byond://?_src_=vars;[HrefToken()];mobToDamage=[REF(living)];adjustDamage=[kind]'>[labels[kind]] <span id='summary-[kind]'>[amount]</span></a>"
 		parts += label
 	. += "<li>Damage: [parts.Join(" | ")]</li>"
 
@@ -117,8 +121,8 @@
 		coords[axis] = clamp(round(value), 1, bounds[axis])
 		if(coords[axis] == origin.vars[axis])
 			return
-		if(axis == "z" && href_list["delta"])
-			if(tgui_alert(usr, "Change Z-level from [origin.z] to [coords[axis]]? (Target: [src])", "Confirm Z-Level Change", list("Yes", "Cancel")) != "Yes")
+		if(axis == "z")
+			if(!vv_confirm("Change Z-level from [origin.z] to [coords[axis]]? (Target: [src])", "Confirm Z-Level Change"))
 				return
 		destination = locate(coords["x"], coords["y"], coords["z"])
 	if(!destination || QDELETED(src) || get_turf(src) != origin || !usr?.client?.holder || !check_rights(required_rights))
@@ -496,7 +500,7 @@
 
 /proc/vv_summary_link(datum/owner, datum/target, action, caption, gas_path)
 	var/gas_param = gas_path ? ";summary_gas=[url_encode("[gas_path]")]" : ""
-	return "<a href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(owner)];[VV_HK_SUMMARY_EDIT]=[action];summary_ref=[REF(target)][gas_param]'>\[[caption]\]</a>"
+	return "<a class='vv-btn' data-tip='[action]' href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(owner)];[VV_HK_SUMMARY_EDIT]=[action];summary_ref=[REF(target)][gas_param]'>[caption]</a>"
 
 /proc/vv_summary_controls(datum/owner, datum/target)
 	if(!owner)
@@ -591,7 +595,7 @@
 					return
 			return "[action] [amount]u of [path]"
 		if("clear")
-			if(tgui_alert(usr, "Clear all reagents?", "Edit reagents", list("Clear", "Cancel")) != "Clear" || !vv_summary_can_apply(chemicals))
+			if(!vv_confirm("Clear all reagents?", "Edit reagents") || !vv_summary_can_apply(chemicals))
 				return
 			chemicals.clear_reagents()
 			return "cleared reagents"
@@ -622,6 +626,8 @@
 				value = vv_summary_number("Adjust [gas_names[gas_path]] moles (negative to subtract)", 0, -INFINITY)
 				if(!value)
 					return
+			else if(!vv_confirm("Remove all [gas_names[gas_path]] from this gas mixture?", "Edit atmosphere"))
+				return
 		if("gas")
 			var/list/options = list()
 			for(var/path, name in GAS_META[META_GAS_NAME])
@@ -638,7 +644,7 @@
 			if(isnull(value))
 				return
 		if("clear")
-			if(tgui_alert(usr, "Clear all gases?", "Edit atmosphere", list("Clear", "Cancel")) != "Clear")
+			if(!vv_confirm("Clear all gases?", "Edit atmosphere"))
 				return
 		else
 			if(action != "react")

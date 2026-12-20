@@ -143,12 +143,15 @@ const ButtonDisplay = (props) => {
  */
 const AlertButton = (props) => {
   const { act, data } = useBackend<AlertModalData>();
-  const { large_buttons } = data;
+  const { buttons, large_buttons } = data;
   const { button, selected } = props;
+  const isConfirm =
+    buttons.length === 2 && buttons[0] === 'CANCEL' && button === 'CONFIRM';
   const buttonWidth = button.length > 7 ? button.length : 7;
 
   return (
     <Button
+      color={isConfirm ? 'red' : undefined}
       fluid={!!large_buttons}
       height={!!large_buttons && 2}
       onClick={() => act('choose', { choice: button })}
@@ -156,7 +159,13 @@ const AlertButton = (props) => {
       pl={2}
       pr={2}
       pt={large_buttons ? 0.33 : 0}
-      selected={selected}
+      // Button--selected overrides the background, so outline a selected CONFIRM.
+      selected={selected && !isConfirm}
+      style={
+        selected && isConfirm
+          ? { outline: '2px solid currentColor' }
+          : undefined
+      }
       textAlign="center"
       width={!large_buttons && buttonWidth}
     >
