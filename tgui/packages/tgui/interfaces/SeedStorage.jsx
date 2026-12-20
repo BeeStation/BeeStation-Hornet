@@ -1,7 +1,7 @@
 import { Input } from 'tgui-core/components';
+import { Box, Button, Divider, Flex, Section } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../backend';
-import { Box, Button, Divider, Flex, Section } from '../components';
 import { Window } from '../layouts';
 
 export const SeedStorage = (props) => {

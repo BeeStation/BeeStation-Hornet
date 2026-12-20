@@ -1,6 +1,3 @@
-import { ButtonCheckbox } from 'tgui/components/Button';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -10,7 +7,9 @@ import {
   Icon,
   ProgressBar,
   Section,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 export const PlantMutator = (props) => {
@@ -104,7 +103,7 @@ export const PlantMutator = (props) => {
                 {/* Inspection row */}
                 <Flex.Item width={'100%'}>
                   <Section textAlign={'center'}>
-                    <ButtonCheckbox
+                    <Button.Checkbox
                       width={'100%'}
                       className={'plant__button'}
                       checked={port_traits}
@@ -114,7 +113,7 @@ export const PlantMutator = (props) => {
                       }
                     >
                       Preserve Traits
-                    </ButtonCheckbox>
+                    </Button.Checkbox>
                   </Section>
                   <Section>
                     {current_feature ? <InspectionPanel /> : ' ... '}

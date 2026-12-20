@@ -1,5 +1,6 @@
+import { Box, Button, Divider, Flex, Input, Section } from 'tgui-core/components';
+
 import { useBackend, useLocalState } from '../backend';
-import { Box, Button, Divider, Flex, Input, Section } from '../components';
 import { Window } from '../layouts';
 
 export const PlantDictionary = (props) => {

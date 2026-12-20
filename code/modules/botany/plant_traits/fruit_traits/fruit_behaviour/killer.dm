@@ -55,7 +55,7 @@
 	name = "Bio-Benign"
 	desc = "The fruit exhibits semi-sentient tendincies. Triggering the fruit will transform it into a benign 'monster'. \
 	Inherits this fruit's traits."
-	awaken_mob = /mob/living/simple_animal/friendly_fruit
+	awaken_mob = /mob/living/basic/friendly_fruit
 
 /*
 	Variant for walking mushroom

@@ -1,14 +1,16 @@
 import { Component, createRef } from 'react';
 import { Input } from 'tgui-core/components';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
   Divider,
-  DraggableClickableControl,
   Flex,
   Section,
+} from 'tgui-core/components';
+
+import { useBackend, useLocalState } from '../backend';
+import {
+  DraggableClickableControl,
 } from '../components';
 import { Window } from '../layouts';
 

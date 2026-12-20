@@ -1,5 +1,5 @@
-import { Box, Divider, Section } from 'tgui/components';
 import { sanitizeText } from 'tgui/sanitize';
+import { Box, Divider, Section } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

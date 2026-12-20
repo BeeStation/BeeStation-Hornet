@@ -159,7 +159,7 @@
 	target_key = BB_MOUSE_TARGET
 	hunting_behavior = /datum/ai_behavior/play_with_mouse
 	finding_behavior = /datum/ai_behavior/find_hunt_target/hunt_mice
-	hunt_targets = list(/mob/living/basic/mouse, /mob/living/simple_animal/friendly_fruit)
+	hunt_targets = list(/mob/living/basic/mouse, /mob/living/basic/friendly_fruit)
 	hunt_chance = 75
 	hunt_range = 9
 
