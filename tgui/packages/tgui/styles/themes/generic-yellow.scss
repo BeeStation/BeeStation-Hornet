@@ -1,7 +1,3 @@
-// This theme is also applied to nested elements (e.g. popups in the
-// preferences menu), not only to the root element. Variables that tgui-core
-// derives from other variables are declared on :root and would not pick up
-// overrides made on a nested element, so they are re-declared here.
 .theme-generic-yellow:root,
 .theme-generic-yellow {
   // Base

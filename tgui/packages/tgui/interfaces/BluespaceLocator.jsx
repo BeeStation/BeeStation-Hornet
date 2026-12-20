@@ -1,5 +1,6 @@
+import { Icon, ProgressBar, Tabs } from 'tgui-core/components';
+
 import { useBackend, useLocalState } from '../backend';
-import { Icon, ProgressBar, Tabs } from '../components';
 import { Window } from '../layouts';
 
 const directionToIcon = {

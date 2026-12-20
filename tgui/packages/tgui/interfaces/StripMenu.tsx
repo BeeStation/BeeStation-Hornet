@@ -1,7 +1,7 @@
-import { BooleanLike, classes } from 'common/react';
+import { Button, Stack, Table } from 'tgui-core/components';
+import { BooleanLike, classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
-import { Button, Stack, Table } from '../components';
 import { Window } from '../layouts';
 
 type AlternateAction = {
@@ -230,17 +230,18 @@ const StripMenuRow = (props: StripMenuRowProps) => {
             <Stack.Item maxWidth="100%">
               <Button
                 compact
-                content={name}
                 disabled={
                   props.obscured === ObscuringLevel.Completely || inaccessible
                 }
-                color={props.empty ? 'transparent' : null}
+                color={props.empty ? 'transparent' : undefined}
                 ellipsis
                 maxWidth="100%"
-                icon={props.interacting && 'spinner'}
+                icon={props.interacting ? 'spinner' : undefined}
                 iconSpin
                 onClick={() => act('use', { key: props.slotID })}
-              />
+              >
+                {name ?? ''}
+              </Button>
             </Stack.Item>
           )}
           {props.alternates?.map((alternate) => (

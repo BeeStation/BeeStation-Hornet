@@ -1,7 +1,7 @@
 import { Component } from 'react';
+import { Box, Section } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Box, Section } from '../components';
 import { NtosWindow } from '../layouts';
 
 const logTextAlways = `

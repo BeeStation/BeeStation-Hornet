@@ -4,7 +4,7 @@ import {
   KEY_DOWN,
   KEY_TAB,
   KEY_UP,
-} from 'common/keycodes';
+} from 'tgui-core/keycodes';
 
 import { getHistoryLength, isAlphanumeric } from '../helpers';
 import { Modal } from '../types';

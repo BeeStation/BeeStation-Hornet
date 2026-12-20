@@ -1,4 +1,3 @@
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -8,7 +7,9 @@ import {
   NoticeBox,
   Section,
   Slider,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
 import { formatPower } from '../format';
 import { Window } from '../layouts';
 
@@ -44,7 +45,7 @@ export const BluespaceTap = (props) => {
                 {inputLevel}
               </LabeledList.Item>
               <LabeledList.Item label="Desired Level">
-                <Flex inline width="100%">
+                <Flex inlineFlex width="100%">
                   <Flex.Item>
                     <Button
                       icon="fast-backward"

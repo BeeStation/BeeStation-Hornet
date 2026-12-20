@@ -212,3 +212,13 @@
 2026-12-18:
   VmpOS2NHSkhkejA9:
   - bugfix: fixed missing engi-vend and engi-drobe on boxstation
+2026-12-20:
+  ro5490:
+  - rscadd: Hostile statues can now stalk and ambush isolated victims.
+  - rscadd: Statues can now pry open airlocks to reach their prey.
+  - rscadd: Security cameras can observe statues, but statues can temporarily disrupt
+      their feeds.
+  - rscadd: Prolonged exposure to statues can cause escalating hallucinations.
+  - tweak: Improved statue pathfinding, target selection and pursuit behaviour.
+  - tweak: Statues can now relocate to unseen locations and escape lockers.
+  - balance: Improved statue blindness and camera disruption abilities.

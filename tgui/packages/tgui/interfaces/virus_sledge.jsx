@@ -1,9 +1,9 @@
 import '../styles/virus_sledge_animation.scss';
 
 import { Component } from 'react';
+import { Box, Button, Section } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Box, Button, Section } from '../components';
 import { NtosWindow } from '../layouts';
 
 const asciiLogo = String.raw`

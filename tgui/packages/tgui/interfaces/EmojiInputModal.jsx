@@ -1,7 +1,12 @@
-import { KEY_BACKSPACE, KEY_ENTER, KEY_LEFT, KEY_RIGHT } from 'common/keycodes';
+import { Box, Button, Section } from 'tgui-core/components';
+import {
+  KEY_BACKSPACE,
+  KEY_ENTER,
+  KEY_LEFT,
+  KEY_RIGHT,
+} from 'tgui-core/keycodes';
 
 import { useBackend, useLocalState } from '../backend';
-import { Box, Button, Section } from '../components';
 import { Window } from '../layouts';
 
 const clamp = (num, min, max) => Math.min(Math.max(num, min), max);
@@ -32,7 +37,7 @@ export const EmojiInputModal = (_) => {
   const left = () => setCursorPos(clamp(cursor_pos - 1, 0, emojis.length));
   const right = () => setCursorPos(clamp(cursor_pos + 1, 0, emojis.length));
   return (
-    <Window title={title} width={400} height={500}>
+    <Window theme="generic-yellow" title={title} width={400} height={500}>
       <style>
         {`@keyframes flickerAnimation {
           0%   { opacity: 1; }

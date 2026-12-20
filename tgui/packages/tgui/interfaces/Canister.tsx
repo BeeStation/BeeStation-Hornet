@@ -1,8 +1,3 @@
-import { toFixed } from 'common/math';
-import { BooleanLike } from 'common/react';
-import { Tooltip } from 'tgui-core/components';
-
-import { useBackend } from '../backend';
 import {
   AnimatedNumber,
   Box,
@@ -13,7 +8,12 @@ import {
   LabeledControls,
   LabeledList,
   Section,
-} from '../components';
+  Tooltip,
+} from 'tgui-core/components';
+import { toFixed } from 'tgui-core/math';
+import { BooleanLike } from 'tgui-core/react';
+
+import { useBackend } from '../backend';
 import { formatSiUnit } from '../format';
 import { Window } from '../layouts';
 
@@ -111,7 +111,8 @@ export const Canister = (props) => {
                       maxValue={maxReleasePressure}
                       step={5}
                       stepPixelSize={1}
-                      onDrag={(e, value) =>
+                      tickWhileDragging
+                      onChange={(e, value) =>
                         act('pressure', {
                           pressure: value,
                         })

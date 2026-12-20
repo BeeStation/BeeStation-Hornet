@@ -4,21 +4,23 @@
 
 import { useState } from 'react';
 import { useRef } from 'react';
-import { Dropdown } from 'tgui-core/components';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
   Divider,
-  DraggableClickableControl,
+  Dropdown,
   Flex,
   NoticeBox,
-  OrbitalMapComponent,
-  OrbitalMapSvg,
   ProgressBar,
   Section,
   Table,
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
+import {
+  DraggableClickableControl,
+  OrbitalMapComponent,
+  OrbitalMapSvg,
 } from '../components';
 import { Window } from '../layouts';
 
@@ -71,12 +73,7 @@ export const OrbitalMap = (props) => {
     <Window width={1136} height={770}>
       <Window.Content fitted>
         <Flex height="100%">
-          <Flex.Item
-            class="OrbitalMap__radar"
-            grow
-            id="radar"
-            innerRef={radarRef}
-          >
+          <Flex.Item class="OrbitalMap__radar" grow id="radar" ref={radarRef}>
             {interdictionTime ? (
               <InterdictionDisplay
                 xOffset={dynamicXOffset}

@@ -5,7 +5,7 @@
  */
 
 import { useDispatch, useSelector } from 'tgui/backend';
-import { Box, Button, Flex, Tabs } from 'tgui/components';
+import { Box, Button, Stack, Tabs } from 'tgui-core/components';
 
 import { openChatSettings } from '../settings/actions';
 import { addChatPage, changeChatPage } from './actions';
@@ -20,9 +20,9 @@ export const ChatTabs = (props) => {
   const currentPage = useSelector(selectCurrentChatPage);
   const dispatch = useDispatch();
   return (
-    <Flex align="center">
-      <Flex.Item>
-        <Tabs textAlign="center">
+    <Stack align="center">
+      <Stack.Item>
+        <Tabs scrollable textAlign="center">
           {pages.map((page) => (
             <Tabs.Tab
               key={page.id}
@@ -42,8 +42,8 @@ export const ChatTabs = (props) => {
             </Tabs.Tab>
           ))}
         </Tabs>
-      </Flex.Item>
-      <Flex.Item ml={1}>
+      </Stack.Item>
+      <Stack.Item>
         <Button
           color="transparent"
           icon="plus"
@@ -52,7 +52,7 @@ export const ChatTabs = (props) => {
             dispatch(openChatSettings());
           }}
         />
-      </Flex.Item>
-    </Flex>
+      </Stack.Item>
+    </Stack>
   );
 };

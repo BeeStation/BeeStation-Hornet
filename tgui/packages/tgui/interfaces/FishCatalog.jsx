@@ -1,9 +1,9 @@
-import { classes } from 'common/react';
-import { capitalize } from 'common/string';
 import { sortBy } from 'es-toolkit';
+import { Box, Button, LabeledList, Section, Stack } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+import { capitalize } from 'tgui-core/string';
 
 import { useBackend, useLocalState } from '../backend';
-import { Box, Button, LabeledList, Section, Stack } from '../components';
 import { Window } from '../layouts';
 
 export const FishCatalog = (props) => {
