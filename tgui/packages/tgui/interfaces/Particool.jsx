@@ -6,11 +6,6 @@
  * @author Changes Sovexe (https://github.com/Sovexe)
  * @license MIT
  */
-
-import { toFixed } from 'common/math';
-
-import { numberOfDecimalDigits } from '../../common/math';
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
@@ -23,7 +18,11 @@ import {
   NumberInput,
   Section,
   Tooltip,
-} from '../components';
+} from 'tgui-core/components';
+import { toFixed } from 'tgui-core/math';
+import { numberOfDecimalDigits } from 'tgui-core/math';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 import { logger } from '../logging';
 
@@ -32,23 +31,26 @@ const ParticleIntegerEntry = (props) => {
   const { act } = useBackend();
   return (
     <Tooltip position="bottom" content={tooltip}>
-      <NumberInput
-        value={value}
-        minValue={-Infinity}
-        maxValue={Infinity}
-        stepPixelSize={5}
-        width="39px"
-        step={1}
-        onDrag={(value) =>
-          act('modify_particle_value', {
-            new_data: {
-              name: name,
-              value: value,
-              type: 'int',
-            },
-          })
-        }
-      />
+      <Box inline>
+        <NumberInput
+          value={value ?? 0}
+          minValue={-Infinity}
+          maxValue={Infinity}
+          stepPixelSize={5}
+          width="39px"
+          step={1}
+          tickWhileDragging
+          onChange={(value) =>
+            act('modify_particle_value', {
+              new_data: {
+                name: name,
+                value: value,
+                type: 'int',
+              },
+            })
+          }
+        />
+      </Box>
     </Tooltip>
   );
 };
@@ -64,12 +66,13 @@ const ParticleMatrixEntry = (props) => {
       <Flex.Item>
         {value.map((val, i) => (
           <NumberInput
-            value={val}
+            value={val ?? 0}
             minValue={-Infinity}
             maxValue={Infinity}
             key={i}
             step={1}
-            onDrag={(v) => {
+            tickWhileDragging
+            onChange={(v) => {
               value[i] = v;
               act('modify_particle_value', {
                 new_data: {
@@ -131,24 +134,27 @@ const ParticleFloatNonGenEntry = (props) => {
   const [step, _] = useLocalState('particleFloatStep', 0.01);
   return (
     <Tooltip position="bottom" content={tooltip}>
-      <NumberInput
-        value={value}
-        minValue={-Infinity}
-        maxValue={Infinity}
-        stepPixelSize={4}
-        step={step}
-        format={(value) => toFixed(value, numberOfDecimalDigits(step))}
-        width="80px"
-        onDrag={(value) =>
-          act('modify_particle_value', {
-            new_data: {
-              name: name,
-              value: value,
-              type: 'float',
-            },
-          })
-        }
-      />
+      <Box inline>
+        <NumberInput
+          value={value ?? 0}
+          minValue={-Infinity}
+          maxValue={Infinity}
+          stepPixelSize={4}
+          step={step}
+          format={(value) => toFixed(value, numberOfDecimalDigits(step))}
+          width="80px"
+          tickWhileDragging
+          onChange={(value) =>
+            act('modify_particle_value', {
+              new_data: {
+                name: name,
+                value: value,
+                type: 'float',
+              },
+            })
+          }
+        />
+      </Box>
     </Tooltip>
   );
 };
@@ -207,13 +213,14 @@ const ParticleVectorNonGenEntryVarLen = (len) => {
         <Flex.Item>
           {value.map((val, i) => (
             <NumberInput
-              value={val}
+              value={val ?? 0}
               minValue={-Infinity}
               maxValue={Infinity}
               key={i}
               width="40px"
               step={1}
-              onDrag={(v) => {
+              tickWhileDragging
+              onChange={(v) => {
                 value[i] = v;
                 act('modify_particle_value', {
                   new_data: {
@@ -349,18 +356,18 @@ const ParticleGeneratorEntry = (props) => {
         <LabeledList>
           <LabeledList.Item label="type">
             <Tooltip position="bottom" content={`${generatorTypes.join(', ')}`}>
-              <Input value={genType} onInput={(e, val) => setGenType(val)} />
+              <Input value={genType} onChange={(val) => setGenType(val)} />
             </Tooltip>
           </LabeledList.Item>
           <LabeledList.Item label="A">
-            <Input value={a} onInput={(e, val) => setA(val)} />
+            <Input value={a} onChange={(val) => setA(val)} />
           </LabeledList.Item>
           <LabeledList.Item label="B">
-            <Input value={b} onInput={(e, val) => setB(val)} />
+            <Input value={b} onChange={(val) => setB(val)} />
           </LabeledList.Item>
           <LabeledList.Item label="Rand Type">
             <Tooltip position="bottom" content={`${randTypes.join(', ')}`}>
-              <Input value={rand} onInput={(e, val) => setRand(val)} />
+              <Input value={rand} onChange={(val) => setRand(val)} />
             </Tooltip>
           </LabeledList.Item>
         </LabeledList>
@@ -379,7 +386,8 @@ const ParticleTextEntry = (props) => {
       <Input
         value={value}
         width="250px"
-        onInput={(e, value) =>
+        expensive
+        onChange={(value) =>
           act('modify_particle_value', {
             new_data: {
               name: name,
@@ -404,7 +412,8 @@ const ParticleNumListEntry = (props) => {
       <Input
         value={valArr.join(',')}
         width="250px"
-        onInput={(e, val) =>
+        expensive
+        onChange={(val) =>
           act('modify_particle_value', {
             new_data: {
               name: name,
@@ -429,7 +438,8 @@ const ParticleListEntry = (props) => {
       <Input
         value={valArr.join(',')}
         width="250px"
-        onInput={(e, val) =>
+        expensive
+        onChange={(val) =>
           act('modify_particle_value', {
             new_data: {
               name: name,
@@ -453,7 +463,8 @@ const ParticleColorNonGenEntry = (props) => {
       <Input
         value={value}
         width="90px"
-        onInput={(e, value) =>
+        expensive
+        onChange={(value) =>
           act('modify_particle_value', {
             new_data: {
               name: name,
@@ -735,7 +746,7 @@ export const Particool = (props) => {
 
   const [hiddenSecret, setHiddenSecret] = useLocalState('hidden', false);
   return (
-    <Window title="Particool" width={700} height={500}>
+    <Window theme="admin" title="Particool" width={700} height={500}>
       <Window.Content scrollable>
         {!!hiddenSecret && (
           <NoticeBox danger>

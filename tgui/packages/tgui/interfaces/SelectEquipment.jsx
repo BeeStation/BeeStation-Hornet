@@ -73,7 +73,7 @@ export function SelectEquipment(props) {
                   placeholder="Search"
                   value={searchText}
                   expensive
-                  onInput={(e, value) => setSearchText(value)}
+                  onChange={(value) => setSearchText(value)}
                 />
               </Stack.Item>
               <Stack.Item>
@@ -102,7 +102,6 @@ export function SelectEquipment(props) {
                     src={`data:image/jpeg;base64,${icon64}`}
                     height="100%"
                     style={{
-                      msInterpolationMode: 'nearest-neighbor',
                       imageRendering: 'pixelated',
                     }}
                   />
@@ -148,8 +147,7 @@ function OutfitDisplay(props) {
           ellipsis
           icon={entry.favorite && 'star'}
           iconColor="gold"
-          content={entry.name}
-          title={entry.path || entry.name}
+          tooltip={entry.path || entry.name}
           selected={getOutfitKey(entry) === current_outfit}
           onClick={() =>
             act('preview', {
@@ -161,7 +159,9 @@ function OutfitDisplay(props) {
               path: getOutfitKey(entry),
             })
           }
-        />
+        >
+          {entry.name}
+        </Button>
       ))}
       {currentTab === 'Custom' && (
         <Button

@@ -1,8 +1,7 @@
-import { decodeHtmlEntities } from 'common/string';
 import { useSelector } from 'tgui/backend';
-import { Box, Section } from 'tgui/components';
+import { Box, Section, Table } from 'tgui-core/components';
+import { decodeHtmlEntities } from 'tgui-core/string';
 
-import { Table } from '../../tgui/components';
 import { selectStatPanel } from './selectors';
 
 export const StatTicket = (props) => {

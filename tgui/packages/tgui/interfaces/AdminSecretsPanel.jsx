@@ -1,6 +1,3 @@
-import { createSearch } from 'common/string';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Button,
   Collapsible,
@@ -8,7 +5,10 @@ import {
   Input,
   Section,
   Table,
-} from '../components';
+} from 'tgui-core/components';
+import { createSearch } from 'tgui-core/string';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 
 const pick = (array) => array[Math.floor(Math.random() * array.length)];
@@ -50,7 +50,7 @@ export const AdminSecretsPanel = (props) => {
               <Input
                 placeholder="Search"
                 value={searchText}
-                onInput={(e, value) => setSearchText(value)}
+                onChange={(value) => setSearchText(value)}
                 mx={1}
               />
             </Table.Cell>

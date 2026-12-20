@@ -2,7 +2,7 @@
 	title = JOB_NAME_CHAPLAIN
 	description = "Tend to the spiritual well-being of the crew, conduct rites and rituals in your Chapel, exorcise evil spirits and other supernatural beings."
 	department_for_prefs = DEPARTMENT_NAME_CIVILIAN
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_HEADOFPERSONNEL
 	supervisors = "the head of personnel"
 	faction = FACTION_STATION
 	total_positions = 1

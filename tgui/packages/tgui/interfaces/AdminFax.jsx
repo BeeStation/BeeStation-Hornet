@@ -1,18 +1,18 @@
 import { useState } from 'react';
-import { Dropdown } from 'tgui-core/components';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
   Divider,
+  Dropdown,
   Input,
   Knob,
   NumberInput,
   Section,
-  TextArea,
   Tooltip,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
+import { TextArea } from '../components';
 import { Window } from '../layouts';
 
 export const AdminFax = (props) => {
@@ -89,11 +89,12 @@ export const FaxMainPanel = (props) => {
       >
         <Box fontSize="14px">
           <Input
+            updateOnPropsChange
             mb="5px"
             placeholder="Paper name..."
             value={paperName}
             width="100%"
-            onChange={(_, v) => setPaperName(v)}
+            onChange={(v) => setPaperName(v)}
           />
           <Button
             color="blue"
@@ -116,11 +117,12 @@ export const FaxMainPanel = (props) => {
         <Box fontSize="14px" mt="5px">
           <Tooltip content="This is shown in the fax log.">
             <Input
+              updateOnPropsChange
               mb="5px"
               placeholder="From who..."
               value={fromWho}
               width="100%"
-              onChange={(_, v) => setFromWho(v)}
+              onChange={(v) => setFromWho(v)}
             />
           </Tooltip>
           <Button
@@ -146,7 +148,7 @@ export const FaxMainPanel = (props) => {
             placeholder="Your message here..."
             height="200px"
             value={rawText}
-            onInput={(e, value) => {
+            onChange={(value) => {
               setRawText(value);
             }}
           />

@@ -2,7 +2,7 @@
 	title = JOB_NAME_MEDICALDOCTOR
 	description = "Treat people of both minor wounds, serious injuries and resurrect them from the dead. Make use of surgeries and surgical tools, Chemistry's pills and patches, Virology's viruses and in dire cases, Genetics' cloning."
 	department_for_prefs = DEPARTMENT_NAME_MEDICAL
-	department_head = list(JOB_NAME_CHIEFMEDICALOFFICER)
+	department_head_for_prefs = JOB_NAME_CHIEFMEDICALOFFICER
 	supervisors = "the chief medical officer"
 	faction = FACTION_STATION
 	dynamic_spawn_group = JOB_SPAWN_GROUP_DEPARTMENT

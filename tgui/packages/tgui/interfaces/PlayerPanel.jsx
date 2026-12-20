@@ -1,7 +1,5 @@
 /* eslint-disable react/prefer-stateless-function */
 import { Component } from 'react';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
@@ -14,8 +12,9 @@ import {
   Table,
   Tabs,
   Tooltip,
-} from '../components';
-import { ButtonCheckbox } from '../components/Button';
+} from 'tgui-core/components';
+
+import { useBackend, useLocalState } from '../backend';
 import { COLORS } from '../constants';
 import { Window } from '../layouts';
 import { sanitizeText } from '../sanitize';
@@ -169,7 +168,8 @@ export const PlayerPanel = (_) => {
             placeholder="Search name, job, or CKEY"
             width={20}
             value={search_text}
-            onInput={(_, value) => act('set_search_text', { text: value })}
+            expensive
+            onChange={(value) => act('set_search_text', { text: value })}
           />
           <Button
             ml={1}
@@ -184,15 +184,19 @@ export const PlayerPanel = (_) => {
             content="Auto-Update Interval (0 to disable)"
             position="bottom-start"
           >
-            <NumberInput
-              unit="s"
-              width="50px"
-              value={update_interval}
-              onChange={(value) => act('set_update_interval', { value: value })}
-              minValue={0}
-              maxValue={120}
-              step={1}
-            />
+            <Box inline>
+              <NumberInput
+                unit="s"
+                width="50px"
+                value={update_interval}
+                onChange={(value) =>
+                  act('set_update_interval', { value: value })
+                }
+                minValue={0}
+                maxValue={120}
+                step={1}
+              />
+            </Box>
           </Tooltip>
           <Button
             icon="sync-alt"
@@ -768,7 +772,7 @@ class LogViewer extends Component {
         title={
           <>
             <Box inline>Logs</Box>
-            <ButtonCheckbox
+            <Button.Checkbox
               ml={1}
               style={{ fontWeight: 'normal', fontSize: '12px' }}
               content="Key"

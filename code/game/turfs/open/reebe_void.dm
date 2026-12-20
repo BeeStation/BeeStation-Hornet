@@ -21,11 +21,10 @@
 		return FALSE
 
 /turf/open/indestructible/reebe_void/lattices
-	icon_state = "reebe_lattice"
+	icon_state = MAP_SWITCH("reebe_void", "reebe_lattice")
 
 /turf/open/indestructible/reebe_void/lattices/Initialize(mapload)
 	. = ..()
-	icon_state = "reebe_void"
 	for(var/i in 1 to 3)
 		if(prob(1))
 			new /obj/item/clockwork/alloy_shards/large(src)

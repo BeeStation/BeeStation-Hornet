@@ -1,7 +1,3 @@
-import { BooleanLike } from 'common/react';
-import { createSearch } from 'common/string';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
@@ -10,7 +6,11 @@ import {
   Section,
   Table,
   TimeDisplay,
-} from '../components';
+} from 'tgui-core/components';
+import { BooleanLike } from 'tgui-core/react';
+import { createSearch } from 'tgui-core/string';
+
+import { useBackend, useLocalState } from '../backend';
 import { COLORS } from '../constants';
 import { Window } from '../layouts';
 
@@ -212,9 +212,7 @@ const CrewTable = (props) => {
           </Button>
           <Input
             placeholder="Search for name..."
-            onInput={(e) =>
-              setSearchQuery((e.target as HTMLTextAreaElement).value)
-            }
+            onChange={(value) => setSearchQuery(value)}
           />
         </>
       }

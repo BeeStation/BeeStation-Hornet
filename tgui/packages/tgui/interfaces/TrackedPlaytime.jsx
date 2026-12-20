@@ -1,7 +1,14 @@
 import { sortBy } from 'es-toolkit';
+import {
+  Box,
+  Button,
+  Flex,
+  ProgressBar,
+  Section,
+  Table,
+} from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Box, Button, Flex, ProgressBar, Section, Table } from '../components';
 import { Window } from '../layouts';
 
 const JOB_REPORT_MENU_FAIL_REASON_TRACKING_DISABLED = 1;
@@ -73,7 +80,12 @@ export const TrackedPlaytime = (props) => {
     adminTime,
   } = data;
   return (
-    <Window title="Tracked Playtime" theme="generic" width={550} height={650}>
+    <Window
+      title="Tracked Playtime"
+      theme="generic-yellow"
+      width={550}
+      height={650}
+    >
       <Window.Content scrollable>
         {(failReason &&
           ((failReason === JOB_REPORT_MENU_FAIL_REASON_TRACKING_DISABLED && (

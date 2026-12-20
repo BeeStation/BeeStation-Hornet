@@ -1,18 +1,20 @@
-import { BooleanLike } from 'common/react';
 import { sortBy } from 'es-toolkit';
-import { Graph, LabeledControls, Section } from 'tgui/components';
+import { Graph } from 'tgui/components';
 import {
   Box,
   Button,
   Divider,
   Flex,
   Knob,
+  LabeledControls,
   LabeledList,
   NoticeBox,
   NumberInput,
   ProgressBar,
+  Section,
   Tooltip,
 } from 'tgui-core/components';
+import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../../backend';
 import { getGasFromPath } from '../../constants';
@@ -216,7 +218,8 @@ export const CdrContent = (props: CdrData) => {
                   maxValue={1}
                   step={0.1}
                   stepPixelSize={5}
-                  onDrag={(e, value) =>
+                  tickWhileDragging
+                  onChange={(e, value) =>
                     act('change_metal_ratio', {
                       change_metal_ratio: value,
                     })
@@ -236,7 +239,8 @@ export const CdrContent = (props: CdrData) => {
                   maxValue={1}
                   step={0.1}
                   stepPixelSize={5}
-                  onDrag={(e, value) =>
+                  tickWhileDragging
+                  onChange={(e, value) =>
                     act('change_parabolic_setting', {
                       change_parabolic_setting: value,
                     })
@@ -265,69 +269,64 @@ export const CdrContent = (props: CdrData) => {
         <Flex.Item grow={1} pl={0.5}>
           <Section title="Data" fill>
             <LabeledList>
-              <Tooltip
-                content={
+              <LabeledList.Item
+                tooltip={
                   'Overhead, how much core instability compares to stability. Keep this above 0%.'
                 }
+                key={'OVRHD'}
+                label={'OVRHD'}
+                color={core_instability - core_stability < 0 ? 'red' : ''}
               >
-                <LabeledList.Item
-                  key={'OVRHD'}
-                  label={'OVRHD'}
-                  color={core_instability - core_stability < 0 ? 'red' : ''}
-                >
-                  {`${core_stability ? FormatLargePercent(((core_instability - core_stability) / core_instability) * 100) : '0'}%`}
-                </LabeledList.Item>
-              </Tooltip>
+                {`${core_stability ? FormatLargePercent(((core_instability - core_stability) / core_instability) * 100) : '0'}%`}
+              </LabeledList.Item>
               <Divider />
-              <Tooltip content={'Total Instability. Keep this above 0.'}>
-                <LabeledList.Item
-                  key={'INSTAB'}
-                  label={'INSTAB'}
-                  color={core_instability - core_stability < 0 ? 'red' : ''}
-                >
-                  {FormatLargeNum(core_instability - core_stability, 5, 4)}
-                </LabeledList.Item>
-              </Tooltip>
+              <LabeledList.Item
+                tooltip={'Total Instability. Keep this above 0.'}
+                key={'INSTAB'}
+                label={'INSTAB'}
+                color={core_instability - core_stability < 0 ? 'red' : ''}
+              >
+                {FormatLargeNum(core_instability - core_stability, 5, 4)}
+              </LabeledList.Item>
               <Divider />
-              <Tooltip
-                content={
+              <LabeledList.Item
+                tooltip={
                   'Spin of the gravimetric toroid. This affects the parabola.'
                 }
+                key={'SPIN'}
+                label={'SPIN'}
               >
-                <LabeledList.Item key={'SPIN'} label={'SPIN'}>
-                  {FormatLargeNum(toroid_spin, 5, 4)}
-                </LabeledList.Item>
-              </Tooltip>
+                {FormatLargeNum(toroid_spin, 5, 4)}
+              </LabeledList.Item>
               <Divider />
-              <Tooltip content={'Flux Multiplier. Keep this high.'}>
-                <LabeledList.Item key={'FLXMULT'} label={'FLXMULT'}>
-                  {toroid_flux_mult.toFixed(2)}
-                </LabeledList.Item>
-              </Tooltip>
+              <LabeledList.Item
+                tooltip={'Flux Multiplier. Keep this high.'}
+                key={'FLXMULT'}
+                label={'FLXMULT'}
+              >
+                {toroid_flux_mult.toFixed(2)}
+              </LabeledList.Item>
               <Divider />
-              <Tooltip
-                content={
+              <LabeledList.Item
+                tooltip={
                   'Core Temperature. Keep this high to increase instability.'
                 }
+                key={'CORETEMP'}
+                label={'CORETEMP'}
+                color={core_temperature < 10000 ? 'teal' : ''}
               >
-                <LabeledList.Item
-                  key={'CORETEMP'}
-                  label={'CORETEMP'}
-                  color={core_temperature < 10000 ? 'teal' : ''}
-                >
-                  {FormatLargeNum(core_temperature, 5, 4)}K
-                </LabeledList.Item>
-              </Tooltip>
+                {FormatLargeNum(core_temperature, 5, 4)}K
+              </LabeledList.Item>
               <Divider />
-              <Tooltip
-                content={
+              <LabeledList.Item
+                tooltip={
                   'Energy Stored. Large quantities will be ejected in a graviton particle.'
                 }
+                key={'STRDENGY'}
+                label={'STRDENGY'}
               >
-                <LabeledList.Item key={'STRDENGY'} label={'STRDENGY'}>
-                  {power_output}
-                </LabeledList.Item>
-              </Tooltip>
+                {power_output}
+              </LabeledList.Item>
             </LabeledList>
           </Section>
         </Flex.Item>

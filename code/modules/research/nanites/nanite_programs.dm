@@ -127,7 +127,7 @@
 			to_chat(usr, span_warning("Your message contains forbidden words."))
 			var/logmsg = "attempted to set a forbidden nanite cloud [src] field \"[setting]\" with contents: \"[value]\". The message was filtered and blocked."
 			log_admin_private("[key_name(usr)] [logmsg]")
-			message_admins("[ADMIN_LOOKUPFLW(usr)] [logmsg]")
+			message_admins("[ADMIN_LOOKUPFLW(usr)] [html_encode(logmsg)]")
 			return ES.set_value("")
 	log_game("[key_name(usr)] set the nanite cloud [src] field \"[setting]\" to: \"[value]\"")
 	return ES.set_value(value)

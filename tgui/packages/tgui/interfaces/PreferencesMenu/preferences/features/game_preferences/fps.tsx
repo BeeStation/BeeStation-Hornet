@@ -1,6 +1,5 @@
-import { Dropdown } from 'tgui-core/components';
+import { Dropdown, NumberInput, Stack } from 'tgui-core/components';
 
-import { NumberInput, Stack } from '../../../../../components';
 import { Feature, FeatureNumericData, FeatureValueProps } from '../base';
 
 type FpsServerData = FeatureNumericData & {
