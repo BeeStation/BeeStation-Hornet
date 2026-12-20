@@ -17,13 +17,6 @@
 /client/proc/vv_show_variables(datum/thing, vv_page = 1)
 	var/static/cookieoffset = rand(1, 9999) //to force cookies to reset after the round.
 
-	if(!usr.client || !usr.client.holder) //This is usr because admins can call the proc on other clients, even if they're not admins, to show them VVs.
-		to_chat(usr, span_danger("You need to be an administrator to access this."))
-		return
-
-	if(!thing)
-		return
-
 	// Consume the shared carrier before asset delivery or any other possible yield.
 	var/static/datum/vv_ghost/vv_spectre = new()
 	var/special_origin
@@ -43,6 +36,16 @@
 		else
 			return
 
+	if(!usr?.client?.holder) //This is usr because admins can call the proc on other clients, even if they're not admins, to show them VVs.
+		to_chat(usr, span_danger("You need to be an administrator to access this."))
+		return
+
+	if(!thing)
+		return
+
+	// HrefToken() follows usr, who can differ from the client receiving the window.
+	var/admin_token = RawHrefToken()
+	var/viewer_token = holder?.href_token
 	var/datum/asset/asset_cache_datum = get_asset_datum(/datum/asset/simple/vv)
 	asset_cache_datum.send(src)
 
@@ -212,8 +215,8 @@
 				variable_html += debug_variable_appearance(var_name, thing)
 		if(STYLE_LIST, STYLE_SPECIAL_LIST, STYLE_READ_ONLY_LIST)
 			var/list/list_value = thing
-			var/total_pages = max(1, CEILING(length(list_value) / VV_LIST_PAGE_SIZE, 1))
-			vv_page = IS_FINITE(vv_page) ? clamp(round(vv_page), 1, total_pages) : 1
+			var/total_pages = CEILING(length(list_value) / VV_LIST_PAGE_SIZE, 1)
+			vv_page = vv_clamp_page(vv_page, total_pages)
 			first_index = (vv_page - 1) * VV_LIST_PAGE_SIZE + 1
 			if(total_pages > 1)
 				page_param = ";vv_page=[vv_page]"
@@ -405,32 +408,60 @@
 		</table>
 		<hr>
 		[pagination]
-		<ol id='vars' start='[first_index]' data-target='[html_encode(edit_target)][page_param]'>
+		<ol id='vars' start='[num2text(first_index, 12)]' data-target='[html_encode(edit_target)][page_param]'>
 			[variable_html.Join()]
 		</ol>
 		<script type='text/javascript'>
-			var vars = document.getElementById("vars");
-			var actions = \["[islist ? VV_HK_LIST_EDIT : VV_HK_BASIC_EDIT]", "[islist ? VV_HK_LIST_CHANGE : VV_HK_BASIC_CHANGE]", "[islist ? VV_HK_LIST_REMOVE : VV_HK_BASIC_MASSEDIT]"];
-			// Prepare real hrefs on demand for context menus and middle clicks too.
-			function prepareEdit(event) {
-				var link = event.target;
-				var row = link.parentNode;
-				if (link.tagName !== "A" || row.parentNode !== vars || !link.hasAttribute("data-a")) return;
-				var action = actions\[link.getAttribute("data-a")];
-				link.href = "byond://?_src_=vars;[HrefToken()];" + action + "=TRUE;" + vars.getAttribute("data-target") + ";[VV_HK_VARNAME]=" + row.getAttribute("data-v");
-				if (event.type === "click") {
-					event.preventDefault();
-					window.location.href = link.href;
-				}
-			}
-			vars.addEventListener("mousedown", prepareEdit);
-			vars.addEventListener("click", prepareEdit);
+			[vv_edit_script(islist, holder ? RawHrefToken() : "")]
 		</script>
 	</body>
 </html>
 "}
 
+	if(!holder)
+		html = vv_strip_tokens(html, admin_token, viewer_token, usr?.client?.holder?.href_token)
 	src << browse(html, "window=variables[refid];size=475x650")
+
+/// Empty lists still display page one.
+/proc/vv_clamp_page(page, total_pages)
+	return IS_FINITE(page) ? clamp(round(page), 1, max(1, total_pages)) : 1
+
+/// Scrub the assembled window, including links from custom headers and dropdowns.
+/proc/vv_strip_tokens(html, admin_token, viewer_token, current_token)
+	for(var/token in list(admin_token, viewer_token, current_token, GLOB.href_token))
+		if(token)
+			html = replacetextEx(html, token, "")
+	return html
+
+/// Both mouse events must validate the row before building a BYOND URL.
+/proc/vv_edit_script(is_list, token)
+	return {"
+			var vars = document.getElementById("vars");
+			var actions = \["[is_list ? VV_HK_LIST_EDIT : VV_HK_BASIC_EDIT]", "[is_list ? VV_HK_LIST_CHANGE : VV_HK_BASIC_CHANGE]", "[is_list ? VV_HK_LIST_REMOVE : VV_HK_BASIC_MASSEDIT]"];
+			var VV_TOKEN = "[token]";
+			var validKey = [is_list ? "/^\[0-9]+$/" : "/^\[A-Za-z0-9_]+$/"];
+			// Prepare real hrefs on demand for context menus and middle clicks too.
+			function prepareEdit(event) {
+				var link = event.target;
+				var row = link.parentNode;
+				if (link.tagName !== "A" || row.parentNode !== vars || !link.hasAttribute("data-a")) return;
+				var action = link.getAttribute("data-a");
+				var key = row.getAttribute("data-v");
+				if ((action !== "0" && action !== "1" && action !== "2") || !key || !validKey.test(key)) {
+					event.preventDefault();
+					link.removeAttribute("href");
+					return;
+				}
+				var href = "byond://?_src_=vars;admin_token=" + VV_TOKEN + ";" + actions\[action] + "=TRUE;" + vars.getAttribute("data-target") + ";[VV_HK_VARNAME]=" + key;
+				link.href = href;
+				if (event.type === "click") {
+					event.preventDefault();
+					window.location.href = href;
+				}
+			}
+			vars.addEventListener("mousedown", prepareEdit);
+			vars.addEventListener("click", prepareEdit);
+"}
 
 /client/proc/vv_update_display(datum/thing, span, content)
 	src << output("[span]:[content]", "variables[REF(thing)].browser:replace_span")

@@ -71,10 +71,6 @@ table.matrixbrak td.rbrak {
     border-left: none;
 }
 
-#vars > li {
-	content-visibility: auto;
-	contain-intrinsic-size: auto 18px;
-}
 #vars > li.hidden {
 	display: none;
 }

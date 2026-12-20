@@ -1,3 +1,7 @@
+/// The visible page may have disappeared since the window was opened.
+/proc/vv_valid_list_index(list/target, index)
+	return IS_FINITE(index) && index == round(index) && index >= 1 && index <= length(target)
+
 //LISTS - CAN NOT DO VV_DO_TOPIC BECAUSE LISTS AREN'T DATUMS :(
 /client/proc/vv_do_list(list/target, href_list)
 	if(IsAdminAdvancedProcCall())
@@ -20,8 +24,7 @@
 				message_admins("[key_name_admin(src)] attempted to edit a special list ([dmlist_varname]), but denied due to the Security-level:[dmlist_secure_level]. Bonk this guy.")
 				return
 		if(target_index)
-			// The visible page may have disappeared since the window was opened.
-			if(!IS_FINITE(target_index) || target_index != round(target_index) || target_index < 1 || target_index > length(target))
+			if(!vv_valid_list_index(target, target_index))
 				return
 			if(href_list[VV_HK_LIST_EDIT])
 				mod_list(target, null, "list", "contents", target_index, autodetect_class = TRUE)
@@ -29,8 +32,11 @@
 				mod_list(target, null, "list", "contents", target_index, autodetect_class = FALSE)
 			if(href_list[VV_HK_LIST_REMOVE])
 				var/variable = target[target_index]
-				var/prompt = alert("Do you want to remove item number [target_index] from list?", "Confirm", "Yes", "No")
-				if(prompt != "Yes" || target_index > length(target) || target[target_index] != variable)
+				var/prompt = alert("Do you want to remove item number [num2text(target_index, 12)] from list?", "Confirm", "Yes", "No")
+				if(prompt != "Yes")
+					return
+				if(target_index > length(target) || target[target_index] != variable)
+					to_chat(src, span_warning("The list changed while you were confirming. Nothing was removed."))
 					return
 				target.Cut(target_index, target_index+1)
 				log_world("### ListVarEdit by [src]: /list's contents: REMOVED=[html_encode("[variable]")]")

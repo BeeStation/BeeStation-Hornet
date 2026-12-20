@@ -20,10 +20,10 @@
 	else if(is_read_only)
 		. = "<li>(Disabled) "
 	else
-		var/edit_key = owner_list ? index : html_encode(url_encode(name))
+		var/edit_key = owner_list ? num2text(index, 12) : html_encode(url_encode(name))
 		. = "<li data-v='[edit_key]'>(<a href=# data-a=0>E</a>) (<a href=# data-a=1>C</a>) (<a href=# data-a=2>[owner_list ? "-" : "M"]</a>) "
 
-	var/name_part = VV_HTML_ENCODE(name)
+	var/name_part = (owner_list && isnum(name)) ? num2text(index, 12) : VV_HTML_ENCODE(name)
 	if(depth || owner_list) //handling keys in assoc lists
 		if(istype(name,/datum))
 			name_part = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(name)]'>[VV_HTML_ENCODE(name)] [REF(name)]</a>"

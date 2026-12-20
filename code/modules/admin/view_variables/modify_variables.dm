@@ -129,7 +129,7 @@ GLOBAL_PROTECT(VVpixelmovement)
 			value = L[key]
 		if (value == null)
 			value = "null"
-		names["#[i] [key] = [value]"] = i
+		names["#[num2text(i, 12)] [key] = [value]"] = i
 	if (!index)
 		var/variable = input("Which var?","Var") as null|anything in names + "(ADD VAR)" + "(CLEAR NULLS)" + "(CLEAR DUPES)" + "(SHUFFLE)"
 
