@@ -131,7 +131,6 @@ GLOBAL_LIST_INIT(common_loot, list( //common: basic items
 		/obj/item/grenade/chem_grenade/cleaner = 1,
 		/obj/item/reagent_containers/cup/beaker = 1,
 		/obj/item/rag = 1,
-		/obj/item/reagent_containers/syringe = 1,
 		/obj/item/reagent_containers/syringe/used = 1,
 		/obj/item/storage/box/matches = 1,
 		/obj/item/storage/fancy/cigarettes/dromedaryco = 1,
