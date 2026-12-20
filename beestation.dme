@@ -2359,6 +2359,7 @@
 #include "code\modules\admin\view_variables\topic_list.dm"
 #include "code\modules\admin\view_variables\view_variables.dm"
 #include "code\modules\admin\view_variables\vv_ghost.dm"
+#include "code\modules\admin\view_variables\vv_summary.dm"
 #include "code\modules\admin\view_variables\mirage_datum\_mirage_type.dm"
 #include "code\modules\admin\view_variables\mirage_datum\filter_types\_filter.dm"
 #include "code\modules\admin\view_variables\mirage_datum\filter_types\filter_alpha_mask.dm"

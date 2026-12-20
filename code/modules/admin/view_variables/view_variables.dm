@@ -89,9 +89,15 @@
 	var/ref_line = "@[copytext(refid, 2, -1)]" // get rid of the brackets, add a @ prefix for copy pasting in asay
 
 	var/list/header
+	var/summary
 	switch(debug_output_style)
 		if(STYLE_DATUM)
 			header = thing.vv_get_header()
+			if(holder)
+				try
+					summary = thing.get_vv_grand_summary()
+				catch(var/exception/error)
+					log_runtime("Failed to build VV summary for [type]: [error]")
 		if(STYLE_APPEARANCE)
 			header = GLOB.mirage_appearance.header(thing)
 		if(STYLE_LIST, STYLE_SPECIAL_LIST, STYLE_READ_ONLY_LIST)
@@ -388,6 +394,7 @@
 				</tr>
 			</table>
 		</div>
+		[summary]
 		<hr>
 		<font size='1'>
 			<b>E</b> - Edit, tries to determine the variable type by itself.<br>

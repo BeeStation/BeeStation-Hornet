@@ -60,3 +60,63 @@
 	var/stripped = vv_strip_tokens(html, admin_token, viewer_token)
 	TEST_ASSERT(findtextEx(stripped, {"var VV_TOKEN = "";"}) && findtextEx(stripped, "<a href="), "Expected a token-free VV window")
 	TEST_ASSERT(!findtext(stripped, admin_token) && !findtext(stripped, viewer_token) && !findtext(stripped, GLOB.href_token), "VV exposed an admin token")
+
+/datum/unit_test/view_variables_summary/Run()
+	var/mob/living/carbon/human/subject = allocate(/mob/living/carbon/human/consistent)
+	subject.name = {"<script>"<div id="vars"><a data-a="1">"}
+	var/html = subject.get_vv_grand_summary()
+	TEST_ASSERT(findtext(html, "<details><summary>Summary</summary>") == 1 && findtext(html, "</ul></details>"), "Missing collapsed summary")
+	TEST_ASSERT(findtext(html, html_encode({"<script>"<div"})) && findtext(html, "STAM"), "Missing escaped name or damage")
+	for(var/unsafe in list("<a", "id=", "data-a=", "<script", "<div", "admin_token", "\""))
+		TEST_ASSERT(!findtext(html, unsafe), "Unsafe summary fragment [unsafe]")
+	subject.name = html_encode("<already encoded>")
+	TEST_ASSERT(findtext(subject.get_vv_grand_summary(), html_encode("<already encoded>")), "Double-encoded name")
+
+	var/obj/item/pen/pen = allocate(/obj/item/pen)
+	pen.add_hiddenprint_list(list("<key>" = "<value>"))
+	html = pen.get_vv_grand_summary()
+	TEST_ASSERT(findtext(html, html_encode("<key>")) && findtext(html, html_encode("<value>")), "Unsafe hidden prints")
+	QDEL_NULL(pen.forensics)
+	pen.fingerprintslast = "last_toucher"
+	TEST_ASSERT(findtext(pen.get_vv_grand_summary(), "last_toucher"), "Lost fingerprint after forensics cleanup")
+
+	var/datum/status_effect/caltropped/timed = subject.apply_status_effect(/datum/status_effect/caltropped)
+	TEST_ASSERT(findtext(timed.get_vv_grand_summary(), "Time left: [DisplayTimeText(1 SECONDS)]"), "Timed effect should show its remaining second")
+
+	var/datum/status_effect/offering/offer = new(list(subject, pen))
+	if(!QDELETED(offer))
+		qdel(offer)
+	TEST_ASSERT(findtext(offer.get_vv_grand_summary(), "nobody"), "Offering without takers")
+	qdel(subject)
+	TEST_ASSERT(findtext(subject.get_vv_grand_summary(), "STAM"), "Missing qdeleted human summary")
+
+	var/turf/open/floor_tile = run_loc_floor_bottom_left
+	var/datum/gas_mixture/turf/saved_air = floor_tile.air
+	TEST_ASSERT(findtext(floor_tile.get_vv_grand_summary(), "Turf atmosphere"), "Missing turf air")
+	floor_tile.air = null
+	html = floor_tile.get_vv_grand_summary()
+	floor_tile.air = saved_air
+	TEST_ASSERT(findtext(html, "Integrity") && !findtext(html, "Turf atmosphere"), "Invalid airless turf summary")
+
+	var/datum/gas_mixture/mixture = allocate(/datum/gas_mixture)
+	mixture.assert_gas(/datum/gas/oxygen)
+	TEST_ASSERT_EQUAL(mixture.total_moles(), 0, "Asserting oxygen should not add any moles")
+	TEST_ASSERT(findtext(mixture.get_vv_grand_summary(), "0 mol (0%)"), "Asserted empty gas did not render")
+	mixture.moles[/datum/gas/oxygen] = 1
+	TEST_ASSERT(findtext(mixture.get_vv_grand_summary(), "Oxygen: 1 mol (100%)"), "Incorrect gas name or concentration")
+
+	var/obj/item/radio/headset/headset_cent/headset = allocate(/obj/item/radio/headset/headset_cent)
+	QDEL_NULL(headset.keyslot)
+	QDEL_NULL(headset.keyslot2)
+	headset.keyslot = initial(headset.keyslot)
+	headset.keyslot2 = initial(headset.keyslot2)
+	TEST_ASSERT(length(headset.get_vv_summary_data()), "Headset with default key paths should still have a summary")
+
+	var/obj/machinery/machine = allocate(/obj/machinery)
+	var/datum/stock_part/part = GLOB.stock_part_datums[/datum/stock_part/capacitor/adv]
+	LAZYADD(machine.component_parts, part)
+	TEST_ASSERT(findtext(machine.get_vv_grand_summary(), part.name()), "Missing stock part in machine summary")
+	TEST_ASSERT("[part.name()] (Tier: [part.tier])" in part.get_vv_summary_data(), "Missing stock part tier")
+
+	for(var/datum/controller/subsystem/subsystem as anything in Master.subsystems)
+		TEST_ASSERT(findtext(subsystem.get_vv_grand_summary(), "Queue"), "Missing queue for [subsystem.type]")
