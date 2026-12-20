@@ -137,7 +137,10 @@
 			continue
 		var/label = islist(row) ? row[1] : row
 		output += "<li>[vv_summary_text(label)]"
-		if(islist(row))
+		if(islist(row) && length(row) == 4 && istype(row[3], /datum/gas_mixture))
+			if(editor_owner && vv_summary_actions(row[3]))
+				output += " [vv_summary_link(editor_owner, row[3], "adjust", "±", row[4])] [vv_summary_link(editor_owner, row[3], "remove_gas", "×", row[4])]"
+		else if(islist(row))
 			output += "<ul>[vv_render_summary_rows(row[2], editor_owner)][vv_summary_controls(editor_owner, row[3])]</ul>"
 		output += "</li>"
 	return output.Join()
@@ -322,7 +325,7 @@
 	var/list/gas_names = GAS_META[META_GAS_NAME]
 	for(var/gas_path, amount in moles)
 		var/concentration = total > 0 ? round(100 * amount / total, 0.01) : 0
-		. += "[gas_names[gas_path]]: [round(amount, 0.01)] mol ([concentration]%)"
+		. += list(list("[gas_names[gas_path]]: [round(amount, 0.01)] mol ([concentration]%)", null, src, gas_path))
 	. += list(
 		"Temperature: [round(temperature - T0C, 0.01)] C ([round(temperature, 0.01)] K)",
 		"Volume: [return_volume()] L",
@@ -482,14 +485,15 @@
 		var/datum/gas_mixture/gas = target
 		if(!islist(gas.moles) || !islist(gas.moles_archive))
 			return
-		var/static/list/atmos = list("gas" = "Add Gas", "temperature" = "Temp", "clear" = "Clear")
+		var/static/list/atmos = list("gas" = "Add Gas", "temperature" = "Temp", "clear" = "Clear", "react" = "Wake/React")
 		return atmos
 	if(istype(target, /obj/item/stock_parts/cell) || istype(target, /obj/machinery/power/smes))
-		var/static/list/power = list("charge" = "Set Charge", "full" = "Full", "empty" = "Empty", "capacity" = "Set Max")
+		var/static/list/power = list("charge" = "Set Charge", "full" = "Set Full", "empty" = "Set Empty", "capacity" = "Set Max")
 		return power
 
-/proc/vv_summary_link(datum/owner, datum/target, action, caption)
-	return "<a href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(owner)];[VV_HK_SUMMARY_EDIT]=[action];summary_ref=[REF(target)]'>\[[caption]\]</a>"
+/proc/vv_summary_link(datum/owner, datum/target, action, caption, gas_path)
+	var/gas_param = gas_path ? ";summary_gas=[url_encode("[gas_path]")]" : ""
+	return "<a href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(owner)];[VV_HK_SUMMARY_EDIT]=[action];summary_ref=[REF(target)][gas_param]'>\[[caption]\]</a>"
 
 /proc/vv_summary_controls(datum/owner, datum/target)
 	if(!owner)
@@ -518,7 +522,7 @@
 			return group[3]
 
 /// view_var_Topic checks the client's holder and CheckAdminHref before vv_do_topic.
-/datum/proc/vv_edit_summary(action, target_ref)
+/datum/proc/vv_edit_summary(action, target_ref, gas_type)
 	if(!check_rights(R_VAREDIT))
 		return
 	var/datum/target = vv_summary_target(target_ref)
@@ -534,12 +538,13 @@
 		change = "damage to [value]"
 	else
 		var/list/actions = vv_summary_actions(target)
-		if(!actions || !(action in actions))
+		var/gas_row = istype(target, /datum/gas_mixture) && (action == "adjust" || action == "remove_gas")
+		if(!actions || (!gas_row && !(action in actions)))
 			return
 		if(istype(target, /datum/reagents))
 			change = vv_edit_reagents(target, action)
 		else if(istype(target, /datum/gas_mixture))
-			change = vv_edit_gas(target, action)
+			change = vv_edit_gas(target, action, gas_type)
 		else
 			change = vv_edit_charge(target, action)
 	if(change)
@@ -601,10 +606,19 @@
 			chemicals.handle_reactions()
 			return "reagent temperature to [value] K"
 
-/datum/proc/vv_edit_gas(datum/gas_mixture/gas, action)
+/datum/proc/vv_edit_gas(datum/gas_mixture/gas, action, gas_type)
 	var/gas_path
 	var/value
 	switch(action)
+		if("adjust", "remove_gas")
+			gas_path = text2path(gas_type)
+			var/list/gas_names = GAS_META[META_GAS_NAME]
+			if(!gas_path || !(gas_path in gas_names) || !(gas_path in gas.moles))
+				return
+			if(action == "adjust")
+				value = vv_summary_number("Adjust [gas_names[gas_path]] moles (negative to subtract)", 0, -INFINITY)
+				if(!value)
+					return
 		if("gas")
 			var/list/options = list()
 			for(var/path, name in GAS_META[META_GAS_NAME])
@@ -624,10 +638,22 @@
 			if(tgui_alert(usr, "Clear all gases?", "Edit atmosphere", list("Clear", "Cancel")) != "Clear")
 				return
 		else
-			return
+			if(action != "react")
+				return
 	if(!vv_summary_can_apply(gas) || !vv_summary_actions(gas))
 		return
 	switch(action)
+		if("adjust", "remove_gas")
+			if(!(gas_path in gas.moles))
+				return
+			var/updated = action == "remove_gas" ? 0 : gas.moles[gas_path] + value
+			if(!IS_FINITE(updated))
+				return
+			if(updated <= 0)
+				gas.moles -= gas_path
+				return "removed [gas_path]"
+			gas.moles[gas_path] = updated
+			return "adjusted [gas_path] by [value] mol to [updated] mol"
 		if("gas")
 			gas.assert_gas(gas_path)
 			gas.moles[gas_path] += value
@@ -638,12 +664,22 @@
 		if("clear")
 			gas.moles.Cut()
 			. = "cleared gases"
-	if(isturf(src))
-		var/turf/location = src
-		location.air_update_turf()
-	else if(istype(src, /obj/machinery/atmospherics/components))
-		var/obj/machinery/atmospherics/components/component = src
-		component.update_parents()
+		if("react")
+			. = "triggered gas reactions"
+			gas.react(src)
+			if(QDELETED(src))
+				return .
+			if(isturf(src))
+				var/turf/location = src
+				location.air_update_turf()
+			else if(istype(src, /obj/machinery/atmospherics/components))
+				var/obj/machinery/atmospherics/components/component = src
+				component.update_parents()
+			else if(istype(src, /obj/machinery/portable_atmospherics/canister))
+				var/obj/machinery/portable_atmospherics/canister/canister = src
+				canister.excited = TRUE
+				SSair.start_processing_machine(canister)
+				canister.update_icon()
 
 /datum/proc/vv_edit_charge(atom/device, action)
 	var/obj/item/stock_parts/cell/cell = istype(device, /obj/item/stock_parts/cell) ? device : null

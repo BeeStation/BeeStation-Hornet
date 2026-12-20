@@ -53,7 +53,7 @@
 	if(!usr || !usr.client || !usr.client.holder || !check_rights(NONE))
 		return FALSE			//This is VV, not to be called by anything else.
 	if(href_list[VV_HK_SUMMARY_EDIT])
-		vv_edit_summary(href_list[VV_HK_SUMMARY_EDIT], href_list["summary_ref"])
+		vv_edit_summary(href_list[VV_HK_SUMMARY_EDIT], href_list["summary_ref"], href_list["summary_gas"])
 		return FALSE
 	return TRUE
 

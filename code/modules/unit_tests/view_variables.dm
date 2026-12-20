@@ -205,7 +205,8 @@
 
 	var/datum/gas_mixture/mixture = allocate(/datum/gas_mixture)
 	html = vv_summary_controls(mixture, mixture)
-	TEST_ASSERT(findtext(html, "\[Add Gas\]") && findtext(html, "\[Temp\]") && findtext(html, "\[Clear\]"), "Missing atmosphere actions")
+	for(var/command in list("Add Gas", "Temp", "Clear", "Wake/React"))
+		TEST_ASSERT(findtext(html, "\[[command]\]"), "Missing atmosphere action [command]")
 	var/datum/gas_mixture/immutable/space/vacuum = allocate(/datum/gas_mixture/immutable/space)
 	TEST_ASSERT(!vv_summary_controls(vacuum, vacuum), "Immutable atmosphere was editable")
 	html = vv_render_summary_rows(tank.get_vv_summary_data(), tank)
@@ -214,6 +215,9 @@
 	mixture.assert_gas(/datum/gas/oxygen)
 	TEST_ASSERT_EQUAL(mixture.total_moles(), 0, "Asserting oxygen should not add any moles")
 	TEST_ASSERT(findtext(mixture.get_vv_grand_summary(), "0 mol (0%)"), "Asserted empty gas did not render")
+	html = vv_render_summary_rows(mixture.get_vv_summary_data(), mixture)
+	TEST_ASSERT(findtext(html, "\[±\]") && findtext(html, "\[×\]") && findtext(html, "summary_gas=[url_encode("/datum/gas/oxygen")]"), "Missing oxygen row controls")
+	TEST_ASSERT(!findtext(mixture.get_vv_grand_summary(), "summary_gas="), "Read-only gas rows showed controls")
 	mixture.moles[/datum/gas/oxygen] = 1
 	TEST_ASSERT(findtext(mixture.get_vv_grand_summary(), "Oxygen: 1 mol (100%)"), "Incorrect gas name or concentration")
 
@@ -234,7 +238,7 @@
 	var/obj/machinery/power/smes/smes = allocate(/obj/machinery/power/smes, floor_tile)
 	for(var/atom/device in list(cell, smes))
 		html = vv_summary_controls(device, device)
-		for(var/command in list("Set Charge", "Full", "Empty", "Set Max"))
+		for(var/command in list("Set Charge", "Set Full", "Set Empty", "Set Max"))
 			TEST_ASSERT(findtext(html, "\[[command]\]"), "Missing power command [command] for [device.type]")
 
 	var/obj/machinery/machine = allocate(/obj/machinery)
