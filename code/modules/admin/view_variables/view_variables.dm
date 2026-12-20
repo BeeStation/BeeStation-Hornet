@@ -397,12 +397,6 @@
 		</div>
 		[summary]
 		<hr>
-		<font size='1'>
-			<b>E</b> - Edit, tries to determine the variable type by itself.<br>
-			<b>C</b> - Change, asks you for the var type first.<br>
-			<b>M</b> - Mass modify: changes this variable for all objects of this type.<br>
-		</font>
-		<hr>
 		<table width='100%'>
 			<tr>
 				<td width='20%'>
@@ -442,11 +436,12 @@
 			html = replacetextEx(html, token, "")
 	return html
 
-/// Both mouse events must validate the row before building a BYOND URL.
+/// Validate delegated edit events before setting a tooltip or building a BYOND URL.
 /proc/vv_edit_script(is_list, token)
 	return {"
 			var vars = document.getElementById("vars");
 			var actions = \["[is_list ? VV_HK_LIST_EDIT : VV_HK_BASIC_EDIT]", "[is_list ? VV_HK_LIST_CHANGE : VV_HK_BASIC_CHANGE]", "[is_list ? VV_HK_LIST_REMOVE : VV_HK_BASIC_MASSEDIT]"];
+			var editTitles = \["Edit, tries to determine the variable type by itself.", "Change, asks you for the var type first.", "[is_list ? "Remove this entry from the list." : "Mass modify: changes this variable for all objects of this type."]"];
 			var VV_TOKEN = "[token]";
 			var validKey = [is_list ? "/^\[0-9]+$/" : "/^\[A-Za-z0-9_]+$/"];
 			// Prepare real hrefs on demand for context menus and middle clicks too.
@@ -457,8 +452,13 @@
 				var action = link.getAttribute("data-a");
 				var key = row.getAttribute("data-v");
 				if ((action !== "0" && action !== "1" && action !== "2") || !key || !validKey.test(key)) {
+					if (event.type === "mouseover") return;
 					event.preventDefault();
 					link.removeAttribute("href");
+					return;
+				}
+				if (event.type === "mouseover") {
+					if (!link.title) link.title = editTitles\[action];
 					return;
 				}
 				var href = "byond://?_src_=vars;admin_token=" + VV_TOKEN + ";" + actions\[action] + "=TRUE;" + vars.getAttribute("data-target") + ";[VV_HK_VARNAME]=" + key;
@@ -468,6 +468,7 @@
 					window.location.href = href;
 				}
 			}
+			vars.addEventListener("mouseover", prepareEdit);
 			vars.addEventListener("mousedown", prepareEdit);
 			vars.addEventListener("click", prepareEdit);
 "}
