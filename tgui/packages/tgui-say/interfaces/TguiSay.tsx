@@ -1,7 +1,7 @@
-import { isEscape } from 'common/keys';
-import { Component, createRef } from 'react';
-import { TextArea } from 'tgui/components';
+import { Component, createRef, KeyboardEvent } from 'react';
 import { dragStartHandler } from 'tgui/drag';
+import { isEscape, KEY } from 'tgui-core/keys';
+import { classes } from 'tgui-core/react';
 
 import { WINDOW_SIZES } from '../constants';
 import { eventHandlerMap } from '../handlers';
@@ -36,15 +36,32 @@ export class TguiSay extends Component<{}, State> {
 
   componentDidUpdate() {
     if (this.state.edited) {
+      // The textarea is uncontrolled, so programmatic value changes
+      // (history, radio prefixes, resets) are pushed to it here.
+      const textarea = this.fields.innerRef.current;
+      if (textarea && textarea.value !== this.fields.value) {
+        textarea.value = this.fields.value;
+      }
       this.events.onComponentUpdate();
     }
   }
 
+  handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    const { onEnter, onKeyDown } = this.events;
+    const textarea = event.currentTarget;
+    onKeyDown(event.nativeEvent, textarea.value);
+    if (event.key === KEY.Enter && !event.shiftKey) {
+      event.preventDefault();
+      onEnter(event.nativeEvent, textarea.value);
+      textarea.value = '';
+    }
+    // Escape is handled by the modal's own onKeyDown.
+  };
+
   render() {
-    const { onClick, onContextMenu, onEnter, onEscape, onKeyDown, onInput } =
-      this.events;
-    const { innerRef, lightMode, maxLength, radioPrefix, value } = this.fields;
-    const { buttonContent, channel, edited, size } = this.state;
+    const { onClick, onContextMenu, onEscape, onInput } = this.events;
+    const { innerRef, lightMode, maxLength, radioPrefix } = this.fields;
+    const { buttonContent, channel, size } = this.state;
     const theme = getTheme(lightMode, radioPrefix, channel);
 
     return (
@@ -73,20 +90,17 @@ export class TguiSay extends Component<{}, State> {
               {buttonContent}
             </button>
           )}
-          <TextArea
-            className={getCss('textarea', theme)}
-            dontUseTabForIndent
-            onmousedown={(e) => {
-              e.stopPropagation();
-            }}
-            innerRef={innerRef}
+          <textarea
+            autoComplete="off"
+            className={classes(['TextArea', getCss('textarea', theme)])}
             maxLength={maxLength}
-            onEnter={onEnter}
-            onEscape={onEscape}
-            onInput={onInput}
-            onKey={onKeyDown}
-            selfClear
-            value={edited && value}
+            onChange={(event) => onInput(event.currentTarget.value)}
+            onKeyDown={this.handleKeyDown}
+            onMouseDown={(event) => {
+              event.stopPropagation();
+            }}
+            ref={innerRef}
+            spellCheck={false}
           />
         </div>
         <div className="bottom-border" />

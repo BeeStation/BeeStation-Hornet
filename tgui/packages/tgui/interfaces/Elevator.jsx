@@ -1,5 +1,6 @@
+import { Box, Button, Flex } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Box, Button, Flex } from '../components';
 import { Window } from '../layouts';
 
 export const Elevator = (props) => {
@@ -7,7 +8,7 @@ export const Elevator = (props) => {
   const { current_z, available_levels, in_transit = false } = data;
   return (
     <Window width={280} height={500} theme="elevator">
-      <Window.Content scrollable={1}>
+      <Window.Content scrollable>
         <Flex direction="row" wrap="wrap" grow={1}>
           {available_levels.map((level) => (
             <Flex.Item mr={1} mt={1} key={level}>

@@ -1,6 +1,6 @@
-import { classes, shallowDiffers } from 'common/react';
 import { Component } from 'react';
-import { Box, Button, Stack } from 'tgui/components';
+import { Box, Button, Stack } from 'tgui-core/components';
+import { classes, shallowDiffers } from 'tgui-core/react';
 
 import { useBackend } from '../../backend';
 import { ABSOLUTE_Y_OFFSET } from './constants';

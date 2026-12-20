@@ -1,6 +1,3 @@
-import { capitalize } from 'common/string';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   BlockQuote,
   Box,
@@ -9,8 +6,10 @@ import {
   Section,
   Table,
   Tabs,
-} from '../components';
-import { ButtonConfirm } from '../components/Button';
+} from 'tgui-core/components';
+import { capitalize } from 'tgui-core/string';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 
 export const TicketBrowser = (_) => {
@@ -152,7 +151,7 @@ export const TicketMenu = (props) => {
     <CollapsibleSection title={name} collapsible={collapsible}>
       <Table>
         {ticket_list.map((ticket) => (
-          <Section independent key={ticket.name}>
+          <Section className="Section--independent" key={ticket.name}>
             <Table.Row>
               <Table.Cell bold collapsing>
                 <Button
@@ -253,7 +252,7 @@ export const ActionButton = ({ action, confirm, ticket_id }) => {
   return (
     <Table.Cell collapsing>
       {confirm ? (
-        <ButtonConfirm
+        <Button.Confirm
           content={capitalize(action[0])}
           onClick={() =>
             act(action[0], {

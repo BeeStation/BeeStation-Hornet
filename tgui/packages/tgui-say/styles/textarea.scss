@@ -16,10 +16,16 @@
   font-size: 1.1rem;
   margin-left: 5px;
   padding: 7px;
-  textarea {
-    resize: none;
-    scrollbar-width: thin;
-    scrollbar-color: color.scale(colors.$button, $lightness: 20%) transparent;
+  outline: none;
+  resize: none;
+  // No visible scrollbar; long messages still scroll with the caret/wheel.
+  overflow-x: hidden;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &::placeholder {
+    color: hsla(0, 0%, 100%, 0.45);
   }
   // This doesn't work in IE11. Oh well.
   &:focus-within {
@@ -29,14 +35,12 @@
 
 .textarea-lightMode {
   @extend .textarea;
-  --input-color: black;
-  --input-color-placeholder: hsla(0, 0%, 0%, 0.45);
 
   background-color: hsl(0, 0%, 80.8%);
   color: black;
   border-color: colors.$lightBorder;
-  textarea {
-    scrollbar-color: colors.$lightBorder transparent;
+  &::placeholder {
+    color: hsla(0, 0%, 0%, 0.45);
   }
 }
 

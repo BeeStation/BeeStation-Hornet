@@ -1,6 +1,4 @@
 import { Component, createRef } from 'react';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   BlockQuote,
   Box,
@@ -11,8 +9,9 @@ import {
   Section,
   Table,
   Tabs,
-} from '../components';
-import { ButtonConfirm } from '../components/Button';
+} from 'tgui-core/components';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 import { sanitizeText } from '../sanitize';
 import { MessageContent } from './NtosMessenger';
@@ -207,7 +206,7 @@ Please Wait...`}
                       onClick={() => act('admin_message')}
                     />
                   ) : null}
-                  <ButtonConfirm
+                  <Button.Confirm
                     icon="times"
                     content="Clear Logs"
                     color="bad"
@@ -223,7 +222,7 @@ Please Wait...`}
                   key={message.ref}
                   title={`${message.sender} to ${message.recipient}`}
                   buttons={
-                    <ButtonConfirm
+                    <Button.Confirm
                       icon="times"
                       content="Delete"
                       onClick={() =>
@@ -248,7 +247,7 @@ Please Wait...`}
                   key={request.ref}
                   title={`${request.sender_department} to ${request.receiving_department}`}
                   buttons={
-                    <ButtonConfirm
+                    <Button.Confirm
                       icon="times"
                       content="Delete"
                       onClick={() =>

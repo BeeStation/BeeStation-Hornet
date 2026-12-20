@@ -1,5 +1,6 @@
+import { Box, Image, Section, Stack } from 'tgui-core/components';
+
 import { resolveAsset } from '../../assets';
-import { Box, Section, Stack } from '../../components';
 
 type Props = {
   name: string;
@@ -14,13 +15,11 @@ export const AntagInfoHeader = (props: Props) => {
       <Stack className="AntagInfo__header_outer">
         {!!asset && (
           <Stack.Item className="AntagInfo__header_img">
-            <Box
+            <Image
               inline
-              as="img"
               src={resolveAsset(asset)}
               width="64px"
               style={{
-                msInterpolationMode: 'nearest-neighbor',
                 imageRendering: 'pixelated',
               }}
             />

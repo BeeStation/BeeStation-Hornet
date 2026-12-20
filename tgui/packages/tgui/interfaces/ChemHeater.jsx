@@ -1,6 +1,3 @@
-import { round, toFixed } from 'common/math';
-
-import { useBackend } from '../backend';
 import {
   AnimatedNumber,
   Box,
@@ -8,7 +5,10 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from '../components';
+} from 'tgui-core/components';
+import { round, toFixed } from 'tgui-core/math';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { BeakerContents } from './common/BeakerContents';
 
@@ -44,10 +44,11 @@ export const ChemHeater = (props) => {
                 unit="K"
                 step={10}
                 stepPixelSize={3}
-                value={round(targetTemp)}
+                value={round(targetTemp, 0)}
                 minValue={0}
                 maxValue={1000}
-                onDrag={(value) =>
+                tickWhileDragging
+                onChange={(value) =>
                   act('temperature', {
                     target: value,
                   })

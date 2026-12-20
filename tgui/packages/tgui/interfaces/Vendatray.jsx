@@ -1,5 +1,6 @@
+import { Box, Button, Flex, Section } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Box, Button, Flex, Section } from '../components';
 import { Window } from '../layouts';
 
 export const Vendatray = (props) => {
@@ -68,7 +69,6 @@ const VendingImage = (props) => {
         height="96px"
         width="96px"
         style={{
-          msInterpolationMode: 'nearest-neighbor',
           imageRendering: 'pixelated',
           verticalAlign: 'middle',
         }}

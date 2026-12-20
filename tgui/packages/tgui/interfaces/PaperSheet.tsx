@@ -2,8 +2,6 @@
  * @license MIT
  */
 
-import { clamp } from 'common/math';
-import { classes } from 'common/react';
 import { marked } from 'marked';
 import {
   Component,
@@ -12,9 +10,12 @@ import {
   UIEvent,
   UIEventHandler,
 } from 'react';
+import { Box, Button, Flex, Section } from 'tgui-core/components';
+import { clamp } from 'tgui-core/math';
+import { classes } from 'tgui-core/react';
 
 import { useBackend, useLocalState } from '../backend';
-import { Box, Button, Flex, Section, TextArea } from '../components';
+import { TextArea } from '../components';
 import { Window } from '../layouts';
 import { sanitizeText } from '../sanitize';
 
@@ -389,15 +390,15 @@ export class PrimaryView extends Component {
                 }
               >
                 <TextArea
-                  scrollbar
-                  noborder
+                  style={{ border: 'none' }}
+                  fluid
                   value={textAreaText}
                   textColor={useColor}
                   fontFamily={useFont}
                   bold={useBold}
                   height={'100%'}
                   backgroundColor={paper_color}
-                  onInput={(e, text) => {
+                  onChange={(text) => {
                     setTextAreaText(text);
 
                     if (this.scrollableRef.current) {
@@ -969,7 +970,7 @@ export class PreviewView extends Component<PreviewViewProps> {
         fitted
         scrollable
         ref={scrollableRef}
-        onScroll={handleOnScroll}
+        onScroll={handleOnScroll as any}
       >
         <Box
           fillPositionedParent

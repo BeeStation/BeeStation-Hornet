@@ -1,11 +1,7 @@
+import { BlockQuote, Button, NoticeBox, Section } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import {
-  BlockQuote,
-  Button,
-  NoticeBox,
-  Section,
-  TextArea,
-} from '../components';
+import { TextArea } from '../components';
 import { Window } from '../layouts';
 
 export const Interview = (props) => {
@@ -37,7 +33,7 @@ export const Interview = (props) => {
   };
 
   return (
-    <Window theme="generic" width={500} height={600} noClose={!is_admin}>
+    <Window theme="generic-yellow" width={500} height={600} noClose={!is_admin}>
       <Window.Content scrollable>
         {(!read_only && (
           <Section title="Welcome!">
@@ -97,7 +93,7 @@ export const Interview = (props) => {
                   height={10}
                   maxLength={500}
                   placeholder="Write your response here, max of 500 characters."
-                  onChange={(e, input) =>
+                  onBlur={(input) =>
                     input !== response &&
                     act('update_answer', {
                       qidx: qidx,

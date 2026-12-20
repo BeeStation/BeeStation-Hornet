@@ -1,8 +1,3 @@
-import { round } from 'common/math';
-import { BooleanLike, classes } from 'common/react';
-import { Tooltip } from 'tgui-core/components';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -11,7 +6,12 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from '../components';
+  Tooltip,
+} from 'tgui-core/components';
+import { round } from 'tgui-core/math';
+import { BooleanLike, classes } from 'tgui-core/react';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { DesignBrowser } from './Fabrication/DesignBrowser';
 import { MaterialAccessBar } from './Fabrication/MaterialAccessBar';
@@ -217,8 +217,8 @@ const CustomQueue = (props: { design: Design; available: MaterialMap }) => {
     >
       <Button.Input
         color="transparent"
-        content={`×${max}`}
-        onCommit={(_event, value: string) =>
+        buttonText={`×${max}`}
+        onCommit={(value: string) =>
           act(data.uses_queue ? 'queue_item' : 'build', {
             design_path: props.design.path,
             amount: value,

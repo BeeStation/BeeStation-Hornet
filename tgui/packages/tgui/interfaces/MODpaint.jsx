@@ -1,6 +1,3 @@
-import { capitalize } from 'common/string';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -9,7 +6,10 @@ import {
   Section,
   Slider,
   Stack,
-} from '../components';
+} from 'tgui-core/components';
+import { capitalize } from 'tgui-core/string';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 const colorToMatrix = (param) => {
@@ -94,7 +94,8 @@ export const MODpaint = (props) => {
                         step={1}
                         stepPixelSize={0.75}
                         format={(value) => `${value}%`}
-                        onDrag={(e, value) => {
+                        tickWhileDragging
+                        onChange={(e, value) => {
                           let retColor = currentColor;
                           retColor[row * 4 + col] = value / 100;
                           act('transition_color', { color: retColor });
