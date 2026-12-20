@@ -154,7 +154,7 @@
 			return
 		ai_controller = new result(src)
 
-	if(href_list[VV_HK_EDIT_FILTERS] && check_rights(R_VAREDIT))
+	if(href_list[VV_HK_EDIT_FILTERS] && check_rights(R_VAREDIT) && check_rights(R_ADMIN))
 		usr.client?.open_filter_editor(src)
 
 	if(href_list[VV_HK_EDIT_COLOR_MATRIX] && check_rights(R_VAREDIT))

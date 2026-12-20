@@ -19,34 +19,50 @@ GLOBAL_LIST_INIT(master_filter_info, list(
 		"defaults" = list(
 			"x" = 0,
 			"y" = 0,
-			"size" = 1
+			"size" = 0.01
 		)
 	),
-	/* Not supported because making a proper matrix editor on the frontend would be a huge dick pain.
-		Uncomment if you ever implement it
+	"bloom" = list(
+		"defaults" = list(
+			// BYOND 516 returns transparent black for a bloom with no threshold.
+			"threshold" = "#00000000",
+			"size" = 0,
+			"offset" = 0,
+			"alpha" = 0
+		)
+	),
 	"color" = list(
 		"defaults" = list(
-			"color" = matrix(),
+			"color" = color_matrix_identity(),
 			"space" = FILTER_COLOR_RGB
+		),
+		"spaces" = list(
+			"RGB" = FILTER_COLOR_RGB,
+			"HSV" = FILTER_COLOR_HSV,
+			"HSL" = FILTER_COLOR_HSL,
+			"HCY" = FILTER_COLOR_HCY
 		)
 	),
-	*/
 	"displace" = list(
 		"defaults" = list(
 			"x" = 0,
 			"y" = 0,
-			"size" = null,
+			"size" = 0,
 			"icon" = ICON_NOT_SET,
-			"render_source" = ""
+			"render_source" = "",
+			"flags" = NONE
+		),
+		"flags" = list(
+			"FILTER_OVERLAY" = FILTER_OVERLAY
 		)
 	),
 	"drop_shadow" = list(
 		"defaults" = list(
 			"x" = 1,
 			"y" = -1,
-			"size" = 1,
+			"size" = 0,
 			"offset" = 0,
-			"color" = COLOR_HALF_TRANSPARENT_BLACK
+			"color" = "#00000080"
 		)
 	),
 	"blur" = list(
@@ -60,10 +76,14 @@ GLOBAL_LIST_INIT(master_filter_info, list(
 			"y" = 0,
 			"icon" = ICON_NOT_SET,
 			"render_source" = "",
-			"flags" = FILTER_OVERLAY,
+			"flags" = NONE,
 			"color" = "",
 			"transform" = null,
 			"blend_mode" = BLEND_DEFAULT
+		),
+		"flags" = list(
+			"FILTER_OVERLAY" = FILTER_OVERLAY,
+			"FILTER_UNDERLAY" = FILTER_UNDERLAY
 		)
 	),
 	"motion_blur" = list(
@@ -74,7 +94,7 @@ GLOBAL_LIST_INIT(master_filter_info, list(
 	),
 	"outline" = list(
 		"defaults" = list(
-			"size" = 0,
+			"size" = 1,
 			"color" = COLOR_BLACK,
 			"flags" = NONE
 		),
@@ -87,7 +107,7 @@ GLOBAL_LIST_INIT(master_filter_info, list(
 		"defaults" = list(
 			"x" = 0,
 			"y" = 0,
-			"size" = 0.01
+			"size" = 1
 		)
 	),
 	"rays" = list(
@@ -97,9 +117,9 @@ GLOBAL_LIST_INIT(master_filter_info, list(
 			"size" = 16,
 			"color" = COLOR_WHITE,
 			"offset" = 0,
-			"density" = 10,
+			"density" = 20,
 			"threshold" = 0.5,
-			"factor" = 0,
+			"factor" = 0.5,
 			"flags" = FILTER_OVERLAY | FILTER_UNDERLAY
 		),
 		"flags" = list(

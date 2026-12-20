@@ -213,6 +213,7 @@
 GLOBAL_LIST_INIT(vv_special_lists, list(
 	// /datum
 	"vars" = VV_LIST_READ_ONLY,
+	"filter_data" = VV_LIST_READ_ONLY, // Edit through Filteriffic so filters stay in sync.
 	// /atoms
 	"overlays" = VV_LIST_EDITABLE,
 	"underlays" = VV_LIST_EDITABLE,

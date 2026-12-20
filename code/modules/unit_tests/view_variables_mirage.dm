@@ -48,25 +48,19 @@
 	TEST_ASSERT(findtext(mask_row, html_encode("<tag>")) && !findtext(mask_row, "<tag>"), "Unsafe filter text")
 
 	var/list/singletons = list(descriptor)
-	var/list/params_by_type = list()
-	for(var/key in GLOB.master_filter_info)
+	TEST_ASSERT_EQUAL(length(GLOB.master_filter_info), 14, "Expected all editor filter types")
+	TEST_ASSERT_EQUAL(length(GLOB.mirage_filters), 14, "Unexpected descriptor count")
+	for(var/key in GLOB.mirage_filters)
+		TEST_ASSERT_NOTNULL(GLOB.master_filter_info[key], "Missing Filteriffic entry for [key]")
 		var/list/defaults = GLOB.master_filter_info[key]["defaults"]
 		var/list/params = list()
 		for(var/param in defaults)
 			params += param
-		params_by_type[key] = params
-	params_by_type["displace"] |= "flags"
-	params_by_type["bloom"] = list("threshold", "size", "offset", "alpha")
-	params_by_type["color"] = list("color", "space")
-	TEST_ASSERT_EQUAL(length(params_by_type), 14, "Expected all filter types")
-	TEST_ASSERT_EQUAL(length(GLOB.mirage_filters), 14, "Unexpected descriptor count")
-	for(var/key in params_by_type)
 		var/datum/mirage_type/filter/filter_descriptor = GLOB.mirage_filters[key]
 		TEST_ASSERT_NOTNULL(filter_descriptor, "Missing [key] descriptor")
 		singletons += filter_descriptor
 		var/datum/engine_filter = filter(type = key)
 		TEST_ASSERT_EQUAL(engine_filter.type, key, "Unexpected engine filter type")
-		var/list/params = params_by_type[key]
 		TEST_ASSERT_EQUAL(filter_descriptor.get_var_names().Join(","), sort_list(params).Join(","), "Wrong [key] fields")
 		var/row = debug_variable("filter", engine_filter, 0, src)
 		TEST_ASSERT(findtext(row, "/filter/[key]") && !findtext(row, "DISPLAY_ERROR") && findtext(row, "data-a=0>E") && !findtext(row, "untrackable"), "Failed to render [row]")
@@ -74,6 +68,32 @@
 			TEST_ASSERT(findtext(row, "[param] = "), "Missing [key].[param]")
 		var/folded = debug_variable("filter", engine_filter, VV_MAX_NESTED_LIST_DEPTH, src, display_flags = VV_READ_ONLY)
 		TEST_ASSERT(findtext(folded, "/filter/[key]") && !findtext(folded, "<ul>"), "Filter exceeds depth cap [folded]")
+
+	var/obj/subject = allocate(/obj)
+	subject.add_filter("tint", 2, list("type" = "color", "color" = color_matrix_identity()))
+	subject.add_filter("glow", 1, list("type" = "bloom", "size" = 0.5, "alpha" = 200))
+	subject.modify_filter("glow", list("size" = 2))
+	subject.update_filters()
+	TEST_ASSERT_EQUAL(subject.get_filter_index("glow"), 1, "Filter order differs from priority order")
+	var/datum/mirage_type/filter/bloom/glow = subject.get_filter("glow")
+	TEST_ASSERT_EQUAL(glow.size, 2, "Lost modified bloom size")
+	TEST_ASSERT_EQUAL(glow.alpha, 200, "Lost unmodified bloom alpha")
+	var/datum/filter_editor/editor = new(subject)
+	TEST_ASSERT(editor.set_filter_value("glow", "size", 0), "Failed to reset bloom size")
+	TEST_ASSERT(!("size" in subject.filter_data["glow"]), "Default size was stored")
+	TEST_ASSERT(!editor.set_filter_value("glow", "type", "unknown"), "Allowed changing filter type")
+	TEST_ASSERT(editor.set_filter_value("glow", "threshold", "#abcdef"), "Failed to set bloom threshold")
+	glow = subject.get_filter("glow")
+	TEST_ASSERT_EQUAL(glow.alpha, 200, "Threshold overwrote explicit bloom alpha")
+	TEST_ASSERT(editor.set_filter_value("tint", "color", color_matrix_identity()), "Failed to reset color matrix")
+	TEST_ASSERT(!("color" in subject.filter_data["tint"]), "Default color matrix was stored")
+	qdel(editor)
+
+	var/filter_row = subject.vv_get_var("filter_data")
+	TEST_ASSERT(findtext(filter_row, "dmlist_varname=filter_data") && !findtext(filter_row, "data-a="), "Expected a read-only filter_data link")
+	TEST_ASSERT(!subject.vv_edit_var("filter_data", null), "VV replaced filter_data")
+	var/entry_row = debug_variable(1, subject.filter_data["glow"], 0, subject.filter_data, display_flags = VV_SPECIAL_LIST_ENTRY | VV_READ_ONLY)
+	TEST_ASSERT(findtext(entry_row, "alpha") && !findtext(entry_row, "data-a=") && !findtext(entry_row, ";Vars="), "Editable nested filter parameters")
 
 #ifndef OPENDREAM
 	singletons += list(GLOB.mirage_vector, GLOB.mirage_pixloc, GLOB.mirage_callee)

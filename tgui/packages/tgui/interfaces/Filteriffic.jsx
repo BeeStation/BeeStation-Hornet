@@ -11,8 +11,7 @@ import {
   NumberInput,
   Section,
 } from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
-import { numberOfDecimalDigits } from 'tgui-core/math';
+import { numberOfDecimalDigits, toFixed } from 'tgui-core/math';
 
 import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
@@ -23,8 +22,8 @@ const FilterIntegerEntry = (props) => {
   return (
     <NumberInput
       value={value}
-      minValue={-500}
-      maxValue={500}
+      minValue={name === 'alpha' ? 0 : -500}
+      maxValue={name === 'alpha' ? 255 : 500}
       stepPixelSize={5}
       step={1}
       width="39px"
@@ -105,6 +104,26 @@ const FilterTextEntry = (props) => {
 const FilterColorEntry = (props) => {
   const { value, filterName, name } = props;
   const { act } = useBackend();
+  if (Array.isArray(value)) {
+    return (
+      <Input
+        value={value.join(', ')}
+        width="300px"
+        expensive
+        onChange={(text) => {
+          const matrix = text
+            .split(',')
+            .map((part) => Number(part.trim() || NaN));
+          if (matrix.length === 20 && matrix.every(Number.isFinite)) {
+            act('modify_filter_value', {
+              name: filterName,
+              new_data: { [name]: matrix },
+            });
+          }
+        }}
+      />
+    );
+  }
   return (
     <>
       <Button
@@ -112,6 +131,7 @@ const FilterColorEntry = (props) => {
         onClick={() =>
           act('modify_color_value', {
             name: filterName,
+            field: name,
           })
         }
       />
@@ -177,10 +197,30 @@ const FilterFlagsEntry = (props) => {
   ));
 };
 
+const FilterSpaceEntry = (props) => {
+  const { value, filterName } = props;
+  const { act, data } = useBackend();
+  const spaces = data.filter_info.color.spaces;
+  const options = Object.keys(spaces);
+  return (
+    <Dropdown
+      options={options}
+      selected={options.find((space) => spaces[space] === value)}
+      onSelected={(space) =>
+        act('modify_filter_value', {
+          name: filterName,
+          new_data: { space: spaces[space] },
+        })
+      }
+    />
+  );
+};
+
 const FilterDataEntry = (props) => {
-  const { name, value, hasValue, filterName } = props;
+  const { name, value, hasValue, filterType } = props;
 
   const filterEntryTypes = {
+    space: <FilterSpaceEntry {...props} />,
     int: <FilterIntegerEntry {...props} />,
     float: <FilterFloatEntry {...props} />,
     string: <FilterTextEntry {...props} />,
@@ -201,14 +241,20 @@ const FilterDataEntry = (props) => {
     radius: 'float',
     falloff: 'float',
     density: 'int',
-    threshold: 'float',
+    threshold: filterType === 'bloom' ? 'color' : 'float',
+    alpha: 'int',
+    space: 'space',
     factor: 'float',
     repeat: 'int',
   };
 
   return (
     <LabeledList.Item label={name}>
-      {filterEntryTypes[filterEntryMap[name]] || 'Not Found (This is an error)'}{' '}
+      {filterEntryTypes[filterEntryMap[name]] ?? (
+        <Box inline>
+          {value === null ? 'Identity' : JSON.stringify(value)} (read-only)
+        </Box>
+      )}{' '}
       {!hasValue && (
         <Box inline color="average">
           (Default)
@@ -223,11 +269,7 @@ const FilterEntry = (props) => {
   const { name, filterDataEntry } = props;
   const { type, priority, ...restOfProps } = filterDataEntry;
 
-  const filterDefaults = data['filter_info'];
-
-  const targetFilterPossibleKeys = Object.keys(
-    filterDefaults[type]['defaults'],
-  );
+  const defaults = data.filter_info[type]?.defaults;
 
   return (
     <Collapsible
@@ -267,10 +309,10 @@ const FilterEntry = (props) => {
       }
     >
       <Section level={2}>
+        {!defaults && <NoticeBox>Unsupported filter type: {type}</NoticeBox>}
         <LabeledList>
-          {targetFilterPossibleKeys.map((entryName) => {
-            const defaults = filterDefaults[type]['defaults'];
-            const value = restOfProps[entryName] || defaults[entryName];
+          {Object.keys(defaults ?? {}).map((entryName) => {
+            const value = restOfProps[entryName] ?? defaults[entryName];
             const hasValue = value !== defaults[entryName];
             return (
               <FilterDataEntry
@@ -293,7 +335,7 @@ export const Filteriffic = (props) => {
   const { act, data } = useBackend();
   const name = data.target_name || 'Unknown Object';
   const filters = data.target_filter_data || {};
-  const hasFilters = filters !== {};
+  const hasFilters = Object.keys(filters).length > 0;
   const filterDefaults = data['filter_info'];
   const [massApplyPath, setMassApplyPath] = useLocalState('massApplyPath', '');
   const [hiddenSecret, setHiddenSecret] = useLocalState('hidden', false);

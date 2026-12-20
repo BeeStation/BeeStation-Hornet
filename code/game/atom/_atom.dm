@@ -818,13 +818,14 @@
 /datum/proc/update_filters()
 	ASSERT(isatom(src) || isimage(src))
 	var/atom/atom_cast = src // filters only work with images or atoms
-	atom_cast.filters = null
+	var/list/new_filters = list()
 	filter_data = sortTim(filter_data, GLOBAL_PROC_REF(cmp_filter_data_priority), TRUE)
 	for(var/f in filter_data)
 		var/list/data = filter_data[f]
 		var/list/arguments = data.Copy()
 		arguments -= "priority"
-		atom_cast.filters += filter(arglist(arguments))
+		new_filters += filter(arglist(arguments))
+	atom_cast.filters = new_filters
 	UNSETEMPTY(filter_data)
 
 /** Update a filter's parameter and animate this change. If the filter doesnt exist we won't do anything.

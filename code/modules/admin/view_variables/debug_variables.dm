@@ -112,7 +112,8 @@
 
 		// some '/list' instance is dangerous to open.
 		var/can_open_list_window = !is_filter_list && special_list_secure_level != VV_LIST_PROTECTED && !isappearance(owner)
-		if((display_flags & VV_READ_ONLY) && owner && !isdatum(owner) && !islist(owner))
+		// A raw list link would reopen nested values without the read-only restriction.
+		if(display_flags & VV_READ_ONLY)
 			can_open_list_window = FALSE
 		if(can_open_list_window)
 			var/href_reference_string = \

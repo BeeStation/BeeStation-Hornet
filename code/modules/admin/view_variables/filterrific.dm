@@ -7,6 +7,11 @@
 /datum/filter_editor/ui_state(mob/user)
 	return ADMIN_STATE(R_ADMIN)
 
+/datum/filter_editor/ui_status(mob/user, datum/ui_state/state)
+	if(QDELETED(target) || !check_rights_for(user.client, R_VAREDIT))
+		return UI_CLOSE
+	return ..()
+
 /datum/filter_editor/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
@@ -21,79 +26,152 @@
 /datum/filter_editor/ui_data()
 	var/list/data = list()
 	data["target_name"] = target.name
-	data["target_filter_data"] = target.filter_data
+	var/list/filters = target.filter_data?.Copy()
+	for(var/filter_name in filters)
+		var/list/entry = filters[filter_name]
+		if(entry["type"] == "bloom" && entry["threshold"] && isnull(entry["alpha"]))
+			// BYOND takes alpha from the threshold color unless it is explicitly overridden.
+			var/datum/mirage_type/filter/bloom/glow = target.get_filter(filter_name)
+			filters[filter_name] = entry.Copy()
+			filters[filter_name]["alpha"] = glow.alpha
+	data["target_filter_data"] = filters
 	return data
 
 /datum/filter_editor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
-	if(.)
+	if(. || QDELETED(target))
 		return
+
+	var/filter_name = params["name"]
+	var/list/current
+	if(action != "mass_apply")
+		if(!istext(filter_name) || !length(trim(filter_name)))
+			return FALSE
+		current = target.filter_data?[filter_name]
+		if(!current && action != "add_filter")
+			return FALSE
 
 	switch(action)
 		if("add_filter")
-			var/target_name = params["name"]
-			while(target.filter_data && target.filter_data[target_name])
-				target_name = "[target_name]-dupe"
-			target.add_filter(target_name, params["priority"], list("type" = params["type"]))
-			. = TRUE
+			var/filter_type = params["type"]
+			if(!istext(filter_type) || !GLOB.master_filter_info[filter_type] || !IS_FINITE(params["priority"]))
+				return FALSE
+			while(target.filter_data?[filter_name])
+				filter_name = "[filter_name]-dupe"
+			target.add_filter(filter_name, params["priority"], list("type" = filter_type))
 		if("remove_filter")
-			target.remove_filter(params["name"])
-			. = TRUE
+			target.remove_filter(filter_name)
 		if("rename_filter")
-			var/list/filter_data = target.filter_data[params["name"]]
-			target.remove_filter(params["name"])
-			target.add_filter(params["new_name"], filter_data["priority"], filter_data)
-			. = TRUE
-		if("edit_filter")
-			target.remove_filter(params["name"])
-			target.add_filter(params["name"], params["priority"], params["new_filter"])
-			. = TRUE
+			var/new_name = params["new_name"]
+			if(!istext(new_name) || !length(trim(new_name)) || target.filter_data[new_name])
+				return FALSE
+			target.filter_data -= filter_name
+			target.filter_data[new_name] = current
+			target.update_filters()
 		if("change_priority")
-			var/new_priority = params["new_priority"]
-			target.change_filter_priority(params["name"], new_priority)
-			. = TRUE
-		if("transition_filter_value")
-			target.transition_filter(params["name"], params["new_data"], 4)
-			. = TRUE
-		if("modify_filter_value")
-			var/list/old_filter_data = target.filter_data[params["name"]]
-			var/list/new_filter_data = old_filter_data.Copy()
-			for(var/entry in params["new_data"])
-				new_filter_data[entry] = params["new_data"][entry]
-			for(var/entry in new_filter_data)
-				if(entry == GLOB.master_filter_info[old_filter_data["type"]]["defaults"][entry])
-					new_filter_data.Remove(entry)
-			target.remove_filter(params["name"])
-			target.add_filter(params["name"], old_filter_data["priority"], new_filter_data)
-			. = TRUE
+			if(!IS_FINITE(params["new_priority"]))
+				return FALSE
+			target.change_filter_priority(filter_name, params["new_priority"])
+		if("transition_filter_value", "modify_filter_value")
+			var/list/changes = params["new_data"]
+			if(!islist(changes) || length(changes) != 1)
+				return FALSE
+			var/field = changes[1]
+			if(!istext(field) || !set_filter_value(filter_name, field, changes[field], action == "transition_filter_value"))
+				return FALSE
 		if("modify_color_value")
+			var/field = params["field"]
+			if(field != "color" && !(field == "threshold" && current["type"] == "bloom"))
+				return FALSE
 			var/new_color = tgui_color_picker(usr, "Pick new filter color", "Filteriffic Colors!")
-			if(new_color)
-				target.transition_filter(params["name"], list("color" = new_color), 4)
-				. = TRUE
+			if(!new_color || QDELETED(target) || target.filter_data?[filter_name] != current)
+				return FALSE
+			if(!set_filter_value(filter_name, field, new_color, TRUE))
+				return FALSE
 		if("modify_icon_value")
+			if(!GLOB.master_filter_info[current["type"]]?["defaults"]?["icon"])
+				return FALSE
 			var/icon/new_icon = input("Pick icon:", "Icon") as null|icon
-			if(new_icon)
-				target.filter_data[params["name"]]["icon"] = new_icon
-				target.update_filters()
-				. = TRUE
+			if(!new_icon || QDELETED(target) || target.filter_data?[filter_name] != current)
+				return FALSE
+			target.modify_filter(filter_name, list("icon" = new_icon))
 		if("mass_apply")
-			if(!check_rights_for(usr.client, R_FUN))
-				to_chat(usr, span_userdanger("Stay in your lane, jannie."))
-				return
+			if(!check_rights_for(usr.client, R_FUN) || !istext(params["path"]))
+				return FALSE
 			var/target_path = text2path(params["path"])
-			if(!target_path)
-				return
-			var/filters_to_copy = target.filters
-			var/filter_data_to_copy = target.filter_data
+			if(!ispath(target_path, /atom))
+				return FALSE
+			var/list/filters_to_copy = target.filters.Copy()
+			var/list/filter_data_to_copy = deep_copy_list(target.filter_data)
 			var/count = 0
-			for(var/thing in world.contents)
+			for(var/atom/thing as anything in world.contents)
 				if(istype(thing, target_path))
-					var/atom/thing_at = thing
-					thing_at.filters = filters_to_copy
-					thing_at.filter_data = filter_data_to_copy
-					count += 1
-			message_admins("LOCAL CLOWN [usr.ckey] JUST MASS FILTER EDITED [count] WITH PATH OF [params["path"]]!")
-			log_admin("LOCAL CLOWN [usr.ckey] JUST MASS FILTER EDITED [count] WITH PATH OF [params["path"]]!")
+					thing.filters = filters_to_copy
+					thing.filter_data = deep_copy_list(filter_data_to_copy)
+					count++
+				CHECK_TICK
+			message_admins("[key_name_admin(usr)] applied filters to [count] instances of [target_path].")
+			log_admin("[key_name(usr)] applied filters to [count] instances of [target_path].")
+			return TRUE
+		else
+			return FALSE
 
+	log_admin("[key_name(usr)] used Filteriffic on [target] ([target.type]): [action] [filter_name] [json_encode(params)]")
+	return TRUE
 
+/// Accept only fields exposed by this filter. Keep priority and type out of user-supplied changes.
+/datum/filter_editor/proc/set_filter_value(filter_name, field, value, transition = FALSE)
+	var/list/current = target.filter_data?[filter_name]
+	var/filter_type = current?["type"]
+	if(!istext(filter_type))
+		return FALSE
+	var/list/defaults = GLOB.master_filter_info[filter_type]?["defaults"]
+	if(!defaults || !(field in defaults))
+		return FALSE
+
+	var/is_threshold = filter_type == "bloom" && field == "threshold"
+	switch(field)
+		if("icon", "transform", "blend_mode")
+			return FALSE
+		if("color")
+			if(islist(value))
+				if(length(value) != 20 || !(filter_type in list("color", "layer", "rays")))
+					return FALSE
+				for(var/component in value)
+					if(!IS_FINITE(component))
+						return FALSE
+			else if(!iscolortext(value))
+				return FALSE
+		if("render_source")
+			if(!istext(value))
+				return FALSE
+		if("space")
+			if(!(value in list(FILTER_COLOR_RGB, FILTER_COLOR_HSV, FILTER_COLOR_HSL, FILTER_COLOR_HCY)))
+				return FALSE
+		else
+			if(is_threshold)
+				if(!iscolortext(value))
+					return FALSE
+			else if(!IS_FINITE(value))
+				return FALSE
+
+	// A threshold sets bloom alpha too. Apply any explicit alpha after the threshold.
+	var/is_default = value == defaults[field] || (islist(value) && compare_list(value, defaults[field]))
+	if(field == "alpha" && current["threshold"])
+		is_default = FALSE
+	if(transition && !is_default && !is_threshold)
+		var/list/changes = list()
+		changes[field] = value
+		target.transition_filter(filter_name, changes, 4)
+		return TRUE
+
+	var/list/updated = current.Copy()
+	if(is_default)
+		updated -= field
+	else
+		updated[field] = value
+	if(is_threshold && !isnull(current["alpha"]))
+		updated -= "alpha"
+		updated["alpha"] = current["alpha"]
+	target.modify_filter(filter_name, updated, overwrite = TRUE)
+	return TRUE

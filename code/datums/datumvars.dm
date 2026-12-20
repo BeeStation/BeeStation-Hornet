@@ -6,7 +6,7 @@
 
 /// Called when a var is edited with the new value to change to
 /datum/proc/vv_edit_var(var_name, var_value)
-	if(var_name == NAMEOF(src, vars))
+	if(var_name == NAMEOF(src, vars) || var_name == NAMEOF(src, filter_data))
 		return FALSE
 	vars[var_name] = var_value
 	datum_flags |= DF_VAR_EDITED
