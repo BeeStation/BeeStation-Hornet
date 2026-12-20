@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { logger } from 'tgui/logging';
-import { Tooltip } from 'tgui-core/components';
+import { Box, Icon, Stack, Tooltip } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
-import { Box, Icon, Stack } from '../../components';
 import { PreferencesMenuData, Quirk } from './data';
 import { ServerPreferencesFetcher } from './ServerPreferencesFetcher';
 
@@ -65,10 +64,10 @@ function QuirkDisplay(props: QuirkDisplayProps) {
   }
 
   const child = (
-    <Box
+    <div
       className={className}
       role="button"
-      tabIndex="1"
+      tabIndex={1}
       onClick={(event) => {
         event.stopPropagation();
         if (selected) {
@@ -142,7 +141,7 @@ function QuirkDisplay(props: QuirkDisplayProps) {
           </Stack>
         </Stack.Item>
       </Stack>
-    </Box>
+    </div>
   );
 
   if (failTooltip) {

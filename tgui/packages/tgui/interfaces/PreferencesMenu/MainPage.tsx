@@ -1,21 +1,21 @@
-import { classes } from 'common/react';
-import { createSearch } from 'common/string';
 import { sortBy } from 'es-toolkit';
 import { filter, map } from 'es-toolkit/compat';
 import { useState } from 'react';
-import { Floating } from 'tgui-core/components';
-
-import { sendAct, useBackend, useLocalState } from '../../backend';
 import {
   Box,
   Button,
   FitText,
   Flex,
+  Floating,
   Icon,
   Input,
   LabeledList,
   Stack,
-} from '../../components';
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+import { createSearch } from 'tgui-core/string';
+
+import { sendAct, useBackend, useLocalState } from '../../backend';
 import { CharacterPreview } from '../common/CharacterPreview';
 import {
   createSetPreference,
@@ -191,7 +191,7 @@ const ChoicedSelection = (props: {
                   width={`${calculatedWidth - 55}px`}
                   placeholder="Search options"
                   value={searchText}
-                  onInput={(_, value) => setSearchText(value)}
+                  onChange={(value) => setSearchText(value)}
                 />
               </Box>
             </Stack.Item>

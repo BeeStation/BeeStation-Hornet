@@ -1,7 +1,4 @@
 import { ReactNode, useState } from 'react';
-import { Tooltip } from 'tgui-core/components';
-
-import { useBackend, useLocalState } from '../../backend';
 import {
   Box,
   Button,
@@ -10,7 +7,10 @@ import {
   LabeledList,
   Section,
   Stack,
-} from '../../components';
+  Tooltip,
+} from 'tgui-core/components';
+
+import { useBackend, useLocalState } from '../../backend';
 
 /**
  * This describes something that influences a particular reaction
@@ -61,7 +61,7 @@ const GasSearchBar = (props: {
         {activeInput ? (
           <Input
             fluid
-            onChange={(e, value) => {
+            onBlur={(value) => {
               setActiveInput(false);
               onChange(value);
             }}

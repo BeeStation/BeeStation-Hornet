@@ -8,10 +8,10 @@ import {
   LabeledList,
   Section,
   Tabs,
-  TextArea,
-} from 'tgui/components';
-import { Tooltip } from 'tgui-core/components';
+  Tooltip,
+} from 'tgui-core/components';
 
+import { TextArea } from '../../components';
 import { getMedicalRecord } from './helpers';
 import { MedicalNote, MedicalRecordData } from './types';
 
@@ -30,7 +30,7 @@ export const NoteKeeper = (props) => {
 
   const [writing, setWriting] = useLocalState('note', false);
 
-  const addNote = (event, value: string) => {
+  const addNote = (value: string) => {
     act('add_note', {
       record_ref: record_ref,
       content: value,
@@ -78,7 +78,7 @@ export const NoteKeeper = (props) => {
           <Box color="label" mb={1} mt={1}>
             Content:
           </Box>
-          <BlockQuote wrap>{selectedNote.content}</BlockQuote>
+          <BlockQuote>{selectedNote.content}</BlockQuote>
         </>
       )}
     </Section>
@@ -120,7 +120,6 @@ const NoteTabs = (props) => {
         ? medical_notes.map((note, index) => (
             <Tabs.Tab
               key={index}
-              label={index + 1}
               onClick={() => setNote(note)}
               selected={selectedNote?.note_ref === note.note_ref}
             >

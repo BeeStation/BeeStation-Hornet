@@ -2,7 +2,7 @@
 	title = JOB_NAME_BOTANIST
 	description = "Grow plants for the Kitchen, Bar and Chemistry. Sell cannabis and other goods to the crew."
 	department_for_prefs = DEPARTMENT_NAME_SERVICE
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_HEADOFPERSONNEL
 	supervisors = "the head of personnel"
 	faction = FACTION_STATION
 	total_positions = 3

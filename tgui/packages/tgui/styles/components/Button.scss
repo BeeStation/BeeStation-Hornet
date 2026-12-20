@@ -1,6 +1,10 @@
 /**
  * Copyright (c) 2020 Aleksej Komarov
  * SPDX-License-Identifier: MIT
+ *
+ * Base Button styles come from tgui-core.
+ * These are additions for the local (non tgui-core) Button component,
+ * which renders FontAwesome icons directly inside the button.
  */
 
 @use '../base.scss';
@@ -43,4 +47,19 @@
 .Button--ellipsis > .Button__content {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+// Delete this if you want to use tgui-core's transparent behavior
+// (transparent buttons have their background turned opaque when selected on bee)
+.Button--color--transparent.Button--selected {
+  --button-color: var(--color-white);
+  background-color: var(--button-background-selected);
+
+  &:hover,
+  &:active {
+    color: var(--button-color);
+    background-color: hsl(
+      from var(--button-background-selected) h s calc(l + var(--adjust-hover))
+    );
+  }
 }

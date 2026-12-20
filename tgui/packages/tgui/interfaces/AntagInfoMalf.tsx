@@ -1,8 +1,8 @@
-import { BooleanLike } from 'common/react';
 import { multiline } from 'common/string';
+import { BlockQuote, Button, Section, Stack } from 'tgui-core/components';
+import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
-import { BlockQuote, Button, Section, Stack } from '../components';
 import { Window } from '../layouts';
 import { Objective, ObjectivePrintout } from './common/Objectives';
 
@@ -158,7 +158,7 @@ const CodewordsSection = (props) => {
 export const AntagInfoMalf = (props) => {
   return (
     <Window width={660} height={530} theme="hackerman">
-      <Window.Content style={{ 'font-family': 'Consolas, monospace' }}>
+      <Window.Content style={{ fontFamily: 'Consolas, monospace' }}>
         <Stack vertical fill>
           <Stack.Item grow>
             <Stack fill>

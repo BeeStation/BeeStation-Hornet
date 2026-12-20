@@ -49,13 +49,13 @@ import './styles/themes/thinktronic-classic.scss';
 import './styles/themes/plant_menu.scss';
 
 import { perf } from 'common/perf';
+import { setupGlobalEvents } from 'tgui-core/events';
+import { captureExternalLinks } from 'tgui-core/links';
 import { setupHotReloading } from 'tgui-dev-server/link/client.cjs';
 
 import { App } from './App';
 import { setGlobalStore } from './backend';
-import { setupGlobalEvents } from './events';
 import { setupHotKeys } from './hotkeys';
-import { captureExternalLinks } from './links';
 import { render } from './renderer';
 import { configureStore } from './store';
 

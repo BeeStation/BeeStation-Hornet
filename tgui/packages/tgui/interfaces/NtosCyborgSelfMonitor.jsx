@@ -1,16 +1,17 @@
-import { useBackend, useLocalState } from '../backend';
+import { Fragment } from 'react';
 import {
   AnimatedNumber,
   Box,
   Button,
   Flex,
-  Fragment,
   LabeledList,
   ProgressBar,
   Section,
   Slider,
   Tabs,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend, useLocalState } from '../backend';
 import { NtosWindow } from '../layouts';
 import { sanitizeText } from '../sanitize';
 

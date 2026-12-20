@@ -2,7 +2,7 @@
 	title = JOB_NAME_SCIENTIST
 	description = "Engage in Xenobiology, Xenoarchaeology, Nanites, and Toxins; research new technology; and upgrade the machine parts around the station."
 	department_for_prefs = DEPARTMENT_NAME_SCIENCE
-	department_head = list(JOB_NAME_RESEARCHDIRECTOR)
+	department_head_for_prefs = JOB_NAME_RESEARCHDIRECTOR
 	supervisors = "the research director"
 	faction = FACTION_STATION
 	dynamic_spawn_group = JOB_SPAWN_GROUP_DEPARTMENT

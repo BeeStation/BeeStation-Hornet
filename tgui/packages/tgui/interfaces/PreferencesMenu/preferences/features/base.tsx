@@ -111,8 +111,7 @@ export function TextInput(props: FeatureValueProps<string, string>) {
   return (
     <Input
       value={value}
-      updateOnPropsChange
-      onChange={(e, newValue) => handleSetValue(newValue)}
+      onBlur={(newValue) => handleSetValue(newValue)}
       width="100%"
     />
   );

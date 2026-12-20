@@ -1,7 +1,4 @@
-import { classes } from 'common/react';
 import { map } from 'es-toolkit/compat';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
@@ -9,7 +6,10 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from '../components';
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 
 export const ChemReactionChamber = (props) => {
@@ -37,9 +37,9 @@ export const ChemReactionChamber = (props) => {
               <td colSpan="2" className="LabeledList__cell">
                 <Input
                   fluid
-                  value=""
+                  value={reagentName}
                   placeholder="Reagent Name"
-                  onInput={(e, value) => setReagentName(value)}
+                  onChange={(value) => setReagentName(value)}
                 />
               </td>
               <td
@@ -55,7 +55,8 @@ export const ChemReactionChamber = (props) => {
                   step={1}
                   stepPixelSize={3}
                   width="39px"
-                  onDrag={(value) => setReagentQuantity(value)}
+                  tickWhileDragging
+                  onChange={(value) => setReagentQuantity(value)}
                 />
                 <Box inline mr={1} />
                 <Button

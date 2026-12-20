@@ -82,13 +82,11 @@ export function MultiNameInput(props: MultiNameProps) {
                               <Stack.Item grow>
                                 <Button.Input
                                   fluid
-                                  currentValue={props.names[key]}
-                                  onCommit={(_, value) =>
+                                  value={props.names[key]}
+                                  onCommit={(value) =>
                                     handleUpdateName(key, value)
                                   }
-                                >
-                                  {props.names[key]}
-                                </Button.Input>
+                                />
                               </Stack.Item>
                               {!!name.can_randomize && (
                                 <Stack.Item>
@@ -131,8 +129,8 @@ export function NameInput(props: NameInputProps) {
     null,
   );
   const editing = lastNameBeforeEdit === props.name;
-  // tgui-core 2.x Input fires onChange on Enter and again on the blur that
-  // Enter causes, before we re-render. Only commit once per edit.
+  // tgui-core Input fires onBlur after both Enter and Escape (both blur the
+  // field). Commit once per edit, and never after Escape (which cancels).
   const committed = useRef(false);
 
   function updateName(value: string) {
@@ -180,8 +178,9 @@ export function NameInput(props: NameInputProps) {
             <Input
               autoSelect
               fluid
-              onChange={(_, value) => updateName(value)}
+              onBlur={(value) => updateName(value)}
               onEscape={() => {
+                committed.current = true;
                 setLastNameBeforeEdit(null);
               }}
               value={props.name}

@@ -12,7 +12,7 @@ import {
   Input,
   Section,
   Stack,
-} from 'tgui/components';
+} from 'tgui-core/components';
 
 import {
   moveChatPageLeft,
@@ -34,7 +34,7 @@ export const ChatPageSettings = (props) => {
           <Input
             width="100%"
             value={page.name}
-            onChange={(e, value) =>
+            onBlur={(value) =>
               dispatch(
                 updateChatPage({
                   pageId: page.id,
