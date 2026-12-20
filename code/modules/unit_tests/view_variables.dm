@@ -137,6 +137,13 @@
 		TEST_ASSERT(findtext(subject.vv_get_var(field, VV_APPEARANCE_EDITORS), "\[Filteriffic\]") && !findtext(subject.vv_get_var(field), "Filteriffic"), "Incorrect filter editor visibility")
 	TEST_ASSERT(findtext(debug_variable("color", "#123456", 0, subject, display_flags = VV_APPEARANCE_EDITORS), "\[Color Editor\]"), "Missing color editor")
 	TEST_ASSERT(findtext(subject.vv_get_var("transform", VV_TRANSFORM_CONTROLS), "rot_ccw"), "Mob VV lost transform controls")
+	var/obj/item/organ/heart = subject.get_organ_slot(ORGAN_SLOT_HEART)
+	html = vv_render_summary_rows(subject.get_vv_summary_data(), subject)
+	TEST_ASSERT(findtext(html, "summary_edit=damage;summary_ref=[REF(heart)]'>\[[heart.damage]/[heart.maxHealth]\]") && subject.vv_summary_target(REF(heart)) == heart, "Missing heart damage action")
+	TEST_ASSERT(findtext(html, "summary_ref=[REF(subject.reagents)]"), "Missing internal reagent target")
+	for(var/command in list("Add", "Remove", "Clear", "Max Vol", "Temp"))
+		TEST_ASSERT(findtext(html, "\[[command]\]"), "Missing reagent command [command]")
+	TEST_ASSERT(!findtext(subject.get_vv_grand_summary(), "summary_edit"), "Unexpected controls in plain summary")
 	subject.atom_integrity = null
 	TEST_ASSERT(!findtext(subject.get_vv_grand_summary(), "Integrity:"), "Missing integrity must be omitted")
 	var/obj/item/card/id/card = allocate(/obj/item/card/id)
@@ -183,7 +190,9 @@
 	TEST_ASSERT(!findtext(vv_render_location(movable_target, FALSE, TRUE), VV_HK_MOVE), "Movement requires varedit")
 	var/datum/gas_mixture/turf/saved_air = floor_tile.air
 	TEST_ASSERT(findtext(floor_tile.get_vv_grand_summary(), "Turf atmosphere"), "Missing turf air")
+	TEST_ASSERT(findtext(vv_render_summary_rows(floor_tile.get_vv_summary_data(), floor_tile), "target=[REF(floor_tile)];summary_edit=gas;summary_ref=[REF(saved_air)]"), "Turf gas editor lost its owner")
 	floor_tile.air = null
+	TEST_ASSERT(!floor_tile.vv_summary_target(REF(saved_air)), "Detached turf air still editable")
 	html = floor_tile.get_vv_grand_summary()
 	floor_tile.air = saved_air
 	TEST_ASSERT(findtext(html, "Integrity") && !findtext(html, "Turf atmosphere"), "Invalid airless turf summary")
@@ -193,6 +202,13 @@
 	TEST_ASSERT(findtext(html, "Internal atmosphere") && findtext(html, "Internal atmosphere") < findtext(html, "Pipe Node 1") && findtext(html, "Pipe Node 4"), "Missing or misplaced tank ports")
 
 	var/datum/gas_mixture/mixture = allocate(/datum/gas_mixture)
+	html = vv_summary_controls(mixture, mixture)
+	TEST_ASSERT(findtext(html, "\[Add Gas\]") && findtext(html, "\[Temp\]") && findtext(html, "\[Clear\]"), "Missing atmosphere actions")
+	var/datum/gas_mixture/immutable/space/vacuum = allocate(/datum/gas_mixture/immutable/space)
+	TEST_ASSERT(!vv_summary_controls(vacuum, vacuum), "Immutable atmosphere was editable")
+	html = vv_render_summary_rows(tank.get_vv_summary_data(), tank)
+	TEST_ASSERT(findtext(html, "summary_ref=[REF(tank.air_contents)]") && findtext(html, "summary_ref=[REF(tank.airs[1])]"), "Missing internal or pipe gas editor")
+	TEST_ASSERT(tank.vv_summary_target(REF(tank.airs[1])) == tank.airs[1] && !tank.vv_summary_target(REF(mixture)), "Tank accepted an unrelated mixture or lost its pipe node")
 	mixture.assert_gas(/datum/gas/oxygen)
 	TEST_ASSERT_EQUAL(mixture.total_moles(), 0, "Asserting oxygen should not add any moles")
 	TEST_ASSERT(findtext(mixture.get_vv_grand_summary(), "0 mol (0%)"), "Asserted empty gas did not render")
@@ -205,6 +221,19 @@
 	headset.keyslot = initial(headset.keyslot)
 	headset.keyslot2 = initial(headset.keyslot2)
 	TEST_ASSERT(length(headset.get_vv_summary_data()), "Headset with default key paths should still have a summary")
+
+	var/obj/item/stock_parts/cell/cell = allocate(/obj/item/stock_parts/cell)
+	var/obj/machinery/power/apc/apc = allocate(/obj/machinery/power/apc/directional/north)
+	apc.set_cell(cell)
+	html = vv_render_summary_rows(apc.get_vv_summary_data(), apc)
+	TEST_ASSERT(findtext(html, "target=[REF(apc)];summary_edit=charge;summary_ref=[REF(cell)]") && apc.vv_summary_target(REF(cell)) == cell, "Missing APC cell controls")
+	apc.set_cell(null)
+	TEST_ASSERT(!apc.vv_summary_target(REF(cell)), "Detached APC cell still editable")
+	var/obj/machinery/power/smes/smes = allocate(/obj/machinery/power/smes, floor_tile)
+	for(var/atom/device in list(cell, smes))
+		html = vv_summary_controls(device, device)
+		for(var/command in list("Set Charge", "Full", "Empty", "Set Max"))
+			TEST_ASSERT(findtext(html, "\[[command]\]"), "Missing power command [command] for [device.type]")
 
 	var/obj/machinery/machine = allocate(/obj/machinery)
 	var/datum/stock_part/part = GLOB.stock_part_datums[/datum/stock_part/capacitor/adv]

@@ -1,15 +1,20 @@
-/// Only the renderer emits HTML. Overrides supply plain text rows or titled groups of rows.
+/// Only the renderer emits HTML. Rows can include a datum for a renderer-defined editor.
 /datum/proc/get_vv_grand_summary(summary_open = FALSE, client/viewer)
 	SHOULD_NOT_OVERRIDE(TRUE)
 	var/list/rows = get_vv_summary_data()
 	var/atom_info = isatom(src) && !isarea(src) ? vv_render_atom_summary(src, viewer) : ""
 	if(length(rows) || atom_info)
-		return "<details[summary_open ? " open" : ""]><summary>Summary</summary><ul class='data-column'>[atom_info][vv_render_summary_rows(rows)]</ul></details>"
+		var/datum/editor_owner = viewer?.holder && viewer == usr?.client && check_rights_for(viewer, R_VAREDIT) ? src : null
+		return "<details[summary_open ? " open" : ""]><summary>Summary</summary><ul class='data-column'>[atom_info][vv_render_summary_rows(rows, editor_owner)][vv_summary_controls(editor_owner, src)]</ul></details>"
 
 /// Append a group without flattening it into the parent list.
-/proc/vv_summary_group(list/rows, title, list/children)
+/proc/vv_summary_group(list/rows, title, list/children, datum/editor)
 	if(length(children))
-		rows += list(list(title, children))
+		rows += list(list(title, children, editor))
+
+/proc/vv_summary_mixture(list/rows, title, datum/gas_mixture/mixture)
+	if(!QDELETED(mixture))
+		vv_summary_group(rows, title, mixture.get_vv_summary_data(), mixture)
 
 /proc/vv_summary_text(value)
 	var/encoded = replacetext(html_encode(html_decode("[value]")), "=", "&#61;")
@@ -116,13 +121,20 @@
 	if(!QDELETED(src))
 		usr.client?.vv_show_variables(src)
 
-/proc/vv_render_summary_rows(list/rows)
+/proc/vv_render_summary_rows(list/rows, datum/editor_owner)
 	var/list/output = list()
 	for(var/row in rows)
+		if(istype(row, /obj/item/organ))
+			var/obj/item/organ/organ = row
+			var/damage = vv_summary_text("[organ.damage]/[organ.maxHealth]")
+			if(editor_owner && !QDELETED(organ))
+				damage = vv_summary_link(editor_owner, organ, "damage", damage)
+			output += "<li>[vv_summary_text(organ.name)] [damage][organ.organ_flags & ORGAN_FAILING ? " (FAILED)" : ""]</li>"
+			continue
 		var/label = islist(row) ? row[1] : row
 		output += "<li>[vv_summary_text(label)]"
 		if(islist(row))
-			output += "<ul>[vv_render_summary_rows(row[2])]</ul>"
+			output += "<ul>[vv_render_summary_rows(row[2], editor_owner)][vv_summary_controls(editor_owner, row[3])]</ul>"
 		output += "</li>"
 	return output.Join()
 
@@ -183,7 +195,7 @@
 	. = list()
 	if(!isnull(atom_integrity))
 		. += "Integrity: [atom_integrity]/[max_integrity]"
-	vv_summary_group(., "Internal reagents", reagents?.get_vv_summary_data())
+	vv_summary_group(., "Internal reagents", reagents?.get_vv_summary_data(), reagents)
 	if(!isnull(fingerprintslast))
 		. += "Last fingerprint: [fingerprintslast]"
 	var/list/prints = list()
@@ -275,7 +287,7 @@
 	vv_summary_group(., "DNA", dna?.get_vv_summary_data())
 	var/list/organs = list()
 	for(var/obj/item/organ/organ in internal_organs)
-		organs += "[organ.name] [organ.damage]/[organ.maxHealth][organ.organ_flags & ORGAN_FAILING ? " (FAILED)" : ""]"
+		organs += organ
 	vv_summary_group(., "Organs", organs)
 
 /datum/dna/get_vv_summary_data()
@@ -319,38 +331,38 @@
 
 /turf/open/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Turf atmosphere", air?.get_vv_summary_data())
+	vv_summary_mixture(., "Turf atmosphere", air)
 
 /obj/machinery/portable_atmospherics/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Internal atmosphere", air_contents?.get_vv_summary_data())
-	vv_summary_group(., "Holding tank", holding?.air_contents?.get_vv_summary_data())
+	vv_summary_mixture(., "Internal atmosphere", air_contents)
+	vv_summary_mixture(., "Holding tank", holding?.air_contents)
 
 /obj/machinery/atmospherics/components/get_vv_summary_data()
 	. = ..()
 	if(istype(src, /obj/machinery/atmospherics/components/tank))
 		var/obj/machinery/atmospherics/components/tank/tank = src
-		vv_summary_group(., "Internal atmosphere", tank.air_contents?.get_vv_summary_data())
+		vv_summary_mixture(., "Internal atmosphere", tank.air_contents)
 	var/index = 0
 	for(var/datum/gas_mixture/mixture as anything in airs)
 		index++
-		vv_summary_group(., "Pipe Node [index]", mixture?.get_vv_summary_data())
+		vv_summary_mixture(., "Pipe Node [index]", mixture)
 
 /obj/item/tank/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Internal atmosphere", air_contents?.get_vv_summary_data())
+	vv_summary_mixture(., "Internal atmosphere", air_contents)
 
 /obj/item/latexballon/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Internal atmosphere", air_contents?.get_vv_summary_data())
+	vv_summary_mixture(., "Internal atmosphere", air_contents)
 
 /obj/structure/transit_tube_pod/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Internal atmosphere", air_contents?.get_vv_summary_data())
+	vv_summary_mixture(., "Internal atmosphere", air_contents)
 
 /obj/machinery/disposal/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Internal atmosphere", air_contents?.get_vv_summary_data())
+	vv_summary_mixture(., "Internal atmosphere", air_contents)
 
 /datum/reagents/get_vv_summary_data()
 	var/list/chemicals = list()
@@ -429,7 +441,7 @@
 
 /obj/machinery/power/apc/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Cell", cell?.get_vv_summary_data())
+	vv_summary_group(., "Cell", cell?.get_vv_summary_data(), cell)
 
 /datum/stock_part/get_vv_summary_data()
 	return list("[name()] (Tier: [tier])")
@@ -454,3 +466,216 @@
 /obj/item/radio/headset/get_vv_summary_data()
 	. = ..()
 	vv_summary_group(., "Keyslot 2", istype(keyslot2) ? keyslot2.get_vv_summary_data() : null)
+
+/// Action keys and captions are fixed here, never taken from the displayed data.
+/proc/vv_summary_actions(datum/target)
+	if(QDELETED(target))
+		return
+	if(istype(target, /datum/reagents))
+		var/static/list/chemistry = list("add" = "Add", "remove" = "Remove", "clear" = "Clear", "volume" = "Max Vol", "temperature" = "Temp")
+		return chemistry
+	if(istype(target, /datum/gas_mixture) && !istype(target, /datum/gas_mixture/immutable))
+		var/datum/gas_mixture/gas = target
+		if(!islist(gas.moles) || !islist(gas.moles_archive))
+			return
+		var/static/list/atmos = list("gas" = "Add Gas", "temperature" = "Temp", "clear" = "Clear")
+		return atmos
+	if(istype(target, /obj/item/stock_parts/cell) || istype(target, /obj/machinery/power/smes))
+		var/static/list/power = list("charge" = "Set Charge", "full" = "Full", "empty" = "Empty", "capacity" = "Set Max")
+		return power
+
+/proc/vv_summary_link(datum/owner, datum/target, action, caption)
+	return "<a href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(owner)];[VV_HK_SUMMARY_EDIT]=[action];summary_ref=[REF(target)]'>\[[caption]\]</a>"
+
+/proc/vv_summary_controls(datum/owner, datum/target)
+	if(!owner)
+		return
+	var/list/actions = vv_summary_actions(target)
+	if(!length(actions))
+		return
+	var/list/links = list()
+	for(var/action in actions)
+		links += vv_summary_link(owner, target, action, actions[action])
+	return "<li>[links.Join(" ")]</li>"
+
+/// Resolve against the current summary, so a stale ref cannot edit a detached item.
+/datum/proc/vv_summary_target(target_ref)
+	if(QDELETED(src) || !istext(target_ref))
+		return
+	if(target_ref == REF(src))
+		return src
+	if(iscarbon(src))
+		var/mob/living/carbon/carbon = src
+		for(var/obj/item/organ/organ in carbon.internal_organs)
+			if(target_ref == REF(organ))
+				return organ
+	for(var/list/group as anything in get_vv_summary_data())
+		if(islist(group) && group[3] && target_ref == REF(group[3]))
+			return group[3]
+
+/// view_var_Topic checks the client's holder and CheckAdminHref before vv_do_topic.
+/datum/proc/vv_edit_summary(action, target_ref)
+	if(!check_rights(R_VAREDIT))
+		return
+	var/datum/target = vv_summary_target(target_ref)
+	if(QDELETED(target))
+		return
+	var/change
+	if(istype(target, /obj/item/organ) && iscarbon(src) && action == "damage")
+		var/obj/item/organ/organ = target
+		var/value = vv_summary_number("Organ damage", organ.damage)
+		if(isnull(value) || !vv_summary_can_apply(target))
+			return
+		organ.set_organ_damage(value)
+		change = "damage to [value]"
+	else
+		var/list/actions = vv_summary_actions(target)
+		if(!actions || !(action in actions))
+			return
+		if(istype(target, /datum/reagents))
+			change = vv_edit_reagents(target, action)
+		else if(istype(target, /datum/gas_mixture))
+			change = vv_edit_gas(target, action)
+		else
+			change = vv_edit_charge(target, action)
+	if(change)
+		log_admin("[key_name(usr)] edited [target] ([target_ref]) via VV summary of [src]: [change].")
+		if(!QDELETED(src) && usr?.client?.holder)
+			usr.client.vv_show_variables(src)
+
+/datum/proc/vv_summary_can_apply(datum/target)
+	return usr?.client?.holder && check_rights(R_VAREDIT) && !QDELETED(target) && vv_summary_target(REF(target)) == target
+
+/proc/vv_summary_number(prompt, current, minimum = 0)
+	var/value = tgui_input_number(usr, prompt, "Edit VV summary", clamp(current, minimum, INFINITY), INFINITY, minimum, round_value = FALSE)
+	if(IS_FINITE(value) && value >= minimum)
+		return value
+
+/datum/proc/vv_edit_reagents(datum/reagents/chemicals, action)
+	switch(action)
+		if("add", "remove")
+			var/list/options = list()
+			if(action == "add")
+				for(var/path in GLOB.chemical_reagents_list)
+					var/datum/reagent/reagent = GLOB.chemical_reagents_list[path]
+					options["[reagent.name] ([path])"] = path
+			else
+				for(var/datum/reagent/reagent in chemicals.reagent_list)
+					options["[reagent.name] ([reagent.type])"] = reagent.type
+			var/choice = tgui_input_list(usr, "Choose reagent to [action]", "Edit reagents", options)
+			if(!choice || !options[choice] || QDELETED(chemicals))
+				return
+			var/path = options[choice]
+			var/amount = vv_summary_number("Amount in units", action == "add" ? 1 : chemicals.get_reagent_amount(path))
+			if(!amount || !vv_summary_can_apply(chemicals))
+				return
+			if(action == "add")
+				amount = min(amount, chemicals.maximum_volume - chemicals.total_volume)
+				if(amount <= 0 || !chemicals.add_reagent(path, amount))
+					return
+			else
+				amount = min(amount, chemicals.get_reagent_amount(path))
+				if(amount <= 0 || !chemicals.remove_reagent(path, amount))
+					return
+			return "[action] [amount]u of [path]"
+		if("clear")
+			if(tgui_alert(usr, "Clear all reagents?", "Edit reagents", list("Clear", "Cancel")) != "Clear" || !vv_summary_can_apply(chemicals))
+				return
+			chemicals.clear_reagents()
+			return "cleared reagents"
+		if("volume")
+			var/value = vv_summary_number("Maximum volume in units", chemicals.maximum_volume)
+			if(isnull(value) || !vv_summary_can_apply(chemicals))
+				return
+			chemicals.maximum_volume = value
+			return "maximum volume to [value]u"
+		if("temperature")
+			var/value = vv_summary_number("Reagent temperature in K", chemicals.chem_temp, TCMB)
+			if(isnull(value) || !vv_summary_can_apply(chemicals))
+				return
+			chemicals.chem_temp = value
+			chemicals.handle_reactions()
+			return "reagent temperature to [value] K"
+
+/datum/proc/vv_edit_gas(datum/gas_mixture/gas, action)
+	var/gas_path
+	var/value
+	switch(action)
+		if("gas")
+			var/list/options = list()
+			for(var/path, name in GAS_META[META_GAS_NAME])
+				options["[name] ([path])"] = path
+			var/choice = tgui_input_list(usr, "Choose gas", "Add gas", options)
+			if(!choice || !options[choice])
+				return
+			gas_path = options[choice]
+			value = vv_summary_number("Moles to add", 1)
+			if(!value)
+				return
+		if("temperature")
+			value = vv_summary_number("Gas temperature in K", gas.temperature, TCMB)
+			if(isnull(value))
+				return
+		if("clear")
+			if(tgui_alert(usr, "Clear all gases?", "Edit atmosphere", list("Clear", "Cancel")) != "Clear")
+				return
+		else
+			return
+	if(!vv_summary_can_apply(gas) || !vv_summary_actions(gas))
+		return
+	switch(action)
+		if("gas")
+			gas.assert_gas(gas_path)
+			gas.moles[gas_path] += value
+			. = "added [value] mol of [gas_path]"
+		if("temperature")
+			gas.set_temperature(value)
+			. = "gas temperature to [value] K"
+		if("clear")
+			gas.moles.Cut()
+			. = "cleared gases"
+	if(isturf(src))
+		var/turf/location = src
+		location.air_update_turf()
+	else if(istype(src, /obj/machinery/atmospherics/components))
+		var/obj/machinery/atmospherics/components/component = src
+		component.update_parents()
+
+/datum/proc/vv_edit_charge(atom/device, action)
+	var/obj/item/stock_parts/cell/cell = istype(device, /obj/item/stock_parts/cell) ? device : null
+	var/obj/machinery/power/smes/smes = cell ? null : device
+	var/value
+	switch(action)
+		if("charge")
+			value = vv_summary_number("Charge", cell ? cell.charge : smes.charge)
+			if(isnull(value))
+				return
+		if("capacity")
+			value = vv_summary_number("Maximum charge", cell ? cell.maxcharge : smes.capacity)
+			if(!value)
+				return
+		if("empty", "full")
+			value = 0
+		else
+			return
+	if(!vv_summary_can_apply(device))
+		return
+	if(action == "capacity")
+		if(cell)
+			cell.maxcharge = value
+			if(cell.chargerate_divide)
+				cell.chargerate = value / cell.chargerate_divide
+		else
+			smes.capacity = value
+		value = cell ? cell.charge : smes.charge
+	var/maximum = cell ? cell.maxcharge : smes.capacity
+	value = action == "full" ? maximum : clamp(value, 0, maximum)
+	if(cell)
+		cell.charge = value
+	else
+		smes.charge = value
+	device.update_appearance()
+	if(istype(src, /obj/machinery/power/apc))
+		var/obj/machinery/power/apc/apc = src
+		apc.update_appearance()
+	return "[action] (charge [value] / [maximum])"

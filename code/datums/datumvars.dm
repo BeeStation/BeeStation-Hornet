@@ -52,6 +52,9 @@
 /datum/proc/vv_do_topic(list/href_list)
 	if(!usr || !usr.client || !usr.client.holder || !check_rights(NONE))
 		return FALSE			//This is VV, not to be called by anything else.
+	if(href_list[VV_HK_SUMMARY_EDIT])
+		vv_edit_summary(href_list[VV_HK_SUMMARY_EDIT], href_list["summary_ref"])
+		return FALSE
 	return TRUE
 
 /datum/proc/vv_get_header()
