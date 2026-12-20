@@ -12,7 +12,7 @@
 	datum_flags |= DF_VAR_EDITED
 	return TRUE
 
-/datum/proc/vv_get_var(var_name)
+/datum/proc/vv_get_var(var_name, display_flags = NONE)
 	switch(var_name)
 		if (NAMEOF(src, vars))
 			return debug_variable(var_name, list(), 0, src)
@@ -22,7 +22,7 @@
 		value = vars[var_name]
 	catch
 		return "<li>(Disabled) [html_encode(var_name)] = (untrackable)</li>"
-	return debug_variable(var_name, value, 0, src)
+	return debug_variable(var_name, value, 0, src, display_flags = display_flags)
 
 /datum/proc/can_vv_mark()
 	return TRUE

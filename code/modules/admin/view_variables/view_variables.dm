@@ -96,7 +96,7 @@
 			if(holder)
 				try
 					var/summary_open = prefs?.read_player_preference(/datum/preference/toggle/vv_summary_expanded)
-					summary = thing.get_vv_grand_summary(summary_open)
+					summary = thing.get_vv_grand_summary(summary_open, src)
 				catch(var/exception/error)
 					log_runtime("Failed to build VV summary for [type]: [error]")
 		if(STYLE_APPEARANCE)
@@ -217,7 +217,8 @@
 				sorted_names_by_type[type] = var_names
 			for(var/var_name in var_names)
 				if(thing.can_vv_get(var_name))
-					variable_html += thing.vv_get_var(var_name)
+					var/show_controls = var_name == "transform" && isatom(thing) && check_rights_for(src, R_VAREDIT)
+					variable_html += thing.vv_get_var(var_name, show_controls ? VV_TRANSFORM_CONTROLS : NONE)
 		if(STYLE_APPEARANCE)
 			for(var/var_name in GLOB.mirage_appearance.get_var_names())
 				variable_html += GLOB.mirage_appearance.render_row(thing, var_name)

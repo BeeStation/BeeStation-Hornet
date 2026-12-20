@@ -29,6 +29,9 @@
 		var/edit_key = owner_list ? num2text(index, 12) : html_encode(url_encode(name))
 		. = "<li data-v='[edit_key]'>(<a href=# data-a=0>E</a>) (<a href=# data-a=1>C</a>) (<a href=# data-a=2>[owner_list ? "-" : "M"]</a>) "
 
+	if((display_flags & VV_TRANSFORM_CONTROLS) && !is_read_only && !depth && isatom(owner) && name == "transform")
+		item += vv_transform_controls(owner)
+
 	var/name_part = (owner_list && isnum(name)) ? num2text(index, 12) : VV_HTML_ENCODE(name)
 	if(depth || owner_list) //handling keys in assoc lists
 		if(istype(name,/datum))
@@ -52,7 +55,16 @@
 		return span_value("\"[colortext]\" <span class='colorbox' style='background-color:[("#" == colortext[1]) ? "" : "#"][colortext];'>_________</span>")
 
 	if(istext(value))
-		return span_value("\"[VV_HTML_ENCODE(value)]\"")
+		. = span_value("\"[VV_HTML_ENCODE(value)]\"")
+		var/action = vv_preview_kind(value)
+		if(!action || !usr?.client?.holder)
+			return
+		var/url = "byond://?_src_=vars;[HrefToken()];[action]=[url_encode(value)]"
+		if(action == VV_HK_PLAY_SOUND)
+			return "[.] <a href='[url]'>\[Play\]</a> <a href='[url];stop=1'>\[Stop\]</a>"
+		if(check_rights(R_ADMIN | R_DEBUG, FALSE))
+			return "[.] <a href='[url]'>\[View\]</a>"
+		return
 
 	if(isnum(value) && istext(name) && GLOB.bitfields[name])
 		var/list/matching_bitflags = get_matching_bitflags(name, value)
@@ -187,7 +199,45 @@
 				<tr><td>[b]</td><td>[e]</td><td>0</td></tr>
 				<tr><td>[c]</td><td>[f]</td><td>1</td></tr>
 			</tbody>
-			</table></td><td class='rbrak'>&nbsp;</td></tr></tbody></table></span>"} //TODO link to modify_transform wrapper for all matrices
+			</table></td><td class='rbrak'>&nbsp;</td></tr></tbody></table>
+			[vv_readout()]</span>"}
+
+/matrix/proc/vv_readout()
+	if(a == 1 && e == 1 && !b && !c && !d && !f)
+		return "IDENTITY"
+	var/determinant = a * e - b * d
+	var/sx = sqrt(a * a + d * d) * (determinant < 0 ? -1 : 1)
+	var/sy = sqrt(b * b + e * e)
+	var/angle = sx ? arctan(a / sx, -d / sx) : (sy ? arctan(e / sy, b / sy) : 0)
+	var/tags = determinant < 0 ? " FLIPPED" : (!determinant ? " SINGULAR" : "")
+	if(abs(a * b + d * e) > 0.00001 * abs(sx * sy))
+		tags += " SHEARED"
+	return "scale [round(sx, 0.001)]×[round(sy, 0.001)] rot [round(angle, 0.1)]° shift ([c], [f])[tags]"
+
+/proc/vv_transform_controls(atom/target)
+	var/static/list/buttons = list("rot_ccw" = "90°↺", "rot_cw" = "90°↻", "scale_up" = "×2", "scale_down" = "×0.5", "flip_x" = "⇄ Flip X", "flip_y" = "⇅ Flip Y", "reset" = "Reset")
+	var/list/links = list()
+	for(var/action in buttons)
+		links += "<a href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(target)];[VV_HK_QUICK_TRANSFORM]=[action]'>[buttons[action]]</a>"
+	links += VV_HREF_TARGET(target, VV_HK_TEST_MATRIXES, "Tester")
+	return " <span class='vv-transform'>[links.Join(" ")]</span>"
+
+/// The same exact, case-sensitive allowlist applies at render time and on click.
+/proc/vv_preview_kind(path)
+	if(!istext(path))
+		return
+	var/static/regex/log_path = regex(@"^data/logs/[A-Za-z0-9._/-]+\.(log|txt|json|html)$")
+	var/static/regex/audio_path = regex(@"^sound/[A-Za-z0-9._/-]+\.(ogg|wav|mp3|mid)$")
+	var/regex/pattern
+	if(findtextEx(path, "data/logs/", 1, 11) == 1)
+		pattern = log_path
+	else if(findtextEx(path, "sound/", 1, 7) == 1)
+		pattern = audio_path
+	else
+		return
+	if(findtextEx(path, "..") || !pattern.Find(path) || pattern.match != path)
+		return
+	return pattern == log_path ? VV_HK_VIEW_FILE : VV_HK_PLAY_SOUND
 
 /// BYOND stores five RGBA tuples, the last being the additive offset.
 /proc/vv_color_matrix(list/values)

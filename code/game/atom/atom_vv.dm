@@ -160,6 +160,30 @@
 	if(href_list[VV_HK_EDIT_COLOR_MATRIX] && check_rights(R_VAREDIT))
 		usr.client?.open_color_matrix_editor(src)
 
+	if(href_list[VV_HK_QUICK_TRANSFORM] && check_rights(R_VAREDIT) && can_vv_get("transform"))
+		var/action = href_list[VV_HK_QUICK_TRANSFORM]
+		var/matrix/updated = transform ? matrix(transform) : matrix()
+		switch(action)
+			if("rot_cw")
+				updated.Turn(90)
+			if("rot_ccw")
+				updated.Turn(-90)
+			if("scale_up")
+				updated.Scale(2)
+			if("scale_down")
+				updated.Scale(0.5)
+			if("flip_x")
+				updated.Scale(-1, 1)
+			if("flip_y")
+				updated.Scale(1, -1)
+			if("reset")
+				updated = matrix()
+			else
+				return
+		if(vv_edit_var("transform", updated))
+			log_admin("[key_name(usr)] applied [action] to the transform of [src] ([REF(src)])")
+			usr.client.vv_show_variables(src)
+
 	if(href_list[VV_HK_TEST_MATRIXES] && check_rights(R_VAREDIT))
 		usr.client?.open_matrix_tester(src)
 

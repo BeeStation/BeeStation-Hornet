@@ -109,6 +109,9 @@
 #define VV_HK_IRRADIATE "irradiate"
 #define VV_HK_EDIT_FILTERS "edit_filters"
 #define VV_HK_EDIT_COLOR_MATRIX "edit_color_matrix"
+#define VV_HK_VIEW_FILE "vv_view_file"
+#define VV_HK_PLAY_SOUND "vv_play_sound"
+#define VV_HK_QUICK_TRANSFORM "quick_transform"
 #define VV_HK_TEST_MATRIXES "test_matrixes"
 #define VV_HK_EDIT_PARTICLES "edit_particles"
 #define VV_HK_ARMOR_MOD "mod_obj_armor"
@@ -197,6 +200,7 @@
 #define VV_READ_ONLY (1<<1)
 /// The owner is a BYOND special list, which may fail islist().
 #define VV_SPECIAL_LIST_ENTRY (1<<2)
+#define VV_TRANSFORM_CONTROLS (1<<3)
 
 #define VV_LIST_PROTECTED (1) //! Can not vv the list. Doing vv this list is not safe.
 #define VV_LIST_READ_ONLY (2) //! Can vv the list, but can not edit.

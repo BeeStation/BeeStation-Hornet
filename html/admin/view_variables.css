@@ -44,6 +44,16 @@ body {
 	background-repeat: no-repeat;
 }
 
+.vv-transform a {
+	display: inline-block;
+	padding: 1px 4px;
+	margin: 1px 0;
+	border: 1px solid currentColor;
+	border-radius: 3px;
+	font-size: 8pt;
+	text-decoration: none;
+}
+
 table.matrix {
 	border-collapse: collapse; border-spacing: 0;
 	font-size: 7pt;

@@ -1,24 +1,66 @@
 /// Only the renderer emits HTML. Overrides supply plain text rows or titled groups of rows.
-/datum/proc/get_vv_grand_summary(summary_open = FALSE)
+/datum/proc/get_vv_grand_summary(summary_open = FALSE, client/viewer)
 	SHOULD_NOT_OVERRIDE(TRUE)
 	var/list/rows = get_vv_summary_data()
-	if(length(rows))
-		return "<details[summary_open ? " open" : ""]><summary>Summary</summary><ul class='data-column'>[vv_render_summary_rows(rows)]</ul></details>"
+	var/mob_info = ismob(src) ? vv_render_mob_summary(src, viewer) : ""
+	if(length(rows) || mob_info)
+		return "<details[summary_open ? " open" : ""]><summary>Summary</summary><ul class='data-column'>[mob_info][vv_render_summary_rows(rows)]</ul></details>"
 
 /// Append a group without flattening it into the parent list.
 /proc/vv_summary_group(list/rows, title, list/children)
 	if(length(children))
 		rows += list(list(title, children))
 
+/proc/vv_summary_text(value)
+	var/encoded = replacetext(html_encode(html_decode("[value]")), "=", "&#61;")
+	return replacetext(encoded, "\n", "<br>")
+
+/// Build links from the actual subject only. Summary overrides never supply URLs or markup.
+/proc/vv_render_mob_summary(mob/subject, client/viewer)
+	var/interactive = viewer?.holder && viewer == usr?.client
+	var/can_edit = interactive && check_rights_for(viewer, R_VAREDIT)
+	var/turf/location = get_turf(subject)
+	var/area/current_area = get_area(location)
+	var/where = location ? vv_summary_text("[location.x], [location.y], [location.z] ([current_area?.name])") : "nullspace"
+	if(location && interactive && check_rights_for(viewer, R_ADMIN))
+		where = "<a href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[location.x];Y=[location.y];Z=[location.z]'>[where]</a>"
+	else if(location && can_edit)
+		where = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(location)]'>[where]</a>"
+	var/mind_text = vv_summary_text(subject.mind?.name || "(no mind)")
+	if(interactive && subject.mind)
+		mind_text += " <a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(subject.mind)]'>VV</a>"
+	var/client_text = vv_summary_text(subject.client?.key || "(no client)")
+	if(interactive && subject.client)
+		client_text += " <a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(subject.client)]'>VV</a>"
+		client_text += " <a href='byond://?_src_=holder;[HrefToken()];adminplayeropts=[REF(subject)]'>PP</a>"
+	. = "<li>Name: [vv_summary_text(subject.name)]</li><li>Mind: [mind_text]</li><li>Location: [where]</li><li>Client: [client_text]</li>"
+	if(!isliving(subject))
+		return
+	var/mob/living/living = subject
+	var/static/list/labels = list("brute" = "BRUTE", "fire" = "BURN", "toxin" = "TOX", "oxygen" = "OXY", "clone" = "CLONE", "brain" = "BRAIN", "stamina" = "STAM")
+	var/list/damage = list(
+		"brute" = living.getBruteLoss(),
+		"fire" = living.getFireLoss(),
+		"toxin" = living.getToxLoss(),
+		"oxygen" = living.getOxyLoss(),
+		"clone" = living.getCloneLoss(),
+		"brain" = living.getOrganLoss(ORGAN_SLOT_BRAIN),
+		"stamina" = living.stamina?.loss || 0,
+	)
+	var/list/parts = list()
+	for(var/kind in damage)
+		var/amount = vv_summary_text(damage[kind])
+		var/label = "[labels[kind]] [amount]"
+		if(can_edit && (kind != "stamina" || living.stamina))
+			label = "<a href='byond://?_src_=vars;[HrefToken()];mobToDamage=[REF(living)];adjustDamage=[kind]'>[labels[kind]] <span id='summary-[kind]'>[amount]</span></a>"
+		parts += label
+	. += "<li>Damage: [parts.Join(" | ")]</li>"
+
 /proc/vv_render_summary_rows(list/rows)
 	var/list/output = list()
 	for(var/row in rows)
 		var/label = islist(row) ? row[1] : row
-		// Names can already contain entities. Decode once, then encode all text, including group titles.
-		// Encode equals signs too so pasted attributes can't resemble VV controls in the source.
-		var/encoded = replacetext(html_encode(html_decode("[label]")), "=", "&#61;")
-		encoded = replacetext(encoded, "\n", "<br>")
-		output += "<li>[encoded]"
+		output += "<li>[vv_summary_text(label)]"
 		if(islist(row))
 			output += "<ul>[vv_render_summary_rows(row[2])]</ul>"
 		output += "</li>"
@@ -78,7 +120,9 @@
 	))
 
 /atom/get_vv_summary_data()
-	. = list("Integrity: [atom_integrity]/[max_integrity]")
+	. = list()
+	if(!isnull(atom_integrity))
+		. += "Integrity: [atom_integrity]/[max_integrity]"
 	vv_summary_group(., "Internal reagents", reagents?.get_vv_summary_data())
 	if(!isnull(fingerprintslast))
 		. += "Last fingerprint: [fingerprintslast]"
@@ -87,16 +131,61 @@
 		prints += "[print_key]\n[print_value]"
 	vv_summary_group(., "Hidden prints", prints)
 
-/mob/get_vv_summary_data()
+/proc/vv_access_names(list/codes)
+	var/list/names = list()
+	for(var/code in codes)
+		if(isnum(code))
+			names += "[get_access_desc(code)] ([code])"
+	return names.Join(", ")
+
+/obj/get_vv_summary_data()
 	. = ..()
-	var/turf/location = get_turf(src)
-	var/area/current_area = get_area(location)
-	. += list(
-		"Name: [name]",
-		"Mind: [mind?.name || "(no mind)"]",
-		"Location: [location ? "[location.x], [location.y], [location.z] ([current_area?.name])" : "nullspace"]",
-		"Client: [client?.key || "(no client)"]",
+	// Match gen_access() without initializing or changing the object's access lists.
+	var/list/required = req_access || text2access(req_access_txt)
+	var/list/one_of = req_one_access || text2access(req_one_access_txt)
+	if(length(required))
+		. += "Access (all): [vv_access_names(required)]"
+	if(length(one_of))
+		. += "Access (any): [vv_access_names(one_of)]"
+
+/mob/living/silicon/robot/get_vv_summary_data()
+	. = ..()
+	if(length(req_access))
+		. += "Access (all): [vv_access_names(req_access)]"
+
+/obj/item/card/id/get_vv_summary_data()
+	. = ..()
+	. += "Registered to: [registered_name || "(unregistered)"] | Assignment: [assignment || "(none)"]"
+	var/list/granted = GetAccess()
+	if(length(granted))
+		. += "Granted access: [vv_access_names(granted)]"
+
+/obj/machinery/door/airlock/get_vv_summary_data()
+	. = ..()
+	. += "[density ? "Closed" : "Open"] | Bolted: [locked ? "yes" : "no"] | Welded: [welded ? "yes" : "no"]"
+	. += "Panel: [panel_open ? "open" : "closed"] | Cut wires: [wires?.cut_wires?.Join(", ") || "none"]"
+
+/obj/item/xenoartifact/get_vv_summary_data()
+	. = ..()
+	var/datum/component/xenoartifact/artifact = GetComponent(/datum/component/xenoartifact)
+	if(!artifact)
+		. += "Artifact: no trait component"
+		return
+	var/list/details = list(
+		"Activation: [(artifact.use_cooldown_timer || artifact.cooldown_override) ? "on cooldown" : "ready"] | Targets: [length(artifact.targets)]",
+		"Strength: [artifact.trait_strength] | Instability: [artifact.instability]",
+		"Calibrated: [artifact.calibrated ? "yes" : "no"] | Calcified: [artifact.calcified ? "yes" : "no"]",
 	)
+	var/points = 0
+	for(var/category in artifact.traits_catagories)
+		var/list/traits = list()
+		for(var/datum/xenoartifact_trait/trait in artifact.traits_catagories[category])
+			points += trait.discovery_reward
+			traits += "[trait.label_desc || trait.label_name || trait.material_desc || trait.type] ([trait.discovery_reward] pts)"
+		var/title = category == TRAIT_PRIORITY_ACTIVATOR ? "Triggers" : "[capitalize(category)] traits"
+		vv_summary_group(details, title, traits)
+	details += "Potential discovery points: [points]"
+	vv_summary_group(., "Artifact: [artifact.artifact_material?.name || "unknown"]", details)
 
 /mob/living/get_vv_summary_data()
 	. = ..()
@@ -118,7 +207,6 @@
 
 /mob/living/carbon/get_vv_summary_data()
 	. = ..()
-	. += "Damage: BRUTE [getBruteLoss()] | BURN [getFireLoss()] | TOX [getToxLoss()] | OXY [getOxyLoss()] | CLONE [getCloneLoss()] | STAM [stamina?.loss || 0]"
 	vv_summary_group(., "DNA", dna?.get_vv_summary_data())
 	var/list/organs = list()
 	for(var/obj/item/organ/organ in internal_organs)

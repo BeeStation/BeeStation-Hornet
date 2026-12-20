@@ -1,4 +1,22 @@
 /datum/unit_test/view_variables/Run()
+	for(var/path in list("data/logs/round-1/dd.log", "data/logs/log.txt", "data/logs/test.json", "data/logs/page.html"))
+		TEST_ASSERT_EQUAL(vv_preview_kind(path), VV_HK_VIEW_FILE, "Valid log rejected: [path]")
+	for(var/path in list("sound/a.ogg", "sound/sub-dir/a.wav", "sound/a.mp3", "sound/a.mid"))
+		TEST_ASSERT_EQUAL(vv_preview_kind(path), VV_HK_PLAY_SOUND, "Valid sound rejected: [path]")
+	for(var/path in list("../dbconfig.txt", "data/logs/../dbconfig.txt", "data/logs/ab..cd.log", "data/logs/a\\b.log", "data/logs/C:foo.txt", "data/logs/a.log\n", "data/logs/x.ogg", "sound/../a.wav", "sound/a.ogg?x", "sound/a.log", "sound/a\tb.mid", "sound/<x>.ogg"))
+		TEST_ASSERT(!vv_preview_kind(path), "Unsafe preview path: [path]")
+
+	var/matrix/transform_test = matrix()
+	TEST_ASSERT_EQUAL(transform_test.vv_readout(), "IDENTITY", "Identity readout")
+	transform_test.Turn(90)
+	TEST_ASSERT(findtext(transform_test.vv_readout(), "rot 90"), "Clockwise rotation readout")
+	transform_test.Scale(-1, 1)
+	TEST_ASSERT(findtext(transform_test.vv_readout(), "FLIPPED"), "Missing flip")
+	transform_test = matrix(1, 2, 0, 0, 0, 0)
+	TEST_ASSERT(findtext(transform_test.vv_readout(), "SINGULAR") && findtext(transform_test.vv_readout(), "SHEARED"), "Missing singular shear")
+	var/obj/target = allocate(/obj)
+	TEST_ASSERT(findtext(target.vv_get_var("transform", VV_TRANSFORM_CONTROLS), "rot_ccw") && !findtext(target.vv_get_var("transform"), "rot_ccw"), "Unexpected transform controls")
+
 	var/special_text = "\"'<tag>&%+#= é"
 	var/row = debug_variable(special_text, special_text, 0, src)
 	TEST_ASSERT(findtext(row, "data-v='[html_encode(url_encode(special_text))]'"), "Missing encoded edit key")
@@ -85,6 +103,25 @@
 		TEST_ASSERT(!findtext(html, unsafe), "Unsafe summary fragment [unsafe]")
 	subject.name = html_encode("<already encoded>")
 	TEST_ASSERT(findtext(subject.get_vv_grand_summary(), html_encode("<already encoded>")), "Double-encoded name")
+
+	TEST_ASSERT(findtext(subject.vv_get_var("transform", VV_TRANSFORM_CONTROLS), "rot_ccw"), "Mob VV lost transform controls")
+	subject.atom_integrity = null
+	TEST_ASSERT(!findtext(subject.get_vv_grand_summary(), "Integrity:"), "Missing integrity must be omitted")
+	var/obj/item/card/id/card = allocate(/obj/item/card/id)
+	card.access = list(ACCESS_SECURITY)
+	card.req_one_access = list(ACCESS_BRIG)
+	html = card.get_vv_grand_summary()
+	TEST_ASSERT(findtext(html, "Security ([ACCESS_SECURITY])") && findtext(html, "Access (any): [get_access_desc(ACCESS_BRIG)]"), "Missing access descriptions")
+	var/obj/machinery/door/airlock/door = allocate(/obj/machinery/door/airlock)
+	door.locked = TRUE
+	door.req_access = list(ACCESS_SECURITY)
+	html = door.get_vv_grand_summary()
+	TEST_ASSERT(findtext(html, "Bolted: yes") && findtext(html, "Access (all): Security"), "Airlock missing bolts or required access")
+	var/obj/item/xenoartifact/artifact = allocate(/obj/item/xenoartifact/tutorial)
+	html = artifact.get_vv_grand_summary()
+	TEST_ASSERT(findtext(html, "Triggers") && findtext(html, "Major traits") && findtext(html, "Bestialized") && findtext(html, "Potential discovery points"), "Missing artifact traits")
+	var/obj/item/xenoartifact/bare = allocate(/obj/item/xenoartifact/no_traits)
+	TEST_ASSERT(findtext(bare.get_vv_grand_summary(), "no trait component"), "Missing bare artifact fallback")
 
 	var/obj/item/pen/pen = allocate(/obj/item/pen)
 	pen.add_hiddenprint_list(list("<key>" = "<value>"))

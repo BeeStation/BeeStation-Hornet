@@ -3,6 +3,24 @@
 /client/proc/view_var_Topic(href, href_list, hsrc)
 	if( (usr.client != src) || !src.holder || !holder.CheckAdminHref(href, href_list))
 		return
+	// These previews have no target datum. Never fall through to edit actions.
+	if(href_list[VV_HK_VIEW_FILE])
+		var/path = href_list[VV_HK_VIEW_FILE]
+		if(!check_rights(R_ADMIN | R_DEBUG) || vv_preview_kind(path) != VV_HK_VIEW_FILE || !fexists(path))
+			return
+		var/log_file = file(path)
+		var/content = length(log_file) > 128 * 1024 ? "Log exceeds 128 KiB. Preview truncated." : file2text(log_file)
+		src << browse("<html><body><b>[html_encode(path)]</b><pre style='white-space:pre-wrap;overflow-wrap:anywhere'>[html_encode(content)]</pre></body></html>", "window=vv_log;size=850x600")
+		return
+	if(href_list[VV_HK_PLAY_SOUND])
+		var/path = href_list[VV_HK_PLAY_SOUND]
+		if(vv_preview_kind(path) != VV_HK_PLAY_SOUND || !fexists(path))
+			return
+		if(href_list["stop"] == "1")
+			SEND_SOUND(usr, sound(null, channel = CHANNEL_VV_PREVIEW))
+		else
+			SEND_SOUND(usr, sound(path, channel = CHANNEL_VV_PREVIEW))
+		return
 	var/target = GET_VV_TARGET
 	var/vv_refresh_target /// If this var has a reference, vv window will be auto-refreshed
 
@@ -138,6 +156,8 @@
 					L.adjustCloneLoss(amount)
 					newamt = L.getCloneLoss()
 				if("stamina")
+					if(!L.stamina)
+						return
 					L.stamina.adjust(-amount)
 					newamt = L.stamina.current
 				else
@@ -150,3 +170,5 @@
 				log_admin(log_msg)
 				admin_ticket_log(L, "<font color='blue'>[log_msg]</font>")
 				vv_update_display(L, Text, "[newamt]")
+				// The header displays current stamina, the summary displays stamina loss.
+				vv_update_display(L, "summary-[Text]", vv_summary_text(Text == "stamina" ? L.stamina.loss : newamt))
