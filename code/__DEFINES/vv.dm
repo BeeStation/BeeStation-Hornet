@@ -114,6 +114,7 @@
 #define VV_HK_SUMMARY_JUMP "summary_jump"
 #define VV_HK_MOVE "vv_move"
 #define VV_HK_PLAY_SOUND "vv_play_sound"
+#define VV_HK_SUMMARY_QUICK "summary_quick"
 #define VV_HK_SUMMARY_EDIT "summary_edit"
 #define VV_HK_QUICK_TRANSFORM "quick_transform"
 #define VV_HK_TEST_MATRIXES "test_matrixes"

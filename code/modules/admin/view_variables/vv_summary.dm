@@ -5,17 +5,9 @@
 	var/atom_info = isatom(src) && !isarea(src) ? vv_render_atom_summary(src, viewer) : ""
 	var/interactive = viewer?.holder && viewer == usr?.client
 	if(length(rows) || atom_info || interactive)
-		var/quick = interactive ? vv_summary_quick(src, check_rights_for(viewer, R_ADMIN | R_VAREDIT)) : ""
+		var/quick = interactive ? vv_summary_quick(src, viewer.holder.rank.rights) : ""
 		var/datum/editor_owner = interactive && check_rights_for(viewer, R_VAREDIT) ? src : null
 		return "<details[summary_open ? " open" : ""]><summary>Summary</summary><ul class='data-column'>[quick][atom_info][vv_render_summary_rows(rows, editor_owner)][vv_summary_controls(editor_owner, src)]</ul></details>"
-
-/proc/vv_summary_quick(datum/target, can_speak)
-	var/list/links = list(VV_HREF_TARGET(target, VV_HK_CALLPROC, "\[Call Proc\]"))
-	if(can_speak && ismovable(target))
-		links += vv_summary_link(target, target, "say", "Say")
-		if(isliving(target))
-			links += vv_summary_link(target, target, "emote", "Emote")
-	return "<li>Quick: [links.Join(" ")]</li>"
 
 /// Append a group without flattening it into the parent list.
 /proc/vv_summary_group(list/rows, title, list/children, datum/editor)
@@ -534,20 +526,6 @@
 
 /// view_var_Topic checks the client's holder and CheckAdminHref before vv_do_topic.
 /datum/proc/vv_edit_summary(action, target_ref, gas_type)
-	if(action == "say" || action == "emote")
-		if(!check_rights(R_ADMIN | R_VAREDIT) || QDELETED(src) || !ismovable(src) || (action == "emote" && !isliving(src)))
-			return
-		var/message = tgui_input_text(usr, "What should [src] [action]?", "VV summary", max_length = MAX_MESSAGE_LEN)
-		if(!message || QDELETED(src) || !usr?.client?.holder || !check_rights(R_ADMIN | R_VAREDIT))
-			return
-		log_admin("[key_name(usr)] used VV [action] on [src] ([REF(src)]): [vv_summary_text(message)]")
-		if(action == "say")
-			var/atom/movable/speaker = src
-			speaker.say(html_decode(message), forced = "admin speech")
-		else
-			var/mob/living/actor = src
-			actor.emote("me", EMOTE_AUDIBLE, html_encode(html_decode(message)), intentional = TRUE)
-		return
 	if(!check_rights(R_VAREDIT))
 		return
 	var/datum/target = vv_summary_target(target_ref)

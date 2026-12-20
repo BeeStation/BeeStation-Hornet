@@ -16,6 +16,9 @@ body {
 }
 
 
+#vv-quick > a {
+	white-space: nowrap;
+}
 .vv-tooltip {
 	display: none;
 	position: fixed;

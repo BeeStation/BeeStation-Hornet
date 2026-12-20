@@ -496,6 +496,21 @@
 				tooltip.style.left = Math.max(0, Math.min(event.clientX + 12, window.innerWidth - tooltip.offsetWidth)) + "px";
 				tooltip.style.top = Math.max(0, Math.min(event.clientY + 16, window.innerHeight - tooltip.offsetHeight)) + "px";
 			}
+			var quick = document.querySelector("body > details > ul > li#vv-quick");
+			if (quick) {
+				var quickTips = JSON.parse(quick.getAttribute("data-tips"));
+				quick.addEventListener("mouseover", function(event) {
+					var link = event.target;
+					if (link.tagName !== "A" || link.parentNode !== quick) return;
+					var key = link.getAttribute("data-q");
+					if (!Object.prototype.hasOwnProperty.call(quickTips, key)) return;
+					tooltip.textContent = quickTips\[key];
+					tooltip.style.display = "block";
+					moveTooltip(event);
+				});
+				quick.addEventListener("mousemove", moveTooltip);
+				quick.addEventListener("mouseout", hideTooltip);
+			}
 			vars.addEventListener("mousemove", moveTooltip);
 			vars.addEventListener("mouseout", hideTooltip);
 			window.addEventListener("scroll", hideTooltip, true);

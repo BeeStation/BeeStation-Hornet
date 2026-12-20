@@ -25,7 +25,7 @@
 	var/vv_refresh_target /// If this var has a reference, vv window will be auto-refreshed
 
 	var/vv_page = text2num(href_list["vv_page"])
-	if(!href_list["dmlist_origin_ref"])
+	if(!href_list["dmlist_origin_ref"] && !href_list[VV_HK_SUMMARY_QUICK])
 		vv_do_basic(target, href_list)
 	// for non-standard special list
 	if(href_list["dmlist_origin_ref"])
@@ -52,6 +52,8 @@
 	else if(istype(target, /datum))
 		var/datum/D = target
 		D.vv_do_topic(href_list)
+		if(href_list[VV_HK_SUMMARY_QUICK])
+			return
 
 	// if there is no `href_list["target"]`, we check `href_list["Vars"]` to see if we want see it
 	if(!target && !vv_refresh_target)

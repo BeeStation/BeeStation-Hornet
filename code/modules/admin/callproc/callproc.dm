@@ -151,6 +151,8 @@ GLOBAL_PROTECT(LastAdminCalledProc)
 	if(!lst)
 		return
 
+	if(usr?.client != src || !check_rights(R_DEBUG))
+		return
 	if(!A || !is_valid_src(A))
 		to_chat(usr, span_warning("Error: callproc_datum(): owner of proc no longer exists."))
 		return
