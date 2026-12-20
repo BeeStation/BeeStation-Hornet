@@ -1,9 +1,9 @@
 /// Only the renderer emits HTML. Overrides supply plain text rows or titled groups of rows.
-/datum/proc/get_vv_grand_summary()
+/datum/proc/get_vv_grand_summary(summary_open = FALSE)
 	SHOULD_NOT_OVERRIDE(TRUE)
 	var/list/rows = get_vv_summary_data()
 	if(length(rows))
-		return "<details><summary>Summary</summary><ul class='data-column'>[vv_render_summary_rows(rows)]</ul></details>"
+		return "<details[summary_open ? " open" : ""]><summary>Summary</summary><ul class='data-column'>[vv_render_summary_rows(rows)]</ul></details>"
 
 /// Append a group without flattening it into the parent list.
 /proc/vv_summary_group(list/rows, title, list/children)

@@ -95,7 +95,8 @@
 			header = thing.vv_get_header()
 			if(holder)
 				try
-					summary = thing.get_vv_grand_summary()
+					var/summary_open = prefs?.read_player_preference(/datum/preference/toggle/vv_summary_expanded)
+					summary = thing.get_vv_grand_summary(summary_open)
 				catch(var/exception/error)
 					log_runtime("Failed to build VV summary for [type]: [error]")
 		if(STYLE_APPEARANCE)

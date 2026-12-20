@@ -56,3 +56,12 @@
 
 /datum/preference/toggle/combohud_lighting/is_accessible(datum/preferences/preferences, ignore_page)
 	return ..() && is_admin(preferences.parent)
+
+/datum/preference/toggle/vv_summary_expanded
+	category = PREFERENCE_CATEGORY_GAME_PREFERENCES
+	db_key = "vv_summary_expanded"
+	preference_type = PREFERENCE_PLAYER
+	default_value = FALSE
+
+/datum/preference/toggle/vv_summary_expanded/is_accessible(datum/preferences/preferences, ignore_page)
+	return ..() && is_admin(preferences.parent)

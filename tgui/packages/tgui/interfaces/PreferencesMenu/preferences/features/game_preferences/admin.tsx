@@ -186,3 +186,12 @@ export const combohud_lighting: FeatureToggle = {
   component: CheckboxInput,
   important: true,
 };
+
+export const vv_summary_expanded: FeatureToggle = {
+  name: 'Expand VV Summary',
+  category: 'ADMIN',
+  subcategory: 'Misc',
+  description: 'Show the summary expanded when you open View Variables.',
+  component: CheckboxInput,
+  important: true,
+};

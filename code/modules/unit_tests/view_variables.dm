@@ -62,10 +62,15 @@
 	TEST_ASSERT(!findtext(stripped, admin_token) && !findtext(stripped, viewer_token) && !findtext(stripped, GLOB.href_token), "VV exposed an admin token")
 
 /datum/unit_test/view_variables_summary/Run()
+	var/datum/preference/toggle/preference = GLOB.preference_entries[/datum/preference/toggle/vv_summary_expanded]
+	TEST_ASSERT_EQUAL(preference.default_value, FALSE, "VV summaries should start collapsed")
+	TEST_ASSERT_EQUAL(preference.preference_type, PREFERENCE_PLAYER, "VV summary expansion should be a player preference")
+
 	var/mob/living/carbon/human/subject = allocate(/mob/living/carbon/human/consistent)
 	subject.name = {"<script>"<div id="vars"><a data-a="1">"}
 	var/html = subject.get_vv_grand_summary()
 	TEST_ASSERT(findtext(html, "<details><summary>Summary</summary>") == 1 && findtext(html, "</ul></details>"), "Missing collapsed summary")
+	TEST_ASSERT_EQUAL(subject.get_vv_grand_summary(TRUE), replacetext(html, "<details>", "<details open>"), "Expanding the summary should only add the open attribute")
 	TEST_ASSERT(findtext(html, html_encode({"<script>"<div"})) && findtext(html, "STAM"), "Missing escaped name or damage")
 	for(var/unsafe in list("<a", "id=", "data-a=", "<script", "<div", "admin_token", "\""))
 		TEST_ASSERT(!findtext(html, unsafe), "Unsafe summary fragment [unsafe]")
