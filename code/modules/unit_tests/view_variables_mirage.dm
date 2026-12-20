@@ -22,7 +22,7 @@
 		"cooldowns", "datum_flags", "tgui_shared_states",
 	)
 	var/list/names = descriptor.get_var_names()
-	TEST_ASSERT_EQUAL(names.Join(","), sort_list(expected).Join(","), "Appearance fields differ from the original VV set")
+	TEST_ASSERT_EQUAL(jointext(names, ","), jointext(sort_list(expected), ","), "Appearance fields differ from the original VV set")
 	TEST_ASSERT_EQUAL(descriptor.read_var(snapshot, "layer"), 7, "Lost appearance layer")
 	for(var/field in names)
 		var/row = descriptor.render_row(snapshot, field)
@@ -78,9 +78,9 @@
 		var/datum/mirage_type/filter/filter_descriptor = GLOB.mirage_filters[key]
 		TEST_ASSERT_NOTNULL(filter_descriptor, "Missing [key] descriptor")
 		singletons += filter_descriptor
-		var/datum/engine_filter = filter(type = key)
+		var/datum/engine_filter = filter(arglist(list("type" = key)))
 		TEST_ASSERT_EQUAL(engine_filter.type, key, "Unexpected engine filter type")
-		TEST_ASSERT_EQUAL(filter_descriptor.get_var_names().Join(","), sort_list(params).Join(","), "Wrong [key] fields")
+		TEST_ASSERT_EQUAL(jointext(filter_descriptor.get_var_names(), ","), jointext(sort_list(params), ","), "Wrong [key] fields")
 		var/row = debug_variable("filter", engine_filter, 0, src)
 		TEST_ASSERT(findtext(row, "/filter/[key]") && !findtext(row, "DISPLAY_ERROR") && findtext(row, "data-a=0>E") && !findtext(row, "untrackable"), "Failed to render [row]")
 		for(var/param in params)
