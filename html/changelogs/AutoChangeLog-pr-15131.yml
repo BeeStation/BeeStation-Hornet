@@ -1,0 +1,11 @@
+author: ro5490
+delete-after: true
+changes:
+  - rscadd: Hostile statues can now stalk and ambush isolated victims.
+  - rscadd: Statues can now pry open airlocks to reach their prey.
+  - rscadd: Security cameras can observe statues, but statues can temporarily disrupt
+      their feeds.
+  - rscadd: Prolonged exposure to statues can cause escalating hallucinations.
+  - tweak: Improved statue pathfinding, target selection and pursuit behaviour.
+  - tweak: Statues can now relocate to unseen locations and escape lockers.
+  - balance: Improved statue blindness and camera disruption abilities.
