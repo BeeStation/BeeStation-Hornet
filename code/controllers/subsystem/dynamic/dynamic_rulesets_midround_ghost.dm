@@ -320,13 +320,21 @@
 	weight = 4
 
 /datum/dynamic_ruleset/midround/ghost/cortical_borer_infestation/get_poll_icon()
-	return /mob/living/simple_animal/borer
+	return /mob/living/basic/borer
 
 /datum/dynamic_ruleset/midround/ghost/cortical_borer_infestation/generate_ruleset_body(mob/dead/observer/chosen_mob)
-	var/mob/living/simple_animal/borer/new_borer = new()
-	new_borer.move_into_vent(pick_n_take(spawn_locations))
+	var/obj/machinery/atmospherics/components/unary/vent_pump/chosen_vent = pick_n_take(spawn_locations)
+	var/mob/living/basic/borer/new_borer = new(chosen_vent)
+	new_borer.move_into_vent(chosen_vent)
 	new_borer.key = chosen_mob.key
 	return new_borer
+
+/datum/dynamic_ruleset/midround/ghost/cortical_borer_infestation/finish_setup(mob/new_character)
+	var/datum/antagonist/borer/borer_antag = new_character.mind.has_antag_datum(antag_datum)
+	if(!borer_antag)
+		return ..()
+	borer_antag.spawning_ruleset = src
+	new_character.mind.special_role = borer_antag.banning_key
 
 /datum/dynamic_ruleset/midround/ghost/cortical_borer_infestation/get_spawn_locations()
 	for(var/obj/machinery/atmospherics/components/unary/vent_pump/vent as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/atmospherics/components/unary/vent_pump))

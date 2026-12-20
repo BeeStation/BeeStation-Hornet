@@ -1,7 +1,7 @@
 /**
  * Cortical borers
  *
- * A borer is a normal simple animal while loose. When it infests a human, it
+ * A borer is a normal basic mob while loose. When it infests a human, it
  * lives inside a borer cyst organ.
  */
 
@@ -23,7 +23,7 @@
 /atom/movable/screen/zone_sel/borer
 	force_precise = TRUE
 
-/datum/hud/living/borer/New(mob/living/simple_animal/borer/owner)
+/datum/hud/living/borer/New(mob/living/basic/borer/owner)
 	..()
 	zone_select = new /atom/movable/screen/zone_sel/borer(null, src)
 	zone_select.icon = ui_style2icon(owner.client?.prefs?.read_player_preference(/datum/preference/choiced/ui_style))
@@ -65,7 +65,7 @@
 	var/borer_name = "Cortical Borer"
 
 /datum/antagonist/borer/on_gain()
-	var/mob/living/simple_animal/borer/borer = owner.current
+	var/mob/living/basic/borer/borer = owner.current
 	if(istype(borer))
 		borer_ref = WEAKREF(borer)
 		borer_name = borer.real_name
@@ -83,7 +83,7 @@
 
 /datum/antagonist/borer/roundend_report()
 	var/list/report = list()
-	var/mob/living/simple_animal/borer/borer = borer_ref?.resolve()
+	var/mob/living/basic/borer/borer = borer_ref?.resolve()
 	if(borer && borer.stat != DEAD)
 		if(borer.host)
 			report += "<b>[borer_name]</b> [span_greentext("survived")] inside <b>[borer.host.real_name]</b>."
@@ -129,7 +129,7 @@
 	var/datum/weakref/borer_ref
 
 /datum/objective/lay_borer_egg/check_completion()
-	var/mob/living/simple_animal/borer/borer = borer_ref?.resolve()
+	var/mob/living/basic/borer/borer = borer_ref?.resolve()
 	return borer?.eggs_laid >= 1
 
 /datum/objective/survive/borer
@@ -137,7 +137,7 @@
 	var/datum/weakref/borer_ref
 
 /datum/objective/survive/borer/check_completion()
-	var/mob/living/simple_animal/borer/borer = borer_ref?.resolve()
+	var/mob/living/basic/borer/borer = borer_ref?.resolve()
 	return borer && borer.stat != DEAD
 
 /obj/item/organ/borer_cyst
@@ -145,11 +145,11 @@
 	desc = "A fibrous cyst threaded through the surrounding tissue."
 	icon_state = "appendix"
 	organ_flags = ORGAN_ORGANIC
-	var/mob/living/simple_animal/borer/borer
+	var/mob/living/basic/borer/borer
 	/// Distinguishes full organ removal from losing the containing limb.
 	var/removing = FALSE
 
-/obj/item/organ/borer_cyst/proc/configure(mob/living/simple_animal/borer/new_borer, new_zone)
+/obj/item/organ/borer_cyst/proc/configure(mob/living/basic/borer/new_borer, new_zone)
 	borer = new_borer
 	zone = check_zone(new_zone)
 	slot = ORGAN_SLOT_BORER_CYST(zone)
@@ -195,7 +195,7 @@
 		if(cyst.zone == zone)
 			return cyst.borer
 
-/mob/living/simple_animal/borer
+/mob/living/basic/borer
 	name = "Cortical Borer"
 	real_name = "Cortical Borer"
 	desc = "A small, unsettling parasite with far too many legs."
@@ -217,7 +217,12 @@
 	response_harm_continuous = "swats"
 	speak_emote = list("clicks")
 	hud_type = /datum/hud/living/borer
-	atmos_requirements = list("min_oxy" = 5, "max_oxy" = 0, "min_plas" = 0, "max_tox" = 0, "min_co2" = 0, "max_co2" = 0, "min_n2" = 0, "max_n2" = 0)
+	ai_controller = /datum/ai_controller/basic_controller/simple
+	fire_stack_decay_rate = -0.05
+	// Exposure is handled by handle_environment() when loose and Life() when hosted.
+	unsuitable_atmos_damage = 0
+	unsuitable_cold_damage = 0
+	unsuitable_heat_damage = 0
 	/// Current host, or null while detached or in a severed limb.
 	var/mob/living/carbon/human/host
 	/// Organ containing the borer while hosted.
@@ -263,9 +268,10 @@
 	/// Each living borer contributes one outline: its host, or its own body while unhosted.
 	var/datum/atom_hud/alternate_appearance/basic/cortical_link/link_outline
 
-/mob/living/simple_animal/borer/Initialize(mapload)
+/mob/living/basic/borer/Initialize(mapload)
 	. = ..()
-	ADD_TRAIT(src, TRAIT_VENTCRAWLER_ALWAYS, INNATE_TRAIT)
+	add_traits(list(TRAIT_VENTCRAWLER_ALWAYS, TRAIT_NOFIRE_SPREAD), INNATE_TRAIT)
+	AddComponent(/datum/component/discoverable, TECHWEB_TIER_1_POINTS)
 	var/static/list/evolution_types = list(
 		/datum/borer_evolution/active_ability/taste_blood,
 		/datum/borer_evolution/active_ability/internal_migration,
@@ -328,17 +334,21 @@
 	update_borer_actions()
 	update_cortical_link()
 
-/mob/living/simple_animal/borer/mind_initialize()
+/mob/living/basic/borer/mind_initialize()
 	. = ..()
 	if(mind && !mind.has_antag_datum(/datum/antagonist/borer))
 		mind.add_antag_datum(/datum/antagonist/borer)
 
-/mob/living/simple_animal/borer/Life(delta_time = SSMOBS_DT, times_fired)
+/mob/living/basic/borer/Life(delta_time = SSMOBS_DT, times_fired)
 	. = ..()
 	update_camera_hiding()
 	update_cortical_link()
+	if(. && host && !has_status_effect(/datum/status_effect/grouped/stasis))
+		bodytemperature = host.coretemperature
+		clear_alert(ALERT_NOT_ENOUGH_OXYGEN)
+		handle_temperature_damage(delta_time)
 	regenerate_health(delta_time)
-	if(!host)
+	if(!host || stat == DEAD)
 		return
 	if(host.stat == DEAD && controlling_host)
 		release_host_control()
@@ -371,12 +381,12 @@
 			adjust_evolution_points(1)
 			next_evolution_point = world.time + 2 MINUTES
 
-/mob/living/simple_animal/borer/proc/get_chemical_regeneration()
+/mob/living/basic/borer/proc/get_chemical_regeneration()
 	if(!host || host.stat == DEAD || isipc(host))
 		return 0
 	return 1 + chemical_regen_bonus
 
-/mob/living/simple_animal/borer/proc/regenerate_health(delta_time)
+/mob/living/basic/borer/proc/regenerate_health(delta_time)
 	if(stat == DEAD || health >= maxHealth || delta_time <= 0)
 		return
 	if(host)
@@ -384,9 +394,9 @@
 			return
 	else if(!borer_hatching_atmosphere(loc))
 		return
-	adjustHealth(-0.1 * delta_time)
+	adjust_health(-0.1 * delta_time)
 
-/mob/living/simple_animal/borer/Destroy()
+/mob/living/basic/borer/Destroy()
 	update_cortical_link()
 	if(controlling_host)
 		release_host_control()
@@ -414,7 +424,7 @@
 		cyst.borer = null
 	return ..()
 
-/mob/living/simple_animal/borer/death(gibbed)
+/mob/living/basic/borer/death(gibbed)
 	set_hiding(FALSE, TRUE)
 	if(controlling_host)
 		release_host_control()
@@ -424,30 +434,94 @@
 	update_pipe_vision()
 	update_cortical_link()
 
-/mob/living/simple_animal/borer/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
+/mob/living/basic/borer/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
 	. = ..()
 	update_camera_hiding()
 	update_cortical_link()
 
-/mob/living/simple_animal/borer/update_sight()
+/// Applies vision traits and remote sight handling that the basic mob leaves to subtypes.
+/mob/living/basic/borer/update_sight()
 	lighting_alpha = initial(lighting_alpha)
-	if(HAS_TRAIT_FROM(src, TRAIT_NIGHT_VISION, VENTCRAWLING_TRAIT))
-		lighting_alpha = min(lighting_alpha, LIGHTING_PLANE_ALPHA_MOSTLY_INVISIBLE)
-	return ..()
+	if(!client)
+		return
+	if(stat == DEAD)
+		sight = SEE_TURFS | SEE_MOBS | SEE_OBJS
+		see_in_dark = NIGHTVISION_FOV_RANGE
+		see_invisible = SEE_INVISIBLE_OBSERVER
+		return
 
-/mob/living/simple_animal/borer/get_combat_bodyzone(atom/target = null, precise = FALSE, zone_context = BODYZONE_CONTEXT_COMBAT)
-	return precise ? (zone_selected || BODY_ZONE_CHEST) : check_zone(zone_selected)
-
-/mob/living/simple_animal/borer/handle_environment(datum/gas_mixture/environment, delta_time, times_fired)
-	if(host)
-		bodytemperature = host.bodytemperature
-		clear_alert(ALERT_NOT_ENOUGH_OXYGEN)
-		clear_alert(ALERT_TEMPERATURE)
+	see_invisible = initial(see_invisible)
+	see_in_dark = initial(see_in_dark)
+	sight = initial(sight)
+	if(HAS_TRAIT(src, TRAIT_THERMAL_VISION))
+		sight |= SEE_MOBS
+		lighting_alpha = min(lighting_alpha, LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE)
+	if(HAS_TRAIT(src, TRAIT_XRAY_VISION))
+		sight |= SEE_TURFS | SEE_MOBS | SEE_OBJS
+		see_in_dark = max(see_in_dark, NIGHTVISION_FOV_RANGE)
+	if(HAS_TRAIT(src, TRAIT_NIGHT_VISION))
+		lighting_alpha = min(lighting_alpha, LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE)
+		see_in_dark = max(see_in_dark, NIGHTVISION_FOV_RANGE)
+		if(HAS_TRAIT_FROM(src, TRAIT_NIGHT_VISION, VENTCRAWLING_TRAIT))
+			lighting_alpha = min(lighting_alpha, LIGHTING_PLANE_ALPHA_MOSTLY_INVISIBLE)
+	var/atom/eye = client.eye
+	if(eye != src && eye?.update_remote_sight(src))
 		return
 	return ..()
 
+/mob/living/basic/borer/get_stat_tab_status()
+	var/list/tab_data = ..()
+	tab_data["Health"] = GENERATE_STAT_TEXT("[round((health / maxHealth) * 100)]%")
+	return tab_data
+
+/mob/living/basic/borer/update_resting()
+	if(resting)
+		ADD_TRAIT(src, TRAIT_IMMOBILIZED, RESTING_TRAIT)
+	else
+		REMOVE_TRAIT(src, TRAIT_IMMOBILIZED, RESTING_TRAIT)
+	return ..()
+
+/mob/living/basic/borer/get_combat_bodyzone(atom/target = null, precise = FALSE, zone_context = BODYZONE_CONTEXT_COMBAT)
+	return precise ? (zone_selected || BODY_ZONE_CHEST) : check_zone(zone_selected)
+
+/// Preserves loose borers' air and temperature checks while sheltering hosted borers from ambient exposure.
+/mob/living/basic/borer/handle_environment(datum/gas_mixture/environment, delta_time, times_fired)
+	if(host)
+		return
+
+	if(isturf(loc))
+		var/temp_delta = get_temperature(environment) - bodytemperature
+		if(temp_delta > 5)
+			adjust_bodytemperature(min(temp_delta * delta_time / 10, temp_delta))
+		else if(temp_delta < -5 && !on_fire)
+			adjust_bodytemperature(max(temp_delta * delta_time / 10, temp_delta))
+
+	var/turf/open/tile = loc
+	var/being_choked = pulledby && pulledby.grab_state >= GRAB_KILL
+	var/low_oxygen = isopenturf(tile) && (!tile.air || (tile.air.moles[/datum/gas/oxygen] || 0) < 5)
+	if(being_choked || low_oxygen)
+		adjust_health(delta_time)
+		throw_alert(ALERT_NOT_ENOUGH_OXYGEN, /atom/movable/screen/alert/not_enough_oxy)
+	else
+		clear_alert(ALERT_NOT_ENOUGH_OXYGEN)
+	handle_temperature_damage(delta_time)
+
+/mob/living/basic/borer/proc/handle_temperature_damage(delta_time)
+	if(bodytemperature < minimum_survivable_temperature)
+		adjust_health(delta_time)
+		throw_alert(ALERT_TEMPERATURE, /atom/movable/screen/alert/cold, 1)
+	else if(bodytemperature > maximum_survivable_temperature)
+		adjust_health(delta_time)
+		throw_alert(ALERT_TEMPERATURE, /atom/movable/screen/alert/hot, 1)
+	else
+		clear_alert(ALERT_TEMPERATURE)
+
+/mob/living/basic/borer/on_fire_stack(delta_time, datum/status_effect/fire_handler/fire_stacks/fire_handler)
+	// Loose borers take heat damage through ambient temperature.
+	return
+
 /// Borers sense nearby creatures through vibrations in the pipes.
-/mob/living/simple_animal/borer/update_pipe_vision(full_refresh = FALSE)
+/mob/living/basic/borer/update_pipe_vision(full_refresh = FALSE)
 	. = ..()
 	var/static/list/vent_senses = list(TRAIT_THERMAL_VISION, TRAIT_NIGHT_VISION)
 	if(stat != DEAD && HAS_TRAIT(src, TRAIT_MOVE_VENTCRAWLING) && istype(loc, /obj/machinery/atmospherics) && (movement_type & VENTCRAWLING))
@@ -457,7 +531,7 @@
 	update_sight()
 
 /// Updates the borer's hiding layer.
-/mob/living/simple_animal/borer/proc/set_hiding(new_hiding, silent = FALSE)
+/mob/living/basic/borer/proc/set_hiding(new_hiding, silent = FALSE)
 	new_hiding = !!new_hiding
 	if(new_hiding && (host || cyst || severed_limb || stat != CONSCIOUS))
 		return FALSE
@@ -471,7 +545,7 @@
 	return TRUE
 
 /// Updates silicon concealment while hiding under a table.
-/mob/living/simple_animal/borer/proc/update_camera_hiding()
+/mob/living/basic/borer/proc/update_camera_hiding()
 	var/should_hide_from_cameras = FALSE
 	if(hiding && isturf(loc))
 		var/obj/structure/table/covering_table = locate() in loc
@@ -484,7 +558,7 @@
 	else
 		RemoveElement(/datum/element/digital_camo/borer_hiding)
 
-/mob/living/simple_animal/borer/proc/bind_to_host(mob/living/carbon/new_host, obj/item/organ/borer_cyst/new_cyst)
+/mob/living/basic/borer/proc/bind_to_host(mob/living/carbon/new_host, obj/item/organ/borer_cyst/new_cyst)
 	if(!ishuman(new_host))
 		return FALSE
 	if(host)
@@ -509,7 +583,7 @@
 		to_chat(src, span_warning("Your synthetic host can shelter you, but cannot replenish your chemical reserve."))
 	return TRUE
 
-/mob/living/simple_animal/borer/proc/on_limb_severed(obj/item/bodypart/limb)
+/mob/living/basic/borer/proc/on_limb_severed(obj/item/bodypart/limb)
 	if(controlling_host)
 		release_host_control()
 	clear_host_control_state()
@@ -524,7 +598,7 @@
 	update_borer_actions()
 	to_chat(src, span_warning("Your host's limb has been severed. You remain hidden in it until it is reattached or surgically opened."))
 
-/mob/living/simple_animal/borer/proc/detach(atom/drop_location)
+/mob/living/basic/borer/proc/detach(atom/drop_location)
 	if(controlling_host)
 		release_host_control()
 	clear_host_control_state()
@@ -549,13 +623,13 @@
 	if(old_host)
 		old_host.visible_message(span_warning("Something wriggles free from [old_host]'s flesh!"), span_userdanger("A cortical borer tears free from your flesh!"))
 
-/mob/living/simple_animal/borer/proc/on_host_qdeleting(mob/living/carbon/human/deleted_host)
+/mob/living/basic/borer/proc/on_host_qdeleting(mob/living/carbon/human/deleted_host)
 	SIGNAL_HANDLER
 	if(deleted_host != host)
 		return
 	detach(get_turf(deleted_host))
 
-/mob/living/simple_animal/borer/proc/infest_human(mob/living/carbon/human/target, target_zone)
+/mob/living/basic/borer/proc/infest_human(mob/living/carbon/human/target, target_zone)
 	if(host || !target || target.stat == DEAD)
 		return FALSE
 	target_zone = check_zone(target_zone)
@@ -574,10 +648,10 @@
 	target.Knockdown(1 SECONDS)
 	return TRUE
 
-/mob/living/simple_animal/borer/proc/warn_occupied_bodypart(zone)
+/mob/living/basic/borer/proc/warn_occupied_bodypart(zone)
 	to_chat(src, span_warning("We try to burrow into the [parse_zone(zone)], but it is already occupied by one of our kind!"))
 
-/mob/living/simple_animal/borer/proc/release_host_control()
+/mob/living/basic/borer/proc/release_host_control()
 	if(!controlling_host || !host)
 		controlling_host = FALSE
 		clear_host_control_state()
@@ -590,7 +664,7 @@
 	to_chat(host, span_notice("You regain control of your body."))
 	return TRUE
 
-/mob/living/simple_animal/borer/proc/take_host_control()
+/mob/living/basic/borer/proc/take_host_control()
 	if(!can_take_host_control(feedback = TRUE))
 		return FALSE
 	adjust_chemicals(-control_activation_cost)
@@ -603,7 +677,7 @@
 	return TRUE
 
 /// Moves the host into a passive backseat instead of the borer's body.
-/mob/living/simple_animal/borer/proc/transfer_host_control()
+/mob/living/basic/borer/proc/transfer_host_control()
 	if(!host)
 		return FALSE
 	if(controlling_host)
@@ -636,19 +710,19 @@
 	update_control_resistance_progress()
 	return TRUE
 
-/mob/living/simple_animal/borer/proc/has_evolution(evolution_type)
+/mob/living/basic/borer/proc/has_evolution(evolution_type)
 	for(var/datum/borer_evolution/evolution as anything in available_evolutions)
 		if(istype(evolution, evolution_type))
 			return evolution.purchased
 	return FALSE
 
-/mob/living/simple_animal/borer/proc/has_active_evolution(evolution_type)
+/mob/living/basic/borer/proc/has_active_evolution(evolution_type)
 	for(var/datum/borer_evolution/evolution as anything in available_evolutions)
 		if(istype(evolution, evolution_type))
 			return evolution.purchased && evolution.is_active(src)
 	return FALSE
 
-/mob/living/simple_animal/borer/proc/purchase_evolution(evolution_type)
+/mob/living/basic/borer/proc/purchase_evolution(evolution_type)
 	for(var/datum/borer_evolution/evolution as anything in available_evolutions)
 		if(!istype(evolution, evolution_type))
 			continue
@@ -661,13 +735,13 @@
 		return TRUE
 	return FALSE
 
-/mob/living/simple_animal/borer/proc/adjust_chemicals(amount)
+/mob/living/basic/borer/proc/adjust_chemicals(amount)
 	if(!isnum(amount))
 		return
 	chemicals = clamp(chemicals + amount, 0, max_chemicals)
 	update_chemical_hud()
 
-/mob/living/simple_animal/borer/proc/update_chemical_hud()
+/mob/living/basic/borer/proc/update_chemical_hud()
 	var/atom/movable/screen/ling/chems/display = hud_used?.lingchemdisplay
 	if(!display)
 		return
@@ -675,13 +749,13 @@
 	if(controlling_host && host?.client)
 		host.client.screen |= display
 
-/mob/living/simple_animal/borer/proc/adjust_evolution_points(amount)
+/mob/living/basic/borer/proc/adjust_evolution_points(amount)
 	if(!isnum(amount))
 		return
 	evolution_points = max(0, evolution_points + amount)
 	update_evolution_hud()
 
-/mob/living/simple_animal/borer/proc/update_evolution_hud()
+/mob/living/basic/borer/proc/update_evolution_hud()
 	var/datum/hud/living/borer/borer_hud = hud_used
 	var/atom/movable/screen/ling/borer_evolution/display = borer_hud?.evolutiondisplay
 	if(!display)
@@ -690,12 +764,12 @@
 	if(controlling_host && host?.client)
 		host.client.screen |= display
 
-/mob/living/simple_animal/borer/proc/activate_evolutions()
+/mob/living/basic/borer/proc/activate_evolutions()
 	for(var/datum/borer_evolution/evolution as anything in available_evolutions)
 		if(evolution.purchased && evolution.is_active(src))
 			evolution.on_attached(src, host)
 
-/mob/living/simple_animal/borer/proc/deactivate_evolutions(mob/living/carbon/human/old_host)
+/mob/living/basic/borer/proc/deactivate_evolutions(mob/living/carbon/human/old_host)
 	if(!old_host)
 		return
 	for(var/datum/borer_evolution/evolution as anything in available_evolutions)
@@ -703,7 +777,7 @@
 			evolution.on_detached(src, old_host)
 
 /// Refreshes actions for the borer's current state.
-/mob/living/simple_animal/borer/proc/update_borer_actions()
+/mob/living/basic/borer/proc/update_borer_actions()
 	var/fully_detached = !host && !cyst && !severed_limb
 	if(!fully_detached && hiding)
 		set_hiding(FALSE, TRUE)
@@ -745,7 +819,7 @@
 	update_chemical_hud()
 	update_evolution_hud()
 
-/mob/living/simple_animal/borer/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language, ignore_spam = FALSE, forced, filterproof = FALSE, message_range = 7, datum/saymode/saymode, list/message_mods = list())
+/mob/living/basic/borer/say(message, bubble_type, list/spans = list(), sanitize = TRUE, datum/language/language, ignore_spam = FALSE, forced, filterproof = FALSE, message_range = 7, datum/saymode/saymode, list/message_mods = list())
 	if(stat == DEAD || !host)
 		return ..()
 	var/trimmed_message = trim(message)
@@ -762,7 +836,7 @@
 	if(!try_speak(message, ignore_spam, forced, filterproof))
 		return
 	to_chat(host, span_borerhost("<b>A voice in your mind:</b> \"[message]\""))
-	for(var/mob/living/simple_animal/borer/other_borer in host.get_cortical_borers())
+	for(var/mob/living/basic/borer/other_borer in host.get_cortical_borers())
 		if(other_borer != src)
 			to_chat(other_borer, span_borerhost("<b>[real_name]</b> speaks within [host]: \"[message]\""))
 	to_chat(src, span_borerhost("You speak within [host]: \"[message]\""))
@@ -770,22 +844,22 @@
 	send_to_observers(span_notice("<b>[real_name]</b> speaks within <b>[host.real_name]</b>: \"[message]\""), src)
 	return TRUE
 
-/mob/living/simple_animal/borer/proc/cortical_link_talk(message, list/message_mods = list())
+/mob/living/basic/borer/proc/cortical_link_talk(message, list/message_mods = list())
 	var/list/borer_recipients = list()
-	for(var/mob/living/simple_animal/borer/other_borer in GLOB.mob_living_list)
+	for(var/mob/living/basic/borer/other_borer in GLOB.mob_living_list)
 		borer_recipients += other_borer
 	var/rendered_link = span_corticallink("<b>Cortical Link:</b> [real_name] says, \"[message]\"")
 	log_sayverb_talk(message, message_mods, tag = "cortical link")
 	relay_to_list_and_observers(rendered_link, borer_recipients, src)
 
-/mob/living/simple_animal/borer/proc/leave_host()
+/mob/living/basic/borer/proc/leave_host()
 	if(controlling_host)
 		return
 	if(!cyst)
 		return
 	detach(get_turf(host) || get_turf(severed_limb))
 
-/mob/living/simple_animal/borer/proc/secrete_chemicals()
+/mob/living/basic/borer/proc/secrete_chemicals()
 	if(controlling_host || stat != CONSCIOUS)
 		return
 	if(!host || host.stat == DEAD || !host.reagents)
@@ -793,7 +867,7 @@
 		return
 	secretion_menu?.ui_interact(src)
 
-/mob/living/simple_animal/borer/proc/secrete_chemical(secretion_type, dose)
+/mob/living/basic/borer/proc/secrete_chemical(secretion_type, dose)
 	if(controlling_host || stat != CONSCIOUS || !host?.reagents || host.stat == DEAD)
 		return
 	var/static/list/valid_doses = list(5, 10, 15)
@@ -817,7 +891,7 @@
 		to_chat(src, span_notice("You release [actual_dose] units of [secretion.name] into [host]."))
 		return TRUE
 
-/mob/living/simple_animal/borer/proc/reproduce()
+/mob/living/basic/borer/proc/reproduce()
 	if(controlling_host)
 		return
 	if(host || cyst)
@@ -925,7 +999,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/borer_host)
 		addtimer(CALLBACK(src, PROC_REF(retry_hatching)), 5 MINUTES)
 		return
 	var/turf/egg_turf = get_turf(src)
-	var/mob/living/simple_animal/borer/new_borer = new(egg_turf)
+	var/mob/living/basic/borer/new_borer = new(egg_turf)
 	new_borer.key = candidate.key
 	visible_message(span_notice("[src] bursts open, releasing [new_borer]!"))
 	qdel(src)

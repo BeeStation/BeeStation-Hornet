@@ -3,7 +3,7 @@
 
 /datum/unit_test/borer_host_control/Run()
 	var/mob/living/carbon/human/host = allocate(/mob/living/carbon/human/consistent)
-	var/mob/living/simple_animal/borer/borer = allocate(/mob/living/simple_animal/borer)
+	var/mob/living/basic/borer/borer = allocate(/mob/living/basic/borer)
 	host.mind_initialize()
 	borer.mind_initialize()
 	var/datum/mind/host_mind = host.mind

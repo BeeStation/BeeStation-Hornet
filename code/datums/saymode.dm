@@ -142,7 +142,7 @@
 	mode = MODE_CORTICAL_LINK
 
 /datum/saymode/cortical_link/can_be_used_by(mob/living/user)
-	return istype(user, /mob/living/simple_animal/borer) && user.stat != DEAD
+	return istype(user, /mob/living/basic/borer) && user.stat != DEAD
 
 /datum/saymode/cortical_link/handle_message(
 	mob/living/user,
@@ -151,6 +151,6 @@
 	datum/language/language,
 	list/message_mods = list()
 )
-	var/mob/living/simple_animal/borer/borer = user
+	var/mob/living/basic/borer/borer = user
 	borer.cortical_link_talk(message, message_mods)
 	return SAYMODE_MESSAGE_HANDLED

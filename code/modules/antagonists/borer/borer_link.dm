@@ -1,4 +1,4 @@
-/mob/living/simple_animal/borer/proc/update_cortical_link()
+/mob/living/basic/borer/proc/update_cortical_link()
 	var/mob/living/target
 	if(!QDELING(src) && stat != DEAD)
 		if(host)
@@ -39,7 +39,7 @@
 
 /// A private hollow outline rendered from the mob's full appearance.
 /datum/atom_hud/alternate_appearance/basic/cortical_link
-	var/list/mob/living/simple_animal/borer/borers = list()
+	var/list/mob/living/basic/borer/borers = list()
 	var/last_appearance
 
 /datum/atom_hud/alternate_appearance/basic/cortical_link/New(key, image/new_image, options)
@@ -51,7 +51,7 @@
 	refresh_appearance()
 
 /datum/atom_hud/alternate_appearance/basic/cortical_link/Destroy()
-	for(var/mob/living/simple_animal/borer/borer as anything in borers)
+	for(var/mob/living/basic/borer/borer as anything in borers)
 		if(borer.link_outline == src)
 			borer.link_outline = null
 	borers.Cut()
@@ -69,7 +69,7 @@
 	var/datum/antagonist/borer/antag = viewer.mind?.has_antag_datum(/datum/antagonist/borer)
 	if(!antag)
 		return FALSE
-	var/mob/living/simple_animal/borer/self_borer = antag.borer_ref?.resolve()
+	var/mob/living/basic/borer/self_borer = antag.borer_ref?.resolve()
 	return target != self_borer && target != self_borer?.host
 
 // Avoid accumulating HUD sources when appearance or mind updates recheck the same viewer.
@@ -132,7 +132,7 @@
 /datum/atom_hud/alternate_appearance/basic/cortical_link/proc/on_target_stat_change()
 	SIGNAL_HANDLER
 	check_hud(target)
-	for(var/mob/living/simple_animal/borer/borer as anything in borers.Copy())
+	for(var/mob/living/basic/borer/borer as anything in borers.Copy())
 		borer.update_cortical_link()
 
 // Link outlines track real mobs rather than openspace projections.

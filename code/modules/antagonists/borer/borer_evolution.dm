@@ -1,7 +1,7 @@
 /datum/borer_evolution_menu
-	var/mob/living/simple_animal/borer/borer
+	var/mob/living/basic/borer/borer
 
-/datum/borer_evolution_menu/New(mob/living/simple_animal/borer/new_borer)
+/datum/borer_evolution_menu/New(mob/living/basic/borer/new_borer)
 	. = ..()
 	borer = new_borer
 
@@ -82,7 +82,7 @@
 	enable_text = "<span class='notice'>Select a body zone, then click an adjacent human to infest them. Click the ability again to cancel.</span>"
 
 /datum/action/innate/borer_infest/on_activate(mob/user, atom/target)
-	var/mob/living/simple_animal/borer/borer = owner
+	var/mob/living/basic/borer/borer = owner
 	if(!istype(borer) || borer.host || borer.cyst || borer.severed_limb)
 		return FALSE
 	if(!ishuman(target))
@@ -119,7 +119,7 @@
 	enable_text = "<span class='notice'>Click an adjacent human to deliver a paralyzing bite. Click the ability again to cancel.</span>"
 
 /datum/action/innate/borer_stun/on_activate(mob/user, atom/target)
-	var/mob/living/simple_animal/borer/borer = owner
+	var/mob/living/basic/borer/borer = owner
 	if(!istype(borer) || borer.host || borer.cyst || borer.severed_limb)
 		return FALSE
 	if(!ishuman(target))
@@ -150,9 +150,9 @@
 	button_icon = 'icons/hud/actions/actions_changeling.dmi'
 	button_icon_state = "absorb_dna"
 	background_icon_state = "bg_changeling"
-	var/mob/living/simple_animal/borer/borer
+	var/mob/living/basic/borer/borer
 
-/datum/action/innate/borer_core/New(mob/living/simple_animal/borer/new_borer)
+/datum/action/innate/borer_core/New(mob/living/basic/borer/new_borer)
 	. = ..()
 	borer = new_borer
 
@@ -202,7 +202,7 @@
 	desc = "Seize control of your head host."
 	button_icon_state = "mindshield"
 
-/datum/action/innate/borer_core/assume_control/New(mob/living/simple_animal/borer/new_borer)
+/datum/action/innate/borer_core/assume_control/New(mob/living/basic/borer/new_borer)
 	. = ..(new_borer)
 	if(borer)
 		var/datum/borer_evolution/neural_domination/domination = locate(/datum/borer_evolution/neural_domination) in borer.available_evolutions
@@ -234,42 +234,42 @@
 	var/required_zone_label = null
 	var/purchased = FALSE
 
-/datum/borer_evolution/proc/get_helptext(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/proc/get_helptext(mob/living/basic/borer/borer)
 	. = helptext || desc
 	if(activation_cost)
 		. += " Costs [activation_cost] chemicals to activate."
 	if(ability_cooldown)
 		. += " Cooldown: [DisplayTimeText(ability_cooldown)]."
 
-/datum/borer_evolution/proc/can_purchase(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/proc/can_purchase(mob/living/basic/borer/borer)
 	if(purchased || !borer?.host || borer.evolution_points < cost)
 		return FALSE
 	return (!required_zone || borer.cyst?.zone == required_zone) && (!required_zones || (borer.cyst?.zone in required_zones))
 
-/datum/borer_evolution/proc/is_active(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/proc/is_active(mob/living/basic/borer/borer)
 	return borer.host && is_active_in_zone(borer.cyst?.zone)
 
 /datum/borer_evolution/proc/is_active_in_zone(zone)
 	return (!required_zone || zone == required_zone) && (!required_zones || (zone in required_zones))
 
-/datum/borer_evolution/proc/on_purchase(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/proc/on_purchase(mob/living/basic/borer/borer)
 	purchased = TRUE
 	if(borer.host)
 		on_attached(borer, borer.host)
 
-/datum/borer_evolution/proc/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/proc/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	return
 
-/datum/borer_evolution/proc/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/proc/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	return
 
-/datum/borer_evolution/proc/on_life(mob/living/simple_animal/borer/borer, delta_time)
+/datum/borer_evolution/proc/on_life(mob/living/basic/borer/borer, delta_time)
 	return
 
-/datum/borer_evolution/proc/on_host_death(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/proc/on_host_death(mob/living/basic/borer/borer)
 	return
 
-/datum/borer_evolution/proc/update_action_visibility(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/proc/update_action_visibility(mob/living/basic/borer/borer)
 	return
 
 /// Base for purchased active abilities.
@@ -287,14 +287,14 @@
 	if(!ability_action)
 		ability_action = new(src)
 
-/datum/borer_evolution/active_ability/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/active_ability/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	ensure_action()
 
-/datum/borer_evolution/active_ability/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/active_ability/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	if(ability_action?.owner)
 		ability_action.Remove(ability_action.owner)
 
-/datum/borer_evolution/active_ability/update_action_visibility(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/active_ability/update_action_visibility(mob/living/basic/borer/borer)
 	if(ability_action?.owner)
 		ability_action.Remove(ability_action.owner)
 	if(!purchased || borer.controlling_host || !borer.host || borer.host.stat == DEAD || !is_active(borer))
@@ -302,7 +302,7 @@
 	ensure_action()
 	ability_action.Grant(borer)
 
-/datum/borer_evolution/active_ability/proc/use_ability(mob/living/simple_animal/borer/borer, atom/target)
+/datum/borer_evolution/active_ability/proc/use_ability(mob/living/basic/borer/borer, atom/target)
 	return FALSE
 
 /datum/borer_evolution/active_ability/internal_migration
@@ -314,7 +314,7 @@
 	ability_cooldown = 240 SECONDS
 	var/migrating = FALSE
 
-/datum/borer_evolution/active_ability/internal_migration/use_ability(mob/living/simple_animal/borer/borer, atom/target)
+/datum/borer_evolution/active_ability/internal_migration/use_ability(mob/living/basic/borer/borer, atom/target)
 	if(migrating || !borer?.host || !borer.cyst || borer.controlling_host)
 		return FALSE
 	var/mob/living/carbon/human/host = borer.host
@@ -363,7 +363,7 @@
 	return TRUE
 
 /// Checks that both limbs and the cyst still belong to the same living host.
-/datum/borer_evolution/active_ability/internal_migration/proc/can_migrate(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host, obj/item/organ/borer_cyst/cyst, obj/item/bodypart/old_part, obj/item/bodypart/new_part)
+/datum/borer_evolution/active_ability/internal_migration/proc/can_migrate(mob/living/basic/borer/borer, mob/living/carbon/human/host, obj/item/organ/borer_cyst/cyst, obj/item/bodypart/old_part, obj/item/bodypart/new_part)
 	if(QDELETED(borer) || QDELETED(host) || QDELETED(cyst) || QDELETED(old_part) || QDELETED(new_part))
 		return FALSE
 	if(borer.host != host || borer.cyst != cyst || cyst.owner != host || borer.controlling_host || borer.stat != CONSCIOUS || host.stat == DEAD)
@@ -398,7 +398,7 @@
 	return ..()
 
 /datum/action/innate/borer_evolution_ability/on_activate(mob/user, atom/target)
-	var/mob/living/simple_animal/borer/borer = owner
+	var/mob/living/basic/borer/borer = owner
 	if(!evolution?.use_ability(borer, target))
 		return FALSE
 	// Targeted actions start their cooldown through click interception.
@@ -411,11 +411,11 @@
 	var/button_icon_state
 	var/chemical_drain = 0
 	var/active = FALSE
-	var/mob/living/simple_animal/borer/active_borer
+	var/mob/living/basic/borer/active_borer
 	var/mob/living/carbon/human/active_host
 	var/datum/action/innate/borer_toggle_evolution/toggle_action
 
-/datum/borer_evolution/toggle_ability/get_helptext(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/toggle_ability/get_helptext(mob/living/basic/borer/borer)
 	. = ..()
 	if(chemical_drain)
 		. += " [get_upkeep_description()]"
@@ -432,18 +432,18 @@
 	if(!toggle_action)
 		toggle_action = new(src)
 
-/datum/borer_evolution/toggle_ability/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/toggle_ability/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	ensure_action()
 
-/datum/borer_evolution/toggle_ability/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/toggle_ability/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	force_deactivate()
 	if(toggle_action?.owner)
 		toggle_action.Remove(toggle_action.owner)
 
-/datum/borer_evolution/toggle_ability/on_host_death(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/toggle_ability/on_host_death(mob/living/basic/borer/borer)
 	force_deactivate()
 
-/datum/borer_evolution/toggle_ability/update_action_visibility(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/toggle_ability/update_action_visibility(mob/living/basic/borer/borer)
 	var/valid_state = purchased && !borer.controlling_host && borer.host && borer.host.stat != DEAD && is_active(borer)
 	if(!valid_state)
 		force_deactivate()
@@ -454,7 +454,7 @@
 	ensure_action()
 	toggle_action.Grant(borer)
 
-/datum/borer_evolution/toggle_ability/on_life(mob/living/simple_animal/borer/borer, delta_time)
+/datum/borer_evolution/toggle_ability/on_life(mob/living/basic/borer/borer, delta_time)
 	if(!active)
 		return
 	var/drain_amount = get_chemical_drain(borer) * delta_time
@@ -467,10 +467,10 @@
 		return
 	borer.adjust_chemicals(-drain_amount)
 
-/datum/borer_evolution/toggle_ability/proc/get_chemical_drain(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/toggle_ability/proc/get_chemical_drain(mob/living/basic/borer/borer)
 	return chemical_drain
 
-/datum/borer_evolution/toggle_ability/proc/activate_ability(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/toggle_ability/proc/activate_ability(mob/living/basic/borer/borer)
 	if(active || !borer?.host || borer.host.stat == DEAD || !is_active(borer))
 		return FALSE
 	if(borer.chemicals < activation_cost)
@@ -531,7 +531,7 @@
 	return ..()
 
 /datum/action/innate/borer_toggle_evolution/on_activate(mob/user, atom/target)
-	var/mob/living/simple_animal/borer/borer = owner
+	var/mob/living/basic/borer/borer = owner
 	if(!evolution?.activate_ability(borer))
 		deactivate(user)
 		return FALSE
@@ -589,7 +589,7 @@
 	cost = 2
 	required_zone = BODY_ZONE_HEAD
 
-/datum/borer_evolution/neural_domination/get_helptext(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/neural_domination/get_helptext(mob/living/basic/borer/borer)
 	. = ..()
 	if(borer)
 		. += " Costs [borer.control_activation_cost] chemicals, then drains [borer.control_chemical_drain] per second while organic-host regeneration continues."
@@ -600,13 +600,13 @@
 	helptext = "Head cyst only. Grants Nightmare-grade dark sight to you and your host."
 	required_zone = BODY_ZONE_HEAD
 
-/datum/borer_evolution/head/night_vision/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/head/night_vision/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	ADD_TRAIT(host, TRAIT_NIGHT_VISION, REF(src))
 	ADD_TRAIT(borer, TRAIT_NIGHT_VISION, REF(src))
 	host.update_sight()
 	borer.update_sight()
 
-/datum/borer_evolution/head/night_vision/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/head/night_vision/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	REMOVE_TRAIT(host, TRAIT_NIGHT_VISION, REF(src))
 	REMOVE_TRAIT(borer, TRAIT_NIGHT_VISION, REF(src))
 	host.update_sight()
@@ -619,13 +619,13 @@
 	cost = 3
 	required_zone = BODY_ZONE_HEAD
 
-/datum/borer_evolution/head/thermal_vision/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/head/thermal_vision/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	ADD_TRAIT(host, TRAIT_THERMAL_VISION, REF(src))
 	ADD_TRAIT(borer, TRAIT_THERMAL_VISION, REF(src))
 	host.update_sight()
 	borer.update_sight()
 
-/datum/borer_evolution/head/thermal_vision/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/head/thermal_vision/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	REMOVE_TRAIT(host, TRAIT_THERMAL_VISION, REF(src))
 	REMOVE_TRAIT(borer, TRAIT_THERMAL_VISION, REF(src))
 	host.update_sight()
@@ -637,11 +637,11 @@
 	helptext = "Grants cold and heat resistance while the chest cyst is attached."
 	required_zone = BODY_ZONE_CHEST
 
-/datum/borer_evolution/chest/thermal_regulation/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/chest/thermal_regulation/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	ADD_TRAIT(host, TRAIT_RESISTCOLD, REF(src))
 	ADD_TRAIT(host, TRAIT_RESISTHEAT, REF(src))
 
-/datum/borer_evolution/chest/thermal_regulation/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/chest/thermal_regulation/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	REMOVE_TRAIT(host, TRAIT_RESISTCOLD, REF(src))
 	REMOVE_TRAIT(host, TRAIT_RESISTHEAT, REF(src))
 
@@ -682,14 +682,14 @@
 	QDEL_NULL(purge_action)
 	return ..()
 
-/datum/borer_evolution/chest/metabolic_purge/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/chest/metabolic_purge/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	if(!purge_action)
 		purge_action = new(src)
 
-/datum/borer_evolution/chest/metabolic_purge/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/chest/metabolic_purge/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	purge_action?.Remove(borer)
 
-/datum/borer_evolution/chest/metabolic_purge/update_action_visibility(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/chest/metabolic_purge/update_action_visibility(mob/living/basic/borer/borer)
 	if(purge_action?.owner)
 		purge_action.Remove(purge_action.owner)
 	if(purchased && !borer.controlling_host && borer.host && is_active(borer))
@@ -697,7 +697,7 @@
 			purge_action = new(src)
 		purge_action.Grant(borer)
 
-/datum/borer_evolution/chest/metabolic_purge/proc/purge(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/chest/metabolic_purge/proc/purge(mob/living/basic/borer/borer)
 	if(!borer?.host || borer.stat != CONSCIOUS || borer.host.stat == DEAD || borer.cyst?.zone != BODY_ZONE_CHEST || !borer.host.reagents)
 		return FALSE
 	if(borer.chemicals < activation_cost)
@@ -721,10 +721,10 @@
 	required_zones = list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
 	required_zone_label = "Either arm"
 
-/datum/borer_evolution/arm/shock_dampening/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/arm/shock_dampening/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	ADD_TRAIT(host, TRAIT_SHOCKIMMUNE, REF(src))
 
-/datum/borer_evolution/arm/shock_dampening/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/arm/shock_dampening/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	REMOVE_TRAIT(host, TRAIT_SHOCKIMMUNE, REF(src))
 
 /datum/borer_evolution/arm/regenerative_tissue
@@ -735,7 +735,7 @@
 	required_zones = list(BODY_ZONE_L_ARM, BODY_ZONE_R_ARM)
 	required_zone_label = "Either arm"
 
-/datum/borer_evolution/arm/regenerative_tissue/on_life(mob/living/simple_animal/borer/borer, delta_time)
+/datum/borer_evolution/arm/regenerative_tissue/on_life(mob/living/basic/borer/borer, delta_time)
 	if(!borer.host || borer.host.stat == DEAD)
 		return
 	borer.host.adjustBruteLoss(-0.2 * delta_time, updating_health = FALSE, required_bodytype = BODYTYPE_ORGANIC)
@@ -753,10 +753,10 @@
 	required_zones = list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
 	required_zone_label = "Either leg"
 
-/datum/borer_evolution/leg/motile_fibers/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/leg/motile_fibers/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	host.add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/borer_leg_fibers, multiplicative_slowdown = -0.15)
 
-/datum/borer_evolution/leg/motile_fibers/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/leg/motile_fibers/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	host.remove_movespeed_modifier(/datum/movespeed_modifier/borer_leg_fibers)
 
 /datum/borer_evolution/leg/grounding_tendrils
@@ -766,10 +766,10 @@
 	required_zones = list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
 	required_zone_label = "Either leg"
 
-/datum/borer_evolution/leg/grounding_tendrils/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/leg/grounding_tendrils/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	ADD_TRAIT(host, TRAIT_NO_SLIP_ALL, REF(src))
 
-/datum/borer_evolution/leg/grounding_tendrils/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/leg/grounding_tendrils/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	REMOVE_TRAIT(host, TRAIT_NO_SLIP_ALL, REF(src))
 
 /datum/borer_evolution/leg/zero_g_tendons
@@ -780,10 +780,10 @@
 	required_zones = list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)
 	required_zone_label = "Either leg"
 
-/datum/borer_evolution/leg/zero_g_tendons/on_attached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/leg/zero_g_tendons/on_attached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	ADD_TRAIT(host, TRAIT_NEGATES_GRAVITY, REF(src))
 
-/datum/borer_evolution/leg/zero_g_tendons/on_detached(mob/living/simple_animal/borer/borer, mob/living/carbon/human/host)
+/datum/borer_evolution/leg/zero_g_tendons/on_detached(mob/living/basic/borer/borer, mob/living/carbon/human/host)
 	REMOVE_TRAIT(host, TRAIT_NEGATES_GRAVITY, REF(src))
 
 /datum/borer_evolution/expanded_glands
@@ -792,10 +792,10 @@
 	cost = 1
 	var/capacity_bonus = 50
 
-/datum/borer_evolution/expanded_glands/get_helptext(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/expanded_glands/get_helptext(mob/living/basic/borer/borer)
 	return "Increases maximum chemicals by [capacity_bonus]."
 
-/datum/borer_evolution/expanded_glands/on_purchase(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/expanded_glands/on_purchase(mob/living/basic/borer/borer)
 	..()
 	borer.max_chemicals += capacity_bonus
 	borer.update_chemical_hud()
@@ -806,10 +806,10 @@
 	cost = 1
 	var/regeneration_bonus = 1
 
-/datum/borer_evolution/efficient_glands/get_helptext(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/efficient_glands/get_helptext(mob/living/basic/borer/borer)
 	return "Increases chemical regeneration in living organic hosts by [regeneration_bonus] per second. IPC hosts provide no regeneration."
 
-/datum/borer_evolution/efficient_glands/on_purchase(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/efficient_glands/on_purchase(mob/living/basic/borer/borer)
 	..()
 	borer.chemical_regen_bonus += regeneration_bonus
 
@@ -822,7 +822,7 @@
 	cost = 1
 	button_icon_state = "sting_extract"
 
-/datum/borer_evolution/active_ability/taste_blood/use_ability(mob/living/simple_animal/borer/borer, atom/target)
+/datum/borer_evolution/active_ability/taste_blood/use_ability(mob/living/basic/borer/borer, atom/target)
 	if(!borer?.host?.reagents)
 		return FALSE
 	if(!length(borer.host.reagents.reagent_list))
@@ -845,7 +845,7 @@
 	chemical_drain = 1
 	var/resistance_multiplier = 0.7
 
-/datum/borer_evolution/toggle_ability/brute_resistance/get_helptext(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/toggle_ability/brute_resistance/get_helptext(mob/living/basic/borer/borer)
 	. = ..()
 	. += " Reduces incoming brute damage by [round((1 - resistance_multiplier) * 100, 0.1)]%."
 
@@ -872,7 +872,7 @@
 	chemical_drain = 1
 	var/resistance_multiplier = 0.7
 
-/datum/borer_evolution/toggle_ability/burn_resistance/get_helptext(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/toggle_ability/burn_resistance/get_helptext(mob/living/basic/borer/borer)
 	. = ..()
 	. += " Reduces incoming burn damage by [round((1 - resistance_multiplier) * 100, 0.1)]%."
 
@@ -898,7 +898,7 @@
 	var/manifest_name = "growth"
 
 /// Offsets chemical regeneration to preserve the configured net drain.
-/datum/borer_evolution/toggle_ability/arm_manifestation/get_chemical_drain(mob/living/simple_animal/borer/borer)
+/datum/borer_evolution/toggle_ability/arm_manifestation/get_chemical_drain(mob/living/basic/borer/borer)
 	return chemical_drain + borer.get_chemical_regeneration()
 
 /datum/borer_evolution/toggle_ability/arm_manifestation/get_upkeep_description()
@@ -1028,7 +1028,7 @@
 	button_icon_state = "dissonant_shriek"
 	ability_cooldown = 30 SECONDS
 
-/datum/borer_evolution/active_ability/electromagnetic_pulse/use_ability(mob/living/simple_animal/borer/borer, atom/target)
+/datum/borer_evolution/active_ability/electromagnetic_pulse/use_ability(mob/living/basic/borer/borer, atom/target)
 	if(!borer?.host || borer.chemicals < activation_cost)
 		to_chat(borer, span_warning("You need [activation_cost] chemicals to produce an electromagnetic pulse."))
 		return FALSE
@@ -1074,7 +1074,7 @@
 	requires_target = TRUE
 	target_prompt = "<span class='notice'>Click an adjacent creature to sweep its legs.</span>"
 
-/datum/borer_evolution/active_ability/hooking_talons/use_ability(mob/living/simple_animal/borer/borer, atom/target)
+/datum/borer_evolution/active_ability/hooking_talons/use_ability(mob/living/basic/borer/borer, atom/target)
 	if(!borer?.host || !isliving(target) || target == borer.host || !borer.host.Adjacent(target))
 		to_chat(borer, span_warning("You must target an adjacent living creature."))
 		return FALSE

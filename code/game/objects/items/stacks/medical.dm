@@ -50,19 +50,20 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/stack/medical)
 		to_chat(user, span_danger("\The [M] is dead, you cannot help [M.p_them()]!"))
 		return
 
-	if(!iscarbon(M) && !isanimal(M))
+	var/mob/living/simple_animal/animal = isanimal(M) ? M : null
+	var/heal_as_creature = animal || istype(M, /mob/living/basic/borer)
+	if(!iscarbon(M) && !heal_as_creature)
 		to_chat(user, span_danger("You don't know how to apply \the [src] to [M]!"))
 		return
 
 	if(M in user.do_afters) //One at a time, please.
 		return
 
-	if(isanimal(M))
-		var/mob/living/simple_animal/critter = M
-		if(!(critter.healable))
+	if(heal_as_creature)
+		if(animal && !animal.healable)
 			to_chat(user, span_notice("You cannot use [src] on [M]!"))
 			return
-		if(critter.health == critter.maxHealth)
+		if(M.health == M.maxHealth)
 			to_chat(user, span_notice("[M] is at full health."))
 			return
 		if(!heal_creatures) //simplemobs can only take brute damage, and can only benefit from items intended to heal it

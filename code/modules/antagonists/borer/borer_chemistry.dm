@@ -1,7 +1,7 @@
 /datum/borer_secretion_menu
-	var/mob/living/simple_animal/borer/borer
+	var/mob/living/basic/borer/borer
 
-/datum/borer_secretion_menu/New(mob/living/simple_animal/borer/new_borer)
+/datum/borer_secretion_menu/New(mob/living/basic/borer/new_borer)
 	. = ..()
 	borer = new_borer
 
@@ -95,7 +95,7 @@
 	/// Required evolution.
 	var/unlock_type
 
-/datum/borer_secretion/proc/can_secrete(mob/living/simple_animal/borer/borer)
+/datum/borer_secretion/proc/can_secrete(mob/living/basic/borer/borer)
 	if(!borer?.host || (required_zone && borer.cyst?.zone != required_zone) || (required_zones && !(borer.cyst?.zone in required_zones)))
 		return FALSE
 	return !unlock_type || borer.has_active_evolution(unlock_type)

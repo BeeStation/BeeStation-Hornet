@@ -5,7 +5,7 @@
 #define BORER_CONTROL_WEAK_AFTER (2 MINUTES)
 #define BORER_CONTROL_WEAK_CHEMICALS 0.35
 
-/mob/living/simple_animal/borer/proc/can_take_host_control(feedback = FALSE)
+/mob/living/basic/borer/proc/can_take_host_control(feedback = FALSE)
 	if(controlling_host || stat != CONSCIOUS || !host || host.stat == DEAD || cyst?.zone != BODY_ZONE_HEAD || !has_evolution(/datum/borer_evolution/neural_domination))
 		return FALSE
 	if(world.time < next_host_control)
@@ -22,7 +22,7 @@
 		return FALSE
 	return TRUE
 
-/mob/living/simple_animal/borer/proc/assume_host_control()
+/mob/living/basic/borer/proc/assume_host_control()
 	if(control_attempt_ends_at || !can_take_host_control(feedback = TRUE))
 		return
 	control_attempt_duration = get_host_control_windup()
@@ -33,11 +33,11 @@
 		to_chat(src, span_warning("Your host's mindshield obstructs your influence. Forcing your will past the implant will take twenty-five seconds."))
 	to_chat(host, span_userdanger("Something presses against your thoughts, trying to seize control of your body! Use RESIST now to fight back!"))
 
-/mob/living/simple_animal/borer/proc/get_host_control_windup()
+/mob/living/basic/borer/proc/get_host_control_windup()
 	return BORER_CONTROL_WINDUP * (HAS_TRAIT(host, TRAIT_MINDSHIELD) ? BORER_MINDSHIELD_WINDUP_MULTIPLIER : 1)
 
 /// Implanting or removing a mindshield during takeover preserves elapsed time.
-/mob/living/simple_animal/borer/proc/update_control_windup()
+/mob/living/basic/borer/proc/update_control_windup()
 	if(!control_attempt_ends_at)
 		return
 	var/required_duration = get_host_control_windup()
@@ -51,14 +51,14 @@
 	control_attempt_progress = new(src, control_attempt_duration, host)
 
 /// Resisting during the windup carries through into possession.
-/mob/living/simple_animal/borer/proc/is_host_control_weak()
+/mob/living/basic/borer/proc/is_host_control_weak()
 	return control_attempt_ends_at || (controlling_host && (chemicals < max_chemicals * BORER_CONTROL_WEAK_CHEMICALS || world.time - control_started_at > BORER_CONTROL_WEAK_AFTER))
 
-/mob/living/simple_animal/borer/proc/on_host_resist(mob/living/source)
+/mob/living/basic/borer/proc/on_host_resist(mob/living/source)
 	SIGNAL_HANDLER
 	begin_control_resistance(source)
 
-/mob/living/simple_animal/borer/proc/begin_control_resistance(mob/living/resister)
+/mob/living/basic/borer/proc/begin_control_resistance(mob/living/resister)
 	if((controlling_host && resister != host_backseat) || (!controlling_host && (!control_attempt_ends_at || resister != host)))
 		return FALSE
 	if(control_resist_ends_at)
@@ -74,7 +74,7 @@
 	return TRUE
 
 /// Uses an absolute deadline so movement, stuns and the mind transfer do not reset the struggle.
-/mob/living/simple_animal/borer/proc/process_host_control()
+/mob/living/basic/borer/proc/process_host_control()
 	if(!controlling_host && !control_attempt_ends_at)
 		return
 	if(control_resist_ends_at)
@@ -103,7 +103,7 @@
 		control_weak_notice_sent = TRUE
 		to_chat(host_backseat, span_userdanger("You feel the tendrils gripping your mind begin to slacken... Use RESIST to fight for control!"))
 
-/mob/living/simple_animal/borer/proc/update_control_resistance_progress()
+/mob/living/basic/borer/proc/update_control_resistance_progress()
 	if(!control_resist_ends_at || !host)
 		return
 	var/mob/resister = controlling_host ? host_backseat : host
@@ -111,7 +111,7 @@
 		control_resist_progress = new(resister, BORER_CONTROL_RESIST_DURATION, host)
 	control_resist_progress.update(BORER_CONTROL_RESIST_DURATION - max(0, control_resist_ends_at - world.time))
 
-/mob/living/simple_animal/borer/proc/clear_host_control_state()
+/mob/living/basic/borer/proc/clear_host_control_state()
 	// Releasing early must not let the borer reset an ongoing struggle with another takeover.
 	if(control_resist_ends_at)
 		next_host_control = world.time + BORER_CONTROL_RESIST_COOLDOWN
