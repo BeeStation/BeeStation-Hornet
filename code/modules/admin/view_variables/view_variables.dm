@@ -14,7 +14,7 @@
 	vv_show_variables(thing)
 
 /// Keep the admin verb single-argument so it never prompts for a page.
-/client/proc/vv_show_variables(datum/thing, vv_page = 1)
+/client/proc/vv_show_variables(datum/thing, vv_page = 1, vv_show_all = FALSE)
 	var/static/cookieoffset = rand(1, 9999) //to force cookies to reset after the round.
 
 	// Consume the shared carrier before asset delivery or any other possible yield.
@@ -224,19 +224,15 @@
 				variable_html += GLOB.mirage_appearance.render_row(thing, var_name)
 		if(STYLE_LIST, STYLE_SPECIAL_LIST, STYLE_READ_ONLY_LIST)
 			var/list/list_value = thing
-			var/total_pages = CEILING(length(list_value) / VV_LIST_PAGE_SIZE, 1)
-			vv_page = vv_clamp_page(vv_page, total_pages)
-			first_index = (vv_page - 1) * VV_LIST_PAGE_SIZE + 1
-			if(total_pages > 1)
-				page_param = ";vv_page=[vv_page]"
-				var/page_url = "[refresh_url];vv_page="
-				pagination = "<div align='center'>"
-				if(vv_page > 1)
-					pagination += "<a href='[page_url]1'>First</a> <a href='[page_url][vv_page - 1]'>Prev</a> "
-				pagination += "Page [vv_page] of [total_pages]"
-				if(vv_page < total_pages)
-					pagination += " <a href='[page_url][vv_page + 1]'>Next</a> <a href='[page_url][total_pages]'>Last</a>"
-				pagination += "<br>Search filters this page only.</div>"
+			if(vv_show_all && holder && length(list_value) > VV_LIST_CONFIRM_SIZE)
+				if(tgui_alert(usr, "This list has [num2text(length(list_value), 12)] entries. Showing all at once may freeze your VV window. Continue?", "Show All", list("Show All", "Cancel")) != "Show All")
+					return
+				if(!holder || usr?.client != src)
+					return
+			var/list/page = vv_list_page(refresh_url, length(list_value), vv_page, vv_show_all, !!holder)
+			first_index = page["first"]
+			page_param = page["param"]
+			pagination = page["html"]
 
 			for(var/idx in 1 to length(dropdown_options))
 				var/assoc_key = dropdown_options[idx]
@@ -248,7 +244,7 @@
 			if(read_only_special_list)
 				list_flags |= VV_READ_ONLY
 			var/is_normal_list = IS_NORMAL_LIST(list_value)
-			var/last_index = min(length(list_value), vv_page * VV_LIST_PAGE_SIZE)
+			var/last_index = page["last"]
 			for(var/i in first_index to last_index)
 				var/key = list_value[i]
 				var/value
@@ -402,7 +398,7 @@
 			<tr>
 				<td width='20%'>
 					<div align='center'>
-						<b>Search:</b>
+						<b>Search:</b>[pagination && !vv_show_all ? "<br><small>This page only</small>" : ""]
 					</div>
 				</td>
 				<td width='80%'>
@@ -415,6 +411,7 @@
 		<ol id='vars' start='[num2text(first_index, 12)]' data-target='[html_encode(edit_target)][page_param]'>
 			[variable_html.Join()]
 		</ol>
+		[pagination]
 		<div id='vv-tooltip' class='vv-tooltip'></div>
 		<script type='text/javascript'>
 			[vv_edit_script(islist, holder ? RawHrefToken() : "")]
@@ -430,6 +427,44 @@
 /// Empty lists still display page one.
 /proc/vv_clamp_page(page, total_pages)
 	return IS_FINITE(page) ? clamp(round(page), 1, max(1, total_pages)) : 1
+
+/// Keep the bounds, refresh/edit parameters and both navigation bars in sync.
+/proc/vv_list_page(refresh_url, total, page, show_all, can_show_all)
+	if(total <= VV_LIST_PAGE_SIZE)
+		return list("first" = 1, "last" = total)
+	var/count = num2text(total, 12)
+	if(show_all && can_show_all)
+		var/html = "<div align='center'><b>Showing all [count] entries</b> <a href='[refresh_url];vv_page=1'>\[Paginate ([VV_LIST_PAGE_SIZE])\]</a></div>"
+		return list("first" = 1, "last" = total, "param" = ";vv_show_all=1", "html" = html)
+
+	var/pages = CEILING(total / VV_LIST_PAGE_SIZE, 1)
+	page = vv_clamp_page(page, pages)
+	var/first = (page - 1) * VV_LIST_PAGE_SIZE + 1
+	var/last = min(total, page * VV_LIST_PAGE_SIZE)
+	var/url = "[refresh_url];vv_page="
+	var/list/links = list()
+	if(page > 1)
+		links += "<a href='[url]1'>First</a> <a href='[url][page - 1]'>Prev</a>"
+	// Jump over omitted ranges so even huge lists need at most ten numbered links.
+	var/start = pages <= 10 ? 1 : max(1, page - 2)
+	var/end = pages <= 10 ? pages : min(pages, page + 2)
+	if(start > 1)
+		links += "<a href='[url]1'>\[1\]</a>"
+		if(start > 2)
+			links += "&hellip;"
+	for(var/i in start to end)
+		links += i == page ? "<b>\[[i]\]</b>" : "<a href='[url][i]'>\[[i]\]</a>"
+	if(end < pages)
+		if(end < pages - 1)
+			links += "&hellip;"
+		links += "<a href='[url][pages]'>\[[pages]\]</a>"
+	if(page < pages)
+		links += "<a href='[url][page + 1]'>Next</a> <a href='[url][pages]'>Last</a>"
+	var/indicator = "<b>Page [page] of [pages] ([num2text(first, 12)]-[num2text(last, 12)] of [count])</b>"
+	if(can_show_all)
+		indicator += " <a href='[refresh_url];vv_show_all=1'>\[Show All\]</a>"
+	var/bar = "<div align='center'>[indicator]<br>[links.Join(" ")]</div>"
+	return list("first" = first, "last" = last, "param" = ";vv_page=[page]", "html" = bar)
 
 /// Scrub the assembled window, including links from custom headers and dropdowns.
 /proc/vv_strip_tokens(html, admin_token, viewer_token, current_token)
@@ -463,7 +498,14 @@
 			function prepareEdit(event) {
 				var link = event.target;
 				var row = link.parentNode;
-				if (link.tagName !== "A" || row.parentNode !== vars || !link.hasAttribute("data-a")) return;
+				if (link.tagName !== "A") return;
+				// Share the path between both buttons and the token across all rows.
+				var soundPath = row.getAttribute("data-s");
+				if (soundPath && VV_TOKEN) {
+					link.href = "byond://?_src_=vars;admin_token=" + VV_TOKEN + ";[VV_HK_PLAY_SOUND]=" + encodeURIComponent(soundPath) + (link === row.lastElementChild ? ";stop=1" : "");
+					return;
+				}
+				if (row.parentNode !== vars || !link.hasAttribute("data-a")) return;
 				var action = link.getAttribute("data-a");
 				var key = row.getAttribute("data-v");
 				if ((action !== "0" && action !== "1" && action !== "2") || !key || !validKey.test(key)) {

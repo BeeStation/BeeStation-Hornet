@@ -6,6 +6,16 @@
 	for(var/path in list("../dbconfig.txt", "data/logs/../dbconfig.txt", "data/logs/ab..cd.log", "data/logs/a\\b.log", "data/logs/C:foo.txt", "data/logs/a.log\n", "data/logs/x.ogg", "sound/../a.wav", "sound/a.ogg?x", "sound/a.log", "sound/a\tb.mid", "sound/<x>.ogg"))
 		TEST_ASSERT(!vv_preview_kind(path), "Unsafe preview path: [path]")
 
+	var/clip = 'sound/vox_fem/soundairhorn.ogg'
+	TEST_ASSERT(isfile(clip), "Expected a file resource")
+	for(var/value in list(clip, "[clip]"))
+		var/preview = debug_variable("sound", value, previews = TRUE)
+		TEST_ASSERT(findtext(preview, "data-s='[clip]'") && findtext(preview, ">\[Play\]</a>") && findtext(preview, ">\[Stop\]</a>"), "Missing sound controls: [preview]")
+	var/sound/playback = sound(file("[clip]"), channel = CHANNEL_VV_PREVIEW)
+	TEST_ASSERT_EQUAL("[playback.file]", "[clip]", "Preview must resolve the original resource")
+	for(var/path in list("../dbconfig.txt", "sound/../vox_fem/soundairhorn.ogg", "sound/missing-vv-test.ogg"))
+		TEST_ASSERT(!findtext(debug_variable("sound", path, previews = TRUE), "data-s="), "Unexpected sound controls for [path]")
+
 	var/matrix/transform_test = matrix()
 	TEST_ASSERT_EQUAL(transform_test.vv_readout(), "IDENTITY", "Identity readout")
 	transform_test.Turn(90)
@@ -25,7 +35,21 @@
 	TEST_ASSERT(!findtext(row, "title="), "Edit tooltips must not add per-row HTML")
 	TEST_ASSERT(!findtext(row, "admin_token="), "Edit links should share the window's token")
 
-	TEST_ASSERT_EQUAL(VV_LIST_PAGE_SIZE, 2000, "Unexpected VV page size")
+	TEST_ASSERT_EQUAL(VV_LIST_PAGE_SIZE, 1000, "Unexpected VV page size")
+	var/url = "byond://?_src_=vars;admin_token=test;dmlist_origin_ref=ref;dmlist_varname=contents"
+	var/list/page = vv_list_page(url, 1523, 1, FALSE, TRUE)
+	TEST_ASSERT(findtext(page["html"], "Page 1 of 2 (1-1000 of 1523)") && findtext(page["html"], "[url];vv_show_all=1'>\[Show All\]"), "Missing range or Show All")
+	page = vv_list_page(url, 1523, 2, FALSE, TRUE)
+	TEST_ASSERT(findtext(page["html"], "Page 2 of 2 (1001-1523 of 1523)") && page["first"] == 1001 && page["last"] == 1523, "Incorrect final page")
+	page = vv_list_page(url, 1523, 1, TRUE, TRUE)
+	TEST_ASSERT(page["first"] == 1 && page["last"] == 1523 && page["param"] == ";vv_show_all=1", "Show All must cover the list and persist")
+	TEST_ASSERT(findtext(page["html"], "Showing all 1523 entries") && findtext(page["html"], "[url];vv_page=1'>\[Paginate (1000)\]"), "Missing pagination toggle")
+	page = vv_list_page(url, 10000, 5, TRUE, FALSE)
+	TEST_ASSERT(page["last"] == 5000 && !findtext(page["html"], "vv_show_all") && findtext(page["html"], "[url];vv_page=9'>\[9\]"), "Non-holder should see only normal pagination")
+	page = vv_list_page(url, 1000000, 500, FALSE, TRUE)
+	for(var/fragment in list("[url];vv_page=1'>\[1\]", "[url];vv_page=498'>\[498\]", "<b>\[500\]</b>", "[url];vv_page=502'>\[502\]", "[url];vv_page=1000'>\[1000\]", "&hellip;", "of 1000000)"))
+		TEST_ASSERT(findtext(page["html"], fragment), "Missing pagination fragment [fragment]")
+	TEST_ASSERT(!findtext(page["html"], "\[497\]") && !findtext(page["html"], "\[503\]"), "Page window exceeded two neighbors")
 	var/list/entries = new/list(VV_LIST_PAGE_SIZE)
 	entries[special_text] = 0
 	row = debug_variable(VV_LIST_PAGE_SIZE + 1, entries[special_text], 0, entries)
@@ -142,6 +166,13 @@
 	TEST_ASSERT(findtext(subject.get_vv_grand_summary(), "STAM"), "Missing qdeleted human summary")
 
 	var/turf/open/floor_tile = run_loc_floor_bottom_left
+	var/obj/movable_target = allocate(/obj, floor_tile)
+	var/location_row = vv_render_location(movable_target, TRUE, TRUE)
+	for(var/axis in list("x", "y", "z"))
+		TEST_ASSERT(findtext(location_row, ";axis=[axis]'>[floor_tile.vars[axis]]</a>") && findtext(location_row, ";axis=[axis];delta=-1'>\[-\]</a>") && findtext(location_row, ";axis=[axis];delta=1'>\[+\]</a>"), "Missing [axis] location controls")
+	TEST_ASSERT(findtext(location_row, ";get=1'>\[Get\]</a>") && findtext(location_row, "adminplayerobservecoodjump"), "Missing Get or area jump")
+	TEST_ASSERT(!findtext(vv_render_location(floor_tile, TRUE, TRUE), VV_HK_MOVE), "Turf cannot be moved")
+	TEST_ASSERT(!findtext(vv_render_location(movable_target, FALSE, TRUE), VV_HK_MOVE), "Movement requires varedit")
 	var/datum/gas_mixture/turf/saved_air = floor_tile.air
 	TEST_ASSERT(findtext(floor_tile.get_vv_grand_summary(), "Turf atmosphere"), "Missing turf air")
 	floor_tile.air = null

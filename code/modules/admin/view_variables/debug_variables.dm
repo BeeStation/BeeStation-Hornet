@@ -2,7 +2,7 @@
 
 /// Render one row inside #vars. The window supplies the edit actions and target.
 /// List rows use the absolute index for edits, even when displaying an associative key.
-/proc/debug_variable(name, value, depth = 0, datum/owner, sanitize = TRUE, display_flags = NONE)
+/proc/debug_variable(name, value, depth = 0, datum/owner, sanitize = TRUE, display_flags = NONE, previews = usr?.client?.holder)
 	var/list/owner_list
 	var/index
 	if(islist(owner) || (display_flags & VV_SPECIAL_LIST_ENTRY))
@@ -18,6 +18,14 @@
 	if(!istext(item) && istype(item, /datum/mirage_type))
 		var/datum/mirage_type/descriptor = item
 		item = descriptor.render_value(value, depth)
+
+	if(previews && (istext(value) || (isfile(value) && !isicon(value))))
+		var/path = "[value]"
+		var/action = vv_preview_kind(path)
+		if(action == VV_HK_PLAY_SOUND && fexists(path))
+			item += " <span data-s='[path]'><a href=#>\[Play\]</a> <a href=#>\[Stop\]</a></span>"
+		else if(action == VV_HK_VIEW_FILE && check_rights(R_ADMIN | R_DEBUG, FALSE) && fexists(path))
+			item += " <a href='byond://?_src_=vars;[HrefToken()];[action]=[url_encode(path)]'>\[View\]</a>"
 
 	var/special_list_secure_level = (istext(name) && isdatum(owner)) ? GLOB.vv_special_lists[name] : null
 	var/is_read_only = (display_flags & VV_READ_ONLY) || (special_list_secure_level && special_list_secure_level <= VV_LIST_READ_ONLY)
@@ -55,16 +63,7 @@
 		return span_value("\"[colortext]\" <span class='colorbox' style='background-color:[("#" == colortext[1]) ? "" : "#"][colortext];'>_________</span>")
 
 	if(istext(value))
-		. = span_value("\"[VV_HTML_ENCODE(value)]\"")
-		var/action = vv_preview_kind(value)
-		if(!action || !usr?.client?.holder)
-			return
-		var/url = "byond://?_src_=vars;[HrefToken()];[action]=[url_encode(value)]"
-		if(action == VV_HK_PLAY_SOUND)
-			return "[.] <a href='[url]'>\[Play\]</a> <a href='[url];stop=1'>\[Stop\]</a>"
-		if(check_rights(R_ADMIN | R_DEBUG, FALSE))
-			return "[.] <a href='[url]'>\[View\]</a>"
-		return
+		return span_value("\"[VV_HTML_ENCODE(value)]\"")
 
 	if(isnum(value) && istext(name) && GLOB.bitfields[name])
 		var/list/matching_bitflags = get_matching_bitflags(name, value)

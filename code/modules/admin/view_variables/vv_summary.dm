@@ -2,9 +2,9 @@
 /datum/proc/get_vv_grand_summary(summary_open = FALSE, client/viewer)
 	SHOULD_NOT_OVERRIDE(TRUE)
 	var/list/rows = get_vv_summary_data()
-	var/mob_info = ismob(src) ? vv_render_mob_summary(src, viewer) : ""
-	if(length(rows) || mob_info)
-		return "<details[summary_open ? " open" : ""]><summary>Summary</summary><ul class='data-column'>[mob_info][vv_render_summary_rows(rows)]</ul></details>"
+	var/atom_info = isatom(src) && !isarea(src) ? vv_render_atom_summary(src, viewer) : ""
+	if(length(rows) || atom_info)
+		return "<details[summary_open ? " open" : ""]><summary>Summary</summary><ul class='data-column'>[atom_info][vv_render_summary_rows(rows)]</ul></details>"
 
 /// Append a group without flattening it into the parent list.
 /proc/vv_summary_group(list/rows, title, list/children)
@@ -16,16 +16,32 @@
 	return replacetext(encoded, "\n", "<br>")
 
 /// Build links from the actual subject only. Summary overrides never supply URLs or markup.
-/proc/vv_render_mob_summary(mob/subject, client/viewer)
+/proc/vv_render_location(atom/subject, can_edit, can_jump)
+	var/turf/location = get_turf(subject)
+	if(!location)
+		return "<li>Location: nullspace</li>"
+	var/area/current_area = get_area(location)
+	var/area_link = "([vv_summary_text(current_area?.name)])"
+	if(can_jump)
+		area_link = "<a href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[location.x];Y=[location.y];Z=[location.z]'>[area_link]</a>"
+	else if(can_edit)
+		area_link = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(location)]'>[area_link]</a>"
+	if(!can_edit || !ismovable(subject))
+		return "<li>Location: [location.x], [location.y], [location.z] [area_link]</li>"
+	var/url = "byond://[VV_HREF_TARGET_INTERNAL(subject, VV_HK_MOVE)]"
+	var/list/coordinates = list()
+	for(var/axis in list("x", "y", "z"))
+		var/link = "[url];axis=[axis]"
+		coordinates += "<a href='[link];delta=-1'>\[-\]</a> <b><a href='[link]'>[location.vars[axis]]</a></b> <a href='[link];delta=1'>\[+\]</a>"
+	return "<li>Location: [coordinates.Join(", ")] [area_link] <a href='[url];get=1'>\[Get\]</a></li>"
+
+/proc/vv_render_atom_summary(atom/target, client/viewer)
 	var/interactive = viewer?.holder && viewer == usr?.client
 	var/can_edit = interactive && check_rights_for(viewer, R_VAREDIT)
-	var/turf/location = get_turf(subject)
-	var/area/current_area = get_area(location)
-	var/where = location ? vv_summary_text("[location.x], [location.y], [location.z] ([current_area?.name])") : "nullspace"
-	if(location && interactive && check_rights_for(viewer, R_ADMIN))
-		where = "<a href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[location.x];Y=[location.y];Z=[location.z]'>[where]</a>"
-	else if(location && can_edit)
-		where = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(location)]'>[where]</a>"
+	var/where = vv_render_location(target, can_edit, interactive && check_rights_for(viewer, R_ADMIN))
+	if(!ismob(target))
+		return where
+	var/mob/subject = target
 	var/mind_text = vv_summary_text(subject.mind?.name || "(no mind)")
 	if(interactive && subject.mind)
 		mind_text += " <a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(subject.mind)]'>VV</a>"
@@ -33,7 +49,7 @@
 	if(interactive && subject.client)
 		client_text += " <a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(subject.client)]'>VV</a>"
 		client_text += " <a href='byond://?_src_=holder;[HrefToken()];adminplayeropts=[REF(subject)]'>PP</a>"
-	. = "<li>Name: [vv_summary_text(subject.name)]</li><li>Mind: [mind_text]</li><li>Location: [where]</li><li>Client: [client_text]</li>"
+	. = "<li>Name: [vv_summary_text(subject.name)]</li><li>Mind: [mind_text]</li>[where]<li>Client: [client_text]</li>"
 	if(!isliving(subject))
 		return
 	var/mob/living/living = subject
@@ -55,6 +71,46 @@
 			label = "<a href='byond://?_src_=vars;[HrefToken()];mobToDamage=[REF(living)];adjustDamage=[kind]'>[labels[kind]] <span id='summary-[kind]'>[amount]</span></a>"
 		parts += label
 	. += "<li>Damage: [parts.Join(" | ")]</li>"
+
+/// Called through view_var_Topic after CheckAdminHref. Recheck after either modal.
+/atom/movable/proc/vv_move_location(list/href_list)
+	if(!check_rights(R_VAREDIT) || QDELETED(src))
+		return
+	var/turf/origin = get_turf(src)
+	var/turf/destination
+	if(href_list["get"] == "1")
+		destination = get_turf(usr)
+	else
+		var/axis = href_list["axis"]
+		var/list/bounds = list("x" = world.maxx, "y" = world.maxy, "z" = world.maxz)
+		if(!origin || !(axis in bounds))
+			return
+		var/value = origin.vars[axis]
+		switch(href_list["delta"])
+			if("-1", "1")
+				value += text2num(href_list["delta"])
+			if(null)
+				value = input(usr, "New [axis] coordinate", "Edit location", value) as null|num
+				if(!IS_FINITE(value))
+					return
+			else
+				return
+		if(QDELETED(src) || !origin || get_turf(src) != origin)
+			return
+		var/list/coords = list("x" = origin.x, "y" = origin.y, "z" = origin.z)
+		coords[axis] = clamp(round(value), 1, bounds[axis])
+		if(coords[axis] == origin.vars[axis])
+			return
+		if(axis == "z" && href_list["delta"])
+			if(tgui_alert(usr, "Change Z-level from [origin.z] to [coords[axis]]? (Target: [src])", "Confirm Z-Level Change", list("Yes", "Cancel")) != "Yes")
+				return
+		destination = locate(coords["x"], coords["y"], coords["z"])
+	if(!destination || QDELETED(src) || get_turf(src) != origin || !usr?.client?.holder || !check_rights(R_VAREDIT))
+		return
+	if(forceMove(destination))
+		log_admin("[key_name(usr)] moved [src] from [AREACOORD(origin)] to [AREACOORD(destination)] via VV.")
+	if(!QDELETED(src))
+		usr.client?.vv_show_variables(src)
 
 /proc/vv_render_summary_rows(list/rows)
 	var/list/output = list()

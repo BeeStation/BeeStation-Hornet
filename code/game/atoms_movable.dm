@@ -1168,6 +1168,8 @@
 
 /atom/movable/vv_do_topic(list/href_list)
 	. = ..()
+	if(href_list[VV_HK_MOVE])
+		return vv_move_location(href_list)
 	if(href_list[VV_HK_EDIT_PARTICLES])
 		if(!check_rights(R_VAREDIT))
 			return

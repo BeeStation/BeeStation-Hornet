@@ -33,7 +33,8 @@
 #define VV_MSG_DELETED "<br><font size='1' color='red'><b>Deleted</b></font>"
 
 #define VV_BIG_SIZED_LIST_THRESHOLD 50
-#define VV_LIST_PAGE_SIZE 2000
+#define VV_LIST_PAGE_SIZE 1000
+#define VV_LIST_CONFIRM_SIZE 5000
 #define VV_MAX_NESTED_LIST_DEPTH 2
 
 //#define IS_VALID_ASSOC_KEY(V) (istext(V) || ispath(V) || isdatum(V) || islist(V))
@@ -110,6 +111,7 @@
 #define VV_HK_EDIT_FILTERS "edit_filters"
 #define VV_HK_EDIT_COLOR_MATRIX "edit_color_matrix"
 #define VV_HK_VIEW_FILE "vv_view_file"
+#define VV_HK_MOVE "vv_move"
 #define VV_HK_PLAY_SOUND "vv_play_sound"
 #define VV_HK_QUICK_TRANSFORM "quick_transform"
 #define VV_HK_TEST_MATRIXES "test_matrixes"

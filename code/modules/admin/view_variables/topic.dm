@@ -19,7 +19,7 @@
 		if(href_list["stop"] == "1")
 			SEND_SOUND(usr, sound(null, channel = CHANNEL_VV_PREVIEW))
 		else
-			SEND_SOUND(usr, sound(path, channel = CHANNEL_VV_PREVIEW))
+			SEND_SOUND(usr, sound(file(path), channel = CHANNEL_VV_PREVIEW))
 		return
 	var/target = GET_VV_TARGET
 	var/vv_refresh_target /// If this var has a reference, vv window will be auto-refreshed
@@ -59,7 +59,7 @@
 		// "Vars" means we want to view-variables this thing.
 
 	if(vv_refresh_target)
-		vv_show_variables(vv_refresh_target, vv_page)
+		vv_show_variables(vv_refresh_target, vv_page, href_list["vv_show_all"] == "1")
 		return
 
 //Stuff below aren't in dropdowns/etc.
