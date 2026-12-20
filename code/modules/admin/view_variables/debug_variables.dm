@@ -149,7 +149,7 @@
 			return "[a_open][list_type] ([length(list_value)])[a_close] [vv_hud_levels(list_value)]"
 
 		var/should_fold_list_items = (display_flags & VV_ALWAYS_CONTRACT_LIST) || length(list_value) > VV_BIG_SIZED_LIST_THRESHOLD
-		if(level >= VV_MAX_NESTED_LIST_DEPTH || (can_open_list_window && should_fold_list_items))
+		if(!length(list_value) || level >= VV_MAX_NESTED_LIST_DEPTH || (can_open_list_window && should_fold_list_items))
 			return "[a_open][list_type] ([length(list_value)])[a_close]"
 		else
 			var/flag = display_flags & (VV_READ_ONLY | VV_ADMIN_LINKS | VV_PREVIEWS)
@@ -214,7 +214,7 @@
 				<tr><td>[c]</td><td>[f]</td><td>1</td></tr>
 			</tbody>
 			</table></td><td class='rbrak'>&nbsp;</td></tr></tbody></table>
-			[vv_readout()]</span>"}
+			<span class='matrix-readout'>[vv_readout()]</span></span>"}
 
 /matrix/proc/vv_readout()
 	if(a == 1 && e == 1 && !b && !c && !d && !f)

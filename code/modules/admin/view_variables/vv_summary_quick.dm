@@ -56,9 +56,6 @@
 		"lock" = vv_quick_action(/obj/structure/closet, R_ADMIN | R_DEBUG, "Lock", "Lock or unlock this closet."),
 		"bust" = vv_quick_action(/obj/structure/closet, R_FUN | R_DEBUG, "Bust Open", "Force this closet open."),
 
-		"repair" = vv_quick_action(/datum/wires, R_ADMIN | R_DEBUG, "Repair All", "Repair all cut wires."),
-		"cut" = vv_quick_action(/datum/wires, R_FUN | R_DEBUG, "Cut All", "Cut all wires on this device.", TRUE),
-
 		"evac" = vv_quick_action(/datum/controller/subsystem/shuttle, R_ADMIN, "Cancel Evac", "Recall the emergency shuttle if possible.", TRUE),
 		"stop" = vv_quick_action(/obj/docking_port/mobile, R_ADMIN, "Stop", "Cancel this shuttle's current call."),
 
@@ -275,7 +272,7 @@
 			airlock.close()
 		if("bolt")
 			var/obj/machinery/door/airlock/airlock = src
-			airlock.set_bolt(!airlock.locked)
+			airlock.vv_toggle_bolt()
 		if("shock")
 			var/obj/machinery/door/airlock/airlock = src
 			airlock.set_electrified(value, usr)
@@ -333,9 +330,11 @@
 		if("bust")
 			var/obj/structure/closet/closet = src
 			closet.bust_open()
-		if("repair")
-			var/datum/wires/wires = src
-			wires.repair()
-		if("cut")
-			var/datum/wires/wires = src
-			wires.cut_all(usr)
+	if(!QDELETED(src) && usr?.client?.holder)
+		usr.client.vv_show_variables(src)
+
+/obj/machinery/door/airlock/proc/vv_toggle_bolt()
+	if(locked)
+		unbolt()
+	else
+		bolt(force = TRUE)

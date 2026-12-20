@@ -64,7 +64,13 @@ table.matrix {
 	padding: 0 1ex 0ex 1ex;
 }
 table.matrixbrak {
+	display: inline-table;
+	vertical-align: middle;
 	border-collapse: collapse; border-spacing: 0;
+}
+.matrix-readout {
+	display: inline-block;
+	vertical-align: middle;
 }
 table.matrixbrak td.lbrak {
 	width: 0.8ex;

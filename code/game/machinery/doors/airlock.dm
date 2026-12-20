@@ -224,8 +224,8 @@
 /obj/machinery/door/airlock/lock()
 	bolt()
 
-/obj/machinery/door/airlock/proc/bolt()
-	if(locked || protected_door)
+/obj/machinery/door/airlock/proc/bolt(force = FALSE)
+	if(locked || (protected_door && !force))
 		return
 	set_bolt(TRUE)
 	playsound(src, boltDown, 30, 0, 3)

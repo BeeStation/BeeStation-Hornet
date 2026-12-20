@@ -146,6 +146,10 @@
 		if(islist(row) && length(row) == 4 && istype(row[3], /datum/gas_mixture))
 			if(editor_owner && vv_summary_actions(row[3]))
 				output += " [vv_summary_link(editor_owner, row[3], "adjust", "±", row[4])] [vv_summary_link(editor_owner, row[3], "remove_gas", "×", row[4])]"
+		else if(islist(row) && istype(row[3], /datum/wires))
+			var/datum/wires/wire_set = row[3]
+			if(editor_owner && !QDELETED(wire_set))
+				output += " [vv_summary_link(editor_owner, wire_set, "wire_open", "Wires")] [vv_summary_link(editor_owner, wire_set, "wire_repair_all", "Repair All")]"
 		else if(islist(row))
 			output += "<ul>[vv_render_summary_rows(row[2], editor_owner)][vv_summary_controls(editor_owner, row[3])]</ul>"
 		output += "</li>"
@@ -209,12 +213,239 @@
 	if(!isnull(atom_integrity))
 		. += "Integrity: [atom_integrity]/[max_integrity]"
 	vv_summary_group(., "Internal reagents", reagents?.get_vv_summary_data(), reagents)
+	if(istype(wires) && !QDELETED(wires))
+		. += wires.get_vv_summary_data()
 	if(!isnull(fingerprintslast))
 		. += "Last fingerprint: [fingerprintslast]"
 	var/list/prints = list()
 	for(var/print_key, print_value in forensics?.hiddenprints)
 		prints += "[print_key]\n[print_value]"
 	vv_summary_group(., "Hidden prints", prints)
+
+/datum/wires/get_vv_summary_data()
+	return list(list("Wires: [length(cut_wires)]/[length(wires)] cut", null, src))
+
+/datum/wires/proc/vv_show_wires(datum/owner)
+	if(!usr?.client?.holder || !check_rights(R_VAREDIT) || QDELETED(owner) || QDELETED(src) || QDELETED(holder))
+		return
+	usr.client << browse(vv_wires_html(owner), "window=vv_wires_[REF(src)];size=740x540")
+
+/// Keep the tester bound to its original owner even if both VV windows are open.
+/datum/wires/proc/vv_refresh_wires(datum/owner)
+	vv_show_wires(owner)
+	var/list/windows = list(owner) | list(holder, src)
+	for(var/datum/target as anything in windows)
+		if(QDELETED(target) || !usr?.client?.holder || !winexists(usr.client, "variables[REF(target)]"))
+			continue
+		// winexists sleeps.
+		if(!QDELETED(target) && usr?.client?.holder && check_rights(R_VAREDIT))
+			usr.client.vv_show_variables(target, show_wire_tester = FALSE)
+
+/datum/wires/proc/vv_wires_html(datum/owner)
+	var/list/output = list({"
+		<!doctype html><html><head><title>VV Wires</title>
+		<link rel="stylesheet" href="[html_encode(SSassets.transport.get_asset_url("view_variables.css"))]">
+		<style>
+			body { margin: 12px; }
+			h2 { font-size: 14px; margin: 0 0 6px; }
+			table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+			th, td { text-align: left; padding: 4px; border-bottom: 1px solid #ccc; }
+			th { background: #eee; }
+			td:first-child, td:last-child { white-space: nowrap; }
+			i { display: inline-block; width: 10px; height: 10px; border: 1px solid #777; }
+			.cut { color: #a12020; font-weight: bold; }
+		</style></head><body>
+		<h2>[vv_summary_text(holder.name)] &mdash; [vv_summary_text(proper_name)]</h2>
+	"})
+	for(var/status in get_status())
+		output += "<div>[vv_summary_text(status)]</div>"
+	output += "<table><tr><th>Color</th><th>Purpose</th><th>Description</th><th>State</th><th>Actions</th></tr>"
+	// Only allow color names in the CSS value, even on var-edited wire sets.
+	var/static/regex/color_name = regex("^\[a-zA-Z]+$")
+	for(var/wire_color, wire_type in colors)
+		if(!istext(wire_color) || !istext(wire_type))
+			continue
+		var/swatch = color_name.Find(wire_color) ? wire_color : "transparent"
+		var/purpose = is_dud(wire_type) ? "Dud ([wire_type])" : wire_type
+		var/obj/item/assembly/attached = get_attached(wire_color)
+		output += "<tr><td><i style='background-color:[html_encode(swatch)]'></i> [vv_summary_text(capitalize(wire_color))]</td><td>[vv_summary_text(purpose)]"
+		if(attached)
+			output += "<br>Attached: [vv_summary_text(attached.name)]"
+		output += "</td><td>[vv_summary_text(vv_wire_description(wire_type))]</td>"
+		if(is_cut(wire_type))
+			output += "<td class='cut'>cut</td><td>[vv_summary_link(owner, src, "wire_mend", "Mend", wire_color = wire_color)]"
+		else
+			output += "<td>intact</td><td>[vv_summary_link(owner, src, "wire_cut", "Cut", wire_color = wire_color)] [vv_summary_link(owner, src, "wire_pulse", "Pulse", wire_color = wire_color)]"
+		output += "</td></tr>"
+	output += "</table>[vv_summary_link(owner, src, "wire_repair_all", "Repair All")] [vv_summary_link(owner, src, "wire_cut_all", "Cut All")] [vv_summary_link(owner, src, "wire_refresh", "Refresh")]"
+	output += "<div id='vv-tooltip' class='vv-tooltip'></div><script>[vv_tooltip_script()]</script></body></html>"
+	return output.Join()
+
+/// Device-specific effects from on_cut/on_pulse and holder checks of is_cut().
+/datum/wires/proc/vv_wire_description(wire_type)
+	// Explosives use dud identifiers for live triggers.
+	if(is_dud(wire_type))
+		if(istype(src, /datum/wires/explosive/pizza))
+			return "Cut: detonate unless defused. Pulse: detonate."
+		if(istype(src, /datum/wires/explosive/gibtonite))
+			return "Cut, mend or pulse: trigger gibtonite reaction."
+		if(istype(src, /datum/wires/explosive))
+			return "Cut, mend or pulse: prime explosive."
+		return "No effect (dud wire)."
+	var/static/list/descriptions = list(
+		/datum/wires/airalarm = list(
+			WIRE_POWER = "Cut: short power, possible shock. Pulse: short for 2 min.",
+			WIRE_IDSCAN = "Cut: lock controls. Pulse: toggle lock.",
+			WIRE_AI = "Cut: enable AI control. Pulse: disable for 10 s.",
+			WIRE_PANIC = "Cut: panic siphon. Pulse: switch between automatic and panic modes if powered.",
+			WIRE_ALARM = "Cut or mend: raise atmos alarm. Pulse: clear alarm.",
+			WIRE_SPEAKER = "Cut: mute speaker.",
+		),
+		/datum/wires/airlock = list(
+			WIRE_POWER1 = "Cut: lose main power, possible shock. Pulse: interrupt main power.",
+			WIRE_POWER2 = "Cut: lose main power, possible shock. Pulse: interrupt main power.",
+			WIRE_BACKUP1 = "Cut: lose backup power. Pulse: interrupt backup power.",
+			WIRE_BACKUP2 = "Cut: lose backup power. Pulse: interrupt backup power.",
+			WIRE_OPEN = "Cut: block normal opening. Pulse: open or close if access permits.",
+			WIRE_BOLTS = "Cut: drop bolts. Pulse: toggle bolts.",
+			WIRE_IDSCAN = "Cut: bypass ID scan. Pulse: flash denial and cancel emergency access when closed.",
+			WIRE_AI = "Cut: disrupt AI control. Pulse: disrupt for 1 s.",
+			WIRE_SHOCK = "Cut: electrify until mended. Pulse: electrify briefly. Both can shock you.",
+			WIRE_SAFETY = "Cut: disable safeties. Pulse: toggle safeties and close.",
+			WIRE_TIMING = "Cut: disable auto-close. Pulse: toggle speed.",
+			WIRE_BOLTLIGHT = "Cut: disable bolt lights. Pulse: toggle lights.",
+			WIRE_ZAP1 = "Pulse: shock a living user.",
+			WIRE_ZAP2 = "Pulse: shock a living user.",
+		),
+		/datum/wires/apc = list(
+			WIRE_POWER1 = "Cut: short power, possible shock. Pulse: short for 2 min.",
+			WIRE_POWER2 = "Cut: short power, possible shock. Pulse: short for 2 min.",
+			WIRE_IDSCAN = "Pulse: unlock for 30 s.",
+			WIRE_AI = "Cut: disable AI control. Pulse: disable for 1 s.",
+		),
+		/datum/wires/autolathe = list(
+			WIRE_HACK = "Cut: enable hacked mode. Pulse: toggle it for 6 s.",
+			WIRE_DISABLE = "Cut: disable machine. Pulse: toggle for 6 s.",
+			WIRE_SHOCK = "Cut: electrify. Pulse: toggle for 6 s.",
+			WIRE_ZAP = "Cut or mend: risk a shock.",
+			WIRE_ACTIVATE = "Pulse: start processing.",
+		),
+		/datum/wires/dna_scanner = list(
+			WIRE_IDSCAN = "Cut: ignore ID. Pulse: toggle ID bypass temporarily.",
+			WIRE_BOLTS = "Pulse: toggle lock.",
+			WIRE_OPEN = "Cut: open and lock if bolts are intact. Pulse: open or close if unlocked.",
+			WIRE_LIMIT = "Cut: prevent console use of scanner.",
+			WIRE_ZAP1 = "Cut or pulse: risk a shock.",
+			WIRE_ZAP2 = "Cut or pulse: risk a shock.",
+		),
+		/datum/wires/ecto_sniffer = list(
+			WIRE_ACTIVATE = "Cut: disable sensor. Pulse: activate sniffer.",
+		),
+		/datum/wires/emitter = list(
+			WIRE_ACTIVATE = "Pulse: fire a beam.",
+			WIRE_INTERFACE = "Pulse: switch projectile mode.",
+			WIRE_POWER = "Pulse: toggle power if welded and connected.",
+		),
+		/datum/wires/explosive/pizza = list(
+			WIRE_DISARM = "Cut: defuse. Pulse: toggle defusal.",
+		),
+		/datum/wires/fax = list(
+			WIRE_SHOCK = "Cut: electrify until mended. Pulse: electrify briefly.",
+			WIRE_SIGNAL = "Cut: hide from network. Pulse: toggle visibility.",
+			WIRE_THROW = "Cut: hurl contents. Pulse: toggle hurling.",
+			WIRE_LOADCHECK = "Cut: allow exotic faxes. Pulse: toggle permission.",
+		),
+		/datum/wires/mass_driver = list(
+			WIRE_LAUNCH = "Pulse: fire mass driver.",
+		),
+		/datum/wires/mecha = list(
+			WIRE_IDSCAN = "Cut: clear ID lock. Pulse: toggle lock.",
+			WIRE_DISARM = "Cut or pulse: disable equipment.",
+			WIRE_ZAP = "Cut: short circuit. Pulse: toggle short circuit.",
+			WIRE_LIGHT = "Cut: turn on lights. Pulse: toggle lights.",
+			WIRE_OVERCLOCK = "Cut: stop overclocking. Pulse: toggle overclocking.",
+		),
+		/datum/wires/microwave = list(
+			WIRE_ACTIVATE = "Cut: disable microwave. Pulse: start cooking.",
+		),
+		/datum/wires/mod = list(
+			WIRE_HACK = "Cut: clear access requirements. Pulse: toggle lock.",
+			WIRE_DISABLE = "Cut or pulse: cause a malfunction.",
+			WIRE_SHOCK = "Cut: electrify until mended. Pulse: electrify briefly.",
+			WIRE_INTERFACE = "Cut: break interface. Pulse: toggle interface fault.",
+		),
+		/datum/wires/mulebot = list(
+			WIRE_POWER1 = "Cut: disconnect power. Pulse: flicker charge light.",
+			WIRE_POWER2 = "Cut: disconnect power. Pulse: flicker charge light.",
+			WIRE_AVOIDANCE = "Cut: knock people over. Pulse: flash warning lights.",
+			WIRE_LOADCHECK = "Cut: bypass load checks. Pulse: clunk platform.",
+			WIRE_MOTOR1 = "Cut: change drive speed. Pulse: motor whines.",
+			WIRE_MOTOR2 = "Cut: change drive speed. Pulse: motor whines.",
+			WIRE_RX = "Cut: block AI and PDA commands. Pulse: radio crackles.",
+			WIRE_TX = "Pulse: radio crackles.",
+			WIRE_BEACON = "Cut: block beacon navigation. Pulse: radio crackles.",
+		),
+		/datum/wires/particle_accelerator/control_box = list(
+			WIRE_POWER = "Cut: turn off. Mend: turn on. Pulse: toggle power.",
+			WIRE_STRENGTH = "Cut or mend: lower strength twice. Pulse: raise strength.",
+			WIRE_LIMIT = "Cut: raise limit to 3. Pulse: whirring sound.",
+			WIRE_INTERFACE = "Cut: disable controls. Pulse: toggle controls.",
+		),
+		/datum/wires/quantum_pad = list(
+			WIRE_ACTIVATE = "Pulse: activate pad or flash light if panel is open.",
+		),
+		/datum/wires/radio = list(
+			WIRE_SIGNAL = "Pulse: toggle listening and match broadcasting to it.",
+			WIRE_RX = "Pulse: toggle listening.",
+			WIRE_TX = "Cut: block transmission. Pulse: toggle broadcasting.",
+		),
+		/datum/wires/rnd = list(
+			WIRE_HACK = "Cut: enable hacked mode. Pulse: toggle it.",
+			WIRE_DISABLE = "Cut: disable machine. Pulse: toggle it.",
+			WIRE_SHOCK = "No cut or pulse effect.",
+		),
+		/datum/wires/robot = list(
+			WIRE_AI = "Cut: disconnect AI. Pulse: select an AI unless emagged.",
+			WIRE_CAMERA = "Cut: set camera on. Pulse: toggle camera if codes permit.",
+			WIRE_LAWSYNC = "Cut: stop law sync unless deployed. Pulse: sync laws if enabled.",
+			WIRE_LOCKDOWN = "Cut: lock down. Pulse: toggle lockdown.",
+			WIRE_RESET_MODEL = "Cut or pulse: reset the installed model.",
+		),
+		/datum/wires/shieldwallgen = list(
+			WIRE_ACTIVATE = "Cut: drop shield. Pulse: toggle shield.",
+			WIRE_DISABLE = "Cut: lock controls. Pulse: toggle lock.",
+			WIRE_SHOCK = "Cut: electrify. Pulse: toggle briefly.",
+		),
+		/datum/wires/suit_storage_unit = list(
+			WIRE_HACK = "Cut: enable super UV. Pulse: toggle super UV.",
+			WIRE_SAFETY = "Cut: disable safeties. Pulse: toggle safeties.",
+			WIRE_ZAP = "Cut, mend or pulse: risk a shock.",
+		),
+		/datum/wires/syndicatebomb = list(
+			WIRE_BOOM = "Cut: detonate active bomb. Pulse: fake hesitation.",
+			WIRE_UNBOLT = "Cut: unanchor bomb. Pulse: spin bolts in place.",
+			WIRE_DELAY = "Pulse: add 10 s once while active.",
+			WIRE_PROCEED = "Cut: detonate active bomb. Pulse: can shorten fuse.",
+			WIRE_ACTIVATE = "Cut: defuse active bomb. Pulse: start or add 10 s once.",
+		),
+		/datum/wires/tesla_coil = list(
+			WIRE_ZAP = "Pulse: trigger a zap.",
+		),
+		/datum/wires/vending = list(
+			WIRE_THROW = "Cut: shoot inventory. Pulse: toggle shooting.",
+			WIRE_SHOCK = "Cut: electrify until mended. Pulse: electrify briefly.",
+			WIRE_SPEAKER = "Cut: unmute. Mend: mute. Pulse: cycle language.",
+			WIRE_CONTRABAND = "Cut or mend: hide extra stock. Pulse: toggle extra stock.",
+			WIRE_IDSCAN = "Cut: disable ID scan. Pulse: toggle ID scan.",
+		),
+	)
+	var/device_type = type
+	if(istype(src, /datum/wires/airlock/shell))
+		if(wire_type == WIRE_TIMING)
+			return "Pulse: toggle speed."
+		device_type = /datum/wires/airlock
+	var/list/device = descriptions[device_type]
+	return device?[wire_type] || "Unknown wire effect."
 
 /proc/vv_access_names(list/codes)
 	var/list/names = list()
@@ -248,7 +479,7 @@
 /obj/machinery/door/airlock/get_vv_summary_data()
 	. = ..()
 	. += "[density ? "Closed" : "Open"] | Bolted: [locked ? "yes" : "no"] | Welded: [welded ? "yes" : "no"]"
-	. += "Panel: [panel_open ? "open" : "closed"] | Cut wires: [wires?.cut_wires?.Join(", ") || "none"]"
+	. += "Panel: [panel_open ? "open" : "closed"]"
 
 /obj/item/xenoartifact/get_vv_summary_data()
 	. = ..()
@@ -497,9 +728,11 @@
 		var/static/list/power = list("charge" = "Set Charge", "full" = "Set Full", "empty" = "Set Empty", "capacity" = "Set Max")
 		return power
 
-/proc/vv_summary_link(datum/owner, datum/target, action, caption, gas_path)
-	var/gas_param = gas_path ? ";summary_gas=[url_encode("[gas_path]")]" : ""
-	return "<a class='vv-btn' data-tip='[action]' href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(owner)];[VV_HK_SUMMARY_EDIT]=[action];summary_ref=[REF(target)][gas_param]'>[caption]</a>"
+/proc/vv_summary_link(datum/owner, datum/target, action, caption, gas_path, wire_color)
+	var/params = gas_path ? ";summary_gas=[url_encode("[gas_path]")]" : ""
+	if(wire_color)
+		params += ";wire_color=[url_encode(wire_color)]"
+	return "<a class='vv-btn' data-tip='[action]' href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(owner)];[VV_HK_SUMMARY_EDIT]=[action];summary_ref=[REF(target)][params]'>[caption]</a>"
 
 /proc/vv_summary_controls(datum/owner, datum/target)
 	if(!owner)
@@ -537,7 +770,7 @@
 	return vv_find_summary_target(get_vv_summary_data(), target_ref)
 
 /// view_var_Topic checks the client's holder and CheckAdminHref before vv_do_topic.
-/datum/proc/vv_edit_summary(action, target_ref, gas_type)
+/datum/proc/vv_edit_summary(action, target_ref, gas_type, wire_color)
 	if(!check_rights(R_VAREDIT))
 		return
 	var/datum/target = vv_summary_target(target_ref)
@@ -551,6 +784,13 @@
 			return
 		organ.set_organ_damage(value)
 		change = "damage to [organ.damage]"
+	else if(istype(target, /datum/wires))
+		var/datum/wires/wire_set = target
+		if(action == "wire_open" || action == "wire_refresh")
+			log_admin("[key_name(usr)] used [action] on [wire_set.holder] ([target_ref]) via VV summary of [src].")
+			wire_set.vv_show_wires(src)
+			return
+		change = vv_edit_wires(wire_set, action, wire_color)
 	else
 		var/list/actions = vv_summary_actions(target)
 		var/gas_row = istype(target, /datum/gas_mixture) && (action == "adjust" || action == "remove_gas")
@@ -564,13 +804,52 @@
 			change = vv_edit_charge(target, action)
 	if(change)
 		log_admin("[key_name(usr)] edited [target] ([target_ref]) via VV summary of [src]: [change].")
-		if(action == "clear" || action == "remove_gas")
+		if(action == "clear" || action == "remove_gas" || action == "wire_cut_all")
 			message_admins("[key_name_admin(usr)] edited [target] ([target_ref]) via VV summary of [src]: [change].")
+		if(istype(target, /datum/wires))
+			var/datum/wires/wire_set = target
+			if(!QDELETED(wire_set))
+				wire_set.vv_refresh_wires(src)
+			return
 		if(!QDELETED(src) && usr?.client?.holder)
 			usr.client.vv_show_variables(src)
 
 /datum/proc/vv_summary_can_apply(datum/target)
 	return usr?.client?.holder && check_rights(R_VAREDIT) && !QDELETED(target) && vv_summary_target(REF(target)) == target
+
+/// cut_all() toggles every wire, so preserve existing cuts on partially cut devices.
+/datum/wires/proc/vv_cut_all(mob/user)
+	if(!length(cut_wires))
+		cut_all(user)
+		return
+	for(var/wire_type in wires)
+		if(!is_cut(wire_type))
+			cut(wire_type, user)
+
+/datum/proc/vv_edit_wires(datum/wires/target, action, wire_color)
+	if(QDELETED(target) || QDELETED(target.holder) || !length(target.colors))
+		return
+	switch(action)
+		if("wire_cut_all")
+			if(!vv_confirm("Cut all wires on [target.holder] ([REF(target)])?", "Cut All") || !vv_summary_can_apply(target) || QDELETED(target.holder))
+				return
+			target.vv_cut_all(usr)
+			return "cut all wires"
+		if("wire_repair_all")
+			target.repair()
+			return "repaired all wires"
+		if("wire_cut", "wire_mend", "wire_pulse")
+			if(!istext(wire_color) || !(wire_color in target.colors))
+				return
+			var/wire_type = target.get_wire(wire_color)
+			if(!istext(wire_type) || !(wire_type in target.wires) || target.is_cut(wire_type) != (action == "wire_mend"))
+				return
+			var/description = "[wire_color] wire ([wire_type])"
+			if(action == "wire_pulse")
+				target.pulse(wire_type, usr)
+				return "pulsed [description]"
+			target.cut(wire_type, usr)
+			return "[action == "wire_cut" ? "cut" : "mended"] [description]"
 
 /proc/vv_summary_number(prompt, current, minimum = 0)
 	var/value = tgui_input_number(usr, prompt, "Edit VV summary", clamp(current, minimum, INFINITY), INFINITY, minimum, round_value = FALSE)

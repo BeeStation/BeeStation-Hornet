@@ -62,7 +62,7 @@
 		vv_do_quick(href_list[VV_HK_SUMMARY_QUICK])
 		return FALSE
 	if(href_list[VV_HK_SUMMARY_EDIT])
-		vv_edit_summary(href_list[VV_HK_SUMMARY_EDIT], href_list["summary_ref"], href_list["summary_gas"])
+		vv_edit_summary(href_list[VV_HK_SUMMARY_EDIT], href_list["summary_ref"], href_list["summary_gas"], href_list["wire_color"])
 		return FALSE
 	return TRUE
 

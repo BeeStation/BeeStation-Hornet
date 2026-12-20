@@ -14,7 +14,7 @@
 	vv_show_variables(thing)
 
 /// Keep the admin verb single-argument so it never prompts for a page.
-/client/proc/vv_show_variables(datum/thing, vv_page = 1, vv_show_all = FALSE)
+/client/proc/vv_show_variables(datum/thing, vv_page = 1, vv_show_all = FALSE, show_wire_tester = TRUE)
 	var/static/cookieoffset = rand(1, 9999) //to force cookies to reset after the round.
 
 	// Consume the shared carrier before asset delivery or any other possible yield.
@@ -434,6 +434,9 @@
 	if(!holder)
 		html = vv_strip_tokens(html, admin_token, viewer_token, usr?.client?.holder?.href_token)
 	src << browse(html, "window=variables[refid];size=475x650")
+	if(show_wire_tester && istype(thing, /datum/wires) && usr?.client == src && holder && check_rights_for(src, R_VAREDIT))
+		var/datum/wires/wire_set = thing
+		wire_set.vv_show_wires(thing)
 
 /// Empty lists still display page one.
 /proc/vv_clamp_page(page, total_pages)
@@ -484,14 +487,8 @@
 			html = replacetextEx(html, token, "")
 	return html
 
-/// Validate delegated edit events before setting a tooltip or building a BYOND URL.
-/proc/vv_edit_script(is_list, token)
+/proc/vv_tooltip_script()
 	return {"
-			var vars = document.getElementById("vars");
-			var actions = \["[is_list ? VV_HK_LIST_EDIT : VV_HK_BASIC_EDIT]", "[is_list ? VV_HK_LIST_CHANGE : VV_HK_BASIC_CHANGE]", "[is_list ? VV_HK_LIST_REMOVE : VV_HK_BASIC_MASSEDIT]"];
-			var editTitles = \["Edit, tries to determine the variable type by itself.", "Change, asks you for the var type first.", "[is_list ? "Remove this entry from the list." : "Mass modify: changes this variable for all objects of this type."]"];
-			var VV_TOKEN = "[token]";
-			var validKey = [is_list ? "/^\[0-9]+$/" : "/^\[A-Za-z0-9_]+$/"];
 			var tooltip = document.getElementById("vv-tooltip");
 			function hideTooltip() {
 				tooltip.style.display = "none";
@@ -518,6 +515,13 @@
 				pp: "Open the player panel.",
 				hurt: "Adjust this type of damage. Negative values heal.",
 				damage: "Set the damage on this organ.",
+				wire_open: "Open the wire tester.",
+				wire_refresh: "Refresh wire states and indicators.",
+				wire_cut: "Cut this wire.",
+				wire_mend: "Mend this wire.",
+				wire_pulse: "Pulse this intact wire.",
+				wire_repair_all: "Mend all cut wires.",
+				wire_cut_all: "Cut all intact wires after confirmation.",
 				add: "Choose a reagent and how many units to add.",
 				remove: "Choose a reagent and how many units to remove.",
 				clear: "Remove all contents of this mixture after confirmation.",
@@ -581,6 +585,17 @@
 			document.addEventListener("mouseout", hideTooltip);
 			window.addEventListener("scroll", hideTooltip, true);
 			window.addEventListener("blur", hideTooltip);
+"}
+
+/// Validate delegated edit events before setting a tooltip or building a BYOND URL.
+/proc/vv_edit_script(is_list, token)
+	return {"
+			var vars = document.getElementById("vars");
+			var actions = \["[is_list ? VV_HK_LIST_EDIT : VV_HK_BASIC_EDIT]", "[is_list ? VV_HK_LIST_CHANGE : VV_HK_BASIC_CHANGE]", "[is_list ? VV_HK_LIST_REMOVE : VV_HK_BASIC_MASSEDIT]"];
+			var editTitles = \["Edit, tries to determine the variable type by itself.", "Change, asks you for the var type first.", "[is_list ? "Remove this entry from the list." : "Mass modify: changes this variable for all objects of this type."]"];
+			var VV_TOKEN = "[token]";
+			var validKey = [is_list ? "/^\[0-9]+$/" : "/^\[A-Za-z0-9_]+$/"];
+			[vv_tooltip_script()]
 			// Prepare real hrefs on demand for context menus and middle clicks too.
 			function prepareEdit(event) {
 				var link = event.target;
