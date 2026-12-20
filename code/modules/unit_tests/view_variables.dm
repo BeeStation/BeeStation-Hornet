@@ -56,7 +56,7 @@
 	TEST_ASSERT(findtextEx(list_script, "/^\[0-9]+$/"), "List edit keys must contain only digits")
 	TEST_ASSERT(findtextEx(datum_script, "/^\[A-Za-z0-9_]+$/"), "Datum edit keys must contain only identifier characters")
 
-	var/html = "[list_script]<a href='?[HrefToken(TRUE)];admin_token=[admin_token]'>[viewer_token]</a>"
+	var/html = "[list_script]<a href='byond://?[HrefToken(TRUE)];admin_token=[admin_token]'>[viewer_token]</a>"
 	var/stripped = vv_strip_tokens(html, admin_token, viewer_token)
 	TEST_ASSERT(findtextEx(stripped, {"var VV_TOKEN = "";"}) && findtextEx(stripped, "<a href="), "Expected a token-free VV window")
 	TEST_ASSERT(!findtext(stripped, admin_token) && !findtext(stripped, viewer_token) && !findtext(stripped, GLOB.href_token), "VV exposed an admin token")
