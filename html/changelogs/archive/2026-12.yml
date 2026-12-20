@@ -213,6 +213,22 @@
   VmpOS2NHSkhkejA9:
   - bugfix: fixed missing engi-vend and engi-drobe on boxstation
 2026-12-20:
+  Tsar-Salat:
+  - code_imp: bars additional mobs from being added with a /mob/living/simple_animal/
+      typepath. All future mobs are intended to be using the /mob/living/basic/ typepath
+  mrmanlikesbt, jlsnow301, Aylong, tontyGH, hry-gh:
+  - rscadd: Several OOC UIs have been updated to use a generic BeeStation theme.
+  - refactor: Inputs in TGUI windows have been refactored to be faster
+  - refactor: The vast majority of TGUI components now use the ones from tgui-core.
+      Because of this, some components will likely look a little bit different.
+  - bugfix: Fixed black squares sometimes appearing on TGUI windows
+  - bugfix: Fixed heads of staff not appearing at the top of their departments on
+      the job preference menu
+  - qol: Chat tabs are now scrollable if you happen to have a ton. Previously they
+      would all just get squished
+  - qol: The TGUI kitchen sink has been turned into a data explorer. This is only
+      relevant to coders.
+  - code_imp: Removed unused TGUI tools- tgui-sonar and tgui-bench
   ro5490:
   - rscadd: Hostile statues can now stalk and ambush isolated victims.
   - rscadd: Statues can now pry open airlocks to reach their prey.
