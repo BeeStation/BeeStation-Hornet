@@ -1,17 +1,9 @@
 import { Component, createRef } from 'react';
 import { Input } from 'tgui-core/components';
-import {
-  Box,
-  Button,
-  Divider,
-  Flex,
-  Section,
-} from 'tgui-core/components';
+import { Box, Button, Divider, Flex, Section } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../backend';
-import {
-  DraggableClickableControl,
-} from '../components';
+import { DraggableClickableControl } from '../components';
 import { Window } from '../layouts';
 
 class ReagentGrid extends Component {

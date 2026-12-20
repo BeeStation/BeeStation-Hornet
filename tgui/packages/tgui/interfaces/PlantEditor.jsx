@@ -1,4 +1,11 @@
-import { Box, Button, Dimmer, Divider, Flex, Section } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Dimmer,
+  Divider,
+  Flex,
+  Section,
+} from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
