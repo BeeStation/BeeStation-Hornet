@@ -128,6 +128,14 @@
 	subject.name = html_encode("<already encoded>")
 	TEST_ASSERT(findtext(subject.get_vv_grand_summary(), html_encode("<already encoded>")), "Double-encoded name")
 
+	var/script = vv_summary_script("testsummary")
+	TEST_ASSERT(findtext(script, "testsummary") && findtext(script, {"addEventListener("toggle""}) && findtext(script, {"details.open = saved === "1""}) && findtext(script, {"details.open ? "1" : "0""}), "Missing summary persistence")
+	TEST_ASSERT(findtext(vv_summary_view_link(subject), "\[VV\]") && findtext(vv_player_panel_link(subject), "adminplayeropts=[REF(subject)]'>\[PP\]"), "Missing VV or client PP link")
+	var/controls = vv_transform_controls(subject)
+	TEST_ASSERT(findtext(controls, "<br>") == 1 && findtext(controls, "\[×N\]") && findtext(controls, "\[Rotate N°\]"), "Missing custom transform controls")
+	for(var/field in list("filters", "filter_data"))
+		TEST_ASSERT(findtext(subject.vv_get_var(field, VV_APPEARANCE_EDITORS), "\[Filteriffic\]") && !findtext(subject.vv_get_var(field), "Filteriffic"), "Incorrect filter editor visibility")
+	TEST_ASSERT(findtext(debug_variable("color", "#123456", 0, subject, display_flags = VV_APPEARANCE_EDITORS), "\[Color Editor\]"), "Missing color editor")
 	TEST_ASSERT(findtext(subject.vv_get_var("transform", VV_TRANSFORM_CONTROLS), "rot_ccw"), "Mob VV lost transform controls")
 	subject.atom_integrity = null
 	TEST_ASSERT(!findtext(subject.get_vv_grand_summary(), "Integrity:"), "Missing integrity must be omitted")
@@ -143,7 +151,7 @@
 	TEST_ASSERT(findtext(html, "Bolted: yes") && findtext(html, "Access (all): Security"), "Airlock missing bolts or required access")
 	var/obj/item/xenoartifact/artifact = allocate(/obj/item/xenoartifact/tutorial)
 	html = artifact.get_vv_grand_summary()
-	TEST_ASSERT(findtext(html, "Triggers") && findtext(html, "Major traits") && findtext(html, "Bestialized") && findtext(html, "Potential discovery points"), "Missing artifact traits")
+	TEST_ASSERT(findtext(html, "Triggers") && findtext(html, "Major traits") && findtext(html, "\[Bestialized\] ") && findtext(html, "Potential discovery points"), "Missing artifact traits")
 	var/obj/item/xenoartifact/bare = allocate(/obj/item/xenoartifact/no_traits)
 	TEST_ASSERT(findtext(bare.get_vv_grand_summary(), "no trait component"), "Missing bare artifact fallback")
 
@@ -170,7 +178,7 @@
 	var/location_row = vv_render_location(movable_target, TRUE, TRUE)
 	for(var/axis in list("x", "y", "z"))
 		TEST_ASSERT(findtext(location_row, ";axis=[axis]'>[floor_tile.vars[axis]]</a>") && findtext(location_row, ";axis=[axis];delta=-1'>\[-\]</a>") && findtext(location_row, ";axis=[axis];delta=1'>\[+\]</a>"), "Missing [axis] location controls")
-	TEST_ASSERT(findtext(location_row, ";get=1'>\[Get\]</a>") && findtext(location_row, "adminplayerobservecoodjump"), "Missing Get or area jump")
+	TEST_ASSERT(findtext(location_row, ";get=1'>\[Get\]</a>") && findtext(location_row, "adminplayerobservecoodjump") && findtext(location_row, "(FW: "), "Missing Get or area jump")
 	TEST_ASSERT(!findtext(vv_render_location(floor_tile, TRUE, TRUE), VV_HK_MOVE), "Turf cannot be moved")
 	TEST_ASSERT(!findtext(vv_render_location(movable_target, FALSE, TRUE), VV_HK_MOVE), "Movement requires varedit")
 	var/datum/gas_mixture/turf/saved_air = floor_tile.air
@@ -179,6 +187,10 @@
 	html = floor_tile.get_vv_grand_summary()
 	floor_tile.air = saved_air
 	TEST_ASSERT(findtext(html, "Integrity") && !findtext(html, "Turf atmosphere"), "Invalid airless turf summary")
+
+	var/obj/machinery/atmospherics/components/tank/tank = allocate(/obj/machinery/atmospherics/components/tank, floor_tile)
+	html = tank.get_vv_grand_summary()
+	TEST_ASSERT(findtext(html, "Internal atmosphere") && findtext(html, "Internal atmosphere") < findtext(html, "Pipe Node 1") && findtext(html, "Pipe Node 4"), "Missing or misplaced tank ports")
 
 	var/datum/gas_mixture/mixture = allocate(/datum/gas_mixture)
 	mixture.assert_gas(/datum/gas/oxygen)

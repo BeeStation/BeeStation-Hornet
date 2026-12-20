@@ -200,6 +200,7 @@
 
 	var/list/variable_html = list()
 	var/page_param
+	var/admin_links = holder && usr?.client == src && check_rights_for(src, R_ADMIN) ? VV_ADMIN_LINKS : NONE
 	var/pagination
 	var/first_index = 1
 	var/special_params = special_name ? "dmlist_origin_ref=[special_origin];dmlist_varname=[special_name]" : null
@@ -215,10 +216,14 @@
 					var_names += var_name
 				var_names = sort_list(var_names)
 				sorted_names_by_type[type] = var_names
+			var/controls = admin_links
+			if(holder && usr?.client == src && isatom(thing) && check_rights_for(src, R_VAREDIT))
+				controls |= VV_TRANSFORM_CONTROLS
+				if(admin_links)
+					controls |= VV_APPEARANCE_EDITORS
 			for(var/var_name in var_names)
 				if(thing.can_vv_get(var_name))
-					var/show_controls = var_name == "transform" && isatom(thing) && check_rights_for(src, R_VAREDIT)
-					variable_html += thing.vv_get_var(var_name, show_controls ? VV_TRANSFORM_CONTROLS : NONE)
+					variable_html += thing.vv_get_var(var_name, controls)
 		if(STYLE_APPEARANCE)
 			for(var/var_name in GLOB.mirage_appearance.get_var_names())
 				variable_html += GLOB.mirage_appearance.render_row(thing, var_name)
@@ -240,7 +245,7 @@
 				var/href_string = assoc_val ? "value='[assoc_val][page_param]'" : null
 				dropdown_options[idx] = "<option [href_string]>[assoc_key]</option>"
 
-			var/list_flags = special_name ? VV_SPECIAL_LIST_ENTRY : NONE
+			var/list_flags = admin_links | (special_name ? VV_SPECIAL_LIST_ENTRY : NONE)
 			if(read_only_special_list)
 				list_flags |= VV_READ_ONLY
 			var/is_normal_list = IS_NORMAL_LIST(list_value)
@@ -269,6 +274,7 @@
 				var filter_text = document.getElementById('filter');
 				filter_text.focus();
 				filter_text.select();
+				[summary ? vv_summary_script("[refid][cookieoffset]summary") : ""]
 				var lastsearch = getCookie("[refid][cookieoffset]search");
 				if (lastsearch) {
 					try {
@@ -543,3 +549,16 @@
 #undef STYLE_READ_ONLY_LIST
 #undef STYLE_LIST
 #undef STYLE_SPECIAL_LIST
+
+/proc/vv_summary_script(cookie_key)
+	return {"
+		var details = document.querySelector('body > details');
+		if (details) {
+			var key = "[cookie_key]";
+			var saved = getCookie(key);
+			if (saved === "1" || saved === "0") details.open = saved === "1";
+			details.addEventListener("toggle", function() {
+				document.cookie = key + "=" + (details.open ? "1" : "0");
+			});
+		}
+	"}

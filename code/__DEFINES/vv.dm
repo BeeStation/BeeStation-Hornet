@@ -203,6 +203,8 @@
 /// The owner is a BYOND special list, which may fail islist().
 #define VV_SPECIAL_LIST_ENTRY (1<<2)
 #define VV_TRANSFORM_CONTROLS (1<<3)
+#define VV_ADMIN_LINKS (1<<4)
+#define VV_APPEARANCE_EDITORS (1<<5)
 
 #define VV_LIST_PROTECTED (1) //! Can not vv the list. Doing vv this list is not safe.
 #define VV_LIST_READ_ONLY (2) //! Can vv the list, but can not edit.

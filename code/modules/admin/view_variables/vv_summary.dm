@@ -21,7 +21,7 @@
 	if(!location)
 		return "<li>Location: nullspace</li>"
 	var/area/current_area = get_area(location)
-	var/area_link = "([vv_summary_text(current_area?.name)])"
+	var/area_link = "(FW: [vv_summary_text(current_area?.name)])"
 	if(can_jump)
 		area_link = "<a href='byond://?_src_=holder;[HrefToken()];adminplayerobservecoodjump=1;X=[location.x];Y=[location.y];Z=[location.z]'>[area_link]</a>"
 	else if(can_edit)
@@ -35,6 +35,9 @@
 		coordinates += "<a href='[link];delta=-1'>\[-\]</a> <b><a href='[link]'>[location.vars[axis]]</a></b> <a href='[link];delta=1'>\[+\]</a>"
 	return "<li>Location: [coordinates.Join(", ")] [area_link] <a href='[url];get=1'>\[Get\]</a></li>"
 
+/proc/vv_summary_view_link(datum/target)
+	return " <a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(target)]'>\[VV\]</a>"
+
 /proc/vv_render_atom_summary(atom/target, client/viewer)
 	var/interactive = viewer?.holder && viewer == usr?.client
 	var/can_edit = interactive && check_rights_for(viewer, R_VAREDIT)
@@ -44,11 +47,12 @@
 	var/mob/subject = target
 	var/mind_text = vv_summary_text(subject.mind?.name || "(no mind)")
 	if(interactive && subject.mind)
-		mind_text += " <a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(subject.mind)]'>VV</a>"
+		mind_text += vv_summary_view_link(subject.mind)
 	var/client_text = vv_summary_text(subject.client?.key || "(no client)")
 	if(interactive && subject.client)
-		client_text += " <a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(subject.client)]'>VV</a>"
-		client_text += " <a href='byond://?_src_=holder;[HrefToken()];adminplayeropts=[REF(subject)]'>PP</a>"
+		client_text += vv_summary_view_link(subject.client)
+		if(check_rights_for(viewer, R_ADMIN))
+			client_text += vv_player_panel_link(subject)
 	. = "<li>Name: [vv_summary_text(subject.name)]</li><li>Mind: [mind_text]</li>[where]<li>Client: [client_text]</li>"
 	if(!isliving(subject))
 		return
@@ -237,7 +241,12 @@
 		var/list/traits = list()
 		for(var/datum/xenoartifact_trait/trait in artifact.traits_catagories[category])
 			points += trait.discovery_reward
-			traits += "[trait.label_desc || trait.label_name || trait.material_desc || trait.type] ([trait.discovery_reward] pts)"
+			var/description = trait.label_desc || trait.material_desc || ""
+			var/separator = findtext(description, ": ")
+			var/title = separator ? copytext(description, 1, separator) : (trait.label_name || trait.type)
+			if(separator)
+				description = copytext(description, separator + 2)
+			traits += "\[[title]\] [description] ([trait.discovery_reward] pts)"
 		var/title = category == TRAIT_PRIORITY_ACTIVATOR ? "Triggers" : "[capitalize(category)] traits"
 		vv_summary_group(details, title, traits)
 	details += "Potential discovery points: [points]"
@@ -319,10 +328,13 @@
 
 /obj/machinery/atmospherics/components/get_vv_summary_data()
 	. = ..()
+	if(istype(src, /obj/machinery/atmospherics/components/tank))
+		var/obj/machinery/atmospherics/components/tank/tank = src
+		vv_summary_group(., "Internal atmosphere", tank.air_contents?.get_vv_summary_data())
 	var/index = 0
 	for(var/datum/gas_mixture/mixture as anything in airs)
 		index++
-		vv_summary_group(., "Gas group [index]", mixture?.get_vv_summary_data())
+		vv_summary_group(., "Pipe Node [index]", mixture?.get_vv_summary_data())
 
 /obj/item/tank/get_vv_summary_data()
 	. = ..()
@@ -337,10 +349,6 @@
 	vv_summary_group(., "Internal atmosphere", air_contents?.get_vv_summary_data())
 
 /obj/machinery/disposal/get_vv_summary_data()
-	. = ..()
-	vv_summary_group(., "Internal atmosphere", air_contents?.get_vv_summary_data())
-
-/obj/machinery/atmospherics/components/tank/get_vv_summary_data()
 	. = ..()
 	vv_summary_group(., "Internal atmosphere", air_contents?.get_vv_summary_data())
 

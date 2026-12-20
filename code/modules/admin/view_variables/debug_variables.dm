@@ -39,6 +39,13 @@
 
 	if((display_flags & VV_TRANSFORM_CONTROLS) && !is_read_only && !depth && isatom(owner) && name == "transform")
 		item += vv_transform_controls(owner)
+	if((display_flags & VV_APPEARANCE_EDITORS) && !depth && isatom(owner))
+		switch(name)
+			if("filters", "filter_data")
+				item += "<br>[VV_HREF_TARGET(owner, VV_HK_EDIT_FILTERS, "\[Filteriffic\]")]"
+			if("color")
+				if(!is_read_only && (iscolortext(value) || (islist(value) && length(value) == 20)))
+					item += "<br>[VV_HREF_TARGET(owner, VV_HK_EDIT_COLOR_MATRIX, "\[Color Editor\]")]"
 
 	var/name_part = (owner_list && isnum(name)) ? num2text(index, 12) : VV_HTML_ENCODE(name)
 	if(depth || owner_list) //handling keys in assoc lists
@@ -145,7 +152,7 @@
 		if(level >= VV_MAX_NESTED_LIST_DEPTH || (can_open_list_window && should_fold_list_items))
 			return "[a_open][list_type] ([length(list_value)])[a_close]"
 		else
-			var/flag = display_flags & VV_READ_ONLY
+			var/flag = display_flags & (VV_READ_ONLY | VV_ADMIN_LINKS)
 			if(is_filter_list || (special_list_secure_level && special_list_secure_level <= VV_LIST_READ_ONLY))
 				flag |= VV_READ_ONLY
 			var/list/items = list()
@@ -185,6 +192,14 @@
 	else
 		return "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(src)]'>[type] [REF(src)]</a>"
 
+/client/debug_variable_value(name, level, datum/owner, sanitize, display_flags)
+	. = ..()
+	if((display_flags & VV_ADMIN_LINKS) && mob)
+		. += vv_player_panel_link(mob)
+
+/proc/vv_player_panel_link(mob/target)
+	return " <a href='byond://?_src_=holder;[HrefToken()];adminplayeropts=[REF(target)]'>\[PP\]</a>"
+
 /datum/weakref/debug_variable_value(name, level, datum/owner, sanitize, display_flags)
 	. = ..()
 	return "[.] <a href='byond://?_src_=vars;[HrefToken()];Vars=[reference]'>(Resolve)</a>"
@@ -214,12 +229,12 @@
 	return "scale [round(sx, 0.001)]×[round(sy, 0.001)] rot [round(angle, 0.1)]° shift ([c], [f])[tags]"
 
 /proc/vv_transform_controls(atom/target)
-	var/static/list/buttons = list("rot_ccw" = "90°↺", "rot_cw" = "90°↻", "scale_up" = "×2", "scale_down" = "×0.5", "flip_x" = "⇄ Flip X", "flip_y" = "⇅ Flip Y", "reset" = "Reset")
+	var/static/list/buttons = list("rot_ccw" = "90°↺", "rot_cw" = "90°↻", "scale_up" = "×2", "scale_down" = "×0.5", "scale_custom" = "\[×N\]", "rotate_custom" = "\[Rotate N°\]", "flip_x" = "⇄ Flip X", "flip_y" = "⇅ Flip Y", "reset" = "Reset")
 	var/list/links = list()
 	for(var/action in buttons)
 		links += "<a href='byond://?_src_=vars;[HrefToken()];[VV_HK_TARGET]=[REF(target)];[VV_HK_QUICK_TRANSFORM]=[action]'>[buttons[action]]</a>"
 	links += VV_HREF_TARGET(target, VV_HK_TEST_MATRIXES, "Tester")
-	return " <span class='vv-transform'>[links.Join(" ")]</span>"
+	return "<br><span class='vv-transform'>[links.Join(" ")]</span>"
 
 /// The same exact, case-sensitive allowlist applies at render time and on click.
 /proc/vv_preview_kind(path)

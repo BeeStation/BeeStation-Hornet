@@ -162,8 +162,22 @@
 
 	if(href_list[VV_HK_QUICK_TRANSFORM] && check_rights(R_VAREDIT) && can_vv_get("transform"))
 		var/action = href_list[VV_HK_QUICK_TRANSFORM]
+		var/amount
+		if(action == "scale_custom" || action == "rotate_custom")
+			var/scaling = action == "scale_custom"
+			amount = tgui_input_number(usr, scaling ? "Scale multiplier" : "Clockwise rotation in degrees", "Transform", scaling ? 1 : 90, INFINITY, -INFINITY, round_value = FALSE)
+			if(!IS_FINITE(amount))
+				return
+			if(scaling && !amount && tgui_alert(usr, "Scaling by zero will make the atom invisible. Continue?", "Transform", list("Yes", "Cancel")) != "Yes")
+				return
+			if(QDELETED(src) || !usr?.client?.holder || !check_rights(R_VAREDIT) || !can_vv_get("transform"))
+				return
 		var/matrix/updated = transform ? matrix(transform) : matrix()
 		switch(action)
+			if("scale_custom")
+				updated.Scale(amount)
+			if("rotate_custom")
+				updated.Turn(amount)
 			if("rot_cw")
 				updated.Turn(90)
 			if("rot_ccw")
@@ -181,7 +195,7 @@
 			else
 				return
 		if(vv_edit_var("transform", updated))
-			log_admin("[key_name(usr)] applied [action] to the transform of [src] ([REF(src)])")
+			log_admin("[key_name(usr)] applied [action][isnull(amount) ? "" : " [amount]"] to the transform of [src] ([REF(src)])")
 			usr.client.vv_show_variables(src)
 
 	if(href_list[VV_HK_TEST_MATRIXES] && check_rights(R_VAREDIT))
