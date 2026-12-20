@@ -2,7 +2,7 @@
 	title = JOB_NAME_CLOWN
 	description = "Be the life and soul of the station. Entertain the crew with your hilarious jokes and silly antics, including slipping, pie-ing and honking around. Remember your job is to keep things funny for others, not just yourself."
 	department_for_prefs = DEPARTMENT_NAME_SERVICE
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_HEADOFPERSONNEL
 	supervisors = "the head of personnel"
 	faction = FACTION_STATION
 	total_positions = 1

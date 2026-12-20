@@ -2,8 +2,8 @@
 	title = JOB_NAME_SECURITYOFFICER
 	description = "Follow Space Law, patrol the station, arrest criminals and bring them to the Brig."
 	department_for_prefs = DEPARTMENT_NAME_SECURITY
+	department_head_for_prefs = JOB_NAME_HEADOFSECURITY
 	auto_deadmin_role_flags = DEADMIN_POSITION_SECURITY
-	department_head = list(JOB_NAME_HEADOFSECURITY)
 	supervisors = "the head of security, and the head of your assigned department (if applicable)"
 	faction = FACTION_STATION
 	dynamic_spawn_group = JOB_SPAWN_GROUP_DEPARTMENT

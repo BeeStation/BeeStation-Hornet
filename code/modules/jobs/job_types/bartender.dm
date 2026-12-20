@@ -2,7 +2,7 @@
 	title = JOB_NAME_BARTENDER
 	description = "Brew a variety of drinks for the crew, cooperate with Botany and Chemistry for more exotic recipes, create a comfy atmosphere in your Bar."
 	department_for_prefs = DEPARTMENT_NAME_SERVICE
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_HEADOFPERSONNEL
 	supervisors = "the head of personnel"
 	faction = FACTION_STATION
 	total_positions = 1
