@@ -1,5 +1,13 @@
 /datum/unit_test/view_variables_mirage/Run()
 	var/image/sample = image('icons/effects/effects.dmi', null, "<tag>")
+	TEST_ASSERT(findtext(sample.vv_get_var("pixloc"), "pixloc = "), "Unreadable image pixloc must render safely")
+	var/datum/atom_hud/hud = allocate(/datum/atom_hud)
+	for(var/field in list("hud_atoms", "hud_users"))
+		var/list/levels = hud.vars[field]
+		levels[1] += src
+		var/rendered = hud.vv_get_var(field)
+		TEST_ASSERT(findtext(rendered, "Total: 1") && findtext(rendered, "z=1 (") && findtext(rendered, REF(levels[1])), "Missing HUD level or link")
+		levels[1] -= src
 	sample.name = "<tag>"
 	sample.layer = 7
 	sample.filters += filter(type = "blur", size = 3)
@@ -46,6 +54,17 @@
 	var/mask = filter(type = "alpha", render_source = "<tag>")
 	var/mask_row = debug_variable("mask", mask, 0, src)
 	TEST_ASSERT(findtext(mask_row, html_encode("<tag>")) && !findtext(mask_row, "<tag>"), "Unsafe filter text")
+
+	var/list/tint = color_matrix_identity()
+	tint[17] = 0.25
+	var/layer_filter = filter(type = "layer", color = tint, transform = matrix(2, 0, 0, 0, 2, 0), blend_mode = BLEND_ADD)
+	var/layer_row = debug_variable("layer", layer_filter, 0, src)
+	TEST_ASSERT(findtext(layer_row, "vv-color-matrix") && findtext(layer_row, "0.25") && findtext(layer_row, "matrixbrak"), "Missing layer color or transform")
+	var/datum/mirage_type/filter/layer_descriptor = GLOB.mirage_filters["layer"]
+	TEST_ASSERT_EQUAL(layer_descriptor.read_var(layer_filter, "blend_mode"), BLEND_ADD, "Lost layer blend mode")
+	TEST_ASSERT(!findtext(debug_variable("other", tint, 0, src), "vv-color-matrix"), "Non-color list formatted")
+	tint[20] = "invalid"
+	TEST_ASSERT(!findtext(debug_variable("color", tint, 0, src), "vv-color-matrix"), "Invalid color formatted")
 
 	var/list/singletons = list(descriptor)
 	TEST_ASSERT_EQUAL(length(GLOB.master_filter_info), 14, "Expected all editor filter types")

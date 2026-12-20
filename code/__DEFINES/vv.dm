@@ -33,7 +33,7 @@
 #define VV_MSG_DELETED "<br><font size='1' color='red'><b>Deleted</b></font>"
 
 #define VV_BIG_SIZED_LIST_THRESHOLD 50
-#define VV_LIST_PAGE_SIZE 500
+#define VV_LIST_PAGE_SIZE 2000
 #define VV_MAX_NESTED_LIST_DEPTH 2
 
 //#define IS_VALID_ASSOC_KEY(V) (istext(V) || ispath(V) || isdatum(V) || islist(V))

@@ -16,7 +16,13 @@
 	switch(var_name)
 		if (NAMEOF(src, vars))
 			return debug_variable(var_name, list(), 0, src)
-	return debug_variable(var_name, vars[var_name], 0, src)
+	// Engine pseudo-vars (notably image.pixloc) can be enumerated but unreadable.
+	var/value
+	try
+		value = vars[var_name]
+	catch
+		return "<li>(Disabled) [html_encode(var_name)] = (untrackable)</li>"
+	return debug_variable(var_name, value, 0, src)
 
 /datum/proc/can_vv_mark()
 	return TRUE

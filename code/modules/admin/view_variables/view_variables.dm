@@ -414,6 +414,7 @@
 		<ol id='vars' start='[num2text(first_index, 12)]' data-target='[html_encode(edit_target)][page_param]'>
 			[variable_html.Join()]
 		</ol>
+		<div id='vv-tooltip' class='vv-tooltip'></div>
 		<script type='text/javascript'>
 			[vv_edit_script(islist, holder ? RawHrefToken() : "")]
 		</script>
@@ -444,6 +445,19 @@
 			var editTitles = \["Edit, tries to determine the variable type by itself.", "Change, asks you for the var type first.", "[is_list ? "Remove this entry from the list." : "Mass modify: changes this variable for all objects of this type."]"];
 			var VV_TOKEN = "[token]";
 			var validKey = [is_list ? "/^\[0-9]+$/" : "/^\[A-Za-z0-9_]+$/"];
+			var tooltip = document.getElementById("vv-tooltip");
+			function hideTooltip() {
+				tooltip.style.display = "none";
+			}
+			function moveTooltip(event) {
+				if (tooltip.style.display !== "block") return;
+				tooltip.style.left = Math.max(0, Math.min(event.clientX + 12, window.innerWidth - tooltip.offsetWidth)) + "px";
+				tooltip.style.top = Math.max(0, Math.min(event.clientY + 16, window.innerHeight - tooltip.offsetHeight)) + "px";
+			}
+			vars.addEventListener("mousemove", moveTooltip);
+			vars.addEventListener("mouseout", hideTooltip);
+			window.addEventListener("scroll", hideTooltip, true);
+			window.addEventListener("blur", hideTooltip);
 			// Prepare real hrefs on demand for context menus and middle clicks too.
 			function prepareEdit(event) {
 				var link = event.target;
@@ -458,7 +472,9 @@
 					return;
 				}
 				if (event.type === "mouseover") {
-					if (!link.title) link.title = editTitles\[action];
+					tooltip.textContent = editTitles\[action];
+					tooltip.style.display = "block";
+					moveTooltip(event);
 					return;
 				}
 				var href = "byond://?_src_=vars;admin_token=" + VV_TOKEN + ";" + actions\[action] + "=TRUE;" + vars.getAttribute("data-target") + ";[VV_HK_VARNAME]=" + key;

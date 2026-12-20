@@ -7,6 +7,7 @@
 	TEST_ASSERT(!findtext(row, "title="), "Edit tooltips must not add per-row HTML")
 	TEST_ASSERT(!findtext(row, "admin_token="), "Edit links should share the window's token")
 
+	TEST_ASSERT_EQUAL(VV_LIST_PAGE_SIZE, 2000, "Unexpected VV page size")
 	var/list/entries = new/list(VV_LIST_PAGE_SIZE)
 	entries[special_text] = 0
 	row = debug_variable(VV_LIST_PAGE_SIZE + 1, entries[special_text], 0, entries)
@@ -37,6 +38,7 @@
 	TEST_ASSERT_EQUAL(vv_clamp_page(4, 3), 3, "Page beyond last")
 	TEST_ASSERT_EQUAL(vv_clamp_page(2, 0), 1, "Empty lists should display page one")
 
+	TEST_ASSERT_EQUAL(CEILING(length(entries) / VV_LIST_PAGE_SIZE, 1), 2, "First entry of second page")
 	var/last_index = length(entries)
 	TEST_ASSERT(vv_valid_list_index(entries, last_index), "Last index should be editable")
 	entries.Cut(last_index)

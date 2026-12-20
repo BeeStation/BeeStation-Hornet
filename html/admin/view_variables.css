@@ -16,6 +16,34 @@ body {
 }
 
 
+.vv-tooltip {
+	display: none;
+	position: fixed;
+	z-index: 1000;
+	pointer-events: none;
+	box-sizing: border-box;
+	max-width: min(300px, 100vw);
+	padding: 5px 8px;
+	background: #222;
+	color: white;
+	border-radius: 3px;
+}
+.value.vv-color-matrix {
+	display: inline-grid;
+	grid-template-columns: repeat(4, auto);
+	gap: 1px 1em;
+	padding: 2px 7px;
+	vertical-align: middle;
+	text-align: right;
+	border-inline: 2px solid;
+	background: linear-gradient(currentColor, currentColor) left top,
+		linear-gradient(currentColor, currentColor) right top,
+		linear-gradient(currentColor, currentColor) left bottom,
+		linear-gradient(currentColor, currentColor) right bottom;
+	background-size: 4px 1px;
+	background-repeat: no-repeat;
+}
+
 table.matrix {
 	border-collapse: collapse; border-spacing: 0;
 	font-size: 7pt;

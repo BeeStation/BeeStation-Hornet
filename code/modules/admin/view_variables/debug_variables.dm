@@ -123,6 +123,13 @@
 			a_open = "<a href='byond://?_src_=vars;[HrefToken()];[href_reference_string]'>"
 			a_close = "</a>"
 
+		if(name == "color" && length(list_value) == 20)
+			var/grid = vv_color_matrix(list_value)
+			if(grid)
+				return "[a_open]Color Matrix (4×5)[a_close] [grid]"
+		if(istype(owner, /datum/atom_hud) && (name == "hud_atoms" || name == "hud_users") && can_open_list_window)
+			return "[a_open][list_type] ([length(list_value)])[a_close] [vv_hud_levels(list_value)]"
+
 		var/should_fold_list_items = (display_flags & VV_ALWAYS_CONTRACT_LIST) || length(list_value) > VV_BIG_SIZED_LIST_THRESHOLD
 		if(level >= VV_MAX_NESTED_LIST_DEPTH || (can_open_list_window && should_fold_list_items))
 			return "[a_open][list_type] ([length(list_value)])[a_close]"
@@ -181,5 +188,30 @@
 				<tr><td>[c]</td><td>[f]</td><td>1</td></tr>
 			</tbody>
 			</table></td><td class='rbrak'>&nbsp;</td></tr></tbody></table></span>"} //TODO link to modify_transform wrapper for all matrices
+
+/// BYOND stores five RGBA tuples, the last being the additive offset.
+/proc/vv_color_matrix(list/values)
+	var/list/cells = list()
+	for(var/i in 1 to 20)
+		var/component = values[i]
+		if(!IS_FINITE(component))
+			return
+		cells += "<span>[component]</span>"
+	return "<span class='value vv-color-matrix'>[cells.Join()]</span>"
+
+/proc/vv_hud_levels(list/levels)
+	var/list/rows = list()
+	var/total = 0
+	for(var/z_index in 1 to length(levels))
+		var/datum/space_level/level
+		if(z_index <= length(SSmapping?.z_list))
+			level = SSmapping.z_list[z_index]
+		var/list/entries = levels[z_index]
+		var/label = "z=[z_index] ([html_encode(level?.name || "Unknown")])"
+		if(islist(entries))
+			total += length(entries)
+			label = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(entries)]'>[label] \[[length(entries)]\]</a>"
+		rows += "<li>[label]</li>"
+	return "Total: [total]<ul>[rows.Join()]</ul>"
 
 #undef VV_HTML_ENCODE
