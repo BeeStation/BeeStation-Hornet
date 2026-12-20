@@ -1,5 +1,6 @@
+import { Box, Button, Flex, ProgressBar, Section } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Box, Button, Flex, ProgressBar, Section } from '../components';
 import { NtosWindow } from '../layouts';
 
 type Upgrade = {

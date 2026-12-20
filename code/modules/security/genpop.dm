@@ -422,7 +422,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/genpop_interface)
 
 	// Form the valid crime regex
 	var/regex_string = "^(Attempted )?([jointext(crime_names, "|")])( \\(Repeat offender\\))?$"
-	valid_crime_name_regex = regex(regex_string, "gm")
+	valid_crime_name_regex = regex(regex_string)
 
 /obj/machinery/genpop_interface/proc/load_default_crimelist()
 	crime_list = list()
@@ -446,7 +446,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/genpop_interface)
 			"sentence" = initial(crime_path.sentence),
 			))
 	var/regex_string = "^(Attempted )?([jointext(crime_names, "|")])( \\(Repeat offender\\))?$"
-	valid_crime_name_regex = regex(regex_string, "gm")
+	valid_crime_name_regex = regex(regex_string)
 
 /obj/machinery/genpop_interface/update_icon()
 	if(buildstage< 2)

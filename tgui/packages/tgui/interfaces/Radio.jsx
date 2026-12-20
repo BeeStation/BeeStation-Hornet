@@ -1,8 +1,14 @@
-import { toFixed } from 'common/math';
 import { map } from 'es-toolkit/compat';
+import {
+  Box,
+  Button,
+  LabeledList,
+  NumberInput,
+  Section,
+} from 'tgui-core/components';
+import { toFixed } from 'tgui-core/math';
 
 import { useBackend } from '../backend';
-import { Box, Button, LabeledList, NumberInput, Section } from '../components';
 import { RADIO_CHANNELS } from '../constants';
 import { Window } from '../layouts';
 
@@ -51,7 +57,8 @@ export const Radio = (props) => {
                   maxValue={maxFrequency / 10}
                   value={frequency / 10}
                   format={(value) => toFixed(value, 1)}
-                  onDrag={(value) =>
+                  tickWhileDragging
+                  onChange={(value) =>
                     act('frequency', {
                       adjust: value - frequency / 10,
                     })

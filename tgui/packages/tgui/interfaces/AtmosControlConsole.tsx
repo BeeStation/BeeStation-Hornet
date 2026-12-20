@@ -1,15 +1,15 @@
 import { useState } from 'react';
-import { Dropdown } from 'tgui-core/components';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
+  Dropdown,
   LabeledList,
   NumberInput,
   Section,
   Stack,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   AtmosHandbookContent,
@@ -156,7 +156,8 @@ export const AtmosControlConsole = (props) => {
                         minValue={0}
                         maxValue={data.maxOutput}
                         step={10}
-                        onDrag={(value) =>
+                        tickWhileDragging
+                        onChange={(value) =>
                           act('adjust_output', {
                             chamber: selectedChamber.id,
                             rate: value,

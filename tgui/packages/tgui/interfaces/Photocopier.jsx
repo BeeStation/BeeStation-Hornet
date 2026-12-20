@@ -1,15 +1,15 @@
 import { sortBy } from 'es-toolkit';
-import { Dropdown } from 'tgui-core/components';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
+  Dropdown,
   Flex,
   NumberInput,
   ProgressBar,
   Section,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 export const Photocopier = (props) => {
@@ -102,7 +102,8 @@ const Options = (props) => {
             minValue={1}
             maxValue={10}
             value={num_copies}
-            onDrag={(value) =>
+            tickWhileDragging
+            onChange={(value) =>
               act('set_copies', {
                 num_copies: value,
               })
@@ -200,7 +201,7 @@ const Blanks = (props) => {
         {visibleBlanks.map((blank) => (
           <Button
             key={blank.code}
-            title={blank.name}
+            tooltip={blank.name}
             disabled={!has_toner}
             onClick={() =>
               act('print_blank', {

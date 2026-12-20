@@ -1,6 +1,7 @@
+import { BlockQuote, Box, Image, Section, Stack } from 'tgui-core/components';
+
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
-import { BlockQuote, Box, Section, Stack } from '../components';
 import { Window } from '../layouts';
 import { Objective, ObjectivesSection } from './common/Objectives';
 
@@ -16,13 +17,11 @@ const IntroSection = (_props) => {
   return (
     <Stack>
       <Stack.Item>
-        <Box
+        <Image
           inline
-          as="img"
           src={resolveAsset('ayylmao.png')}
           width="64px"
           style={{
-            msInterpolationMode: 'nearest-neighbor',
             imageRendering: 'pixelated',
           }}
         />
@@ -78,13 +77,11 @@ const EquipmentSection = (_props) => {
         <Stack.Item>
           <Stack>
             <Stack.Item>
-              <Box
+              <Image
                 inline
-                as="img"
                 src={resolveAsset('abaton.png')}
                 width="32px"
                 style={{
-                  msInterpolationMode: 'nearest-neighbor',
                   imageRendering: 'pixelated',
                 }}
               />
@@ -125,13 +122,11 @@ const EquipmentSection = (_props) => {
             </Stack.Item>
             <Stack.Divider />
             <Stack.Item>
-              <Box
+              <Image
                 inline
-                as="img"
                 src={resolveAsset('atool.png')}
                 width="32px"
                 style={{
-                  msInterpolationMode: 'nearest-neighbor',
                   imageRendering: 'pixelated',
                 }}
               />
@@ -157,13 +152,11 @@ const EquipmentSection = (_props) => {
         <Stack.Divider />
         <Stack.Item>
           <Stack.Item>
-            <Box
+            <Image
               inline
-              as="img"
               src={resolveAsset('apistol.png')}
               width="32px"
               style={{
-                msInterpolationMode: 'nearest-neighbor',
                 imageRendering: 'pixelated',
               }}
             />

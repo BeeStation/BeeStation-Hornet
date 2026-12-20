@@ -21,15 +21,15 @@
 				return scream
 
 	return pick(
-		'sound/voice/human/femalescream_1.ogg',
-		'sound/voice/human/femalescream_2.ogg',
-		'sound/voice/human/femalescream_3.ogg',
-		'sound/voice/human/femalescream_4.ogg',
-		'sound/voice/human/malescream_1.ogg',
-		'sound/voice/human/malescream_2.ogg',
-		'sound/voice/human/malescream_3.ogg',
-		'sound/voice/human/malescream_4.ogg',
-		'sound/voice/human/malescream_5.ogg',
+		'sound/mobs/humanoids/human/femalescream_1.ogg',
+		'sound/mobs/humanoids/human/femalescream_2.ogg',
+		'sound/mobs/humanoids/human/femalescream_3.ogg',
+		'sound/mobs/humanoids/human/femalescream_4.ogg',
+		'sound/mobs/humanoids/human/malescream_1.ogg',
+		'sound/mobs/humanoids/human/malescream_2.ogg',
+		'sound/mobs/humanoids/human/malescream_3.ogg',
+		'sound/mobs/humanoids/human/malescream_4.ogg',
+		'sound/mobs/humanoids/human/malescream_5.ogg',
 	)
 
 /// Subtype of battle hallucination for gun based battles, where it sounds like someone is being shot.

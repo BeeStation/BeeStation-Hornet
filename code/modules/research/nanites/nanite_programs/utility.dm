@@ -331,7 +331,7 @@
 	var/datum/nanite_extra_setting/bn_icon = extra_settings[NES_ICON]
 	if(!button)
 		var/datum/nanite_extra_setting/bn_color = extra_settings[NES_COLOR]
-		button = new(src, bn_name.get_value(), bn_icon.get_value(), bn_color?.get_value() || "red")
+		button = new(src, html_encode(bn_name.get_value()), bn_icon.get_value(), bn_color?.get_value() || "red")
 	button.Grant(host_mob)
 
 /datum/nanite_program/dermal_button/copy_extra_settings_to(datum/nanite_program/dermal_button/target)

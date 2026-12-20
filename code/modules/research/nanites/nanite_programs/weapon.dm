@@ -177,7 +177,7 @@
 	var/sent_directive = comm_message
 	if(!comm_message)
 		var/datum/nanite_extra_setting/ES = extra_settings[NES_DIRECTIVE]
-		sent_directive = ES.get_value()
+		sent_directive = html_encode(ES.get_value())
 	var/directive = brainwash(host_mob, sent_directive, nanites.cloud_id ? "nanites in cloud [nanites.cloud_id]" : "nanites")
 	log_game("A mind control nanite program brainwashed [key_name(host_mob)] with the objective '[sent_directive]'.")
 	addtimer(CALLBACK(src, PROC_REF(end_brainwashing), directive), 600)

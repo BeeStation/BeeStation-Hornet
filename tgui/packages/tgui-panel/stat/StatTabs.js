@@ -1,13 +1,13 @@
 import { useDispatch, useSelector } from 'tgui/backend';
+import { ScrollableBox } from 'tgui/components';
 import {
   Button,
   Divider,
   Flex,
   Input,
-  ScrollableBox,
   Section,
   Tabs,
-} from 'tgui/components';
+} from 'tgui-core/components';
 
 import { useSettings } from '../settings';
 import { selectStatPanel } from './selectors';
@@ -53,7 +53,7 @@ export const StatTabs = (props) => {
           <Input
             fluid
             selfClear
-            onEnter={(e, value) =>
+            onEnter={(value) =>
               Byond.sendMessage('stat/pressed', {
                 action_id: 'ticket_message',
                 params: {

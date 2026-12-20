@@ -1,7 +1,13 @@
-import { Dropdown } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Dropdown,
+  Input,
+  Section,
+  Stack,
+} from 'tgui-core/components';
 
 import { useLocalState } from '../../backend';
-import { Box, Button, Input, Section, Stack } from '../../components';
 
 export const VariableMenu = (props) => {
   const {
@@ -61,7 +67,7 @@ export const VariableMenu = (props) => {
                 <Input
                   placeholder="Name"
                   fluid
-                  onInput={(e, nameVal) => setName(nameVal)}
+                  onChange={(nameVal) => setName(nameVal)}
                 />
               </Stack.Item>
               <Stack.Item>

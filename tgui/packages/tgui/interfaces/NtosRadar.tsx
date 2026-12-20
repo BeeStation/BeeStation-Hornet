@@ -1,17 +1,18 @@
-import { classes } from 'common/react';
 import { useEffect, useRef } from 'react';
-
-import { resolveAsset } from '../assets';
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
   Flex,
   Icon,
+  Image,
   NoticeBox,
   Section,
   Tooltip,
-} from '../components';
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+
+import { resolveAsset } from '../assets';
+import { useBackend, useLocalState } from '../backend';
 import { NtosWindow } from '../layouts';
 
 type AtomRef = string;
@@ -291,8 +292,8 @@ export function NtosRadarMap(props: NtosRadarMapProps) {
             )
           : (!!target.use_rotate && (
               <>
-                <Box
-                  as="img"
+                <Image
+                  fixBlur={false}
                   src={resolveAsset(target.arrowstyle)}
                   position="absolute"
                   top="20px"

@@ -372,7 +372,7 @@ function ProgramEntry(props) {
   return (
     <Stack.Item key={program.name} grow>
       <Collapsible
-        title={program.name}
+        title={` ${program.name}`}
         buttons={
           <Button
             icon="minus-circle"

@@ -6,7 +6,8 @@ import {
   RestrictedInput,
   Section,
   Stack,
-} from 'tgui/components';
+} from 'tgui-core/components';
+import { clamp } from 'tgui-core/math';
 
 import { useBackend } from '../../backend';
 import { CharacterPreview } from '../common/CharacterPreview';
@@ -86,7 +87,6 @@ export const MedicalRecordView = (props) => {
           fill
           scrollable
           title={name}
-          wrap
         >
           <LabeledList>
             <LabeledList.Item label="Name">{name}</LabeledList.Item>
@@ -98,11 +98,11 @@ export const MedicalRecordView = (props) => {
                 <RestrictedInput
                   minValue={min_age}
                   maxValue={max_age}
-                  onChange={(_, value) =>
+                  onBlur={(value) =>
                     act('edit_field', {
                       field: 'age',
                       record_ref: record_ref,
-                      value: value,
+                      value: clamp(value, min_age, max_age),
                     })
                   }
                   value={age}

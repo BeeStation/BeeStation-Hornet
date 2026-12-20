@@ -16,10 +16,10 @@ type Events = {
   onEscape: () => void;
   onEnter: (event: KeyboardEvent, value: string) => void;
   onForce: () => void;
-  onKeyDown: (event: KeyboardEvent) => void;
+  onKeyDown: (event: KeyboardEvent, value: string) => void;
   onIncrementChannel: () => void;
   onDecrementChannel: () => void;
-  onInput: (event: InputEvent, value: string) => void;
+  onInput: (value: string) => void;
   onComponentMount: () => void;
   onComponentUpdate: () => void;
   onRadioPrefix: () => void;
@@ -30,7 +30,7 @@ type Events = {
 
 type Fields = {
   historyCounter: number;
-  innerRef: RefObject<HTMLInputElement>;
+  innerRef: RefObject<HTMLTextAreaElement | null>;
   lightMode: boolean;
   showRadioPrefix: boolean;
   dpi: number;

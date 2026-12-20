@@ -1,8 +1,5 @@
 import '../styles/interfaces/Uplink.scss';
 
-import { capitalize, createSearch, decodeHtmlEntities } from 'common/string';
-
-import { useBackend, useLocalState, useSharedState } from '../backend';
 import {
   Box,
   Button,
@@ -15,7 +12,10 @@ import {
   Table,
   Tabs,
   Tooltip,
-} from '../components';
+} from 'tgui-core/components';
+import { capitalize, createSearch, decodeHtmlEntities } from 'tgui-core/string';
+
+import { useBackend, useLocalState, useSharedState } from '../backend';
 import { formatMoney } from '../format';
 import { Window } from '../layouts';
 import { NtosRadarMap, PointerZ, ZResult } from './NtosRadar';
@@ -343,7 +343,7 @@ const HomePage = (props) => {
   );
 };
 
-const RankCard = (props, contxt) => {
+const RankCard = (props) => {
   const {
     relation,
     name,
@@ -480,7 +480,7 @@ const Directives = (props) => {
               </div>
               <div className="Section__rest">
                 <div className="Section__content">
-                  <Box mb={1} underline bold>
+                  <Box mb={1} bold>
                     Tasks
                   </Box>
                   {selectedObjective?.tasks.map((task) => (
@@ -497,7 +497,7 @@ const Directives = (props) => {
                   {(selectedObjective?.rep_gain ||
                     selectedObjective?.rep_loss) && (
                     <>
-                      <Box mt={3} mb={1} underline bold>
+                      <Box mt={3} mb={1} bold>
                         Reputation Details
                       </Box>
                       <Box>
@@ -516,7 +516,7 @@ const Directives = (props) => {
                       </Box>
                     </>
                   )}
-                  <Box mt={3} mb={1} underline bold>
+                  <Box mt={3} mb={1} bold>
                     Additional Details
                   </Box>
                   <Box>
@@ -667,7 +667,7 @@ export const GenericUplink = (props) => {
           <Input
             value={searchText}
             autoFocus
-            onInput={(e, value) => setSearchText(value)}
+            onChange={(value) => setSearchText(value)}
             mx={1}
           />
           <Button
@@ -766,8 +766,6 @@ const ItemList = (props) => {
                 disabled={item.disabled}
                 tooltip={item.desc}
                 tooltipPosition="left"
-                onmouseover={() => setHoveredItem(item)}
-                onmouseout={() => setHoveredItem(undefined)}
                 onClick={() =>
                   act('buy', {
                     name: item.name,
@@ -784,7 +782,6 @@ const ItemList = (props) => {
     <Section
       key={item.name}
       title={item.name}
-      level={2}
       buttons={
         <Table>
           {item.reputation ? (
@@ -807,8 +804,6 @@ const ItemList = (props) => {
             <Button
               content={item.cost + ' ' + currencySymbol}
               disabled={item.disabled}
-              onmouseover={() => setHoveredItem(item)}
-              onmouseout={() => setHoveredItem(undefined)}
               onClick={() =>
                 act('buy', {
                   name: item.name,

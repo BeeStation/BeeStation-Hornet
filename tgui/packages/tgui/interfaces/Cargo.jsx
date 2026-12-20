@@ -1,4 +1,3 @@
-import { useBackend, useSharedState } from '../backend';
 import {
   AnimatedNumber,
   Box,
@@ -11,7 +10,9 @@ import {
   Stack,
   Table,
   Tabs,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend, useSharedState } from '../backend';
 import { formatMoney } from '../format';
 import { Window } from '../layouts';
 
@@ -178,7 +179,7 @@ export const CargoCatalog = (props) => {
                   fluid
                   placeholder="Search..."
                   value={searchText}
-                  onInput={(e, value) => setSearchText(value)}
+                  onChange={(value) => setSearchText(value)}
                 />
               </Stack.Item>
             </Stack>

@@ -145,7 +145,8 @@
 
 /proc/log_href_exploit(atom/user, data = "")
 	WRITE_LOG(GLOB.href_exploit_attempt_log, "HREF: [key_name(user)] has potentially attempted an href exploit.[data]")
-	message_admins("[key_name_admin(user)] has potentially attempted an href exploit.[data]")
+	// data usually quotes the forged params, so never print it raw
+	message_admins("[key_name_admin(user)] has potentially attempted an href exploit.[html_encode(data)]")
 
 /* ui logging */
 /proc/log_tgui(user_or_client, text)

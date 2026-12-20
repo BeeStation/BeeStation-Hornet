@@ -30,7 +30,7 @@
 /datum/job/gimmick/barber
 	title = JOB_NAME_BARBER
 	description = "Give the crew haircuts using the variety of tools at your disposal, and provide less professional and cosmetic surgeries."
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_HEADOFPERSONNEL
 	supervisors = "the head of personnel"
 	gimmick = TRUE
 	show_in_prefs = FALSE
@@ -70,7 +70,7 @@
 /datum/job/gimmick/stage_magician
 	title = JOB_NAME_STAGEMAGICIAN
 	description = "Use your special tools to provide entertainment for the crew, show them than you can do more than simple parlor magic tricks."
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_HEADOFPERSONNEL
 	supervisors = "the head of personnel"
 	gimmick = TRUE
 	show_in_prefs = FALSE
@@ -112,10 +112,7 @@
 /datum/job/gimmick/psychiatrist
 	title = JOB_NAME_PSYCHIATRIST
 	description = "Provide therapy to the crew through talk sessions, psychoactive drugs, and careful consideration of their thoughts and feelings. Provide mental evaluations for Security."
-	department_head = list(
-		JOB_NAME_CHIEFMEDICALOFFICER,
-		JOB_NAME_HEADOFPERSONNEL,
-		)
+	department_head_for_prefs = JOB_NAME_CHIEFMEDICALOFFICER
 	supervisors = "the Head of Personnel and the Chief Medical Officer"
 	gimmick = TRUE
 	show_in_prefs = FALSE

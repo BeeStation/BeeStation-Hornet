@@ -1,7 +1,7 @@
 // Pure‑CSS scroller (no React timers)
 import '../styles/VirusReadme.scss';
 
-import { Box } from '../components';
+import { Box } from 'tgui-core/components';
 
 /**
  * @param header     – static ASCII banner (string)
