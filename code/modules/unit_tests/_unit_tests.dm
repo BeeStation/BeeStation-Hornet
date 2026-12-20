@@ -133,6 +133,7 @@
 #include "trait_tests.dm"
 #include "unit_test.dm"
 #include "view_variables.dm"
+#include "view_variables_mirage.dm"
 #include "walls_have_sheets.dm"
 #include "wizard_loadout.dm"
 #include "worn_icons.dm"

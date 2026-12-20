@@ -13,6 +13,12 @@
 		else
 			value = owner_list[index]
 
+	// The primitive's fields are read-only, but its owner can still replace it.
+	var/item = _debug_variable_value(name, value, depth, owner, sanitize, display_flags)
+	if(!istext(item) && istype(item, /datum/mirage_type))
+		var/datum/mirage_type/descriptor = item
+		item = descriptor.render_value(value, depth)
+
 	var/special_list_secure_level = (istext(name) && isdatum(owner)) ? GLOB.vv_special_lists[name] : null
 	var/is_read_only = (display_flags & VV_READ_ONLY) || (special_list_secure_level && special_list_secure_level <= VV_LIST_READ_ONLY)
 	if(depth || !owner)
@@ -31,12 +37,12 @@
 			var/list/list_value = name
 			name_part = "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(name)]'> /list ([length(list_value)]) [REF(name)]</a>"
 
-	var/item = _debug_variable_value(name, value, depth, owner, sanitize, display_flags)
 	return "[.][name_part] = [item]</li>"
 
-// This is split into a seperate proc mostly to make errors that happen not break things too much
+/// Return HTML for ordinary values or a shared descriptor for a read-only primitive.
 /proc/_debug_variable_value(name, datum/value, level, datum/owner, sanitize, display_flags)
-	. = "<font color='red'>DISPLAY_ERROR:</font> ([value] [REF(value)])" // Make sure this line can never runtime
+	var/value_ref = REF(value)
+	. = "<font color='red'>DISPLAY_ERROR:</font> ([value_ref])"
 
 	if(isnull(value))
 		return span_value("null")
@@ -61,34 +67,29 @@
 	// 		isicon(/icon[0xINSTANCE]) => returns TRUE
 	// So, You have no idea what it exactly is!!!!!
 	if(is_icondmi(value))
+		var/file_label = html_encode("[value]")
 		#ifdef VARSICON
-		var/md5_id = "tmp.[md5("[value]")].[md5(REF(value))]"
+		var/md5_id = "tmp.[md5("[value]")].[md5(value_ref)]"
 		var/rname = "[md5_id].png"
 		usr << browse_rsc(value, rname)
-		return "/dmi_file ([span_value("'[value]'")]) <img class=icon src=\"[rname]\">"
+		return "/dmi_file ([span_value("'[file_label]'")]) <img class=icon src=\"[rname]\">"
 		#else
-		return "/dmi_file ([span_value("'[value]'")])"
+		return "/dmi_file ([span_value("'[file_label]'")])"
 		#endif
 	if(is_icondatum(value))
 		var/icon/icon_value = value
-		return "[icon_value]</br>[icon_value.write_vv_button()]</br>[span_value_top("[icon_value.get_vv_data()]")]"
+		var/buttons = (display_flags & VV_READ_ONLY) ? "" : "[icon_value.write_vv_button()]</br>"
+		return "[icon_value]</br>[buttons][span_value_top("[icon_value.get_vv_data()]")]"
 
-	if(isappearance(value)) // Reminder: Do not replace this into /image/debug_variable_value() proc. /appearance can't do that.
-		return "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(value)]'>/appearance ([span_value("[get_appearance_vv_summary_name(value)]")]) [REF(value)]</a>"
+	if(isappearance(value))
+		return GLOB.mirage_appearance || "/appearance"
 
 	if(isimage(value))
 		var/image/image = value
-		return "<a href='byond://?_src_=vars;[HrefToken()];Vars=[REF(value)]'>[image.type] ([span_value("[get_appearance_vv_summary_name(image)]")]) [REF(value)]</a>"
-
-	// fun fact: there are two types of /filters. `/filters(/filters(), /filters(), ...)`
-	// isfilter() doesn't know if it's a parent filter(that has [/filters]s inside of itself), or a child filter
-	var/isfilter = isfilter(value)
-	var/is_child_filter = isfilter && !isdatum(owner) && !isappearance(owner) // 'child_filter' means each /filters in /atom.filters
-	if(is_child_filter)
-		return "/filters\[child\] ([span_value("[value.type]")])"
+		return "<a href='byond://?_src_=vars;[HrefToken()];Vars=[value_ref]'>[image.type] ([span_value(GLOB.mirage_appearance?.summary(image))]) [value_ref]</a>"
 
 	if(isfile(value))
-		return span_value("'[value]'")
+		return span_value("'[html_encode("[value]")]'")
 
 	if(isdatum(value))
 		var/datum/datum_value = value
@@ -99,8 +100,9 @@
 	if(islist)
 		var/list/list_value = value
 
+		var/is_filter_list = GET_TYPEID(value_ref) == GLOB.refid_filter && hascall(value, "Cut")
 		var/list_type = \
-			isfilter ? "/filters\[parent\]" \
+			is_filter_list ? "/filters\[parent\]" \
 			: special_list_secure_level ? "/special_list" \
 			: /list
 
@@ -109,12 +111,14 @@
 		var/a_close = null
 
 		// some '/list' instance is dangerous to open.
-		var/can_open_list_window = !( (special_list_secure_level == VV_LIST_PROTECTED) || isappearance(owner) )
+		var/can_open_list_window = !is_filter_list && special_list_secure_level != VV_LIST_PROTECTED && !isappearance(owner)
+		if((display_flags & VV_READ_ONLY) && owner && !isdatum(owner) && !islist(owner))
+			can_open_list_window = FALSE
 		if(can_open_list_window)
 			var/href_reference_string = \
 				special_list_secure_level \
 				? "dmlist_origin_ref=[REF(owner)];dmlist_varname=[name]" \
-				: "Vars=[REF(value)]"
+				: "Vars=[value_ref]"
 			a_open = "<a href='byond://?_src_=vars;[HrefToken()];[href_reference_string]'>"
 			a_close = "</a>"
 
@@ -122,7 +126,9 @@
 		if(level >= VV_MAX_NESTED_LIST_DEPTH || (can_open_list_window && should_fold_list_items))
 			return "[a_open][list_type] ([length(list_value)])[a_close]"
 		else
-			var/flag = (special_list_secure_level && (special_list_secure_level <= VV_LIST_READ_ONLY)) ? VV_READ_ONLY : null
+			var/flag = display_flags & VV_READ_ONLY
+			if(is_filter_list || (special_list_secure_level && special_list_secure_level <= VV_LIST_READ_ONLY))
+				flag |= VV_READ_ONLY
 			var/list/items = list()
 			var/is_normal_list = IS_NORMAL_LIST(list_value)
 			for (var/i in 1 to length(list_value))
@@ -137,6 +143,20 @@
 				items += debug_variable(key, val, level + 1, sanitize = sanitize, display_flags = flag)
 
 			return "[a_open][list_type] ([length(list_value)])[a_close]<ul>[items.Join()]</ul>"
+
+	// Only unmatched engine values need ref-based detection.
+	if(!isnum(value) && !ispath(value))
+		if(isfilter(value))
+			var/datum/mirage_type/filter/descriptor = GLOB.mirage_filters[value.type]
+			return descriptor ? descriptor : "/filter/[html_encode(value.type)]"
+#ifndef OPENDREAM
+		if(isvector(value))
+			return GLOB.mirage_vector
+		if(ispixloc(value))
+			return GLOB.mirage_pixloc
+		if(iscallee(value))
+			return GLOB.mirage_callee
+#endif
 
 	return span_value("[VV_HTML_ENCODE(value)]")
 

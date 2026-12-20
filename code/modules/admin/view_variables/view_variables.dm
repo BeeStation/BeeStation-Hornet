@@ -55,6 +55,8 @@
 
 	if(!islist && !isdatum(thing) && !isappearance)
 		return
+	if(isappearance && !GLOB.mirage_appearance)
+		return
 
 	var/refid = REF(thing)
 
@@ -91,7 +93,7 @@
 		if(STYLE_DATUM)
 			header = thing.vv_get_header()
 		if(STYLE_APPEARANCE)
-			header = vv_get_header_appearance(thing)
+			header = GLOB.mirage_appearance.header(thing)
 		if(STYLE_LIST, STYLE_SPECIAL_LIST, STYLE_READ_ONLY_LIST)
 			header = list("<b>/list</b>")
 
@@ -107,7 +109,7 @@
 
 	var/varedited_line
 	var/deleted_line
-	if(!islist)
+	if(!islist && !isappearance)
 		if(thing.datum_flags & DF_VAR_EDITED)
 			varedited_line = VV_MSG_EDITED
 		if(thing.gc_destroyed)
@@ -161,7 +163,7 @@
 		if(STYLE_DATUM)
 			dropdown_options = thing.vv_get_dropdown()
 		if(STYLE_APPEARANCE)
-			dropdown_options = vv_get_dropdown_appearance(thing)
+			dropdown_options = GLOB.mirage_appearance.dropdown(thing)
 		if(STYLE_READ_ONLY_LIST)
 			dropdown_options = list(
 				"---",
@@ -210,9 +212,8 @@
 				if(thing.can_vv_get(var_name))
 					variable_html += thing.vv_get_var(var_name)
 		if(STYLE_APPEARANCE)
-			var/static/list/virtual_appearance_vars = sort_list(build_virtual_appearance_vars())
-			for(var/var_name in virtual_appearance_vars)
-				variable_html += debug_variable_appearance(var_name, thing)
+			for(var/var_name in GLOB.mirage_appearance.get_var_names())
+				variable_html += GLOB.mirage_appearance.render_row(thing, var_name)
 		if(STYLE_LIST, STYLE_SPECIAL_LIST, STYLE_READ_ONLY_LIST)
 			var/list/list_value = thing
 			var/total_pages = CEILING(length(list_value) / VV_LIST_PAGE_SIZE, 1)
@@ -254,7 +255,7 @@
 <html>
 	<head>
 		<meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>
-		<title>[title]</title>
+		<title>[html_encode(title)]</title>
 		<link rel="stylesheet" type="text/css" href="[SSassets.transport.get_asset_url("view_variables.css")]">
 	</head>
 	<body onload='selectTextField()' onkeydown='return handle_keydown(event)'>

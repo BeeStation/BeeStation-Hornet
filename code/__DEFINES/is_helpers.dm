@@ -22,9 +22,25 @@ GLOBAL_VAR_INIT(magic_appearance_detecting_image, new /image) // appearances are
 #define is_icondatum(thing) (istype(thing, /icon))
 // Note: isicon('something.dmi') returns TRUE. isicon(/icon[0xINSTANCE]) returns TRUE. This is why these helpers exist.
 
-// The filters list has the same ref type id as a filter, but isnt one and also isnt a list, so we have to check if the thing has Cut() instead
+// Parent filters lists share the child ref type, but implement Cut() and are lists on 516.
 GLOBAL_VAR_INIT(refid_filter, TYPEID(filter(type="angular_blur")))
-#define isfilter(thing) (!islist(thing) && hascall(thing, "Cut") && TYPEID(thing) == GLOB.refid_filter)
+#define isfilter(thing) (!islist(thing) && !hascall(thing, "Cut") && TYPEID(thing) == GLOB.refid_filter)
+
+#ifndef OPENDREAM
+GLOBAL_VAR_INIT(refid_vector, TYPEID(vector(1, 2, 3)))
+GLOBAL_VAR_INIT(refid_pixloc, TYPEID(pixloc(1, 1, 1)))
+GLOBAL_VAR_INIT(refid_callee, TYPEID(callee))
+GLOBAL_PROTECT(refid_vector)
+GLOBAL_PROTECT(refid_pixloc)
+GLOBAL_PROTECT(refid_callee)
+#define isvector(thing) (TYPEID(thing) == GLOB.refid_vector)
+#define ispixloc(thing) (TYPEID(thing) == GLOB.refid_pixloc)
+#define iscallee(thing) (TYPEID(thing) == GLOB.refid_callee)
+#else
+#define isvector(thing) FALSE
+#define ispixloc(thing) FALSE
+#define iscallee(thing) FALSE
+#endif
 
 #define isalist(A) (istype(A, /alist))
 
