@@ -392,7 +392,7 @@
 	var/index = 0
 	for(var/obj/item/reagent_containers/beaker in beakers)
 		index++
-		vv_summary_group(., "#[index]. [beaker.name]", beaker.reagents?.get_vv_summary_data())
+		vv_summary_group(., "#[index]. [beaker.name]", beaker.reagents?.get_vv_summary_data(), beaker.reagents)
 
 /obj/machinery/get_vv_summary_data()
 	. = ..()
@@ -409,40 +409,40 @@
 
 /obj/machinery/iv_drip/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data())
+	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data(), beaker?.reagents)
 
 /obj/machinery/cryo_cell/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data())
+	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data(), beaker?.reagents)
 
 /obj/machinery/biogenerator/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data())
+	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data(), beaker?.reagents)
 
 /obj/machinery/reagentgrinder/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data())
+	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data(), beaker?.reagents)
 
 /obj/machinery/computer/pandemic/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data())
+	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data(), beaker?.reagents)
 
 /obj/machinery/chem_master/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data())
+	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data(), beaker?.reagents)
 
 /obj/machinery/chem_heater/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data())
+	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data(), beaker?.reagents)
 
 /obj/machinery/chem_dispenser/get_vv_summary_data()
 	. = ..()
-	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data())
+	vv_summary_group(., "Beaker", beaker?.reagents?.get_vv_summary_data(), beaker?.reagents)
 
 /obj/machinery/sleeper/get_vv_summary_data()
 	. = ..()
 	for(var/obj/item/reagent_containers/vial in inserted_vials)
-		vv_summary_group(., vial.name, vial.reagents?.get_vv_summary_data())
+		vv_summary_group(., vial.name, vial.reagents?.get_vv_summary_data(), vial.reagents)
 
 /obj/machinery/power/smes/get_vv_summary_data()
 	. = ..()
@@ -512,6 +512,17 @@
 		links += vv_summary_link(owner, target, action, actions[action])
 	return "<li>[links.Join(" ")]</li>"
 
+/proc/vv_find_summary_target(list/rows, target_ref)
+	for(var/list/entry as anything in rows)
+		if(!islist(entry) || length(entry) < 3)
+			continue
+		if(entry[3] && target_ref == REF(entry[3]))
+			return entry[3]
+		if(islist(entry[2]))
+			var/found = vv_find_summary_target(entry[2], target_ref)
+			if(found)
+				return found
+
 /// Resolve against the current summary, so a stale ref cannot edit a detached item.
 /datum/proc/vv_summary_target(target_ref)
 	if(QDELETED(src) || !istext(target_ref))
@@ -523,9 +534,7 @@
 		for(var/obj/item/organ/organ in carbon.internal_organs)
 			if(target_ref == REF(organ))
 				return organ
-	for(var/list/group as anything in get_vv_summary_data())
-		if(islist(group) && group[3] && target_ref == REF(group[3]))
-			return group[3]
+	return vv_find_summary_target(get_vv_summary_data(), target_ref)
 
 /// view_var_Topic checks the client's holder and CheckAdminHref before vv_do_topic.
 /datum/proc/vv_edit_summary(action, target_ref, gas_type)
