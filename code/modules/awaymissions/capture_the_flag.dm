@@ -489,6 +489,7 @@
 
 /obj/projectile/bullet/ctf
 	damage = 0
+	embed_type = null
 
 /obj/projectile/bullet/ctf/prehit_pierce(atom/target)
 	if(is_ctf_target(target))

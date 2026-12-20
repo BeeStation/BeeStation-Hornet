@@ -201,7 +201,8 @@
 	if(iscarbon(target))
 		var/mob/living/carbon/carbontarget = target
 		var/list/damaged = carbontarget.get_damaged_bodyparts(1,1)
-		if(length(damaged)>0 || oxy_loss>0 || tox_loss>0 || fire_loss>0)
+		var/any_embeds = carbontarget.has_embedded_objects(include_harmless = TRUE)
+		if(length(damaged)>0 || oxy_loss>0 || tox_loss>0 || fire_loss>0 || (mode == SCANNER_VERBOSE && any_embeds))
 			var/dmgreport = "<span class='info ml-1'>General status:</span>\
 							<font face='Verdana'>\
 							<table class='ml-2'>\
@@ -221,19 +222,27 @@
 							</tr>"
 
 			if(mode == SCANNER_VERBOSE)
-				for(var/obj/item/bodypart/limb as anything in damaged)
+				for(var/obj/item/bodypart/limb as anything in carbontarget.get_bodyparts())
+					if(!(limb in damaged) && !LAZYLEN(limb.embedded_objects))
+						continue
 					if(limb.bodytype & BODYTYPE_ROBOTIC)
 						dmgreport += "<tr><td><font color='#cc3333'>[capitalize(limb.name)]:</font></td>"
 					else
 						dmgreport += "<tr><td><font color='#cc3333'>[capitalize(limb.plaintext_zone)]:</font></td>"
 					dmgreport += "<td><font color='#cc3333'>[(limb.brute_dam > 0) ? "[ceil(limb.brute_dam)]" : "0"]</font></td>"
 					dmgreport += "<td><font color='#ff9933'>[(limb.burn_dam > 0) ? "[ceil(limb.burn_dam)]" : "0"]</font></td></tr>"
+					var/list/embedded_names = list()
+					for(var/obj/item/embed as anything in limb.embedded_objects)
+						embedded_names[capitalize(embed.name)] += 1
+					for(var/embedded_name in embedded_names)
+						var/displayed = embedded_name
+						var/embedded_amt = embedded_names[embedded_name]
+						if(embedded_amt > 1)
+							displayed = "[embedded_amt]x [embedded_name]"
+						dmgreport += "<tr><td colspan=6><span class='alert ml-2'>&rdsh; Foreign object(s): [conditional_tooltip(displayed, "Use a hemostat to remove.", tochat)]</span></td></tr>"
 
 			dmgreport += "</table></font>"
 			render_list += dmgreport // tables do not need extra linebreak
-		for(var/obj/item/bodypart/limb as anything in carbontarget.bodyparts)
-			for(var/obj/item/embed as anything in limb.embedded_objects)
-				render_list += "<span class='alert ml-1'>Embedded object: [embed] located in \the [limb.plaintext_zone]</span>\n"
 
 	if(ishuman(target))
 		var/mob/living/carbon/human/humantarget = target

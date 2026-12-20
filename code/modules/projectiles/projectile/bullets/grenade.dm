@@ -1,6 +1,8 @@
 // 40mm (Grenade Launcher
 
 /obj/projectile/bullet/a40mm
+	shrapnel_type = null
+	embed_type = null
 	name ="40mm grenade"
 	desc = "USE A WEEL GUN"
 	icon_state= "bolter"

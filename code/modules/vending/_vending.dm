@@ -702,11 +702,14 @@
 						crit_rebate = 50
 						for(var/i in 1 to num_shards)
 							var/obj/item/shard/shard = new /obj/item/shard(get_turf(C))
-							shard.embedding = list(embed_chance = 10000, ignore_throwspeed_threshold = TRUE, impact_pain_mult=1, pain_chance=5)
-							shard.updateEmbedding()
+							var/datum/embedding/embed = shard.get_embed()
+							embed.embed_chance = 100
+							embed.ignore_throwspeed_threshold = TRUE
+							embed.impact_pain_mult = 1
 							C.hitby(shard, skipcatch = TRUE, hitpush = FALSE)
-							shard.embedding = list()
-							shard.updateEmbedding()
+							embed.embed_chance = initial(embed.embed_chance)
+							embed.ignore_throwspeed_threshold = initial(embed.ignore_throwspeed_threshold)
+							embed.impact_pain_mult = initial(embed.impact_pain_mult)
 					if(4) // paralyze this binch
 						// the new paraplegic gets like 4 lines of losing their legs so skip them
 						visible_message(span_danger("[C]'s spinal cord is obliterated with a sickening crunch!"))

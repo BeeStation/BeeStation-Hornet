@@ -28,7 +28,7 @@
 	bolt.fired_from = living_owner
 	bolt.original = target_atom
 	bolt.def_zone = ran_zone(living_owner.get_combat_bodyzone())
-	bolt.preparePixelProjectile(target_atom, living_owner)
+	bolt.aim_projectile(target_atom, living_owner)
 	INVOKE_ASYNC(bolt, TYPE_PROC_REF(/obj/projectile, fire))
 
 	power_activated_sucessfully()

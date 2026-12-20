@@ -11,6 +11,8 @@
 	damage = 20
 
 /obj/projectile/bullet/c46x30mm_ap
+	shrapnel_type = null
+	embed_type = null
 	name = "4.6x30mm armor-piercing bullet"
 	damage = 15
 	armour_penetration = 40
@@ -22,6 +24,7 @@
 
 //Slightly worse disabler, but fully automatic
 /obj/projectile/bullet/c46x30mm_rubber
+	embed_type = null
 	name = "4.6x30mm rubber bullet"
 	damage = 4
 	disorient_length = 0.5 SECONDS

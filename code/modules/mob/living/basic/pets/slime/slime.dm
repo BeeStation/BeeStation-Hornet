@@ -260,7 +260,19 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/basic/slime/random)
 		special_mutation_type = /datum/slime_type/cobalt
 		visible_message(span_danger("[src] shudders under the intense gravity, flecks of blue swirling in their membrane."))
 
-/mob/living/basic/slime/apply_damage(damage = 0, damagetype = BRUTE, def_zone = null, blocked = 0, forced = FALSE, spread_damage = FALSE, sharpness = NONE, attack_direction = null, attacking_item)
+/mob/living/basic/slime/apply_damage(
+	damage = 0,
+	damagetype = BRUTE,
+	def_zone = null,
+	blocked = 0,
+	forced = FALSE,
+	spread_damage = FALSE,
+	wound_bonus = 0,
+	exposed_wound_bonus = 0,
+	sharpness = NONE,
+	attack_direction = null,
+	attacking_item,
+)
 	if(damagetype == BRUTE && !forced && (transformeffects & SLIME_EFFECT_ADAMANTINE))
 		blocked += 50
 	return ..()

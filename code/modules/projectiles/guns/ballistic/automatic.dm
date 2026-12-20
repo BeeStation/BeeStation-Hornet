@@ -251,7 +251,7 @@
 	. = ..()
 	. += "l6_door_[cover_open ? "open" : "closed"]"
 
-/obj/item/gun/ballistic/automatic/l6_saw/pull_trigger(atom/target, mob/living/user, flag, list/modifiers, aimed)
+/obj/item/gun/ballistic/automatic/l6_saw/pull_trigger(atom/target, mob/living/user, list/modifiers, aimed)
 	if(cover_open)
 		to_chat(user, span_warning("[src]'s cover is open! Close it before firing!"))
 		return

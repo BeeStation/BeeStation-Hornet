@@ -133,7 +133,7 @@
 	..()
 	if(loc && istype(loc, /obj/item/gun/energy/recharge/kinetic_accelerator))
 		var/obj/item/gun/energy/recharge/kinetic_accelerator/KA = loc
-		KA.modify_projectile(BB)
+		KA.modify_projectile(loaded_projectile)
 
 //Projectiles
 /obj/projectile/kinetic

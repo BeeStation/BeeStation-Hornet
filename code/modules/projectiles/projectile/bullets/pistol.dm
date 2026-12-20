@@ -3,8 +3,21 @@
 /obj/projectile/bullet/c9mm
 	name = "9mm bullet"
 	damage = 20
+	embed_type = /datum/embedding/bullet/c9mm
+
+/datum/embedding/bullet/c9mm
+	embed_chance = 15
+	fall_chance = 3
+	jostle_chance = 4
+	ignore_throwspeed_threshold = TRUE
+	pain_stam_pct = 0.4
+	pain_mult = 5
+	jostle_pain_mult = 6
+	rip_time = 1 SECONDS
 
 /obj/projectile/bullet/c9mm_ap
+	shrapnel_type = null
+	embed_type = null
 	name = "9mm armor-piercing bullet"
 	damage = 15
 	armour_penetration = 40
@@ -31,6 +44,8 @@
 	damage = 27
 
 /obj/projectile/bullet/c10mm_ap
+	shrapnel_type = null
+	embed_type = null
 	name = "10mm armor-piercing bullet"
 	damage = 27
 	armour_penetration = 40

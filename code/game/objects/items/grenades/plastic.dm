@@ -145,9 +145,7 @@
 		var/obj/item/I = bomb_target
 		I.throw_speed = max(1, (I.throw_speed - 3))
 		I.throw_range = max(1, (I.throw_range - 3))
-		if(I.embedding)
-			I.embedding["embed_chance"] = 0
-			I.updateEmbedding()
+		I.get_embed()?.embed_chance = 0
 	else if(isliving(bomb_target))
 		plastic_overlay.layer = FLOAT_LAYER
 

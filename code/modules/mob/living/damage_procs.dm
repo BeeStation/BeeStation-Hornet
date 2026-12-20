@@ -11,6 +11,8 @@
  * * blocked - Percent modifier to damage. 100 = 100% less damage dealt, 50% = 50% less damage dealt.
  * * forced - "Force" exactly the damage dealt. This means it skips damage modifier from blocked.
  * * spread_damage - For carbons, spreads the damage across all bodyparts rather than just the targeted zone.
+ * * wound_bonus - Bonus modifier for wound chance.
+ * * exposed_wound_bonus - Bonus modifier for wound chance on bare skin.
  * * sharpness - Sharpness of the weapon.
  * * attack_direction - Direction of the attack from the attacker to [src].
  * * attacking_item - Item that is attacking [src].
@@ -24,6 +26,8 @@
 	blocked = 0,
 	forced = FALSE,
 	spread_damage = FALSE,
+	wound_bonus = 0,
+	exposed_wound_bonus = 0,
 	sharpness = NONE,
 	attack_direction = null,
 	attacking_item,
@@ -48,6 +52,8 @@
 					brute = damage_amount,
 					burn = 0,
 					forced = forced,
+					wound_bonus = wound_bonus,
+					exposed_wound_bonus = exposed_wound_bonus,
 					sharpness = sharpness,
 					attack_direction = attack_direction,
 					damage_source = attacking_item,
@@ -64,6 +70,8 @@
 					brute = 0,
 					burn = damage_amount,
 					forced = forced,
+					wound_bonus = wound_bonus,
+					exposed_wound_bonus = exposed_wound_bonus,
 					sharpness = sharpness,
 					attack_direction = attack_direction,
 					damage_source = attacking_item,

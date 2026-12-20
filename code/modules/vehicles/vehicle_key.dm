@@ -16,4 +16,10 @@
 /obj/item/key/janitor
 	desc = "A keyring with a small steel key, and a pink fob reading \"Pussy Wagon\"."
 	icon_state = "keyjanitor"
+	embed_type = /datum/embedding/janicart_key
+
+/datum/embedding/janicart_key
+	pain_mult = 1
+	embed_chance = 30
+	fall_chance = 70
 

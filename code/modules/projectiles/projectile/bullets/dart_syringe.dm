@@ -1,4 +1,6 @@
 /obj/projectile/bullet/dart
+	shrapnel_type = null
+	embed_type = null
 	name = "dart"
 	icon_state = "cbbolt"
 	damage = 5

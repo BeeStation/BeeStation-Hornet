@@ -16,7 +16,7 @@
 	if(AIStatus != AI_ON)//Don't want mindless mobs to have their movement screwed up firing in space
 		newtonian_move(get_dir(targeted_atom, target_from))
 	holopara_projectile.original = targeted_atom
-	holopara_projectile.preparePixelProjectile(targeted_atom, src)
+	holopara_projectile.aim_projectile(targeted_atom, src)
 	holopara_projectile.fire()
 	return holopara_projectile
 

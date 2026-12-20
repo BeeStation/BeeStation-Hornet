@@ -1,6 +1,8 @@
 // Honker
 
 /obj/projectile/bullet/honker
+	shrapnel_type = null
+	embed_type = null
 	name = "banana"
 	damage = 0
 	bleed_force = 0

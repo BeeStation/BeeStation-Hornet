@@ -51,7 +51,7 @@
 	thrower.visible_message(span_warning("[thrower] throws [src] with impossible strength!"), span_notice("You lightly throw [src] and it accelerates out of your hand!"))
 	//Create the mjolnir projectile
 	var/obj/projectile/created = new /obj/projectile/mjolnir(get_turf(src), src)
-	created.preparePixelProjectile(target, thrower)
+	created.aim_projectile(target, thrower)
 	created.firer = thrower
 	created.fire()
 

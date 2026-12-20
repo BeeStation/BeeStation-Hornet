@@ -34,7 +34,7 @@
 	playsound(owner, projectile_sound, 50, TRUE)
 	projectile.firer = owner
 	projectile.fired_from = src
-	projectile.preparePixelProjectile(target, owner, params2list(params))
+	projectile.aim_projectile(target, owner, params2list(params))
 	projectile.fire(null, target)
 	COOLDOWN_START(src, firing_cooldown, firing_length)
 
