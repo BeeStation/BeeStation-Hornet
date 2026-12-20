@@ -2,7 +2,7 @@
 
 /// Render one row inside #vars. The window supplies the edit actions and target.
 /// List rows use the absolute index for edits, even when displaying an associative key.
-/proc/debug_variable(name, value, depth = 0, datum/owner, sanitize = TRUE, display_flags = NONE, previews = usr?.client?.holder)
+/proc/debug_variable(name, value, depth = 0, datum/owner, sanitize = TRUE, display_flags = NONE)
 	var/list/owner_list
 	var/index
 	if(islist(owner) || (display_flags & VV_SPECIAL_LIST_ENTRY))
@@ -19,12 +19,12 @@
 		var/datum/mirage_type/descriptor = item
 		item = descriptor.render_value(value, depth)
 
-	if(previews && (istext(value) || (isfile(value) && !isicon(value))))
+	if((display_flags & VV_PREVIEWS) && (istext(value) || (isfile(value) && !isicon(value))))
 		var/path = "[value]"
 		var/action = vv_preview_kind(path)
 		if(action == VV_HK_PLAY_SOUND && fexists(path))
 			item += " <span data-s='[path]'><a class='vv-btn' data-tip='play' href=#>Play</a> <a class='vv-btn' data-tip='silence' href=#>Stop</a></span>"
-		else if(action == VV_HK_VIEW_FILE && check_rights(R_ADMIN | R_DEBUG, FALSE) && fexists(path))
+		else if(action == VV_HK_VIEW_FILE && check_rights(vv_log_preview_rights(path), FALSE) && fexists(path))
 			item += " <a class='vv-btn' data-tip='log' href='byond://?_src_=vars;[HrefToken()];[action]=[url_encode(path)]'>View</a>"
 
 	var/special_list_secure_level = (istext(name) && isdatum(owner)) ? GLOB.vv_special_lists[name] : null
@@ -152,7 +152,7 @@
 		if(level >= VV_MAX_NESTED_LIST_DEPTH || (can_open_list_window && should_fold_list_items))
 			return "[a_open][list_type] ([length(list_value)])[a_close]"
 		else
-			var/flag = display_flags & (VV_READ_ONLY | VV_ADMIN_LINKS)
+			var/flag = display_flags & (VV_READ_ONLY | VV_ADMIN_LINKS | VV_PREVIEWS)
 			if(is_filter_list || (special_list_secure_level && special_list_secure_level <= VV_LIST_READ_ONLY))
 				flag |= VV_READ_ONLY
 			var/list/items = list()
@@ -252,6 +252,12 @@
 	if(findtextEx(path, "..") || !pattern.Find(path) || pattern.match != path)
 		return
 	return pattern == log_path ? VV_HK_VIEW_FILE : VV_HK_PLAY_SOUND
+
+/// Round directories are stored without a trailing slash. Match a complete directory.
+/proc/vv_log_preview_rights(path)
+	if(GLOB.log_directory && findtextEx(path, "[GLOB.log_directory]/") == 1)
+		return R_ADMIN | R_DEBUG
+	return R_SERVER
 
 /// BYOND stores five RGBA tuples, the last being the additive offset.
 /proc/vv_color_matrix(list/values)

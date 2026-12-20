@@ -27,13 +27,19 @@
 	// Client does NOT have tgui_input on: Returns regular input
 	if(user.client.prefs && !user.client.prefs.read_player_preference(/datum/preference/toggle/tgui_input))
 		var/input_number = input(user, message, title, default) as null|num
-		return clamp(round_value ? round(input_number) : input_number, min_value, max_value)
+		return tgui_native_number_result(input_number, min_value, max_value, round_value)
 	var/datum/tgui_input_number/number_input = new(user, message, title, default, max_value, min_value, timeout, round_value)
 	number_input.ui_interact(user)
 	number_input.wait()
 	if (number_input)
 		. = number_input.entry
 		qdel(number_input)
+
+/// Native Cancel must stay distinct from entering zero, even with a positive minimum.
+/proc/tgui_native_number_result(input_number, min_value, max_value, round_value)
+	if(isnull(input_number))
+		return null
+	return clamp(round_value ? round(input_number) : input_number, min_value, max_value)
 
 /**
  * Creates an asynchronous TGUI number input window with an associated callback.
@@ -63,7 +69,7 @@
 	// Client does NOT have tgui_input on: Returns regular input
 	if(user.client.prefs && !user.client.prefs.read_player_preference(/datum/preference/toggle/tgui_input))
 		var/input_number = input(user, message, title, default) as null|num
-		return clamp(round_value ? round(input_number) : input_number, min_value, max_value)
+		return tgui_native_number_result(input_number, min_value, max_value, round_value)
 	var/datum/tgui_input_number/async/number_input = new(user, message, title, default, max_value, min_value, callback, timeout, round_value)
 	number_input.ui_interact(user)
 

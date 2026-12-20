@@ -6,10 +6,12 @@
 	// These previews have no target datum. Never fall through to edit actions.
 	if(href_list[VV_HK_VIEW_FILE])
 		var/path = href_list[VV_HK_VIEW_FILE]
-		if(!check_rights(R_ADMIN | R_DEBUG) || vv_preview_kind(path) != VV_HK_VIEW_FILE || !fexists(path))
+		if(vv_preview_kind(path) != VV_HK_VIEW_FILE || !check_rights(vv_log_preview_rights(path)) || !fexists(path) || file_spam_check())
 			return
+		message_admins("[key_name_admin(src)] accessed file: [path]")
+		log_admin("[key_name(src)] accessed file: [path]")
 		var/log_file = file(path)
-		var/content = length(log_file) > 128 * 1024 ? "Log exceeds 128 KiB. Preview truncated." : file2text(log_file)
+		var/content = length(log_file) > 128 * 1024 ? "Preview unavailable. The maximum file size is 128 KiB." : file2text(log_file)
 		src << browse("<html><body><b>[html_encode(path)]</b><pre style='white-space:pre-wrap;overflow-wrap:anywhere'>[html_encode(content)]</pre></body></html>", "window=vv_log;size=850x600")
 		return
 	if(href_list[VV_HK_PLAY_SOUND])
@@ -25,7 +27,8 @@
 	var/vv_refresh_target /// If this var has a reference, vv window will be auto-refreshed
 
 	var/vv_page = text2num(href_list["vv_page"])
-	if(!href_list["dmlist_origin_ref"] && !href_list[VV_HK_SUMMARY_QUICK])
+	var/summary_action = href_list[VV_HK_SUMMARY_QUICK] || href_list[VV_HK_SUMMARY_JUMP] || href_list[VV_HK_MOVE] || href_list[VV_HK_SUMMARY_EDIT] || href_list[VV_HK_QUICK_TRANSFORM]
+	if(!href_list["dmlist_origin_ref"] && !summary_action)
 		vv_do_basic(target, href_list)
 	// for non-standard special list
 	if(href_list["dmlist_origin_ref"])
@@ -52,7 +55,7 @@
 	else if(istype(target, /datum))
 		var/datum/D = target
 		D.vv_do_topic(href_list)
-		if(href_list[VV_HK_SUMMARY_QUICK])
+		if(summary_action)
 			return
 
 	// if there is no `href_list["target"]`, we check `href_list["Vars"]` to see if we want see it

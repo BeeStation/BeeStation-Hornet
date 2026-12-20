@@ -12,6 +12,12 @@
 	datum_flags |= DF_VAR_EDITED
 	return TRUE
 
+/// Unlike engine special lists, filter_data and its children can be located by raw ref.
+/datum/proc/vv_display_value(var_name)
+	if(var_name == NAMEOF(src, filter_data))
+		return deep_copy_list(filter_data)
+	return vars[var_name]
+
 /datum/proc/vv_get_var(var_name, display_flags = NONE)
 	switch(var_name)
 		if (NAMEOF(src, vars))
@@ -19,7 +25,7 @@
 	// Engine pseudo-vars (notably image.pixloc) can be enumerated but unreadable.
 	var/value
 	try
-		value = vars[var_name]
+		value = vv_display_value(var_name)
 	catch
 		return "<li>(Disabled) [html_encode(var_name)] = (untrackable)</li>"
 	return debug_variable(var_name, value, 0, src, display_flags = display_flags)

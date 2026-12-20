@@ -5,10 +5,13 @@
 	src.target = target
 
 /datum/filter_editor/ui_state(mob/user)
-	return ADMIN_STATE(R_ADMIN)
+	return ADMIN_STATE(R_ADMIN | R_DEBUG)
+
+/datum/filter_editor/proc/can_edit(mob/user)
+	return !QDELETED(target) && check_rights_for(user?.client, R_VAREDIT) && check_rights_for(user.client, R_ADMIN | R_DEBUG)
 
 /datum/filter_editor/ui_status(mob/user, datum/ui_state/state)
-	if(QDELETED(target) || !check_rights_for(user.client, R_VAREDIT))
+	if(!can_edit(user))
 		return UI_CLOSE
 	return ..()
 
@@ -33,13 +36,13 @@
 			// BYOND takes alpha from the threshold color unless it is explicitly overridden.
 			var/datum/mirage_type/filter/bloom/glow = target.get_filter(filter_name)
 			filters[filter_name] = entry.Copy()
-			filters[filter_name]["alpha"] = glow.alpha
+			filters[filter_name]["alpha"] = glow?.alpha
 	data["target_filter_data"] = filters
 	return data
 
 /datum/filter_editor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
-	if(. || QDELETED(target))
+	if(. || !can_edit(usr))
 		return
 
 	var/filter_name = params["name"]
@@ -84,7 +87,7 @@
 			if(field != "color" && !(field == "threshold" && current["type"] == "bloom"))
 				return FALSE
 			var/new_color = tgui_color_picker(usr, "Pick new filter color", "Filteriffic Colors!")
-			if(!new_color || QDELETED(target) || target.filter_data?[filter_name] != current)
+			if(!new_color || !can_edit(usr) || target.filter_data?[filter_name] != current)
 				return FALSE
 			if(!set_filter_value(filter_name, field, new_color, TRUE))
 				return FALSE
@@ -92,7 +95,7 @@
 			if(!GLOB.master_filter_info[current["type"]]?["defaults"]?["icon"])
 				return FALSE
 			var/icon/new_icon = input("Pick icon:", "Icon") as null|icon
-			if(!new_icon || QDELETED(target) || target.filter_data?[filter_name] != current)
+			if(!new_icon || !can_edit(usr) || target.filter_data?[filter_name] != current)
 				return FALSE
 			target.modify_filter(filter_name, list("icon" = new_icon))
 		if("mass_apply")

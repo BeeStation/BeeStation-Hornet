@@ -84,7 +84,7 @@ GLOBAL_DATUM_INIT(vv_ghost, /datum/vv_ghost, new) // Fake datum for vv debug_var
 	GLOB.vv_ghost.dmlist_varname = null
 
 	var/datum/located = locate(dmlist_origin_ref) // = Clown [0x123456]
-	dmlist_holder = located.vars[dmlist_varname] // = Clown.vis_contents
+	dmlist_holder = located.vv_display_value(dmlist_varname) // = Clown.vis_contents
 	return dmlist_holder
 
 /// a proc that delivers values to vv_spectre (internal static one).

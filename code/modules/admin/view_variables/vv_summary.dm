@@ -127,8 +127,7 @@
 		destination = locate(coords["x"], coords["y"], coords["z"])
 	if(!destination || QDELETED(src) || get_turf(src) != origin || !usr?.client?.holder || !check_rights(required_rights))
 		return
-	if(forceMove(destination))
-		log_admin("[key_name(usr)] moved [src] from [AREACOORD(origin)] to [AREACOORD(destination)] via VV.")
+	admin_teleport(destination)
 	if(!QDELETED(src))
 		usr.client?.vv_show_variables(src)
 
@@ -542,7 +541,7 @@
 		if(isnull(value) || !vv_summary_can_apply(target))
 			return
 		organ.set_organ_damage(value)
-		change = "damage to [value]"
+		change = "damage to [organ.damage]"
 	else
 		var/list/actions = vv_summary_actions(target)
 		var/gas_row = istype(target, /datum/gas_mixture) && (action == "adjust" || action == "remove_gas")
@@ -556,6 +555,8 @@
 			change = vv_edit_charge(target, action)
 	if(change)
 		log_admin("[key_name(usr)] edited [target] ([target_ref]) via VV summary of [src]: [change].")
+		if(action == "clear" || action == "remove_gas")
+			message_admins("[key_name_admin(usr)] edited [target] ([target_ref]) via VV summary of [src]: [change].")
 		if(!QDELETED(src) && usr?.client?.holder)
 			usr.client.vv_show_variables(src)
 

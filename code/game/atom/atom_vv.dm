@@ -154,7 +154,7 @@
 			return
 		ai_controller = new result(src)
 
-	if(href_list[VV_HK_EDIT_FILTERS] && check_rights(R_VAREDIT) && check_rights(R_ADMIN))
+	if(href_list[VV_HK_EDIT_FILTERS] && check_rights(R_VAREDIT) && check_rights(R_ADMIN | R_DEBUG))
 		usr.client?.open_filter_editor(src)
 
 	if(href_list[VV_HK_EDIT_COLOR_MATRIX] && check_rights(R_VAREDIT))
@@ -195,7 +195,9 @@
 			else
 				return
 		if(vv_edit_var("transform", updated))
-			log_admin("[key_name(usr)] applied [action][isnull(amount) ? "" : " [amount]"] to the transform of [src] ([REF(src)])")
+			var/change = "applied [action][isnull(amount) ? "" : " [amount]"] to the transform of [src] ([REF(src)])"
+			log_admin("[key_name(usr)] [change]")
+			message_admins("[key_name_admin(usr)] [change]")
 			usr.client.vv_show_variables(src)
 
 	if(href_list[VV_HK_TEST_MATRIXES] && check_rights(R_VAREDIT))

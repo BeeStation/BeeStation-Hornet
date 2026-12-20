@@ -58,7 +58,8 @@
 	if(isappearance && !GLOB.mirage_appearance)
 		return
 
-	var/refid = REF(thing)
+	// A detached filter snapshot has a different, short-lived ref on every refresh.
+	var/refid = special_name == "filter_data" ? "[special_origin].filter_data" : REF(thing)
 
 	// Prepares '/fake_type' for better readibility.
 	var/type = \
@@ -86,7 +87,7 @@
 	// Builds text: basic info
 	var/title = "[thing] ([refid]) = [type]"
 	var/formatted_type = replacetext("[type]", "/", "<wbr>/")
-	var/ref_line = "@[copytext(refid, 2, -1)]" // get rid of the brackets, add a @ prefix for copy pasting in asay
+	var/ref_line = special_name == "filter_data" ? "Read-only snapshot" : "@[copytext(refid, 2, -1)]" // get rid of the brackets, add a @ prefix for copy pasting in asay
 
 	var/list/header
 	var/summary
@@ -200,7 +201,11 @@
 
 	var/list/variable_html = list()
 	var/page_param
-	var/admin_links = holder && usr?.client == src && check_rights_for(src, R_ADMIN) ? VV_ADMIN_LINKS : NONE
+	var/display_flags = NONE
+	if(holder && usr?.client == src)
+		display_flags |= VV_PREVIEWS
+		if(check_rights_for(src, R_ADMIN))
+			display_flags |= VV_ADMIN_LINKS
 	var/pagination
 	var/first_index = 1
 	var/special_params = special_name ? "dmlist_origin_ref=[special_origin];dmlist_varname=[special_name]" : null
@@ -216,10 +221,10 @@
 					var_names += var_name
 				var_names = sort_list(var_names)
 				sorted_names_by_type[type] = var_names
-			var/controls = admin_links
+			var/controls = display_flags
 			if(holder && usr?.client == src && isatom(thing) && check_rights_for(src, R_VAREDIT))
 				controls |= VV_TRANSFORM_CONTROLS
-				if(admin_links)
+				if(check_rights_for(src, R_ADMIN | R_DEBUG))
 					controls |= VV_APPEARANCE_EDITORS
 			for(var/var_name in var_names)
 				if(thing.can_vv_get(var_name))
@@ -245,7 +250,7 @@
 				var/href_string = assoc_val ? "value='[assoc_val][page_param]'" : null
 				dropdown_options[idx] = "<option [href_string]>[assoc_key]</option>"
 
-			var/list_flags = admin_links | (special_name ? VV_SPECIAL_LIST_ENTRY : NONE)
+			var/list_flags = display_flags | (special_name ? VV_SPECIAL_LIST_ENTRY : NONE)
 			if(read_only_special_list)
 				list_flags |= VV_READ_ONLY
 			var/is_normal_list = IS_NORMAL_LIST(list_value)
@@ -538,7 +543,7 @@
 				tester: "Open the transformation matrix tester.",
 				filters: "Edit appearance filters in Filteriffic.",
 				color: "Open the color matrix editor.",
-				log: "View this log file.",
+				log: "Preview this log file (maximum 128 KiB).",
 				play: "Play a sound preview for yourself.",
 				silence: "Stop the sound preview.",
 				first: "Go to the first page.",
@@ -550,7 +555,12 @@
 				paginate: "Return to pages of [VV_LIST_PAGE_SIZE] entries."
 			};
 			var quick = document.querySelector("body > details > ul > li#vv-quick");
-			var quickTips = quick && JSON.parse(quick.getAttribute("data-tips"));
+			var quickTips = {};
+			try {
+				if (quick) quickTips = JSON.parse(quick.getAttribute("data-tips")) || {};
+			} catch (err) {
+				// A malformed tooltip map should not disable the other controls.
+			}
 			document.addEventListener("mouseover", function(event) {
 				var link = event.target.closest("a");
 				if (!link) return;

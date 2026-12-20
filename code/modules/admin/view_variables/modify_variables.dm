@@ -276,6 +276,9 @@ GLOBAL_PROTECT(VVpixelmovement)
 	message_admins("[key_name_admin(src)] modified [original_name]'s varlist [objectvar]: [original_var]=[new_var]")
 
 /proc/vv_varname_lockcheck(param_var_name)
+	// mod_list can mutate the original before vv_edit_var has a chance to reject it.
+	if(param_var_name == "filter_data")
+		return FALSE
 	if(param_var_name in GLOB.VVlocked)
 		if(!check_rights(R_DEBUG))
 			return FALSE
