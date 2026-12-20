@@ -1,0 +1,5 @@
+author: Tsar-Salat
+delete-after: true
+changes:
+  - code_imp: bars additional mobs from being added with a /mob/living/simple_animal/
+      typepath. All future mobs are intended to be using the /mob/living/basic/ typepath
