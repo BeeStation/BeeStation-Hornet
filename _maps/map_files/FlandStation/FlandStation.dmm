@@ -385,6 +385,7 @@
 /obj/item/pen,
 /obj/structure/table/wood,
 /obj/effect/turf_decal/bot,
+/obj/item/pen,
 /turf/open/floor/iron/sepia,
 /area/station/engineering/break_room)
 "aeM" = (
