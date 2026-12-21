@@ -66,6 +66,9 @@
 
 	var/stage = 0
 
+	/// The amount of async map generators which we are waiting for
+	var/pending_part_loads = 0
+
 /datum/async_map_generator/space_ruin/New(center_x, center_y, center_z, border_x, border_y, datum/orbital_objective/linked_objective, forced_decoration, datum/ruin_event/ruin_event)
 	. = ..()
 	src.center_x = center_x
@@ -130,6 +133,9 @@
 			if (ruin_placer_run())
 				stage = 1
 		if (1)
+			// Wait for every part of the ruin to finish loading please
+			if (pending_part_loads)
+				return FALSE
 			post_generation()
 			stage = 2
 		if (2)
@@ -272,7 +278,10 @@
 				valid_ruin_parts.Remove(ruin_part)
 
 	//Actual spawn
-	ruin_part.load(locate(ruin_offset_x + 1, ruin_offset_y + 1, center_z), FALSE, FALSE)
+	var/datum/async_map_generator/part_loader = ruin_part.load(locate(ruin_offset_x + 1, ruin_offset_y + 1, center_z), FALSE, FALSE)
+	if(part_loader)
+		pending_part_loads++
+		part_loader.on_completion(CALLBACK(src, PROC_REF(decrement_pending_part_loads)))
 	//Simulate spawning
 	//Remove filled connection points
 	for(var/point in ruin_part.connection_points)
@@ -330,6 +339,9 @@
 
 	return !length(hallway_connections) && !length(room_connections)
 
+/datum/async_map_generator/space_ruin/proc/decrement_pending_part_loads(datum/async_map_generator/part_loader)
+	pending_part_loads--
+
 /datum/async_map_generator/space_ruin/proc/post_generation()
 	//Lets place doors
 	for(var/door_pos in placed_room_entrances)
@@ -365,11 +377,9 @@
 	var/turf/T = locate(x, y, center_z)
 	if(isspaceturf(T) || isclosedturf(T))
 		return
-	if(locate(/obj) in T)
-		if(prob(structure_damage_prob))
-			var/obj/structure/S = locate() in T
-			if(S)
-				S.take_damage(rand(0, S.max_integrity * 1.5))
+	var/obj/structure/structure_on_turf = locate() in T
+	if(structure_on_turf?.uses_integrity && prob(structure_damage_prob))
+		structure_on_turf.take_damage(rand(0, structure_on_turf.max_integrity * 1.5), sound_effect = FALSE)
 		return
 	if(prob(floor_break_prob) && istype(T, /turf/open/floor/iron))
 		T = T.ScrapeAway()
@@ -437,10 +447,9 @@
 		M.forceMove(locate(text2num(split_loc[1]), text2num(split_loc[2]), center_z))
 	SSzclear.nullspaced_mobs.Cut()
 
-	ruin_event?.post_spawn(floor_turfs, center_z)
-
 	//Start running event
 	if(ruin_event)
+		ruin_event.post_spawn(floor_turfs, center_z)
 		SSorbits.ruin_events += ruin_event
 
 	SSair.unpause_z(center_z)
