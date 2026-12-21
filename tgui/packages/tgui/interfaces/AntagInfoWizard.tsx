@@ -1,6 +1,7 @@
+import { Box, Image, Section, Stack } from 'tgui-core/components';
+
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
-import { Box, Section, Stack } from '../components';
 import { Window } from '../layouts';
 import { Objective, ObjectivesSection } from './common/Objectives';
 
@@ -40,13 +41,11 @@ const IntroSection = (_props) => {
   return (
     <Stack>
       <Stack.Item>
-        <Box
+        <Image
           inline
-          as="img"
           src={resolveAsset('wizard.png')}
           width="64px"
           style={{
-            msInterpolationMode: 'nearest-neighbor',
             imageRendering: 'pixelated',
           }}
         />

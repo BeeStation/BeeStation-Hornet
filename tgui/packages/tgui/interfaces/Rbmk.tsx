@@ -1,8 +1,8 @@
-import { toFixed } from 'common/math';
 import { ReactNode } from 'react';
+import { Chart, ProgressBar, Section, Stack } from 'tgui-core/components';
+import { toFixed } from 'tgui-core/math';
 
 import { useBackend } from '../backend';
-import { Chart, ProgressBar, Section, Stack } from '../components';
 import { Window } from '../layouts';
 
 type RbmkProps = {

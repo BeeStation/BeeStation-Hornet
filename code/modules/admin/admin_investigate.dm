@@ -8,7 +8,8 @@
 		var/mob/living/source_mob = src
 		source += " ([source_mob.ckey ? source_mob.ckey : "*no key*"])"
 
-	WRITE_FILE(F, "[time_stamp(format = "YYYY-MM-DD hh:mm:ss")] [REF(src)] ([x],[y],[z]) || [src] [message]<br>")
+	// The Investigate verb shows this file as HTML
+	WRITE_FILE(F, "[time_stamp(format = "YYYY-MM-DD hh:mm:ss")] [REF(src)] ([x],[y],[z]) || [log_html_encode("[src]")] [log_html_encode(message)]<br>")
 
 /client/proc/investigate_show()
 	set name = "Investigate"

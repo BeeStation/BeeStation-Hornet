@@ -2,8 +2,8 @@
 	title = JOB_NAME_DETECTIVE
 	description = "Investigate crimes, solve murder mysteries, report your findings to the rest of Security."
 	department_for_prefs = DEPARTMENT_NAME_SECURITY
+	department_head_for_prefs = JOB_NAME_HEADOFSECURITY
 	auto_deadmin_role_flags = DEADMIN_POSITION_SECURITY
-	department_head = list(JOB_NAME_HEADOFSECURITY)
 	supervisors = "the head of security"
 	faction = FACTION_STATION
 	total_positions = 1

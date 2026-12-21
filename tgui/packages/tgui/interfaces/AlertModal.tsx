@@ -1,7 +1,14 @@
-import { isEscape, KEY } from 'common/keys';
+import {
+  Autofocus,
+  Box,
+  Button,
+  Flex,
+  Section,
+  Stack,
+} from 'tgui-core/components';
+import { isEscape, KEY } from 'tgui-core/keys';
 
 import { useBackend, useLocalState } from '../backend';
-import { Autofocus, Box, Button, Flex, Section, Stack } from '../components';
 import { Window } from '../layouts';
 import { Loader } from './common/Loader';
 
@@ -50,7 +57,7 @@ export const AlertModal = (_) => {
       height={windowHeight}
       title={title}
       width={windowWidth}
-      theme="generic"
+      theme="generic-yellow"
     >
       {!!timeout && <Loader value={timeout} />}
       <Window.Content

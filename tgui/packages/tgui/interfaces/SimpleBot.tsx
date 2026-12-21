@@ -1,10 +1,16 @@
-import { capitalizeAll } from 'common/string';
 import type { CSSProperties } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Icon, NoticeBox, Slider } from 'tgui/components';
 import { getGasLabel } from 'tgui/constants';
 import { Window } from 'tgui/layouts';
-import { Tooltip } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Icon,
+  NoticeBox,
+  Slider,
+  Tooltip,
+} from 'tgui-core/components';
+import { capitalizeAll } from 'tgui-core/string';
 
 type SimpleBotContext = {
   can_hack: number;

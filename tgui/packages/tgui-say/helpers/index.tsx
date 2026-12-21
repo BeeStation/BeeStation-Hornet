@@ -1,6 +1,6 @@
-import { KEY_0, KEY_Z } from 'common/keycodes';
-import { classes } from 'common/react';
-import { debounce, throttle } from 'common/timer';
+import { KEY_0, KEY_Z } from 'tgui-core/keycodes';
+import { classes } from 'tgui-core/react';
+import { debounce, throttle } from 'tgui-core/timer';
 
 import { CHANNELS, RADIO_PREFIXES, WINDOW_SIZES } from '../constants';
 

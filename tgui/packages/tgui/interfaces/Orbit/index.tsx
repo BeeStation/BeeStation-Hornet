@@ -32,7 +32,12 @@ export function Orbit(props) {
         setViewMode,
       }}
     >
-      <Window title="Orbit" width={dynamicWidth} height={550} theme="default">
+      <Window
+        title="Orbit"
+        width={dynamicWidth}
+        height={550}
+        theme="generic-yellow"
+      >
         <Window.Content>
           <Stack fill>
             <Stack.Item grow>

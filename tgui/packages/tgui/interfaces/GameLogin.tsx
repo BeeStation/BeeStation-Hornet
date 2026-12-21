@@ -1,5 +1,6 @@
 import { ReactElement, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
+import { Window } from 'tgui/layouts';
 import {
   Box,
   Button,
@@ -8,8 +9,7 @@ import {
   Input,
   Section,
   Stack,
-} from 'tgui/components';
-import { Window } from 'tgui/layouts';
+} from 'tgui-core/components';
 
 const methodToComponent = (method: string, login: () => void): ReactElement => {
   switch (method) {
@@ -111,10 +111,10 @@ export const GameLogin = (props) => {
                         autoFocus
                         placeholder="333f5d0fd91785947efa..."
                         fluid
-                        onInput={(_, value) => {
+                        onChange={(value) => {
                           inputToken.current = value;
                         }}
-                        onEnter={(_, value) => sendToken(value)}
+                        onEnter={(value) => sendToken(value)}
                       />
                     </Stack.Item>
                     <Stack.Item>

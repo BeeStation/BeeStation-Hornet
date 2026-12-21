@@ -1,4 +1,3 @@
-import { createSearch } from 'common/string';
 import { filter } from 'es-toolkit/compat';
 import { useState } from 'react';
 import {
@@ -8,6 +7,7 @@ import {
   Section,
   Stack,
 } from 'tgui-core/components';
+import { createSearch } from 'tgui-core/string';
 import { capitalizeFirst } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
@@ -208,7 +208,7 @@ function ContainerSection(props: ContainerProps) {
                   autoFocus
                   placeholder="Search"
                   value={containerSearchText}
-                  onInput={(_, value) => setContainerSearchText(value)}
+                  onChange={(value) => setContainerSearchText(value)}
                 />
               </Stack.Item>
               <Stack.Item>
@@ -263,7 +263,7 @@ function ContainerSection(props: ContainerProps) {
                   autoFocus
                   placeholder="Search"
                   value={reagentSearchText}
-                  onInput={(_, value) => setReagentSearchText(value)}
+                  onChange={(value) => setReagentSearchText(value)}
                 />
               </Stack.Item>
               <Stack.Item>

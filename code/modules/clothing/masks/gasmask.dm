@@ -267,7 +267,9 @@
 /obj/item/clothing/mask/gas/old/modulator
 	name = "modified gas mask"
 	desc = "A face-covering mask that can be connected to an air supply. This one appears to be one of the older models."
-	chosen_tongue = /obj/item/organ/tongue/robot
+	tongue_override = /obj/item/organ/tongue/robot
+	modifies_speech = TRUE
+	clothing_flags = VOICEBOX_TOGGLABLE
 	clothing_traits = list(TRAIT_UNKNOWN_VOICE)
 
 /obj/item/clothing/mask/gas/old/modulator/examine()
@@ -276,14 +278,11 @@
 	. += "The modulator is currently [(TRAIT_UNKNOWN_VOICE in clothing_traits) ? "<b>ON</b>" : "<b>OFF</b>"]."
 
 /obj/item/clothing/mask/gas/old/modulator/attack_self(mob/user)
-	var/on = (TRAIT_UNKNOWN_VOICE in clothing_traits)
-	if(on)
+	. = ..()
+	if(clothing_flags & VOICEBOX_DISABLED)
 		detach_clothing_traits(TRAIT_UNKNOWN_VOICE)
 	else
 		attach_clothing_traits(TRAIT_UNKNOWN_VOICE)
-	on = !on
-	to_chat(user, span_notice("The modulator is now [on ? "on" : "off"]!"))
-	return TRUE
 
 /obj/item/clothing/mask/gas/old/modulator/click_alt(mob/user)
 	attack_self(user)

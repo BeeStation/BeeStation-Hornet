@@ -1,11 +1,6 @@
-import { BooleanLike, classes } from 'common/react';
-import { createSearch } from 'common/string';
 import { sortBy } from 'es-toolkit';
 import { filter } from 'es-toolkit/compat';
 import { useState } from 'react';
-import { Tooltip } from 'tgui-core/components';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -16,7 +11,12 @@ import {
   Section,
   Stack,
   Tabs,
-} from '../components';
+  Tooltip,
+} from 'tgui-core/components';
+import { BooleanLike, classes } from 'tgui-core/react';
+import { createSearch } from 'tgui-core/string';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { Food } from './PreferencesMenu/data';
 
@@ -267,7 +267,7 @@ export const PersonalCrafting = (props) => {
                       (mode === MODE.cooking ? ' recipes...' : ' designs...')
                     }
                     value={searchText}
-                    onInput={(e, value) => {
+                    onChange={(value) => {
                       setPages(1);
                       setSearchText(value);
                     }}

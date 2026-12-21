@@ -53,10 +53,10 @@ export class BufferedTextArea extends Component<
     const { updateValue, value, updateInterval, ...rest } = this.props;
     return (
       <TextArea
-        onInput={(_, value) =>
+        onChange={(value) =>
           this.setState({ bufferedText: value, textChanged: true })
         }
-        onBlur={this.handlePush}
+        onBlur={() => this.handlePush()}
         value={this.state.bufferedText}
         {...rest}
       />

@@ -32,7 +32,7 @@
 	var/datum/signal/subspace/messaging/tablet_msg/signal = new(signal_source ? signal_source : server, list(
 		"name" = "[pda_input.name]",
 		"job" = "[pda_input.job]",
-		"message" = pda_input.text,
+		"message" = html_encode(pda_input.text),
 		"emojis" = TRUE,
 		"photo" = pda_input.current_image,
 		"ref" = ref,
@@ -45,7 +45,7 @@
 	var/turf/source_turf = signal_source ? get_turf(signal_source) : null
 	var/target_fmt = pda_input.send_all ? "Everyone" : signal.format_target()
 	usr.log_message("(PDA: [pda_input.name] | [usr.real_name]) sent \"[pda_input.text]\"[has_photo ? " (Photo Attached)" : ""] to [target_fmt] via [signal_source ? "[signal_source] at [AREACOORD(source_turf)]" : "Admin UI"]", LOG_PDA)
-	message_admins("[key_name_admin(usr)][ADMIN_FLW(usr)] sent PDA message: \"[pda_input.text]\"[has_photo ? " (Photo Attached)" : ""] to [target_fmt] via [signal_source ? "[signal_source] at [ADMIN_VERBOSEJMP(source_turf)]" : "Admin UI"]")
+	message_admins("[key_name_admin(usr)][ADMIN_FLW(usr)] sent PDA message: \"[html_encode(pda_input.text)]\"[has_photo ? " (Photo Attached)" : ""] to [target_fmt] via [signal_source ? "[signal_source] at [ADMIN_VERBOSEJMP(source_turf)]" : "Admin UI"]")
 	qdel(pda_input)
 
 /datum/tgui_input_pda_message
@@ -159,10 +159,10 @@
 			text = trim(params["value"], MAX_MESSAGE_LEN)
 			return TRUE
 		if("set_name")
-			name = trim(params["value"], MAX_NAME_LEN)
+			name = trim(strip_html_simple(params["value"]), MAX_NAME_LEN)
 			return TRUE
 		if("set_job")
-			job = trim(params["value"], MAX_NAME_LEN)
+			job = trim(strip_html_simple(params["value"]), MAX_NAME_LEN)
 			return TRUE
 		if("photo")
 			if(current_image)

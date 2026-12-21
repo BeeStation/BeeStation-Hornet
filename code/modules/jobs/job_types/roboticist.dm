@@ -2,7 +2,7 @@
 	title = JOB_NAME_ROBOTICIST
 	description = "Create bots and utility mechs for helping out around the station. Construct war machines by the request of the Captain or Head of Security. Make new Cyborgs, give augmentations and implants to crew members."
 	department_for_prefs = DEPARTMENT_NAME_SCIENCE
-	department_head = list(JOB_NAME_RESEARCHDIRECTOR)
+	department_head_for_prefs = JOB_NAME_RESEARCHDIRECTOR
 	faction = FACTION_STATION
 	total_positions = 2
 	supervisors = "the research director"

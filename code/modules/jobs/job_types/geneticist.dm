@@ -2,7 +2,7 @@
 	title = JOB_NAME_GENETICIST
 	description = "Discover useful mutations and give them out to the crew at CMO's approval, oversee Cloning, create humanized monkeys for replacement organs and bodyparts if needed."
 	department_for_prefs = DEPARTMENT_NAME_MEDICAL
-	department_head = list(JOB_NAME_CHIEFMEDICALOFFICER)
+	department_head_for_prefs = JOB_NAME_CHIEFMEDICALOFFICER
 	supervisors = "the chief medical officer"
 	faction = FACTION_STATION
 	total_positions = 2
