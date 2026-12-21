@@ -535,14 +535,14 @@
 
 /datum/chemical_reaction/drink/chocolate_milk
 	name = "chocolate milk"
-	results = list(/datum/reagent/consumable/milk/chocolate_milk = 6)
-	required_reagents = list(/datum/reagent/consumable/milk = 5, /datum/reagent/consumable/cocoa = 1)
+	results = list(/datum/reagent/consumable/milk/chocolate_milk = 2)
+	required_reagents = list(/datum/reagent/consumable/milk = 1, /datum/reagent/consumable/cocoa = 1)
 	mix_message = "The color changes as the mixture blends smoothly."
 
 /datum/chemical_reaction/drink/hot_cocoa
 	name = "Hot Coco"
-	results = list(/datum/reagent/consumable/hot_cocoa = 1)
-	required_reagents = list(/datum/reagent/consumable/milk/chocolate_milk = 1)
+	results = list(/datum/reagent/consumable/hot_cocoa = 6)
+	required_reagents = list(/datum/reagent/consumable/milk = 5, /datum/reagent/consumable/cocoa = 1)
 	required_temp = 320
 
 /datum/chemical_reaction/drink/coffee
