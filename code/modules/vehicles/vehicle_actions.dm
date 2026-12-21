@@ -228,7 +228,7 @@
 	vehicle_entered_target.dump_specific_mobs(VEHICLE_CONTROL_KIDNAPPED)
 
 
-/datum/action/vehicle/sealed/RollTheDice
+/datum/action/vehicle/sealed/roll_the_dice
 	name = "Press a colorful button"
 	desc = "Press one of those colorful buttons on your display panel!"
 	button_icon_state = "car_rtd"
