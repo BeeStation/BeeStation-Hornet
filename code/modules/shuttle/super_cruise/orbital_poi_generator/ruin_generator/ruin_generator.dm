@@ -96,9 +96,6 @@
 					generator_settings_cache[instance] = instance.probability
 		generator_settings = pick_weight(generator_settings_cache)
 
-	//Pause the air on the target z-level
-	SSair.pause_z(center_z)
-
 	//Try and catch errors so that critical actions (unpausing the Z atmos) can happen.
 	log_mapping("Generating random ruin at [center_x], [center_y], [center_z]")
 
@@ -445,8 +442,6 @@
 	if(ruin_event)
 		ruin_event.post_spawn(floor_turfs, center_z)
 		SSorbits.ruin_events += ruin_event
-
-	SSair.unpause_z(center_z)
 
 	log_mapping("Finished generating ruin at [center_x], [center_y], [center_z]")
 

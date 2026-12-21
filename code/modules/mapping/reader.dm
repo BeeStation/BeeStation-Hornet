@@ -96,7 +96,6 @@
 	var/list/parsed_bounds
 	/// Offset bounds. Same as parsed_bounds until load().
 	var/list/bounds
-	var/did_expand = FALSE
 
 	///any turf in this list is skipped inside of build_coordinate. Lazy assoc list
 	var/list/turf_blacklist
@@ -335,7 +334,6 @@
 			T.AfterChange(CHANGETURF_IGNORE_AIR)
 
 	if(expanded_x || expanded_y || expanded_z)
-		world.refresh_atmos_grid()
 		SEND_GLOBAL_SIGNAL(COMSIG_GLOB_EXPANDED_WORLD_BOUNDS, expanded_x, expanded_y)
 
 	#ifdef TESTING
