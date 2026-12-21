@@ -21,8 +21,8 @@
 		. += " The station is located at the beacon marked [linked_beacon.name]. Good luck."
 
 /datum/orbital_objective/nuclear_bomb/on_assign(obj/machinery/computer/objective/objective_computer)
-	var/area/A = GLOB.areas_by_type[/area/station/command]
-	var/turf/open/T = locate() in shuffle(A.contents)
+	var/area/A = GLOB.areas_by_type[/area/station/command/bridge]
+	var/turf/open/T = locate() in shuffle(A.get_turfs_from_all_zlevels())
 	nuclear_bomb = new /obj/machinery/nuclearbomb/decomission(T)
 
 /datum/orbital_objective/nuclear_bomb/check_failed()
