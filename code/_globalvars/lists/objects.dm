@@ -28,13 +28,6 @@ GLOBAL_LIST_EMPTY(deliverybeacontags)
 /// List of all singularity components that exist
 GLOBAL_LIST_EMPTY_TYPED(singularities, /datum/component/singularity)
 
-/// list of all /datum/chemical_reaction datums indexed by their typepath. Use this for general lookup stuff
-GLOBAL_LIST(chemical_reactions_list)
-/// list of all /datum/chemical_reaction datums. Used during chemical reactions. Indexed by REACTANT types
-GLOBAL_LIST(chemical_reactions_list_reactant_index)
-/// list of all /datum/reagent datums indexed by reagent id. Used by chemistry stuff
-GLOBAL_LIST(chemical_reagents_list)
-
 /// Global list of all non-cooking related crafting recipes.
 GLOBAL_LIST_EMPTY(crafting_recipes)
 /// This is a global list of typepaths, these typepaths are atoms or reagents that are associated with crafting recipes.
