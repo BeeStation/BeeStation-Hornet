@@ -7,7 +7,6 @@
 	pass_flags_self = PASSMACHINE | PASSTABLE| LETPASSTHROW
 	idle_power_usage = BASE_MACHINE_IDLE_CONSUMPTION * 0.05
 	active_power_usage = BASE_MACHINE_ACTIVE_CONSUMPTION
-	active_power_usage = BASE_MACHINE_ACTIVE_CONSUMPTION
 	layer = BELOW_OBJ_LAYER
 	circuit = /obj/item/circuitboard/machine/griddle
 	processing_flags = START_PROCESSING_MANUALLY
@@ -173,10 +172,6 @@
 			visible_message(span_danger("[griddled_item] doesn't seem to be doing too great on the [src]!"))
 
 		use_power(active_power_usage)
-
-	var/turf/griddle_loc = loc
-	if(isturf(griddle_loc))
-		griddle_loc.hotspot_expose(800, 100)
 
 /obj/machinery/griddle/update_icon_state()
 	icon_state = "griddle[variant]_[on ? "on" : "off"]"

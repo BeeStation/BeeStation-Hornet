@@ -8,6 +8,8 @@
 	randomized_spawns = CHEMICAL_BASIC_ELEMENT | CHEMICAL_BASIC_DRINK | CHEMICAL_RNG_GENERAL
 	metabolization_rate = 0.5 * REAGENTS_METABOLISM
 	default_container = /obj/item/reagent_containers/cup/glass/bottle/beer
+	fallback_icon = 'icons/obj/drinks/bottles.dmi'
+	fallback_icon_state = "beer"
 
 	/**
 	 * Boozepwr Chart
