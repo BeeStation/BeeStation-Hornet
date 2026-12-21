@@ -368,16 +368,21 @@
 	var/turf/T = locate(x, y, center_z)
 	if(isspaceturf(T) || isclosedturf(T))
 		return
-	var/obj/structure/structure_on_turf = locate() in T
-	if(structure_on_turf?.uses_integrity && prob(structure_damage_prob))
-		structure_on_turf.take_damage(rand(0, structure_on_turf.max_integrity * 1.5), sound_effect = FALSE)
-		return
+
 	if(prob(floor_break_prob) && istype(T, /turf/open/floor/iron))
 		T = T.ScrapeAway()
+
+	var/obj/structure/structure_on_turf = locate() in T
+	if(structure_on_turf)
+		if(structure_on_turf.uses_integrity && prob(structure_damage_prob))
+			structure_on_turf.take_damage(rand(0, structure_on_turf.max_integrity * 1.5), sound_effect = FALSE)
+		return
+
 	//Spawn floortrash.
 	var/new_floortrash = pick_weight(floortrash)
 	if(ispath(new_floortrash))
 		new new_floortrash(T)
+
 	//Check for walls and spawn walltrash
 	for(var/direction in GLOB.cardinals)
 		var/turf/T1 = get_step(T, direction)
