@@ -100,7 +100,7 @@
 		obj_parent.visible_message(span_notice("[attacker] composts [reagent_source], spreading it through [obj_parent]"))
 		if(reagent_source.reagents.total_volume >= reagent_source.reagents.maximum_volume)
 			reagent_source.reagents?.remove_all(reagent_source.reagents.total_volume*2)
-		reagent_source.reagents?.trans_to(obj_parent, reagent_source.reagents.total_volume, 2, transfered_by = attacker)
+		reagent_source.reagents?.trans_to(obj_parent, reagent_source.reagents.total_volume, 2, transferred_by = attacker)
 		SEND_SIGNAL(reagent_source, COMSIG_ITEM_ON_COMPOSTED, attacker)
 		qdel(reagent_source)
 	//Syringe
@@ -109,14 +109,14 @@
 		obj_parent.visible_message(span_notice("[attacker] injects [obj_parent] with [syr]"))
 		if(reagent_source.reagents.total_volume >= reagent_source.reagents.maximum_volume)
 			reagent_source.reagents?.remove_all(syr.amount_per_transfer_from_this)
-		reagent_source.reagents?.trans_to(obj_parent, syr.amount_per_transfer_from_this, transfered_by = attacker)
+		reagent_source.reagents?.trans_to(obj_parent, syr.amount_per_transfer_from_this, transferred_by = attacker)
 	//Sprays
 	else if(istype(reagent_source, /obj/item/reagent_containers/spray))
 		var/obj/item/reagent_containers/spray/spray = reagent_source
 		obj_parent.visible_message(span_notice("[attacker] sprays [obj_parent] with [reagent_source]"))
 		if(reagent_source.reagents.total_volume >= reagent_source.reagents.maximum_volume)
 			reagent_source.reagents?.remove_all(spray.amount_per_transfer_from_this)
-		reagent_source.reagents?.trans_to(obj_parent, spray.amount_per_transfer_from_this, transfered_by = attacker)
+		reagent_source.reagents?.trans_to(obj_parent, spray.amount_per_transfer_from_this, transferred_by = attacker)
 
 /datum/component/planter/proc/async_spade_action(mob/user)
 	playsound(parent, 'sound/effects/shovel_dig.ogg', 60)

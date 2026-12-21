@@ -445,7 +445,7 @@ Behavior that's still missing from this component that original food items had t
 	if(!owner.reagents.total_volume)
 		return
 	bite_effects(eater, feeder, min(bite_consumption / owner.reagents.total_volume, 1))
-	owner.reagents?.trans_to(eater, bite_consumption, transfered_by = feeder, method = INGEST)
+	owner.reagents?.trans_to(eater, bite_consumption, transferred_by = feeder, methods = INGEST)
 	if(!owner.reagents.total_volume)
 		on_consume(eater, feeder)
 
