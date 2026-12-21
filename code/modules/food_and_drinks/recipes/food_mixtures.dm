@@ -51,10 +51,6 @@
 	mob_react = FALSE
 	resulting_food_path = /obj/item/food/chocolatebar
 
-/datum/chemical_reaction/food/chocolate_bar3
-	required_reagents = list(/datum/reagent/consumable/milk = 2, /datum/reagent/consumable/cocoa = 2, /datum/reagent/consumable/sugar = 2)
-	resulting_food_path = /obj/item/food/chocolatebar
-
 /datum/chemical_reaction/food/soysauce
 	name = "Soy Sauce"
 	results = list(/datum/reagent/consumable/soysauce = 5)

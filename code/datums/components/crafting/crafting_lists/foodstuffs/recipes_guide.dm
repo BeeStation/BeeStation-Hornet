@@ -78,13 +78,9 @@
 
 /datum/crafting_recipe/food/reaction/chocolatebar
 	name = "Chocolate bar"
-	reaction = /datum/chemical_reaction/food/chocolate_bar3
+	reaction = /datum/chemical_reaction/food/chocolate_bar2
 	result = /obj/item/food/chocolatebar
 	category = CAT_PASTRY
-
-/datum/crafting_recipe/food/reaction/chocolatebar/chocomilk
-	name = "Chocolate bar (choco milk)"
-	reaction = /datum/chemical_reaction/food/chocolate_bar2
 
 /datum/crafting_recipe/food/reaction/chocolatebar/vegan
 	name = "Chocolate bar (vegan)"
