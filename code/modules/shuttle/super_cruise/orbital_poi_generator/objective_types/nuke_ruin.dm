@@ -21,9 +21,29 @@
 		. += " The station is located at the beacon marked [linked_beacon.name]. Good luck."
 
 /datum/orbital_objective/nuclear_bomb/on_assign(obj/machinery/computer/objective/objective_computer)
-	var/area/A = GLOB.areas_by_type[/area/station/command/bridge]
-	var/turf/open/T = locate() in shuffle(A.get_turfs_from_all_zlevels())
-	nuclear_bomb = new /obj/machinery/nuclearbomb/decomission(T)
+	var/area/bridge = GLOB.areas_by_type[/area/station/command/bridge]
+	var/list/bridge_turfs = bridge.get_turfs_from_all_zlevels()
+
+	var/turf/chosen_turf
+	while(length(bridge_turfs))
+		var/turf/candidate_turf = pick_n_take(bridge_turfs)
+		if(isclosedturf(candidate_turf))
+			continue
+		var/blocked = FALSE
+		for(var/obj/thing in candidate_turf.contents)
+			if(thing.density)
+				blocked = TRUE
+				break
+		if(blocked)
+			continue
+
+		chosen_turf = candidate_turf
+		break
+
+	// Wow. We couldn't find a single unobstructed turf. Just use the objective computer.
+	chosen_turf ||= get_turf(objective_computer)
+
+	nuclear_bomb = new /obj/machinery/nuclearbomb/decomission(chosen_turf)
 
 /datum/orbital_objective/nuclear_bomb/check_failed()
 	if((!QDELETED(nuclear_bomb) && !QDELETED(nuclear_disk) && !QDELETED(linked_beacon)) || !generated)
