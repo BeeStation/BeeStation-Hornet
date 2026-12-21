@@ -990,9 +990,6 @@
 	set category = null
 	return
 
-/datum/action/proc/get_stat_label()
-	return "Activate"
-
 #define MOB_FACE_DIRECTION_DELAY 1
 
 // facing verbs

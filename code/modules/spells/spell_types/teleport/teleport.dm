@@ -12,7 +12,7 @@
 	invocation_type = INVOCATION_SHOUT
 	teleport_mode = TELEPORT_ALLOW_WIZARD
 
-	smoke_type = /obj/effect/particle_effect/smoke
+	smoke_type = /datum/effect_system/smoke_spread
 	smoke_amt = 2
 
 	post_teleport_sound = 'sound/magic/teleport_app.ogg'

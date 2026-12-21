@@ -35,7 +35,7 @@
 
 /obj/vehicle/sealed/car/clowncar/syndicate/generate_actions()
 	. = ..()
-	initialize_controller_action_type(/datum/action/vehicle/sealed/RollTheDice, VEHICLE_CONTROL_DRIVE)
+	initialize_controller_action_type(/datum/action/vehicle/sealed/roll_the_dice, VEHICLE_CONTROL_DRIVE)
 	initialize_controller_action_type(/datum/action/vehicle/sealed/cannon, VEHICLE_CONTROL_DRIVE)
 
 /obj/vehicle/sealed/car/clowncar/auto_assign_occupant_flags(mob/M)

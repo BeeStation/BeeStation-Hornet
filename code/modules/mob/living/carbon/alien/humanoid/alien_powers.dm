@@ -17,6 +17,12 @@ Doesn't work on other aliens/AI.*/
 	/// How much plasma this action uses.
 	var/plasma_cost = 0
 
+/datum/action/cooldown/alien/New(Target)
+	. = ..()
+	//not free
+	if(plasma_cost != 0)
+		name = "[initial(name)] ([plasma_cost]P)"
+
 /datum/action/cooldown/alien/is_available(feedback = FALSE)
 	. = ..()
 	if(!.)
@@ -48,10 +54,6 @@ Doesn't work on other aliens/AI.*/
 		unset_click_ability(owner, refund_cooldown = FALSE)
 
 	return TRUE
-
-/datum/action/cooldown/alien/set_statpanel_format()
-	. = ..()
-	return "[.] | PLASMA - [plasma_cost]"
 
 /datum/action/cooldown/alien/make_structure
 	abstract_type = /datum/action/cooldown/alien/make_structure
@@ -366,7 +368,6 @@ Doesn't work on other aliens/AI.*/
 
 /datum/action/cooldown/mob_cooldown/sneak/alien
 	name = "Alien Sentinel Sneak"
-	panel = "Alien"
 	desc = "Blend into the shadows to stalk your prey."
 	button_icon = 'icons/hud/actions/actions_xeno.dmi'
 	button_icon_state = "alien_sneak"

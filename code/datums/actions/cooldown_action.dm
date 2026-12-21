@@ -7,8 +7,6 @@
 
 	/// The actual next time this ability can be used
 	var/next_use_time = 0
-	/// The stat panel this action shows up in the stat panel in. If null, will not show up.
-	var/panel
 	/// The default cooldown applied when start_cooldown() is called
 	var/cooldown_time = 0
 	/// The default melee cooldown applied after the ability ends. If set to null, copies cooldown_time.
@@ -329,30 +327,5 @@
 		on_who.update_mouse_pointer()
 	build_all_button_icons(UPDATE_BUTTON_STATUS)
 	return TRUE
-
-/datum/action/cooldown/get_stat_label()
-	return set_statpanel_format()
-
-/// Formats the cooldown action's status for the stat panel.
-/// Override this in subtypes to provide custom status text.
-/datum/action/cooldown/proc/set_statpanel_format()
-	var/time_remaining = max(next_use_time - world.time, 0)
-	var/time_remaining_in_seconds = round(time_remaining / 10, 0.1)
-	var/cooldown_time_in_seconds = round(cooldown_time / 10, 0.1)
-
-	// No cooldown time at all, just show the ability
-	if(cooldown_time_in_seconds <= 0)
-		return "Activate"
-
-	// It's a toggle-active ability, show if it's active
-	if(click_to_activate && owner?.click_intercept == src)
-		return "ACTIVE"
-
-	// It's on cooldown, show the cooldown
-	if(time_remaining_in_seconds > 0)
-		return "CD - [time_remaining_in_seconds]s / [cooldown_time_in_seconds]s"
-
-	// It's not on cooldown, show that it is ready
-	return "READY"
 
 #undef COOLDOWN_NO_DISPLAY_TIME

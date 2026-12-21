@@ -52,13 +52,8 @@
 
 /obj/vehicle/sealed/mecha/durand/process()
 	. = ..()
-	if(defense_mode && !use_power(100))	//Defence mode can only be on with a occupant so we check if one of them can toggle it and toggle
-		for(var/O in occupants)
-			var/mob/living/occupant = O
-			var/datum/action/action = LAZYACCESSASSOC(occupant_actions, occupant, /datum/action/vehicle/sealed/mecha/mech_defense_mode)
-			if(action)
-				action.trigger()
-				break
+	if(defense_mode && !use_power(100))
+		SEND_SIGNAL(src, COMSIG_MECHA_ACTION_TRIGGER, null, TRUE)
 
 /obj/vehicle/sealed/mecha/durand/Move(direction)
 	. = ..()
@@ -72,13 +67,11 @@
 
 /obj/vehicle/sealed/mecha/durand/mob_exit(mob/M, silent = FALSE, randomstep = FALSE, forced = FALSE)
 	if(defense_mode)
-		var/datum/action/action = LAZYACCESSASSOC(occupant_actions, M, /datum/action/vehicle/sealed/mecha/mech_defense_mode)
-		if(action)
-			INVOKE_ASYNC(action, TYPE_PROC_REF(/datum/action, trigger), FALSE)
+		SEND_SIGNAL(src, COMSIG_MECHA_ACTION_TRIGGER, null, TRUE)
 	return ..()
 
 ///Relays the signal from the action button to the shield, and creates a new shield if the old one is MIA.
-/obj/vehicle/sealed/mecha/durand/proc/relay(datum/source, mob/owner, list/signal_args)
+/obj/vehicle/sealed/mecha/durand/proc/relay(datum/source)
 	SIGNAL_HANDLER
 	if(!shield) //if the shield somehow got deleted
 		stack_trace("Durand triggered relay without a shield")
@@ -148,7 +141,7 @@ Expects a turf. Returns true if the attack should be blocked, false if not.*/
 		return
 	if(!chassis || !(owner in chassis.occupants))
 		return
-	SEND_SIGNAL(chassis, COMSIG_MECHA_ACTION_TRIGGER, owner, args) //Signal sent to the mech, to be handed to the shield. See durand.dm for more details
+	SEND_SIGNAL(chassis, COMSIG_MECHA_ACTION_TRIGGER, owner, forced_state)
 
 ////////////////////////////
 ///// Shield processing ////
@@ -191,9 +184,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/durand_shield)
 	RegisterSignal(chassis, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, PROC_REF(shield_glide_size_update))
 
 /obj/durand_shield/Destroy()
-	UnregisterSignal(src, COMSIG_MECHA_ACTION_TRIGGER)
 	if(chassis)
-		UnregisterSignal(chassis, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE)
+		UnregisterSignal(chassis, list(COMSIG_MECHA_ACTION_TRIGGER, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE))
 		chassis.shield = null
 		chassis = null
 	return ..()
@@ -204,25 +196,25 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/durand_shield)
 
 /**
   *Handles activating and deactivating the shield. This proc is called by a signal sent from the mech's action button
-  *and relayed by the mech itself. The "forced" variabe, signal_args[1], will skip the to-pilot text and is meant for when
+  *and relayed by the mech itself. forced_state skips the to-pilot text and is meant for when
   *the shield is disabled by means other than the action button (like running out of power)
   * Arguments:
-  * * source: the shield
-  * * owner: mob that activated the shield
-  * * signal_args: whether it's forced
+  * * source: the mech
+  * * owner: mob that activated the shield, null when forced
+  * * forced_state: whether it's forced
   */
-/obj/durand_shield/proc/activate(datum/source, mob/owner, list/signal_args)
+/obj/durand_shield/proc/activate(datum/source, mob/owner, forced_state)
 	SIGNAL_HANDLER
 	if(!LAZYLEN(chassis?.occupants))
 		return
-	if(switching && !signal_args[1])
+	if(switching && !forced_state)
 		return
 	if(!chassis.defense_mode && (!chassis.cell || chassis.cell.charge < 100)) //If it's off, and we have less than 100 units of power
 		chassis.balloon_alert(chassis.occupants, "Insufficient power.")
 		return
 	switching = TRUE
 	chassis.defense_mode = !chassis.defense_mode
-	if(!signal_args[1])
+	if(!forced_state)
 		chassis.balloon_alert(chassis.occupants, "Shield [chassis.defense_mode ? "enabled" : "disabled"].")
 		chassis.log_message("User has toggled defense mode -- now [chassis.defense_mode ? "enabled" : "disabled"].", LOG_MECHA)
 	else

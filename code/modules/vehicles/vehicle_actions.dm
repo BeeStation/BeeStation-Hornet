@@ -285,11 +285,15 @@
 	desc = "Get some air! Land on a table to do a gnarly grind."
 	button_icon_state = "skateboard_ollie"
 	check_flags = AB_CHECK_CONSCIOUS
+	COOLDOWN_DECLARE(ollie_cooldown)
 
 /datum/action/vehicle/ridden/scooter/skateboard/ollie/trigger(mob/clicker, trigger_flags)
 	. = ..()
 	if(!.)
 		return
+	if(!COOLDOWN_FINISHED(src, ollie_cooldown))
+		return
+	COOLDOWN_START(src, ollie_cooldown, 0.5 SECONDS)
 	var/obj/vehicle/ridden/scooter/skateboard/vehicle = vehicle_target
 	if (vehicle.grinding)
 		return

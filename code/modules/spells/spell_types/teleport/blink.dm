@@ -10,7 +10,7 @@
 
 	invocation_type = INVOCATION_NONE
 
-	smoke_type = /obj/effect/particle_effect/smoke
+	smoke_type = /datum/effect_system/smoke_spread
 	smoke_amt = 0
 
 	inner_tele_radius = 0
