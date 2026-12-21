@@ -144,7 +144,10 @@
 	data["focused_seeds"] = list()
 	if(focused_seeds)
 		var/obj/item/plant_seeds/seeds = locate(focused_seeds)
-		data["focused_seeds"] = list("key" = focused_seeds, "species_id" = seeds.species_id)
+		if(seeds)
+			data["focused_seeds"] = list("key" = focused_seeds, "species_id" = seeds.species_id)
+		else
+			focused_seeds = null
 	return data
 
 /obj/machinery/seeder/ui_act(action, params)
