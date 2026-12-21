@@ -19,7 +19,7 @@
 	var/returns_created_atoms = FALSE
 
 	///the list of atoms created by this template being loaded, only populated if returns_created_atoms is TRUE
-	var/list/created_atoms = list()
+	var/list/created_atoms
 	//make sure this list is accounted for/cleared if you request it from ssatoms!
 
 /datum/map_template/New(path = null, rename = null, cache = FALSE, admin_load = FALSE)
@@ -76,7 +76,9 @@
 	if(!SSatoms.initialized)
 		return
 
-	SSatoms.InitializeAtoms(areas + turfs + movables, returns_created_atoms ? created_atoms : null)
+	if(returns_created_atoms)
+		LAZYINITLIST(created_atoms)
+	SSatoms.InitializeAtoms(areas + turfs + movables, created_atoms)
 
 	// NOTE, now that Initialize and LateInitialize run correctly, do we really
 	// need these two below?
