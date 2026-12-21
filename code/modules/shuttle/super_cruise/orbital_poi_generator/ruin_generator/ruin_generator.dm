@@ -156,7 +156,6 @@
 		return FALSE
 	sanity --
 	if(sanity < 0)
-		message_admins("Ruin sanity limit reached.")
 		return TRUE
 	var/ishallway = length(hallway_connections)
 	var/list/list_to_use = ishallway ? hallway_connections : room_connections
@@ -303,15 +302,11 @@
 		if(!removed_point)
 			//Port needs adding
 			if(ruin_part.connection_points[point] >= 16)
-				if(hallway_connections.Find("[world_x]_[world_y]"))
-					message_admins("Trying to put a room connection at a hallway connection")
-				else
+				if(!hallway_connections.Find("[world_x]_[world_y]"))
 					room_connections["[world_x]_[world_y]"] = ruin_part.connection_points[point] / 16
 					placed_room_entrances["[world_x]_[world_y]"] = ruin_part.connection_points[point] / 16
 			else
-				if(room_connections.Find("[world_x]_[world_y]"))
-					message_admins("Trying to put a hallway connection at a room connection")
-				else
+				if(!room_connections.Find("[world_x]_[world_y]"))
 					hallway_connections["[world_x]_[world_y]"] = ruin_part.connection_points[point]
 					placed_hallway_entrances["[world_x]_[world_y]"] = ruin_part.connection_points[point]
 	//Block turfs
@@ -356,7 +351,6 @@
 				if(isopenturf(locate(text2num(splitextdoor[1]) + 1, text2num(splitextdoor[2]), center_z)) || isopenturf(locate(text2num(splitextdoor[1]) - 1, text2num(splitextdoor[2]), center_z)))
 					valid = FALSE
 			else
-				message_admins("Why the fuck is this thing [door_pos] have a direction of [placed_room_entrances[door_pos]]??? TELL ME!!!!")
 				valid = FALSE
 		if(valid)
 			new /obj/machinery/door/airlock/hatch(T)
