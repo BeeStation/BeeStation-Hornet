@@ -110,7 +110,7 @@ export const SurgeryProceduresView = (props: SurgeryProceduresViewProps) => {
             width="215px"
             placeholder="Search..."
             value={searchText}
-            onInput={(_, value) => setSearchText(value)}
+            onChange={setSearchText}
           />
           <Button
             icon="filter"
