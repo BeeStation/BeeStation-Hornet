@@ -17,7 +17,7 @@
 /datum/glass_style/drinking_glass/blood
 	required_drink_type = /datum/reagent/blood
 	name = "glass of tomato juice"
-	desc = "Are you sure this is tomato juice?" 
+	desc = "Are you sure this is tomato juice?"
 	icon_state = "glass_red"
 
 /datum/reagent/blood/on_new(list/data)
@@ -2249,7 +2249,6 @@ Basically, we fill the time between now and 2s from now with hands based off the
 	pests.reagent_amount = rounded_volume
 	if(pests.lazy_init_reagents()) // Decal already has reagents inited, add instead
 		pests.reagents.maximum_volume = min(pests.reagents.maximum_volume + rounded_volume, 300) // Increase reagent holder volume up to a max of 300
-		pests.reagents.add_reagent(type, rounded_volume)
 	pests.update_ant_damage()
 
 /datum/reagent/cellulose
