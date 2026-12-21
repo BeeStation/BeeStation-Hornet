@@ -224,12 +224,12 @@
     animation-timing-function: linear;
   }
 
-  .Dimmer--super {
-    z-index: 5;
-  }
-
   .Dimmer {
     z-index: 1;
+  }
+
+  .Dimmer--super {
+    z-index: 5;
   }
 
   .ProgressBar {

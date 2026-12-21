@@ -127,7 +127,7 @@ class ReagentGrid extends Component {
             <Input
               width={'88%'}
               placeholder={'Search...'}
-              onInput={(e, value) => setSearchText(value)}
+              onChange={(value) => setSearchText(value)}
             />
             <Button
               className="plant__button--beacon"
@@ -929,7 +929,7 @@ class ReagentGrid extends Component {
                               fill={
                                 data_list['GRID_REAGENT_NAME']
                                   .toLowerCase()
-                                  .includes(searchText.toLowerCase())
+                                  .includes(searchText?.toLowerCase())
                                   ? 'url(#square_fill)'
                                   : 'url(#square_fill_alt)'
                               }
