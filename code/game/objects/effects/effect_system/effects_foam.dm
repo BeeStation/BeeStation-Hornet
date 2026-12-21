@@ -276,13 +276,15 @@
 	return ..()
 
 /datum/effect_system/foam_spread/set_up(amt=5, loca, datum/reagents/carry = null, carry_amount = null)
-    if(isturf(loca))
-        location = loca
-    else
-        location = get_turf(loca)
+	if(isturf(loca))
+		location = loca
+	else
+		location = get_turf(loca)
 
 	amount = round(sqrt(amt / 2), 1)
-	carry.copy_to(chemholder, carry.total_volume)
+	if(isnull(carry_amount))
+		carry_amount = carry.total_volume
+	carry.trans_to(chemholder, min(carry_amount, carry.total_volume), copy_only = TRUE)
 
 /datum/effect_system/foam_spread/metal/set_up(amt=5, loca, datum/reagents/carry = null, metaltype)
 	..()
