@@ -19,7 +19,7 @@ export const SeedStorage = (props) => {
                 <Input
                   width={'100%'}
                   placeholder={'Search...'}
-                  onInput={(e, value) => setSearchText(value)}
+                  onChange={(value) => setSearchText(value)}
                 />
               </Section>
             </Flex.Item>
@@ -38,7 +38,7 @@ export const SeedStorage = (props) => {
                         ([data_list_key, data_list]) =>
                           data_list['name']
                             .toLowerCase()
-                            .includes(searchText.toLowerCase()) ? (
+                            .includes(searchText?.toLowerCase()) ? (
                             <Entry key={data_list_key} data_list={data_list} />
                           ) : null,
                       )}

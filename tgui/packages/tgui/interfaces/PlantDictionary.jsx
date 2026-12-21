@@ -54,7 +54,7 @@ export const PlantDictionary = (props) => {
                         <Input
                           width={'100%'}
                           placeholder={'Search...'}
-                          onInput={(e, value) => setSearchText(value)}
+                          onChange={(value) => setSearchText(value)}
                         />
                       </Section>
                     </Flex.Item>
@@ -76,7 +76,7 @@ export const PlantDictionary = (props) => {
                               ).map(([entry_key, entry]) =>
                                 entry['stats']['name']
                                   .toLowerCase()
-                                  .includes(searchText.toLowerCase()) ? (
+                                  .includes(searchText?.toLowerCase()) ? (
                                   <Entry
                                     key={entry_key}
                                     title={entry['stats']['name']}
@@ -95,7 +95,7 @@ export const PlantDictionary = (props) => {
                               ).map(([entry_key, entry]) =>
                                 entry['stats']['name']
                                   .toLowerCase()
-                                  .includes(searchText.toLowerCase()) ? (
+                                  .includes(searchText?.toLowerCase()) ? (
                                   <Entry
                                     key={entry_key}
                                     title={entry['stats']['name']}
@@ -114,7 +114,7 @@ export const PlantDictionary = (props) => {
                               ).map(([entry_key, entry]) =>
                                 entry['stats']['name']
                                   .toLowerCase()
-                                  .includes(searchText.toLowerCase()) ? (
+                                  .includes(searchText?.toLowerCase()) ? (
                                   <Entry
                                     key={entry_key}
                                     title={entry['stats']['name']}
