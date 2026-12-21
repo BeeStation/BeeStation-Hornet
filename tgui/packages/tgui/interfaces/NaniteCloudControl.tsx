@@ -696,7 +696,7 @@ function ProgramExtraInfo(props) {
               value={setting.value}
               width="170px"
               expensive
-              onChange={(event, value) => updateSetting(setting.name, value)}
+              onChange={(value) => updateSetting(setting.name, value)}
             />
           ) : (
             naniteTypesDisplayMap[setting.type]
