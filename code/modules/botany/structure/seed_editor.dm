@@ -262,7 +262,7 @@
 
 //Circuitboard
 /obj/item/circuitboard/machine/seed_editor
-	name = "seed editor (Machine Board)"
+	name = "seed editor"
 	icon_state = "service"
 	build_path = /obj/machinery/plant_machine/seed_editor
 	req_components = list(/obj/item/stock_parts/matter_bin = 2, /obj/item/stock_parts/manipulator = 2, /obj/item/stock_parts/capacitor = 1, /obj/item/stock_parts/scanning_module = 1)

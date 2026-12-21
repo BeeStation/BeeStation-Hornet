@@ -148,7 +148,7 @@
 
 //Circuitboard
 /obj/item/circuitboard/machine/refraction_catalogue
-	name = "refraction matrix (Machine Board)"
+	name = "refraction matrix"
 	icon_state = "service"
 	build_path = /obj/machinery/refraction_catalogue
 	req_components = list(/obj/item/stock_parts/matter_bin = 1, /obj/item/stock_parts/manipulator = 1, /obj/item/stock_parts/capacitor = 1, /obj/item/stock_parts/scanning_module = 1)

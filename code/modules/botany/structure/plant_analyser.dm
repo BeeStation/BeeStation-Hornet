@@ -300,7 +300,7 @@
 
 //Circuitboard
 /obj/item/circuitboard/machine/plant_analyser
-	name = "plant analyser (Machine Board)"
+	name = "plant analyser"
 	icon_state = "service"
 	build_path = /obj/machinery/plant_machine/plant_analyser
 	req_components = list(/obj/item/stock_parts/matter_bin = 2, /obj/item/stock_parts/scanning_module = 1)

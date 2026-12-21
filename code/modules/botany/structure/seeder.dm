@@ -28,6 +28,10 @@
 	. = ..()
 	screen = new(src, "seeder_on")
 
+/obj/machinery/seeder/Destroy()
+	. = ..()
+	QDEL_NULL(screen)
+
 /obj/machinery/seeder/RefreshParts()
 	. = ..()
 	seed_amount = initial(seed_amount)
@@ -189,7 +193,7 @@
 	return "0x[copytext(md5(ref_string), 1, 8)]"
 
 /obj/item/circuitboard/machine/seeder
-	name = "industrial seeder (Machine Board)"
+	name = "industrial seeder"
 	icon_state = "service"
 	build_path = /obj/machinery/seeder
 	req_components = list(

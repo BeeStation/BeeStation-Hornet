@@ -299,7 +299,7 @@
 
 //Circuitboard
 /obj/item/circuitboard/machine/plant_mutator
-	name = "irradiator kiln (Machine Board)"
+	name = "irradiator kiln"
 	icon_state = "service"
 	build_path = /obj/machinery/plant_machine/plant_mutator
 	req_components = list(/obj/item/stock_parts/matter_bin = 2, /obj/item/stock_parts/manipulator = 2, /obj/item/stock_parts/capacitor = 1, /obj/item/stock_parts/scanning_module = 1)
@@ -320,13 +320,6 @@
 	. = ..()
 	color = "#fff"
 	new /obj/item/sticker/sticky_note/tutorial/catalyst(src)
-
-//Circuitboard
-/obj/item/circuitboard/machine/plant_mutator
-	name = "plant mutator (Machine Board)"
-	icon_state = "service"
-	build_path = /obj/machinery/plant_machine/plant_mutator
-	req_components = list(/obj/item/stock_parts/matter_bin = 2, /obj/item/stock_parts/manipulator = 2, /obj/item/stock_parts/capacitor = 1, /obj/item/stock_parts/scanning_module = 1)
 
 /*
 	Effect for mutator working

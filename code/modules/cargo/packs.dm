@@ -2548,7 +2548,7 @@
 
 /datum/supply_pack/organic/exoticseeds
 	name = "Exotic Seeds Crate"
-	desc = "Any entrepreneuring botanist's dream. Contains fourteen different seeds, including three replica-pod seeds and two mystery seeds!"
+	desc = "Any entrepreneuring botanist's dream. Contains an array of different seeds, including four mystery seeds!"
 	cost = 1000
 	max_supply = 3
 	access_budget = ACCESS_HYDROPONICS
@@ -2564,7 +2564,11 @@
 					/obj/item/plant_seeds/preset/bamboo,
 					/obj/item/plant_seeds/preset/eggy_plant,
 					/obj/item/plant_seeds/preset/rainbow,
-					/obj/item/plant_seeds/preset/rainbow)
+					/obj/item/plant_seeds/preset/rainbow,
+					/obj/item/plant_seeds/random,
+					/obj/item/plant_seeds/random,
+					/obj/item/plant_seeds/random,
+					/obj/item/plant_seeds/random)
 	crate_name = "exotic seeds crate"
 	crate_type = /obj/structure/closet/crate/hydroponics
 
