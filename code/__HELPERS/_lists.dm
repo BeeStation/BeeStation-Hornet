@@ -890,12 +890,6 @@
 		out[key] = value * scalar
 	. = out
 
-///get rid of this
-/proc/counterlist_sum(list/L)
-	. = 0
-	for(var/key in L)
-		. += L[key]
-
 /proc/counterlist_normalise(list/L)
 	var/avg = values_sum(L)
 	if(avg != 0)
