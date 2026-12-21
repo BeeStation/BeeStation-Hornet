@@ -45,7 +45,7 @@
 		/obj/item/storage/box/lethalshot = 10,
 		/obj/item/storage/box/beanbag = 20,
 		/obj/item/storage/box/breacherslug = 5,
-		/obj/item/reagent_containers/cup/bottle/clown_tears = 10,
+		/obj/item/reagent_containers/cup/bottle/clownstears = 10,
 		/obj/item/stack/sheet/mineral/plasma = 5,
 		/obj/item/stack/sheet/mineral/uranium = 5,
 		/obj/item/reagent_containers/cup/glass/bottle/fernet = 3,
