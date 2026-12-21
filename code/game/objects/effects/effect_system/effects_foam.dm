@@ -108,8 +108,8 @@
 	slippery_foam = FALSE
 
 /obj/effect/particle_effect/foam/dirty/kill_foam()
-    new /obj/effect/decal/cleanable/dirt(get_turf(src))
-    ..()
+	new /obj/effect/decal/cleanable/dirt(get_turf(src))
+	..()
 
 /obj/effect/particle_effect/foam/dissipating/Initialize(mapload)
 	. = ..()
