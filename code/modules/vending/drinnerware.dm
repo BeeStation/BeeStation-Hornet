@@ -12,7 +12,7 @@
 				/obj/item/reagent_containers/cup/bowl = 20,
 				/obj/item/reagent_containers/cup/soup_pot = 3,
 				/obj/item/kitchen/fork = 6,
-				/obj/item/kitchen/spoon = 10,
+				/obj/item/kitchen/spoon = 6,
 				/obj/item/kitchen/spoon/soup_ladle = 3,
 				/obj/item/reagent_containers/cup/glass/drinkingglass = 8,
 				/obj/item/clothing/suit/apron/chef = 2,
