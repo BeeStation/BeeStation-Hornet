@@ -1,6 +1,7 @@
 /datum/reagent/blood
 	name = "Blood"
-	color = BLOOD_COLOR_RED
+	description = "Blood cells suspended in plasma, the most abundant of which being the hemoglobin-containing red blood cells."
+	color = "#C80000" // rgb: 200, 0, 0
 	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
 	randomized_spawns = CHEMICAL_RNG_GENERAL | CHEMICAL_RNG_BOTANY | CHEMICAL_GOAL_BOTANIST_HARVEST
 	metabolization_rate = 12.5 * REAGENTS_METABOLISM //fast rate so it disappears fast.
@@ -2426,11 +2427,15 @@ Basically, we fill the time between now and 2s from now with hands based off the
 	if((reac_volume <= 10)) // Makes sure people don't duplicate ants.
 		return
 
-	var/obj/effect/decal/cleanable/ants/pests = locate() in exposed_turf.contents
-	if(!pests)
-		pests = new(exposed_turf)
-	var/spilled_ants = (round(reac_volume,1) - 5) // To account for ant decals giving 3-5 ants on initialize.
-	pests.reagents.add_reagent(/datum/reagent/ants, spilled_ants)
+	var/obj/effect/decal/cleanable/ants/pests = exposed_turf.spawn_unique_cleanable(/obj/effect/decal/cleanable/ants)
+	if(QDELETED(pests))
+		return
+
+	pests.decal_reagent = type
+	var/rounded_volume = round(reac_volume, 1)
+	pests.reagent_amount = rounded_volume
+	if(pests.lazy_init_reagents()) // Decal already has reagents inited, add instead
+		pests.reagents.maximum_volume = min(pests.reagents.maximum_volume + rounded_volume, 300) // Increase reagent holder volume up to a max of 300
 	pests.update_ant_damage()
 
 /datum/reagent/cellulose

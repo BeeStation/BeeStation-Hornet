@@ -1,7 +1,13 @@
-import { Dropdown } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Dropdown,
+  LabeledList,
+  ProgressBar,
+  Section,
+} from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Box, Button, LabeledList, ProgressBar, Section } from '../components';
 import { NtosWindow } from '../layouts';
 
 export const NtosConfiguration = (props) => {

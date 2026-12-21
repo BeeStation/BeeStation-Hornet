@@ -104,7 +104,7 @@
 
 	SEND_SIGNAL(src, COMSIG_GLASS_DRANK, target_mob, user)
 	var/fraction = min(gulp_amount / reagents.total_volume, 1)
-	reagents.trans_to(target_mob, gulp_amount, transfered_by = user, method = INGEST)
+	reagents.trans_to(target_mob, gulp_amount, transferred_by = user, methods = INGEST)
 	checkLiked(fraction, target_mob)
 	playsound(target_mob, 'sound/items/drink.ogg', rand(10,50), TRUE)
 	var/list/datum/disease/diseases_to_add

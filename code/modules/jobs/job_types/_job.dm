@@ -10,9 +10,6 @@
 	/// Access the job starts with
 	var/list/base_access = list()
 
-	///Determines who can demote this position
-	var/department_head = list()
-
 	///Tells the given channels that the given mob is the new department head. See communications.dm for valid channels.
 	var/list/head_announce = null
 
@@ -93,7 +90,7 @@
 	var/departments_bitflags = NONE
 
 	/// Same as the departments bitflag, but only one is allowed. Used in the preferences menu.
-	var/datum/department_group/department_for_prefs = null
+	var/department_for_prefs = null
 
 	/// Lazy list with the departments this job belongs to.
 	/// Required to be set for playable jobs.

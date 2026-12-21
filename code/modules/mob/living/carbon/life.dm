@@ -285,12 +285,12 @@
 		reagents.remove_reagent(chem.type, chem.metabolization_rate * seconds_per_tick)
 		return COMSIG_MOB_STOP_REAGENT_CHECK
 
-/mob/living/carbon/reagent_expose(datum/reagent/chem, method = TOUCH, reac_volume, show_message = TRUE, touch_protection = 0)
+/mob/living/carbon/reagent_expose(datum/reagent/chem, methods = TOUCH, reac_volume, show_message = TRUE, touch_protection = 0)
 	. = ..()
 	if(. & COMPONENT_NO_EXPOSE_REAGENTS)
 		return
 
-	if(method != INJECT && !(method == INGEST && HAS_TRAIT(src, TRAIT_DRINKSBLOOD)))
+	if(!(methods & INJECT) && !((methods & INGEST) && HAS_TRAIT(src, TRAIT_DRINKSBLOOD)))
 		return
 
 	var/datum/blood_type/blood_type = get_bloodtype()

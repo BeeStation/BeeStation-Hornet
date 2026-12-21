@@ -1,5 +1,6 @@
+import { Button, LabeledList, Section } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Button, LabeledList, Section } from '../components';
 import { NtosWindow } from '../layouts';
 
 export const NtosRevelation = (props) => {
@@ -11,8 +12,8 @@ export const NtosRevelation = (props) => {
         <Section>
           <Button.Input
             fluid
-            content="Obfuscate Name..."
-            onCommit={(e, value) => act('PRG_obfuscate', { new_name: value })}
+            buttonText="Obfuscate Name..."
+            onCommit={(value) => act('PRG_obfuscate', { new_name: value })}
             mb={1}
           />
           <LabeledList>

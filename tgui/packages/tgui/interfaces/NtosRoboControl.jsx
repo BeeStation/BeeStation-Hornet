@@ -1,11 +1,12 @@
-import { useBackend } from '../backend';
 import {
   Button,
   LabeledList,
   ProgressBar,
   Section,
   Stack,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
 
 const getMuleByRef = (mules, ref) => {

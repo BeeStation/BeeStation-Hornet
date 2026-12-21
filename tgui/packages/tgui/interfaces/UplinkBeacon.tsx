@@ -1,4 +1,4 @@
-import { Button, Flex, NoticeBox } from 'tgui/components';
+import { Button, Flex, NoticeBox } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

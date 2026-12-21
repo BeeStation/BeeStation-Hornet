@@ -1,8 +1,8 @@
-import { toTitleCase } from 'common/string';
 import { sortBy } from 'es-toolkit';
+import { Button, Section, Table } from 'tgui-core/components';
+import { toTitleCase } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
-import { Button, Section, Table } from '../components';
 import { Window } from '../layouts';
 
 /**

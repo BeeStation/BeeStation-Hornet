@@ -1,4 +1,5 @@
-import { Section } from '../components';
+import { Section } from 'tgui-core/components';
+
 import { NtosWindow } from '../layouts';
 import { AtmosGasRigTemplate } from './AtmosGasRig';
 export const NtosAtmosGasRig = (props) => {

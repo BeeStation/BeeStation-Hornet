@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'tgui/backend';
-import { Box, Button, Flex } from 'tgui/components';
+import { Box, Button, Flex } from 'tgui-core/components';
 
 import { selectStatPanel } from './selectors';
 import { StatText } from './StatText';

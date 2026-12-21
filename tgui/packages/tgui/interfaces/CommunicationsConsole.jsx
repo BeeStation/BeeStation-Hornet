@@ -1,8 +1,4 @@
-import { capitalize } from 'common/string';
 import { sortBy } from 'es-toolkit';
-import { Tooltip } from 'tgui-core/components';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Blink,
   Box,
@@ -15,8 +11,12 @@ import {
   Section,
   Stack,
   Tabs,
-  TextArea,
-} from '../components';
+  Tooltip,
+} from 'tgui-core/components';
+import { capitalize } from 'tgui-core/string';
+
+import { useBackend, useLocalState } from '../backend';
+import { TextArea } from '../components';
 import { Window } from '../layouts';
 import { sanitizeText } from '../sanitize';
 import { StatusDisplayControls } from './common/StatusDisplayControls';
@@ -88,7 +88,7 @@ const MessageModal = (props) => {
             height="20vh"
             backgroundColor="black"
             textColor="white"
-            onInput={(_, value) => {
+            onChange={(value) => {
               setInput(value.substring(0, maxMessageLength));
             }}
             value={input}

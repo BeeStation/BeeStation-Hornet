@@ -107,6 +107,7 @@
 #include "security_officer_distribution.dm"
 #include "serving_tray.dm"
 #include "shuttle_width_height_correctness.dm"
+#include "simple_animal_freeze.dm"
 #include "siunit.dm"
 #include "spawn_humans.dm"
 #include "species_change_clothing.dm"

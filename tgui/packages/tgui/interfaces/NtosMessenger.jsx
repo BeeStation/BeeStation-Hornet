@@ -1,6 +1,3 @@
-import { createSearch } from 'common/string';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
@@ -9,7 +6,10 @@ import {
   Input,
   Section,
   Stack,
-} from '../components';
+} from 'tgui-core/components';
+import { createSearch } from 'tgui-core/string';
+
+import { useBackend, useLocalState } from '../backend';
 import { NtosWindow } from '../layouts';
 
 export const NtosMessenger = (_) => {
@@ -216,7 +216,7 @@ const ContactsScreen = (props) => {
             width="300px"
             placeholder="Search by name or job"
             value={searchUser}
-            onInput={(e, value) => setSearchUser(value)}
+            onChange={(value) => setSearchUser(value)}
           />
         </Section>
       </Stack>

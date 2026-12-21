@@ -1,4 +1,3 @@
-import { useBackend, useSharedState } from '../backend';
 import {
   BlockQuote,
   Button,
@@ -8,7 +7,9 @@ import {
   Section,
   Table,
   Tabs,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend, useSharedState } from '../backend';
 import { formatMoney } from '../format';
 import { Window } from '../layouts';
 
@@ -90,14 +91,13 @@ const XenoartifactConsoleSellerEntry = (props) => {
   const stock = value['stock'] || [];
   return (
     <Flex.Item ml={1} my={0.5}>
-      <Section title={`${value['name']}`} px={2} py={1} independant>
+      <Section title={`${value['name']}`} px={2} py={1}>
         <BlockQuote>{`${value['dialogue']}`}</BlockQuote>
         <Divider />
         {stock.map((stock_list) => (
           <Section
             title={`${stock_list['name']}`}
             mx={5}
-            independant
             buttons={
               <Button
                 icon={'shopping-cart'}

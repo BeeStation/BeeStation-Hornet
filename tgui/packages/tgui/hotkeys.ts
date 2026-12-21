@@ -4,9 +4,9 @@
  * @license MIT
  */
 
-import * as keycodes from 'common/keycodes';
+import { globalEvents, KeyEvent } from 'tgui-core/events';
+import * as keycodes from 'tgui-core/keycodes';
 
-import { globalEvents, KeyEvent } from './events';
 import { createLogger } from './logging';
 
 const logger = createLogger('hotkeys');

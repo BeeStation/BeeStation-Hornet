@@ -1,18 +1,20 @@
-import { BooleanLike } from 'common/react';
 import { sortBy } from 'es-toolkit';
-import { Graph, LabeledControls, Section } from 'tgui/components';
+import { Graph } from 'tgui/components';
 import {
   Box,
   Button,
   Divider,
   Flex,
   Knob,
+  LabeledControls,
   LabeledList,
   NoticeBox,
   NumberInput,
   ProgressBar,
+  Section,
   Tooltip,
 } from 'tgui-core/components';
+import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../../backend';
 import { getGasFromPath } from '../../constants';
@@ -216,7 +218,8 @@ export const CdrContent = (props: CdrData) => {
                   maxValue={1}
                   step={0.1}
                   stepPixelSize={5}
-                  onDrag={(e, value) =>
+                  tickWhileDragging
+                  onChange={(e, value) =>
                     act('change_metal_ratio', {
                       change_metal_ratio: value,
                     })
@@ -236,7 +239,8 @@ export const CdrContent = (props: CdrData) => {
                   maxValue={1}
                   step={0.1}
                   stepPixelSize={5}
-                  onDrag={(e, value) =>
+                  tickWhileDragging
+                  onChange={(e, value) =>
                     act('change_parabolic_setting', {
                       change_parabolic_setting: value,
                     })

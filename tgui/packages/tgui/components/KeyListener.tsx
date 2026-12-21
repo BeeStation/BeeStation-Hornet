@@ -1,6 +1,6 @@
 import { Component } from 'react';
+import { KeyEvent } from 'tgui-core/events';
 
-import { KeyEvent } from '../events';
 import { listenForKeyEvents } from '../hotkeys';
 
 type KeyListenerProps = Partial<{
