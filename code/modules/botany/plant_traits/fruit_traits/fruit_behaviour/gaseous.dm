@@ -23,10 +23,9 @@
 		return
 	var/smoke_delta = smoke_amount*trait_power
 // Smoke
-	// Create a densified reagent pool
+	// Create a densified reagent pool - keep this a seperate reagents pool for fiddling
 	var/datum/reagents/cloud_reagents = new(fruit_parent.reagents.maximum_volume*(smoke_delta*smoke_delta))
-	fruit_parent.reagents.copy_to(cloud_reagents, cloud_reagents.maximum_volume, smoke_delta*smoke_delta)
-	fruit_parent.reagents.clear_reagents() // Stop cheeky reagent dupes
+	fruit_parent.reagents.trans_to(cloud_reagents, cloud_reagents.maximum_volume, smoke_delta*smoke_delta)
 	// imabouttoblow
 	var/datum/effect_system/smoke_spread/chem/S = new
 	var/turf/T = get_turf(fruit_parent)
@@ -36,6 +35,6 @@
 	qdel(cloud_reagents)
 	latch = TRUE
 // Logging
-	log_admin_private("[fruit_parent.fingerprintslast] has caused a plant to create smoke containing [fruit_parent.reagents.log_list()] at [AREACOORD(T)]")
-	message_admins("[fruit_parent.fingerprintslast] has caused a plant to create smoke containing [fruit_parent.reagents.log_list()] at [ADMIN_VERBOSEJMP(T)]")
-	fruit_parent.investigate_log(" has created a smoke containing [fruit_parent.reagents.log_list()] at [AREACOORD(T)]. Last fingerprint: [fruit_parent.fingerprintslast].", INVESTIGATE_BOTANY)
+	log_admin_private("[fruit_parent.fingerprintslast] has caused a plant to create smoke containing [fruit_parent.reagents.get_reagent_log_string()] at [AREACOORD(T)]")
+	message_admins("[fruit_parent.fingerprintslast] has caused a plant to create smoke containing [fruit_parent.reagents.get_reagent_log_string()] at [ADMIN_VERBOSEJMP(T)]")
+	fruit_parent.investigate_log(" has created a smoke containing [fruit_parent.reagents.get_reagent_log_string()] at [AREACOORD(T)]. Last fingerprint: [fruit_parent.fingerprintslast].", INVESTIGATE_BOTANY)

@@ -238,3 +238,12 @@
   - tweak: Improved statue pathfinding, target selection and pursuit behaviour.
   - tweak: Statues can now relocate to unseen locations and escape lockers.
   - balance: Improved statue blindness and camera disruption abilities.
+2026-12-21:
+  VmpOS2NHSkhkejA9:
+  - bugfix: chameleon and voice modulator masks change your say verbs and speech spans
+      again.
+  - tweak: chameleon masks can no longer mimic snail or abductor tongues.
+  - qol: examining a chameleon mask tells you what it will change your say verb to.
+  mrmanlikesbt:
+  - github: Node has been updated from v22 to v26.
+  - bugfix: Fixed ants being duplicated when splashing them on a turf

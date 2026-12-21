@@ -56,6 +56,6 @@
 	trait_power = 2.5
 	genetic_budget = 4
 	plant_traits = list(/datum/plant_trait/fruit/temperature, /datum/plant_trait/fruit/liquid_contents/sensitive, /datum/plant_trait/fruit/seperated_contents)
-	fast_reagents = list(/datum/reagent/blackpowder = PLANT_REAGENT_MEDIUM)
+	fast_reagents = list(/datum/reagent/gunpowder = PLANT_REAGENT_MEDIUM)
 	total_volume = PLANT_FRUIT_VOLUME_SMALL
 	mutations = list(/datum/plant_feature/fruit/cherry)

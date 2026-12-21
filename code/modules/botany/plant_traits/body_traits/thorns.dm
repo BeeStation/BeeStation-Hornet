@@ -86,6 +86,6 @@
 	to_chat(victim, span_danger("You are pricked by [plant_item]!"))
 //Logging
 	var/turf/T = get_turf(victim)
-	victim.investigate_log("has been pricked by [plant_item] at [AREACOORD(T)] injecting themselves with [parent.trait_power*PRICK_BASE_REAGENT_TRANSFER] % of [holder.log_list()]. \
+	victim.investigate_log("has been pricked by [plant_item] at [AREACOORD(T)] injecting themselves with [parent.trait_power*PRICK_BASE_REAGENT_TRANSFER] % of [holder.get_reagent_log_string()]. \
 	Last fingerprint: [plant_item.fingerprintslast].", INVESTIGATE_BOTANY)
-	log_combat(victim, plant_item, "activated the", null, "injecting them with [parent.trait_power*PRICK_BASE_REAGENT_TRANSFER]% of [holder.log_list()]. Last fingerprint: [plant_item.fingerprintslast].")
+	log_combat(victim, plant_item, "activated the", null, "injecting them with [parent.trait_power*PRICK_BASE_REAGENT_TRANSFER]% of [holder.get_reagent_log_string()]. Last fingerprint: [plant_item.fingerprintslast].")

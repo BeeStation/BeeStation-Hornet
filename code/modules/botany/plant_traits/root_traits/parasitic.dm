@@ -68,7 +68,7 @@
 	if(fruit?.reagents.total_volume)
 		for(var/datum/reagents/reagents as anything in available_reagents)
 			if(fruit.reagents.total_volume == fruit.reagents.maximum_volume)
-				fruit.reagents.remove_any(CANNIBAL_MULTI*parent.trait_power)
+				fruit.reagents.remove_all(CANNIBAL_MULTI*parent.trait_power)
 			fruit.reagents.trans_to(reagents, divided_reagents, CANNIBAL_MULTI*parent.trait_power)
 	qdel(fruit)
 

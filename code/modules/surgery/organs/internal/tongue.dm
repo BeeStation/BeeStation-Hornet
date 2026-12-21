@@ -26,12 +26,19 @@
 	///changes the verbage of how you speak. (Permille -> says <-, "I just used a verb!")
 	///i hate to say it, but because of sign language, this may have to be a component. and we may have to do some insane shit like putting a component on a component
 	var/say_mod = "says"
-	///for temporary overrides of the above variable.
-	var/temp_say_mod = ""
 
 	var/ask_mod = "asks"
 	var/yell_mod = "yells"
 	var/exclaim_mod = "exclaims"
+
+	var/added_speech_span = null
+
+	///for temporary overrides of the above variables
+	var/temp_say_mod = ""
+	var/temp_ask_mod = ""
+	var/temp_yell_mod = ""
+	var/temp_exclaim_mod = ""
+	var/temp_added_speech_span = null
 
 	/// Whether the owner of this tongue can taste anything. Being set to FALSE will mean no taste feedback will be provided.
 	var/sense_of_taste = TRUE
@@ -101,7 +108,13 @@
 	return TRUE
 
 /obj/item/organ/tongue/proc/modify_speech(datum/source, list/speech_args)
+	var/speech_span_to_add = get_speech_span() //it's a proc that subtypes can use their own behaviour more easily
+	if(speech_span_to_add)
+		speech_args[SPEECH_SPANS] |= speech_span_to_add
 	return speech_args[SPEECH_MESSAGE]
+
+/obj/item/organ/tongue/proc/get_speech_span()
+	return temp_added_speech_span || added_speech_span
 
 /obj/item/organ/tongue/on_mob_insert(mob/living/carbon/receiver, special, movement_flags)
 	. = ..()
@@ -120,6 +133,11 @@
 	. = ..()
 
 	temp_say_mod = ""
+	temp_ask_mod = ""
+	temp_yell_mod = ""
+	temp_exclaim_mod = ""
+	temp_added_speech_span = null
+
 	UnregisterSignal(organ_owner, COMSIG_MOB_SAY)
 	REMOVE_TRAIT(organ_owner, TRAIT_SPEAKS_CLEARLY, SPEAKING_FROM_TONGUE)
 	REMOVE_TRAIT(organ_owner, TRAIT_AGEUSIA, ORGAN_TRAIT)
@@ -307,6 +325,7 @@
 	desc = "Apparently skeletons alter the sounds they produce through oscillation of their teeth, hence their characteristic rattling."
 	icon_state = "tonguebone"
 	say_mod = "rattles"
+	added_speech_span = SPAN_SANS
 	attack_verb_continuous = list("bites", "chatters", "chomps", "enamelles", "bones")
 	attack_verb_simple = list("bite", "chatter", "chomp", "enamel", "bone")
 	taste_sensitivity = 101 // skeletons cannot taste anything
@@ -316,21 +335,22 @@
 	toxic_foodtypes = NONE
 	organ_flags = ORGAN_MINERAL
 	var/chattering = FALSE
-	var/phomeme_type = "sans"
+	var/phomeme = "sans"
 	var/list/phomeme_types = list("sans", "papyrus")
 
 /obj/item/organ/tongue/bone/Initialize(mapload)
 	. = ..()
-	phomeme_type = pick(phomeme_types)
+	phomeme = pick(phomeme_types)
+	switch(phomeme)
+		if("sans") //technically SPAN_SANS is just "sans" anyway but I don't want to bet on that being the case forever
+			added_speech_span = SPAN_SANS
+		if("papyrus")
+			added_speech_span = SPAN_PAPYRUS
 
 /obj/item/organ/tongue/bone/modify_speech(datum/source, list/speech_args)
 	if(chattering)
-		chatter(speech_args[SPEECH_MESSAGE], phomeme_type, source)
-	switch(phomeme_type)
-		if("sans")
-			speech_args[SPEECH_SPANS] |= SPAN_SANS
-		if("papyrus")
-			speech_args[SPEECH_SPANS] |= SPAN_PAPYRUS
+		chatter(speech_args[SPEECH_MESSAGE], phomeme, source)
+	return ..()
 
 /obj/item/organ/tongue/bone/plasmaman
 	name = "plasma bone \"tongue\""
@@ -353,6 +373,7 @@
 	custom_price = 300
 	max_demand = 5
 	trade_flags = TRADE_CONTRABAND
+	added_speech_span = SPAN_ROBOT
 
 /obj/item/organ/tongue/robot/get_possible_languages()
 	return ..() + /datum/language/machine + /datum/language/voltaic
@@ -364,9 +385,6 @@
 	if(prob(30 / severity))
 		owner.emote("scream")
 		owner.apply_status_effect(/datum/status_effect/spanish)
-
-/obj/item/organ/tongue/robot/modify_speech(datum/source, list/speech_args)
-	speech_args[SPEECH_SPANS] |= SPAN_ROBOT
 
 /obj/item/organ/tongue/snail
 	name = "snail tongue"

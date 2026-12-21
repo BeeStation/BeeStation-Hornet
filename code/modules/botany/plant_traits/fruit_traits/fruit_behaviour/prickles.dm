@@ -37,9 +37,9 @@
 		return
 //Logging
 	var/turf/T = get_turf(victim)
-	victim.investigate_log("has activated [fruit_parent] at [AREACOORD(T)] injecting themselves with [trait_power*BASE_REAGENT_TRANSFER] % of [fruit_parent.reagents.log_list()]. \
+	victim.investigate_log("has activated [fruit_parent] at [AREACOORD(T)] injecting themselves with [trait_power*BASE_REAGENT_TRANSFER] % of [fruit_parent.reagents.get_reagent_log_string()]. \
 	Last fingerprint: [fruit_parent.fingerprintslast].", INVESTIGATE_BOTANY)
-	log_combat(victim, fruit_parent, "activated the", null, "injecting them with [trait_power*BASE_REAGENT_TRANSFER] % of [fruit_parent.reagents.log_list()]. Last fingerprint: [fruit_parent.fingerprintslast].")
+	log_combat(victim, fruit_parent, "activated the", null, "injecting them with [trait_power*BASE_REAGENT_TRANSFER] % of [fruit_parent.reagents.get_reagent_log_string()]. Last fingerprint: [fruit_parent.fingerprintslast].")
 //Reagents
 	if(!victim.reagents || !victim.can_inject(null, 0))
 		return FALSE
