@@ -105,7 +105,7 @@
 	module = linked_module
 	action_comp.granted_to[REF(user)] = src
 	circuit_component = action_comp
-	name = action_comp.button_name.value
+	name = strip_html_simple(action_comp.button_name.value, MAX_NAME_LEN)
 	button_icon_state = "bci_[replacetextEx(LOWER_TEXT(action_comp.icon_options.value), " ", "_")]"
 
 /datum/action/item_action/mod/pinnable/circuit/Destroy()

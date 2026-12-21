@@ -1,8 +1,3 @@
-import { round } from 'common/math';
-import { classes } from 'common/react';
-import { createSearch } from 'common/string';
-
-import { useBackend, useLocalState } from '../../backend';
 import {
   Box,
   Button,
@@ -13,7 +8,12 @@ import {
   Section,
   Stack,
   Tooltip,
-} from '../../components';
+} from 'tgui-core/components';
+import { round } from 'tgui-core/math';
+import { classes } from 'tgui-core/react';
+import { createSearch } from 'tgui-core/string';
+
+import { useBackend, useLocalState } from '../../backend';
 import { PreferencesMenuData } from './data';
 import { AntagonistData } from './data';
 import { ServerPreferencesFetcher } from './ServerPreferencesFetcher';
@@ -322,7 +322,7 @@ const SearchBar = ({ searchText, setSearchText, allAntags }) => {
             width="500px"
             placeholder="Search roles"
             value={searchText}
-            onInput={(_, value) => setSearchText(value)}
+            onChange={(value) => setSearchText(value)}
           />
         </Stack.Item>
         <Stack.Item grow />

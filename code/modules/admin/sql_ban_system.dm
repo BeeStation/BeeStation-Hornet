@@ -230,7 +230,7 @@
 	var/force_cryo_after = FALSE
 	var/ban_type = "Server"
 	var/duration_type = "Temporary"
-	var/time_units = "Minutes"
+	var/time_units = "MINUTE"
 	var/use_last_connection = FALSE
 	var/static/list/static_roles
 	var/static/list/group_list = list("command","security", "engineering", "medical", "science", "supply", "civilian", "gimmick", "antagonist_positions", "forced_antagonist_positions", "ghost_roles", "others")

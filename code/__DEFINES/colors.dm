@@ -154,6 +154,8 @@
  */
 /// Bright but quickly dissipating neon green. rgb(100, 200, 100)
 #define LIGHT_COLOR_GREEN "#64C864"
+/// Bright, pale "nuclear" green. rgb(120, 255, 120)
+#define LIGHT_COLOR_NUCLEAR "#78FF78"
 /// Vivid, slightly blue green. rgb(60, 240, 70)
 #define LIGHT_COLOR_VIVID_GREEN "#3CF046"
 /// Electric green. rgb(0, 255, 0)
@@ -278,6 +280,33 @@ GLOBAL_LIST_INIT(color_list_rainbow, list(
 #define CL_MATRIX_CG 18
 #define CL_MATRIX_CB 19
 #define CL_MATRIX_CA 20
+
+#define COLOR_SLIME_ADAMANTINE "#135f49"
+#define COLOR_SLIME_BLACK "#3b3b3b"
+#define COLOR_SLIME_BLUE "#19ffff"
+#define COLOR_SLIME_BLUESPACE "#ebebeb"
+#define COLOR_SLIME_CERULEAN "#5783aa"
+#define COLOR_SLIME_COBALT "#4343a1"
+#define COLOR_SLIME_CRIMSON "#602424"
+#define COLOR_SLIME_DARK_BLUE "#2e9dff"
+#define COLOR_SLIME_DARK_GREEN "#178036"
+#define COLOR_SLIME_DARK_GREY "#575757"
+#define COLOR_SLIME_DARK_PURPLE "#9948f7"
+#define COLOR_SLIME_GOLD "#c38b07"
+#define COLOR_SLIME_GREEN "#07f024"
+#define COLOR_SLIME_GREY "#c2c2c2"
+#define COLOR_SLIME_LIGHT_PINK "#ffe1fa"
+#define COLOR_SLIME_METAL "#676767"
+#define COLOR_SLIME_OIL "#242424"
+#define COLOR_SLIME_ORANGE "#ffb445"
+#define COLOR_SLIME_PINK "#fe5bbd"
+#define COLOR_SLIME_PURPLE "#d138ff"
+#define COLOR_SLIME_PYRITE "#ffc427"
+#define COLOR_SLIME_RAINBOW COLOR_SLIME_GREY // only for consistency
+#define COLOR_SLIME_RED "#fb4848"
+#define COLOR_SLIME_SEPIA "#9b8a7a"
+#define COLOR_SLIME_SILVER "#dadada"
+#define COLOR_SLIME_YELLOW "#fff419"
 
 #define COLOR_GNOME_RED_ONE "#f10b0b"
 #define COLOR_GNOME_RED_TWO "#bc5347"

@@ -6,12 +6,12 @@ import {
   Icon,
   Input,
   NumberInput,
+  Slider,
   Stack,
   Table,
 } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
-import { Slider } from '../../components';
 import {
   directionNames,
   directionRotation,
@@ -354,8 +354,7 @@ export function CreateObjectSettings(props: CreateObjectSettingsProps) {
                     <Input
                       placeholder="x, y, z"
                       value={offset}
-                      updateOnPropsChange
-                      onChange={(e, value: string) => updateOffset(value)}
+                      onBlur={(value) => updateOffset(value)}
                       width="100%"
                       disabled={
                         isTargetMode ||
@@ -374,9 +373,8 @@ export function CreateObjectSettings(props: CreateObjectSettingsProps) {
               </Table.Cell>
               <Table.Cell>
                 <Input
-                  onChange={(e, value: string) => updateObjectName(value)}
+                  onBlur={(value) => updateObjectName(value)}
                   value={objectName}
-                  updateOnPropsChange
                   width="100%"
                   placeholder="leave empty for initial"
                   disabled={isAnyPreciseModeActive}

@@ -123,3 +123,118 @@
   - bugfix: Bee are no longer invisible
   PatienceStPim:
   - bugfix: You can now get food buffs from crafted sushi
+2026-12-11:
+  Baherain:
+  - rscadd: Added great kilt.
+  - rscadd: Added tam o' shanter hat.
+  - tweak: made the kilt able to be worn casually.
+  - image: added great kilt, tam o' shanter, and casual versions of the kilts.
+  - code_imp: added kilt and new items to loadout
+  PatienceStPim, Jacquerel, DATA-xPUNGED:
+  - rscadd: Added croissants
+  - rscadd: Butter can now be sliced
+  - tweak: Most recipes use butter slices instead of a stick of butter
+  VmpOS2NHSkhkejA9:
+  - bugfix: fixed mech movement, lights and equipment consuming and producing 1/10th
+      of the intended amount of cell charge.
+2026-12-12:
+  VmpOS2NHSkhkejA9:
+  - map: The engineering protolathe and circuit imprinter now has a dedicated room
+      on every map except kilo and echo, not just meta, fland and delta. The boxstation
+      engineering lobby has been reworked to make room for this.
+  - balance: The engineering protolathe and circuit imprinter rooms now require tech
+      storage access to access. This notably forbids security officers assigned to
+      the department from accessing them freely.
+  - balance: Atmospheric technicians now have tech storage access by default.
+  ? rkz, Profakos, strandsofivy, Jacquerel, tralezab, timothymtorres, MTandi, Wallemations,
+    StrangeWeirdKitten, BobDABuilder9001, 00-Steven, Gboster-0, lelandkemble, ArcaneMusic,
+    mrmanlikesbt
+  : - rscadd: converts slimes to basic mobs. they use basic mob ai controllers
+    - rscadd: slimes stored in a xenobio console are held in stasis
+    - refactor: slimes now leech and have their attacks as status effects, which "slime"
+        the target. Slime can be washed off to clear it, or goes away over time
+    - rscadd: adds new slime sprites. slimes now show if they have been harvested
+        from on sprite
+    - refactor: removed need for attack_slime() proc
+    - rscadd: placing a monkey into a pen through xenobio console will mark it as
+        priority "food" for slimes within
+    - bugfix: live slimes stuffed into the slime processor crawl back out instead
+        of being ground up
+    - qol: Monkey cube boxes can now be used on xenobio consoles
+2026-12-15:
+  Fronsis:
+  - tweak: The GPS (Global Positioning System) had their size changed to TINY it can
+      now fit inside boxes!
+  Programs-The-Station:
+  - tweak: Reworked Bureaucratic Overflow event.
+  Tsar-Salat:
+  - rscdel: removes pituitary disruption symptom. no more exponentially growing mobs
+  mrmanlikesbt, Aylong:
+  - refactor: All TGUI styles have been migrated to use CSS variables. If any TGUI
+      panels look wrong, please make a bug report on GitHub.
+  - code_imp: Fixed the TGUI build throwing warnings on master.
+  - bugfix: TGUI panels should flash white less.
+  - bugfix: Fixed the tabs in the game preferences menu not working.
+  mrmanlikesbt, Rhials, tralezab, lessthnthree, Ikalpo, YesterdaysPromise, SmArtKar:
+  - rscadd: Added a new admin only event to spawn a dark matt-eor.
+  - rscadd: Added the stray meteor event. As the name implies, a single meteor will
+      hit the station as apposed to the 20 in a full wave.
+  - rscadd: 'Added five new meteor types: cluster, bananium, bluespace, carp, and
+      EMP.'
+  - rscadd: Added the Space Changeling dynamic ruleset.
+  - balance: The uranium meteor now creates radioactive goop where it hits instead
+      of just causing a one time radiation pulse.
+  - sound: Organized a few voice related sound files.
+  - image: The Halloween meteor now has its own sprite instead of just being an up-scaled
+      pumpkin.
+  - bugfix: Fixed the meteor wave events displaying an incorrect meteor arrival time
+      to the crew.
+  - bugfix: Fixed issues with falling meteors (these are admin only).
+  - bugfix: Fixed a runtime when dynamic spawned spiders.
+  - bugfix: Fixed a mod link harddel.
+2026-12-16:
+  mrmanlikesbt:
+  - bugfix: Fixed the biogenerator UI
+  - qol: Biogenerators can now print reagents in quantities of 1u instead of 10u at
+      a time.
+  rkz:
+  - bugfix: Fixed various HTML exploits
+2026-12-17:
+  mrmanlikesbt, kugamo, Time-Green, LemonInTheDark, Holoo-1, Maia-J, SmArtKar:
+  - rscadd: Added an option for rendering space parallax with old space sprites (the
+      ones from before we invented parallax).
+  - image: The lavaland and icemoon parallax background have a new sprite.
+  - bugfix: Parallax should be considerably smoother now.
+  - bugfix: Fixed various small issues with parallax.
+  - refactor: Cleaned up parallax code.
+  - config: Since parallax has been greatly optimized, the parallax pop performance
+      config settings have been disabled.
+2026-12-18:
+  VmpOS2NHSkhkejA9:
+  - bugfix: fixed missing engi-vend and engi-drobe on boxstation
+2026-12-20:
+  Tsar-Salat:
+  - code_imp: bars additional mobs from being added with a /mob/living/simple_animal/
+      typepath. All future mobs are intended to be using the /mob/living/basic/ typepath
+  mrmanlikesbt, jlsnow301, Aylong, tontyGH, hry-gh:
+  - rscadd: Several OOC UIs have been updated to use a generic BeeStation theme.
+  - refactor: Inputs in TGUI windows have been refactored to be faster
+  - refactor: The vast majority of TGUI components now use the ones from tgui-core.
+      Because of this, some components will likely look a little bit different.
+  - bugfix: Fixed black squares sometimes appearing on TGUI windows
+  - bugfix: Fixed heads of staff not appearing at the top of their departments on
+      the job preference menu
+  - qol: Chat tabs are now scrollable if you happen to have a ton. Previously they
+      would all just get squished
+  - qol: The TGUI kitchen sink has been turned into a data explorer. This is only
+      relevant to coders.
+  - code_imp: Removed unused TGUI tools- tgui-sonar and tgui-bench
+  ro5490:
+  - rscadd: Hostile statues can now stalk and ambush isolated victims.
+  - rscadd: Statues can now pry open airlocks to reach their prey.
+  - rscadd: Security cameras can observe statues, but statues can temporarily disrupt
+      their feeds.
+  - rscadd: Prolonged exposure to statues can cause escalating hallucinations.
+  - tweak: Improved statue pathfinding, target selection and pursuit behaviour.
+  - tweak: Statues can now relocate to unseen locations and escape lockers.
+  - balance: Improved statue blindness and camera disruption abilities.

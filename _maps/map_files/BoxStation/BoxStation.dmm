@@ -10712,19 +10712,13 @@
 /turf/open/floor/wood/big,
 /area/station/commons/storage/art)
 "eKa" = (
-/obj/structure/table,
-/obj/item/book/manual/wiki/engineering_hacking{
-	pixel_x = 3;
-	pixel_y = 3
-	},
-/obj/item/book/manual/wiki/engineering_construction,
-/obj/item/clothing/glasses/meson,
 /obj/effect/turf_decal/tile/dark_blue{
 	dir = 4
 	},
 /obj/effect/turf_decal/tile/yellow{
 	dir = 1
 	},
+/obj/machinery/vending/wardrobe/engi_wardrobe,
 /turf/open/floor/iron,
 /area/station/engineering/main)
 "eKi" = (
@@ -41847,6 +41841,7 @@
 	dir = 1
 	},
 /obj/machinery/light/directional/north,
+/obj/machinery/vending/engivend,
 /turf/open/floor/iron,
 /area/station/engineering/main)
 "rHW" = (
@@ -43683,7 +43678,7 @@
 /turf/open/floor/iron/dark,
 /area/station/security/checkpoint/auxiliary)
 "sur" = (
-/obj/structure/destructible/cult/tome/library,
+/obj/structure/destructible/cult/item_dispenser/archives/library,
 /obj/item/clothing/under/suit/red,
 /turf/open/floor/engine/cult,
 /area/station/service/library)
@@ -55512,10 +55507,16 @@
 /turf/open/floor/iron/techmaint,
 /area/station/cargo/office)
 "xri" = (
-/obj/item/kirbyplants/random,
 /obj/effect/turf_decal/tile/yellow/half/contrasted{
 	dir = 4
 	},
+/obj/item/book/manual/wiki/engineering_construction,
+/obj/item/book/manual/wiki/engineering_hacking{
+	pixel_x = 3;
+	pixel_y = 3
+	},
+/obj/item/clothing/glasses/meson,
+/obj/structure/table,
 /turf/open/floor/iron,
 /area/station/engineering/main)
 "xro" = (

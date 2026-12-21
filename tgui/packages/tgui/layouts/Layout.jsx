@@ -4,17 +4,21 @@
  * @license MIT
  */
 
-import { classes } from 'common/react';
-import { useEffect, useRef } from 'react';
-
-import { computeBoxClassName, computeBoxProps } from '../components/Box';
-import { addScrollableNode, removeScrollableNode } from '../events';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { addScrollableNode, removeScrollableNode } from 'tgui-core/events';
+import { classes } from 'tgui-core/react';
+import { computeBoxClassName, computeBoxProps } from 'tgui-core/ui';
 
 export const Layout = (props) => {
   const { className, theme = 'computer', children, ...rest } = props;
-  document.documentElement.className = `theme-${theme}`;
+  const themeClass = `theme-${theme}`;
+
+  useLayoutEffect(() => {
+    document.documentElement.className = themeClass;
+  }, [themeClass]);
+
   return (
-    <div className={'theme-' + theme}>
+    <div className={themeClass}>
       <div
         className={classes(['Layout', className, computeBoxClassName(rest)])}
         {...computeBoxProps(rest)}

@@ -9,9 +9,6 @@
 	if(loc)
 		loc.on_log(FALSE)
 
-	for (var/datum/component/comp in GetComponents(/datum/component/moved_relay))
-		qdel(comp)
-
 	// Unset the click abilities when logging out
 	if(istype(click_intercept, /datum/action/cooldown))
 		var/datum/action/cooldown/click_action = click_intercept

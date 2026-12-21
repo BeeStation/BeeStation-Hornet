@@ -399,7 +399,8 @@
 	if(!islist(logging[smessage_type]))
 		logging[smessage_type] = list()
 
-	var/colored_message = message
+	// The individual logging panel shows these as HTML
+	var/colored_message = log_html_encode(message)
 	if(color)
 		if(color[1] == "#")
 			colored_message = "<font color=[color]>[message]</font>"

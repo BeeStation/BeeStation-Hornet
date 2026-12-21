@@ -88,6 +88,7 @@
 /obj/item/circuit_component/equipment_action/proc/update_actions()
 	for(var/ref in granted_to)
 		var/datum/action/granted_action = granted_to[ref]
-		granted_action.name = button_name.value || "Action"
+		// circuit strings are raw inputs
+		granted_action.name = strip_html_simple(button_name.value, MAX_NAME_LEN) || "Action"
 		granted_action.button_icon_state = "bci_[replacetextEx(LOWER_TEXT(icon_options.value), " ", "_")]"
 		granted_action.build_all_button_icons()

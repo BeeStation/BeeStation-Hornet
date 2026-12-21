@@ -24,7 +24,7 @@ If you were already familiar with an older, Ractive-based tgui and want to trans
 
 ### Other Documentation
 
-- [Component Reference](docs/component-reference.md) - UI building blocks
+- [Component Reference](https://tgstation.github.io/tgui-core/?path=/docs/components-animatednumber--docs) - UI building blocks
 - [Tgui Core](https://github.com/tgstation/tgui-core) - The component library for tgui.
 - [Using TGUI and Byond API for custom HTML popups](docs/tgui-for-custom-html-popups.md)
 - [Chat Embedded Components](docs/chat-embedded-components.md)
@@ -53,9 +53,6 @@ If you are using the tooling provided in this repo, everything is included! Feel
 - `bin/tgui-dev` - Launch a development server.
   - `bin/tgui-dev --reload` - Reload byond cache once.
   - `bin/tgui-dev --debug` - Run server with debug logging enabled.
-  - `bin/tgui-dev --no-hot` - Disable hot module replacement (helps when doing development on IE8).
-- `bin/tgui-sonar` - Analyze code with SonarQube.
-- `bin/tgui-bench` - Run benchmarks.
 
 > To open a CMD or PowerShell window in any open folder, right click **while holding Shift** on any free space in the folder, then click on either `Open command window here` or `Open PowerShell window here`.
 
@@ -65,12 +62,9 @@ If you are using the tooling provided in this repo, everything is included! Feel
 - `tools/build/build tgui-dev` - Build tgui in production mode.
   - `tools/build/build tgui-dev --reload` - Reload byond cache once.
   - `tools/build/build tgui-dev --debug` - Run server with debug logging enabled.
-  - `tools/build/build tgui-dev --no-hot` - Disable hot module replacement (helps when doing development on IE8).
 - `tools/build/build tgui-lint` - Show (and auto-fix) problems with the code.
-- `tools/build/build tgui-sonar` - Analyze code with SonarQube.
 - `tools/build/build tgui-test` - Run unit and integration tests.
 - `tools/build/build tgui-analyze` - Run a bundle analyzer.
-- `tools/build/build tgui-bench` - Run benchmarks.
 - `tools/build/build tgui-clean` - Clean up tgui folder.
 
 > With Juke Build, you can run multiple targets together, e.g.:
@@ -88,15 +82,11 @@ Run `yarn install` once to install tgui dependencies.
 - `yarn tgui:dev` - Launch a development server.
   - `yarn tgui:dev --reload` - Reload byond cache once.
   - `yarn tgui:dev --debug` - Run server with debug logging enabled.
-  - `yarn tgui:dev --no-hot` - Disable hot module replacement (helps when doing development on IE8).
 - `yarn tgui:lint` - Show (and auto-fix) problems with the code.
-- `yarn tgui:sonar` - Analyze code with SonarQube.
 - `yarn tgui:tsc` - Check code with TypeScript compiler.
 - `yarn tgui:test` - Run unit and integration tests.
 - `yarn tgui:analyze` - Run a bundle analyzer.
-- `yarn tgui:bench` - Run benchmarks.
 - `yarn tgfont:build` - Build icon fonts.
-- `yarn tgui-polyfill:build` - Build polyfills. You need to run it when updating any of the static (numbered) polyfills.
 
 ## Important Memo
 

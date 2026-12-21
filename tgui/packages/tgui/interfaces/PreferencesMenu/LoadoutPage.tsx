@@ -1,6 +1,3 @@
-import { createSearch } from 'common/string';
-
-import { useBackend, useLocalState } from '../../backend';
 import {
   Box,
   Button,
@@ -12,7 +9,10 @@ import {
   Table,
   Tabs,
   Tooltip,
-} from '../../components';
+} from 'tgui-core/components';
+import { createSearch } from 'tgui-core/string';
+
+import { useBackend, useLocalState } from '../../backend';
 import { CharacterPreview } from '../common/CharacterPreview';
 import { LoadoutGear, PreferencesMenuData } from './data';
 import { ServerPreferencesFetcher } from './ServerPreferencesFetcher';
@@ -103,7 +103,7 @@ export const LoadoutPage = (props) => {
                       width="500px"
                       placeholder="Search items"
                       value={searchText}
-                      onInput={(_, value) => setSearchText(value)}
+                      onChange={(value) => setSearchText(value)}
                     />
                   </Section>
                 </Flex.Item>
@@ -225,7 +225,6 @@ const GearEntry = (props: {
           }`}
           style={{
             verticalAlign: 'middle',
-            horizontalAlign: 'middle',
           }}
         />
       </Table.Cell>

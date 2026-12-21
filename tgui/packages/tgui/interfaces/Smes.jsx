@@ -1,4 +1,3 @@
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -7,7 +6,9 @@ import {
   ProgressBar,
   Section,
   Slider,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
 import { formatPower } from '../format';
 import { Window } from '../layouts';
 
@@ -67,7 +68,7 @@ export const Smes = (props) => {
               </Box>
             </LabeledList.Item>
             <LabeledList.Item label="Target Input">
-              <Flex inline width="100%">
+              <Flex inlineFlex width="100%">
                 <Flex.Item>
                   <Button
                     icon="fast-backward"
@@ -97,7 +98,8 @@ export const Smes = (props) => {
                     step={5}
                     stepPixelSize={4}
                     format={(value) => formatPower(value * 1000, 1)}
-                    onDrag={(e, value) =>
+                    tickWhileDragging
+                    onChange={(e, value) =>
                       act('input', {
                         target: value * 1000,
                       })
@@ -154,7 +156,7 @@ export const Smes = (props) => {
               </Box>
             </LabeledList.Item>
             <LabeledList.Item label="Target Output">
-              <Flex inline width="100%">
+              <Flex inlineFlex width="100%">
                 <Flex.Item>
                   <Button
                     icon="fast-backward"
@@ -183,7 +185,8 @@ export const Smes = (props) => {
                     step={5}
                     stepPixelSize={4}
                     format={(value) => formatPower(value * 1000, 1)}
-                    onDrag={(e, value) =>
+                    tickWhileDragging
+                    onChange={(e, value) =>
                       act('output', {
                         target: value * 1000,
                       })

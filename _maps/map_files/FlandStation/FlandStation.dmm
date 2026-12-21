@@ -4079,6 +4079,13 @@
 	},
 /turf/open/floor/iron/dark/side,
 /area/station/cargo/sorting)
+"bor" = (
+/mob/living/basic/slime/pet{
+	desc = "The rare case of a friendly slime.";
+	name = "George"
+	},
+/turf/open/floor/carpet/purple,
+/area/station/command/heads_quarters/rd)
 "bow" = (
 /obj/effect/turf_decal/sand/plating,
 /obj/effect/turf_decal/stripes/corner{
@@ -9659,6 +9666,12 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron,
 /area/station/hallway/primary/aft)
+"cVV" = (
+/obj/structure/extinguisher_cabinet/directional/north,
+/obj/structure/destructible/cult/item_dispenser/archives,
+/obj/item/stack/cable_coil/cut,
+/turf/open/floor/wood,
+/area/station/service/library)
 "cWe" = (
 /obj/structure/cable,
 /turf/open/floor/iron/techmaint,
@@ -10751,6 +10764,10 @@
 	dir = 4
 	},
 /area/station/hallway/primary/port)
+"dmJ" = (
+/mob/living/basic/slime,
+/turf/open/floor/circuit/green,
+/area/station/science/xenobiology)
 "dmN" = (
 /obj/structure/cable/yellow,
 /obj/structure/disposalpipe/segment{
@@ -21545,12 +21562,6 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/grass,
 /area/station/service/hydroponics/garden)
-"gHJ" = (
-/obj/structure/extinguisher_cabinet/directional/north,
-/obj/structure/destructible/cult/item_dispenser/archives,
-/obj/item/stack/cable_coil/cut,
-/turf/open/floor/wood,
-/area/station/service/library)
 "gHL" = (
 /obj/machinery/vending/hydroseeds,
 /obj/effect/turf_decal/tile/green/half/contrasted{
@@ -24047,16 +24058,6 @@
 /obj/effect/turf_decal/stripes/corner,
 /turf/open/floor/engine,
 /area/station/science/explab)
-"hwt" = (
-/obj/machinery/door/firedoor,
-/obj/machinery/door/airlock/atmos/glass{
-	name = "Atmospherics"
-	},
-/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
-/obj/effect/turf_decal/stripes/closeup,
-/obj/effect/mapping_helpers/airlock/access/all/engineering/tech_storage,
-/turf/open/floor/iron/techmaint,
-/area/station/engineering/storage_shared)
 "hwD" = (
 /obj/machinery/door/firedoor,
 /obj/effect/turf_decal/stripes/line{
@@ -25158,6 +25159,20 @@
 	},
 /turf/open/floor/iron/techmaint,
 /area/station/science/mixing)
+"hLU" = (
+/obj/machinery/door/firedoor,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/structure/cable/yellow,
+/obj/effect/turf_decal/stripes/closeup{
+	dir = 1
+	},
+/obj/machinery/door/airlock/engineering/glass{
+	name = "Shared Engineering Storage"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/tech_storage,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/construction,
+/turf/open/floor/iron/techmaint,
+/area/station/engineering/storage_shared)
 "hLY" = (
 /obj/effect/turf_decal/tile/yellow{
 	dir = 4
@@ -40689,13 +40704,6 @@
 /obj/machinery/air_sensor/carbon_tank,
 /turf/open/floor/engine/co2/light,
 /area/station/engineering/atmos)
-"mnY" = (
-/mob/living/basic/slime/pet{
-	desc = "The rare case of a friendly slime.";
-	name = "George"
-	},
-/turf/open/floor/carpet/purple,
-/area/station/command/heads_quarters/rd)
 "moc" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/effect/turf_decal/tile/brown/half/contrasted{
@@ -51514,19 +51522,6 @@
 	},
 /turf/open/floor/plating,
 /area/station/engineering/engine_smes)
-"pFB" = (
-/obj/machinery/door/airlock/engineering/glass{
-	name = "Shared Engineering Storage"
-	},
-/obj/effect/mapping_helpers/airlock/access/all/engineering/construction,
-/obj/structure/cable/yellow,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/door/firedoor,
-/obj/effect/turf_decal/stripes/closeup,
-/obj/effect/mapping_helpers/airlock/access/all/engineering/tech_storage,
-/turf/open/floor/iron/techmaint,
-/area/station/engineering/storage_shared)
 "pFE" = (
 /obj/structure/window/reinforced/spawner/directional/south,
 /obj/effect/turf_decal/tile/yellow/half/contrasted{
@@ -53637,20 +53632,6 @@
 	},
 /turf/open/floor/plating,
 /area/station/science/xenobiology)
-"qpG" = (
-/obj/machinery/door/firedoor,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/structure/cable/yellow,
-/obj/effect/turf_decal/stripes/closeup{
-	dir = 1
-	},
-/obj/machinery/door/airlock/engineering/glass{
-	name = "Shared Engineering Storage"
-	},
-/obj/effect/mapping_helpers/airlock/access/all/engineering/tech_storage,
-/obj/effect/mapping_helpers/airlock/access/all/engineering/construction,
-/turf/open/floor/iron/techmaint,
-/area/station/engineering/storage_shared)
 "qpK" = (
 /obj/structure/table/reinforced,
 /obj/effect/spawner/random/aimodule/harmful,
@@ -61070,6 +61051,19 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/security/prison)
+"sCh" = (
+/obj/machinery/door/airlock/engineering/glass{
+	name = "Shared Engineering Storage"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/construction,
+/obj/structure/cable/yellow,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/door/firedoor,
+/obj/effect/turf_decal/stripes/closeup,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/tech_storage,
+/turf/open/floor/iron/techmaint,
+/area/station/engineering/storage_shared)
 "sCA" = (
 /obj/effect/turf_decal/tile/green/half/contrasted{
 	dir = 4
@@ -76099,10 +76093,6 @@
 /obj/effect/spawner/random/maintenance/two,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/central)
-"xkz" = (
-/mob/living/basic/slime,
-/turf/open/floor/circuit/green,
-/area/station/science/xenobiology)
 "xkC" = (
 /obj/structure/cable/yellow,
 /obj/machinery/door/poddoor/preopen{
@@ -76880,6 +76870,16 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
 /turf/open/floor/iron,
 /area/station/command/teleporter)
+"xvq" = (
+/obj/machinery/door/firedoor,
+/obj/machinery/door/airlock/atmos/glass{
+	name = "Atmospherics"
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/atmos,
+/obj/effect/turf_decal/stripes/closeup,
+/obj/effect/mapping_helpers/airlock/access/all/engineering/tech_storage,
+/turf/open/floor/iron/techmaint,
+/area/station/engineering/storage_shared)
 "xvw" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 9
@@ -98062,7 +98062,7 @@ mCJ
 vum
 jZl
 kdj
-gHJ
+cVV
 rJJ
 wve
 kdj
@@ -112839,7 +112839,7 @@ bJV
 hiP
 wLi
 oGo
-xkz
+dmJ
 hiP
 wLi
 oGo
@@ -115405,7 +115405,7 @@ dSP
 qGI
 pcR
 oGo
-xkz
+dmJ
 hiP
 wLi
 oGo
@@ -115413,7 +115413,7 @@ bJV
 hiP
 wLi
 oGo
-xkz
+dmJ
 hiP
 pcR
 ilJ
@@ -116669,7 +116669,7 @@ bEM
 oJb
 bAn
 lOt
-mnY
+bor
 nju
 lNq
 dVZ
@@ -123842,11 +123842,11 @@ gcd
 dff
 xaf
 pWY
-pFB
+sCh
 cRa
 cRa
 jon
-hwt
+xvq
 fKl
 fKl
 fKl
@@ -125387,7 +125387,7 @@ kSS
 lcB
 lcB
 lcB
-qpG
+hLU
 lcB
 lcB
 lcB

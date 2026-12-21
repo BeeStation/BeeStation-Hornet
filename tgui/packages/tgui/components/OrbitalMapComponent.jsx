@@ -1,5 +1,5 @@
-import { clamp } from 'common/math';
 import { Component } from 'react';
+import { clamp } from 'tgui-core/math';
 
 const FPS = 20;
 

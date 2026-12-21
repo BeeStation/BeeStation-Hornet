@@ -926,6 +926,11 @@
 "aKh" = (
 /turf/closed/wall,
 /area/station/command/heads_quarters/hop)
+"aKw" = (
+/obj/structure/window/reinforced/spawner/directional/south,
+/mob/living/basic/slime,
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "aKy" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -7098,6 +7103,11 @@
 /obj/effect/turf_decal/stripes/corner,
 /turf/open/floor/prison/dark,
 /area/station/security/prison)
+"eDL" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/mob/living/basic/slime,
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "eDT" = (
 /obj/effect/turf_decal/siding/wideplating/dark,
 /obj/structure/chair/office,
@@ -10891,11 +10901,6 @@
 /obj/structure/sign/warning/radiation/rad_area,
 /turf/closed/wall,
 /area/station/engineering/main)
-"gPN" = (
-/obj/structure/window/reinforced/spawner/directional/south,
-/mob/living/basic/slime,
-/turf/open/floor/engine,
-/area/station/science/xenobiology)
 "gQb" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -17739,6 +17744,16 @@
 /obj/structure/lattice,
 /turf/open/openspace/planetary,
 /area/station/hallway/primary/fore)
+"lej" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/obj/machinery/door/window/brigdoor{
+	dir = 4;
+	name = "Creature Pen";
+	req_access_txt = "47"
+	},
+/mob/living/basic/slime/random,
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "lek" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron/white,
@@ -18206,16 +18221,6 @@
 /obj/effect/spawner/random/decoration/glowstick/lit,
 /turf/open/floor/iron,
 /area/station/ai_monitored/turret_protected/aisat/maint)
-"lvd" = (
-/obj/structure/window/reinforced/spawner/directional/north,
-/obj/machinery/door/window/brigdoor{
-	dir = 4;
-	name = "Creature Pen";
-	req_access_txt = "47"
-	},
-/mob/living/basic/slime/random,
-/turf/open/floor/engine,
-/area/station/science/xenobiology)
 "lvz" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
@@ -23132,6 +23137,16 @@
 /obj/effect/spawner/room/threexthree,
 /turf/open/floor/plating,
 /area/station/maintenance/department/science/central)
+"owy" = (
+/obj/machinery/door/window/brigdoor{
+	dir = 8;
+	name = "Creature Pen";
+	req_access_txt = "47"
+	},
+/obj/structure/window/reinforced/spawner/directional/south,
+/mob/living/basic/slime,
+/turf/open/floor/engine,
+/area/station/science/xenobiology)
 "owJ" = (
 /obj/effect/turf_decal/tile/neutral{
 	dir = 1
@@ -31371,6 +31386,13 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/plating,
 /area/station/maintenance/department/crew_quarters/bar)
+"tsS" = (
+/obj/structure/destructible/cult/item_dispenser/archives,
+/obj/structure/light_construct{
+	dir = 4
+	},
+/turf/open/floor/carpet/royalblack,
+/area/station/service/library/abandoned)
 "tsY" = (
 /obj/effect/turf_decal/delivery,
 /obj/machinery/portable_atmospherics/canister/nitrous_oxide,
@@ -34449,13 +34471,6 @@
 	},
 /turf/open/floor/iron,
 /area/station/medical/surgery)
-"vrD" = (
-/obj/structure/destructible/cult/item_dispenser/archives,
-/obj/structure/light_construct{
-	dir = 4
-	},
-/turf/open/floor/carpet/royalblack,
-/area/station/service/library/abandoned)
 "vse" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
@@ -35075,16 +35090,6 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/iron,
 /area/station/maintenance/department/chapel)
-"vGc" = (
-/obj/machinery/door/window/brigdoor{
-	dir = 8;
-	name = "Creature Pen";
-	req_access_txt = "47"
-	},
-/obj/structure/window/reinforced/spawner/directional/south,
-/mob/living/basic/slime,
-/turf/open/floor/engine,
-/area/station/science/xenobiology)
 "vGd" = (
 /obj/structure/chair/foldable,
 /obj/structure/lattice/catwalk,
@@ -38444,11 +38449,6 @@
 "xJh" = (
 /turf/open/floor/iron,
 /area/station/maintenance/department/engine/atmos)
-"xJy" = (
-/obj/structure/window/reinforced/spawner/directional/north,
-/mob/living/basic/slime,
-/turf/open/floor/engine,
-/area/station/science/xenobiology)
 "xJB" = (
 /obj/effect/turf_decal/stripes/end{
 	dir = 4
@@ -55412,7 +55412,7 @@ fBa
 cAz
 saC
 nWp
-gPN
+aKw
 lvz
 coK
 aYP
@@ -55673,7 +55673,7 @@ uRI
 qEJ
 wRT
 lTh
-lvd
+lej
 jYV
 saC
 scb
@@ -55907,7 +55907,7 @@ asF
 pOl
 fpR
 vRZ
-vrD
+tsS
 lZR
 eoO
 ggx
@@ -56440,7 +56440,7 @@ vJq
 rAk
 gLf
 mdx
-vGc
+owy
 vku
 iBm
 sXb
@@ -56701,7 +56701,7 @@ aFV
 lCj
 esu
 qzT
-xJy
+eDL
 eQH
 vtv
 lyj

@@ -189,14 +189,3 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/effect/temp_visual/dir_setting/miner_death)
 	. = ..()
 	if(. && prob(12))
 		INVOKE_ASYNC(dash, TYPE_PROC_REF(/datum/action, trigger), src, NONE, target)
-
-/mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/doom
-	name = "hostile-environment miner"
-	desc = "A miner destined to hop across dimensions for all eternity, hunting anomalous creatures."
-	speed = 8
-	move_to_delay = 8
-	ranged_cooldown_time = 0.8 SECONDS
-
-/mob/living/simple_animal/hostile/megafauna/blood_drunk_miner/doom/Initialize(mapload)
-	. = ..()
-	dash.cooldown_time = 0.8 SECONDS

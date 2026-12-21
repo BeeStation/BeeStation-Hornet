@@ -1,8 +1,8 @@
-import { flow } from 'common/fp';
 import { sortBy } from 'es-toolkit';
+import { Box, Button, Section } from 'tgui-core/components';
+import { flow } from 'tgui-core/fp';
 
 import { useBackend } from '../backend';
-import { Box, Button, Section } from '../components';
 import { Window } from '../layouts';
 
 export const ForbiddenLore = (props) => {

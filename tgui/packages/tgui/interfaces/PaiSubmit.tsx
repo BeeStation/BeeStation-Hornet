@@ -1,5 +1,13 @@
+import {
+  Box,
+  Button,
+  Input,
+  Section,
+  Stack,
+  Tooltip,
+} from 'tgui-core/components';
+
 import { useBackend, useLocalState } from '../backend';
-import { Box, Button, Input, Section, Stack, Tooltip } from '../components';
 import { Window } from '../layouts';
 
 type CandidateData = {
@@ -37,7 +45,12 @@ export const PaiSubmit = (_) => {
   });
 
   return (
-    <Window width={400} height={460} title="pAI Candidacy Menu">
+    <Window
+      theme="generic-yellow"
+      width={400}
+      height={460}
+      title="pAI Candidacy Menu"
+    >
       <Window.Content>
         <Stack fill vertical>
           <Stack.Item grow>
@@ -84,7 +97,7 @@ const InputDisplay = (props) => {
             <Input
               fluid
               value={input.name}
-              onChange={(e) => setInput({ ...input, name: e.target.value })}
+              onChange={(value) => setInput({ ...input, name: value })}
             />
           </Tooltip>
         </Stack.Item>
@@ -96,9 +109,7 @@ const InputDisplay = (props) => {
             <Input
               fluid
               value={input.description}
-              onChange={(e) =>
-                setInput({ ...input, description: e.target.value })
-              }
+              onChange={(value) => setInput({ ...input, description: value })}
             />
           </Tooltip>
         </Stack.Item>
@@ -110,7 +121,7 @@ const InputDisplay = (props) => {
             <Input
               fluid
               value={input.comments}
-              onChange={(e) => setInput({ ...input, comments: e.target.value })}
+              onChange={(value) => setInput({ ...input, comments: value })}
             />
           </Tooltip>
         </Stack.Item>

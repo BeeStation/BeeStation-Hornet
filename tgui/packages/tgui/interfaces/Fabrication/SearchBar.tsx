@@ -1,6 +1,5 @@
 import { useRef } from 'react';
-
-import { Icon, Input, Stack } from '../../components';
+import { Icon, Input, Stack } from 'tgui-core/components';
 
 type Props = {
   /** The hint displayed in the search bar when it is empty. */
@@ -10,7 +9,7 @@ type Props = {
 };
 
 export const SearchBar = (props: Props) => {
-  const timeout = useRef<ReturnType<typeof setTimeout>>();
+  const timeout = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   return (
     <Stack align="baseline">
@@ -22,7 +21,7 @@ export const SearchBar = (props: Props) => {
           fluid
           placeholder={props.hint ?? 'Search for...'}
           value={props.searchText}
-          onInput={(_event, value: string) => {
+          onChange={(value: string) => {
             clearTimeout(timeout.current);
             timeout.current = setTimeout(
               () => props.onSearchTextChanged(value),

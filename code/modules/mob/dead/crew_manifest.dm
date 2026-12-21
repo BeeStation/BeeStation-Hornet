@@ -37,7 +37,7 @@
 /datum/crew_manifest/ui_data(mob/user)
 	var/user_theme = null
 	if(isdead(user))
-		user_theme = "generic"
+		user_theme = "generic-yellow"
 	return list("manifest" = GLOB.manifest.get_manifest(), "user_theme" = user_theme)
 
 /datum/crew_manifest/ui_assets(mob/user)

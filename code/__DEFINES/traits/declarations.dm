@@ -343,6 +343,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_IN_CALL "in_call"
 /// This mob has no soul
 #define TRAIT_NO_SOUL "no_soul"
+/// Prevents mob from riding mobs when buckled onto something
+#define TRAIT_CANT_RIDE "cant_ride"
 /// The mob has an active mime vow of silence, and thus is unable to speak and has other mime things going on
 #define TRAIT_MIMING "miming"
 /// This mob is phased out of reality from magic, either a jaunt or rod form
@@ -514,6 +516,9 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
  */
 #define TRAIT_VENTCRAWLER_ALWAYS "ventcrawler_always"
 #define TRAIT_VENTCRAWLER_NUDE "ventcrawler_nude"
+
+/// Allows AI pathfinding through airlocks the mob can pry open.
+#define TRAIT_ASTAR_IGNORE_AIRLOCKS "astar_ignore_airlocks"
 
 /// This item cannot be put into the all-in-one grinder
 #define TRAIT_NO_GRINDING "cannot_be_grinded"
@@ -713,5 +718,9 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 /// Mob doesn't get closed eyelids overlay when it gets knocked out cold or dies
 #define TRAIT_NO_EYELIDS "no_eyelids"
+
+// Client traits
+/// This client has parallax displayed on it
+#define TRAIT_PARALLAX_DISPLAYED "parallax_displayed"
 
 // END TRAIT DEFINES

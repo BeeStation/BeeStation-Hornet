@@ -320,6 +320,7 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		LAZYREMOVE(eye_thing.eye_users, src)
 
 	SSambience.remove_ambience_client(src)
+	QDEL_NULL(eye_parallax)
 	Master.UpdateTickRate()
 	..() //Even though we're going to be hard deleted there are still some things that want to know the destroy is happening
 	return QDEL_HINT_HARDDEL_NOW
@@ -537,6 +538,9 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	if(isatom(new_eye))
 		LAZYADD(new_eye.eye_users, src)
 
+	create_parallax()
+	eye_parallax.set_perspective(eye)
+
 	// SEND_SIGNAL(src, COMSIG_CLIENT_SET_EYE, old_eye, new_eye) // use this when you want a thing from TG //This is from planecube pr, dragon, we most certainly dont want from that pr //EvilDragon: Hey man, this is not related with plane cube. Plane cube may use this, but this signal is not meant to be used only by plane cube...
 	// EvilDragon: Actually, I strongly recommend not using this signal.
 	// There is an alternative signal COMSIG_MOB_SET_MOB_EYE that will be working as intended in most cases.
@@ -656,6 +660,16 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	generate_clickcatcher()
 	var/list/actualview = getviewsize(view)
 	void.UpdateGreed(actualview[1],actualview[2])
+
+/client/proc/apply_parallax()
+	if(eye_parallax?.displaying_layers)
+		screen |= eye_parallax
+
+/// Creates our parallax holder if we do not already have one
+/client/proc/create_parallax()
+	if(isnull(eye_parallax))
+		eye_parallax = new /atom/movable/screen/parallax_home(null, null, src)
+	return eye_parallax
 
 /client/proc/AnnouncePR(announcement)
 	if(prefs && prefs.read_player_preference(/datum/preference/toggle/chat_pullr))

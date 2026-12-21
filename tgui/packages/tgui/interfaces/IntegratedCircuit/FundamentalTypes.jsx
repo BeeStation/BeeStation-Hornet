@@ -1,6 +1,11 @@
-import { Dropdown } from 'tgui-core/components';
+import {
+  Button,
+  Dropdown,
+  Input,
+  NumberInput,
+  Stack,
+} from 'tgui-core/components';
 
-import { Button, Input, NumberInput, Stack } from '../../components';
 import { BasicInput } from './BasicInput';
 
 export const FUNDAMENTAL_DATA_TYPES = {
@@ -11,7 +16,7 @@ export const FUNDAMENTAL_DATA_TYPES = {
         <Input
           placeholder={name}
           value={value}
-          onChange={(e, val) => setValue(val)}
+          onBlur={(val) => setValue(val)}
           width="96px"
         />
       </BasicInput>
@@ -70,7 +75,6 @@ export const FUNDAMENTAL_DATA_TYPES = {
         options={Array.isArray(extraData) ? extraData : Object.keys(extraData)}
         onSelected={setValue}
         selected={value}
-        noscroll
       />
     );
   },
@@ -95,7 +99,7 @@ export const FUNDAMENTAL_DATA_TYPES = {
             <Input
               placeholder={name}
               value={value}
-              onChange={(e, val) => setValue(val)}
+              onBlur={(val) => setValue(val)}
               width="64px"
             />
           </Stack.Item>

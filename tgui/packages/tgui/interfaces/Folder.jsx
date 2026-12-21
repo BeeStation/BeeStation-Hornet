@@ -1,6 +1,7 @@
 /* eslint-disable react/jsx-no-useless-fragment */
+import { Box, Button, Flex, Section } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Box, Button, Flex, Section } from '../components';
 import { Window } from '../layouts';
 
 export const Folder = (props) => {

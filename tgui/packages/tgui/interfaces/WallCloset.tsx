@@ -1,8 +1,7 @@
 import { CSSProperties } from 'react';
-import { DmIcon } from 'tgui-core/components';
+import { Box, DmIcon, Flex, Icon, Image } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { Box, Flex, Icon } from '../components';
 import { Window } from '../layouts';
 
 type WallClosetData = {
@@ -90,8 +89,7 @@ const Cell = (props) => {
                   }
                 />
               ) : (
-                <Box
-                  as="img"
+                <Image
                   src={props.image}
                   width="100%"
                   height="100%"
@@ -99,7 +97,6 @@ const Cell = (props) => {
                     textAlign: 'center',
                     verticalAlign: 'middle',
                     imageRendering: 'pixelated',
-                    msInterpolationMode: 'nearest-neighbor',
                   }}
                 />
               )}

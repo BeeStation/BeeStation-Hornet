@@ -4,7 +4,7 @@
 	icon_state = "phazon"
 	base_icon_state = "phazon"
 	movedelay = 2
-	step_energy_drain = 4
+	step_energy_drain = 40 WATT
 	max_integrity = 200
 	armor_type = /datum/armor/combat_phazon
 	max_temperature = 25000

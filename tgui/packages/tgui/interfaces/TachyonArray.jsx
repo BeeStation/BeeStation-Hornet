@@ -1,4 +1,3 @@
-import { useBackend, useSharedState } from '../backend';
 import {
   Button,
   Flex,
@@ -6,7 +5,9 @@ import {
   NoticeBox,
   Section,
   Tabs,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
 
 export const TachyonArray = (props) => {
@@ -55,7 +56,6 @@ export const TachyonArrayContent = (props) => {
         {activeRecord ? (
           <Flex.Item>
             <Section
-              level="2"
               title={activeRecord.name}
               buttons={
                 <>

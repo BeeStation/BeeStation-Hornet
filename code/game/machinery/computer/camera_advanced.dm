@@ -12,15 +12,22 @@
 	var/mob/living/current_user = null
 	var/list/compatible_camera_networks = list(CAMERA_NETWORK_STATION)
 	var/create_camera_mob_on_computer = FALSE // Xenobio console needs this
-	var/datum/action/innate/camera_off/off_action = new
-	var/datum/action/innate/camera_jump/jump_action = new
-	///Camera action button to move up a Z level
-	var/datum/action/innate/camera_multiz_up/move_up_action = new
-	///Camera action button to move down a Z level
-	var/datum/action/innate/camera_multiz_down/move_down_action = new
+
+	/// Typepath of the action button we use as "off"
+	/// It's a typepath so subtypes can give it fun new names
+	var/datum/action/innate/camera_off/off_action = /datum/action/innate/camera_off
+	/// Typepath for jumping
+	var/datum/action/innate/camera_jump/jump_action = /datum/action/innate/camera_jump
+	/// Typepath of the move up action
+	var/datum/action/innate/camera_multiz_up/move_up_action = /datum/action/innate/camera_multiz_up
+	/// Typepath of the move down action
+	var/datum/action/innate/camera_multiz_down/move_down_action = /datum/action/innate/camera_multiz_down
+
+	/// List of all actions to give to a user when they're well, granted actions
 	var/list/actions = list()
+
 	///Should we supress any view changes?
-	var/should_supress_view_changes  = TRUE
+	var/should_supress_view_changes = TRUE
 	light_color = LIGHT_COLOR_RED
 
 	/// if TRUE, this will be visible to ghosts and player user, and automatically transfer ghost orbits to camera eye when used.
@@ -44,6 +51,24 @@
 			allowed_z |= SSmapping.levels_by_trait(ZTRAIT_MINING)
 		if(lock_override & CAMERA_LOCK_CENTCOM)
 			allowed_z |= SSmapping.levels_by_trait(ZTRAIT_CENTCOM)
+
+	if(off_action)
+		actions += new off_action(src)
+	if(jump_action)
+		actions += new jump_action(src)
+	if(move_up_action)
+		actions += new move_up_action(src)
+	if(move_down_action)
+		actions += new move_down_action(src)
+
+/obj/machinery/computer/camera_advanced/Destroy()
+	if(current_user)
+		remove_eye_control(current_user)
+		current_user = null
+	ConcealCameraMob()
+	QDEL_NULL(eyeobj)
+	QDEL_LIST(actions)
+	return ..()
 
 /obj/machinery/computer/camera_advanced/attack_ghost(mob/dead/observer/ghost)
 	. = ..()
@@ -76,36 +101,29 @@
 	RevealCameraMob()
 
 /obj/machinery/computer/camera_advanced/proc/RevealCameraMob()
-	if(reveal_camera_mob && eyeobj)
+	if(!eyeobj)
+		return
+
+	if(reveal_camera_mob)
 		eyeobj.visible_icon = TRUE
 		eyeobj.invisibility = INVISIBILITY_OBSERVER
 		if(current_user) // indent is correct: do not transfer ghosts unless it's revealed
 			current_user.transfer_observers_to(eyeobj, temporary = TRUE)
 
 /obj/machinery/computer/camera_advanced/proc/ConcealCameraMob()
-	if(reveal_camera_mob && eyeobj)
+	if(!eyeobj)
+		return
+
+	if(reveal_camera_mob)
 		eyeobj.visible_icon = FALSE
 		eyeobj.invisibility = INVISIBILITY_ABSTRACT
-	if(current_user && eyeobj) // indent is correct: transfer ghosts when nobody uses
+	if(current_user) // indent is correct: transfer ghosts when nobody uses
 		eyeobj.send_observers_back_to_original_orbit() // send ghosts back to their original orbit
 		eyeobj.transfer_observers_to(current_user) // if a ghost started observing an eye at first, the return proc won't work.
 
 /obj/machinery/computer/camera_advanced/proc/GrantActions(mob/living/user)
-	if(off_action)
-		off_action.Grant(user)
-		actions += off_action
-
-	if(jump_action)
-		jump_action.Grant(user)
-		actions += jump_action
-
-	if(move_up_action)
-		move_up_action.Grant(user)
-		actions += move_up_action
-
-	if(move_down_action)
-		move_down_action.Grant(user)
-		actions += move_down_action
+	for(var/datum/action/to_grant as anything in actions)
+		to_grant.Grant(user)
 
 /obj/machinery/proc/remove_eye_control(mob/living/user)
 	SIGNAL_HANDLER // this should be stated at parent
@@ -114,10 +132,10 @@
 /obj/machinery/computer/camera_advanced/remove_eye_control(mob/living/user)
 	if(!user)
 		return
-	for(var/V in actions)
-		var/datum/action/A = V
-		A.Remove(user)
-	actions.Cut()
+
+	for(var/datum/action/to_remove as anything in actions)
+		to_remove.Remove(user)
+
 	for(var/datum/camerachunk/camerachunk as anything in eyeobj.visibleCameraChunks)
 		camerachunk.remove(eyeobj)
 	user.set_mob_eye_to(MOB_EYE_SELF)
@@ -139,16 +157,6 @@
 /obj/machinery/computer/camera_advanced/check_eye(mob/user)
 	if( (machine_stat & (NOPOWER|BROKEN)) || (!Adjacent(user) && !user.has_unlimited_silicon_privilege) || user.is_blind() || user.incapacitated )
 		user.unset_machine()
-
-/obj/machinery/computer/camera_advanced/Destroy()
-	if(current_user)
-		remove_eye_control(current_user)
-		current_user = null
-	ConcealCameraMob()
-	if(eyeobj)
-		QDEL_NULL(eyeobj)
-	QDEL_LIST(actions)
-	return ..()
 
 /obj/machinery/computer/camera_advanced/on_unset_machine(mob/M)
 	if(M == current_user)

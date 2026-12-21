@@ -1,0 +1,7 @@
+author: VmpOS2NHSkhkejA9
+delete-after: true
+changes:
+  - bugfix: chameleon and voice modulator masks change your say verbs and speech spans
+      again.
+  - tweak: chameleon masks can no longer mimic snail or abductor tongues.
+  - qol: examining a chameleon mask tells you what it will change your say verb to.

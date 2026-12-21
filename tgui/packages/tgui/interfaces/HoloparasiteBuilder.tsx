@@ -5,14 +5,10 @@ import {
   HsvaColor,
   hsvaToHex,
   RgbColor,
-} from 'common/color';
-import { BooleanLike } from 'common/react';
-
-import { useBackend, useLocalState } from '../backend';
+} from 'tgui-core/color';
 import {
   Autofocus,
   Box,
-  BufferedTextArea,
   Button,
   Collapsible,
   ColorBox,
@@ -27,7 +23,11 @@ import {
   Stack,
   Tabs,
   Tooltip,
-} from '../components';
+} from 'tgui-core/components';
+import { BooleanLike } from 'tgui-core/react';
+
+import { useBackend, useLocalState } from '../backend';
+import { BufferedTextArea } from '../components';
 import { Window } from '../layouts';
 import { ColorSelector } from './ColorPickerModal';
 import {
@@ -314,7 +314,7 @@ const BasicNameInput = (_props) => {
     act,
     data: { custom_name, max_lengths, themed_name, validation },
   } = useBackend<Info>();
-  const set_name = (_, name: string) => {
+  const set_name = (name: string) => {
     act('set:name', { name: name });
   };
   return (
@@ -329,8 +329,8 @@ const BasicNameInput = (_props) => {
           maxLength={max_lengths.name}
           placeholder={`${themed_name} Name`}
           width="100%"
+          expensive
           onChange={set_name}
-          onInput={set_name}
         />
       </Stack.Item>
       <Stack.Item>
@@ -882,7 +882,7 @@ const StatsSection = (_props) => {
               });
             };
             return (
-              <Flex inline width="300px" key={skill.name} mx={0.25} px={1}>
+              <Flex inlineFlex width="300px" key={skill.name} mx={0.25} px={1}>
                 <Flex.Item>
                   <Box>
                     <Section
@@ -912,8 +912,8 @@ const StatsSection = (_props) => {
                               yellow: [2, 3],
                               green: [4, Infinity],
                             }}
+                            tickWhileDragging
                             onChange={set_skill}
-                            onDrag={set_skill}
                           />
                         </Stack.Item>
                       </Stack>
@@ -1134,7 +1134,7 @@ export const HoloparasiteBuilder = (_props) => {
         <UnusedPointsDialog />
         <Stack fill vertical>
           <Stack.Item height={color_select ? '340px' : '200px'}>
-            <Stack fill grow>
+            <Stack fill>
               <Stack.Item grow width="40%">
                 {color_select ? <BasicColorSelector /> : <BasicSection />}
               </Stack.Item>

@@ -1,9 +1,9 @@
-import { sortBy } from 'common/collections';
-import { classes } from 'common/react';
+import { sortBy } from 'es-toolkit';
 import { ReactNode } from 'react';
+import { Dimmer, Icon, Section, Stack } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 
 import { useSharedState } from '../../backend';
-import { Dimmer, Icon, Section, Stack } from '../../components';
 import { SearchBar } from './SearchBar';
 import { Design, MaterialMap } from './Types';
 
@@ -96,9 +96,9 @@ export const DesignBrowser = <T extends Design = Design>(props: Props<T>) => {
     }
   }
 
-  const allDesigns = sortBy((design: T) => design.name)(
-    Object.values(root.descendants),
-  );
+  const allDesigns = sortBy(Object.values(root.descendants), [
+    (design: T) => design.name,
+  ]);
 
   return (
     <Stack fill className="Fabricator__Browser">
@@ -122,9 +122,9 @@ export const DesignBrowser = <T extends Design = Design>(props: Props<T>) => {
                 </div>
               </div>
             </div>
-            {sortBy((category: Category<T>) => category.title)(
-              Object.values(root.subcategories),
-            ).map((category) => (
+            {sortBy(Object.values(root.subcategories), [
+              (category: Category<T>) => category.title,
+            ]).map((category) => (
               <DesignBrowserTab
                 key={category.title}
                 category={category}
@@ -240,9 +240,9 @@ const DesignBrowserTab = <T extends Design>(
         Object.keys(category.subcategories).length > 0 &&
         selectedCategory === category.title && (
           <div className="FabricatorTabs">
-            {sortBy((subcategory: Category<T>) => subcategory.title)(
-              Object.values(category.subcategories),
-            ).map((subcategory) => (
+            {sortBy(Object.values(category.subcategories), [
+              (subcategory: Category<T>) => subcategory.title,
+            ]).map((subcategory) => (
               <DesignBrowserTab
                 key={subcategory.title}
                 category={subcategory}
@@ -273,12 +273,12 @@ const CategoryView = <T extends Design>(props: CategoryViewProps<T>) => {
 
   const body = (
     <>
-      {sortBy((design: T) => design.name)(category.children).map((design) =>
+      {sortBy(category.children, [(design: T) => design.name]).map((design) =>
         buildRecipeElement(design, availableMaterials || {}),
       )}
-      {sortBy((subcategory: Category<T>) => subcategory.title)(
-        Object.values(category.subcategories),
-      ).map((subcategory) => (
+      {sortBy(Object.values(category.subcategories), [
+        (subcategory: Category<T>) => subcategory.title,
+      ]).map((subcategory) => (
         <CategoryView
           {...props}
           key={subcategory.anchorKey}
@@ -305,7 +305,7 @@ const CategoryView = <T extends Design>(props: CategoryViewProps<T>) => {
   return (
     // independent opts out of the nested-Section rules, which outdent a section past its container by half an em on each side.
     <Section
-      independent
+      className="Section--independent"
       title={category.title}
       id={category.anchorKey}
       buttons={

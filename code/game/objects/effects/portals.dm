@@ -180,14 +180,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/effect/portal)
 		return
 	if(ismegafauna(M))
 		message_admins("[M] has used a portal at [ADMIN_VERBOSEJMP(src)] made by [usr].")
-	var/no_effect = FALSE
-	if(last_effect == world.time)
-		no_effect = TRUE
-	else
-		last_effect = world.time
 
 	var/turf/start_turf = get_turf(M)
-	if(do_teleport(M, real_target, innate_accuracy_penalty, no_effects = no_effect, channel = teleport_channel, no_wake = TRUE))
+	if(do_teleport(M, real_target, innate_accuracy_penalty, no_effects = TRUE, channel = teleport_channel, no_wake = TRUE))
 		if(istype(M, /obj/projectile))
 			var/obj/projectile/P = M
 			P.ignore_source_check = TRUE
