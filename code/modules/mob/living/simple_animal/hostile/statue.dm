@@ -818,6 +818,10 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	if(!istype(statue))
 		return
 	var/turf/origin = get_turf(statue)
+	var/emergency_cost = statue.maxHealth * 0.33
+	// Let the forming shield gib the statue here if it cannot survive the jump.
+	if(emergency && statue.health <= emergency_cost)
+		return FALSE
 	var/returning = statue.needs_station_return(origin)
 	var/obj/structure/closet/locker = statue.loc
 	var/inside_locker = istype(locker) && !locker.opened
@@ -870,7 +874,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			COOLDOWN_START(statue, retry_target, 10 SECONDS)
 			statue.FindTarget()
 		if(emergency)
-			statue.adjustHealth(statue.maxHealth * 0.33)
+			statue.adjustHealth(emergency_cost)
 		return TRUE
 	if(!emergency && !returning)
 		statue.plan_breakout()
@@ -896,10 +900,51 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		if(client)
 			to_chat(src, span_warning("You cannot attack, there are eyes on you!"))
 		return FALSE
-	. = ..()
+	if(ismecha(attacked_target))
+		if(!client && escape_pending)
+			return try_escape()
+		in_melee = TRUE
+		if(SEND_SIGNAL(src, COMSIG_HOSTILE_PRE_ATTACKINGTARGET, attacked_target) & COMPONENT_HOSTILE_NO_ATTACK)
+			return FALSE
+		. = pry_out_pilot(attacked_target)
+		SEND_SIGNAL(src, COMSIG_HOSTILE_POST_ATTACKINGTARGET, attacked_target, .)
+		if(!. && !QDELETED(src))
+			// A blocked ejection gets an immediate attempt, even during cooldown.
+			flicker_attack_pending = FALSE
+			COOLDOWN_START(src, relocation_attempt, 5 SECONDS)
+			var/datum/action/statue_relocate/escape = locate() in actions
+			escape?.relocate()
+	else
+		. = ..()
 	if(. && flicker_attack_pending)
 		flicker_attack_pending = FALSE
 		ambush_target = null
+
+/// Tear one pilot out per hit. Let the mech handle MMI removal and AI core transfers.
+/mob/living/simple_animal/hostile/statue/proc/pry_out_pilot(obj/vehicle/sealed/mecha/mech)
+	if(!Adjacent(mech))
+		return FALSE
+	var/obj/vehicle/sealed/mecha/durand/durand = mech
+	if(istype(durand) && durand.defense_check(loc))
+		durand.attack_generic(src, obj_damage, melee_damage_type, MELEE, TRUE)
+		return FALSE
+	for(var/mob/living/pilot as anything in mech.occupants)
+		if(pilot.stat == DEAD || IS_WEAKREF_OF(pilot, creator) || HAS_TRAIT(pilot, TRAIT_GODMODE))
+			continue
+		if(!mech.mob_exit(pilot, silent = TRUE) || mech.is_occupant(pilot))
+			continue
+		do_attack_animation(mech)
+		changeNext_move(CLICK_CD_MELEE)
+		playsound(mech, 'sound/machines/airlock_alien_prying.ogg', 75, TRUE)
+		log_combat(src, pilot, "forcibly ejected from [mech]")
+		if(isAI(pilot))
+			mech.visible_message(span_danger("[src] tears open [mech]'s control panel, disconnecting its AI!"))
+			return TRUE
+		visible_message(span_danger("[src] pries open [mech] and tears [pilot] out of the cockpit!"))
+		pilot.Stun(2 SECONDS)
+		pilot.apply_damage(30, BRUTE, BODY_ZONE_CHEST, pilot.run_armor_check(BODY_ZONE_CHEST, MELEE))
+		return TRUE
+	return FALSE
 
 /// Checks whether the target is alone.
 /mob/living/simple_animal/hostile/statue/proc/can_ambush(mob/living/prey, require_sight)
@@ -958,18 +1003,21 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		return
 	// Portable lights can keep the statue visible without any fixtures to flicker.
 	flicker_attack_pending = TRUE
-	finish_flicker_attack(FALSE)
+	finish_flicker_attack(FALSE, flickered = FALSE)
 
 /// Schedules the AI's follow-up attack.
 /mob/living/simple_animal/hostile/statue/proc/on_lights_flickered(datum/action/spell/source)
 	SIGNAL_HANDLER
 	if(!client && AIStatus != AI_OFF)
 		flicker_attack_pending = TRUE
+		// Choose once, before the flicker can give us a chance to attack.
+		if(ismecha(target) && prob(25))
+			escape_pending = TRUE
 		if(ambush_target)
 			addtimer(CALLBACK(src, PROC_REF(advance_ambush), ambush_target), 0.5 SECONDS)
 		addtimer(CALLBACK(src, PROC_REF(finish_flicker_attack), !!ambush_target), 8 SECONDS)
 
-/mob/living/simple_animal/hostile/statue/proc/finish_flicker_attack(ambushing)
+/mob/living/simple_animal/hostile/statue/proc/finish_flicker_attack(ambushing, flickered = TRUE)
 	if(!flicker_attack_pending)
 		return
 	flicker_attack_pending = FALSE
@@ -988,9 +1036,16 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	var/count_blind = isliving(victim) && !victim.Adjacent(src) && !observation_blocked(victim)
 	blind.trigger()
 	observed_step = null
-	if(escape_pending || ismecha(target))
+	if(!flickered && ismecha(target) && prob(25))
 		escape_pending = TRUE
+	if(escape_pending)
 		try_escape()
+		return
+	if(ismecha(target))
+		if(target.Adjacent(src))
+			MeleeAction()
+		else
+			Goto(target, move_to_delay, minimum_distance)
 		return
 	if(target)
 		if(!count_blind || victim != target || !observation_blocked(victim))
