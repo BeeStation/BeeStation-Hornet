@@ -1,6 +1,3 @@
-import { classes } from 'common/react';
-
-import { useBackend, useSharedState } from '../backend';
 import {
   AnimatedNumber,
   Box,
@@ -11,7 +8,10 @@ import {
   NumberInput,
   Section,
   Table,
-} from '../components';
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+
+import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
 
 export const ChemMaster = (props) => {
@@ -170,9 +170,10 @@ const ChemMasterContent = (props) => {
           {saved_name_state === 'Manual' && (
             <Input
               fluid
+              expensive
               value={saved_name}
               placeholder="Name"
-              onInput={(e, value) => {
+              onChange={(value) => {
                 act('setSavedName', { name: value });
               }}
             />

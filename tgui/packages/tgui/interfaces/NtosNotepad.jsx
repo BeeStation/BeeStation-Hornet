@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Floating } from 'tgui-core/components';
+import { Button, Floating, Section, Stack } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { BufferedTextArea, Button, Section, Stack } from '../components';
+import { BufferedTextArea } from '../components';
 import { NtosWindow } from '../layouts';
 
 export const NtosNotepad = (props) => {
@@ -26,9 +26,9 @@ export const NtosNotepad = (props) => {
                     <Stack vertical>
                       <Button.Input
                         fluid
-                        content="Save as Log"
-                        defaultValue="new_log"
-                        onCommit={(e, value) => {
+                        buttonText="Save as Log"
+                        value="new_log"
+                        onCommit={(value) => {
                           act('PRG_savelog', { log_name: value });
                           closeMenu();
                         }}

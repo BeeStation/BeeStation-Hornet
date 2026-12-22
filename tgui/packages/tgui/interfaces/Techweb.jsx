@@ -1,4 +1,3 @@
-import { toFixed } from 'common/math';
 import { map } from 'es-toolkit/compat';
 import { useState } from 'react';
 import {
@@ -15,6 +14,7 @@ import {
   Tabs,
   Tooltip,
 } from 'tgui-core/components';
+import { toFixed } from 'tgui-core/math';
 
 import { useBackend, useLocalState } from '../backend';
 import { NtosWindow, Window } from '../layouts';
@@ -299,7 +299,7 @@ const TechwebOverview = (props) => {
           <Flex.Item align={'center'}>
             <Input
               value={searchText}
-              onInput={(e, value) => setSearchText(value)}
+              onChange={(value) => setSearchText(value)}
               placeholder={'Search...'}
             />
           </Flex.Item>

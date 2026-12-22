@@ -1,9 +1,8 @@
-import { BooleanLike } from 'common/react';
 import { sanitizeText } from 'tgui/sanitize';
-import { DmIcon } from 'tgui-core/components';
+import { Box, DmIcon, Icon, Section, Stack, Tabs } from 'tgui-core/components';
+import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend, useLocalState } from '../backend';
-import { Box, Icon, Section, Stack, Tabs } from '../components';
 import { Window } from '../layouts';
 import { AntagInfoHeader } from './common/AntagInfoHeader';
 import { Objective, ObjectivesSection } from './common/Objectives';

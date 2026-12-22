@@ -1,10 +1,6 @@
-import { toFixed } from 'common/math';
-import type { BooleanLike } from 'common/react';
 import { sortBy } from 'es-toolkit';
 import { filter } from 'es-toolkit/compat';
 import { ReactNode, useState } from 'react';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -12,7 +8,11 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from '../components';
+} from 'tgui-core/components';
+import { toFixed } from 'tgui-core/math';
+import type { BooleanLike } from 'tgui-core/react';
+
+import { useBackend } from '../backend';
 import { getGasFromPath } from '../constants';
 import { Window } from '../layouts';
 

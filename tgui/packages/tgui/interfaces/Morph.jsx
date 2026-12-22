@@ -1,6 +1,3 @@
-import { createSearch } from 'common/string';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
@@ -9,7 +6,10 @@ import {
   LabeledList,
   Section,
   Tabs,
-} from '../components';
+} from 'tgui-core/components';
+import { createSearch } from 'tgui-core/string';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 
 export const Morph = () => {
@@ -45,7 +45,7 @@ const MorphContents = (_props) => {
               placeholder="Search..."
               width="200px"
               value={searchText}
-              onInput={(_, value) => setSearchText(value)}
+              onChange={(value) => setSearchText(value)}
             />
           </Box>
         </>

@@ -1,7 +1,6 @@
-import { classes } from 'common/react';
-import { Dropdown } from 'tgui-core/components';
+import { Box, Dropdown, Stack } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 
-import { Box, Stack } from '../../../../../components';
 import {
   CheckboxInput,
   FeatureChoiced,
