@@ -2916,7 +2916,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "common@workspace:packages/common"
   dependencies:
-    es-toolkit: "npm:^1.43.0"
+    es-toolkit: "npm:^1.53.1"
   languageName: unknown
   linkType: soft
 
@@ -3571,15 +3571,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"es-toolkit@npm:^1.43.0":
-  version: 1.45.1
-  resolution: "es-toolkit@npm:1.45.1"
+"es-toolkit@npm:^1.53.1":
+  version: 1.53.1
+  resolution: "es-toolkit@npm:1.53.1"
   dependenciesMeta:
     "@trivago/prettier-plugin-sort-imports@4.3.0":
       unplugged: true
     prettier-plugin-sort-re-exports@0.0.1:
       unplugged: true
-  checksum: 10c0/b19180c778af8fe2fb450e8e05a5793166c91e0aa66b87d9fcfcc5618bd33e6ceec9c103e074458d32b2044972dc4fc63631b3b615834fde261917e9561f6f59
+    vitepress-plugin-sandpack@1.1.4:
+      unplugged: true
+  checksum: 10c0/d91b1585acbc7768adbf8767b6c554c4112658fda9ccd5d244db5a853e9ee336dd1269422bc21ff63ec798d39c343b4dde5968c2a05c153163c5b91c2de5abcd
   languageName: node
   linkType: hard
 
@@ -8149,7 +8151,7 @@ __metadata:
     "@types/react": "npm:^19.1.0"
     common: "workspace:*"
     dompurify: "npm:^3.2.5"
-    es-toolkit: "npm:^1.43.0"
+    es-toolkit: "npm:^1.53.1"
     react: "npm:^19.1.0"
     react-dom: "npm:^19.1.0"
     tgui: "workspace:*"
@@ -8230,7 +8232,7 @@ __metadata:
     csstype: "npm:^3.1.3"
     dateformat: "npm:^5.0.3"
     dompurify: "npm:^3.2.5"
-    es-toolkit: "npm:^1.43.0"
+    es-toolkit: "npm:^1.53.1"
     js-yaml: "npm:^4.1.0"
     marked: "npm:^4.3.0"
     react: "npm:^19.1.0"
