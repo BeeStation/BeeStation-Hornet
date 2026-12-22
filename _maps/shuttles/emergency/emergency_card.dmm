@@ -71,9 +71,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "cI" = (
@@ -1213,9 +1211,7 @@
 /obj/machinery/power/terminal,
 /obj/effect/turf_decal/tile/techfloorgrid/diagonal,
 /obj/effect/turf_decal/stripes/line,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "Kn" = (
@@ -1562,9 +1558,7 @@
 "XS" = (
 /obj/effect/turf_decal/tile/techfloorgrid/diagonal,
 /obj/structure/table/reinforced,
-/obj/structure/sign/poster/official/random{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/official/random/directional/east,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "YH" = (

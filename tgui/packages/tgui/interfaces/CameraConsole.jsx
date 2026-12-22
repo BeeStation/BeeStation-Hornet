@@ -1,9 +1,9 @@
-import { classes } from 'common/react';
-import { createSearch } from 'common/string';
 import { filter } from 'es-toolkit/compat';
+import { Button, ByondUi, Flex, Input, Section } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+import { createSearch } from 'tgui-core/string';
 
 import { useBackend, useLocalState } from '../backend';
-import { Button, ByondUi, Flex, Input, Section } from '../components';
 import { Window } from '../layouts';
 
 /**
@@ -101,7 +101,7 @@ export const CameraConsoleContent = (props) => {
           fluid
           mt={1}
           placeholder="Search for a camera"
-          onInput={(e, value) => setSearchText(value)}
+          onChange={(value) => setSearchText(value)}
         />
       </Flex.Item>
       <Flex.Item height="100%">

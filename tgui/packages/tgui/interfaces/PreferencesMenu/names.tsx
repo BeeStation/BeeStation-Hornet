@@ -1,7 +1,6 @@
 import { binaryInsertWith } from 'common/collections';
 import { sortBy } from 'es-toolkit';
-
-import { useLocalState } from '../../backend';
+import { Fragment, useRef, useState } from 'react';
 import {
   Button,
   FitText,
@@ -12,8 +11,9 @@ import {
   Section,
   Stack,
   TrackOutsideClicks,
-} from '../../components';
-import { Name } from './data';
+} from 'tgui-core/components';
+
+import type { Name } from './data';
 import { ServerPreferencesFetcher } from './ServerPreferencesFetcher';
 
 type NameWithKey = {
@@ -21,21 +21,26 @@ type NameWithKey = {
   name: Name;
 };
 
-const binaryInsertName = (collection: NameWithKey[], value: NameWithKey) =>
-  binaryInsertWith(collection, value, ({ key }) => key);
+function binaryInsertName(
+  collection: NameWithKey[],
+  value: NameWithKey,
+): NameWithKey[] {
+  return binaryInsertWith(collection, value, ({ key }) => key);
+}
 
-const sortNameWithKeyEntries = (array: [string, NameWithKey[]][]) =>
-  sortBy(array, [([key]) => key]);
+function sortNameWithKeyEntries(array: [string, NameWithKey[]][]) {
+  return sortBy(array, [([key]) => key]);
+}
 
-export const MultiNameInput = (props: {
+type MultiNameProps = {
   handleClose: () => void;
   handleRandomizeName: (nameType: string) => void;
   handleUpdateName: (nameType: string, value: string) => void;
   names: Record<string, string>;
-}) => {
-  const [currentlyEditingName, setCurrentlyEditingName] = useLocalState<
-    string | null
-  >('currentlyEditingName', null);
+};
+
+export function MultiNameInput(props: MultiNameProps) {
+  const { handleUpdateName, handleRandomizeName } = props;
 
   return (
     <ServerPreferencesFetcher
@@ -57,16 +62,8 @@ export const MultiNameInput = (props: {
         }
 
         return (
-          <Modal
-            style={{
-              margin: '0 auto',
-              width: '40%',
-            }}
-          >
-            <TrackOutsideClicks
-              onOutsideClick={props.handleClose}
-              removeOnOutsideClick
-            >
+          <Modal>
+            <TrackOutsideClicks onOutsideClick={props.handleClose}>
               <Section
                 buttons={
                   <Button color="red" onClick={props.handleClose}>
@@ -77,75 +74,38 @@ export const MultiNameInput = (props: {
               >
                 <LabeledList>
                   {sortNameWithKeyEntries(Object.entries(namesIntoGroups)).map(
-                    ([_, names], index, collection) => (
-                      <>
-                        {names.map(({ key, name }) => {
-                          let content;
-
-                          if (currentlyEditingName === key) {
-                            const updateName = (event, value) => {
-                              props.handleUpdateName(key, value);
-
-                              setCurrentlyEditingName(null);
-                            };
-
-                            content = (
-                              <Input
-                                autoSelect
-                                onEnter={updateName}
-                                onChange={updateName}
-                                onEscape={() => {
-                                  setCurrentlyEditingName(null);
-                                }}
-                                value={props.names[key]}
-                              />
-                            );
-                          } else {
-                            content = (
-                              <Button
-                                width="100%"
-                                onClick={(event) => {
-                                  setCurrentlyEditingName(key);
-                                  event.cancelBubble = true;
-                                  event.stopPropagation();
-                                }}
-                              >
-                                <FitText maxFontSize={12} maxWidth={130}>
-                                  {props.names[key]}
-                                </FitText>
-                              </Button>
-                            );
-                          }
-
-                          return (
-                            <LabeledList.Item
-                              key={key}
-                              label={name.explanation}
-                            >
-                              <Stack fill>
-                                <Stack.Item grow>{content}</Stack.Item>
-
-                                {!!name.can_randomize && (
-                                  <Stack.Item>
-                                    <Button
-                                      icon="dice"
-                                      tooltip="Randomize"
-                                      tooltipPosition="right"
-                                      onClick={() => {
-                                        props.handleRandomizeName(key);
-                                      }}
-                                    />
-                                  </Stack.Item>
-                                )}
-                              </Stack>
-                            </LabeledList.Item>
-                          );
-                        })}
+                    ([group, names], index, collection) => (
+                      <Fragment key={group}>
+                        {names.map(({ key, name }) => (
+                          <LabeledList.Item key={key} label={name.explanation}>
+                            <Stack fill>
+                              <Stack.Item grow>
+                                <Button.Input
+                                  fluid
+                                  value={props.names[key]}
+                                  onCommit={(value) =>
+                                    handleUpdateName(key, value)
+                                  }
+                                />
+                              </Stack.Item>
+                              {!!name.can_randomize && (
+                                <Stack.Item>
+                                  <Button
+                                    icon="dice"
+                                    tooltip="Randomize"
+                                    tooltipPosition="right"
+                                    onClick={() => handleRandomizeName(key)}
+                                  />
+                                </Stack.Item>
+                              )}
+                            </Stack>
+                          </LabeledList.Item>
+                        ))}
 
                         {index !== collection.length - 1 && (
                           <LabeledList.Divider />
                         )}
-                      </>
+                      </Fragment>
                     ),
                   )}
                 </LabeledList>
@@ -156,27 +116,38 @@ export const MultiNameInput = (props: {
       }}
     />
   );
-};
+}
 
-export const NameInput = (props: {
+type NameInputProps = {
   handleUpdateName: (name: string) => void;
   name: string;
   openMultiNameInput: () => void;
-}) => {
-  const [lastNameBeforeEdit, setLastNameBeforeEdit] = useLocalState<
-    string | null
-  >('lastNameBeforeEdit', null);
-  const editing = lastNameBeforeEdit === props.name;
+};
 
-  const updateName = (e, value) => {
+export function NameInput(props: NameInputProps) {
+  const [lastNameBeforeEdit, setLastNameBeforeEdit] = useState<string | null>(
+    null,
+  );
+  const editing = lastNameBeforeEdit === props.name;
+  // tgui-core Input fires onBlur after both Enter and Escape (both blur the
+  // field). Commit once per edit, and never after Escape (which cancels).
+  const committed = useRef(false);
+
+  function updateName(value: string) {
+    if (committed.current) {
+      return;
+    }
+    committed.current = true;
     setLastNameBeforeEdit(null);
     props.handleUpdateName(value);
-  };
+  }
 
+  // Same look as Bee's original NameInput; only the logic above changed.
   return (
     <Button
       captureKeys={!editing}
       onClick={() => {
+        committed.current = false;
         setLastNameBeforeEdit(props.name);
       }}
       width="100%"
@@ -203,18 +174,18 @@ export const NameInput = (props: {
             borderBottom: '2px dotted rgba(255, 255, 255, 0.8)',
           }}
         >
-          {(editing && (
+          {editing ? (
             <Input
               autoSelect
-              onEnter={updateName}
-              onChange={updateName}
               fluid
+              onBlur={(value) => updateName(value)}
               onEscape={() => {
+                committed.current = true;
                 setLastNameBeforeEdit(null);
               }}
               value={props.name}
             />
-          )) || (
+          ) : (
             <FitText maxFontSize={16} maxWidth={130}>
               {props.name}
             </FitText>
@@ -224,7 +195,7 @@ export const NameInput = (props: {
         {/* We only know other names when the server tells us */}
         <ServerPreferencesFetcher
           render={(data) =>
-            data ? (
+            data?.names ? (
               <Stack.Item>
                 <Button
                   as="span"
@@ -263,4 +234,4 @@ export const NameInput = (props: {
       </Stack>
     </Button>
   );
-};
+}

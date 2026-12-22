@@ -59,7 +59,8 @@
 
 	if(loc == H || (in_range(src, H) && isturf(loc)))
 		H.set_machine(src)
-		if(href_list["school"])
+		var/static/list/valid_schools = list(APPRENTICE_DESTRUCTION, APPRENTICE_BLUESPACE, APPRENTICE_ROBELESS, APPRENTICE_HEALING, APPRENTICE_WILDMAGIC)
+		if(href_list["school"] in valid_schools)
 			if(currently_polling_ghosts)
 				to_chat(H, "Already requesting support!")
 				return
@@ -309,7 +310,7 @@
 	spawn_antag(candidate.client, get_turf(src), user.mind)
 	to_chat(user, shatter_msg)
 	to_chat(user, veil_msg)
-	playsound(user.loc, 'sound/effects/glassbr1.ogg', 100, TRUE)
+	playsound(user.loc, 'sound/effects/glass/glassbr1.ogg', 100, TRUE)
 	qdel(src)
 
 /obj/item/antag_spawner/slaughter_demon/spawn_antag(client/chosen_client, turf/forced_turf, datum/mind/user)

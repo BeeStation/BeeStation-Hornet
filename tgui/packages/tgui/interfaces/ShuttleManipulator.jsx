@@ -1,7 +1,14 @@
 import { map } from 'es-toolkit/compat';
+import {
+  Button,
+  Flex,
+  LabeledList,
+  Section,
+  Table,
+  Tabs,
+} from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../backend';
-import { Button, Flex, LabeledList, Section, Table, Tabs } from '../components';
 import { Window } from '../layouts';
 
 export const ShuttleManipulator = (props) => {
@@ -121,7 +128,6 @@ export const ShuttleManipulatorTemplates = (props) => {
             return (
               <Section
                 title={actualTemplate.name}
-                level={2}
                 key={actualTemplate.shuttle_id}
                 buttons={
                   <Button
@@ -167,7 +173,7 @@ export const ShuttleManipulatorModification = (props) => {
     <Section>
       {selected ? (
         <>
-          <Section level={2} title={selected.name}>
+          <Section title={selected.name}>
             {(!!selected.description || !!selected.admin_notes) && (
               <LabeledList>
                 {!!selected.description && (
@@ -184,10 +190,7 @@ export const ShuttleManipulatorModification = (props) => {
             )}
           </Section>
           {existingShuttle ? (
-            <Section
-              level={2}
-              title={'Existing Shuttle: ' + existingShuttle.name}
-            >
+            <Section title={'Existing Shuttle: ' + existingShuttle.name}>
               <LabeledList>
                 <LabeledList.Item
                   label="Status"
@@ -209,9 +212,9 @@ export const ShuttleManipulatorModification = (props) => {
               </LabeledList>
             </Section>
           ) : (
-            <Section level={2} title="Existing Shuttle: None" />
+            <Section title="Existing Shuttle: None" />
           )}
-          <Section level={2} title="Status">
+          <Section title="Status">
             <Button
               content="Preview"
               onClick={() =>

@@ -1,8 +1,8 @@
-import { exhaustiveCheck } from 'common/exhaustive';
-import { BooleanLike } from 'common/react';
+import { Button, Divider, Flex, Stack } from 'tgui-core/components';
+import { exhaustiveCheck } from 'tgui-core/exhaustive';
+import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend, useLocalState } from '../../backend';
-import { Button, Divider, Flex, Stack } from '../../components';
 import { Window } from '../../layouts';
 import { AntagsPage } from './AntagsPage';
 import { PreferencesMenuData } from './data';

@@ -16,12 +16,8 @@
 	pixel_y = -7
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/hacking_guide{
-	pixel_x = -32
-	},
-/obj/structure/sign/poster/contraband/busty_backdoor_xeno_babes_6{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/hacking_guide/directional/west,
+/obj/structure/sign/poster/contraband/busty_backdoor_xeno_babes_6/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "q" = (
@@ -30,10 +26,7 @@
 	dir = 10
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/syndicate_recruitment{
-	pixel_y = -32;
-	pixel_x = 4
-	},
+/obj/structure/sign/poster/contraband/syndicate_recruitment/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "w" = (
@@ -43,9 +36,7 @@
 	},
 /obj/effect/decal/cleanable/cobweb/cobweb2,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/eat{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/eat/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "L" = (
@@ -73,9 +64,7 @@
 	},
 /obj/item/trash/cheesie,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/punch_shit{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/punch_shit/directional/south,
 /obj/machinery/light/very_dim/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)

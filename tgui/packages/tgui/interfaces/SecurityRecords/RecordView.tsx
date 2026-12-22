@@ -8,7 +8,8 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui/components';
+} from 'tgui-core/components';
+import { clamp } from 'tgui-core/math';
 
 import { CharacterPreview } from '../common/CharacterPreview';
 import { EditableText } from '../common/EditableText';
@@ -104,7 +105,6 @@ const RecordInfo = (props) => {
               {name}
             </Table.Cell>
           }
-          wrap
         >
           <LabeledList>
             <LabeledList.Item
@@ -173,11 +173,11 @@ const RecordInfo = (props) => {
                 <RestrictedInput
                   minValue={min_age}
                   maxValue={max_age}
-                  onChange={(_, value) =>
+                  onBlur={(value) =>
                     act('edit_field', {
                       record_ref: record_ref,
                       field: 'age',
-                      value: value,
+                      value: clamp(value, min_age, max_age),
                     })
                   }
                   value={age}

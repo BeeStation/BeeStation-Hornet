@@ -54,7 +54,7 @@
 	. = ..()
 	if(!.)
 		return
-	playsound(loc, "punch", 25, TRUE, -1)
+	playsound(loc, /datum/sound_effect/punch, 25, TRUE, -1)
 	visible_message(
 		span_danger("[user] punches [src]!"), \
 		span_userdanger("You're punched by [user]!"),
@@ -111,15 +111,6 @@
 		// var/damage = rand(user.melee_damage_lower, user.melee_damage_upper) // We don't have melee_damage_lower and melee_damage_upper, kept to make this easier to understand and drop-in in the future
 		return attack_threshold_check(user.melee_damage, user.melee_damage_type)
 
-/mob/living/basic/attack_slime(mob/living/simple_animal/slime/M, list/modifiers)
-	if(..()) //successful slime attack
-		var/damage = 20
-		if(M.is_adult)
-			damage = 30
-		if(M.transformeffects & SLIME_EFFECT_RED)
-			damage *= 1.1
-		return attack_threshold_check(damage)
-
 /mob/living/basic/attack_drone(mob/living/simple_animal/drone/attacking_drone)
 	if(attacking_drone.combat_mode) //No kicking dogs even as a rogue drone. Use a weapon.
 		return
@@ -144,11 +135,6 @@
 		if(actuallydamage)
 			apply_damage(damage, damagetype, blocked = getarmor(null, armorcheck))
 		return TRUE
-
-/mob/living/basic/bullet_act(obj/projectile/Proj, def_zone, piercing_hit = FALSE)
-	apply_damage(Proj.damage, Proj.damage_type)
-	Proj.on_hit(src, 0, piercing_hit)
-	return BULLET_ACT_HIT
 
 /mob/living/basic/ex_act(severity, target, origin)
 	. = ..()

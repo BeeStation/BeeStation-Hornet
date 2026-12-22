@@ -227,7 +227,7 @@
 /datum/record/crew/proc/anonymize_record_info()
 
 	age = 18
-	blood_type = pick(list("A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"))
+	blood_type = pick(list(BLOOD_TYPE_A_PLUS, BLOOD_TYPE_A_MINUS, BLOOD_TYPE_B_PLUS, BLOOD_TYPE_B_MINUS, BLOOD_TYPE_O_PLUS, BLOOD_TYPE_O_MINUS, BLOOD_TYPE_AB_PLUS, BLOOD_TYPE_AB_MINUS))
 	unique_enzymes = "Unknown"
 	gender = "Unknown"
 	medical_notes.Cut()
@@ -317,13 +317,13 @@
 	var/input_name = trim(crime_name, MAX_CRIME_NAME_LEN)
 	if(!input_name && user)
 		to_chat(user, span_warning("You must enter a name for the crime."))
-		playsound(src, 'sound/machines/terminal_error.ogg', 75, TRUE)
+		playsound(src, 'sound/machines/terminal/terminal_error.ogg', 75, TRUE)
 		return FALSE
 
 	var/max = CONFIG_GET(number/maxfine)
 	if(fine_amount > max && user)
 		to_chat(user, span_warning("The maximum fine is [max] credits."))
-		playsound(src, 'sound/machines/terminal_error.ogg', 75, TRUE)
+		playsound(src, 'sound/machines/terminal/terminal_error.ogg', 75, TRUE)
 		return FALSE
 
 	var/input_details

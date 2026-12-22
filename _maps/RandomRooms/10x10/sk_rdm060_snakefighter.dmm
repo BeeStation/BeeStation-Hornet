@@ -6,9 +6,7 @@
 /area/template_noop)
 "b" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/departments/science{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/science/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "d" = (
@@ -23,17 +21,13 @@
 /area/template_noop)
 "h" = (
 /obj/structure/closet/secure_closet/freezer/meat/open,
-/obj/structure/sign/departments/science{
-	pixel_y = 32
-	},
+/obj/structure/sign/departments/science/directional/north,
 /obj/item/knife/kitchen,
 /turf/open/floor/plating,
 /area/template_noop)
 "i" = (
 /obj/structure/cable/yellow,
-/obj/structure/sign/warning{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/directional/south,
 /obj/machinery/power/shieldwallgen/xenobiologyaccess,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -80,9 +74,7 @@
 /turf/open/floor/wood,
 /area/template_noop)
 "s" = (
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "t" = (
@@ -160,7 +152,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "K" = (
-/mob/living/simple_animal/hostile/retaliate/poison/snake,
+/mob/living/basic/snake,
 /turf/open/floor/plating,
 /area/template_noop)
 "L" = (
@@ -196,9 +188,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "V" = (
-/obj/structure/sign/warning{
-	pixel_y = -32
-	},
+/obj/structure/sign/warning/directional/south,
 /obj/machinery/power/shieldwallgen/xenobiologyaccess,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -216,12 +206,9 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "Z" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
-/turf/open/floor/wood{
-	broken = 1
-	},
+/obj/machinery/light/small/directional/north,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/wood,
 /area/template_noop)
 
 (1,1,1) = {"

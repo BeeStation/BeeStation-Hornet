@@ -11,7 +11,8 @@ Regenerative extracts:
 
 /obj/item/slimecross/regenerative/proc/core_effect(mob/living/carbon/human/target, mob/user)
 	SHOULD_CALL_PARENT(TRUE)
-	target.heal_overall_damage(50, 50, 50)
+	target.heal_overall_damage(50, 50)
+	target.stamina.adjust(50)
 	target.adjustToxLoss(-50, forced = TRUE)
 
 /obj/item/slimecross/regenerative/proc/core_effect_before(mob/living/carbon/human/target, mob/user)
@@ -211,11 +212,10 @@ Regenerative extracts:
 	..()
 	if(isslime(target))
 		target.visible_message(span_warning("The [target] suddenly changes color!"))
-		var/mob/living/simple_animal/slime/S = target
-		S.random_colour()
+		var/mob/living/basic/slime/target_slime = target
+		target_slime.set_slime_type()
 	if(isoozeling(target))
 		target.reagents.add_reagent(/datum/reagent/mutationtoxin/jelly,5)
-
 
 /obj/item/slimecross/regenerative/pink
 	colour = SLIME_TYPE_PINK
@@ -279,7 +279,8 @@ Regenerative extracts:
 	if(target == user)
 		return
 	var/mob/living/U = user
-	U.heal_overall_damage(50, 50, 50)
+	U.heal_overall_damage(50, 50)
+	U.stamina.adjust(50)
 	U.adjustToxLoss(-50, forced = TRUE)
 	to_chat(U, span_notice("Some of the milky goo sprays onto you, as well!"))
 

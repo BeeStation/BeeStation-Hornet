@@ -1,23 +1,24 @@
-import { classes } from 'common/react';
 import { storage } from 'common/storage';
+import { useState } from 'react';
 import { createLogger } from 'tgui/logging';
-
-import { useBackend, useLocalState, useSharedState } from '../backend';
 import {
   AnimatedNumber,
   Box,
   Button,
   Divider,
+  Floating,
   Icon,
   Input,
   LabeledList,
-  Popper,
   ProgressBar,
   Section,
   Stack,
   Table,
   Tooltip,
-} from '../components';
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+
+import { useBackend, useLocalState, useSharedState } from '../backend';
 import { formatSiUnit } from '../format';
 import { Window } from '../layouts';
 
@@ -358,7 +359,7 @@ export const ChemDispenser = (_props) => {
     { [id: string]: boolean } | undefined
   >('favourites', undefined);
   const [filters, setFilters] = useSharedState('filters', 0);
-  const [showFilters, setShowFilters] = useLocalState('show_filters', false);
+  const [filterMenuKey, setFilterMenuKey] = useState(0);
 
   let usedFavourites: { [id: string]: boolean } = favourites!;
 
@@ -420,7 +421,6 @@ export const ChemDispenser = (_props) => {
           </Section>
           <Section
             scrollable
-            autofocus
             fill
             title="Recipes"
             className="grow"
@@ -442,23 +442,15 @@ export const ChemDispenser = (_props) => {
                     value={search_term}
                     minWidth="240px"
                     ml={1}
-                    onInput={(_, val) => {
+                    onChange={(val) => {
                       if (val !== search_term) {
                         recipe_list = [];
                         set_search_term(val);
                       }
                     }}
                   />
-                  <Button
-                    icon="arrow-down-short-wide"
-                    color={filters !== 0 && 'green'}
-                    ml={0.5}
-                    onClick={() => {
-                      setShowFilters(!showFilters);
-                    }}
-                  />
-                  <Popper
-                    isOpen={showFilters}
+                  <Floating
+                    key={filterMenuKey}
                     placement="bottom-end"
                     content={
                       <div
@@ -471,7 +463,7 @@ export const ChemDispenser = (_props) => {
                             onClick={() => {
                               recipe_list = [];
                               setFilters(ReactionTags.None);
-                              setShowFilters(false);
+                              setFilterMenuKey(filterMenuKey + 1);
                             }}
                           />
                           <Button
@@ -687,7 +679,15 @@ export const ChemDispenser = (_props) => {
                         </Stack>
                       </div>
                     }
-                  />
+                  >
+                    <div style={{ display: 'inline-block' }}>
+                      <Button
+                        icon="arrow-down-short-wide"
+                        color={filters !== 0 && 'green'}
+                        ml={0.5}
+                      />
+                    </div>
+                  </Floating>
                 </>
               )
             }

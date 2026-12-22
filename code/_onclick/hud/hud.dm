@@ -68,7 +68,7 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 	var/list/floating_actions
 
 	var/atom/movable/screen/healths
-	var/atom/movable/screen/stamina
+	var/atom/movable/screen/stamina/stamina
 	var/atom/movable/screen/healthdoll
 	var/atom/movable/screen/spacesuit
 
@@ -168,6 +168,7 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 
 	screenmob.client.screen = list()
 	screenmob.client.apply_clickcatcher()
+	screenmob.client.apply_parallax()
 
 	var/display_hud_version = version
 	if(!display_hud_version)	//If 0 or blank, display the next hud version
@@ -233,7 +234,6 @@ GLOBAL_LIST_INIT(available_ui_styles, list(
 	screenmob.update_action_buttons(1)
 	reorganize_alerts(screenmob)
 	screenmob.reload_fullscreen()
-	update_parallax_pref(screenmob)
 
 	// ensure observers get an accurate and up-to-date view
 	if (!viewmob)

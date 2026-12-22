@@ -96,7 +96,8 @@
 
 /obj/item/toy/crayon/set_painting_tool_color(chosen_color)
 	. = ..()
-	paint_color = chosen_color
+	// Ends up in paper style attributes, so never trust it to be a colour
+	paint_color = sanitize_hexcolor(chosen_color)
 	update_appearance()
 
 /obj/item/toy/crayon/proc/refill()
@@ -162,12 +163,14 @@
 		ui = new(user, src, "Crayon")
 		ui.open()
 
-/obj/item/toy/crayon/spraycan/AltClick(mob/user)
-	if(has_cap && user.canUseTopic(src, BE_CLOSE, NO_DEXTERITY, FALSE, TRUE))
-		is_capped = !is_capped
-		to_chat(user, span_notice("The cap on [src] is now [is_capped ? "on" : "off"]."))
-		update_icon()
-		ui_update()
+/obj/item/toy/crayon/spraycan/click_alt(mob/user)
+	if(!has_cap)
+		return CLICK_ACTION_BLOCKING
+	is_capped = !is_capped
+	balloon_alert(user, is_capped ? "capped" : "cap removed")
+	update_icon()
+	ui_update()
+	return CLICK_ACTION_SUCCESS
 
 /obj/item/toy/crayon/proc/staticDrawables()
 
@@ -413,7 +416,7 @@
 		fraction /= affected_turfs.len
 	for(var/t in affected_turfs)
 		reagents.expose(t, TOUCH, fraction * volume_multiplier)
-		reagents.trans_to(t, ., volume_multiplier, transfered_by = user)
+		reagents.trans_to(t, ., volume_multiplier, transferred_by = user)
 	check_empty(user)
 
 /obj/item/toy/crayon/attack(mob/M, mob/user)
@@ -424,7 +427,7 @@
 			return
 		var/fraction = min(eaten / reagents.total_volume, 1)
 		reagents.expose(M, INGEST, fraction * volume_multiplier)
-		reagents.trans_to(M, eaten, volume_multiplier, transfered_by = user)
+		reagents.trans_to(M, eaten, volume_multiplier, transferred_by = user)
 		// check_empty() is called during afterattack
 	else
 		..()
@@ -588,6 +591,7 @@
 
 	pre_noise = TRUE
 	post_noise = FALSE
+	interaction_flags_click = NEED_DEXTERITY|NEED_HANDS|ALLOW_RESTING
 
 	var/static/list/spraycan_touch_normally
 
@@ -622,7 +626,7 @@
 	var/used = use_charges(user, 10, FALSE)
 	var/fraction = min(1, used / reagents.maximum_volume)
 	reagents.expose(user, VAPOR, fraction * volume_multiplier)
-	reagents.trans_to(user, used, volume_multiplier, transfered_by = user)
+	reagents.trans_to(user, used, volume_multiplier, transferred_by = user)
 	return OXYLOSS
 
 /obj/item/toy/crayon/spraycan/Initialize(mapload)
@@ -748,7 +752,7 @@
 			return FALSE
 		var/fraction = min(1, . / reagents.maximum_volume)
 		reagents.expose(target, TOUCH, fraction * volume_multiplier)
-		reagents.trans_to(target, ., volume_multiplier, transfered_by = user)
+		reagents.trans_to(target, ., volume_multiplier, transferred_by = user)
 
 		if(pre_noise || post_noise)
 			playsound(user.loc, 'sound/effects/spray.ogg', 5, 1, 5)

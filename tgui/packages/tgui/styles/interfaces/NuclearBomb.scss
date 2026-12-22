@@ -1,21 +1,14 @@
-@use 'sass:color';
-
-@use '../base.scss';
-@use '../colors.scss';
-@use '../functions.scss' as *;
-
-$color-danger: colors.bg(colors.$red) !default;
-$color-caution: colors.bg(colors.$yellow) !default;
-
-$background-beige: hsl(52.3, 40.3%, 84.9%);
+:root {
+  --nuclear-beige: hsl(52.3, 40.3%, 84.9%);
+}
 
 .NuclearBomb__displayBox {
   background-color: hsl(125.6, 100%, 6.3%);
-  border: 0.167em inset $background-beige;
+  border: var(--border-thickness-small) inset var(--nuclear-beige);
   color: hsl(125.4, 97.4%, 44.5%);
   font-size: 2em;
-  font-family: monospace;
-  padding: 0.25em;
+  font-family: var(--font-family-mono);
+  padding: var(--space-s);
 }
 
 .NuclearBomb__Button {
@@ -26,14 +19,15 @@ $background-beige: hsl(52.3, 40.3%, 84.9%);
 }
 
 .NuclearBomb__Button--keypad {
-  background-color: $background-beige;
-  border-color: $background-beige;
+  background-color: var(--nuclear-beige);
+  border-color: var(--nuclear-beige);
   &:hover {
-    background-color: color.adjust(
-      $background-beige,
-      $lightness: 15%
+    background-color: hsl(
+      from var(--nuclear-beige) h s calc(l + var(--adjust-hover))
     ) !important;
-    border-color: color.adjust($background-beige, $lightness: 15%) !important;
+    border-color: hsl(
+      from var(--nuclear-beige) h s calc(l + var(--adjust-hover))
+    ) !important;
   }
 }
 
@@ -44,20 +38,36 @@ $background-beige: hsl(52.3, 40.3%, 84.9%);
 }
 
 .NuclearBomb__Button--E {
-  background-color: $color-caution !important;
-  border-color: $color-caution !important;
+  background-color: hsl(
+    from var(--button-background-caution) h s calc(l - var(--adjust-color))
+  ) !important;
+  border-color: hsl(
+    from var(--button-background-caution) h s calc(l - var(--adjust-color))
+  ) !important;
   &:hover {
-    background-color: color.adjust($color-caution, $lightness: 15%) !important;
-    border-color: color.adjust($color-caution, $lightness: 15%) !important;
+    background-color: hsl(
+      from var(--button-background-caution) h s calc(l + var(--adjust-hover))
+    ) !important;
+    border-color: hsl(
+      from var(--button-background-caution) h s calc(l + var(--adjust-hover))
+    ) !important;
   }
 }
 
 .NuclearBomb__Button--C {
-  background-color: $color-danger !important;
-  border-color: $color-danger !important;
+  background-color: hsl(
+    from var(--button-background-danger) h s calc(l - var(--adjust-color))
+  ) !important;
+  border-color: hsl(
+    from var(--button-background-danger) h s calc(l - var(--adjust-color))
+  ) !important;
   &:hover {
-    background-color: color.adjust($color-danger, $lightness: 15%) !important;
-    border-color: color.adjust($color-danger, $lightness: 15%) !important;
+    background-color: hsl(
+      from var(--button-background-danger) h s calc(l + var(--adjust-hover))
+    ) !important;
+    border-color: hsl(
+      from var(--button-background-danger) h s calc(l + var(--adjust-hover))
+    ) !important;
   }
 }
 

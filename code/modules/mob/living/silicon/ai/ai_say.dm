@@ -157,10 +157,13 @@
 			incorrect_words += word
 
 	if(incorrect_words.len)
-		to_chat(src, span_notice("These words are not available on the announcement system: [english_list(incorrect_words)]."))
+		to_chat(src, span_notice("These words are not available on the announcement system: [html_encode(english_list(incorrect_words))]."))
 		return
 
 	announcing_vox = world.time + VOX_DELAY
+
+	// Anything past the 30th word was never checked
+	message = words.Join(" ")
 
 	log_message("made a vocal announcement with the following message: [message].", LOG_GAME)
 	log_talk(message, LOG_SAY, tag = "VOX Announcement")
@@ -187,14 +190,14 @@
 			if(!is_valid_z_level(ai_turf, player_turf))
 				continue
 
-			player_mob.client?.sound_channel_initial_volumes["[CHANNEL_VOX]"] = 100
+			player_mob.client?.sound_channel_initial_volumes[CHANNEL_VOX] = 100
 
 			var/pref_volume = player_mob.client?.prefs.read_player_preference(/datum/preference/numeric/volume/sound_ai_vox_volume)
 			var/sound/voice = sound(sound_file, wait = TRUE, channel = CHANNEL_VOX, volume = pref_volume)
 			voice.status = SOUND_STREAM
 			SEND_SOUND(player_mob, voice)
 	else
-		only_listener.client?.sound_channel_initial_volumes["[CHANNEL_VOX]"] = 100
+		only_listener.client?.sound_channel_initial_volumes[CHANNEL_VOX] = 100
 
 		var/pref_volume = only_listener.client?.prefs.read_player_preference(/datum/preference/numeric/volume/sound_ai_vox_volume)
 		var/sound/voice = sound(sound_file, wait = TRUE, channel = CHANNEL_VOX, volume = pref_volume)

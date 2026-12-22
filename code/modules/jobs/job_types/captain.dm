@@ -4,7 +4,6 @@
 	department_for_prefs = DEPARTMENT_NAME_CAPTAIN
 	department_head_for_prefs = JOB_NAME_CAPTAIN
 	auto_deadmin_role_flags = DEADMIN_POSITION_HEAD|DEADMIN_POSITION_SECURITY
-	department_head = list("CentCom")
 	supervisors = "Nanotrasen officials and Space law"
 	faction = FACTION_STATION
 	total_positions = 1

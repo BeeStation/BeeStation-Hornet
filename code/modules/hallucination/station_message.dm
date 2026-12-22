@@ -2,7 +2,7 @@
 #define ALERT_BODY(text) ("<br><br>" + span_alert(text) + "<br><br>")
 
 /datum/hallucination/station_message
-	abstract_hallucination_parent = /datum/hallucination/station_message
+	abstract_type = /datum/hallucination/station_message
 	random_hallucination_weight = 1
 
 /datum/hallucination/station_message/start()
@@ -109,7 +109,7 @@
 	if(QDELETED(src))
 		return
 
-	hallucinator.playsound_local(get_turf(hallucinator), 'sound/effects/explosion_distant.ogg', 50, FALSE, pressure_affected = FALSE)
+	hallucinator.playsound_local(get_turf(hallucinator), 'sound/effects/explosion/explosion_distant.ogg', 50, FALSE, pressure_affected = FALSE)
 	qdel(src)
 
 #undef ALERT_TITLE

@@ -1,11 +1,12 @@
-import { BooleanLike } from 'common/react';
-import { classes } from 'common/react';
-import { CSSProperties } from 'react';
+import { ComponentProps, CSSProperties } from 'react';
+import { Box, Button, Flex, NumberInput } from 'tgui-core/components';
+import { BooleanLike } from 'tgui-core/react';
+import { classes } from 'tgui-core/react';
 
 import { useSharedState } from '../../backend';
-import { Box, Button, Flex, NumberInput } from '../../components';
-import { BoxProps } from '../../components/Box';
 import { formatMoney, formatSiUnit } from '../../format';
+
+type BoxProps = ComponentProps<typeof Box>;
 
 export const MATERIAL_KEYS = {
   iron: 'sheet-metal_3',
@@ -66,7 +67,8 @@ const EjectMaterial = (props: {
         minValue={1}
         maxValue={sheets || 1}
         step={1}
-        onDrag={(val) => {
+        tickWhileDragging
+        onChange={(val) => {
           if (Number.isInteger(val)) {
             setRemoveMaterials(val);
           }

@@ -1,6 +1,3 @@
-import { classes } from 'common/react';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -10,7 +7,10 @@ import {
   Section,
   Stack,
   Tooltip,
-} from '../components';
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { DesignBrowser } from './Fabrication/DesignBrowser';
 import { MaterialAccessBar } from './Fabrication/MaterialAccessBar';
@@ -111,7 +111,7 @@ const ReagentBar = () => {
   );
 };
 
-const Recipe = (props: { design: Design; available: MaterialMap }, context) => {
+const Recipe = (props: { design: Design; available: MaterialMap }) => {
   const { act, data } = useBackend<FabricatorData>();
   const availableReagents = loadedReagents(data);
   const canPrint = (amount: number) =>
@@ -124,7 +124,7 @@ const Recipe = (props: { design: Design; available: MaterialMap }, context) => {
         volume * amount > (availableReagents[reagent] || 0),
     );
   const print = (amount: number) =>
-    act('build', { ref: props.design.id, amount });
+    act('build', { ref: props.design.path, amount });
   return (
     <div className="FabricatorRecipe">
       <Tooltip content={props.design.desc} position="right">
@@ -242,9 +242,9 @@ const CustomPrint = (props: { design: Design; available: MaterialMap }) => {
     >
       <Button.Input
         color="transparent"
-        content={`×${max}`}
-        onCommit={(_event, value: string) =>
-          act('build', { ref: props.design.id, amount: value })
+        buttonText={`×${max}`}
+        onCommit={(value: string) =>
+          act('build', { ref: props.design.path, amount: value })
         }
       />
     </div>

@@ -92,14 +92,14 @@
 	return ..()
 
 /*
- * On accidental consumption, 'spend' the ammo, and add in some blackpowder
+ * On accidental consumption, 'spend' the ammo, and add in some gunpowder
  */
 /obj/item/ammo_casing/on_accidental_consumption(mob/living/carbon/victim, mob/living/carbon/user, obj/item/source_item,  discover_after = TRUE)
 	if(BB)
 		BB = null
 		update_icon()
-		victim.reagents?.add_reagent(/datum/reagent/blackpowder, 3)
-		source_item?.reagents?.add_reagent(/datum/reagent/blackpowder, source_item.reagents.total_volume*(2/3))
+		victim.reagents?.add_reagent(/datum/reagent/gunpowder, 3)
+		source_item?.reagents?.add_reagent(/datum/reagent/gunpowder, source_item.reagents.total_volume*(2/3))
 
 	return ..()
 
@@ -142,4 +142,4 @@
 	if(still_warm && T && T.bullet_sizzle)
 		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), src, 'sound/items/welder.ogg', 20, 1), bounce_delay) //If the turf is made of water and the shell casing is still hot, make a sizzling sound when it's ejected.
 	else if(T?.bullet_bounce_sound)
-		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), src, T.bullet_bounce_sound, 60, 1), bounce_delay) //Soft / non-solid turfs that shouldn't make a sound when a shell casing is ejected over them.
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), src, T.bullet_bounce_sound, 20, 1), bounce_delay) //Soft / non-solid turfs that shouldn't make a sound when a shell casing is ejected over them.

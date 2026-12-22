@@ -56,7 +56,7 @@
 		if(H.nutrition > NUTRITION_LEVEL_ALMOST_FULL)
 			H.set_nutrition(NUTRITION_LEVEL_ALMOST_FULL)
 		if(light_amount > 0.2) //if there's enough light, heal
-			H.heal_overall_damage(1,1, 0, BODYTYPE_ORGANIC)
+			H.heal_overall_damage(1, 1, required_bodytype = BODYTYPE_ORGANIC)
 			H.adjustToxLoss(-1)
 			H.adjustOxyLoss(-1)
 
@@ -77,7 +77,7 @@
 				H.Paralyze(100)
 				H.visible_message(span_warning("[H] writhes in pain as [H.p_their()] vacuoles boil."), span_userdanger("You writhe in pain as your vacuoles boil!"), span_italics("You hear the crunching of leaves."))
 				if(prob(80))
-					H.easy_random_mutate(NEGATIVE+MINOR_NEGATIVE)
+					H.easy_random_mutate(NEGATIVE | MINOR_NEGATIVE)
 				else
 					H.easy_random_mutate(POSITIVE)
 				H.random_mutate()

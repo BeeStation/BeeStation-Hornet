@@ -37,9 +37,7 @@
 /area/template_noop)
 "p" = (
 /obj/machinery/power/terminal,
-/obj/machinery/light/small{
-	dir = 4
-	},
+/obj/machinery/light/small/directional/east,
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/ruin/powered)
@@ -88,9 +86,7 @@
 "F" = (
 /obj/structure/rack,
 /obj/item/clothing/mask/gas,
-/obj/structure/sign/warning/vacuum/external{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/vacuum/external/directional/north,
 /obj/item/multitool,
 /turf/open/floor/plating,
 /area/ruin/powered)

@@ -29,19 +29,19 @@
 	var/obj/item/organ/tongue/tongue = get_organ_slot(ORGAN_SLOT_TONGUE)
 	if(isnull(tongue))
 		return "gurgles inquisitively"
-	return tongue.ask_mod || ..()
+	return tongue.temp_ask_mod || tongue.ask_mod || ..()
 
 /mob/living/carbon/human/get_default_yell_verb()
 	var/obj/item/organ/tongue/tongue = get_organ_slot(ORGAN_SLOT_TONGUE)
 	if(isnull(tongue))
 		return "gurgles loudly"
-	return tongue.yell_mod || ..()
+	return tongue.temp_yell_mod || tongue.yell_mod || ..()
 
 /mob/living/carbon/human/get_default_exclaim_verb()
 	var/obj/item/organ/tongue/tongue = get_organ_slot(ORGAN_SLOT_TONGUE)
 	if(isnull(tongue))
 		return "gurgles excitedly"
-	return tongue.exclaim_mod || ..()
+	return tongue.temp_exclaim_mod || tongue.exclaim_mod || ..()
 
 /mob/living/carbon/human/get_voice()
 	if(HAS_TRAIT(src, TRAIT_UNKNOWN_VOICE))

@@ -3,6 +3,7 @@
 	name = "\improper Felinid"
 	id = SPECIES_FELINID
 	examine_limb_id = SPECIES_HUMAN
+	mutantbrain = /obj/item/organ/brain/felinid
 
 	mutant_organs = list(
 		/obj/item/organ/tail/cat = "Cat",
@@ -19,6 +20,9 @@
 	inert_mutation = /datum/mutation/catclaws
 
 	species_height = SPECIES_HEIGHTS(2, 1, 0)
+
+/obj/item/organ/brain/felinid
+	brain_size = 0.8
 
 /datum/species/human/felinid/on_species_gain(mob/living/carbon/C, datum/species/old_species)
 	/*
@@ -99,7 +103,7 @@
 	var/obj/item/organ/ears/cat/cat_ears = human_for_preview.get_organ_by_type(/obj/item/organ/ears/cat)
 	if (cat_ears)
 		cat_ears.color = human_for_preview.hair_color
-		human_for_preview.update_body()
+		human_for_preview.update_hair()
 
 /datum/species/human/felinid/get_species_description()
 	return "Felinids are one of the many types of bespoke genetic \

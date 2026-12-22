@@ -26,7 +26,7 @@
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_MAGIC | MIRROR_PRIDE | ERT_SPAWN | RACE_SWAP | SLIME_EXTRACT
 	species_language_holder = /datum/language_holder/moth
 	inert_mutation = /datum/mutation/strongwings
-	deathsound = 'sound/voice/moth/moth_deathgasp.ogg'
+	deathsound = 'sound/mobs/humanoids/moth/moth_deathgasp.ogg'
 
 	bodypart_overrides = list(
 		BODY_ZONE_HEAD = /obj/item/bodypart/head/moth,
@@ -76,7 +76,7 @@
 	return 'sound/emotes/moth/mothlaugh.ogg'
 
 /datum/species/moth/get_scream_sound(mob/living/carbon/user)
-	return 'sound/voice/moth/scream_moth.ogg'
+	return 'sound/mobs/humanoids/moth/scream_moth.ogg'
 
 /datum/species/moth/on_species_gain(mob/living/carbon/human/H)
 	..()
@@ -114,7 +114,7 @@
 		return
 	H.visible_message(span_notice("[H] begins to hold still and concentrate on weaving a cocoon..."), \
 	span_notice("You begin to focus on weaving a cocoon... (This will take [DisplayTimeText(COCOON_WEAVE_DELAY)] and you must hold still.)"))
-	H.adjustStaminaLoss(20, FALSE) //this is here to deter people from spamming it if they get interrupted
+	H.stamina.adjust(-20, TRUE) //this is here to deter people from spamming it if they get interrupted
 	if(do_after(H, COCOON_WEAVE_DELAY, H, timed_action_flags = IGNORE_HELD_ITEM))
 		if(!ismoth(H))
 			to_chat(H, span_warning("You have lost your mandibles and cannot weave anymore!."))
@@ -189,7 +189,7 @@
 			H.adjustBruteLoss(COCOON_HARM_AMOUNT, FALSE)
 			H.SetSleeping(0, FALSE)
 		H.remove_status_effect(/datum/status_effect/cocooned)
-		H.dna.species.handle_body(H)
+		H.update_eyes()
 		H.forceMove(loc)
 		H.log_message("[key_name(H)] [done_regenerating ? "has emerged" : "was forcefully ejected"] from their cocoon with a nutrition level of [H.nutrition][H.nutrition <= NUTRITION_LEVEL_STARVING ? ", now starving" : ""], (NEWHP: [H.health])", LOG_GAME)
 		if(done_regenerating)

@@ -1,0 +1,261 @@
+2026-12-01:
+  Isaac, grungussuss, ValuedEmployee, Ghommie, KathyRyals, Betacentari:
+  - sound: Added randomized meow and purr sounds for felinids & cats
+  - sound: Felinids & Cats now have their own hiss sound
+  - rscadd: Felinid emotes have a 3 second cooldown, no spamming emotes!
+  - rscadd: Adds a brain size modifier, felinids have smaller brains on average
+  - rscadd: Incapacitated status effect, mainly used to stop active do_afters
+  - balance: Spraying a felinid with water now stops do_afters they might've already
+      started, spray your cat while it's jumping onto a table
+  mrmanlikesbt:
+  - qol: Your view range has been increased from 17x15 to 19x15. Enjoy the two extra
+      rows of tiles on the sides of your screen.
+  - bugfix: Fixed the syndicate lavaland base turret controller not being linked to
+      the base's turrets.
+  - bugfix: Fixed both variants of the syndicate lavaland base being able to spawn
+      alongside each other.
+  - admin: Removed the occasional "NO PARSED BOUNDS!" message sent on game initialization.
+      Nothing was wrong when this happened.
+2026-12-02:
+  ? Ryll/Shaps, Crystalwarrior of Hippiestation, vinylspiders, SmArtKar, MrMelbert,
+    RikuTheKiller, 13spacemen, comma (Baystation12), Kapu1178
+  : - rscadd: Getting shot can now send blood splatters flying from your body that
+        can land on walls/floors/windows/whatever in the environment. Juicy!
+    - rscadd: Flying blood splatters leave a trail of blood.
+    - rscadd: Bullets that hit a mob leave a directional blood splatter behind it,
+        sized by the bullet's damage.
+    - rscadd: Shotgun pellets add up into one bigger blood splatter, and a strong
+        enough blast sprays blood out behind the target. Armor reduces it.
+    - rscadd: Some bloodtypes now have unique behavior, such as liquid electricity
+        blood glowing in the dark and oil not transferring viruses.
+    - rscadd: Non-blood blood now contains DNA, meaning that, for example, Ethereal
+        blood works just fine for making a vaccine in a PANDEMIC machine.
+    - rscadd: Cyborgs and bots can now leave bloody (or oily) tracks if their wheels
+        get stained.
+    - balance: Iron only restores iron-based blood. Stable plasma can now be used
+        to restore oozeling blood. IPCs, Psyphoza, and Dionae require blood transfusion.
+    - balance: blood reagent needs to be injected to refill a mobs blood supply
+    - rscadd: health analyzers recommend the correct transfusion for low blood supply
+    - balance: Blood trails scale directly on your bleed rate now, alongside the old
+        brute damage scaling.
+    - tweak: Execution and gunpoint shots now apply their bonuses to each pellet fired
+        rather than just one
+    - bugfix: fixes a lot of instances of gibs, bodyparts/organs, and blood decals
+        not getting the right forensics data attached to them
+    - bugfix: Blood trails can no longer be used to duplicate blood.
+    - refactor: Refactored all blood decals and a lot of mob blood handling code,
+        report if anything is broken!
+    - refactor: Bloody item overlays no longer use icon procs to generate the overlay
+  mrmanlikesbt:
+  - github: Fixed a flaky disarm unit test
+  mrmanlikesbt, mrman, mr. man:
+  - github: hopefully fixed changelogs not being generated for some PRs
+2026-12-03:
+  Isaac, StrangeWeirdKitten, Necromanceranne, SmArtKar, githubuser4141:
+  - bugfix: Mechs can no longer equip multiple repair droids
+  - balance: Durands and Gygaxes now have one armor slot, HONKS get two
+  - balance: Melee armor modules now provide 20 melee armor. Ranged armor modules
+      now provide 15 bullet and laser armor
+  - balance: Dark Gygax, Marauder, Mauler, and Seraph now have stronger armor by default
+      BUT they cannot equip armor upgrade modules
+  - balance: Armor-piercing projectiles can penetrate mech cockpits and hit pilots,
+      projectiles that completely bypass structures can hit the pilot directly
+  - balance: While in combat mode, melee weapons with enough armor penetration can
+      also damage mech pilots directly,  damage scales with penetration  and is reduced
+      by worn armor
+  - balance: Mounted RCDs now require line of sight to their targets
+  - balance: Reinforced walls take twice as long to deconstruct with an RCD
+  mrmanlikesbt:
+  - bugfix: Fixed hallucinations playing their fake sounds as originating from the
+      that tile you're standing on.
+  - code_imp: Hallucinations now use the abstract_type framework instead of their
+      own snowflaked var.
+  - qol: Added screentips to the cloning pod
+  - sound: Added the cryopod fishtank sound effects to the cloning pod
+  - code_imp: Cleaned up the cloning pod code a bit
+  mrmanlikesbt, NamelessFairy, grungussuss:
+  - qol: Locker screentips are accurate now
+  - qol: Added screentips to posters and signs
+  - sound: Added a lock/unlock sound to secure closets
+  - spellcheck: Standardized the naming conventions for closets/lockers
+  - code_imp: Cleaned up closet & crate code
+  - code_imp: Cleaned up poster/sign code
+  - bugfix: Fixed chemical puffs sometimes not disappearing
+2026-12-06:
+  Isaac, Metekillot, mcbalaam, Synclt21:
+  - rscadd: Ore silos accept sheets from a sheet snatcher, handy for placing materials
+      back inside a destroyed silo
+  - qol: Improved the ore silo interface with searchable logs, machine icons, and
+      clearer machine controls
+  - rscadd: You can now ban individual people from the ore silo, linked to the bank
+      account
+  - qol: Ore silo access changes now have cooldowns to prevent repeated ban toggles
+      and announcement spam
+  - rscadd: The ore silo now gets access to communications, speaking incase someone
+      without proper access attempts to change something important from it
+  - rscadd: If the main ore silo is destroyed a backup will be used as the new main,
+      it'll get access to communications the original silo had
+  - bugfix: The ore silo will no longer spit all materials inside when threatened
+      by deconstructing a mechfab
+  Isaacnml:
+  - bugfix: Xenos stripping items will drop them into the ground instead of placing
+      them into their hands
+  baherain:
+  - rscadd: Added chugging drinks back into the game
+2026-12-07:
+  Isaacnml:
+  - bugfix: ORM now properly tells the ore silo how many materials it smelted
+  - bugfix: ORM attempts to keep track of whoever might've smelted the materials,
+      if it cant figure out who did it'll just say it did it on it's own
+  - bugfix: Lathes properly show who printed what on them
+  - bugfix: Attempting to insert ore directly into an unpowered ORM no longer lets
+      you do it, its powerless
+  - rscadd: Gifts can now roll in the mail pool, ranging from 1st of december to 23rd
+      with a really small chance
+  mrmanlikesbt:
+  - map: A ton of mapped objects now use their directional helpers. If you see any
+      wallmounted things clipping into eachother, please report it on GitHub
+  - map: Fixed posters and other wall mounted things spawning on non-walls during
+      random room generation
+2026-12-09:
+  Isaacnml:
+  - bugfix: Ore silo should connect itself to other machines more reliably roundstart
+  - bugfix: Bee are no longer invisible
+  PatienceStPim:
+  - bugfix: You can now get food buffs from crafted sushi
+2026-12-11:
+  Baherain:
+  - rscadd: Added great kilt.
+  - rscadd: Added tam o' shanter hat.
+  - tweak: made the kilt able to be worn casually.
+  - image: added great kilt, tam o' shanter, and casual versions of the kilts.
+  - code_imp: added kilt and new items to loadout
+  PatienceStPim, Jacquerel, DATA-xPUNGED:
+  - rscadd: Added croissants
+  - rscadd: Butter can now be sliced
+  - tweak: Most recipes use butter slices instead of a stick of butter
+  VmpOS2NHSkhkejA9:
+  - bugfix: fixed mech movement, lights and equipment consuming and producing 1/10th
+      of the intended amount of cell charge.
+2026-12-12:
+  VmpOS2NHSkhkejA9:
+  - map: The engineering protolathe and circuit imprinter now has a dedicated room
+      on every map except kilo and echo, not just meta, fland and delta. The boxstation
+      engineering lobby has been reworked to make room for this.
+  - balance: The engineering protolathe and circuit imprinter rooms now require tech
+      storage access to access. This notably forbids security officers assigned to
+      the department from accessing them freely.
+  - balance: Atmospheric technicians now have tech storage access by default.
+  ? rkz, Profakos, strandsofivy, Jacquerel, tralezab, timothymtorres, MTandi, Wallemations,
+    StrangeWeirdKitten, BobDABuilder9001, 00-Steven, Gboster-0, lelandkemble, ArcaneMusic,
+    mrmanlikesbt
+  : - rscadd: converts slimes to basic mobs. they use basic mob ai controllers
+    - rscadd: slimes stored in a xenobio console are held in stasis
+    - refactor: slimes now leech and have their attacks as status effects, which "slime"
+        the target. Slime can be washed off to clear it, or goes away over time
+    - rscadd: adds new slime sprites. slimes now show if they have been harvested
+        from on sprite
+    - refactor: removed need for attack_slime() proc
+    - rscadd: placing a monkey into a pen through xenobio console will mark it as
+        priority "food" for slimes within
+    - bugfix: live slimes stuffed into the slime processor crawl back out instead
+        of being ground up
+    - qol: Monkey cube boxes can now be used on xenobio consoles
+2026-12-15:
+  Fronsis:
+  - tweak: The GPS (Global Positioning System) had their size changed to TINY it can
+      now fit inside boxes!
+  Programs-The-Station:
+  - tweak: Reworked Bureaucratic Overflow event.
+  Tsar-Salat:
+  - rscdel: removes pituitary disruption symptom. no more exponentially growing mobs
+  mrmanlikesbt, Aylong:
+  - refactor: All TGUI styles have been migrated to use CSS variables. If any TGUI
+      panels look wrong, please make a bug report on GitHub.
+  - code_imp: Fixed the TGUI build throwing warnings on master.
+  - bugfix: TGUI panels should flash white less.
+  - bugfix: Fixed the tabs in the game preferences menu not working.
+  mrmanlikesbt, Rhials, tralezab, lessthnthree, Ikalpo, YesterdaysPromise, SmArtKar:
+  - rscadd: Added a new admin only event to spawn a dark matt-eor.
+  - rscadd: Added the stray meteor event. As the name implies, a single meteor will
+      hit the station as apposed to the 20 in a full wave.
+  - rscadd: 'Added five new meteor types: cluster, bananium, bluespace, carp, and
+      EMP.'
+  - rscadd: Added the Space Changeling dynamic ruleset.
+  - balance: The uranium meteor now creates radioactive goop where it hits instead
+      of just causing a one time radiation pulse.
+  - sound: Organized a few voice related sound files.
+  - image: The Halloween meteor now has its own sprite instead of just being an up-scaled
+      pumpkin.
+  - bugfix: Fixed the meteor wave events displaying an incorrect meteor arrival time
+      to the crew.
+  - bugfix: Fixed issues with falling meteors (these are admin only).
+  - bugfix: Fixed a runtime when dynamic spawned spiders.
+  - bugfix: Fixed a mod link harddel.
+2026-12-16:
+  mrmanlikesbt:
+  - bugfix: Fixed the biogenerator UI
+  - qol: Biogenerators can now print reagents in quantities of 1u instead of 10u at
+      a time.
+  rkz:
+  - bugfix: Fixed various HTML exploits
+2026-12-17:
+  mrmanlikesbt, kugamo, Time-Green, LemonInTheDark, Holoo-1, Maia-J, SmArtKar:
+  - rscadd: Added an option for rendering space parallax with old space sprites (the
+      ones from before we invented parallax).
+  - image: The lavaland and icemoon parallax background have a new sprite.
+  - bugfix: Parallax should be considerably smoother now.
+  - bugfix: Fixed various small issues with parallax.
+  - refactor: Cleaned up parallax code.
+  - config: Since parallax has been greatly optimized, the parallax pop performance
+      config settings have been disabled.
+2026-12-18:
+  VmpOS2NHSkhkejA9:
+  - bugfix: fixed missing engi-vend and engi-drobe on boxstation
+2026-12-20:
+  Tsar-Salat:
+  - code_imp: bars additional mobs from being added with a /mob/living/simple_animal/
+      typepath. All future mobs are intended to be using the /mob/living/basic/ typepath
+  mrmanlikesbt, jlsnow301, Aylong, tontyGH, hry-gh:
+  - rscadd: Several OOC UIs have been updated to use a generic BeeStation theme.
+  - refactor: Inputs in TGUI windows have been refactored to be faster
+  - refactor: The vast majority of TGUI components now use the ones from tgui-core.
+      Because of this, some components will likely look a little bit different.
+  - bugfix: Fixed black squares sometimes appearing on TGUI windows
+  - bugfix: Fixed heads of staff not appearing at the top of their departments on
+      the job preference menu
+  - qol: Chat tabs are now scrollable if you happen to have a ton. Previously they
+      would all just get squished
+  - qol: The TGUI kitchen sink has been turned into a data explorer. This is only
+      relevant to coders.
+  - code_imp: Removed unused TGUI tools- tgui-sonar and tgui-bench
+  ro5490:
+  - rscadd: Hostile statues can now stalk and ambush isolated victims.
+  - rscadd: Statues can now pry open airlocks to reach their prey.
+  - rscadd: Security cameras can observe statues, but statues can temporarily disrupt
+      their feeds.
+  - rscadd: Prolonged exposure to statues can cause escalating hallucinations.
+  - tweak: Improved statue pathfinding, target selection and pursuit behaviour.
+  - tweak: Statues can now relocate to unseen locations and escape lockers.
+  - balance: Improved statue blindness and camera disruption abilities.
+2026-12-21:
+  TemporalOroboros, Thalpy, spessbro, LemonInTheDark, Iamgoofball, SyncIt21, SmArtKar, MrMelbert:
+  - balance: Reagent effects now scale with the volume metabolized, so slower metabolism
+      (e.g. cybernetic organs) gives weaker effects and faster metabolism gives stronger
+      ones.
+  - bugfix: You can no longer create non-synthesizable chemicals with bees.
+  - bugfix: Plumbing machinery keeps consistent volumes throughout its operation.
+  - bugfix: Reagents sucked back out of a mob no longer lose some of their properties.
+  - bugfix: Reagent exposure uses correct volumes. Injecting blood no longer raises
+      it exponentially and stops at max levels. Repeated exposure has diminishing
+      effects.
+  - bugfix: Probability-based reagent effects now scale correctly.
+  - refactor: Reagent code has been heavily refactored. Report any bugs on GitHub.
+  VmpOS2NHSkhkejA9:
+  - bugfix: chameleon and voice modulator masks change your say verbs and speech spans
+      again.
+  - tweak: chameleon masks can no longer mimic snail or abductor tongues.
+  - qol: examining a chameleon mask tells you what it will change your say verb to.
+  mrmanlikesbt:
+  - github: Node has been updated from v22 to v26.
+  - bugfix: Fixed ants being duplicated when splashing them on a turf

@@ -1,7 +1,5 @@
-@use './ntos-colors.scss' with (
-  $ntos-color: hsl(0, 0%, 9.8%)
-);
+@use './ntos-colors.scss';
 
-.theme-ntos-dark {
-  @include ntos-colors.theme-ntos;
+.theme-ntos-dark:root {
+  @include ntos-colors.theme-ntos($color: hsl(0, 0%, 9.8%));
 }

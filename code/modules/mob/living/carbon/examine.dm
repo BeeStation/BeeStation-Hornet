@@ -37,9 +37,6 @@
 			// since this is relatively important and giving it space makes it easier to read
 			ADD_NEWLINE_IF_NECESSARY(.)
 
-			if(suiciding)
-				. += span_warning("[t_He] appear[p_s()] to have committed suicide... there is no hope of recovery.")
-
 			. += generate_death_examine_text()
 
 	//Status effects
@@ -136,6 +133,11 @@
 				. += span_hypnophrase("[t_He] [t_is] plump and delicious looking - Like a fat little piggy. A tasty piggy.")
 			else
 				. += "<b>[t_He] [t_is] quite chubby.</b>"
+	if(!appears_dead)
+		if(HAS_TRAIT(src, TRAIT_EXHAUSTED))
+			. += span_warning("[t_He] look[p_s()] exhausted.")
+		else if(stamina.current < stamina.maximum * STAMINA_EXHAUSTION_WARNING_MODIFIER && !HAS_TRAIT(src, TRAIT_NOBREATH))
+			. += span_notice("[t_He] [t_is] breathing heavily.")
 	switch(disgust)
 		if(DISGUST_LEVEL_GROSS to DISGUST_LEVEL_VERYGROSS)
 			. += "[t_He] look[p_s()] a bit grossed out."
@@ -144,7 +146,7 @@
 		if(DISGUST_LEVEL_DISGUSTED to INFINITY)
 			. += "[t_He] look[p_s()] extremely disgusted."
 
-	var/apparent_blood_volume = blood_volume
+	var/apparent_blood_volume = CAN_HAVE_BLOOD(src) ? get_blood_volume(apply_modifiers = TRUE) : BLOOD_VOLUME_NORMAL
 	if(HAS_TRAIT(src, TRAIT_USES_SKINTONES) && ishuman(src))
 		var/mob/living/carbon/human/human_us = src // gross istypesrc but easier than refactoring even further for now
 		if(human_us.skin_tone == "albino")
@@ -255,20 +257,30 @@
 
 	return examine_list.Join("<br>")
 
-/// Returns death message for mob examine text
-/mob/living/carbon/proc/generate_death_examine_text()
+#define DEATH_EXAMINE_TEXT(p_they,p_are) "[p_they] [p_are] limp and unresponsive; there are no signs of life"
+
+/mob/living/proc/generate_death_examine_text()
 	var/t_He = p_They()
 	var/t_his = p_their()
 	var/t_is = p_are()
 
 	if(suiciding)
-		return span_warning("[t_He] appear[p_s()] to have committed suicide... there is no hope of recovery.")
-	if(get_organ_by_type(/obj/item/organ/brain) && !key && !get_ghost(FALSE, TRUE))
-		return span_deadsay("[t_He] [t_is] limp and unresponsive; there are no signs of life and [t_his] soul has departed...")
+		return span_deadsay("[t_He] appear[p_s()] to have committed suicide... there is no hope of recovery.")
+	if(!key && !get_ghost(FALSE, TRUE))
+		return span_deadsay(DEATH_EXAMINE_TEXT(t_He,t_is) + " and [t_his] soul has departed...")
 	else if(!client && key)
-		return span_deadsay("[t_He] [t_is] limp and unresponsive; there are no signs of life and [t_his] soul seems distant, it may return soon...")
+		return span_deadsay(DEATH_EXAMINE_TEXT(t_He,t_is) + " and [t_his] soul seems distant, it may return soon...")
 	else
-		return span_deadsay("[t_He] [t_is] limp and unresponsive; there are no signs of life...")
+		return span_deadsay(DEATH_EXAMINE_TEXT(t_He,t_is) + "...")
+
+/// Returns death message for mob examine text
+/mob/living/carbon/generate_death_examine_text()
+	if(!get_organ_by_type(/obj/item/organ/brain))
+		return span_deadsay(DEATH_EXAMINE_TEXT(p_They(),p_are()) + " and [p_their()] soul is elsewhere...")
+
+	return ..()
+
+#undef DEATH_EXAMINE_TEXT
 
 /// Returns a list of "damtype" => damage description based off of which bodypart description is most common
 /mob/living/carbon/proc/get_harm_descriptors()
@@ -296,8 +308,13 @@
 	//gloves
 	if(gloves && !(obscured_slots & HIDEGLOVES) && !HAS_TRAIT(gloves, TRAIT_EXAMINE_SKIP))
 		. += "[t_He] [t_has] [gloves.examine_title(user)] on [t_his] hands."
-	else if(GET_ATOM_BLOOD_DNA_LENGTH(src) && num_hands)
-		. += span_warning("[t_He] [t_has] [num_hands > 1 ? "" : "a"] blood-stained hand[num_hands > 1 ? "s" : ""]!")
+	else if(GET_ATOM_BLOOD_DECAL_LENGTH(src) && num_hands)
+		var/list/blood_stains = GET_ATOM_BLOOD_DECALS(src)
+		var/datum/blood_type/blood_type = blood_stains[blood_stains[length(blood_stains)]]
+		var/blood_descriptor = "blood"
+		if(istype(blood_type))
+			blood_descriptor = LOWER_TEXT(blood_type.get_blood_name())
+		. += span_warning("[t_He] [t_has] [num_hands > 1 ? "" : "a "][blood_descriptor]-stained hand[num_hands > 1 ? "s" : ""]!")
 	//handcuffed?
 	if(handcuffed)
 		var/cables_or_cuffs = istype(handcuffed, /obj/item/restraints/handcuffs/cable) ? "restrained with cable" : "handcuffed"
@@ -382,7 +399,7 @@
 	//gloves
 	if(gloves && !(obscured_slots & HIDEGLOVES) && !HAS_TRAIT(gloves, TRAIT_EXAMINE_SKIP))
 		. += "[t_He] [t_has] [gloves.examine_worn_title(src, user)] on [t_his] hands."
-	else if(GET_ATOM_BLOOD_DNA_LENGTH(src) || blood_in_hands)
+	else if(GET_ATOM_BLOOD_DECAL_LENGTH(src) || blood_in_hands)
 		if(num_hands)
 			. += span_warning("[t_He] [t_has] [num_hands > 1 ? "" : "a "]blood-stained hand[num_hands > 1 ? "s" : ""]!")
 	//handcuffed?

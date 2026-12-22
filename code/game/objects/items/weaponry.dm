@@ -421,7 +421,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 
 /obj/item/switchblade/attack_self(mob/user)
 	extended = !extended
-	playsound(src.loc, 'sound/weapons/batonextend.ogg', 50, 1)
+	playsound(src.loc, 'sound/items/baton/batonextend.ogg', 50, 1)
 	if(extended)
 		force = extended_force
 		w_class = WEIGHT_CLASS_NORMAL
@@ -864,7 +864,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	. = ..()
 	strong_against = typecacheof(list(
 		/mob/living/simple_animal/hostile/poison/bees,
-		/mob/living/simple_animal/butterfly,
+		/mob/living/basic/butterfly,
 		/mob/living/basic/cockroach,
 		/obj/item/queen_bee,
 	))
@@ -992,7 +992,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	desc = "Slap my hand."
 	icon_state = "latexballon"
 	inhand_icon_state = "nothing"
-	hitsound = 'sound/weapons/punchmiss.ogg'
+	hitsound = 'sound/weapons/punch/punchmiss.ogg'
 	force = 0
 	throwforce = 0
 	item_flags = DROPDEL | ABSTRACT | ISWEAPON
@@ -1006,12 +1006,12 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 		user.visible_message("[user] and [target] high five!", span_notice("You high five with [target]!"), span_italics("You hear a slap!"))
 		user.do_attack_animation(target)
 		target.do_attack_animation(user)
-		playsound(src, 'sound/weapons/punch2.ogg', 50, 0)
+		playsound(src, 'sound/weapons/punch/punch2.ogg', 50, 0)
 		qdel(src)
 		qdel(downlow)
 	else
 		user.visible_message("[user] is left hanging by [target].", span_notice("[target] leaves you hanging."))
-		playsound(src, 'sound/weapons/punchmiss.ogg', 50, 0)
+		playsound(src, 'sound/weapons/punch/punchmiss.ogg', 50, 0)
 
 /obj/item/club
 	name = "Billy club"
@@ -1029,6 +1029,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	custom_price = 100
 	var/breakforce = 30
 	var/stamforce = 15
+	stamina_damage = 0
 
 /obj/item/club/attack(mob/living/M, mob/living/user)
 	if(ishuman(M))
@@ -1056,7 +1057,7 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 		last_force_string_check = force
 		return ..()
 
-/obj/item/club/set_force_string()
+/obj/item/club/force2text()
 	// If we do need to calculate the new force string, make sure we are using the original force
 	force = initial(force)
 	return ..()

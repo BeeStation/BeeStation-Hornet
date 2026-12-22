@@ -11,7 +11,7 @@
 	sexes = FALSE
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_MAGIC | MIRROR_PRIDE | ERT_SPAWN | RACE_SWAP
 	species_language_holder = /datum/language_holder/psyphoza
-	exotic_blood = /datum/reagent/drug/mushroomhallucinogen
+	exotic_bloodtype = BLOOD_TYPE_SPORE
 	allow_numbers_in_name = TRUE
 	inert_mutation = /datum/mutation/spores
 
@@ -48,11 +48,11 @@
 	. = ..()
 	if(. & COMSIG_MOB_STOP_REAGENT_CHECK)
 		return
-	if(istype(chem, /datum/reagent/drug) && H.blood_volume < BLOOD_VOLUME_NORMAL)
-		H.blood_volume += chem.volume * 15
+	if(istype(chem, /datum/reagent/drug) && H.get_blood_volume() < BLOOD_VOLUME_NORMAL)
+		H.adjust_blood_volume(chem.volume * 15)
 
 /datum/species/psyphoza/get_scream_sound(mob/living/carbon/user)
-	return pick('sound/voice/psyphoza/psyphoza_scream_1.ogg', 'sound/voice/psyphoza/psyphoza_scream_2.ogg')
+	return pick('sound/mobs/humanoids/psyphoza/psyphoza_scream_1.ogg', 'sound/mobs/humanoids/psyphoza/psyphoza_scream_2.ogg')
 
 /datum/species/psyphoza/primary_species_action()
 	. = ..()
@@ -267,6 +267,8 @@
 /atom/movable/screen/fullscreen/blind/psychic/Initialize(mapload)
 	. = ..()
 	cycle_textures()
+	unique_filters()
+	color = origin_color
 
 //Copied code, it'll be fine
 /atom/movable/screen/fullscreen/blind/psychic/proc/cycle_textures()
@@ -287,11 +289,6 @@
 	if(texture_index >= 4)
 		texture_index = 1
 
-/atom/movable/screen/fullscreen/blind/psychic/Initialize(mapload)
-	. = ..()
-	unique_filters()
-	color = origin_color
-
 /atom/movable/screen/fullscreen/blind/psychic/proc/unique_filters()
 	filters += filter(type = "radial_blur", size = 0.0125)
 
@@ -308,7 +305,7 @@
 	icon = 'icons/hud/fullscreen/psychic.dmi'
 	render_target = ""
 	plane = FULLSCREEN_PLANE
-	layer = 4.1
+	layer = BLIND_LAYER + 0.1
 	///Index for visual setting - Useful if we add more presets
 	var/visual_index = 1
 	///Index for texture setting - Useful if we add more presets
@@ -316,8 +313,8 @@
 
 /atom/movable/screen/fullscreen/blind/psychic_highlight/Initialize(mapload)
 	. = ..()
-	filters += filter(type = "alpha", render_source = GAME_PLANE_RENDER_TARGET)
-	filters += filter(type = "alpha", render_source = ANTI_PSYCHIC_PLANE_RENDER_TARGET, flags = MASK_INVERSE)
+	filters += filter(type = "alpha", render_source = "*GAME_PLANE_RENDER_TARGET")
+	filters += filter(type = "alpha", render_source ="*ANTI_PSYCHIC_PLANE_RENDER_TARGET", flags = MASK_INVERSE)
 	filters += filter(type = "alpha", render_source = "psychic_mask")
 	filters += filter(type = "bloom", size = 2, threshold = rgb(85,85,85))
 	filters += filter(type = "radial_blur", size = 0.0125)
@@ -428,7 +425,7 @@
 	if(isnull(psychic_overlay))
 		set_psychic_overlay(owner?.screens["psychic_highlight"])
 	if(isnull(blind_overlay)) // The blind overlay given by our eyes
-		set_blind_overlay(owner?.screens["blind"])
+		set_blind_overlay(owner?.screens["blindness"])
 
 	psychic_overlay?.cycle_textures()
 	blind_overlay?.cycle_textures()

@@ -530,9 +530,7 @@
 /obj/machinery/computer/crew{
 	dir = 1
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "Tp" = (
@@ -586,9 +584,7 @@
 /obj/machinery/atmospherics/pipe/smart/simple/orange/hidden{
 	dir = 4
 	},
-/obj/structure/sign/poster/official/random{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/official/random/directional/south,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "Vm" = (
@@ -637,9 +633,7 @@
 /obj/item/storage/firstaid/o2,
 /obj/item/clothing/mask/breath,
 /obj/item/tank/internals/emergency_oxygen,
-/obj/structure/sign/poster/official/random{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/official/random/directional/west,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/arrival)
 "Xp" = (

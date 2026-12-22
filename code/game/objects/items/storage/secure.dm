@@ -107,8 +107,9 @@
 				cut_overlays()
 				code = null
 				atom_storage.hide_contents(usr)
-			else
-				code += "[sanitize_text(href_list["type"])]"
+			else if(href_list["type"] in list("0", "1", "2", "3", "4", "5", "6", "7", "8", "9"))
+				// The code is printed raw on the keypad window, so only take digits
+				code += href_list["type"]
 				if (length(code) > 5)
 					code = "ERROR"
 		add_fingerprint(usr)
@@ -129,7 +130,7 @@
 	righthand_file = 'icons/mob/inhands/equipment/case_righthand.dmi'
 	desc = "A large briefcase with a digital locking system."
 	force = 8
-	hitsound = "swing_hit"
+	hitsound = /datum/sound_effect/swing_hit
 	throw_speed = 2
 	throw_range = 4
 	w_class = WEIGHT_CLASS_BULKY

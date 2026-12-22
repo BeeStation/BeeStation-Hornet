@@ -23,7 +23,7 @@
 		ui.open()
 
 /datum/crew_manifest/ui_static_data(mob/user)
-	var/static/list/ordering = list_to_assoc_index(flatten_list(GLOB.id_to_hud))
+	var/static/list/ordering = list_to_assoc_index(assoc_to_values(GLOB.id_to_hud))
 	return list(
 		"command" = list(
 			"name" = "Command",
@@ -37,7 +37,7 @@
 /datum/crew_manifest/ui_data(mob/user)
 	var/user_theme = null
 	if(isdead(user))
-		user_theme = "generic"
+		user_theme = "generic-yellow"
 	return list("manifest" = GLOB.manifest.get_manifest(), "user_theme" = user_theme)
 
 /datum/crew_manifest/ui_assets(mob/user)

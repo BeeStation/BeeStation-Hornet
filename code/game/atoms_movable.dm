@@ -561,9 +561,6 @@
 					setDir(first_step_dir)
 				else if(!inertia_moving)
 					newtonian_move(direct)
-			// We're done moving, update our parallax now
-			for(var/mob/client_mob as anything in important_recursive_contents?[RECURSIVE_CONTENTS_CLIENT_MOBS])
-				SSparallax.update_client_parallax(client_mob.client)
 			moving_diagonally = 0
 			return
 
@@ -1144,6 +1141,11 @@
 	animate(attack, alpha = 175, transform = copy_transform.Scale(0.75), pixel_x = 0, pixel_y = 0, time = 0.3 SECONDS)
 	animate(time = 0.1 SECONDS)
 	animate(alpha = 0, time = 0.3 SECONDS, easing = CIRCULAR_EASING|EASE_OUT)
+
+/mob/do_item_attack_animation(atom/attacked_atom, visual_effect_icon, obj/item/used_item)
+	if(used_item && !visual_effect_icon && animate_interact(attacked_atom, INTERACT_GENERIC, used_item))
+		return
+	return ..()
 
 /// Common proc used by painting tools like spraycans and palettes that can access the entire 24 bits color space.
 /obj/item/proc/pick_painting_tool_color(mob/user, default_color)

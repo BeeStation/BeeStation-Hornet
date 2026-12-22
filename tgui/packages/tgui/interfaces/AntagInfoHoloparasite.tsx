@@ -1,4 +1,3 @@
-import { useBackend, useLocalState } from '../backend';
 import {
   BlockQuote,
   Box,
@@ -7,11 +6,13 @@ import {
   Flex,
   Icon,
   LabeledList,
-  RadarChart,
   Section,
   Stack,
   Tabs,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend, useLocalState } from '../backend';
+import { RadarChart } from '../components';
 import { Window } from '../layouts';
 import {
   Ability,
@@ -318,7 +319,7 @@ const StatBox = (props: {
   const { data } = useBackend<Info>();
   const { name, description, value } = props;
   return (
-    <Flex inline width="300px" mx={0.25} px={1}>
+    <Flex inlineFlex width="300px" mx={0.25} px={1}>
       <Flex.Item>
         <Box>
           <Section width="300px" title={name} className="candystripe">
@@ -597,7 +598,7 @@ const LesserAbilitiesSection = (_props) => {
 
 const AbilitiesSection = () => {
   return (
-    <Stack fill grow>
+    <Stack fill>
       <Stack.Item width="50%">
         <Stack vertical>
           <Stack.Item>
@@ -621,7 +622,7 @@ export const AntagInfoHoloparasite = () => {
       <Window.Content scrollable>
         <Stack fill vertical>
           <Stack.Item height="200px">
-            <Stack fill grow>
+            <Stack fill>
               <Stack.Item grow width="40%">
                 <BasicInfo />
               </Stack.Item>

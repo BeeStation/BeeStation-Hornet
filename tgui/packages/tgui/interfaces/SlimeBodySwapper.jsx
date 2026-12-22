@@ -1,5 +1,6 @@
+import { Box, Button, LabeledList, Section } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Box, Button, LabeledList, Section } from '../components';
 import { Window } from '../layouts';
 
 export const BodyEntry = (props) => {
@@ -24,7 +25,6 @@ export const BodyEntry = (props) => {
           {body.name}
         </Box>
       }
-      level={2}
       buttons={
         <Button
           content={occupiedMap[body.occupied]}

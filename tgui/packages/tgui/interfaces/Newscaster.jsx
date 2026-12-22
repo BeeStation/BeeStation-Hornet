@@ -6,10 +6,7 @@
  * @license MIT
  */
 
-import { decodeHtmlEntities } from 'common/string';
 import { marked } from 'marked';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   BlockQuote,
   Box,
@@ -23,8 +20,11 @@ import {
   Section,
   Stack,
   Tabs,
-  TextArea,
-} from '../components';
+} from 'tgui-core/components';
+import { decodeHtmlEntities } from 'tgui-core/string';
+
+import { useBackend, useLocalState } from '../backend';
+import { TextArea } from '../components';
 import { sanitizeText } from '../sanitize';
 import { BountyBoardContent } from './BountyBoard';
 
@@ -109,7 +109,7 @@ const NewscasterChannelModal = ({ header, submit_content, override_bg }) => {
                 id="create_channel_name"
                 width="100%"
                 maxLength={42}
-                onChange={(e, name) =>
+                onBlur={(name) =>
                   act('setChannelName', {
                     channeltext: name,
                   })
@@ -155,7 +155,7 @@ const NewscasterChannelModal = ({ header, submit_content, override_bg }) => {
                 height="150px"
                 width="100%"
                 maxLength={512}
-                onChange={(e, desc) =>
+                onBlur={(desc) =>
                   act('setChannelDesc', {
                     channeldesc: desc,
                   })
@@ -249,7 +249,7 @@ const NewscasterCommentCreation = (props) => {
             backgroundColor="black"
             textColor="white"
             maxLength={512}
-            onChange={(e, comment) =>
+            onBlur={(comment) =>
               act('setCommentBody', {
                 commenttext: comment,
               })

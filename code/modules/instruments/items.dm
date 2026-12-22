@@ -47,7 +47,7 @@
 	desc = "A wooden musical instrument with four strings and a bow. \"The devil went down to space, he was looking for an assistant to grief.\""
 	icon_state = "violin"
 	inhand_icon_state = "violin"
-	hitsound = "swing_hit"
+	hitsound = /datum/sound_effect/swing_hit
 	allowed_instrument_ids = "violin"
 
 /obj/item/instrument/violin/golden
@@ -310,6 +310,6 @@
 	attack_verb_simple = list("flutter", "flap")
 	w_class = WEIGHT_CLASS_TINY
 	force = 0
-	hitsound = 'sound/voice/moth/scream_moth.ogg'
+	hitsound = 'sound/mobs/humanoids/moth/scream_moth.ogg'
 	custom_price = 237
 	custom_premium_price = 237

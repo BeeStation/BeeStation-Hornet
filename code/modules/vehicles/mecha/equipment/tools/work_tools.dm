@@ -7,7 +7,7 @@
 	desc = "Equipment for engineering exosuits. Lifts objects and loads them into cargo."
 	icon_state = "mecha_clamp"
 	equip_cooldown = 15
-	energy_drain = 10
+	energy_drain = 100 WATT
 	tool_behaviour = TOOL_RETRACTOR
 	range = MECHA_MELEE
 	toolspeed = 0.8
@@ -234,7 +234,7 @@
 	desc = "An exosuit-mounted Rapid Construction Device."
 	icon_state = "mecha_rcd"
 	equip_cooldown = 10
-	energy_drain = 250
+	energy_drain = 2.5 KILOWATT
 	range = MECHA_MELEE|MECHA_RANGED
 	item_flags = NO_MAT_REDEMPTION | ISWEAPON
 	///determines what we'll so when clicking on a turf
@@ -289,6 +289,8 @@
 		target = get_turf(target)
 	if(!action_checks(target) || get_dist(chassis, target)>3 || istype(target, /turf/open/space/transit))
 		return
+	if(!(target in view(3, get_turf(chassis))))
+		return
 	playsound(chassis, 'sound/machines/click.ogg', 50, 1)
 
 	switch(mode)
@@ -296,7 +298,7 @@
 			to_chat(source, "[icon2html(src, source)][span_notice("Deconstructing [target]...")]")
 			if(iswallturf(target))
 				var/turf/closed/wall/W = target
-				if(!do_after_cooldown(W, source))
+				if(!do_after_cooldown(W, source, delay_multiplier = istype(W, /turf/closed/wall/r_wall) ? RCD_RWALL_DELAY_MULT : 1))
 					return
 				W.ScrapeAway(flags = CHANGETURF_INHERIT_AIR)
 			else if(isfloorturf(target))
@@ -328,7 +330,7 @@
 					return
 				var/obj/machinery/door/airlock/T = new /obj/machinery/door/airlock(target)
 				T.autoclose = TRUE
-				playsound(target, 'sound/effects/sparks2.ogg', 50, TRUE)
+				playsound(target, 'sound/effects/sparks/sparks2.ogg', 50, TRUE)
 	chassis.spark_system.start()
 	playsound(target, 'sound/items/deconstruct.ogg', 50, TRUE)
 	return ..()

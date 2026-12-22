@@ -8,6 +8,11 @@
 	integrity_failure = 0.4
 	custom_price = 20 // Basic costum price for clothing. If it does not fit anything else.
 	max_demand = 15 // Demand shouldn't be too big for clothing or else you can just sell clothing like crazy
+
+	stamina_damage = 0
+	stamina_cost = 0
+	stamina_critical_chance = 0
+
 	var/damaged_clothes = CLOTHING_PRISTINE //similar to machine's BROKEN stat and structure's broken var
 	var/flash_protect = FLASH_PROTECTION_NONE 		//What level of bright light protection item has. 1 = Flashers, Flashes, & Flashbangs | 2 = Welding | -1 = OH GOD WELDING BURNT OUT MY RETINAS
 	var/bang_protect = 0		//what level of sound protection the item has. 1 is the level of a normal bowman.
@@ -664,3 +669,17 @@ BLIND	 // can't see anything
 		return . * high_pressure_multiplier
 
 #undef MOTH_EATING_CLOTHING_DAMAGE
+
+/// Returns an overlay of our blood, if we're bloodied
+/obj/item/clothing/proc/get_blood_overlay(blood_state, item_layer)
+	if (!GET_ATOM_BLOOD_DECAL_LENGTH(src))
+		return
+
+	var/mutable_appearance/blood_overlay = mutable_appearance('icons/effects/blood.dmi', blood_state, item_layer)
+	blood_overlay.color = get_blood_dna_color()
+
+	var/emissive_alpha = get_blood_emissive_alpha(is_worn = TRUE)
+	if (emissive_alpha)
+		blood_overlay.overlays += emissive_appearance(blood_overlay.icon, blood_overlay.icon_state, item_layer, alpha = emissive_alpha)
+
+	return blood_overlay

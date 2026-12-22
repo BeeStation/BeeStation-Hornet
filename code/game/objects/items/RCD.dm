@@ -146,6 +146,8 @@ RLD
 		update_appearance()
 		return TRUE
 	else
+		if(silo_mats.silo && !silo_mats.silo.can_user_access(user))
+			return FALSE
 		var/list/matlist = list(SSmaterials.GetMaterialRef(/datum/material/iron) = 500)
 		if(silo_mats.on_hold())
 			if(user)
@@ -160,13 +162,15 @@ RLD
 			return FALSE
 
 		silo_mats.mat_container.use_materials(matlist, amount)
-		silo_mats.silo_log(src, "consume", -amount, "build", matlist)
+		silo_mats.silo_log(src, "consume", -amount, "build", matlist, user)
 		return TRUE
 
 /obj/item/construction/proc/checkResource(amount, mob/user)
 	if(!silo_link || !silo_mats || !silo_mats.mat_container)
 		. = matter >= amount
 	else
+		if(silo_mats.silo && !silo_mats.silo.can_user_access(user))
+			return FALSE
 		if(silo_mats.on_hold())
 			if(user)
 				to_chat(user, "Mineral access is on hold, please contact the quartermaster.")
@@ -334,7 +338,7 @@ GLOBAL_VAR_INIT(icon_holographic_window, init_holographic_window())
 	set category = "Object"
 	set src in view(1)
 
-	if(!usr.canUseTopic(src, BE_CLOSE))
+	if(!usr.can_perform_action(src))
 		return
 
 	toggle_window_glass(usr)
@@ -344,7 +348,7 @@ GLOBAL_VAR_INIT(icon_holographic_window, init_holographic_window())
 	set category = "Object"
 	set src in view(1)
 
-	if(!usr.canUseTopic(src, BE_CLOSE))
+	if(!usr.can_perform_action(src))
 		return
 
 	toggle_window_size(usr)

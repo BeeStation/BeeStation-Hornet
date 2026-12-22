@@ -1,7 +1,8 @@
 // NSV13
 
+import { ProgressBar, Section, Slider } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { ProgressBar, Section, Slider } from '../components';
 import { Window } from '../layouts';
 
 export const RbmkControlRods = (props) => {
@@ -45,7 +46,8 @@ export const RbmkControlRods = (props) => {
             maxValue={3}
             step={0.1}
             stepPixelSize={5}
-            onDrag={(e, value) =>
+            tickWhileDragging
+            onChange={(e, value) =>
               act('input', {
                 target: value,
               })
