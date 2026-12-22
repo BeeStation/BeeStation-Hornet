@@ -1,4 +1,6 @@
 #define STATUE_RELOCATE_BLINDS 4
+#define STATUE_BREAKOUT_RANGE 18
+#define STATUE_BREAKOUT_DELAY 0.2 SECONDS
 
 // A mob which only moves when it isn't being watched by living beings.
 
@@ -73,6 +75,9 @@
 	var/escape_pending = FALSE
 	/// Last pursuit goal, retained even after dropping an unreachable target.
 	var/turf/breach_goal
+	/// Keep relocation pending until the route clears all active anchor fields.
+	var/escaping_anchor = FALSE
+	COOLDOWN_DECLARE(breakout_retry)
 	/// Null when idle, empty when the AI needs to choose a new route.
 	var/list/breakout_path
 	/// Failed steps mapped to the time they may be attempted again.
@@ -182,7 +187,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			ability.rescale_cooldown(initial(ability.cooldown_time) * multiplier)
 	if(client || AIStatus == AI_OFF)
 		return
-	if(escape_pending && !watched_here && AIStatus != AI_Z_OFF && isturf(loc) && try_escape())
+	if(escape_pending && !length(breakout_path) && !watched_here && AIStatus != AI_Z_OFF && isturf(loc) && try_escape())
 		return
 	if(disrupted && !target && !can_be_seen(loc) && !length(ListTargets()))
 		var/datum/action/statue_relocate/escape = locate() in actions
@@ -201,7 +206,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		return
 	crossing_started = null
 	observed_step = null
-	if(!COOLDOWN_FINISHED(src, relocation_attempt))
+	if(length(breakout_path) || !COOLDOWN_FINISHED(src, relocation_attempt))
 		return
 	var/in_closet = istype(loc, /obj/structure/closet)
 	if(!in_closet)
@@ -518,15 +523,23 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 
 /mob/living/simple_animal/hostile/statue/handle_automated_action()
 	if(!client && AIStatus == AI_ON && escape_pending && isturf(loc))
-		if(try_escape())
+		if(!length(breakout_path) && try_escape())
 			return TRUE
 		if(!isnull(breakout_path))
-			if(prying_airlock || can_be_seen(loc))
+			if(istype(SSmove_manager.processing_on(src, SSmovement), /datum/move_loop/has_target/statue_breakout))
+				return TRUE
+			if(prying_airlock || !COOLDOWN_FINISHED(src, breakout_retry) || can_be_seen(loc))
 				return TRUE
 			if(!length(breakout_path))
 				breakout_path = find_breakout_path()
 			if(length(breakout_path))
-				advance_breakout()
+				SSmove_manager.add_to_loop(src, SSmovement, /datum/move_loop/has_target/statue_breakout,
+					MOVEMENT_DEFAULT_PRIORITY, MOVEMENT_LOOP_START_FAST | MOVEMENT_LOOP_IGNORE_GLIDE,
+					null, STATUE_BREAKOUT_DELAY, INFINITY, breakout_path[1])
+				return TRUE
+			if(escaping_anchor)
+				// Don't hand control back to wandering while the field still traps us.
+				COOLDOWN_START(src, breakout_retry, 5 SECONDS)
 				return TRUE
 			clear_breakout()
 	return ..()
@@ -549,7 +562,11 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		toggle_ai(AI_ON)
 
 /mob/living/simple_animal/hostile/statue/proc/clear_breakout()
+	if(istype(SSmove_manager.processing_on(src, SSmovement), /datum/move_loop/has_target/statue_breakout))
+		SSmove_manager.stop_looping(src)
 	breach_goal = null
+	escaping_anchor = FALSE
+	COOLDOWN_RESET(src, breakout_retry)
 	breakout_path = null
 	stop_automated_movement = FALSE
 
@@ -565,74 +582,114 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	for(var/obj/obstacle in destination)
 		if(!obstacle.density)
 			continue
+		// Full-tile windows share a turf with grilles but lack ON_BORDER_1.
+		var/obj/structure/window/pane = obstacle
+		if(istype(pane) && pane.fulltile)
+			return pane
 		if(obstacle.flags_1 & ON_BORDER_1)
-			var/obj/structure/window/pane = obstacle
-			if(obstacle.dir == REVERSE_DIR(direction) || (istype(pane) && pane.fulltile))
+			if(obstacle.dir == REVERSE_DIR(direction))
 				return obstacle
 			continue
 		blocker = obstacle
 	return blocker
 
-/// Lower ranks are preferred. A girder may remain after a wall is destroyed.
+/// A route is ranked by its toughest barrier, regardless of how many panes it crosses.
 /mob/living/simple_animal/hostile/statue/proc/breakout_rank(atom/obstacle)
 	if(obstacle.resistance_flags & INDESTRUCTIBLE)
 		return INFINITY
 	if(istype(obstacle, /obj/structure/window))
+		if(istype(obstacle, /obj/structure/window/reinforced/plasma))
+			return 5
 		var/obj/structure/window/pane = obstacle
 		return pane.reinf ? 4 : 1
 	if(istype(obstacle, /obj/structure/grille) || istype(obstacle, /obj/structure/barricade) || istype(obstacle, /obj/structure/girder))
 		return 2
-	if(istype(obstacle, /obj/machinery/door))
+	if(istype(obstacle, /obj/structure/table) || istype(obstacle, /obj/structure/table_frame) || istype(obstacle, /obj/structure/rack))
+		return 2
+	// Destroying an airlock leaves a dense wired assembly in the same doorway.
+	if(istype(obstacle, /obj/machinery/door) || istype(obstacle, /obj/structure/door_assembly))
 		return 3
 	if(iswallturf(obstacle))
-		return istype(obstacle, /turf/closed/wall/r_wall) ? 5 : 4
+		return istype(obstacle, /turf/closed/wall/r_wall) ? 6 : 4
 	return INFINITY
 
-/// Flood the connected floor up to six tiles away. Prefer walking out of the area or
-/// reaching the pursuit goal. Otherwise remember the easiest reachable barrier.
-/// Store steps in reverse order so each AI action can pop one off the end.
+/// Check coverage without triggering the anchor or consuming its charge.
+/mob/living/simple_animal/hostile/statue/proc/inside_anchor_field(turf/place)
+	for(var/obj/machinery/bluespace_anchor/anchor as anything in GLOB.active_bluespace_anchors)
+		if(anchor.z != place.z || get_dist(place, anchor) > anchor.range || anchor.power_cell?.charge < anchor.power_usage_per_teleport)
+			continue
+		if(anchor.get_virtual_z_level() == place.get_virtual_z_level())
+			return TRUE
+	return FALSE
+
+/// Search for a complete route before moving. Flood open tiles first, then admit
+/// progressively tougher barriers. Each tile is expanded at most once.
 /mob/living/simple_animal/hostile/statue/proc/find_breakout_path()
 	var/turf/start = loc
+	escaping_anchor = inside_anchor_field(start)
 	var/list/frontier = list(start)
 	var/list/previous = list()
 	previous[start] = start
-	var/best_rank = INFINITY
-	var/turf/approach
-	var/turf/barrier
+	// Each rank holds deferred destinations and the tile we can reach them from.
+	var/list/deferred = list(list(), list(), list(), list(), list(), list())
+	var/turf/goal
+	var/turf/farthest = start
 	for(var/turf/avoided as anything in failed_breaches)
 		if(failed_breaches[avoided] <= world.time)
 			failed_breaches -= avoided
-	for(var/index = 1, index <= length(frontier), index++)
-		var/turf/current = frontier[index]
-		if(current != start && (current.loc != start.loc || get_dist(start, current) >= 6 || breach_goal?.Adjacent(current)))
-			approach = current
-			barrier = null
-			break
-		for(var/direction in GLOB.cardinals)
-			var/turf/next_tile = get_step(current, direction)
-			if(!next_tile || previous[next_tile] || failed_breaches[next_tile] || (!isanyfloor(next_tile) && !iswallturf(next_tile)))
-				continue
-			var/atom/obstacle = breakout_obstacle(current, next_tile)
-			if(!obstacle)
+	var/index = 1
+	for(var/rank in 0 to length(deferred))
+		if(rank)
+			var/list/waiting = deferred[rank]
+			for(var/turf/candidate as anything in waiting)
+				if(previous[candidate])
+					continue
+				previous[candidate] = waiting[candidate]
+				frontier += candidate
+		while(index <= length(frontier))
+			var/turf/current = frontier[index++]
+			if(current != start && isanyfloor(current))
+				if(escaping_anchor)
+					if(!inside_anchor_field(current))
+						goal = current
+						break
+				else
+					if(get_dist(start, current) >= 10 || breach_goal?.Adjacent(current))
+						goal = current
+						break
+					if(get_dist(start, current) > get_dist(start, farthest))
+						farthest = current
+			for(var/direction in GLOB.cardinals)
+				var/turf/next_tile = get_step(current, direction)
+				if(!next_tile || previous[next_tile] || failed_breaches[next_tile] || get_dist(start, next_tile) > STATUE_BREAKOUT_RANGE)
+					continue
+				if(!isanyfloor(next_tile) && !iswallturf(next_tile))
+					continue
+				var/atom/obstacle = breakout_obstacle(current, next_tile)
+				if(obstacle)
+					var/required = breakout_rank(obstacle)
+					if(required == INFINITY)
+						continue
+					if(iswallturf(next_tile))
+						var/turf/beyond = get_step(next_tile, direction)
+						if(!isanyfloor(beyond) && !iswallturf(beyond))
+							continue
+					if(required > rank)
+						var/list/later = deferred[required]
+						later[next_tile] ||= current
+						continue
 				previous[next_tile] = current
 				frontier += next_tile
-				continue
-			var/rank = breakout_rank(obstacle)
-			if(rank >= best_rank)
-				continue
-			// Don't deliberately open an exterior wall into space.
-			var/turf/beyond = get_step(next_tile, direction)
-			if(!isanyfloor(beyond) && !iswallturf(beyond))
-				continue
-			best_rank = rank
-			approach = current
-			barrier = next_tile
+		if(goal)
+			break
+	// In a small unanchored space, take the best available distance. Never
+	// declare an escape at an arbitrary point still inside an anchor field.
+	if(!goal && !escaping_anchor)
+		goal = farthest
 	var/list/path = list()
-	if(barrier)
-		path += barrier
-	while(approach && approach != start)
-		path += approach
-		approach = previous[approach]
+	while(goal && goal != start)
+		path += goal
+		goal = previous[goal]
 	return path
 
 /// Some attack_animal overrides do damage without returning a value.
@@ -648,31 +705,51 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	obstacle.attack_animal(src)
 	return QDELETED(obstacle) || !obstacle.density || obstacle.get_integrity() < old_integrity
 
-/mob/living/simple_animal/hostile/statue/proc/advance_breakout()
-	var/turf/next_tile = breakout_path[length(breakout_path)]
-	if(!next_tile || next_tile.z != z || get_dist(src, next_tile) != 1)
-		breakout_path.Cut()
-		return
-	var/atom/obstacle = breakout_obstacle(loc, next_tile)
+/// Keep following the chosen route between AI turns. Move() still checks both
+/// ends of each step. A strike needs its own observation check since it stays put.
+/datum/move_loop/has_target/statue_breakout/move()
+	var/mob/living/simple_animal/hostile/statue/statue = moving
+	if(!istype(statue) || statue.client || statue.stat != CONSCIOUS || statue.AIStatus != AI_ON || !isturf(statue.loc) || !statue.escape_pending || !length(statue.breakout_path) || statue.breakout_path[1] != target)
+		qdel(src)
+		return MOVELOOP_FAILURE
+	var/turf/next_tile = statue.breakout_path[length(statue.breakout_path)]
+	if(!next_tile || next_tile.z != statue.z || get_dist(statue, next_tile) != 1 || (!isanyfloor(next_tile) && !iswallturf(next_tile)))
+		statue.breakout_path.Cut()
+		qdel(src)
+		return MOVELOOP_FAILURE
+	var/atom/obstacle = statue.breakout_obstacle(statue.loc, next_tile)
 	if(obstacle)
-		if(strike_barrier(obstacle))
-			COOLDOWN_START(src, relocation_attempt, 5 SECONDS)
-			return
-	else if(step(src, get_dir(src, next_tile)))
-		COOLDOWN_START(src, relocation_attempt, 5 SECONDS)
-		breakout_path.len--
-		if(!length(breakout_path))
-			clear_breakout()
-			escape_pending = FALSE
-			unreachable_targets.Cut()
-			COOLDOWN_START(src, idle_relocation, 3 MINUTES)
-			COOLDOWN_RESET(src, observed_relocation)
-		return
-	else if(observed_step == next_tile)
-		// Move() tracks this crossing for the normal standoff and blindness sequence.
-		return
-	failed_breaches[next_tile] = world.time + 10 SECONDS
-	breakout_path.Cut()
+		if(statue.can_be_seen(statue.loc))
+			qdel(src)
+			return MOVELOOP_FAILURE
+		if(statue.strike_barrier(obstacle))
+			return MOVELOOP_FAILURE
+	else if(step(statue, get_dir(statue, next_tile)))
+		if(QDELETED(src))
+			return MOVELOOP_SUCCESS
+		statue.breakout_path.len--
+		if(statue.loc == target)
+			if(statue.inside_anchor_field(statue.loc))
+				// Coverage changed while we moved. Plan again from here.
+				qdel(src)
+				return MOVELOOP_SUCCESS
+			statue.escape_pending = statue.escaping_anchor
+			if(statue.escape_pending)
+				COOLDOWN_RESET(statue, relocation_attempt)
+			statue.unreachable_targets.Cut()
+			COOLDOWN_START(statue, idle_relocation, 3 MINUTES)
+			COOLDOWN_RESET(statue, observed_relocation)
+			statue.clear_breakout()
+		return MOVELOOP_SUCCESS
+	// A watched crossing is still a valid route once the witnesses look away.
+	if(statue.observed_step != next_tile)
+		statue.failed_breaches[next_tile] = world.time + 10 SECONDS
+		statue.breakout_path.Cut()
+	qdel(src)
+	return MOVELOOP_FAILURE
+
+#undef STATUE_BREAKOUT_RANGE
+#undef STATUE_BREAKOUT_DELAY
 
 // Movement and airlocks
 /mob/living/simple_animal/hostile/statue/MoveToTarget(list/possible_targets)
@@ -741,7 +818,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	return TRUE
 
 /mob/living/simple_animal/hostile/statue/Move(turf/NewLoc)
-	if(!client && target && !COOLDOWN_FINISHED(src, stalking_pause))
+	if(!client && target && !length(breakout_path) && !COOLDOWN_FINISHED(src, stalking_pause))
 		return FALSE
 	if(can_be_seen(NewLoc))
 		var/obj/machinery/door/airlock/door = locate() in NewLoc
@@ -761,7 +838,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	crossing_started = null
 	observed_step = null
 	. = ..()
-	if(client || !target)
+	if(client || !target || length(breakout_path))
 		return
 	if(.)
 		stalled_since = world.time
