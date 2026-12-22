@@ -2,11 +2,9 @@
 #define STATUE_BREAKOUT_RANGE 18
 #define STATUE_BREAKOUT_DELAY 0.2 SECONDS
 
-// A mob which only moves when it isn't being watched by living beings.
-
 /mob/living/simple_animal/hostile/statue
-	name = "statue" // matches the name of the statue with the flesh-to-stone spell
-	desc = "An incredibly lifelike marble carving. Its eyes seem to follow you.." // same as an ordinary statue with the added "eye following you" description
+	name = "statue"
+	desc = "An incredibly lifelike marble carving. Its eyes seem to follow you.."
 	icon = 'icons/obj/statue.dmi'
 	icon_state = "human_male"
 	icon_living = "human_male"
@@ -32,8 +30,8 @@
 	atmos_requirements = list("min_oxy" = 0, "max_oxy" = 0, "min_plas" = 0, "max_tox" = 0, "min_co2" = 0, "max_co2" = 0, "min_n2" = 0, "max_n2" = 0)
 	minbodytemp = 0
 	faction = list(FACTION_STATUE)
-	move_to_delay = 0 // Very fast
-	animate_movement = NO_STEPS // Do not animate movement, you jump around as you're a scary statue.
+	move_to_delay = 0
+	animate_movement = NO_STEPS
 	see_in_dark = 13
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	vision_range = 12
@@ -54,7 +52,6 @@
 	var/turf/blocked_step
 	var/turf/avoid_step
 	var/prying_airlock = FALSE
-	/// The mech pinned in place while we pry open its cockpit.
 	var/obj/vehicle/sealed/mecha/prying_mech
 	var/stalled_since
 	var/list/unreachable_targets = list()
@@ -73,18 +70,12 @@
 	var/blinds_without_reaching = 0
 	var/list/exposure = list()
 	var/list/dread_progress = list()
-	/// Retry relocation while trying to break out on foot.
 	var/escape_pending = FALSE
-	/// Last pursuit goal, retained even after dropping an unreachable target.
 	var/turf/breach_goal
-	/// Keep relocation pending until the route clears all active anchor fields.
 	var/escaping_anchor = FALSE
 	COOLDOWN_DECLARE(breakout_retry)
-	/// Null when idle, empty when the AI needs to choose a new route.
 	var/list/breakout_path
-	/// Failed steps mapped to the time they may be attempted again.
 	var/list/failed_breaches = list()
-	/// Set on departure, so statues created away from the station stay there.
 	var/return_to_station = FALSE
 	var/list/haunting_exposure = list()
 	var/list/pending_hauntings = list()
@@ -94,7 +85,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 /mob/living/simple_animal/hostile/statue/Initialize(mapload, mob/living/creator)
 	. = ..()
 	ADD_TRAIT(src, TRAIT_ASTAR_IGNORE_AIRLOCKS, INNATE_TRAIT)
-	// Give spells
 	var/datum/action/spell/aoe/flicker_lights/flicker = new(src)
 	flicker.Grant(src)
 	RegisterSignal(flicker, COMSIG_SPELL_POST_CAST, PROC_REF(on_lights_flickered))
@@ -105,17 +95,15 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	var/datum/action/statue_relocate/relocate = new(src)
 	relocate.Grant(src)
 	COOLDOWN_START(src, idle_relocation, 3 MINUTES)
-	// Set creator
 	if(creator)
 		src.creator = WEAKREF(creator)
 
 /mob/living/simple_animal/hostile/statue/med_hud_set_health()
-	return //we're a statue we're invincible
+	return
 
 /mob/living/simple_animal/hostile/statue/med_hud_set_status()
-	return //we're a statue we're invincible
+	return
 
-// Cannot talk
 /mob/living/simple_animal/hostile/statue/say(message, bubble_type, list/spans, sanitize, datum/language/language, ignore_spam, forced, filterproof, message_range, datum/saymode/saymode, list/message_mods)
 	return
 
@@ -126,7 +114,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 /mob/living/simple_animal/hostile/statue/death(gibbed)
 	release_mech()
 	. = ..()
-	// dust() already calls death(TRUE) when invoked on a living statue.
 	if(!gibbed)
 		dust()
 
@@ -141,7 +128,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	else if(is_station_level(old_z))
 		return_to_station = TRUE
 
-/// Check after shuttle movement finishes, including statues carried in containers.
 /mob/living/simple_animal/hostile/statue/proc/needs_station_return(turf/current)
 	return return_to_station && current && !is_station_level(current.z) && !(current.loc in SSshuttle.emergency?.shuttle_areas)
 
@@ -152,7 +138,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	if(return_to_station && COOLDOWN_FINISHED(src, relocation_attempt))
 		var/turf/current = get_turf(src)
 		var/area/current_area = current?.loc
-		// Avoid repeatedly searching for destinations in teleport-restricted areas.
 		if(needs_station_return(current) && !current_area.teleport_restriction)
 			COOLDOWN_START(src, relocation_attempt, 5 SECONDS)
 			var/datum/action/statue_relocate/return_action = locate() in actions
@@ -228,7 +213,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	var/datum/action/statue_relocate/relocate = locate() in actions
 	relocate?.trigger()
 
-/// Count each observer once, including pilots and remote camera users.
 /mob/living/simple_animal/hostile/statue/proc/cooldown_multiplier(observer_count)
 	if(observer_count >= 6)
 		return 0.25
@@ -238,14 +222,12 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		return 0.75
 	return 1
 
-// Cameras can observe the statue, but the AI must follow it manually.
 /mob/living/simple_animal/hostile/statue/can_track(mob/living/user)
 	return FALSE
 
 /mob/living/simple_animal/hostile/statue/proc/can_be_seen(turf/destination, list/witnesses, list/camviewers)
 	if(!cannot_be_seen)
 		return FALSE
-	// Check for darkness
 	var/turf/T = get_turf(loc)
 	var/dark = T && destination && T.lighting_object && T.get_lumcount() < 0.1 && destination.get_lumcount() < 0.1
 	if(T == destination)
@@ -257,11 +239,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		return TRUE
 	return length(witnesses) > 0 || length(camviewers) > 0
 
-/// Some player-controlled creatures cannot receive the game's ordinary blindness effect.
 /mob/living/simple_animal/hostile/statue/proc/observation_blocked(mob/living/witness)
 	return witness.is_blind() || witness.has_status_effect(/datum/status_effect/statue_disruption)
 
-/// Checks for observers at a location.
 /mob/living/simple_animal/hostile/statue/proc/find_observer(atom/check, list/witnesses, dark = FALSE, list/camviewers)
 	var/view_range = getexpandedview(world.view, 1, 1)
 	var/list/observers = check == src ? oviewers(view_range, src) : viewers(view_range, check) - src
@@ -284,7 +264,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 					return mechamob
 				witnesses |= mechamob
 
-/// Checks active camera views.
 /mob/living/simple_animal/hostile/statue/proc/camera_observers(turf/place, list/witnesses, disrupt = FALSE, list/affected)
 	if(!place)
 		return
@@ -331,7 +310,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			else
 				witnesses |= L
 
-/// Tracks camera interference.
 /mob/living/simple_animal/hostile/statue/proc/update_camera_interference(list/camviewers, delta_time, turf/crossing_step)
 	var/list/current = list()
 	var/list/overloaded = list()
@@ -353,7 +331,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		if(previous < 35 && elapsed >= 35)
 			to_chat(L, span_boldwarning("Visual buffer overflow. Every frame contains the same marble face."))
 			L.playsound_local(get_turf(L), 'sound/machines/scanbuzz.ogg', 50, TRUE)
-	// Briefly looking away cools the feed down at half the rate of exposure.
 	for(var/datum/weakref/previous_ref as anything in camera_exposure)
 		var/mob/living/previous_viewer = previous_ref.resolve()
 		if(!previous_viewer || (previous_viewer in camviewers))
@@ -372,7 +349,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		L.apply_status_effect(isanimal_or_basicmob(L) ? /datum/status_effect/statue_disruption : /datum/status_effect/statue_interference)
 	return TRUE
 
-/// Restores an interrupted camera feed.
 /atom/movable/screen/map_view/camera/proc/restore_statue_feed(datum/weakref/client_ref)
 	LAZYREMOVE(interrupted_viewers, client_ref)
 	var/client/viewer = client_ref.resolve()
@@ -406,7 +382,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	owner.cure_blind(id)
 	return ..()
 
-// Target selection
 /mob/living/simple_animal/hostile/statue/CanAttack(atom/the_target)
 	if(IS_WEAKREF_OF(the_target, creator))
 		return FALSE
@@ -477,7 +452,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	blinded_target = null
 	blinds_without_reaching = 0
 
-/// A field connects to the first generator on a cardinal ray, even when another is behind it.
 /mob/living/simple_animal/hostile/statue/proc/shield_endpoint(direction)
 	var/turf/check = loc
 	for(var/distance in 1 to vision_range)
@@ -512,7 +486,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			threats -= blocked.resolve()
 	return threats
 
-/// Keep the request until a normal relocation succeeds, even if the AI goes idle.
 /mob/living/simple_animal/hostile/statue/proc/try_escape()
 	if(!COOLDOWN_FINISHED(src, relocation_attempt))
 		return FALSE
@@ -543,20 +516,17 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 					null, STATUE_BREAKOUT_DELAY, INFINITY, breakout_path[1])
 				return TRUE
 			if(escaping_anchor)
-				// Don't hand control back to wandering while the field still traps us.
 				COOLDOWN_START(src, breakout_retry, 5 SECONDS)
 				return TRUE
 			clear_breakout()
 	return ..()
 
-/// Start on the next action, after giving relocation priority.
 /mob/living/simple_animal/hostile/statue/proc/plan_breakout(turf/goal)
 	if(client || !isturf(loc) || AIStatus == AI_OFF || AIStatus == AI_Z_OFF)
 		return
 	escape_pending = TRUE
 	if(!isnull(breakout_path))
 		return
-	// Give reachable generators a chance to be attacked before breaching a wall.
 	if(!goal && length(containment_targets()))
 		return
 	breach_goal = goal || get_turf(target)
@@ -575,7 +545,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	breakout_path = null
 	stop_automated_movement = FALSE
 
-/// Only consider the first obstruction on the shared edge, then the contents of the next tile.
 /mob/living/simple_animal/hostile/statue/proc/breakout_obstacle(turf/from, turf/destination)
 	var/direction = get_dir(from, destination)
 	for(var/obj/border in from)
@@ -587,7 +556,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	for(var/obj/obstacle in destination)
 		if(!obstacle.density)
 			continue
-		// Full-tile windows share a turf with grilles but lack ON_BORDER_1.
 		var/obj/structure/window/pane = obstacle
 		if(istype(pane) && pane.fulltile)
 			return pane
@@ -598,7 +566,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		blocker = obstacle
 	return blocker
 
-/// A route is ranked by its toughest barrier, regardless of how many panes it crosses.
 /mob/living/simple_animal/hostile/statue/proc/breakout_rank(atom/obstacle)
 	if(obstacle.resistance_flags & INDESTRUCTIBLE)
 		return INFINITY
@@ -611,14 +578,12 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		return 2
 	if(istype(obstacle, /obj/structure/table) || istype(obstacle, /obj/structure/table_frame) || istype(obstacle, /obj/structure/rack))
 		return 2
-	// Destroying an airlock leaves a dense wired assembly in the same doorway.
 	if(istype(obstacle, /obj/machinery/door) || istype(obstacle, /obj/structure/door_assembly))
 		return 3
 	if(iswallturf(obstacle))
 		return istype(obstacle, /turf/closed/wall/r_wall) ? 6 : 4
 	return INFINITY
 
-/// Check coverage without triggering the anchor or consuming its charge.
 /mob/living/simple_animal/hostile/statue/proc/inside_anchor_field(turf/place)
 	for(var/obj/machinery/bluespace_anchor/anchor as anything in GLOB.active_bluespace_anchors)
 		if(anchor.z != place.z || get_dist(place, anchor) > anchor.range || anchor.power_cell?.charge < anchor.power_usage_per_teleport)
@@ -627,15 +592,12 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			return TRUE
 	return FALSE
 
-/// Search for a complete route before moving. Flood open tiles first, then admit
-/// progressively tougher barriers. Each tile is expanded at most once.
 /mob/living/simple_animal/hostile/statue/proc/find_breakout_path()
 	var/turf/start = loc
 	escaping_anchor = inside_anchor_field(start)
 	var/list/frontier = list(start)
 	var/list/previous = list()
 	previous[start] = start
-	// Each rank holds deferred destinations and the tile we can reach them from.
 	var/list/deferred = list(list(), list(), list(), list(), list(), list())
 	var/turf/goal
 	var/turf/farthest = start
@@ -687,8 +649,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 				frontier += next_tile
 		if(goal)
 			break
-	// In a small unanchored space, take the best available distance. Never
-	// declare an escape at an arbitrary point still inside an anchor field.
 	if(!goal && !escaping_anchor)
 		goal = farthest
 	var/list/path = list()
@@ -697,7 +657,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		goal = previous[goal]
 	return path
 
-/// Some attack_animal overrides do damage without returning a value.
 /mob/living/simple_animal/hostile/statue/proc/strike_barrier(atom/obstacle)
 	if(breakout_rank(obstacle) == INFINITY || !obstacle.Adjacent(src))
 		return FALSE
@@ -710,8 +669,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	obstacle.attack_animal(src)
 	return QDELETED(obstacle) || !obstacle.density || obstacle.get_integrity() < old_integrity
 
-/// Keep following the chosen route between AI turns. Move() still checks both
-/// ends of each step. A strike needs its own observation check since it stays put.
 /datum/move_loop/has_target/statue_breakout/move()
 	var/mob/living/simple_animal/hostile/statue/statue = moving
 	if(!istype(statue) || statue.client || statue.stat != CONSCIOUS || statue.AIStatus != AI_ON || !isturf(statue.loc) || !statue.escape_pending || !length(statue.breakout_path) || statue.breakout_path[1] != target)
@@ -735,7 +692,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		statue.breakout_path.len--
 		if(statue.loc == target)
 			if(statue.inside_anchor_field(statue.loc))
-				// Coverage changed while we moved. Plan again from here.
 				qdel(src)
 				return MOVELOOP_SUCCESS
 			statue.escape_pending = statue.escaping_anchor
@@ -746,7 +702,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			COOLDOWN_RESET(statue, observed_relocation)
 			statue.clear_breakout()
 		return MOVELOOP_SUCCESS
-	// A watched crossing is still a valid route once the witnesses look away.
 	if(statue.observed_step != next_tile)
 		statue.failed_breaches[next_tile] = world.time + 10 SECONDS
 		statue.breakout_path.Cut()
@@ -756,7 +711,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 #undef STATUE_BREAKOUT_RANGE
 #undef STATUE_BREAKOUT_DELAY
 
-// Movement and airlocks
 /mob/living/simple_animal/hostile/statue/MoveToTarget(list/possible_targets)
 	if(client || !isturf(loc))
 		return ..()
@@ -789,7 +743,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		possible_targets -= target
 		LoseTarget()
 		plan_breakout(goal)
-		// Stay active for the next escape action even if no other prey is nearby.
 		return TRUE
 	else if(blocked_step && world.time >= stalled_since + 2 SECONDS)
 		var/obj/machinery/door/airlock/door = locate() in blocked_step
@@ -896,14 +849,12 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 /datum/action/statue_relocate/on_activate(mob/user, atom/target, trigger_flags)
 	relocate()
 
-/// A forming hard shield would destroy the statue. Displace it even under observation.
 /datum/action/statue_relocate/proc/relocate(emergency = FALSE)
 	var/mob/living/simple_animal/hostile/statue/statue = owner
 	if(!istype(statue) || (statue.prying_mech && !emergency))
 		return
 	var/turf/origin = get_turf(statue)
 	var/emergency_cost = statue.maxHealth * 0.33
-	// Let the forming shield gib the statue here if it cannot survive the jump.
 	if(emergency && statue.health <= emergency_cost)
 		return FALSE
 	var/returning = statue.needs_station_return(origin)
@@ -914,7 +865,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	if(!returning && !emergency && !inside_locker && statue.can_be_seen(origin))
 		to_chat(statue, span_warning("You cannot relocate, there are eyes on you!"))
 		return
-	// An anchor at the origin blocks every candidate. Pay for just one activation.
 	for(var/obj/machinery/bluespace_anchor/anchor as anything in GLOB.active_bluespace_anchors)
 		if(anchor.get_virtual_z_level() != origin.get_virtual_z_level() || get_dist(origin, anchor) > anchor.range)
 			continue
@@ -922,7 +872,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			if(!emergency && !returning)
 				statue.plan_breakout()
 			return FALSE
-	// With no explicit z, find_safe_turf samples station levels.
 	var/destination_z = returning ? null : origin.z
 	for(var/attempt in 1 to 5)
 		var/turf/destination = find_safe_turf(destination_z, extended_safety_checks = TRUE, dense_atoms = FALSE)
@@ -934,7 +883,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			continue
 		if(!emergency && statue.cannot_be_seen && statue.find_observer(destination, dark = destination.lighting_object && destination.get_lumcount() < 0.1))
 			continue
-		// do_teleport can return TRUE even if forceMove was refused.
 		if(!do_teleport(statue, destination, channel = TELEPORT_CHANNEL_MAGIC_SELF) || get_turf(statue) == origin)
 			continue
 		var/datum/weakref/abandoned_target
@@ -951,7 +899,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		COOLDOWN_RESET(statue, observed_relocation)
 		statue.standoff_started = null
 		start_cooldown()
-		statue.update_dread(list(), 0)
+		statue.finish_dread_update(list(), list())
 		statue.camera_exposure.Cut()
 		COOLDOWN_START(statue, idle_relocation, 3 MINUTES)
 		if(abandoned_target)
@@ -1000,7 +948,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		flicker_attack_pending = FALSE
 		ambush_target = null
 
-/// Check the shield on contact. Once the statue has its grip, witnesses cannot interrupt it.
 /mob/living/simple_animal/hostile/statue/proc/start_mech_pry(obj/vehicle/sealed/mecha/mech)
 	if(!Adjacent(mech))
 		return FALSE
@@ -1062,7 +1009,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		pilot.apply_damage(30, BRUTE, BODY_ZONE_CHEST, pilot.run_armor_check(BODY_ZONE_CHEST, MELEE))
 	SEND_SIGNAL(src, COMSIG_HOSTILE_POST_ATTACKINGTARGET, mech, TRUE)
 
-/// Checks whether the target is alone.
 /mob/living/simple_animal/hostile/statue/proc/can_ambush(mob/living/prey, require_sight)
 	if(client || AIStatus != AI_ON || stat || !isturf(loc) || QDELETED(prey) || prey != target || IS_WEAKREF_OF(prey, creator))
 		return FALSE
@@ -1117,16 +1063,13 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		if(flicker.is_available())
 			flicker.trigger()
 		return
-	// Portable lights can keep the statue visible without any fixtures to flicker.
 	flicker_attack_pending = TRUE
 	finish_flicker_attack(FALSE, flickered = FALSE)
 
-/// Schedules the AI's follow-up attack.
 /mob/living/simple_animal/hostile/statue/proc/on_lights_flickered(datum/action/spell/source)
 	SIGNAL_HANDLER
 	if(!client && AIStatus != AI_OFF)
 		flicker_attack_pending = TRUE
-		// Choose once, before the flicker can give us a chance to attack.
 		if(ismecha(target) && prob(25))
 			escape_pending = TRUE
 		if(ambush_target)
@@ -1243,7 +1186,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		last_sighting -= witness_ref
 		haunting_exposure -= witness_ref
 
-/// Tracks dread and exposure.
 /mob/living/simple_animal/hostile/statue/proc/update_dread(list/witnesses, delta_time, list/camviewers)
 	var/list/current = list()
 	for(var/mob/living/witness in witnesses)
@@ -1283,6 +1225,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 				play_dread_pulse(witness, synthetic, 50)
 				if(!synthetic)
 					SEND_SIGNAL(witness, COMSIG_ADD_MOOD_EVENT, "statue_dread", /datum/mood_event/statue_dread)
+	finish_dread_update(current, progress, camviewers)
+
+/mob/living/simple_animal/hostile/statue/proc/finish_dread_update(list/current, list/progress, list/camviewers)
 	for(var/datum/weakref/survivor_ref as anything in exposure)
 		var/mob/living/survivor = survivor_ref.resolve()
 		if(!survivor || survivor_ref == creator || !survivor.client || survivor.stat != CONSCIOUS || current[survivor_ref])
@@ -1320,7 +1265,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		pending_hauntings -= witness_ref
 		trigger_haunting(witness, witness_ref)
 
-/// Starts or intensifies a haunting.
 /mob/living/simple_animal/hostile/statue/proc/trigger_haunting(mob/living/witness, datum/weakref/witness_ref)
 	var/datum/status_effect/statue_haunting/haunting = witness.has_status_effect(/datum/status_effect/statue_haunting)
 	var/prolonged = haunting_exposure[witness_ref] >= 120
