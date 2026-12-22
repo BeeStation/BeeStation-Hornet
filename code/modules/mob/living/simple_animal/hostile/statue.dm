@@ -54,6 +54,8 @@
 	var/turf/blocked_step
 	var/turf/avoid_step
 	var/prying_airlock = FALSE
+	/// The mech pinned in place while we pry open its cockpit.
+	var/obj/vehicle/sealed/mecha/prying_mech
 	var/stalled_since
 	var/list/unreachable_targets = list()
 	COOLDOWN_DECLARE(retry_target)
@@ -122,6 +124,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	dust()
 
 /mob/living/simple_animal/hostile/statue/death(gibbed)
+	release_mech()
 	. = ..()
 	// dust() already calls death(TRUE) when invoked on a living statue.
 	if(!gibbed)
@@ -185,7 +188,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	for(var/datum/action/ability as anything in actions)
 		if(istype(ability, /datum/action/spell/aoe/flicker_lights) || istype(ability, /datum/action/spell/aoe/blindness) || istype(ability, /datum/action/statue_relocate))
 			ability.rescale_cooldown(initial(ability.cooldown_time) * multiplier)
-	if(client || AIStatus == AI_OFF)
+	if(client || AIStatus == AI_OFF || prying_mech)
 		return
 	if(escape_pending && !length(breakout_path) && !watched_here && AIStatus != AI_Z_OFF && isturf(loc) && try_escape())
 		return
@@ -522,6 +525,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	return loc != origin
 
 /mob/living/simple_animal/hostile/statue/handle_automated_action()
+	if(prying_mech)
+		return TRUE
 	if(!client && AIStatus == AI_ON && escape_pending && isturf(loc))
 		if(!length(breakout_path) && try_escape())
 			return TRUE
@@ -818,6 +823,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	return TRUE
 
 /mob/living/simple_animal/hostile/statue/Move(turf/NewLoc)
+	if(prying_mech)
+		return FALSE
 	if(!client && target && !length(breakout_path) && !COOLDOWN_FINISHED(src, stalking_pause))
 		return FALSE
 	if(can_be_seen(NewLoc))
@@ -892,7 +899,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 /// A forming hard shield would destroy the statue. Displace it even under observation.
 /datum/action/statue_relocate/proc/relocate(emergency = FALSE)
 	var/mob/living/simple_animal/hostile/statue/statue = owner
-	if(!istype(statue))
+	if(!istype(statue) || (statue.prying_mech && !emergency))
 		return
 	var/turf/origin = get_turf(statue)
 	var/emergency_cost = statue.maxHealth * 0.33
@@ -933,6 +940,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		var/datum/weakref/abandoned_target
 		if(!statue.client && statue.blinds_without_reaching >= STATUE_RELOCATE_BLINDS)
 			abandoned_target = statue.blinded_target
+		statue.release_mech()
 		statue.LoseTarget()
 		statue.escape_pending = FALSE
 		statue.clear_breakout()
@@ -959,7 +967,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	return FALSE
 
 /mob/living/simple_animal/hostile/statue/resolve_unarmed_attack(atom/attack_target, list/modifiers)
-	if(QDELETED(attack_target) || IS_WEAKREF_OF(attack_target, creator))
+	if(prying_mech || QDELETED(attack_target) || IS_WEAKREF_OF(attack_target, creator))
 		return
 	if(client && istype(attack_target, /obj/machinery/door/airlock) && can_pry(attack_target))
 		if(!prying_airlock)
@@ -971,7 +979,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		add_target(null)
 
 /mob/living/simple_animal/hostile/statue/AttackingTarget(atom/attacked_target)
-	if(!target || IS_WEAKREF_OF(target, creator) || attacked_target != target)
+	if(prying_mech || !target || IS_WEAKREF_OF(target, creator) || attacked_target != target)
 		return FALSE
 	if(can_be_seen(get_turf(loc)))
 		if(client)
@@ -983,22 +991,17 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		in_melee = TRUE
 		if(SEND_SIGNAL(src, COMSIG_HOSTILE_PRE_ATTACKINGTARGET, attacked_target) & COMPONENT_HOSTILE_NO_ATTACK)
 			return FALSE
-		. = pry_out_pilot(attacked_target)
-		SEND_SIGNAL(src, COMSIG_HOSTILE_POST_ATTACKINGTARGET, attacked_target, .)
-		if(!. && !QDELETED(src))
-			// A blocked ejection gets an immediate attempt, even during cooldown.
-			flicker_attack_pending = FALSE
-			COOLDOWN_START(src, relocation_attempt, 5 SECONDS)
-			var/datum/action/statue_relocate/escape = locate() in actions
-			escape?.relocate()
+		. = start_mech_pry(attacked_target)
+		if(!.)
+			mech_pry_failed(attacked_target)
 	else
 		. = ..()
 	if(. && flicker_attack_pending)
 		flicker_attack_pending = FALSE
 		ambush_target = null
 
-/// Tear one pilot out per hit. Let the mech handle MMI removal and AI core transfers.
-/mob/living/simple_animal/hostile/statue/proc/pry_out_pilot(obj/vehicle/sealed/mecha/mech)
+/// Check the shield on contact. Once the statue has its grip, witnesses cannot interrupt it.
+/mob/living/simple_animal/hostile/statue/proc/start_mech_pry(obj/vehicle/sealed/mecha/mech)
 	if(!Adjacent(mech))
 		return FALSE
 	var/obj/vehicle/sealed/mecha/durand/durand = mech
@@ -1008,20 +1011,56 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	for(var/mob/living/pilot as anything in mech.occupants)
 		if(pilot.stat == DEAD || IS_WEAKREF_OF(pilot, creator) || HAS_TRAIT(pilot, TRAIT_GODMODE))
 			continue
-		if(!mech.mob_exit(pilot, silent = TRUE) || mech.is_occupant(pilot))
-			continue
+		prying_mech = mech
+		SSmove_manager.stop_looping(src)
+		RegisterSignal(mech, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(hold_mech))
+		mech.visible_message(span_danger("[src] grips [mech] and starts prying the cockpit open!"))
+		to_chat(pilot, span_userdanger("The statue has pinned your mech! The cockpit will give way in three seconds!"))
 		do_attack_animation(mech)
 		changeNext_move(CLICK_CD_MELEE)
 		playsound(mech, 'sound/machines/airlock_alien_prying.ogg', 75, TRUE)
-		log_combat(src, pilot, "forcibly ejected from [mech]")
-		if(isAI(pilot))
-			mech.visible_message(span_danger("[src] tears open [mech]'s control panel, disconnecting its AI!"))
-			return TRUE
+		addtimer(CALLBACK(src, PROC_REF(finish_mech_pry), mech, pilot), 3 SECONDS)
+		return TRUE
+	return FALSE
+
+/mob/living/simple_animal/hostile/statue/proc/hold_mech()
+	SIGNAL_HANDLER
+	return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
+
+/mob/living/simple_animal/hostile/statue/proc/release_mech()
+	if(!QDELETED(prying_mech))
+		UnregisterSignal(prying_mech, COMSIG_MOVABLE_PRE_MOVE)
+	prying_mech = null
+
+/mob/living/simple_animal/hostile/statue/proc/mech_pry_failed(obj/vehicle/sealed/mecha/mech)
+	SEND_SIGNAL(src, COMSIG_HOSTILE_POST_ATTACKINGTARGET, mech, FALSE)
+	if(QDELETED(src))
+		return
+	flicker_attack_pending = FALSE
+	COOLDOWN_START(src, relocation_attempt, 5 SECONDS)
+	var/datum/action/statue_relocate/escape = locate() in actions
+	escape?.relocate()
+
+/mob/living/simple_animal/hostile/statue/proc/finish_mech_pry(obj/vehicle/sealed/mecha/mech, mob/living/pilot)
+	if(prying_mech != mech)
+		return
+	release_mech()
+	if(stat == DEAD || QDELETED(mech))
+		return
+	if(!Adjacent(mech) || QDELETED(pilot) || pilot.stat == DEAD || !mech.is_occupant(pilot) || HAS_TRAIT(pilot, TRAIT_GODMODE))
+		mech_pry_failed(mech)
+		return
+	if(!mech.mob_exit(pilot, silent = TRUE) || mech.is_occupant(pilot))
+		mech_pry_failed(mech)
+		return
+	log_combat(src, pilot, "forcibly ejected from [mech]")
+	if(isAI(pilot))
+		mech.visible_message(span_danger("[src] tears open [mech]'s control panel, disconnecting its AI!"))
+	else
 		visible_message(span_danger("[src] pries open [mech] and tears [pilot] out of the cockpit!"))
 		pilot.Stun(2 SECONDS)
 		pilot.apply_damage(30, BRUTE, BODY_ZONE_CHEST, pilot.run_armor_check(BODY_ZONE_CHEST, MELEE))
-		return TRUE
-	return FALSE
+	SEND_SIGNAL(src, COMSIG_HOSTILE_POST_ATTACKINGTARGET, mech, TRUE)
 
 /// Checks whether the target is alone.
 /mob/living/simple_animal/hostile/statue/proc/can_ambush(mob/living/prey, require_sight)
