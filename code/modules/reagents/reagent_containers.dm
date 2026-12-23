@@ -69,6 +69,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/reagent_containers)
 /obj/item/reagent_containers/proc/add_initial_reagents()
 	if(list_reagents)
 		reagents.add_reagent_list(list_reagents)
+		list_reagents = null
 
 /obj/item/reagent_containers/attack_self(mob/user, list/modifiers)
 	if(reagents.flags & SEALED_CONTAINER)
