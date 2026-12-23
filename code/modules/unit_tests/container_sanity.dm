@@ -3,8 +3,7 @@
 /datum/unit_test/reagent_container_sanity
 
 /datum/unit_test/reagent_container_sanity/Run()
-	for(var/i = 1 to 100)
-		var/entry = /obj/item/reagent_containers/cup/glass/waterbottle/relic
+	for(var/entry in valid_subtypesof(/obj/item/reagent_containers))
 		var/obj/item/reagent_containers/container = allocate(entry)
 		var/initialized_volume = 0
 		if(!LAZYLEN(container.list_reagents))
@@ -14,6 +13,5 @@
 		// the reagents datum will only ever return the maximum volume of the container when "overfull" (adding 120 units to a 100 unit beaker means you only get 100 units of stuff contained).
 		initialized_volume = values_sum(container.list_reagents)
 
-		if(initialized_volume > container.volume)
-			// include the path as well here since there's up to like five "hypospray" or "beaker" or "soda water" types that aren't distinct enough to be differentiated by name alone.
-			TEST_FAIL("[container] ([container.type]) has [initialized_volume] units of reagents, but only [container.volume] units of space.")
+		// include the path as well here since there's up to like five "hypospray" or "beaker" or "soda water" types that aren't distinct enough to be differentiated by name alone.
+		TEST_ASSERT(initialized_volume <= container.volume, "[container] ([container.type]) has [initialized_volume] units of reagents, but only [container.volume] units of space.")
