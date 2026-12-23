@@ -5,7 +5,7 @@
 	var/perlin_noise_scale = 65
 	var/seed = rand(0, 999999)
 	var/turf/z_center = locate(world.maxx * 0.5, world.maxy * 0.5, z_value)
-	for(var/turf/open/space/T in block(locate(1, 1, z_value), locate(world.maxx, world.maxy, z_value)))
+	for(var/turf/open/space/T in Z_TURFS(z_value))
 		//Calculate distance to edge
 		var/distance = z_center.Distance(T)
 		if(distance > 120)

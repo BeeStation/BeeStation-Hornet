@@ -20,10 +20,6 @@
 	. = ..()
 	AddComponent(/datum/component/two_handed, require_twohands=TRUE)
 
-/obj/item/gibtonite/Destroy()
-	QDEL_NULL(wires)
-	return ..()
-
 /obj/item/gibtonite/attackby(obj/item/I, mob/user, list/modifiers)
 	if(!wires && istype(I, /obj/item/assembly/igniter))
 		user.visible_message("[user] attaches [I] to [src].", span_notice("You attach [I] to [src]."))

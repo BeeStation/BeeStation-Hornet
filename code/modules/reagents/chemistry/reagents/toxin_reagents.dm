@@ -564,7 +564,7 @@
 /datum/reagent/toxin/spidervenom/on_mob_metabolize(mob/living/carbon/affected_mob)
 	. = ..()
 	if(SEND_SIGNAL(affected_mob, COMSIG_HAS_NANITES))
-		for(var/datum/component/nanites/nanites in affected_mob.datum_components)
+		for(var/datum/component/nanites/nanites in affected_mob._datum_components)
 			for(var/datum/nanite_program/program in nanites.programs)
 				program.software_error(1) //all programs are destroyed, nullifying all nanites
 

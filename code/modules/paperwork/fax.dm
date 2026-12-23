@@ -85,7 +85,6 @@
 
 /obj/machinery/fax/Destroy()
 	QDEL_NULL(loaded_item_ref)
-	QDEL_NULL(wires)
 	QDEL_NULL(radio)
 	return ..()
 

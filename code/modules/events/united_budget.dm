@@ -48,7 +48,7 @@
 		for(var/datum/station_trait/united_budget/target_trait in SSstation.station_traits) // an easy way to grab a specific datum
 			SSstation.station_traits -= target_trait
 			qdel(target_trait)
-		SSstation.status_traits -= STATION_TRAIT_UNITED_BUDGET
+		SSstation._status_traits -= STATION_TRAIT_UNITED_BUDGET
 	else
 		return
 

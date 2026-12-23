@@ -31,7 +31,7 @@
 	if(reverse_boost && SEND_SIGNAL(M, COMSIG_HAS_NANITES))
 		if(prob(A.stage_prob))
 			A.stage = min(A.stage + 1,A.max_stages)
-	for(var/datum/component/nanites/N in M.datum_components)
+	for(var/datum/component/nanites/N in M._datum_components)
 		for(var/X in N.programs)
 			var/datum/nanite_program/NP = X
 			if(prob(2 * power))
@@ -72,7 +72,7 @@
 	if(reverse_boost && SEND_SIGNAL(M, COMSIG_HAS_NANITES))
 		if(prob(A.stage_prob))
 			A.stage = min(A.stage + 1,A.max_stages)
-	for(var/datum/component/nanites/N in M.datum_components)
+	for(var/datum/component/nanites/N in M._datum_components)
 		for(var/X in N.programs)
 			var/datum/nanite_program/NP = X
 			if(prob(2))

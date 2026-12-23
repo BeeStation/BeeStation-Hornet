@@ -88,10 +88,9 @@ SCREENTIP_ATTACK_HAND(/obj/machinery/ecto_sniffer, "Toggle")
 		return ..()
 
 /obj/machinery/ecto_sniffer/Destroy()
-	QDEL_NULL(wires)
 	QDEL_NULL(radio)
 	ectoplasmic_residues = null
-	. = ..()
+	return ..()
 
 ///Removes the ghost from the ectoplasmic_residues list and lets them know they are free to activate the sniffer again.
 /obj/machinery/ecto_sniffer/proc/clear_residue(ghost_ckey)

@@ -120,7 +120,6 @@
 	var/current_storage   //what storage block are we looking at?
 	///which makeup types do we want to use in injection?
 	var/list/selected_makeup = list("ui" = TRUE, "ue" = TRUE, "uf" = TRUE)
-	var/obj/machinery/dna_scannernew/connected_scanner = null
 	var/obj/item/disk/data/diskette = null
 	var/list/delayed_action = null
 
@@ -156,6 +155,8 @@
 	/// Used for setting tgui data - Time until the enzyme pulse is complete
 	var/time_to_pulse = 0
 
+	/// Currently connected DNA Scanner
+	var/obj/machinery/dna_scannernew/connected_scanner = null
 	/// Current DNA Scanner occupant
 	var/mob/living/carbon/scanner_occupant = null
 
@@ -248,7 +249,6 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 	CALCULATE_UPGRADED_TIMEOUT(joker, joker, JOKER_TIMEOUT - (JOKER_UPGRADE * (precision - 1)))
 
 /obj/machinery/computer/scan_consolenew/proc/connect_to_scanner()
-	var/obj/machinery/dna_scannernew/test_scanner = null
 	var/obj/machinery/dna_scannernew/broken_scanner = null
 
 	// Look in each cardinal direction and try and find a DNA Scanner
@@ -256,29 +256,17 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 	//   If it's working, set the current scanner and return early
 	//   If it's not working, remember it anyway as a broken scanner
 	for(var/direction in GLOB.cardinals)
-		test_scanner = locate(/obj/machinery/dna_scannernew, get_step(src, direction))
+		var/obj/machinery/dna_scannernew/test_scanner = locate(/obj/machinery/dna_scannernew, get_step(src, direction))
 		if(!isnull(test_scanner))
 			if(test_scanner.is_operational)
-				connect_scanner(test_scanner)
+				set_connected_scanner(test_scanner)
 				return
 			broken_scanner = test_scanner
 
 	// Ultimately, if we have a broken scanner, we'll attempt to connect to it as
 	// a fallback case, but the code above will prefer a working scanner
 	if(!isnull(broken_scanner))
-		connect_scanner(broken_scanner)
-
-/obj/machinery/computer/scan_consolenew/proc/connect_scanner(obj/machinery/dna_scannernew/scanner)
-	if(connected_scanner)
-		UnregisterSignal(connected_scanner, COMSIG_MACHINE_OPEN)
-		UnregisterSignal(connected_scanner, COMSIG_MACHINE_CLOSE)
-
-	if(scanner)
-		RegisterSignal(scanner, COMSIG_MACHINE_OPEN, PROC_REF(on_scanner_open))
-		RegisterSignal(scanner, COMSIG_MACHINE_CLOSE, PROC_REF(on_scanner_close))
-
-	connected_scanner = scanner
-	calculate_timeouts()
+		set_connected_scanner(broken_scanner)
 
 /obj/machinery/computer/scan_consolenew/Initialize(mapload)
 	. = ..()
@@ -312,6 +300,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 		can_use_scanner = TRUE
 	else
 		can_use_scanner = FALSE
+		set_connected_scanner(null)
 		is_viable_occupant = FALSE
 
 	// Check for a viable occupant in the scanner.
@@ -1394,7 +1383,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 					len = length(scanner_occupant.dna.unique_features)
 			COOLDOWN_START(src, genetic_damage_pulse_timer, pulse_duration * 10)
 			genetic_damage_pulse_index = WRAP(text2num(params["index"]), 1, len + 1)
-			START_PROCESSING(SSobj, src)
+			begin_processing()
 			connected_scanner.use_power(connected_scanner.active_power_usage)
 			return
 
@@ -1690,13 +1679,17 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 	return FALSE
 
 /**
-  * Called by connected DNA Scanners when their doors close.
-  *
+ * Called by connected DNA Scanners when their doors close.
+ *
 	* Sets the new scanner occupant and completes delayed enzyme transfer if one
 	* is queued.
-  */
+ */
 /obj/machinery/computer/scan_consolenew/proc/on_scanner_close()
-	SIGNAL_HANDLER
+	// Set the appropriate occupant now the scanner is closed
+	if(connected_scanner.occupant)
+		scanner_occupant = connected_scanner.occupant
+	else
+		scanner_occupant = null
 
 	// If we have a delayed action - In this case the only delayed action is
 	//  applying a genetic makeup buffer the next time the DNA Scanner is closed -
@@ -1707,22 +1700,21 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 		var/types = delayed_action["types"]
 		var/buffer_slot = delayed_action["buffer_slot"]
 		if(apply_genetic_makeup(types, buffer_slot))
-			to_chat(connected_scanner.occupant, "<span class='notice'>[src] activates!</span>")
+			to_chat(connected_scanner.occupant, span_notice("[src] activates!"))
 		delayed_action = null
 
 /**
-  * Called by connected DNA Scanners when their doors open.
-  *
-	* Clears enzyme pulse operations, stops processing and nulls the current
-	* scanner occupant var.
-  */
+ * Called by connected DNA Scanners when their doors open.
+ *
+ * Clears enzyme pulse operations, stops processing and nulls the current
+ * scanner occupant var.
+ */
 /obj/machinery/computer/scan_consolenew/proc/on_scanner_open()
-	SIGNAL_HANDLER
 	// If we had a genetic damage pulse action ongoing, we want to stop this.
 	// Imagine it being like a microwave stopping when you open the door.
 	genetic_damage_pulse_index = 0
 	COOLDOWN_RESET(src, genetic_damage_pulse_timer)
-	STOP_PROCESSING(SSobj, src)
+	end_processing()
 	scanner_occupant = null
 
 /**
@@ -2102,7 +2094,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 	// If we can't, abort the procedure.
 	if(!can_modify_occupant() || (genetic_damage_pulse_type != GENETIC_DAMAGE_PULSE_UNIQUE_IDENTITY && genetic_damage_pulse_type != GENETIC_DAMAGE_PULSE_UNIQUE_FEATURES))
 		genetic_damage_pulse_index = 0
-		STOP_PROCESSING(SSobj, src)
+		end_processing()
 		return
 
 	var/unique_sequence = genetic_damage_pulse_type == GENETIC_DAMAGE_PULSE_UNIQUE_IDENTITY ? scanner_occupant.dna.unique_identity : scanner_occupant.dna.unique_features
@@ -2119,7 +2111,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 	scanner_occupant.updateappearance(mutations_overlay_update = 1)
 
 	genetic_damage_pulse_index = 0
-	STOP_PROCESSING(SSobj, src)
+	end_processing()
 	return
 
 /**
@@ -2172,6 +2164,20 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 	if(!istype(user) || !Adjacent(user) || !user.put_in_active_hand(diskette))
 		diskette.forceMove(drop_location())
 	diskette = null
+
+/obj/machinery/computer/scan_consolenew/proc/set_connected_scanner(new_scanner)
+	if(connected_scanner)
+		UnregisterSignal(connected_scanner, COMSIG_QDELETING)
+		if(connected_scanner.linked_console == src)
+			connected_scanner.set_linked_console(null)
+	connected_scanner = new_scanner
+	if(connected_scanner)
+		RegisterSignal(connected_scanner, COMSIG_QDELETING, PROC_REF(react_to_scanner_del))
+		connected_scanner.set_linked_console(src)
+
+/obj/machinery/computer/scan_consolenew/proc/react_to_scanner_del(datum/source)
+	SIGNAL_HANDLER
+	set_connected_scanner(null)
 
 /obj/machinery/computer/scan_consolenew/on_emag(mob/user)
 	..()

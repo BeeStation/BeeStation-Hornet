@@ -272,7 +272,7 @@ SUBSYSTEM_DEF(zclear)
 				//Remove powernet to prevent massive amounts of propagate networks, everythings getting deleted so who cares.
 				if(istype(thing, /obj/structure/cable))
 					var/obj/structure/cable/cable = thing
-					cable.powernet = null
+					qdel(cable.powernet)
 				if(ismob(thing))
 					if(!isliving(thing))
 						continue

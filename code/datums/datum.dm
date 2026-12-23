@@ -22,16 +22,16 @@
 	var/list/open_uis
 
 	/// Active timers with this datum as the target
-	var/list/active_timers
+	var/list/_active_timers
 	/// Status traits attached to this datum. associative list of the form: list(trait name (string) = list(source1, source2, source3,...))
-	var/list/status_traits
+	var/list/_status_traits
 
 	/**
 	  * Components attached to this datum
 	  *
 	  * Lazy associated list in the structure of `type:component/list of components`
 	  */
-	var/list/datum_components
+	var/list/_datum_components
 	/**
 	  * Any datum registered to receive signals from this datum is in this list
 	  *
@@ -129,77 +129,71 @@
 	datum_flags &= ~DF_USE_TAG //In case something tries to REF us
 	weak_reference = null	//ensure prompt GCing of weakref.
 
-	var/list/timers = active_timers
-	active_timers = null
+	if(_active_timers)
+		var/list/timers = _active_timers
+		_active_timers = null
+		for(var/datum/timedevent/timer as anything in timers)
+			if (timer.spent && !(timer.flags & TIMER_DELETE_ME))
+				continue
+			qdel(timer)
 
-	for(var/datum/timedevent/timer as anything in timers)
-		if (timer?.spent && !(timer.flags & TIMER_DELETE_ME))
-			continue
-		qdel(timer)
-
-	#ifdef REFERENCE_TRACKING
-	#ifdef REFERENCE_TRACKING_DEBUG
+#if defined(REFERENCE_TRACKING) && defined(REFERENCE_TRACKING_DEBUG)
 	found_refs = null
-	#endif
-	#endif
+#endif
 
 	//BEGIN: ECS SHIT
-	var/list/dc = datum_components
-	if(dc)
-		var/all_components = dc[/datum/component]
-		if(length(all_components))
-			for(var/datum/component/component as anything in all_components)
-				qdel(component, FALSE, TRUE)
-		else
-			var/datum/component/C = all_components
-			qdel(C, FALSE, TRUE)
-		dc.Cut()
+	if(_datum_components)
+		for(var/component_key, component_or_list in _datum_components)
+			if(islist(component_or_list))
+				for(var/datum/component/component as anything in component_or_list)
+					qdel(component)
+			else
+				qdel(component_or_list)
+		_datum_components = null
 
-	clear_signal_refs()
+	_clear_signal_refs()
 	//END: ECS SHIT
 
 	return QDEL_HINT_QUEUE
 
 ///Only override this if you know what you're doing. You do not know what you're doing
 ///This is a threat
-/datum/proc/clear_signal_refs()
+/datum/proc/_clear_signal_refs()
 	var/list/lookup = _listen_lookup
 	if(lookup)
-		for(var/sig in lookup)
-			var/list/comps = lookup[sig]
-			if(length(comps))
-				for(var/datum/component/comp as anything in comps)
+		for(var/sig, _comps in lookup)
+			if(length(_comps))
+				for(var/datum/component/comp as anything in _comps)
 					comp.UnregisterSignal(src, sig)
 			else
-				var/datum/component/comp = comps
+				var/datum/component/comp = _comps
 				comp.UnregisterSignal(src, sig)
-		_listen_lookup = lookup = null
+		_listen_lookup = null
 
-	for(var/target in _signal_procs)
-		UnregisterSignal(target, _signal_procs[target])
+	for(var/target, signal in _signal_procs)
+		UnregisterSignal(target, signal)
 
 #ifdef DATUMVAR_DEBUGGING_MODE
 /datum/proc/save_vars()
 	cached_vars = list()
-	for(var/i in vars)
-		if(i == "cached_vars")
+	for(var/var_name, var_value in vars)
+		if(var_name == NAMEOF(src, cached_vars))
 			continue
-		cached_vars[i] = vars[i]
+		cached_vars[var_name] = var_value
 
 /datum/proc/check_changed_vars()
 	. = list()
-	for(var/i in vars)
-		if(i == "cached_vars")
+	for(var/var_name, var_value in vars)
+		if(var_name == NAMEOF(src, cached_vars))
 			continue
-		if(cached_vars[i] != vars[i])
-			.[i] = list(cached_vars[i], vars[i])
+		if(cached_vars[var_name] != var_value)
+			.[var_name] = list(cached_vars[var_name], var_value)
 
 /datum/proc/txt_changed_vars()
-	var/list/l = check_changed_vars()
-	var/t = "[src]([REF(src)]) changed vars:"
-	for(var/i in l)
-		t += "\"[i]\" \[[l[i][1]]\] --> \[[l[i][2]]\] "
-	t += "."
+	var/list/output = list("[src]([REF(src)]) changed vars:")
+	for(var/var_name, var_data in check_changed_vars())
+		output += "\"[var_name]\" \[[var_data[1]]\] --> \[[var_data[2]]\]"
+	return jointext(output, " ")
 
 /datum/proc/to_chat_check_changed_vars(target = world)
 	to_chat(target, txt_changed_vars())

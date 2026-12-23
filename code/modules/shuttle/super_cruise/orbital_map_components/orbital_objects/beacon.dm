@@ -10,13 +10,15 @@
 /datum/orbital_object/z_linked/beacon/New()
 	. = ..()
 	var/datum/orbital_map/linked_map = SSorbits.orbital_maps[orbital_map_index]
-	ruin_event = SSorbits.get_event()
+	ruin_event = SSorbits.get_event(src)
 	if(ruin_event?.warning_message)
 		name = "[initial(name)] #[rand(1, 9)][linked_map.object_count][rand(1, 9)] ([ruin_event.warning_message])"
 	else
 		name = "[initial(name)] #[rand(1, 9)][linked_map.object_count][rand(1, 9)]"
-	//Link the ruin event to ourselves
-	ruin_event?.linked_z = src
+
+/datum/orbital_object/z_linked/beacon/Destroy()
+	QDEL_NULL(ruin_event)
+	return ..()
 
 /datum/orbital_object/z_linked/beacon/post_map_setup()
 	//Orbit around the systems sun

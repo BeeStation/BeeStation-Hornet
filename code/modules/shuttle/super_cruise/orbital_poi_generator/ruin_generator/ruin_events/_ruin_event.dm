@@ -12,10 +12,14 @@
 	var/end_tick = 0
 	var/ticks = 0
 
-/datum/ruin_event/New()
-	. = ..()
+/datum/ruin_event/New(datum/orbital_object/z_linked/linked_z)
+	src.linked_z = linked_z
 	start_tick = rand(start_tick_min, start_tick_max)
 	end_tick = rand(start_tick_min, start_tick_max)
+
+/datum/ruin_event/Destroy(force)
+	linked_z = null
+	return ..()
 
 /datum/ruin_event/proc/update()
 	if(QDELETED(linked_z))

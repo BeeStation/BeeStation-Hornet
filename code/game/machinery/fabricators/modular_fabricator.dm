@@ -121,7 +121,6 @@
 	inserted_disk = null
 	being_built = null
 	QDEL_NULL(print_sound)
-	QDEL_NULL(wires)
 	return ..()
 
 /obj/machinery/modular_fabricator/on_deconstruction(disassembled)

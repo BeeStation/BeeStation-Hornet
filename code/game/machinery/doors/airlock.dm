@@ -294,7 +294,6 @@
 			open()
 
 /obj/machinery/door/airlock/Destroy()
-	QDEL_NULL(wires)
 	QDEL_NULL(electronics)
 	if(charge)
 		QDEL_NULL(charge)

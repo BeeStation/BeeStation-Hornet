@@ -35,10 +35,10 @@
 /// 2: The key of the trait
 /// 3: The source of the trait
 #define ADD_TRAIT(target, _trait, source) do { \
-		if (!target.status_traits) { \
-			target.status_traits = list(); \
+		if (!target._status_traits) { \
+			target._status_traits = list(); \
 		}; \
-		var/list/_L = target.status_traits; \
+		var/list/_L = target._status_traits; \
 		var/list/target_heap = _L[_trait];\
 		if (target_heap != null) { \
 			target_heap |= source;\
@@ -56,10 +56,10 @@
 /// 4: The value stored in the trait
 /// 5: The priority of the trait value
 #define ADD_VALUE_TRAIT(_target, _trait, source, _trait_value, _trait_priority) do { \
-		if (!_target.status_traits) { \
-			_target.status_traits = list(); \
+		if (!_target._status_traits) { \
+			_target._status_traits = list(); \
 		}; \
-		var/list/_L = _target.status_traits; \
+		var/list/_L = _target._status_traits; \
 		var/list/target_heap = _L[_trait];\
 		if (target_heap != null) { \
 			ADD_HEAP(target_heap, new /datum/trait/priority(source, _trait_value, _trait_priority), priority, /datum/trait/priority);\
@@ -84,10 +84,10 @@
 /// 3: The source of the trait
 /// 4: The amount to add to the trait
 #define ADD_CUMULATIVE_TRAIT(_target, _trait, _source, _additive_amount) do { \
-		if (!_target.status_traits) { \
-			_target.status_traits = list(); \
+		if (!_target._status_traits) { \
+			_target._status_traits = list(); \
 		}; \
-		var/list/_L = _target.status_traits; \
+		var/list/_L = _target._status_traits; \
 		var/list/_target_list = _L[_trait];\
 		if (_target_list != null) { \
 			var/datum/trait/value_head/_head = _target_list[1];\
@@ -119,10 +119,10 @@
 /// 3: The source of the trait
 /// 4: The amount to multiply the trait by
 #define ADD_MULTIPLICATIVE_TRAIT(_target, _trait, _source, _multiplicative_amount) do { \
-		if (!_target.status_traits) { \
-			_target.status_traits = list(); \
+		if (!_target._status_traits) { \
+			_target._status_traits = list(); \
 		}; \
-		var/list/_L = _target.status_traits; \
+		var/list/_L = _target._status_traits; \
 		var/list/_target_list = _L[_trait];\
 		if (_target_list != null) { \
 			var/datum/trait/value_head/_head = _target_list[1];\
@@ -199,7 +199,7 @@
 /// Removes a trait from a specific source
 #define REMOVE_TRAIT(_target, _trait, _sources) \
 	do { \
-		var/list/_L = _target.status_traits; \
+		var/list/_L = _target._status_traits; \
 		var/list/_S; \
 		if (_sources && !islist(_sources)) { \
 			_S = list(_sources); \
@@ -215,7 +215,7 @@
 				SEND_SIGNAL(_target, SIGNAL_UPDATETRAIT(_trait), _trait); \
 			}; \
 			if (!length(_L)) { \
-				_target.status_traits = null; \
+				_target._status_traits = null; \
 			}; \
 		} \
 	} while (0)
@@ -223,7 +223,7 @@
 /// Remove all sources of a trait unless it comes from one of the provided sources
 #define REMOVE_TRAIT_NOT_FROM(_target, _trait, _sources) \
 	do { \
-		var/list/_L = _target.status_traits; \
+		var/list/_L = _target._status_traits; \
 		var/list/_S; \
 		if (_sources && !islist(_sources)) { \
 			_S = list(_sources); \
@@ -239,7 +239,7 @@
 				SEND_SIGNAL(_target, SIGNAL_UPDATETRAIT(_trait), _trait); \
 			}; \
 			if (!length(_L)) { \
-				_target.status_traits = null; \
+				_target._status_traits = null; \
 			}; \
 		} \
 	} while (0)
@@ -248,7 +248,7 @@
 /// Remove all traits that don't come from the specified source
 #define REMOVE_TRAITS_NOT_IN(_target, _sources) \
 	do { \
-		var/list/_L = _target.status_traits; \
+		var/list/_L = _target._status_traits; \
 		var/list/_sources_list = islist(_sources) ? _sources : list(_sources); \
 		if (_L) { \
 			for (var/_trait_key as anything in _L) { \
@@ -261,7 +261,7 @@
 				}; \
 			};\
 			if (!length(_L)) { \
-				_target.status_traits = null;\
+				_target._status_traits = null;\
 			};\
 		};\
 	} while (0)
@@ -269,7 +269,7 @@
 /// Removes all traits that come from a specific source
 #define REMOVE_TRAITS_IN(_target, _sources) \
 	do { \
-		var/list/_L = _target.status_traits; \
+		var/list/_L = _target._status_traits; \
 		var/list/_sources_list = islist(_sources) ? _sources : list(_sources); \
 		if (_L) { \
 			for (var/_trait_key as anything in _L) { \
@@ -282,36 +282,36 @@
 				}; \
 			};\
 			if (!length(_L)) { \
-				_target.status_traits = null;\
+				_target._status_traits = null;\
 			};\
 		};\
 	} while (0)
 
 /// Checks if the mob has the specified trait
-#define HAS_TRAIT(target, trait) (target.status_traits ? (target.status_traits[trait] ? TRUE : FALSE) : FALSE)
+#define HAS_TRAIT(target, trait) (target._status_traits ? (target._status_traits[trait] ? TRUE : FALSE) : FALSE)
 /// Checks if the mob has the specified trait from a specific source.
 /// Slightly slower than HAS_TRAIT and should be avoided when proc-overhead matters (roughly >1000 calls per second)
-#define HAS_TRAIT_FROM(target, trait, source) (target.status_traits && ____has_trait_from(target, trait, source))
+#define HAS_TRAIT_FROM(target, trait, source) (target._status_traits && ____has_trait_from(target, trait, source))
 /// Checks if the mob has the specified trait from a specific source and only that source.
 /// Slightly slower than HAS_TRAIT and should be avoided when proc-overhead matters (roughly >1000 calls per second)
-#define HAS_TRAIT_FROM_ONLY(target, trait, source) (target.status_traits && ____has_trait_from_only(target, trait, source))
+#define HAS_TRAIT_FROM_ONLY(target, trait, source) (target._status_traits && ____has_trait_from_only(target, trait, source))
 /// Checks if the mob has the specified trait from any source except from the ones specified
 /// Slightly slower than HAS_TRAIT and should be avoided when proc-overhead matters (roughly >1000 calls per second)
-#define HAS_TRAIT_NOT_FROM(target, trait, source) (target.status_traits && ____has_trait_not_from(target, trait, source))
+#define HAS_TRAIT_NOT_FROM(target, trait, source) (target._status_traits && ____has_trait_not_from(target, trait, source))
 /// A simple helper for checking traits in a mob's mind
 #define HAS_MIND_TRAIT(target, trait) (HAS_TRAIT(target, trait) || (target.mind ? HAS_TRAIT(target.mind, trait) : FALSE))
 /// Returns a list of trait sources for this trait. Only useful for wacko cases and internal futzing
-#define GET_TRAIT_SOURCES(target, trait) (target.status_traits?[trait] || list())
+#define GET_TRAIT_SOURCES(target, trait) (target._status_traits?[trait] || list())
 
 GLOBAL_DATUM_INIT(_trait_located, /datum/trait, null)
 
 // Note: a?:b is used because : alone breaks the terniary operator
 /// Get the value of the specified trait
-#define GET_TRAIT_VALUE(target, trait) (target.status_traits ? (length(target.status_traits[trait]) ? ((GLOB._trait_located = target.status_traits[trait][1]) && GLOB._trait_located.value) : null) : null)
+#define GET_TRAIT_VALUE(target, trait) (target._status_traits ? (length(target._status_traits[trait]) ? ((GLOB._trait_located = target._status_traits[trait][1]) && GLOB._trait_located.value) : null) : null)
 
 /proc/____has_trait_not_from(datum/target, trait, source)
 	var/list/heap
-	if ((heap = target.status_traits[trait]) == null)
+	if ((heap = target._status_traits[trait]) == null)
 		return FALSE
 	for (var/contained_trait in heap)
 		if (!(contained_trait == source))
@@ -320,7 +320,7 @@ GLOBAL_DATUM_INIT(_trait_located, /datum/trait, null)
 
 /proc/____has_trait_from(datum/target, trait, source)
 	var/list/heap
-	if ((heap = target.status_traits[trait]) == null)
+	if ((heap = target._status_traits[trait]) == null)
 		return FALSE
 	for (var/contained_trait in heap)
 		if (contained_trait == source)
@@ -329,7 +329,7 @@ GLOBAL_DATUM_INIT(_trait_located, /datum/trait, null)
 
 /proc/____has_trait_from_only(datum/target, trait, source)
 	var/list/heap
-	if ((heap = target.status_traits[trait]) == null)
+	if ((heap = target._status_traits[trait]) == null)
 		return FALSE
 	. = FALSE
 	for (var/contained_trait in heap)

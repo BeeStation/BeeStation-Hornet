@@ -1,5 +1,6 @@
 /datum/orbital_objective
-	var/name = "Null Objective"
+	abstract_type = /datum/orbital_objective
+	var/name
 	var/datum/orbital_object/z_linked/beacon/ruin/linked_beacon
 	var/payout = 0
 	var/completed = FALSE
@@ -7,11 +8,11 @@
 	var/max_payout = 0
 	var/id = 0
 	var/station_name
-	var/static/objective_num = 0
-	var/static/datum/bank_account/bound_bank_account = ACCOUNT_SCI_ID
+	var/datum/bank_account/bound_bank_account = ACCOUNT_SCI_ID
 
 /datum/orbital_objective/New()
 	. = ..()
+	var/static/objective_num = 0
 	id = objective_num ++
 	station_name = new_station_name()
 

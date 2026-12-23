@@ -47,7 +47,7 @@
 	var/static/list/loc_connections = list(
 		COMSIG_ATOM_ENTERED = PROC_REF(on_entered),
 	)
-	AddComponent(/datum/element/connect_loc, loc_connections)
+	AddElement(/datum/element/connect_loc, loc_connections)
 
 /obj/structure/bonfire/attackby(obj/item/used_item, mob/living/user, list/modifiers)
 	if(istype(used_item, /obj/item/stack/rods) && !can_buckle && !grill)
