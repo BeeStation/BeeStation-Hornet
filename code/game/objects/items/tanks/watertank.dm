@@ -37,6 +37,10 @@
 	AddElement(/datum/element/drag_pickup)
 	update_icon()
 
+/obj/item/watertank/Destroy()
+	QDEL_NULL(noz)
+	return ..()
+
 /obj/item/watertank/ui_action_click(mob/user)
 	toggle_mister(user)
 
@@ -140,10 +144,6 @@
 			M.temporarilyRemoveItemFromInventory(noz, TRUE)
 		noz.forceMove(src)
 		update_icon()
-
-/obj/item/watertank/Destroy()
-	QDEL_NULL(noz)
-	return ..()
 
 /obj/item/watertank/attack_hand(mob/user, list/modifiers)
 	if (user.get_item_by_slot(user.getBackSlot()) == src)
@@ -348,6 +348,7 @@
 	item_flags = ABSTRACT | ISWEAPON  // don't put in storage
 	// destroyed only when the backpack is
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF
+	chem = null //holds no chems of its own, it takes from the tank.
 	var/atom/tank
 	var/nozzle_mode = EXTINGUISHER
 	var/upgrade_flags = NONE
@@ -366,6 +367,11 @@
 		return INITIALIZE_HINT_QDEL
 	reagents = loc.reagents
 	max_water = reagents.maximum_volume
+
+/obj/item/extinguisher/mini/nozzle/Destroy()
+	reagents = null //This is a borrowed reference from the tank.
+	tank = null
+	return ..()
 
 /obj/item/extinguisher/mini/nozzle/examine(mob/user)
 	. = ..()

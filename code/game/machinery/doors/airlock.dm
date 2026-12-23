@@ -1217,6 +1217,8 @@
 	z_flags &= ~(Z_BLOCK_IN_DOWN | Z_BLOCK_IN_UP)
 	air_update_turf(TRUE, FALSE)
 	sleep(1)
+	if(QDELETED(src)) // We might have been destroyed while we were opening
+		return FALSE
 	layer = OPEN_DOOR_LAYER
 	update_icon(ALL, AIRLOCK_OPEN, TRUE)
 	operating = FALSE

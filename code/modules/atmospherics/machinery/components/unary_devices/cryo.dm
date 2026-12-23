@@ -37,7 +37,6 @@
 
 	if(occupant)
 		vis_contents -= occupant
-		occupant.remove_traits(list(TRAIT_IMMOBILIZED, TRAIT_FORCED_STANDING), CRYO_TRAIT)
 
 	occupant = new_occupant
 	if(!occupant)
@@ -46,8 +45,6 @@
 	occupant.setDir(SOUTH)
 	vis_contents += occupant
 	pixel_y = 22
-	// Keep them standing! They'll go sideways in the tube when they fall asleep otherwise.
-	occupant.add_traits(list(TRAIT_IMMOBILIZED, TRAIT_FORCED_STANDING), CRYO_TRAIT)
 
 /// COMSIG_CRYO_SET_ON callback
 /atom/movable/visual/cryo_occupant/proc/on_set_on(datum/source, on)
@@ -161,7 +158,9 @@
 			. += span_notice("[src] can be [EXAMINE_HINT("pried")] open.")
 
 /obj/machinery/cryo_cell/set_occupant(atom/movable/new_occupant)
+	occupant?.remove_traits(list(TRAIT_IMMOBILIZED, TRAIT_FORCED_STANDING), CRYO_TRAIT)
 	. = ..()
+	occupant?.add_traits(list(TRAIT_IMMOBILIZED, TRAIT_FORCED_STANDING), CRYO_TRAIT)
 	update_appearance(UPDATE_ICON)
 
 /obj/machinery/cryo_cell/RefreshParts()
@@ -193,11 +192,6 @@
 
 /obj/machinery/cryo_cell/get_remote_view_fullscreens(mob/user)
 	user.overlay_fullscreen("remote_view", /atom/movable/screen/fullscreen/impaired, 1)
-
-/obj/machinery/cryo_cell/deconstruct(disassembled)
-	if(!QDELETED(occupant))
-		occupant.remove_traits(list(TRAIT_IMMOBILIZED, TRAIT_FORCED_STANDING), CRYO_TRAIT)
-	return ..()
 
 /obj/machinery/cryo_cell/on_deconstruction(disassembled)
 	beaker?.forceMove(drop_location())

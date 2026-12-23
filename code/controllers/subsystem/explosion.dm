@@ -544,8 +544,7 @@ SUBSYSTEM_DEF(explosions)
 		timer = TICK_USAGE_REAL
 		var/list/low_turf = lowturf
 		lowturf = list()
-		for(var/thing in low_turf)
-			var/turf/turf_thing = thing
+		for(var/turf/turf_thing as anything in low_turf)
 			turf_thing.explosion_level = max(turf_thing.explosion_level, EXPLODE_LIGHT)
 			EX_ACT(turf_thing, EXPLODE_LIGHT)
 			lowturf -= turf_thing
@@ -554,8 +553,7 @@ SUBSYSTEM_DEF(explosions)
 		timer = TICK_USAGE_REAL
 		var/list/med_turf = medturf
 		medturf = list()
-		for(var/thing in med_turf)
-			var/turf/turf_thing = thing
+		for(var/turf/turf_thing as anything in med_turf)
 			turf_thing.explosion_level = max(turf_thing.explosion_level, EXPLODE_HEAVY)
 			EX_ACT(turf_thing, EXPLODE_HEAVY)
 			medturf -= turf_thing
@@ -564,8 +562,7 @@ SUBSYSTEM_DEF(explosions)
 		timer = TICK_USAGE_REAL
 		var/list/high_turf = highturf
 		highturf = list()
-		for(var/thing in high_turf)
-			var/turf/turf_thing = thing
+		for(var/turf/turf_thing as anything in high_turf)
 			turf_thing.explosion_level = max(turf_thing.explosion_level, EXPLODE_DEVASTATE)
 			EX_ACT(turf_thing, EXPLODE_DEVASTATE)
 			highturf -= turf_thing
@@ -574,9 +571,8 @@ SUBSYSTEM_DEF(explosions)
 		timer = TICK_USAGE_REAL
 		var/list/flame_turf = flameturf
 		flameturf = list()
-		for(var/thing in flame_turf)
-			if(thing)
-				var/turf/T = thing
+		for(var/turf/T as anything in flame_turf)
+			if(T)
 				new /obj/effect/hotspot(T) //Mostly for ambience!
 		cost_flameturf = MC_AVERAGE(cost_flameturf, TICK_DELTA_TO_MS(TICK_USAGE_REAL - timer))
 
@@ -586,8 +582,7 @@ SUBSYSTEM_DEF(explosions)
 		timer = TICK_USAGE_REAL
 		var/list/local_high_mov_atom = high_mov_atom
 		high_mov_atom = list()
-		for(var/thing in local_high_mov_atom)
-			var/atom/movable/movable_thing = thing
+		for(var/atom/movable/movable_thing as anything in local_high_mov_atom)
 			if(QDELETED(movable_thing))
 				continue
 			EX_ACT(movable_thing, EXPLODE_DEVASTATE)
@@ -597,8 +592,7 @@ SUBSYSTEM_DEF(explosions)
 		timer = TICK_USAGE_REAL
 		var/list/local_med_mov_atom = med_mov_atom
 		med_mov_atom = list()
-		for(var/thing in local_med_mov_atom)
-			var/atom/movable/movable_thing = thing
+		for(var/atom/movable/movable_thing as anything in local_med_mov_atom)
 			if(QDELETED(movable_thing))
 				continue
 			EX_ACT(movable_thing, EXPLODE_HEAVY)
@@ -608,8 +602,7 @@ SUBSYSTEM_DEF(explosions)
 		timer = TICK_USAGE_REAL
 		var/list/local_low_mov_atom = low_mov_atom
 		low_mov_atom = list()
-		for(var/thing in local_low_mov_atom)
-			var/atom/movable/movable_thing = thing
+		for(var/atom/movable/movable_thing as anything in local_low_mov_atom)
 			if(QDELETED(movable_thing))
 				continue
 			EX_ACT(movable_thing, EXPLODE_LIGHT)
@@ -622,10 +615,9 @@ SUBSYSTEM_DEF(explosions)
 		timer = TICK_USAGE_REAL
 		var/list/throw_turf = throwturf
 		throwturf = list()
-		for (var/thing in throw_turf)
-			if (!thing)
+		for (var/turf/T as anything in throw_turf)
+			if (!T)
 				continue
-			var/turf/T = thing
 			var/list/L = T.explosion_throw_details
 			T.explosion_throw_details = null
 			if (length(L) != 3)
@@ -633,7 +625,7 @@ SUBSYSTEM_DEF(explosions)
 			var/throw_range = L[1]
 			var/throw_dir = L[2]
 			var/max_range = L[3]
-			for(var/atom/movable/A in T)
+			for(var/atom/movable/A as anything in T)
 				if(!A.anchored && A.move_resist != INFINITY)
 					var/atom_throw_range = rand(throw_range, max_range)
 					var/turf/throw_at = get_ranged_target_turf(A, throw_dir, atom_throw_range)

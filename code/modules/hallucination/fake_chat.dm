@@ -15,7 +15,7 @@
 /datum/hallucination/chat/start()
 	var/mob/living/carbon/human/speaker
 	var/datum/language/understood_language = hallucinator.get_random_understood_language()
-	for(var/mob/living/carbon/nearby_human in view(hallucinator))
+	for(var/mob/living/carbon/human/nearby_human in view(hallucinator))
 		if(nearby_human == hallucinator)
 			continue
 
@@ -27,10 +27,11 @@
 	// Get person to affect if radio hallucination
 	var/is_radio = !speaker || force_radio
 	if(is_radio)
-		var/list/humans = list()
-		for(var/mob/living/carbon/human/existing_human in GLOB.alive_mob_list)
-			humans += existing_human
-		speaker = pick(humans)
+		speaker = safepick(GLOB.human_list)
+
+	if(!speaker)
+		qdel(src)
+		return
 
 	// Time to generate a message.
 	// Spans of our message
