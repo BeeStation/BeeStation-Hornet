@@ -90,6 +90,7 @@ GLOBAL_LIST_EMPTY(decomission_bombs)
 
 /obj/machinery/nuclearbomb/decomission/Destroy()
 	. = ..()
+	linked_objective = null
 	GLOB.decomission_bombs -= src
 
 /obj/machinery/nuclearbomb/decomission/process()

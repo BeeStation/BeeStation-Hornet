@@ -95,7 +95,7 @@ SUBSYSTEM_DEF(zclear)
 			active_levels["[T.z]"] = TRUE
 			living_levels["[T.z]"] = TRUE
 	//Check active nukes
-	for(var/obj/machinery/nuclearbomb/decomission/bomb in GLOB.decomission_bombs)
+	for(var/obj/machinery/nuclearbomb/decomission/bomb as anything in GLOB.decomission_bombs)
 		if(bomb.timing)
 			active_levels["[bomb.z]"] = TRUE
 			living_levels["[bomb.z]"] = TRUE //Dont perform mob saving actions on mobs about to be blown to smitherines.
