@@ -1,7 +1,7 @@
 #define STATUE_RELOCATE_BLINDS 4
 #define STATUE_BREAKOUT_RANGE 18
 #define STATUE_BREAKOUT_DELAY 0.2 SECONDS
-
+//custom breakout AI here lmao (comment is here to rerun a test)
 /mob/living/simple_animal/hostile/statue
 	name = "statue"
 	desc = "An incredibly lifelike marble carving. Its eyes seem to follow you.."
