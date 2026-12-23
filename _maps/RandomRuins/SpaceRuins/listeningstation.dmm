@@ -41,14 +41,8 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/newscaster{
-	pixel_y = 32
-	},
-/obj/item/radio/intercom{
-	freerange = 1;
-	name = "Syndicate Radio Intercom";
-	pixel_x = -30
-	},
+/obj/item/radio/intercom/directional/west,
+/obj/machinery/newscaster/directional/north,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/listeningstation)
 "ak" = (
@@ -138,10 +132,6 @@
 	},
 /obj/structure/sign/warning/explosives/alt/directional/east,
 /turf/open/floor/circuit/red,
-/area/ruin/space/has_grav/listeningstation)
-"bn" = (
-/obj/structure/sign/departments/medbay/alt,
-/turf/closed/wall,
 /area/ruin/space/has_grav/listeningstation)
 "bs" = (
 /obj/structure/closet/crate/freezer,
@@ -338,6 +328,7 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	dir = 1
 	},
+/obj/structure/sign/departments/medbay/alt/directional/south,
 /turf/open/floor/iron/white/corner,
 /area/ruin/space/has_grav/listeningstation)
 "nd" = (
@@ -391,11 +382,8 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/closet/crate/bin,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = -27;
-	pixel_y = 1
-	},
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/obj/structure/extinguisher_cabinet/directional/west,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/listeningstation)
 "rb" = (
@@ -650,9 +638,6 @@
 /area/ruin/space/has_grav/listeningstation)
 "TB" = (
 /obj/structure/table,
-/obj/machinery/computer/security/telescreen/entertainment{
-	pixel_x = -30
-	},
 /obj/item/reagent_containers/cup/glass/bottle/beer{
 	pixel_x = -4;
 	pixel_y = 14
@@ -670,6 +655,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
+/obj/machinery/computer/security/telescreen/entertainment/directional/west,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/listeningstation)
 "TC" = (
@@ -1835,7 +1821,7 @@ aC
 ac
 EQ
 ka
-bn
+ac
 bs
 bA
 ac
