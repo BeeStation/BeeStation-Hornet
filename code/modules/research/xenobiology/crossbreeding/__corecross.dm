@@ -107,8 +107,9 @@ To add a crossbreed:
 	. = ..()
 	create_reagents(50, INJECTABLE | DRAWABLE)
 	if(list_reagents)
-		for(var/reagent in list_reagents)
-			reagents.add_reagent(reagent, list_reagents[reagent])
+		for(var/reagent, reagent_amount in list_reagents)
+			reagents.add_reagent(reagent, reagent_amount)
+		list_reagents = null
 	if(del_on_empty)
 		START_PROCESSING(SSobj,src)
 

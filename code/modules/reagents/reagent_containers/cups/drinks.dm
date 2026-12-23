@@ -253,7 +253,7 @@
 	animate(src, transform = null, time = 1, loop = 0)
 
 /obj/item/reagent_containers/cup/glass/waterbottle/empty
-	list_reagents = list()
+	list_reagents = null
 	start_capped = FALSE
 
 /obj/item/reagent_containers/cup/glass/waterbottle/large
@@ -268,7 +268,7 @@
 	icon_state_preview = "waterbottle_large"
 
 /obj/item/reagent_containers/cup/glass/waterbottle/large/empty
-	list_reagents = list()
+	list_reagents = null
 	start_capped = FALSE
 
 // Admin spawn
@@ -279,8 +279,8 @@
 	list_reagents = list()
 
 /obj/item/reagent_containers/cup/glass/waterbottle/random/Initialize(mapload)
-	list_reagents = list(get_random_reagent_id(CHEMICAL_RNG_FUN) = 50)
-	. = ..()
+	list_reagents[get_random_reagent_id(CHEMICAL_RNG_FUN)] = volume
+	return ..()
 
 /obj/item/reagent_containers/cup/glass/sillycup
 	name = "paper cup"

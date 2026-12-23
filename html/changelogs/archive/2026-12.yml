@@ -259,3 +259,10 @@
   mrmanlikesbt:
   - github: Node has been updated from v22 to v26.
   - bugfix: Fixed ants being duplicated when splashing them on a turf
+2026-12-23:
+  Isaacnml:
+  - balance: Gifts are more common to be rolled in mail during christmas
+  mrmanlikesbt:
+  - github: Fixed the flaky reagent container sanity unit test
+  ro5490:
+  - bugfix: Toggle AI HUD Verb works again
