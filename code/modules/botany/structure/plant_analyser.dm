@@ -30,12 +30,16 @@
 	///Refernece to our screen effect
 	var/obj/effect/hydroponics_screen/screen
 
+	/// Nostalgia bait
+	var/member_berry = FALSE
+
 /obj/machinery/plant_machine/plant_analyser/Initialize(mapload)
 	. = ..()
 	RegisterSignal(src, COMSIG_PLANTER_PAUSE_PLANT, PROC_REF(catch_pause))
 	screen = new(src, "analyzer_on")
 	// OOOOH YEAAAAAH I REMEMBER! REMEMBER WHEN? YEAAAAAAAH
 	if(prob(1))
+		member_berry = TRUE
 		icon = 'icons/obj/hydroponics/equipment.dmi'
 		icon_state = "dnamod"
 
@@ -91,7 +95,7 @@
 		plant_component = null
 		current_feature = null
 		current_feature_ref = null
-		icon_state = "analyzer_open"
+		icon_state = member_berry ? "dnamod" : "analyzer_open"
 		current_feature_ref = null
 		current_feature = null
 		saving_feature = FALSE
@@ -127,7 +131,7 @@
 	inserted_plant = plant_item
 	plant_component = plant
 	RegisterSignal(plant_component, COMSIG_QDELETING, PROC_REF(catch_qdel))
-	icon_state = "analyzer"
+	icon_state = member_berry ? "dnamod" : "analyzer"
 	playsound(src, 'sound/machines/click.ogg', 30)
 	ui_update()
 

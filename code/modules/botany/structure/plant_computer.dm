@@ -222,12 +222,12 @@
 
 //Circuitboard
 /obj/item/circuitboard/computer/plant_machine_controller
-	name = "hydroponics machine terminal (Computer Board)"
+	name = "hydroponics machine terminal"
 	icon_state = "service"
 	build_path = /obj/machinery/computer/plant_machine_controller
 
 /datum/design/board/plant_machine_controller
-	name = "Computer Design (Hydroponics Machine Terminal)"
+	name = "Hydroponics Machine Terminal"
 	desc = "The circuit board for a hydroponics machine terminal, used to control Yamato machines in hydroponics."
 	build_path = /obj/item/circuitboard/computer/plant_machine_controller
 	category = list ("Hydroponics Machinery")
