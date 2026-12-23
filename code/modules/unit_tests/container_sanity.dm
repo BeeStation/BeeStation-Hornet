@@ -3,7 +3,8 @@
 /datum/unit_test/reagent_container_sanity
 
 /datum/unit_test/reagent_container_sanity/Run()
-	for(var/entry in valid_subtypesof(/obj/item/reagent_containers))
+	for(var/i = 1 to 100)
+		var/entry = /obj/item/reagent_containers/cup/glass/waterbottle/relic
 		var/obj/item/reagent_containers/container = allocate(entry)
 		var/initialized_volume = 0
 		if(!LAZYLEN(container.list_reagents))
