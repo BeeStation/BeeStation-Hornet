@@ -297,6 +297,8 @@
 
 	airlocks_animating = TRUE
 	stoplag(1 SECONDS) // Wait for closing animation
+	if(QDELETED(src))
+		return FALSE
 	airlocks_animating = FALSE
 
 	on = TRUE
@@ -377,6 +379,8 @@
 	if (airlocks_animating)
 		say("Docking request queued.")
 		stoplag(1.1 SECONDS) // Wait for opening animation
+		if(QDELETED(src))
+			return
 		if (airlocks_animating)	// Should (almost) never happened
 			say("ERROR: D11. Please re-initiate docking sequence.")
 			return

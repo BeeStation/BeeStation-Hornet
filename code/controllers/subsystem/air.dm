@@ -288,7 +288,7 @@ SUBSYSTEM_DEF(air)
 /datum/controller/subsystem/air/proc/remove_from_expansion(datum/pipenet/line)
 	for(var/list/packet in expansion_queue)
 		if(packet[SSAIR_REBUILD_PIPENET] == line)
-			expansion_queue -= packet
+			expansion_queue -= LIST_VALUE_WRAP_LISTS(packet)
 			return
 
 /datum/controller/subsystem/air/proc/process_atoms(resumed = FALSE)
@@ -414,34 +414,8 @@ SUBSYSTEM_DEF(air)
 		var/obj/machinery/atmospherics/borderline = border[border.len]
 		border.len--
 
-		var/list/result = borderline.pipenet_expansion(net)
-		if(!length(result))
-			continue
-		for(var/obj/machinery/atmospherics/considered_device in result)
-			if(!istype(considered_device, /obj/machinery/atmospherics/pipe))
-				considered_device.set_pipenet(net, borderline)
-				net.add_machinery_member(considered_device)
-				continue
-			var/obj/machinery/atmospherics/pipe/item = considered_device
-			if(net.members.Find(item))
-				continue
-			if(item.parent)
-				var/static/pipenetwarnings = 10
-				if(pipenetwarnings > 0)
-					log_mapping("build_pipenet(): [item.type] added to a pipenet while still having one. (pipes leading to the same spot stacking in one turf) around [AREACOORD(item)].")
-					pipenetwarnings--
-				if(pipenetwarnings == 0)
-					log_mapping("build_pipenet(): further messages about pipenets will be suppressed")
-
-			net.members += item
-			border += item
-
-			net.air.volume += item.volume
-			item.replace_pipenet(item.parent, net)
-
-			if(item.air_temporary)
-				net.air.merge(item.air_temporary)
-				item.air_temporary = null
+		for(var/obj/machinery/atmospherics/considered_device in borderline.pipenet_expansion(net))
+			net.expand_into(considered_device, borderline, border)
 
 		if (MC_TICK_CHECK)
 			return
