@@ -53,6 +53,10 @@
 	computer = null
 	. = ..()
 
+/// Called with the computer our drive was installed into, or null if it was removed from one
+/datum/computer_file/program/proc/set_computer(obj/item/modular_computer/new_computer)
+	computer = new_computer
+
 /datum/computer_file/program/proc/get_user()
 	if(istype(computer.loc, /mob/living))
 		player = computer.loc

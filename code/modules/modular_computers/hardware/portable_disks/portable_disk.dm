@@ -15,6 +15,7 @@
 	return // Empty by default
 
 /obj/item/computer_hardware/hard_drive/portable/on_remove(obj/item/modular_computer/remove_from, mob/user)
+	unlink_programs(remove_from)
 	remove_from.ui_update(user)
 	return //this is a floppy disk, let's not shut the computer down when it gets pulled out.
 

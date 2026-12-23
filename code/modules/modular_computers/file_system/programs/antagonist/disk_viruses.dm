@@ -79,12 +79,12 @@
 	var/obj/item/computer_hardware/network_card/card = computer.all_components[MC_NET]
 	var/obj/item/computer_hardware/hard_drive/drive = computer.all_components[MC_HDD]
 	if(card)
-		if(drive.virus_lethality)
+		if(drive?.virus_lethality)
 			computer.add_log("SYSnotice :: Executable anomaly detected... Manual execution of *UNKNOWN* at: [card.identification_string] (NID ?%&!).")
 		else
 			computer.add_log("SYSnotice :: Executable anomaly detected... Manual execution of *UNKNOWN* at: [card.get_network_tag()].")
 	var/obj/item/computer_hardware/hard_drive/role/virus/disk = computer.all_components[MC_HDD_JOB]
-	disk.component_qdel()
+	disk?.component_qdel()
 
 /datum/computer_file/program/coil_virus/on_ui_close(mob/user, datum/tgui/tgui)
 	. = ..()
@@ -103,7 +103,7 @@
 	var/obj/item/computer_hardware/hard_drive/role/virus/disk = computer.all_components[MC_HDD_JOB]
 	if(card)
 		computer.add_log("ALERT: Execution of unsafe class [filename] file detected in [card.get_network_tag()]!")
-	disk.component_qdel()
+	disk?.component_qdel()
 
 /datum/computer_file/program/breacher_virus
 	filename = "BrexerTrojn.exe"
@@ -168,7 +168,7 @@
 	new /obj/effect/particle_effect/sparks/red(get_turf(computer))
 	playsound(computer, /datum/sound_effect/sparks, 50)
 	playsound(computer, 'sound/machines/pda_button1.ogg', 50, TRUE)
-	disk.component_qdel()
+	disk?.component_qdel()
 
 /datum/computer_file/program/breacher_virus/ui_act(action, list/params, datum/tgui/ui)
 	if(..())
@@ -227,18 +227,18 @@
 			computer.add_log("ALERT: Execution of unsafe class [filename] file detected in [card.get_network_tag()]!")
 		return
 	var/obj/item/computer_hardware/hard_drive/drive = computer.all_components[MC_HDD]
-	drive.virus_defense = ANTIVIRUS_NONE
+	drive?.virus_defense = ANTIVIRUS_NONE
 	new /obj/effect/particle_effect/sparks/red(get_turf(computer))
 	playsound(computer, /datum/sound_effect/sparks, 50)
 	playsound(computer, 'sound/machines/pda_button1.ogg', 50, TRUE)
 	var/obj/item/computer_hardware/network_card/card = computer.all_components[MC_NET]
 	if(card)
-		if(drive.virus_lethality)
+		if(drive?.virus_lethality)
 			computer.add_log("SYSnotice :: Executable anomaly detected... Manual execution of *UNKNOWN* at: [card.identification_string] (NID ?%&!).")
 		else
 			computer.add_log("SYSnotice :: Executable anomaly detected... Manual execution of *UNKNOWN* at: [card.get_network_tag()].")
 	var/obj/item/computer_hardware/hard_drive/role/virus/disk = computer.all_components[MC_HDD_JOB]
-	disk.component_qdel()
+	disk?.component_qdel()
 
 /datum/computer_file/program/sledge_virus/ui_act(action, list/params, datum/tgui/ui)
 	if(..())

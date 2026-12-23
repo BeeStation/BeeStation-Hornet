@@ -22,8 +22,8 @@
 		playsound(holder, 'sound/machines/pda_button1.ogg', 50, TRUE)
 
 /obj/item/computer_hardware/hard_drive/role/on_remove(obj/item/modular_computer/remove_from, mob/user)
+	unlink_programs(remove_from)
 	remove_from.ui_update(user)
-	return
 
 /obj/item/computer_hardware/hard_drive/role/Initialize(mapload)
 	. = ..()

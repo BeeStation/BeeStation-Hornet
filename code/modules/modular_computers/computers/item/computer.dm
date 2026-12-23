@@ -166,6 +166,7 @@ GLOBAL_LIST_EMPTY(TabletMessengers) // a list of all active messengers, similar 
 		QDEL_NULL(soundloop)
 	looping_sound = FALSE // Necessary to stop a possible runtime trying to call soundloop.stop() when soundloop has been qdel'd
 	all_components?.Cut()
+	idle_threads?.Cut()
 	if(istype(stored_pai_card))
 		qdel(stored_pai_card)
 		remove_pai()
