@@ -432,11 +432,6 @@
 		wearer.update_worn_back()
 	return CLICK_ACTION_SUCCESS
 
-/obj/item/extinguisher/mini/nozzle/Destroy()
-	reagents = null
-	tank = null
-	return ..()
-
 /obj/item/extinguisher/mini/nozzle/attack_self(mob/user)
 	var/uses_pack = istype(tank, /obj/item/watertank/atmos)
 	switch(nozzle_mode)

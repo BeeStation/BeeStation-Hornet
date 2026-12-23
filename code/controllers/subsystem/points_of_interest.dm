@@ -33,6 +33,10 @@ SUBSYSTEM_DEF(points_of_interest)
  * Called by [/datum/element/point_of_interest] when it gets removed from old_poi.
  */
 /datum/controller/subsystem/points_of_interest/proc/on_poi_element_added(atom/new_poi)
+	// No duplicates plz
+	if(points_of_interest_by_target_ref[REF(new_poi)])
+		return
+
 	var/datum/point_of_interest/new_poi_datum
 	if(ismob(new_poi))
 		new_poi_datum = new /datum/point_of_interest/mob_poi(new_poi)
