@@ -1,4 +1,0 @@
-author: mrmanlikesbt
-delete-after: true
-changes:
-  - github: Fixed the flaky reagent container sanity unit test
