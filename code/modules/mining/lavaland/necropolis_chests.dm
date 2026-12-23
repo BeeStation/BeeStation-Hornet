@@ -323,12 +323,13 @@
 	max_demand = 10
 
 /obj/item/reagent_containers/cup/glass/waterbottle/relic/Initialize(mapload)
-	var/reagents = volume
+	var/space_left = volume
 	while(reagents)
-		var/newreagent = rand(1, min(reagents, 30))
-		list_reagents += list(get_random_reagent_id(CHEMICAL_RNG_FUN) = newreagent)
-		reagents -= newreagent
-	. = ..()
+		var/random_reagent = get_random_reagent_id(CHEMICAL_RNG_FUN)
+		var/random_amount = rand(1, min(space_left, 30))
+		list_reagents[random_reagent] += random_amount
+		space_left -= random_amount
+	return ..()
 
 //Red/Blue Cubes
 /obj/item/warp_cube
