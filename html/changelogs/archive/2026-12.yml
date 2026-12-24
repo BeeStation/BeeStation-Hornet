@@ -239,6 +239,18 @@
   - tweak: Statues can now relocate to unseen locations and escape lockers.
   - balance: Improved statue blindness and camera disruption abilities.
 2026-12-21:
+  TemporalOroboros, Thalpy, spessbro, LemonInTheDark, Iamgoofball, SyncIt21, SmArtKar, MrMelbert:
+  - balance: Reagent effects now scale with the volume metabolized, so slower metabolism
+      (e.g. cybernetic organs) gives weaker effects and faster metabolism gives stronger
+      ones.
+  - bugfix: You can no longer create non-synthesizable chemicals with bees.
+  - bugfix: Plumbing machinery keeps consistent volumes throughout its operation.
+  - bugfix: Reagents sucked back out of a mob no longer lose some of their properties.
+  - bugfix: Reagent exposure uses correct volumes. Injecting blood no longer raises
+      it exponentially and stops at max levels. Repeated exposure has diminishing
+      effects.
+  - bugfix: Probability-based reagent effects now scale correctly.
+  - refactor: Reagent code has been heavily refactored. Report any bugs on GitHub.
   VmpOS2NHSkhkejA9:
   - bugfix: chameleon and voice modulator masks change your say verbs and speech spans
       again.
@@ -247,3 +259,10 @@
   mrmanlikesbt:
   - github: Node has been updated from v22 to v26.
   - bugfix: Fixed ants being duplicated when splashing them on a turf
+2026-12-23:
+  Isaacnml:
+  - balance: Gifts are more common to be rolled in mail during christmas
+  mrmanlikesbt:
+  - github: Fixed the flaky reagent container sanity unit test
+  ro5490:
+  - bugfix: Toggle AI HUD Verb works again

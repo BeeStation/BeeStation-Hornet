@@ -155,13 +155,12 @@
  * Like add_reagent but you can enter a list.
  * Arguments
  *
- * * [list_reagents][list] - list to add. Format it like this: list(/datum/reagent/toxin = 10, "beer" = 15)
+ * * [list_reagents][list] - list to add. Format it like this: list(/datum/reagent/toxin = 10)
  * * [data][list] - additional data to add
  */
 /datum/reagents/proc/add_reagent_list(list/list_reagents, list/data = null)
-	for(var/r_id in list_reagents)
-		var/amt = list_reagents[r_id]
-		add_reagent(r_id, amt, data)
+	for(var/reagent, reagent_amount in list_reagents)
+		add_reagent(reagent, reagent_amount, data)
 
 /**
  * Removes a specific reagent. can supress reactions if needed
