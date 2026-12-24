@@ -107,9 +107,16 @@
 		return // Not our friend, can't boss us around
 	if(radial_viewers[REF(friend)])
 		return
-	if(!can_see(friend, parent, DEFAULT_RADIAL_VIEWING_DISTANCE))
+	if(!can_view_menu(friend))
 		return
 	INVOKE_ASYNC(src, PROC_REF(display_radial_menu), friend)
+
+/// Pet commands use the friend physical position, so we have to make sure advanced cameras wont display the radial menu
+/datum/component/obeys_commands/proc/can_view_menu(mob/living/user)
+	var/atom/eye = user.client?.eye
+	if(!eye || (eye != user && eye != user.loc))
+		return FALSE
+	return can_see(user, parent, DEFAULT_RADIAL_VIEWING_DISTANCE)
 
 /// Actually display the radial menu and then do something with the result
 /datum/component/obeys_commands/proc/display_radial_menu(mob/living/friend)
@@ -133,8 +140,7 @@
 		return FALSE
 	if(world.time > radial_viewers[REF(user)])
 		return FALSE
-	var/viewing_distance = DEFAULT_RADIAL_VIEWING_DISTANCE
-	if(!can_see(user, parent, viewing_distance))
+	if(!can_view_menu(user))
 		return FALSE
 	return TRUE
 
