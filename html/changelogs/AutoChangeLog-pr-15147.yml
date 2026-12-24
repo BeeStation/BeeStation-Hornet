@@ -1,8 +1,0 @@
-author: Isaacnml
-delete-after: true
-changes:
-  - bugfix: Slime Friend's Radial Menu doesn't appear through advanced camera consoles
-  - bugfix: Coin Press doesn't make 1 bag per coin, each bag now has a capacity of
-      80 coins
-  - spellcheck: Discovery Scanner now says specimen instead of specimin
-  - spellcheck: Slimes now say overcrowded instead of overcroweded
