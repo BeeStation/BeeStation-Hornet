@@ -4,9 +4,8 @@
  * @license MIT
  */
 
-import { toFixed } from 'common/math';
-import { capitalize } from 'common/string';
 import { useDispatch, useLocalState, useSelector } from 'tgui/backend';
+import { TextArea } from 'tgui/components';
 import {
   Box,
   Button,
@@ -19,8 +18,9 @@ import {
   Section,
   Stack,
   Tabs,
-  TextArea,
-} from 'tgui/components';
+} from 'tgui-core/components';
+import { toFixed } from 'tgui-core/math';
+import { capitalize } from 'tgui-core/string';
 
 import { ChatPageSettings } from '../chat';
 import { clearChat, rebuildChat, saveChatToDisk } from '../chat/actions';
@@ -139,7 +139,7 @@ export const SettingsGeneral = (props) => {
                 <Input
                   width={'100%'}
                   value={fontFamily}
-                  onChange={(e, value) =>
+                  onBlur={(value) =>
                     dispatch(
                       updateSettings({
                         fontFamily: value,
@@ -202,7 +202,8 @@ export const SettingsGeneral = (props) => {
             maxValue={5}
             value={lineHeight}
             format={(value) => toFixed(value, 2)}
-            onDrag={(value) =>
+            tickWhileDragging
+            onChange={(value) =>
               dispatch(
                 updateSettings({
                   lineHeight: value,
@@ -316,7 +317,7 @@ const TextHighlightSetting = (props) => {
   return (
     <Stack.Item {...rest}>
       <Stack mb={1} color="label" align="baseline">
-        <Stack.Item grow>
+        <Stack.Item grow style={{ whiteSpace: 'nowrap' }}>
           <Button.Checkbox
             checked={!!enabled}
             content="Enabled"
@@ -412,7 +413,7 @@ const TextHighlightSetting = (props) => {
             monospace
             placeholder="#ffffff"
             value={highlightColor}
-            onInput={(e, value) =>
+            onChange={(value) =>
               dispatch(
                 updateHighlightSetting({
                   id: id,
@@ -424,10 +425,11 @@ const TextHighlightSetting = (props) => {
         </Stack.Item>
       </Stack>
       <TextArea
+        fluid
         height="3em"
         value={highlightText}
         placeholder="Put words to highlight here. Separate terms with commas, i.e. (term1, term2, term3)"
-        onChange={(e, value) =>
+        onBlur={(value) =>
           dispatch(
             updateHighlightSetting({
               id: id,

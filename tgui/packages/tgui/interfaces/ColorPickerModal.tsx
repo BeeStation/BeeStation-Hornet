@@ -3,7 +3,8 @@
  * @copyright 2023 itsmeow
  * @license MIT
  */
-
+import { Component, FocusEvent, FormEvent, useRef } from 'react';
+import { logger } from 'tgui/logging';
 import {
   hexToHsva,
   HsvaColor,
@@ -12,24 +13,23 @@ import {
   hsvaToRgba,
   rgbaToHsva,
   validHex,
-} from 'common/color';
-import { clamp } from 'common/math';
-import { classes } from 'common/react';
-import { Component, FocusEvent, FormEvent } from 'react';
-import { Interaction, Interactive } from 'tgui/components/Interactive';
-import { logger } from 'tgui/logging';
-
-import { useBackend, useLocalState } from '../backend';
+} from 'tgui-core/color';
 import {
   Autofocus,
   Box,
   Flex,
+  type Interaction,
+  Interactive,
   NumberInput,
   Pointer,
   Section,
   Stack,
   Tooltip,
-} from '../components';
+} from 'tgui-core/components';
+import { clamp } from 'tgui-core/math';
+import { classes } from 'tgui-core/react';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 import { InputButtons } from './common/InputButtons';
 import { Loader } from './common/Loader';
@@ -60,7 +60,7 @@ export const ColorPickerModal = (_) => {
   );
 
   return (
-    <Window height={400} title={title} width={600} theme="generic">
+    <Window height={400} title={title} width={600} theme="generic-yellow">
       {!!timeout && <Loader value={timeout} />}
       <Window.Content>
         <Stack fill vertical>
@@ -453,9 +453,12 @@ const SaturationValue = ({ hsva, onChange }) => {
     backgroundColor: hsvaToHslString({ h: hsva.h, s: 100, v: 100, a: 1 }),
   };
 
+  const containerRef = useRef<HTMLDivElement>(null);
+
   return (
     <div className="react-colorful__saturation_value" style={containerStyle}>
       <Interactive
+        containerRef={containerRef}
         onMove={handleMove}
         onKey={handleKey}
         aria-label="Color"
@@ -494,9 +497,12 @@ const Hue = ({
 
   const nodeClassName = classes(['react-colorful__hue', className]);
 
+  const containerRef = useRef<HTMLDivElement>(null);
+
   return (
     <div className={nodeClassName}>
       <Interactive
+        containerRef={containerRef}
         onMove={handleMove}
         onKey={handleKey}
         aria-label="Hue"
@@ -536,9 +542,12 @@ const Saturation = ({
 
   const nodeClassName = classes(['react-colorful__saturation', className]);
 
+  const containerRef = useRef<HTMLDivElement>(null);
+
   return (
     <div className={nodeClassName}>
       <Interactive
+        containerRef={containerRef}
         style={{
           background: `linear-gradient(to right, ${hsvaToHslString({
             h: color.h,
@@ -585,9 +594,12 @@ const Value = ({
 
   const nodeClassName = classes(['react-colorful__value', className]);
 
+  const containerRef = useRef<HTMLDivElement>(null);
+
   return (
     <div className={nodeClassName}>
       <Interactive
+        containerRef={containerRef}
         style={{
           background: `linear-gradient(to right, ${hsvaToHslString({
             h: color.h,
@@ -648,9 +660,12 @@ const RGBSlider = ({
         ? `rgb(0,${Math.round(rgb.g)},0)`
         : `rgb(0,0,${Math.round(rgb.b)})`;
 
+  const containerRef = useRef<HTMLDivElement>(null);
+
   return (
     <div className={nodeClassName}>
       <Interactive
+        containerRef={containerRef}
         onMove={handleMove}
         onKey={handleKey}
         aria-valuenow={rgb[target]}

@@ -24,7 +24,7 @@
 	melee_damage = 0
 	attack_verb_continuous = "chomps"
 	attack_verb_simple = "chomp"
-	attack_sound = 'sound/weapons/punch1.ogg'
+	attack_sound = 'sound/weapons/punch/punch1.ogg'
 	attack_vis_effect = ATTACK_EFFECT_BITE
 	throw_message = "is avoided by the"
 	vision_range = 5
@@ -129,7 +129,7 @@
 
 /obj/item/fugu_gland/Initialize(mapload)
 	. = ..()
-	fugu_diseases += new /datum/disease/advance/random(rand(1, 6), 4 + (rand(1, 5)), guaranteed_symptoms = list(/datum/symptom/growth))
+	fugu_diseases += new /datum/disease/advance/random(rand(1, 6), 4 + (rand(1, 5)))
 
 /obj/item/fugu_gland/afterattack(atom/target, mob/user, proximity_flag)
 	. = ..()

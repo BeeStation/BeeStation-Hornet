@@ -6,9 +6,7 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "b" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 25
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/structure/table,
 /obj/item/paper_bin,
 /obj/item/pen,
@@ -19,9 +17,7 @@
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "d" = (
-/obj/machinery/status_display/evac{
-	pixel_y = 25
-	},
+/obj/machinery/status_display/evac/directional/north,
 /obj/machinery/photocopier,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/dark,
@@ -48,9 +44,7 @@
 	dir = 4;
 	icon_state = "0"
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron/dark,
 /area/template_noop)
@@ -75,9 +69,7 @@
 	dir = 8;
 	icon_state = "0"
 	},
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/iron/dark,
 /area/template_noop)
 "m" = (

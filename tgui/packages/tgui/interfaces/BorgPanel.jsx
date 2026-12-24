@@ -1,5 +1,12 @@
+import {
+  Box,
+  Button,
+  LabeledList,
+  ProgressBar,
+  Section,
+} from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Box, Button, LabeledList, ProgressBar, Section } from '../components';
 import { Window } from '../layouts';
 
 export const BorgPanel = (props) => {
@@ -13,7 +20,7 @@ export const BorgPanel = (props) => {
   const ais = data.ais || [];
   const laws = data.laws || [];
   return (
-    <Window width={700} height={700}>
+    <Window theme="admin" width={700} height={700}>
       <Window.Content scrollable>
         <Section
           title={borg.name}

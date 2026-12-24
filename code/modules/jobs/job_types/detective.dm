@@ -2,8 +2,8 @@
 	title = JOB_NAME_DETECTIVE
 	description = "Investigate crimes, solve murder mysteries, report your findings to the rest of Security."
 	department_for_prefs = DEPARTMENT_NAME_SECURITY
+	department_head_for_prefs = JOB_NAME_HEADOFSECURITY
 	auto_deadmin_role_flags = DEADMIN_POSITION_SECURITY
-	department_head = list(JOB_NAME_HEADOFSECURITY)
 	supervisors = "the head of security"
 	faction = FACTION_STATION
 	total_positions = 1
@@ -17,7 +17,6 @@
 
 	base_access = list(ACCESS_SEC_DOORS, ACCESS_SEC_RECORDS, ACCESS_FORENSICS_LOCKERS, ACCESS_MORGUE, ACCESS_MAINT_TUNNELS,
 						ACCESS_MECH_SECURITY, ACCESS_COURT, ACCESS_BRIG, ACCESS_WEAPONS, ACCESS_MINERAL_STOREROOM)
-	extra_access = list()
 
 	departments_list = list(
 		/datum/department_group/security,

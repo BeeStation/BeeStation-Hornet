@@ -852,6 +852,14 @@
 
 /// Pumpkin people
 
+/datum/bodypart_overlay/simple/pumpkin_face
+	icon = 'icons/mob/pumpkin_faces.dmi'
+	icon_state = "blank"
+	layers = list("" = BODY_ADJ_LAYER)
+
+/datum/bodypart_overlay/simple/pumpkin_face/icon_render_key(obj/item/bodypart/limb)
+	return list(icon_state)
+
 /obj/item/bodypart/head/pumpkin_man
 	limb_id = "pumpkin_man"
 	is_dimorphic = FALSE
@@ -859,17 +867,21 @@
 	burn_modifier = 1.25
 	head_flags = HEAD_EYECOLOR
 	///Carved overlay
-	var/image/carved_overlay
+	var/datum/bodypart_overlay/simple/pumpkin_face/carved_overlay
 
 /obj/item/bodypart/head/pumpkin_man/Initialize(mapload)
-	carved_overlay = image('icons/mob/pumpkin_faces.dmi', "blank", layer = CALCULATE_MOB_OVERLAY_LAYER(BODY_LAYER))
-	. = ..() // set after carved_overlay is set
-
-/obj/item/bodypart/head/pumpkin_man/get_limb_icon(dropped)
+	carved_overlay = new()
+	add_bodypart_overlay(carved_overlay, update = FALSE)
 	. = ..()
-	if(owner)
-		owner.cut_overlay(carved_overlay)
-	. += carved_overlay
+
+/obj/item/bodypart/head/pumpkin_man/proc/set_carved_face(face_state)
+	if(carved_overlay.icon_state == face_state)
+		return
+	carved_overlay.icon_state = face_state
+	if(!owner)
+		update_icon_dropped()
+	else if(!(owner.living_flags & STOP_OVERLAY_UPDATE_BODY_PARTS))
+		owner.update_body_parts()
 
 /obj/item/bodypart/chest/pumpkin_man
 	limb_id = "pumpkin_man"
@@ -882,8 +894,8 @@
 	should_draw_greyscale = FALSE
 	unarmed_attack_verb = "punch"
 	unarmed_attack_effect = ATTACK_EFFECT_PUNCH
-	unarmed_attack_sound = 'sound/weapons/punch1.ogg'
-	unarmed_miss_sound = 'sound/weapons/punchmiss.ogg'
+	unarmed_attack_sound = 'sound/weapons/punch/punch1.ogg'
+	unarmed_miss_sound = 'sound/weapons/punch/punchmiss.ogg'
 	burn_modifier = 1.25
 
 /obj/item/bodypart/arm/right/pumpkin_man
@@ -891,8 +903,8 @@
 	should_draw_greyscale = FALSE
 	unarmed_attack_verb = "punch"
 	unarmed_attack_effect = ATTACK_EFFECT_PUNCH
-	unarmed_attack_sound = 'sound/weapons/punch1.ogg'
-	unarmed_miss_sound = 'sound/weapons/punchmiss.ogg'
+	unarmed_attack_sound = 'sound/weapons/punch/punch1.ogg'
+	unarmed_miss_sound = 'sound/weapons/punch/punchmiss.ogg'
 	burn_modifier = 1.25
 
 /obj/item/bodypart/leg/left/pumpkin_man

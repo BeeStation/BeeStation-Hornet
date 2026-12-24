@@ -1,6 +1,6 @@
 /// Hallucinations that create a hazard somewhere nearby that actually has a danger associated.
 /datum/hallucination/hazard
-	abstract_hallucination_parent = /datum/hallucination/hazard
+	abstract_type = /datum/hallucination/hazard
 	random_hallucination_weight = 5
 
 	/// The type of effect we create
@@ -61,7 +61,7 @@
 	return ..()
 
 /obj/effect/client_image_holder/hallucination/danger/lava/on_hallucinator_entered(mob/living/afflicted)
-	afflicted.adjustStaminaLoss(20)
+	afflicted.stamina.adjust(-20)
 	afflicted.cause_hallucination(/datum/hallucination/fire, "fake lava hallucination")
 
 /obj/effect/client_image_holder/hallucination/danger/chasm

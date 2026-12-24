@@ -1,7 +1,7 @@
 import { Component, createRef } from 'react';
+import { Button, Section, Table } from 'tgui-core/components';
 
 import { useBackend, useLocalState } from '../backend';
-import { Button, Section, Table } from '../components';
 import { NtosWindow } from '../layouts';
 
 export const NtosLogViewer = (props) => {

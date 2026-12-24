@@ -71,7 +71,7 @@ export function OrbitSearchBar(props) {
             autoFocus
             fluid
             onEnter={orbitMostRelevant}
-            onInput={(event, value) => setSearchQuery(value)}
+            onChange={(value) => setSearchQuery(value)}
             placeholder="Search..."
             value={searchQuery}
           />

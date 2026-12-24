@@ -8,11 +8,11 @@
 	max_integrity = 70
 	integrity_failure = 0
 	can_weld_shut = FALSE
+	anchorable = FALSE
 	cutting_tool = TOOL_WIRECUTTER
-	open_sound = "rustle"
+	open_sound = /datum/sound_effect/rustle
 	material_drop = /obj/item/stack/sheet/cardboard
 	delivery_icon = "deliverybox"
-	anchorable = FALSE
 	door_anim_time = 0 // no animation
 	open_sound = 'sound/machines/cardboard_box.ogg'
 	close_sound = 'sound/machines/cardboard_box.ogg'
@@ -65,7 +65,6 @@
 	exclamation.alpha = 0
 	animate(exclamation, pixel_z = 32, alpha = 255, time = 0.5 SECONDS, easing = ELASTIC_EASING)
 
-
 /obj/structure/closet/cardboard/metal
 	name = "large metal box"
 	desc = "THE COWARDS! THE FOOLS!"
@@ -80,4 +79,5 @@
 	open_sound_volume = 35
 	close_sound_volume = 50
 	material_drop = /obj/item/stack/sheet/plasteel
+
 #undef SNAKE_SPAM_TICKS

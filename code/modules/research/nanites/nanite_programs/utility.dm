@@ -167,7 +167,7 @@
 		points *= 0.25
 
 	var/datum/techweb/science_web = locate(/datum/techweb/science) in SSresearch.techwebs
-	science_web.add_point_list(list(TECHWEB_POINT_TYPE_GENERIC = points))
+	science_web.adjust_points(TECHWEB_POINT_TYPE_GENERIC, points)
 
 /datum/nanite_program/researchplus
 	name = "Neural Network"
@@ -201,7 +201,7 @@
 	if(!C.client) //less brainpower
 		points *= 0.25
 	var/datum/techweb/science_web = locate(/datum/techweb/science) in SSresearch.techwebs
-	science_web.add_point_list(list(TECHWEB_POINT_TYPE_GENERIC = points))
+	science_web.adjust_points(TECHWEB_POINT_TYPE_GENERIC, points)
 
 /datum/nanite_program/access
 	name = "Subdermal ID"
@@ -330,8 +330,15 @@
 	var/datum/nanite_extra_setting/bn_name = extra_settings[NES_BUTTON_NAME]
 	var/datum/nanite_extra_setting/bn_icon = extra_settings[NES_ICON]
 	if(!button)
-		button = new(src, bn_name.get_value(), bn_icon.get_value(), "red")
+		var/datum/nanite_extra_setting/bn_color = extra_settings[NES_COLOR]
+		button = new(src, html_encode(bn_name.get_value()), bn_icon.get_value(), bn_color?.get_value() || "red")
 	button.Grant(host_mob)
+
+/datum/nanite_program/dermal_button/copy_extra_settings_to(datum/nanite_program/dermal_button/target)
+	. = ..()
+	var/datum/nanite_extra_setting/button_color = target.extra_settings[NES_COLOR]
+	if(target.button && button_color)
+		target.button.update_icon(target.get_extra_setting_value(NES_ICON), button_color.get_value())
 
 /datum/nanite_program/dermal_button/disable_passive_effect()
 	. = ..()
@@ -426,7 +433,7 @@
 		return FALSE
 	if(!iscarbon(host_mob))
 		return FALSE
-	if(host_mob.blood_volume <= 0)
+	if(host_mob.get_blood_volume() <= 0)
 		return FALSE
 	if(ishuman(host_mob))
 		var/mob/living/carbon/human/host_human = host_mob
@@ -434,4 +441,4 @@
 			return FALSE
 
 /datum/nanite_program/vampire/active_effect()
-	host_mob.blood_volume = max(host_mob.blood_volume - 1.5, 0)
+	host_mob.adjust_blood_volume(-1.5)

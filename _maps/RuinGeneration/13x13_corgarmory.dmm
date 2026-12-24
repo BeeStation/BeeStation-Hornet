@@ -2,9 +2,7 @@
 "a" = (
 /obj/structure/rack,
 /obj/effect/turf_decal/delivery,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /obj/effect/spawner/random/ruinloot/armory,
 /turf/open/floor/iron,
 /area/ruin/powered)
@@ -24,9 +22,7 @@
 /turf/open/floor/iron,
 /area/ruin/powered)
 "e" = (
-/obj/structure/sign/warning/secure_area{
-	pixel_x = -32
-	},
+/obj/structure/sign/warning/secure_area/directional/west,
 /turf/template_noop,
 /area/template_noop)
 "f" = (
@@ -70,9 +66,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/powered)
 "p" = (
-/obj/structure/sign/warning/secure_area{
-	pixel_y = 32
-	},
+/obj/structure/sign/warning/secure_area/directional/north,
 /turf/template_noop,
 /area/template_noop)
 "q" = (
@@ -83,9 +77,7 @@
 /area/ruin/powered)
 "r" = (
 /obj/effect/turf_decal/delivery,
-/obj/structure/sign/poster/official/ian{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/official/ian/directional/north,
 /obj/item/rack_parts,
 /turf/open/floor/iron,
 /area/ruin/powered)
@@ -163,9 +155,7 @@
 /turf/open/floor/iron/dark,
 /area/ruin/powered)
 "K" = (
-/obj/structure/sign/warning/secure_area{
-	pixel_x = 32
-	},
+/obj/structure/sign/warning/secure_area/directional/east,
 /turf/template_noop,
 /area/template_noop)
 "L" = (
@@ -182,9 +172,7 @@
 /area/ruin/powered)
 "N" = (
 /obj/effect/turf_decal/delivery,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/item/rack_parts,
 /turf/open/floor/iron,
 /area/ruin/powered)

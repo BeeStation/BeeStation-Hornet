@@ -70,9 +70,7 @@
 /obj/structure/chair/fancy/shuttle{
 	dir = 8
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -30
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /turf/open/floor/cult,
 /area/shuttle/escape)
 "o" = (
@@ -168,9 +166,7 @@
 /turf/open/floor/cult,
 /area/shuttle/escape)
 "G" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/item/extinguisher{
 	safety = 0
 	},
@@ -207,9 +203,7 @@
 /turf/open/floor/cult,
 /area/shuttle/escape)
 "M" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/cult,
 /area/shuttle/escape)
 "N" = (
@@ -231,9 +225,7 @@
 	pixel_y = 3
 	},
 /obj/item/crowbar,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 27
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /obj/item/stack/sheet/iron,
 /turf/open/floor/cult,
 /area/shuttle/escape)

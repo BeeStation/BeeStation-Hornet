@@ -5,9 +5,7 @@
 /area/template_noop)
 "b" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/sun_kist{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/sun_kist/directional/north,
 /obj/structure/closet/secure_closet/personal,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -19,14 +17,10 @@
 /area/template_noop)
 "j" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/communist_state{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/communist_state/directional/north,
 /obj/effect/spawner/random/structure/crate_abandoned,
 /obj/item/gun/ballistic/shotgun/toy,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "k" = (
@@ -34,9 +28,7 @@
 /obj/machinery/door/window{
 	dir = 1
 	},
-/obj/structure/sign/poster/contraband/have_a_puff{
-	pixel_x = -32
-	},
+/obj/structure/sign/poster/contraband/have_a_puff/directional/west,
 /turf/open/floor/plating,
 /area/template_noop)
 "n" = (
@@ -47,25 +39,19 @@
 /area/template_noop)
 "v" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/contraband/syndicate_pistol{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/syndicate_pistol/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "x" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/item/ammo_casing/shotgun/buckshot,
-/obj/structure/sign/poster/contraband/rebels_unite{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/rebels_unite/directional/south,
 /turf/open/floor/plating,
 /area/template_noop)
 "H" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/spawner/random/structure/crate_abandoned,
-/obj/structure/sign/poster/contraband/punch_shit{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/punch_shit/directional/north,
 /obj/item/clothing/gloves/cut,
 /obj/item/storage/secure/safe{
 	pixel_x = -24
@@ -94,21 +80,15 @@
 "S" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/glass,
-/obj/structure/sign/poster/contraband/fun_police{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/fun_police/directional/north,
 /mob/living/simple_animal/hostile/mimic/crate,
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "Z" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/table/reinforced,
-/obj/structure/sign/poster/contraband/free_key{
-	pixel_x = 32
-	},
+/obj/structure/sign/poster/contraband/free_key/directional/east,
 /obj/item/poster/random_contraband,
 /turf/open/floor/plating,
 /area/template_noop)

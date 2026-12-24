@@ -168,11 +168,14 @@ Charged extracts:
 	if(!istype(H))
 		to_chat(user, span_warning("You must be a humanoid to use this!"))
 		return
-	var/racechoice = input(H, "Choose your slime subspecies.", "Slime Selection") as null|anything in sort_list(subtypesof(/datum/species/oozeling), GLOBAL_PROC_REF(cmp_typepaths_asc))
-	if(!racechoice)
+	var/list/choice_list = list()
+	for(var/datum/species/species_type as anything in subtypesof(/datum/species/oozeling))
+		choice_list[initial(species_type.name)] = species_type
+	var/racechoice = tgui_input_list(H, "Choose your slime subspecies", "Slime Selection", sort_list(choice_list))
+	if(isnull(racechoice))
 		to_chat(user, span_notice("You decide not to become a slime for now."))
 		return
-	if(!user.canUseTopic(src, BE_CLOSE))
+	if(!user.can_perform_action(src))
 		return
 	H.set_species(racechoice, icon_update=1)
 	H.visible_message(span_warning("[H] suddenly shifts form as [src] dissolves into [H.p_their()] skin!"))
@@ -203,7 +206,7 @@ Charged extracts:
 /obj/item/slimecross/charged/gold/process()
 	visible_message(span_warning("[src] lets off a spark, and produces a living creature!"))
 	new /obj/effect/particle_effect/sparks(get_turf(src))
-	playsound(get_turf(src), "sparks", 50, 1)
+	playsound(get_turf(src), /datum/sound_effect/sparks, 50, TRUE)
 	create_random_mob(get_turf(src), HOSTILE_SPAWN)
 	spawned++
 	if(spawned >= max_spawn)
@@ -272,6 +275,5 @@ Charged extracts:
 /obj/item/slimecross/charged/rainbow/do_effect(mob/user)
 	user.visible_message(span_warning("[src] swells and splits into three new slimes!"))
 	for(var/i in 1 to 3)
-		var/mob/living/simple_animal/slime/S = new(get_turf(user))
-		S.random_colour()
+		new /mob/living/basic/slime/random(get_turf(user))
 	..()

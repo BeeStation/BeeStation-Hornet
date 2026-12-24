@@ -640,7 +640,7 @@
 		return
 	if(prob(30) && ishuman(A))
 		var/mob/living/carbon/human/H = A
-		user.reagents.trans_to(H, user.reagents.total_volume, transfered_by = user)
+		user.reagents.trans_to(H, user.reagents.total_volume, transferred_by = user)
 		to_chat(user, span_notice("Your pride reflects on [H]."))
 		to_chat(H, span_userdanger("You feel insecure, taking on [user]'s burden."))
 
@@ -836,7 +836,7 @@
 	damtype = BRAIN
 	attack_verb_continuous = list("pulses", "mends", "cuts")
 	attack_verb_simple = list("pulse", "mend", "cut")
-	hitsound = 'sound/effects/sparks4.ogg'
+	hitsound = 'sound/effects/sparks/sparks4.ogg'
 
 /obj/item/nullrod/spear
 	name = "ancient spear"

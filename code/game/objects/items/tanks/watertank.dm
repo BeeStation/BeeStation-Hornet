@@ -16,6 +16,7 @@
 	max_integrity = 200
 	armor_type = /datum/armor/item_watertank
 	resistance_flags = FIRE_PROOF
+	interaction_flags_mouse_drop = ALLOW_RESTING
 	custom_price = 50
 
 	var/obj/item/noz = /obj/item/reagent_containers/spray/mister
@@ -43,7 +44,7 @@
 	if(slot == user.getBackSlot())
 		return 1
 
-/obj/item/watertank/on_reagent_change(changetype)
+/obj/item/watertank/on_reagent_change()
 	. = ..()
 	update_icon()
 	if (!QDELETED(noz))
@@ -412,16 +413,18 @@
 		. += "handle_overlay"
 
 
-/obj/item/extinguisher/mini/nozzle/AltClick(mob/user)
-	if((upgrade_flags & FIREPACK_UPGRADE_SMARTFOAM) && user.canUseTopic(src, BE_CLOSE))
-		toggled = !toggled
-		balloon_alert(user, "[toggled ? "Advanced" : "Normal"] foam mode")
-		playsound(src, 'sound/machines/click.ogg', 50)
-		update_icon()
-		if (istype(tank.loc, /mob/living/carbon))
-			tank.update_icon()
-			var/mob/living/carbon/wearer = tank.loc
-			wearer.update_worn_back()
+/obj/item/extinguisher/mini/nozzle/click_alt(mob/user)
+	if(!(upgrade_flags & FIREPACK_UPGRADE_SMARTFOAM))
+		return NONE
+	toggled = !toggled
+	balloon_alert(user, "[toggled ? "Advanced" : "Normal"] foam mode")
+	playsound(src, 'sound/machines/click.ogg', 50)
+	update_icon()
+	if (istype(tank.loc, /mob/living/carbon))
+		tank.update_icon()
+		var/mob/living/carbon/wearer = tank.loc
+		wearer.update_worn_back()
+	return CLICK_ACTION_SUCCESS
 
 /obj/item/extinguisher/mini/nozzle/Destroy()
 	reagents = null
@@ -491,7 +494,7 @@
 				balloon_alert(user, "Recharging")
 				return
 			COOLDOWN_START(src, resin_cooldown, nozzle_cooldown)
-			R.remove_any(resin_cost)
+			R.remove_all(resin_cost)
 			var/resin_projectile = new /obj/effect/resin_container(get_turf(src))
 			if(toggled)
 				QDEL_NULL(resin_projectile)

@@ -1,6 +1,6 @@
+import { Button, ColorBox, Section, Table } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Button, ColorBox, Section, Table } from '../components';
-import { ButtonCheckbox } from '../components/Button';
 import { NtosWindow } from '../layouts';
 
 export const NtosMain = (props) => {
@@ -64,7 +64,7 @@ export const NtosMain = (props) => {
                       }
                       onClick={() => act('PC_Imprint_ID', { name: 'ID' })}
                     />
-                    <ButtonCheckbox
+                    <Button.Checkbox
                       checked={auto_imprint}
                       content="Auto"
                       onClick={() => act('PC_Toggle_Auto_Imprint')}

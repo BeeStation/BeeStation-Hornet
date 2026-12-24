@@ -181,6 +181,10 @@
 	result = /obj/item/food/breadslice/plain
 	category = CAT_BREAD
 
+/datum/crafting_recipe/food/knife/butterslice
+	reqs = list(/obj/item/food/butter = 1)
+	result = /obj/item/food/butterslice
+
 /datum/crafting_recipe/food/knife/cakeslice
 	reqs = list(/obj/item/food/cake/plain = 1)
 	result = /obj/item/food/cakeslice/plain
@@ -537,6 +541,11 @@
 	reqs = list(/obj/item/food/grown/potato/sweet = 1)
 	result = /obj/item/food/yakiimo
 	category = CAT_SALAD
+
+/datum/crafting_recipe/food/oven/croissant
+	reqs = list(/obj/item/food/raw_croissant = 1)
+	result = /obj/item/food/croissant
+	category = CAT_PASTRY
 
 // Machinery: Drying rack
 /datum/crafting_recipe/food/drying

@@ -1,6 +1,15 @@
+import { CSSProperties } from 'react';
+import {
+  BlockQuote,
+  Box,
+  Image,
+  Section,
+  Stack,
+  Tabs,
+} from 'tgui-core/components';
+
 import { resolveAsset } from '../assets';
 import { useBackend, useLocalState } from '../backend';
-import { BlockQuote, Box, Section, Stack, Tabs } from '../components';
 import { Window } from '../layouts';
 import { AntagInfoHeader } from './common/AntagInfoHeader';
 
@@ -37,8 +46,7 @@ const colors = {
   venom: 'purple',
   ability: 'yellow',
 };
-const image_style = {
-  msInterpolationMode: 'nearest-neighbor',
+const image_style: CSSProperties = {
   imageRendering: 'pixelated',
   float: 'left',
 };
@@ -178,9 +186,8 @@ const SpiderTypesSection = (_props) => {
       </Tabs>
       {tab === 1 && (
         <Box>
-          <Box
+          <Image
             inline
-            as="img"
             src={resolveAsset('spiderbroodmother.png')}
             width="48px"
             style={image_style}
@@ -245,9 +252,8 @@ const SpiderTypesSection = (_props) => {
       )}
       {tab === 2 && (
         <Box>
-          <Box
+          <Image
             inline
-            as="img"
             src={resolveAsset('spiderguard.png')}
             width="48px"
             style={image_style}
@@ -296,9 +302,8 @@ const SpiderTypesSection = (_props) => {
       )}
       {tab === 3 && (
         <Box>
-          <Box
+          <Image
             inline
-            as="img"
             src={resolveAsset('spidernurse.png')}
             width="48px"
             style={image_style}
@@ -343,9 +348,8 @@ const SpiderTypesSection = (_props) => {
       )}
       {tab === 4 && (
         <Box>
-          <Box
+          <Image
             inline
-            as="img"
             src={resolveAsset('spidertarantula.png')}
             width="48px"
             style={image_style}
@@ -392,9 +396,8 @@ const SpiderTypesSection = (_props) => {
       )}
       {tab === 5 && (
         <Box>
-          <Box
+          <Image
             inline
-            as="img"
             src={resolveAsset('spiderhunter.png')}
             width="48px"
             style={image_style}
@@ -434,9 +437,8 @@ const SpiderTypesSection = (_props) => {
       )}
       {tab === 6 && (
         <Box>
-          <Box
+          <Image
             inline
-            as="img"
             src={resolveAsset('spiderviper.png')}
             width="48px"
             style={image_style}
@@ -489,7 +491,7 @@ export const AntagInfoSpider = (_props) => {
   return (
     <Window width={700} height={850} theme="neutral">
       <Window.Content scrollable>
-        <Stack vertical grow>
+        <Stack vertical>
           <Stack.Item>
             <AntagInfoHeader
               name="Spider"

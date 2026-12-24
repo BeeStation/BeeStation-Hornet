@@ -2,7 +2,7 @@
 	title = JOB_NAME_COOK
 	description = "Whip up meals for the crew, get creative and cook different meals, request ingredients from Botany and Cargo. Make sure everyone stays well fed and happy."
 	department_for_prefs = DEPARTMENT_NAME_SERVICE
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_HEADOFPERSONNEL
 	supervisors = "the head of personnel"
 	faction = FACTION_STATION
 	total_positions = 2
@@ -17,10 +17,6 @@
 		ACCESS_MORGUE,
 		ACCESS_MINERAL_STOREROOM,
 		ACCESS_SERVICE,
-	)
-	extra_access = list(
-		ACCESS_HYDROPONICS,
-		ACCESS_BAR,
 	)
 
 	departments_list = list(
@@ -77,7 +73,7 @@
 	var/list/possible_boxes = subtypesof(/obj/item/storage/box/ingredients)
 	var/chosen_box = pick(possible_boxes)
 	var/obj/item/storage/box/I = new chosen_box(src)
-	H.equip_to_slot_or_del(I,ITEM_SLOT_BACKPACK)
+	H.equip_to_storage(I, ITEM_SLOT_BACK, del_on_fail = TRUE)
 	var/datum/martial_art/cqc/under_siege/justacook = new
 	justacook.teach(H)
 

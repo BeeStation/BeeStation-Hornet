@@ -2,7 +2,7 @@
 	title = JOB_NAME_STATIONENGINEER
 	description = "Ensure the station has an adequate power supply, repair and build new machinery, repair wiring chewed up by mice."
 	department_for_prefs = DEPARTMENT_NAME_ENGINEERING
-	department_head = list(JOB_NAME_CHIEFENGINEER)
+	department_head_for_prefs = JOB_NAME_CHIEFENGINEER
 	supervisors = "the chief engineer"
 	faction = FACTION_STATION
 	dynamic_spawn_group = JOB_SPAWN_GROUP_DEPARTMENT
@@ -37,12 +37,6 @@
 		JOB_NAME_STATIONENGINEER,
 		JOB_NAME_ATMOSPHERICTECHNICIAN // they're identical in some way
 	)
-
-/datum/job/station_engineer/get_access()
-	. = ..()
-	LOWPOP_GRANT_ACCESS(JOB_NAME_ATMOSPHERICTECHNICIAN, ACCESS_ATMOSPHERICS)
-	if (SSjob.initial_players_to_assign < COMMAND_POPULATION_MINIMUM)
-		. |= ACCESS_CE
 
 /datum/outfit/job/engineer
 	name = JOB_NAME_STATIONENGINEER

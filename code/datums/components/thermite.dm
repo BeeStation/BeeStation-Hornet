@@ -181,7 +181,7 @@
 	user.apply_damage(5, BURN, user.get_active_hand())
 	to_chat(user, span_userdanger("The ignited thermite on \the [source] burns your hand!"))
 	INVOKE_ASYNC(user, TYPE_PROC_REF(/mob, emote), "scream")
-	playsound(source, "sear", 50, TRUE)
+	playsound(source, 'sound/weapons/sear.ogg', 50, TRUE)
 	return COMPONENT_CANCEL_ATTACK_CHAIN
 
 /**

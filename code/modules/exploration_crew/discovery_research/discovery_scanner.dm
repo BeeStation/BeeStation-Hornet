@@ -25,7 +25,7 @@
 
 /obj/item/discovery_scanner/examine(mob/user)
 	. = ..()
-	. += span_notice("Left-Click on any mob or researchable specimin to scan and gain discovery research points.")
+	. += span_notice("Left-Click on any mob or researchable specimen to scan and gain discovery research points.")
 	. += span_notice("[src] has unlimited range.")
 	. += span_notice("Science goggles can help detect researchable items.")
 

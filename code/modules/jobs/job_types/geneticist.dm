@@ -2,7 +2,7 @@
 	title = JOB_NAME_GENETICIST
 	description = "Discover useful mutations and give them out to the crew at CMO's approval, oversee Cloning, create humanized monkeys for replacement organs and bodyparts if needed."
 	department_for_prefs = DEPARTMENT_NAME_MEDICAL
-	department_head = list(JOB_NAME_CHIEFMEDICALOFFICER)
+	department_head_for_prefs = JOB_NAME_CHIEFMEDICALOFFICER
 	supervisors = "the chief medical officer"
 	faction = FACTION_STATION
 	total_positions = 2
@@ -16,7 +16,6 @@
 	outfit = /datum/outfit/job/geneticist
 
 	base_access = list(ACCESS_MEDICAL, ACCESS_MORGUE, ACCESS_GENETICS, ACCESS_CLONING, ACCESS_MECH_MEDICAL)
-	extra_access = list(ACCESS_SURGERY, ACCESS_CHEMISTRY, ACCESS_VIROLOGY, ACCESS_MINERAL_STOREROOM, ACCESS_MAINT_TUNNELS)
 
 	departments_list = list(
 		/datum/department_group/medical,

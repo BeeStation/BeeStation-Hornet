@@ -25,7 +25,7 @@
 /obj/item/computer_hardware/card_slot/GetAccess()
 	var/list/total_access = list()
 	if(stored_card)
-		total_access = stored_card.GetAccess()
+		total_access |= stored_card.GetAccess()
 	var/obj/item/computer_hardware/card_slot/card_slot2 = holder?.all_components[MC_CARD2] //Best of both worlds
 	if(card_slot2?.stored_card)
 		total_access |= card_slot2.stored_card.GetAccess()
@@ -74,12 +74,12 @@
 		fake_card = null
 	stored_card = attacking_item
 	to_chat(user, span_notice("You insert \the [attacking_item] into \the [expansion_hw ? "secondary":"primary"] [src]."))
-	playsound(src, 'sound/machines/terminal_insert_disc.ogg', 50, FALSE)
+	playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, FALSE)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		H.sec_hud_set_ID()
 	current_identification = stored_card.registered_name
-	current_job = stored_card.assignment
+	current_job = stored_card.get_assignment()
 	holder?.on_id_insert()
 	holder?.update_appearance()
 	return TRUE
@@ -109,7 +109,7 @@
 		if(human_wearer.wear_id == holder)
 			human_wearer.sec_hud_set_ID()
 	to_chat(user, span_notice("You remove the card from \the [src]."))
-	playsound(src, 'sound/machines/terminal_insert_disc.ogg', 50, FALSE)
+	playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, FALSE)
 	. = stored_card
 	stored_card = null
 	current_identification = null

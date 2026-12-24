@@ -66,7 +66,7 @@
 			concurrent_users += user_ref
 		// Turn on the console
 		if(length(concurrent_users) == 1 && is_living)
-			playsound(src, 'sound/machines/terminal_on.ogg', 25, FALSE)
+			playsound(src, 'sound/machines/terminal/terminal_on.ogg', 25, FALSE)
 			use_power(active_power_usage)
 		// Open UI
 		ui = new(user, src, "CameraConsole")
@@ -159,7 +159,7 @@
 	// Turn off the console
 	if(length(concurrent_users) == 0 && is_living)
 		active_camera = null
-		playsound(src, 'sound/machines/terminal_off.ogg', 25, FALSE)
+		playsound(src, 'sound/machines/terminal/terminal_off.ogg', 25, FALSE)
 		use_power(0)
 
 // Returns the list of cameras accessible from this computer
@@ -176,11 +176,16 @@
 		camlist["[cam.c_tag]"] = cam
 	return camlist
 
+/// Camera feeds with active viewers.
+GLOBAL_LIST_EMPTY(active_camera_feeds)
+
 /atom/movable/screen/map_view/camera
 	/// All the plane masters that need to be applied.
 	var/atom/movable/screen/background/cam_background
+	var/list/interrupted_viewers
 
 /atom/movable/screen/map_view/camera/Destroy()
+	GLOB.active_camera_feeds -= src
 	QDEL_NULL(cam_background)
 	return ..()
 
@@ -192,7 +197,15 @@
 
 /atom/movable/screen/map_view/camera/display_to_client(client/show_to)
 	show_to.register_map_obj(cam_background)
-	return ..()
+	. = ..()
+	if(WEAKREF(show_to) in interrupted_viewers)
+		show_to.screen -= src
+	GLOB.active_camera_feeds |= src
+
+/atom/movable/screen/map_view/camera/remove_viewer(datum/weakref/client_ref)
+	. = ..()
+	if(!length(viewers_to_huds))
+		GLOB.active_camera_feeds -= src
 
 /atom/movable/screen/map_view/camera/proc/show_camera(list/visible_turfs, size_x, size_y)
 	vis_contents = visible_turfs

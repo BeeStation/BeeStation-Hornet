@@ -1,7 +1,4 @@
-import { BooleanLike } from 'common/react';
 import { sortBy } from 'es-toolkit';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   BlockQuote,
   Button,
@@ -12,7 +9,11 @@ import {
   Section,
   Stack,
   Tabs,
-} from '../components';
+} from 'tgui-core/components';
+import { clamp } from 'tgui-core/math';
+import { BooleanLike } from 'tgui-core/react';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 
 type Data = {
@@ -180,7 +181,7 @@ const CitationManager = (props) => {
             <RestrictedInput
               maxValue={fine}
               minValue={5}
-              onEnter={(event, value) => setPaying(value)}
+              onEnter={(value) => setPaying(clamp(value, 5, fine))}
               value={paying}
             />
             <Button.Confirm

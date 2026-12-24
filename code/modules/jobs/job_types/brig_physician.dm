@@ -3,7 +3,6 @@
 	description = "Tend to the health of Security Officers and Prisoners, help out at Medbay if you have free time."
 	department_for_prefs = DEPARTMENT_NAME_SECURITY
 	department_head_for_prefs = JOB_NAME_HEADOFSECURITY
-	department_head = list(JOB_NAME_HEADOFSECURITY)
 	supervisors = "the head of security"
 	faction = FACTION_STATION
 	total_positions = 1
@@ -15,7 +14,6 @@
 	outfit = /datum/outfit/job/brig_physician
 
 	base_access = list(ACCESS_BRIGPHYS, ACCESS_SEC_DOORS, ACCESS_COURT, ACCESS_MECH_MEDICAL, ACCESS_MAINT_TUNNELS, ACCESS_MORGUE)
-	extra_access = list(ACCESS_MEDICAL, ACCESS_SURGERY)
 
 	departments_list = list(
 		/datum/department_group/security,

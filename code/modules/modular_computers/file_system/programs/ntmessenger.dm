@@ -220,7 +220,7 @@
 			if(!length(user.aicamera.stored))
 				to_chat(user, span_notice("ERROR: No stored photos located."))
 				if(ringer_status)
-					playsound(computer, 'sound/machines/terminal_error.ogg', 15, TRUE)
+					playsound(computer, 'sound/machines/terminal/terminal_error.ogg', 15, TRUE)
 				return
 			var/datum/picture/selected_photo = user.aicamera.selectpicture(user, title = "Select Message Attachment")
 			if(!istype(selected_photo, /datum/picture))
@@ -288,15 +288,15 @@
 	var/message = null
 
 	if(mime_mode)
-		message = emoji_sanitize(tgui_input_emoji(user, "NT Messaging"))
+		message = sanitize(emoji_sanitize(tgui_input_emoji(user, "NT Messaging")))
 	else
 		message = tgui_input_text(user, "Enter a message", "NT Messaging[target_name ? " ([target_name])" : ""]")
 
 	if (!message || !sending_and_receiving)
 		return
-	if(!user.canUseTopic(computer, BE_CLOSE))
+	if(!user.can_perform_action(computer))
 		return
-	return sanitize(message)
+	return message
 
 /datum/computer_file/program/messenger/proc/send_message(mob/living/user, list/obj/item/modular_computer/targets, everyone = FALSE, fake_name = null, fake_job = null, multi_delay = 0)
 	if(!length(targets))
@@ -335,7 +335,7 @@
 	var/datum/signal/subspace/messaging/tablet_msg/signal = new(computer, list(
 		"name" = fake_name || computer.saved_identification,
 		"job" = fake_job || computer.saved_job,
-		"message" = html_decode(message),
+		"message" = message,
 		"ref" = REF(computer),
 		"targets" = targets,
 		"emojis" = allow_emojis,
@@ -349,7 +349,7 @@
 	if (!signal.data["done"])
 		to_chat(user, span_notice("ERROR: Server isn't responding."))
 		if(ringer_status)
-			playsound(computer, 'sound/machines/terminal_error.ogg', 15, TRUE)
+			playsound(computer, 'sound/machines/terminal/terminal_error.ogg', 15, TRUE)
 		return FALSE
 
 	var/target_text = signal.format_target()
@@ -459,7 +459,7 @@
 	if(computer.active_program != src)
 		if(!computer.open_program(usr, src, in_background = TRUE))
 			return
-	if(!href_list["close"] && usr.canUseTopic(computer, BE_CLOSE, FALSE, NO_TK))
+	if(!href_list["close"] && usr.can_perform_action(computer, FORBID_TELEKINESIS_REACH))
 		switch(href_list["choice"])
 			if("Message")
 				send_message(usr, list(locate(href_list["target"])))

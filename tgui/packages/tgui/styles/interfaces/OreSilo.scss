@@ -1,0 +1,8 @@
+.OreSilo {
+  height: 100%;
+}
+
+.OreSilo__Log {
+  padding: var(--space-m);
+  border-bottom: var(--border-thickness-tiny) solid hsla(0, 0%, 100%, 0.08);
+}

@@ -341,10 +341,14 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/window/reinforced/survival_pod/corner
 	desc = "A sign of relief for weary miners, and a warning for would-be competitors to Nanotrasen's mining claims."
 	icon_state = "minskymine"
 
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/mining, 32)
+
 /obj/structure/sign/mining/survival
 	name = "shelter sign"
 	desc = "A high visibility sign designating a safe shelter."
 	icon_state = "securearea"
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/mining/survival, 32)
 
 //Fluff
 /obj/structure/tubes

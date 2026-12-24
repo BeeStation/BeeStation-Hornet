@@ -1,4 +1,3 @@
-import type { BooleanLike } from 'common/react';
 import { sortBy } from 'es-toolkit';
 import { filter } from 'es-toolkit/compat';
 import { useState } from 'react';
@@ -11,6 +10,7 @@ import {
   Stack,
   Table,
 } from 'tgui-core/components';
+import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -74,7 +74,7 @@ export const AutomatedAnnouncement = (props) => {
                 <Input
                   fluid
                   placeholder="Name/Line/Var"
-                  onInput={(event, value) => setSearch(value)}
+                  onChange={(value) => setSearch(value)}
                 />
               </LabeledList.Item>
             </LabeledList>
@@ -138,7 +138,7 @@ export const AutomatedAnnouncement = (props) => {
                                 value={announcementLine}
                                 disabled={!entry.modifiable}
                                 maxLength={max_announcement_len}
-                                onChange={(e, value) =>
+                                onBlur={(value) =>
                                   act('Text', {
                                     entryRef: entry.entryRef,
                                     lineKey,

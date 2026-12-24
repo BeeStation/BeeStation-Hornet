@@ -102,16 +102,13 @@
 /area/ruin/powered)
 "J" = (
 /obj/structure/lattice,
-/obj/structure/sign/logo{
-	pixel_y = 32
-	},
+/obj/structure/sign/logo/directional/north,
 /turf/template_noop,
 /area/misc/space)
 "M" = (
 /obj/structure/lattice,
-/obj/structure/sign/logo{
-	icon_state = "nanotrasen_sign2";
-	pixel_y = 32
+/obj/structure/sign/logo/directional/north{
+	icon_state = "nanotrasen_sign2"
 	},
 /turf/template_noop,
 /area/misc/space)
@@ -121,9 +118,8 @@
 /area/ruin/powered)
 "P" = (
 /obj/structure/lattice,
-/obj/structure/sign/logo{
-	icon_state = "nanotrasen_sign3";
-	pixel_y = 32
+/obj/structure/sign/logo/directional/north{
+	icon_state = "nanotrasen_sign3"
 	},
 /turf/template_noop,
 /area/misc/space)
@@ -132,25 +128,21 @@
 /turf/open/floor/iron,
 /area/ruin/powered)
 "W" = (
-/obj/structure/sign/poster/contraband/lizard{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/lizard/directional/north,
 /obj/effect/spawner/random/maintenance,
 /turf/open/floor/plating,
 /area/ruin/powered)
 "X" = (
 /obj/structure/lattice,
-/obj/structure/sign/logo{
-	icon_state = "nanotrasen_sign4";
-	pixel_y = 32
+/obj/structure/sign/logo/directional/north{
+	icon_state = "nanotrasen_sign4"
 	},
 /turf/template_noop,
 /area/misc/space)
 "Y" = (
 /obj/structure/lattice,
-/obj/structure/sign/logo{
-	icon_state = "nanotrasen_sign5";
-	pixel_y = 32
+/obj/structure/sign/logo/directional/north{
+	icon_state = "nanotrasen_sign5"
 	},
 /turf/template_noop,
 /area/misc/space)

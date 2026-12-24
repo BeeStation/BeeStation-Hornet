@@ -38,10 +38,9 @@
 "g" = (
 /obj/machinery/atmospherics/pipe/smart/simple/general/visible,
 /obj/effect/decal/cleanable/dirt,
-/obj/effect/decal/cleanable/oil,
-/turf/open/floor/plating{
-	broken = 1
-	},
+/obj/effect/decal/cleanable/blood/oil,
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "h" = (
 /obj/effect/decal/cleanable/dirt,
@@ -67,9 +66,7 @@
 	dir = 4;
 	icon_state = "warn_end"
 	},
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/freezer,
 /area/template_noop)
 "l" = (
@@ -83,9 +80,7 @@
 "m" = (
 /obj/machinery/stasis,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/broken{
-	dir = 4
-	},
+/obj/machinery/light/broken/directional/east,
 /turf/open/floor/plating,
 /area/template_noop)
 "n" = (

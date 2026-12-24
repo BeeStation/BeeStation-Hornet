@@ -1,7 +1,3 @@
-import { BooleanLike } from 'common/react';
-import { capitalizeAll } from 'common/string';
-
-import { useBackend, useSharedState } from '../backend';
 import {
   Box,
   Button,
@@ -14,7 +10,11 @@ import {
   Table,
   Tabs,
   Tooltip,
-} from '../components';
+} from 'tgui-core/components';
+import { BooleanLike } from 'tgui-core/react';
+import { capitalizeAll } from 'tgui-core/string';
+
+import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
 
 type PaiInterfaceData = {
@@ -297,7 +297,7 @@ const DirectiveDisplay = (_) => {
                 Serve your master.
               </LabeledList.Item>
               <LabeledList.Item label="Supplemental">
-                <Box wrap>{directives}</Box>
+                <Box>{directives}</Box>
               </LabeledList.Item>
             </LabeledList>
           )}
@@ -439,7 +439,7 @@ const RecordLabels = (props) => {
 
 const RecordRow = (props) => {
   const { record = [] } = props;
-  const convertedRecord = Object.values(record);
+  const convertedRecord = Object.values(record) as string[];
   /** I do not want to show the ref here */
   const filteredRecord = convertedRecord.splice(1);
 
@@ -465,7 +465,7 @@ const SoftwareButtons = (props) => {
       return (
         <>
           <Button
-            disabled={door_jack}
+            disabled={!!door_jack}
             icon="plug"
             onClick={() => act('door_jack', { jack: 'cable' })}
           >
@@ -599,10 +599,10 @@ const AvailableRow = (props) => {
 
   return (
     <Table.Row className="candystripe">
-      <Table.Cell collapsible>
+      <Table.Cell>
         <Box color="label">{capitalizeAll(software.name)}</Box>
       </Table.Cell>
-      <Table.Cell collapsible>
+      <Table.Cell>
         <Box color={ram < software.value && 'bad'} textAlign="right">
           {!purchased && software.value}{' '}
           <Icon
@@ -611,7 +611,7 @@ const AvailableRow = (props) => {
           />
         </Box>
       </Table.Cell>
-      <Table.Cell collapsible>
+      <Table.Cell>
         <Button
           fluid
           mb={0.5}

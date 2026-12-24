@@ -2,7 +2,7 @@
 	title = JOB_NAME_QUARTERMASTER
 	description = "Oversee and direct cargo technicians to fulfill requests for supplies and keep the station well stocked, request funds from department budgets to cover costs, deny frivolous orders when money is tight, and sell anything the station doesn't need."
 	department_for_prefs = DEPARTMENT_NAME_CARGO
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_QUARTERMASTER
 	supervisors = "the head of personnel"
 	faction = FACTION_STATION
 	total_positions = 1
@@ -15,7 +15,6 @@
 	outfit = /datum/outfit/job/quartermaster
 
 	base_access = list(ACCESS_MAINT_TUNNELS, ACCESS_MAILSORTING, ACCESS_CARGO, ACCESS_QM, ACCESS_MINING, ACCESS_MECH_MINING, ACCESS_MINING_STATION, ACCESS_MINERAL_STOREROOM, ACCESS_VAULT, ACCESS_AUX_BASE, ACCESS_EXPLORATION, ACCESS_GATEWAY)
-	extra_access = list()
 
 	departments_list = list(
 		/datum/department_group/cargo,

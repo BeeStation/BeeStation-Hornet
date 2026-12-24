@@ -74,7 +74,7 @@ In all, this is a lot like the monkey code. /N
 		if(HAS_TRAIT(user, TRAIT_PACIFISM))
 			to_chat(user, span_notice("You don't want to hurt [src]!"))
 			return
-		playsound(loc, "punch", 25, 1, -1)
+		playsound(loc, /datum/sound_effect/punch, 25, TRUE, -1)
 		visible_message(span_danger("[user] punches [src]!"), \
 				span_userdanger("[user] punches you!"), null, COMBAT_MESSAGE_RANGE)
 		var/obj/item/bodypart/affecting = get_bodypart(ran_zone(user.get_combat_bodyzone(src)))
@@ -108,19 +108,7 @@ In all, this is a lot like the monkey code. /N
 		if(CLONE)
 			adjustCloneLoss(damage)
 		if(STAMINA)
-			adjustStaminaLoss(damage)
-
-/mob/living/carbon/alien/attack_slime(mob/living/simple_animal/slime/M, list/modifiers)
-	if(!..())
-		return //gotta be a successful slime attack
-	var/damage = rand(20)
-	if(M.is_adult)
-		damage = rand(30)
-	if(M.transformeffects & SLIME_EFFECT_RED)
-		damage *= 1.1
-	adjustBruteLoss(damage)
-	log_combat(M, src, "attacked", M)
-	updatehealth()
+			CRASH("attack_animal tried to modify stamina!")
 
 /mob/living/carbon/alien/ex_act(severity, target, origin)
 	if(origin && istype(origin, /datum/spacevine_mutation) && isvineimmune(src))

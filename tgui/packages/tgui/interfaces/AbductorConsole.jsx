@@ -1,5 +1,12 @@
+import {
+  Button,
+  LabeledList,
+  NoticeBox,
+  Section,
+  Tabs,
+} from 'tgui-core/components';
+
 import { useBackend, useLocalState } from '../backend';
-import { Button, LabeledList, NoticeBox, Section, Tabs } from '../components';
 import { Window } from '../layouts';
 import { GenericUplink } from './Uplink';
 

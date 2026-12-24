@@ -1,7 +1,7 @@
-import { toTitleCase } from 'common/string';
+import { Box, Button, NoticeBox, Section, Table } from 'tgui-core/components';
+import { toTitleCase } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
-import { Box, Button, NoticeBox, Section, Table } from '../components';
 import { Window } from '../layouts';
 
 export const EightBallVote = (props) => {

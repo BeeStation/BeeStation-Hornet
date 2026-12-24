@@ -112,9 +112,7 @@ GLOBAL_LIST_INIT(random_hallucination_weighted_list, generate_hallucination_weig
 /proc/generate_hallucination_weighted_list()
 	var/list/weighted_list = list()
 
-	for(var/datum/hallucination/hallucination_type as anything in typesof(/datum/hallucination))
-		if(hallucination_type == initial(hallucination_type.abstract_hallucination_parent))
-			continue
+	for(var/datum/hallucination/hallucination_type as anything in valid_subtypesof(/datum/hallucination))
 		var/weight = initial(hallucination_type.random_hallucination_weight)
 		if(weight <= 0)
 			continue
@@ -157,7 +155,7 @@ GLOBAL_LIST_INIT(random_hallucination_weighted_list, generate_hallucination_weig
 				all_weights["<tr><td>[last_type]</td> <td>[last_type_weight] / [total_weight]</td> <td>[round(100 * (last_type_weight / total_weight), 0.01)]% chance</td></tr>"] = last_type_weight
 
 		// Set last_type to the abstract parent of this hallucination
-		last_type = initial(hallucination_type.abstract_hallucination_parent)
+		last_type = initial(hallucination_type.abstract_type)
 		// If last_type is the base hallucination it has no distinct subtypes so we can total it up immediately
 		if(last_type == /datum/hallucination)
 			all_weights["<tr><td>[hallucination_type]</td> <td>[this_weight] / [total_weight]</td> <td>[round(100 * (this_weight / total_weight), 0.01)]% chance</td></tr>"] = this_weight
@@ -183,9 +181,7 @@ GLOBAL_LIST_INIT(random_hallucination_weighted_list, generate_hallucination_weig
 	if(!ispath(passed_type, /datum/hallucination))
 		CRASH("get_random_valid_hallucination_subtype - get_random_valid_hallucination_subtype passed not a hallucination subtype.")
 
-	for(var/datum/hallucination/hallucination_type as anything in shuffle(subtypesof(passed_type)))
-		if(initial(hallucination_type.abstract_hallucination_parent) == hallucination_type)
-			continue
+	for(var/datum/hallucination/hallucination_type as anything in shuffle(valid_subtypesof(passed_type)))
 		if(initial(hallucination_type.random_hallucination_weight) <= 0)
 			continue
 
@@ -196,11 +192,7 @@ GLOBAL_LIST_INIT(random_hallucination_weighted_list, generate_hallucination_weig
 /// Helper to give the passed mob the ability to select a hallucination from the list of all hallucination subtypes.
 /proc/select_hallucination_type(mob/user, message = "Select a hallucination subtype", title = "Choose Hallucination")
 	var/static/list/hallucinations
-	if(!hallucinations)
-		hallucinations = typesof(/datum/hallucination)
-		for(var/datum/hallucination/hallucination_type as anything in hallucinations)
-			if(initial(hallucination_type.abstract_hallucination_parent) == hallucination_type)
-				hallucinations -= hallucination_type
+	hallucinations ||= valid_subtypesof(/datum/hallucination)
 
 	var/chosen = tgui_input_list(user, message, title, hallucinations)
 	if(!chosen || !ispath(chosen, /datum/hallucination))
@@ -212,11 +204,7 @@ GLOBAL_LIST_INIT(random_hallucination_weighted_list, generate_hallucination_weig
 /// Returns a list of arguments - pass these to _cause_hallucination to cause the desired hallucination
 /proc/create_delusion(mob/user)
 	var/static/list/delusions
-	if(!delusions)
-		delusions = typesof(/datum/hallucination/delusion)
-		for(var/datum/hallucination/delusion_type as anything in delusions)
-			if(initial(delusion_type.abstract_hallucination_parent) == delusion_type)
-				delusions -= delusion_type
+	delusions ||= valid_subtypesof(/datum/hallucination/delusion)
 
 	var/chosen = tgui_input_list(user, "Select a delusion type. Custom will allow for custom icon entry.", "Select Delusion", delusions)
 	if(!chosen || !ispath(chosen, /datum/hallucination/delusion))

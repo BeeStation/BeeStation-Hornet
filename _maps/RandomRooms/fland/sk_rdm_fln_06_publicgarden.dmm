@@ -82,9 +82,7 @@
 /area/template_noop)
 "v" = (
 /obj/structure/reagent_dispensers/watertank,
-/obj/structure/extinguisher_cabinet{
-	pixel_x = 24
-	},
+/obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron,
 /area/template_noop)
 "w" = (
@@ -100,9 +98,7 @@
 /area/template_noop)
 "z" = (
 /obj/machinery/hydroponics/soil,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/grass,
 /area/template_noop)
 "A" = (
@@ -142,16 +138,12 @@
 /area/template_noop)
 "M" = (
 /obj/machinery/hydroponics/soil,
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
 /turf/open/floor/grass,
 /area/template_noop)
 "O" = (
-/obj/machinery/light{
-	dir = 8
-	},
+/obj/machinery/light/directional/west,
 /obj/structure/table,
 /obj/item/seeds/tower,
 /obj/item/seeds/watermelon,

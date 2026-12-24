@@ -1,4 +1,5 @@
-import { Flex, Icon } from '../../components';
+import { Flex, Icon } from 'tgui-core/components';
+
 import { MaterialIcon } from './MaterialIcon';
 import { Design, formatSheets, MaterialMap } from './Types';
 

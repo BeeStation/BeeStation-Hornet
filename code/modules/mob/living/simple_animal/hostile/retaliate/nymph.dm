@@ -3,7 +3,7 @@
 /mob/living/simple_animal/hostile/retaliate/nymph
 	name = "diona nymph"
 	desc = "Is that a plant?"
-	icon = 'icons/mob/animal.dmi'
+	icon = 'icons/mob/simple/animal.dmi'
 	icon_state = "nymph"
 	icon_living = "nymph"
 	icon_dead = "nymph_dead"
@@ -16,7 +16,6 @@
 	mob_biotypes = MOB_ORGANIC | MOB_BEAST
 	can_be_held = TRUE
 	worn_slot_flags = ITEM_SLOT_HEAD
-	head_icon = 'icons/mob/pets_held.dmi'
 	held_state = "nymph"
 	footstep_type = FOOTSTEP_MOB_CLAW
 	hud_type = /datum/hud/nymph
@@ -204,13 +203,8 @@
 		span_warning("You begin to shift and quiver, feeling your awareness splinter. All at once, we consume our stored nutrients and, along with a friend, surge with growth, splitting into a tangle of at least a dozen new vines. We have attained our gestalt form. Our friends should help with obtaining the rest of our limbs...")
 	)
 
-	var/mob/living/simple_animal/hostile/retaliate/nymph/helpers
-	if(!nymphs)
-		helpers = new /mob/living/simple_animal/hostile/retaliate/nymph(src.loc)
-	else
-		helpers = nymphs
-	var/mob/living/carbon/human/species/diona/adult = new /mob/living/carbon/human/species/diona(src.loc)
-	adult.set_species(SPECIES_DIONA)
+	var/mob/living/simple_animal/hostile/retaliate/nymph/helpers = nymphs || new /mob/living/simple_animal/hostile/retaliate/nymph(loc)
+	var/mob/living/carbon/human/species/diona/adult = new(loc)
 
 	for(var/obj/item/bodypart/body_part in adult.bodyparts) //No limbs for you, small diona.
 		if(istype(body_part, /obj/item/bodypart/chest))
@@ -224,14 +218,14 @@
 				QDEL_NULL(I)
 			body_part.drop_limb(TRUE)
 
-	if(!("neutral" in src.faction))
+	if(!(FACTION_NEUTRAL in src.faction))
 		adult.faction = src.faction
 	if(old_name)
 		adult.real_name = old_name
 		adult.dna.features = features
 	else
 		adult.fully_replace_character_name(name, generate_random_name_species_based(gender = gender, species_type = /datum/species/diona))
-		adult.dna.features["mcolor"] = sanitize_hexcolor(RANDOM_COLOUR)
+		adult.dna.features[FEATURE_MUTANT_COLOR] = sanitize_hexcolor(RANDOM_COLOUR)
 	if(mind)
 		mind.transfer_to(adult)
 	else

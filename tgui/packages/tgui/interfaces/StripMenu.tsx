@@ -1,7 +1,7 @@
-import { BooleanLike, classes } from 'common/react';
+import { Button, Stack, Table } from 'tgui-core/components';
+import { BooleanLike, classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
-import { Button, Flex, Table } from '../components';
 import { Window } from '../layouts';
 
 type AlternateAction = {
@@ -26,7 +26,11 @@ const ALTERNATE_ACTIONS: Record<string, AlternateAction> = {
 enum ObscuringLevel {
   Completely = 1,
   Hidden = 2,
+  Inaccessible = 3,
 }
+
+const isHidden = (obscured: ObscuringLevel | null | undefined) =>
+  obscured === ObscuringLevel.Completely || obscured === ObscuringLevel.Hidden;
 
 type Interactable = {
   interacting: BooleanLike;
@@ -161,6 +165,7 @@ type StripMenuItem =
           name: string;
           alternate?: string;
           extra_actions?: StripMenuActions;
+          obscured: ObscuringLevel;
         }
       | {
           obscured: ObscuringLevel;
@@ -201,11 +206,12 @@ interface StripMenuRowProps {
 const StripMenuRow = (props: StripMenuRowProps) => {
   const { act, data } = useBackend<StripMenuData>();
 
-  const name = props.obscured
+  const name = isHidden(props.obscured)
     ? 'Obscured'
     : props.empty
       ? 'Empty'
       : props.itemName;
+  const inaccessible = props.obscured === ObscuringLevel.Inaccessible;
 
   return (
     <Table.Row
@@ -219,38 +225,43 @@ const StripMenuRow = (props: StripMenuRowProps) => {
     >
       <Table.Cell pl={1.5}>{props.slotName}:</Table.Cell>
       <Table.Cell pr={1.5} position="relative">
-        <Flex direction="column">
+        <Stack vertical align="flex-start">
           {!props.unavailable && (
-            <Flex.Item>
+            <Stack.Item maxWidth="100%">
               <Button
                 compact
-                content={name}
-                disabled={props.obscured === ObscuringLevel.Completely}
-                color={props.empty ? 'transparent' : null}
+                disabled={
+                  props.obscured === ObscuringLevel.Completely || inaccessible
+                }
+                color={props.empty ? 'transparent' : undefined}
                 ellipsis
                 maxWidth="100%"
-                icon={props.interacting && 'spinner'}
+                icon={props.interacting ? 'spinner' : undefined}
                 iconSpin
                 onClick={() => act('use', { key: props.slotID })}
-              />
-            </Flex.Item>
+              >
+                {name ?? ''}
+              </Button>
+            </Stack.Item>
           )}
           {props.alternates?.map((alternate) => (
-            <Flex.Item key={alternate.text}>
+            <Stack.Item maxWidth="100%" key={alternate.text}>
               <Button
                 compact
                 content={alternate.text}
+                disabled={inaccessible}
                 onClick={() => act('alt', { key: props.slotID })}
               />
-            </Flex.Item>
+            </Stack.Item>
           ))}
           {props.extra_actions?.map((alternate) => (
-            <Flex.Item key={alternate.action_name}>
+            <Stack.Item maxWidth="100%" key={alternate.action_name}>
               <Button
                 compact
                 content={alternate.action_name}
                 color={alternate.action_color || 'default'}
                 icon={alternate.action_icon}
+                disabled={inaccessible}
                 onClick={() =>
                   act('extra_act', {
                     key: props.slotID,
@@ -258,9 +269,9 @@ const StripMenuRow = (props: StripMenuRowProps) => {
                   })
                 }
               />
-            </Flex.Item>
+            </Stack.Item>
           ))}
-        </Flex>
+        </Stack>
       </Table.Cell>
     </Table.Row>
   );
@@ -302,7 +313,13 @@ export const StripMenu = (props) => {
             slotID={slot.id}
             unavailable={item && 'unavailable' in item && item.unavailable}
             alternates={alternate ? [alternate] : undefined}
-            empty={!item || !('name' in item || 'obscured' in item)}
+            empty={
+              !item ||
+              !(
+                'name' in item ||
+                ('obscured' in item && isHidden(item.obscured))
+              )
+            }
             interacting={item && 'interacting' in item && item.interacting}
             extra_actions={extra_interactions}
             /* @ts-ignore: Key is a mandatory property for .map return values */

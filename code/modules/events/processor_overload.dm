@@ -27,13 +27,13 @@
 
 
 /datum/round_event/processor_overload/start()
-	for(var/obj/machinery/telecomms/processor/P in GLOB.telecomms_list)
-		if(prob(10))
-			announce_to_ghosts(P)
-			// Damage the surrounding area to indicate that it popped
-			explosion(get_turf(P), 0, 0, 2)
-			// Only a level 1 explosion actually damages the machine
-			// at all
-			SSexplosions.high_mov_atom += P
-		else
+	for(var/obj/machinery/telecomms/processor/P as anything in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/telecomms/processor))
+		if(!prob(10))
 			P.emp_act(EMP_HEAVY)
+			continue
+		announce_to_ghosts(P)
+		// Damage the surrounding area to indicate that it popped
+		explosion(get_turf(P), 0, 0, 2)
+		// Only a level 1 explosion actually damages the machine
+		// at all
+		SSexplosions.high_mov_atom += P

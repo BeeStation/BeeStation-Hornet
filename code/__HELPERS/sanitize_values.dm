@@ -41,15 +41,14 @@
 
 //more specialised stuff
 /// Return `gender` if it is a valid gender, otherwise `default`. No I did not mean to offend you. -qwerty
-/proc/sanitize_gender(gender,neuter=0,plural=0, default="male")
+/proc/sanitize_gender(gender, neuter = FALSE, plural = FALSE, default = MALE)
 	switch(gender)
-		if(MALE, FEMALE, PLURAL)
+		if(MALE, FEMALE)
 			return gender
+		if(PLURAL)
+			return plural ? gender : default
 		if(NEUTER)
-			if(neuter)
-				return gender
-			else
-				return default
+			return neuter ? gender : default
 	return default
 
 /proc/sanitize_hexcolor(color, desired_format = DEFAULT_HEX_COLOR_LEN, include_crunch = TRUE, default)

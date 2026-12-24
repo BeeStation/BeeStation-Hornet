@@ -60,6 +60,12 @@
 	desc = "Just like from one of those chinese cartoons!"
 	icon_state = "maid_headband"
 
+/obj/item/clothing/head/costume/tam_o_shanter
+	name = "tam o' shanter"
+	desc = "A tam o' shanter. Goes great with a kilt"
+	icon_state = "tam_o_shanter"
+	inhand_icon_state = "tam_o_shanter"
+
 /obj/item/clothing/head/costume/chicken
 	name = "chicken suit head"
 	desc = "Bkaw!"

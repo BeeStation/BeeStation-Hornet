@@ -69,6 +69,8 @@
 		client.set_client_eye_to(current_mob_eye)
 	update_eye_features()
 	client.set_right_click_menu_mode(shift_to_open_context_menu)
+	client.create_parallax()
+	client.eye_parallax.set_perspective(client.eye)
 
 	if(!hud_used)
 		create_mob_hud() // creating a hud will add it to the client's screen, which can process a disconnect
@@ -144,14 +146,12 @@
 			for(var/foo in client.player_details.post_login_callbacks)
 				var/datum/callback/CB = foo
 				CB.Invoke()
-			log_played_names(client.ckey,name,real_name)
+			if(!isdead(src))
+				log_played_names(client.ckey,name,real_name)
 		auto_deadmin_on_login()
 
 	//Sort verbs
 	add_verb(verbs.Copy(), TRUE)	//verbs.Copy() because otherwise you can't see the list
-
-	//Add the move relay
-	AddComponent(/datum/component/moved_relay)
 
 	log_message("Client [key_name(src)] has taken ownership of mob [src]([src.type])", LOG_OWNERSHIP)
 	SEND_SIGNAL(src, COMSIG_MOB_CLIENT_LOGIN, client)
