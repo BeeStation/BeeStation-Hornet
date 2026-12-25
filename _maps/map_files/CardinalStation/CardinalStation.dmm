@@ -50930,6 +50930,7 @@
 /area/station/command/heads_quarters/hop)
 "lZz" = (
 /obj/effect/landmark/navigate_destination,
+/obj/effect/spawner/xmastree,
 /turf/open/floor/carpet/purple,
 /area/station/service/chapel)
 "lZC" = (
