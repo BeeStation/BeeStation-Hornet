@@ -277,7 +277,8 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 			continue
 		recycle_monkey(target_monkey, user)
 		monkey_found = TRUE
-
+	if(monkey_found)
+		to_chat(user, span_notice("[src] now has [stored_monkeys] monkey cubes stored."))
 	return monkey_found
 
 /// Attempts to recycle the targeted human.
@@ -286,8 +287,8 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 		return FALSE
 	if(!can_recycle_monkeys(user, target_monkey))
 		return FALSE
-
 	recycle_monkey(target_monkey, user)
+	to_chat(user, span_notice("[src] now has [stored_monkeys] monkey cubes stored."))
 	return TRUE
 
 /// Recycles a given monkey.

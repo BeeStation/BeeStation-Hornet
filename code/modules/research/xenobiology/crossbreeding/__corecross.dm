@@ -107,8 +107,9 @@ To add a crossbreed:
 	. = ..()
 	create_reagents(50, INJECTABLE | DRAWABLE)
 	if(list_reagents)
-		for(var/reagent in list_reagents)
-			reagents.add_reagent(reagent, list_reagents[reagent])
+		for(var/reagent, reagent_amount in list_reagents)
+			reagents.add_reagent(reagent, reagent_amount)
+		list_reagents = null
 	if(del_on_empty)
 		START_PROCESSING(SSobj,src)
 
@@ -157,7 +158,7 @@ To add a crossbreed:
 		to_chat(user, span_warning("This can only be used on yourself."))
 		return
 	if(reagents.total_volume && (ignore_flags || M.try_inject(user, injection_flags = INJECT_TRY_SHOW_ERROR_MESSAGE)))
-		reagents.trans_to(M, reagents.total_volume, transfered_by = user)
+		reagents.trans_to(M, reagents.total_volume, transferred_by = user)
 		if(user != M)
 			to_chat(M, span_warning("[user] presses [src] against you!"))
 			to_chat(user, span_notice("You press [src] against [M], injecting [M.p_them()]."))

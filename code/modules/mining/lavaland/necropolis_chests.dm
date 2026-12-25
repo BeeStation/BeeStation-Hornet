@@ -318,12 +318,13 @@
 	max_demand = 10
 
 /obj/item/reagent_containers/cup/glass/waterbottle/relic/Initialize(mapload)
-	var/reagents = volume
+	var/space_left = volume
 	while(reagents)
-		var/newreagent = rand(1, min(reagents, 30))
-		list_reagents += list(get_random_reagent_id(CHEMICAL_RNG_FUN) = newreagent)
-		reagents -= newreagent
-	. = ..()
+		var/random_reagent = get_random_reagent_id(CHEMICAL_RNG_FUN)
+		var/random_amount = rand(1, min(space_left, 30))
+		list_reagents[random_reagent] += random_amount
+		space_left -= random_amount
+	return ..()
 
 //Red/Blue Cubes
 /obj/item/warp_cube
@@ -627,15 +628,16 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/shared_storage/blue)
 	reagent_state = LIQUID
 	process_flags = ORGANIC | SYNTHETIC
 	color = "#FFEBEB"
-	chemical_flags = CHEMICAL_RNG_FUN | CHEMICAL_RNG_BOTANY
+	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
+	randomized_spawns = CHEMICAL_RNG_FUN | CHEMICAL_RNG_BOTANY
 
-/datum/reagent/flightpotion/expose_mob(mob/living/M, method=TOUCH, reac_volume, show_message = 1)
+/datum/reagent/flightpotion/expose_mob(mob/living/M, methods=TOUCH, reac_volume, show_message = 1)
 	. = ..()
 	if(iscarbon(M) && M.stat != DEAD)
 		var/mob/living/carbon/C = M
 		var/holycheck = ishumanbasic(C)
 		if(reac_volume < 5) // implying xenohumans are holy //as with all things,
-			if(method == INGEST && show_message)
+			if((methods & INGEST) && show_message)
 				to_chat(C, span_notice("<i>You feel nothing but a terrible aftertaste.</i>"))
 			return
 		if(ishuman(C))

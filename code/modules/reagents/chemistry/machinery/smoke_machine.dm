@@ -21,8 +21,8 @@
 
 /datum/effect_system/smoke_spread/chem/smoke_machine/set_up(datum/reagents/carry, number = 1, efficiency = 10, location, silent = FALSE, cardinals_only = TRUE)
 	amount = number
-	carry.copy_to(chemholder, 20)
-	carry.remove_any(amount * 16 / efficiency)
+	carry.trans_to(chemholder, 20, copy_only = TRUE)
+	carry.remove_all(amount * 16 / efficiency)
 	src.location = location
 	src.circle = cardinals_only
 
@@ -98,7 +98,7 @@
 	add_fingerprint(user)
 	if(istype(I, /obj/item/reagent_containers) && I.is_open_container())
 		var/obj/item/reagent_containers/RC = I
-		var/units = RC.reagents.trans_to(src, RC.amount_per_transfer_from_this, transfered_by = user)
+		var/units = RC.reagents.trans_to(src, RC.amount_per_transfer_from_this, transferred_by = user)
 		if(units)
 			to_chat(user, span_notice("You transfer [units] units of the solution to [src]."))
 			return
