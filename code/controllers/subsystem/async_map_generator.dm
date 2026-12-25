@@ -35,11 +35,14 @@ SUBSYSTEM_DEF(async_map_generator)
 		var/datum/async_map_generator/currently_running = executing_generators[current_run_index]
 		current_run_index ++
 		//Perform generate action
-		var/completed = TRUE
-		while (!currently_running.execute_run())
-			// We overused our allocated amount of tick
-			if(MC_TICK_CHECK)
-				completed = FALSE
+		var/completed = FALSE
+		while (TRUE)
+			var/run_result = currently_running.execute_run()
+			if(run_result == ASYNC_MAP_GENERATOR_FINISHED)
+				completed = TRUE
+				break
+			// We either overused our allocated amount of tick or are waiting on templates
+			if(run_result == ASYNC_MAP_GENERATOR_WAITING || MC_TICK_CHECK)
 				break
 		//We completed
 		if (completed)
@@ -55,7 +58,7 @@ SUBSYSTEM_DEF(async_map_generator)
 
 /datum/controller/subsystem/async_map_generator/proc/run_to_completion()
 	for (var/datum/async_map_generator/generator in executing_generators)
-		while (!generator.execute_run())
+		while (generator.execute_run() != ASYNC_MAP_GENERATOR_FINISHED)
 			CHECK_TICK
 		executing_generators -= generator
 		generator.complete()

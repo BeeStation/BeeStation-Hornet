@@ -127,30 +127,31 @@
 	..()
 	switch (stage)
 		if (0)
+			// Lets pause for a bit to let the map generator catch up
+			if (length(SSasync_map_generator.executing_generators) > 15)
+				return ASYNC_MAP_GENERATOR_WAITING
 			if (ruin_placer_run())
 				stage = 1
+			return ASYNC_MAP_GENERATOR_WORKING
 		if (1)
 			// Wait for every part of the ruin to finish loading please
 			if (pending_part_loads)
-				return FALSE
+				return ASYNC_MAP_GENERATOR_WAITING
 			post_generation()
 			stage = 2
+			return ASYNC_MAP_GENERATOR_WORKING
 		if (2)
 			put_shit_everywhere()
 			if (shit_index > length(blocked_turfs))
 				stage = 3
 		if (3)
 			finalize()
-			return TRUE
+			return ASYNC_MAP_GENERATOR_FINISHED
 		else
-			. = TRUE
-			CRASH("Ruin generator in invalid state: [stage]")
-	return FALSE
+			stack_trace("Ruin generator in invalid state: [stage]")
+			return ASYNC_MAP_GENERATOR_FINISHED
 
 /datum/async_map_generator/space_ruin/proc/ruin_placer_run()
-	// Lets pause for a bit to let the map generator catch up
-	if (length(SSasync_map_generator.executing_generators) > 15)
-		return FALSE
 	sanity --
 	if(sanity < 0)
 		return TRUE

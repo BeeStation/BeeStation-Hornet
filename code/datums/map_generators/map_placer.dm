@@ -98,7 +98,10 @@
 		SSatoms.map_loader_begin(REF(src))
 		build_coordinates()
 		SSatoms.map_loader_stop(REF(src))
-	. = current_run == GENERATE_STAGE_COMPLETED
+
+	if(current_run == GENERATE_STAGE_COMPLETED)
+		return ASYNC_MAP_GENERATOR_FINISHED
+	return ASYNC_MAP_GENERATOR_WORKING
 
 /datum/async_map_generator/map_place/proc/set_stage(stage)
 	run_stage = 1
