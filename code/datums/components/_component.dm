@@ -48,11 +48,11 @@
 
 	if(result == COMPONENT_INCOMPATIBLE)
 		stack_trace("Incompatible [type] assigned to a [parent.type]! args: [json_encode(arguments)]")
-		qdel(src, TRUE, TRUE)
+		qdel(src, TRUE)
 		return
 
 	if(result == COMPONENT_REDUNDANT)
-		qdel(src, TRUE, TRUE)
+		qdel(src, TRUE)
 		return
 
 	if(QDELETED(src) || QDELETED(parent))
@@ -199,7 +199,6 @@
 /datum/component/proc/InheritComponent(datum/component/C, i_am_original)
 	return
 
-
 /**
  * Called on a component when a component of the same type was added to the same parent with [COMPONENT_DUPE_SELECTIVE]
  *
@@ -211,7 +210,6 @@
  */
 /datum/component/proc/CheckDupeComponent(datum/component/C, ...)
 	return
-
 
 /**
  * Callback Just before this component is transferred
@@ -243,11 +241,12 @@
 		. += current_type
 		current_type = current_type::parent_type
 
-// The type arg is casted so initial works, you shouldn't be passing a real instance into this
 /**
  * Return any component assigned to this datum of the given type
  *
  * This will throw an error if it's possible to have more than one component of that type on the parent
+ *
+ * The type arg is casted so initial works, you shouldn't be passing a real instance into this
  *
  * Arguments:
  * * datum/component/c_type The typepath of the component you want to get a reference to
@@ -263,11 +262,12 @@
 	if(length(.))
 		return .[1]
 
-// The type arg is casted so initial works, you shouldn't be passing a real instance into this
 /**
  * Return any component assigned to this datum of the exact given type
  *
  * This will throw an error if it's possible to have more than one component of that type on the parent
+ *
+ * The type arg is casted so initial works, you shouldn't be passing a real instance into this
  *
  * Arguments:
  * * datum/component/c_type The typepath of the component you want to get a reference to
