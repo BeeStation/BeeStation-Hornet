@@ -95,7 +95,7 @@
 /datum/protector_effect/emp_attack/trigger(obj/source, turf/source_location, atom/movable/target, turf/target_location)
 	playsound(source_location,'sound/machines/airlockopen.ogg', 200, 1)
 	source_location.visible_message(span_hierophant("\"Svhivw vigmizih.\""))
-	new /obj/effect/temp_visual/hierophant/blast/defenders/emp(target_location, src, FALSE)
+	new /obj/effect/temp_visual/hierophant/blast/defenders/emp(target_location, source, FALSE)
 
 //expanding square designed for the artifact defenders
 /datum/protector_effect/proc/protector_burst(mob/caster, turf/original, burst_range)
