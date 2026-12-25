@@ -53,7 +53,7 @@ GLOBAL_LIST_INIT(duplicate_forbidden_vars, list(
 	nameof(/mob/living/carbon::bodyparts),
 	nameof(/mob/living/carbon::hand_bodyparts),
 	nameof(/mob/living/carbon::internal_organs_slot),
-	nameof(/mob/living/carbon::internal_organs_slot),
+	nameof(/mob/living/carbon::internal_organs),
 	nameof(/mob/living/carbon::overlays_standing),
 	nameof(/mob/living/simple_animal::AIStatus),
 ))

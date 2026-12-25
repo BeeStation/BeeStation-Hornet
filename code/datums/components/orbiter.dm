@@ -83,8 +83,8 @@
 	for(var/atom/movable/orbiter as anything in current_orbiters)
 		SEND_SIGNAL(parent, COMSIG_ATOM_ORBIT_STOP, orbiter)
 
-/datum/component/orbiter/PostTransfer()
-	if(!isatom(parent) || isarea(parent) || !get_turf(parent))
+/datum/component/orbiter/PostTransfer(datum/new_parent)
+	if(!isatom(new_parent) || isarea(new_parent) || !get_turf(new_parent))
 		return COMPONENT_INCOMPATIBLE
 	transferring = TRUE
 

@@ -4,8 +4,9 @@
 	icon = 'icons/obj/machines/pda.dmi'
 	icon_state = "pdapainter"
 	base_icon_state = "pdapainter"
-	max_integrity = 200
 	density = TRUE
+	max_integrity = 200
+	integrity_failure = 0.5
 	interaction_flags_click = ALLOW_SILICON_REACH
 	/// Current ID card inserted into the machine.
 	var/obj/item/card/id/stored_id_card = null

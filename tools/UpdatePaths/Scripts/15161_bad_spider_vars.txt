@@ -1,1 +1,1 @@
-/mob/living/simple_animal/hostile/poison/giant_spider/@SUBTYPES : /mob/living/simple_animal/hostile/poison/giant_spider{@OLD;wrap=@SKIP;cocoon_target=@SKIP;spider_team=@SKIP}
+/mob/living/simple_animal/hostile/poison/giant_spider/@SUBTYPES : /mob/living/simple_animal/hostile/poison/giant_spider/@SUBTYPES{@OLD;wrap=@SKIP;cocoon_target=@SKIP;spider_team=@SKIP}

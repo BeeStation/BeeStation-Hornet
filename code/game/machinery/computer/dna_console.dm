@@ -40,28 +40,6 @@
 #define GENETIC_DAMAGE_PULSE_UNIQUE_IDENTITY "ui"
 #define GENETIC_DAMAGE_PULSE_UNIQUE_FEATURES "uf"
 
-/// Boilerplate define for whenever a cooldown is upgraded.
-/// This will recalculate the current timeout if the given cooldown is currently active.
-#define CALCULATE_UPGRADED_TIMEOUT(cd_index, to_index, new_length) \
-	do { \
-		var/_L = FLOOR(##new_length, 5 SECONDS); \
-		var/_CT = src.to_index##_timeout; \
-		if(!IS_FINITE(_CT) || _CT <= 0) { \
-			src.cd_index##_cooldown = 0; \
-			src.to_index##_timeout = _L; \
-			break; \
-		} else if(_L >= _CT) { \
-			break; \
-		} \
-		src.to_index##_timeout = _L; \
-		var/_CD = src.cd_index##_cooldown; \
-		if(!IS_FINITE(_CD) || world.time >= _CD) { \
-			break; \
-		} \
-		src.cd_index##_cooldown = FLOOR(_L * FLOOR((_CD - world.time) / _CT, 0.05), 1 SECONDS); \
-	} while(0)
-
-
 /obj/machinery/computer/scan_consolenew
 	name = "\improper DNA scanner access console"
 	desc = "Scan DNA."
@@ -239,14 +217,21 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 	if(!scanner_operational())
 		return
 	var/precision = max(1, connected_scanner.precision_coeff)
+
 	var/precise_injector_timeout = INJECTOR_TIMEOUT * (1 - 0.1 * precision)
-	CALCULATE_UPGRADED_TIMEOUT(injector, mutator, precise_injector_timeout * 5)
-	CALCULATE_UPGRADED_TIMEOUT(injector, activator, precise_injector_timeout)
-	CALCULATE_UPGRADED_TIMEOUT(injector, nullifier, precise_injector_timeout * 3)
-	CALCULATE_UPGRADED_TIMEOUT(injector, advanced, precise_injector_timeout * 8)
-	CALCULATE_UPGRADED_TIMEOUT(injector, activate, precise_injector_timeout * 0.1)
-	CALCULATE_UPGRADED_TIMEOUT(injector, mutate, precise_injector_timeout * 0.5)
-	CALCULATE_UPGRADED_TIMEOUT(joker, joker, JOKER_TIMEOUT - (JOKER_UPGRADE * (precision - 1)))
+	if(precise_injector_timeout < activator_timeout)
+		COOLDOWN_START(src, injector_cooldown, COOLDOWN_TIMELEFT(src, injector_cooldown) * (precise_injector_timeout / activator_timeout))
+		activator_timeout = precise_injector_timeout
+		mutator_timeout = precise_injector_timeout * 5
+		nullifier_timeout = precise_injector_timeout * 3
+		advanced_timeout = precise_injector_timeout * 8
+		activate_timeout = precise_injector_timeout * 0.1
+		mutate_timeout = precise_injector_timeout * 0.5
+
+	var/precise_joker_timeout = JOKER_TIMEOUT - (JOKER_UPGRADE * (precision - 1))
+	if(precise_joker_timeout < joker_timeout)
+		COOLDOWN_START(src, joker_cooldown, COOLDOWN_TIMELEFT(src, joker_cooldown) * (precise_joker_timeout / joker_timeout))
+		joker_timeout = precise_joker_timeout
 
 /obj/machinery/computer/scan_consolenew/proc/connect_to_scanner()
 	var/obj/machinery/dna_scannernew/broken_scanner = null
@@ -2174,6 +2159,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 	if(connected_scanner)
 		RegisterSignal(connected_scanner, COMSIG_QDELETING, PROC_REF(react_to_scanner_del))
 		connected_scanner.set_linked_console(src)
+		calculate_timeouts()
 
 /obj/machinery/computer/scan_consolenew/proc/react_to_scanner_del(datum/source)
 	SIGNAL_HANDLER
@@ -2211,5 +2197,3 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/scan_consolenew)
 
 #undef GENETIC_DAMAGE_PULSE_UNIQUE_IDENTITY
 #undef GENETIC_DAMAGE_PULSE_UNIQUE_FEATURES
-
-#undef CALCULATE_UPGRADED_TIMEOUT

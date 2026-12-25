@@ -366,10 +366,10 @@
 /mob/living/simple_animal/hostile/poison/giant_spider/broodmother/handle_automated_movement()
 	if(AIStatus == AI_IDLE && !busy)
 		for(var/mob/living/nearby_creature in view(10, src))
-			if(isspider(nearby_creature) || nearby_creature.stat != CONSCIOUS || nearby_creature.anchored)
+			if(isspider(nearby_creature) || nearby_creature.stat == CONSCIOUS || nearby_creature.anchored)
 				continue //Not interested in other spiders for food
 
-			cocoon_target_ref = nearby_creature
+			cocoon_target_ref = WEAKREF(nearby_creature)
 			busy = MOVING_TO_TARGET
 			Goto(nearby_creature, move_to_delay)
 			addtimer(CALLBACK(src, PROC_REF(GiveUp), nearby_creature), 20 SECONDS)
