@@ -24,7 +24,6 @@
 	mob_biotypes = MOB_SLIME
 	melee_damage = 12
 	can_buckle_to = FALSE
-	see_in_dark = NIGHTVISION_FOV_RANGE
 
 	damage_coeff = list(BRUTE = 1, BURN = -1, TOX = 1, CLONE = 1, STAMINA = 0, OXY = 1) //Healed by fire
 	unsuitable_cold_damage = 15

@@ -13,7 +13,6 @@
 	can_be_held = TRUE
 	held_state = "hamster"
 	worn_slot_flags = ITEM_SLOT_HEAD
-	see_in_dark = 5
 
 	speak_emote = list("squeak", "hisses", "squeals")
 	chat_color = "#D3B277"

@@ -12,7 +12,7 @@
 	armor_type = /datum/armor/machinery_computer
 	clicksound = /datum/sound_effect/keyboard_clicks
 	clickvol = 10
-	light_system = STATIC_LIGHT
+	light_system = COMPLEX_LIGHT
 	light_range = 1
 	light_power = 0.5
 	light_on = TRUE

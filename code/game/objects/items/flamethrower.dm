@@ -17,7 +17,10 @@
 	item_flags = ISWEAPON
 	custom_materials = list(/datum/material/iron=500)
 	resistance_flags = FIRE_PROOF
-	light_system = MOVABLE_LIGHT
+	light_system = OVERLAY_LIGHT
+	light_color = LIGHT_COLOR_FLARE
+	light_range = 2
+	light_power = 2
 	light_on = FALSE
 	light_color = LIGHT_COLOR_FIRE
 	interaction_flags_click = NEED_DEXTERITY|NEED_HANDS|ALLOW_RESTING

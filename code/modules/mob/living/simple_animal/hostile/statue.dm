@@ -31,8 +31,11 @@
 	faction = list(FACTION_STATUE)
 	move_to_delay = 0 // Very fast
 	animate_movement = NO_STEPS // Do not animate movement, you jump around as you're a scary statue.
-	see_in_dark = 13
-	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
+	// Dim purple, I want it to be possible to miss people in the dark but not easy to
+	lighting_cutoff_red = 15
+	lighting_cutoff_green = 10
+	lighting_cutoff_blue = 25
+
 	vision_range = 12
 	aggro_vision_range = 12
 	environment_smash = ENVIRONMENT_SMASH_NONE
@@ -83,8 +86,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	RegisterSignal(flicker, COMSIG_SPELL_POST_CAST, PROC_REF(on_lights_flickered))
 	var/datum/action/spell/aoe/blindness/blind = new(src)
 	blind.Grant(src)
-	var/datum/action/spell/night_vision/night_vision = new(src)
-	night_vision.Grant(src)
 	var/datum/action/statue_relocate/relocate = new(src)
 	relocate.Grant(src)
 	COOLDOWN_START(src, idle_relocation, 3 MINUTES)

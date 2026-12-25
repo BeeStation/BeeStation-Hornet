@@ -71,6 +71,7 @@
 #define COLOR_MODERATE_BLUE "#555CC2"
 #define COLOR_BLUE_LIGHT "#33CCFF"
 #define COLOR_NAVY "#000080"
+#define COLOR_CENTCOM_BLUE "#134975"
 #define COLOR_BLUE_GRAY "#75A2BB"
 
 ///Colors for blood greyscale sprites
