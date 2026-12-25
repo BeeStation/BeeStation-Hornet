@@ -130,10 +130,6 @@
 /obj/structure/closet/secure_closet/chemical,
 /turf/open/floor/iron/white,
 /area/station/medical/pharmacy)
-"cc" = (
-/mob/living/basic/slime,
-/turf/open/floor/iron/grid/steel,
-/area/station/science/xenobiology)
 "ck" = (
 /obj/effect/turf_decal/edges/techfloor,
 /turf/open/floor/iron,
@@ -428,6 +424,11 @@
 /obj/machinery/status_display/door_timer,
 /turf/open/floor/iron,
 /area/misc/space)
+"jb" = (
+/obj/structure/bookcase/random/fiction,
+/obj/structure/destructible/cult/item_dispenser/archives,
+/turf/open/floor/carpet/royalblack,
+/area/station/service/library)
 "jm" = (
 /obj/machinery/status_display/supply,
 /turf/open/floor/iron,
@@ -620,11 +621,6 @@
 "oa" = (
 /turf/open/floor/carpet/green,
 /area/station/service/lawoffice)
-"oo" = (
-/obj/structure/bookcase/random/fiction,
-/obj/structure/destructible/cult/tome,
-/turf/open/floor/carpet/royalblack,
-/area/station/service/library)
 "oq" = (
 /obj/machinery/door/airlock/command{
 	name = "Captain's Quarters"
@@ -1716,6 +1712,10 @@
 /obj/machinery/vending/wardrobe/engi_wardrobe,
 /turf/open/floor/iron,
 /area/station/engineering/main)
+"Ol" = (
+/mob/living/basic/slime,
+/turf/open/floor/iron/grid/steel,
+/area/station/science/xenobiology)
 "Oq" = (
 /obj/machinery/fax/cargo,
 /turf/open/floor/carpet/orange,
@@ -2427,7 +2427,7 @@ De
 Bb
 "}
 (8,1,1) = {"
-oo
+jb
 dF
 xs
 VD
@@ -2552,7 +2552,7 @@ Ky
 Wp
 xJ
 ee
-cc
+Ol
 TS
 eL
 jF

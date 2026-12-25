@@ -5,6 +5,7 @@
 	var/obj/item/dnainjector/injector
 	damage = 5
 	hitsound_wall = /datum/sound_effect/shatter
+	embedding = null
 
 /obj/projectile/bullet/dnainjector/on_hit(atom/target, blocked = FALSE)
 	if(iscarbon(target))

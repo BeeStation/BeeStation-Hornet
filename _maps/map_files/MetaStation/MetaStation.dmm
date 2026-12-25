@@ -8735,7 +8735,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/secondary/exit/departure_lounge)
 "dDh" = (
-/obj/structure/destructible/cult/tome/library,
+/obj/structure/destructible/cult/item_dispenser/archives/library,
 /obj/machinery/newscaster{
 	pixel_x = -30
 	},

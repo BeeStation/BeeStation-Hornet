@@ -24,7 +24,7 @@ SUBSYSTEM_DEF(augury)
 /datum/controller/subsystem/augury/fire()
 	if(!length(doombringers))
 		for(var/mob/dead/observer/observer as anything in observers_given_action)
-			for(var/datum/action/augury/action in observer.actions)
+			for(var/datum/action/innate/augury/action in observer.actions)
 				// the action's qdel will remove them from observers_given_action
 				qdel(action)
 		return
@@ -37,46 +37,37 @@ SUBSYSTEM_DEF(augury)
 			biggest_threat = threat
 
 	for(var/mob/dead/observer/observer in GLOB.player_list - observers_given_action)
-		var/datum/action/augury/action = new()
+		var/datum/action/innate/augury/action = new()
 		action.Grant(observer)
 
 	for(var/mob/dead/observer/watcher as anything in watchers)
 		if(watcher.orbiting?.parent != biggest_doom)
 			watcher.check_orbitable(biggest_doom)
 
-/datum/action/augury
+/datum/action/innate/augury
 	name = "Auto Follow Debris"
 	button_icon = 'icons/obj/meteor.dmi'
 	button_icon_state = "flaming"
-	background_icon_state = ACTION_BUTTON_DEFAULT_BACKGROUND
-	toggleable = TRUE
 
-/datum/action/augury/Grant(mob/grant_to)
+/datum/action/innate/augury/Grant(mob/grant_to)
 	if(grant_to && !isobserver(grant_to))
 		CRASH("Augury action given to a non observer!")
 	. = ..()
 	if(owner)
 		SSaugury.observers_given_action += owner
 
-/datum/action/augury/Remove(mob/remove_from)
+/datum/action/innate/augury/Remove(mob/remove_from)
 	if(remove_from == owner)
 		SSaugury.observers_given_action -= owner
 		SSaugury.watchers -= owner
 	return ..()
 
-/datum/action/augury/on_activate(mob/user, atom/target, trigger_flags)
+/datum/action/innate/augury/Activate()
 	SSaugury.watchers += owner
 	to_chat(owner, span_notice("You are now auto-following debris."))
-	update_buttons()
+	active = TRUE
 
-/datum/action/augury/on_deactivate(mob/user, atom/target)
+/datum/action/innate/augury/Deactivate()
 	SSaugury.watchers -= owner
 	to_chat(owner, span_notice("You are no longer auto-following debris."))
-	update_buttons()
-
-/datum/action/augury/update_button(atom/movable/screen/movable/action_button/button, status_only = FALSE, force)
-	. = ..()
-	if(active)
-		button.icon_state = "template_active"
-	else
-		button.icon_state = "template"
+	active = FALSE

@@ -315,7 +315,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/basic/slime/random)
 			obj_damage = initial(obj_damage)
 
 	ai_controller.set_blackboard_key(BB_SLIME_LIFE_STAGE, life_stage)
-	update_action_buttons_icon()
+	update_mob_action_buttons()
 
 /// Sets the slime's type, name and its icons.
 /// If not provided with a type it will instead be random

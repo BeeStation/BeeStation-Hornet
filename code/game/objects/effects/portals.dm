@@ -47,7 +47,7 @@
 	linked?.dispel()
 
 /obj/effect/portal/proc/expire()
-	playsound(loc, 'sound/effects/portal/portal_close.ogg', 50, FALSE, SHORT_RANGE_SOUND_EXTRARANGE)
+	playsound(loc, /datum/sound_effect/portal_close, 50, FALSE, SHORT_RANGE_SOUND_EXTRARANGE)
 	qdel(src)
 
 /obj/effect/portal/anom

@@ -78,14 +78,14 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	. = ..()
 	ADD_TRAIT(src, TRAIT_ASTAR_IGNORE_AIRLOCKS, INNATE_TRAIT)
 	// Give spells
-	var/datum/action/spell/aoe/flicker_lights/flicker = new(src)
+	var/datum/action/cooldown/spell/aoe/flicker_lights/flicker = new(src)
 	flicker.Grant(src)
-	RegisterSignal(flicker, COMSIG_SPELL_POST_CAST, PROC_REF(on_lights_flickered))
-	var/datum/action/spell/aoe/blindness/blind = new(src)
+	RegisterSignal(flicker, COMSIG_SPELL_AFTER_CAST, PROC_REF(on_lights_flickered))
+	var/datum/action/cooldown/spell/aoe/blindness/blind = new(src)
 	blind.Grant(src)
-	var/datum/action/spell/night_vision/night_vision = new(src)
+	var/datum/action/cooldown/spell/night_vision/night_vision = new(src)
 	night_vision.Grant(src)
-	var/datum/action/statue_relocate/relocate = new(src)
+	var/datum/action/cooldown/statue_relocate/relocate = new(src)
 	relocate.Grant(src)
 	COOLDOWN_START(src, idle_relocation, 3 MINUTES)
 	// Set creator
@@ -139,7 +139,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	if(client || AIStatus == AI_OFF)
 		return
 	if(disrupted && !target && !can_be_seen(loc) && !length(ListTargets()))
-		var/datum/action/statue_relocate/escape = locate() in actions
+		var/datum/action/cooldown/statue_relocate/escape = locate() in actions
 		escape?.trigger()
 		return
 	if(watched_here)
@@ -172,7 +172,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	COOLDOWN_START(src, relocation_attempt, 5 SECONDS)
 	if(!in_closet && length(ListTargets()))
 		return
-	var/datum/action/statue_relocate/relocate = locate() in actions
+	var/datum/action/cooldown/statue_relocate/relocate = locate() in actions
 	relocate?.trigger()
 
 // Cameras can observe the statue, but the AI must follow it manually.
@@ -505,7 +505,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	blocked_step = null
 	stalled_since = world.time
 
-/datum/action/statue_relocate
+/datum/action/cooldown/statue_relocate
 	name = "Relocate"
 	desc = "Disappear to a random unseen floor on this level. You can even escape a locker! Does not work if you're actively being watched."
 	button_icon = 'icons/hud/actions/actions_spells.dmi'
@@ -513,7 +513,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	check_flags = AB_CHECK_CONSCIOUS
 	cooldown_time = 80 SECONDS
 
-/datum/action/statue_relocate/on_activate(mob/user, atom/target, trigger_flags)
+/datum/action/cooldown/statue_relocate/Activate(atom/target)
 	var/mob/living/simple_animal/hostile/statue/statue = owner
 	if(!istype(statue))
 		return
@@ -551,7 +551,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			statue.unreachable_targets |= abandoned_target
 			COOLDOWN_START(statue, retry_target, 10 SECONDS)
 			statue.FindTarget()
-		return
+		return TRUE
 	to_chat(statue, span_warning("You fail to find a way out."))
 
 /mob/living/simple_animal/hostile/statue/resolve_unarmed_attack(atom/attack_target, list/modifiers)
@@ -597,8 +597,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	return TRUE
 
 /mob/living/simple_animal/hostile/statue/proc/warn_ambush(mob/living/prey)
-	var/datum/action/spell/aoe/blindness/blind = locate() in actions
-	var/datum/action/spell/aoe/flicker_lights/flicker = locate() in actions
+	var/datum/action/cooldown/spell/aoe/blindness/blind = locate() in actions
+	var/datum/action/cooldown/spell/aoe/flicker_lights/flicker = locate() in actions
 	if(ambush_target?.resolve() || !can_ambush(prey, TRUE) || !blind?.is_available() || !flicker?.is_available() || !length(flicker.get_things_to_cast_on(src)))
 		return
 	ambush_target = WEAKREF(prey)
@@ -609,7 +609,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 	if(ambush_target != prey_ref)
 		return
 	var/mob/living/prey = prey_ref.resolve()
-	var/datum/action/spell/aoe/blindness/blind = locate() in actions
+	var/datum/action/cooldown/spell/aoe/blindness/blind = locate() in actions
 	if(!can_ambush(prey, TRUE) || !blind?.is_available())
 		ambush_target = null
 		return
@@ -626,12 +626,12 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		Goto(prey, move_to_delay, minimum_distance)
 
 /mob/living/simple_animal/hostile/statue/proc/start_flicker_attack()
-	var/datum/action/spell/aoe/flicker_lights/flicker = locate() in actions
+	var/datum/action/cooldown/spell/aoe/flicker_lights/flicker = locate() in actions
 	if(flicker?.is_available() && length(flicker.get_things_to_cast_on(src)))
 		flicker.trigger()
 
 /// Schedules the AI's follow-up attack.
-/mob/living/simple_animal/hostile/statue/proc/on_lights_flickered(datum/action/spell/source)
+/mob/living/simple_animal/hostile/statue/proc/on_lights_flickered(datum/action/cooldown/spell/source)
 	SIGNAL_HANDLER
 	if(!client && AIStatus != AI_OFF)
 		flicker_attack_pending = TRUE
@@ -651,7 +651,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		return
 	if(!can_be_seen(observed_step || loc))
 		return
-	var/datum/action/spell/aoe/blindness/blind = locate() in actions
+	var/datum/action/cooldown/spell/aoe/blindness/blind = locate() in actions
 	if(!blind?.is_available())
 		return
 	var/mob/living/victim = target
@@ -667,19 +667,19 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 			return
 	else if(length(ListTargets()))
 		return
-	var/datum/action/statue_relocate/escape = locate() in actions
+	var/datum/action/cooldown/statue_relocate/escape = locate() in actions
 	escape?.trigger()
 
 #undef STATUE_RELOCATE_BLINDS
 
-/datum/action/spell/aoe/flicker_lights
+/datum/action/cooldown/spell/aoe/flicker_lights
 	name = "Flicker Lights"
 	desc = "You will trigger a large amount of lights around you to flicker."
 	cooldown_time = 45 SECONDS
 	spell_requirements = NONE
 	aoe_radius = 14
 
-/datum/action/spell/aoe/flicker_lights/get_things_to_cast_on(atom/center)
+/datum/action/cooldown/spell/aoe/flicker_lights/get_things_to_cast_on(atom/center)
 	var/list/things = list()
 	for(var/obj/machinery/light/nearby_light in range(aoe_radius, center))
 		if(!nearby_light.on || nearby_light.flickering)
@@ -687,21 +687,22 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		things += nearby_light
 	return things
 
-/datum/action/spell/aoe/flicker_lights/cast_on_thing_in_aoe(obj/machinery/light/victim, atom/caster)
+/datum/action/cooldown/spell/aoe/flicker_lights/cast_on_thing_in_aoe(obj/machinery/light/victim, atom/caster)
 	victim.flicker()
 
-/datum/action/spell/aoe/blindness
+/datum/action/cooldown/spell/aoe/blindness
 	name = "Blindness"
 	desc = "Blind nearby prey and interrupt watching cameras and optical sensors for eight seconds."
+	button_icon_state = "blind"
 	cooldown_time = 1 MINUTES
 	spell_requirements = NONE
 	aoe_radius = 14
 
-/datum/action/spell/aoe/blindness/on_cast(mob/user, atom/target)
-	user.visible_message(span_danger("The fine details of [user]'s carving seem to shift out of focus."))
+/datum/action/cooldown/spell/aoe/blindness/cast(atom/cast_on)
+	cast_on.visible_message(span_danger("The fine details of [cast_on]'s carving seem to shift out of focus."))
 	return ..()
 
-/datum/action/spell/aoe/blindness/get_things_to_cast_on(atom/center)
+/datum/action/cooldown/spell/aoe/blindness/get_things_to_cast_on(atom/center)
 	var/list/things = list()
 	var/mob/living/simple_animal/hostile/statue/statue = owner
 	var/datum/weakref/creator_ref
@@ -716,7 +717,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/mob/living/simple_animal/hostile/statue)
 		things |= nearby_mob
 	return things
 
-/datum/action/spell/aoe/blindness/cast_on_thing_in_aoe(mob/living/victim, atom/caster)
+/datum/action/cooldown/spell/aoe/blindness/cast_on_thing_in_aoe(mob/living/victim, atom/caster)
 	if(issilicon(victim) || (victim.mob_biotypes & MOB_ROBOTIC) || istype(victim.client?.eye, /mob/camera/ai_eye/remote))
 		victim.apply_status_effect(/datum/status_effect/statue_interference)
 		return

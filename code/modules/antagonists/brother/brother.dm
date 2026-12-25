@@ -46,6 +46,11 @@
 				qdel(brother_implant)
 	return ..()
 
+/datum/antagonist/brother/pre_mindshield(mob/implanter, mob/living/mob_override)
+	if(locate(/obj/item/implant/bloodbrother) in owner.current.implants)
+		return COMPONENT_MINDSHIELD_RESISTED
+	return COMPONENT_MINDSHIELD_PASSED
+
 /datum/antagonist/brother/antag_panel_data()
 	return "Conspirators : [get_brother_names()]"
 

@@ -34591,6 +34591,11 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/iron,
 /area/station/maintenance/department/chapel)
+"ikL" = (
+/obj/effect/landmark/navigate_destination,
+/obj/effect/spawner/xmastree,
+/turf/open/floor/carpet/purple,
+/area/station/service/chapel)
 "ikT" = (
 /obj/effect/turf_decal/siding/dark,
 /obj/structure/cable/pink,
@@ -44791,15 +44796,6 @@
 	dir = 8
 	},
 /area/station/hallway/secondary/exit/departure_lounge)
-"kEm" = (
-/obj/structure/destructible/cult/tome,
-/obj/machinery/light/small/directional/east,
-/obj/structure/stone_tile/block,
-/obj/structure/stone_tile/block{
-	dir = 1
-	},
-/turf/open/floor/engine/cult,
-/area/station/service/library/lounge)
 "kEL" = (
 /obj/structure/tank_dispenser/oxygen{
 	pixel_x = -1;
@@ -50928,11 +50924,6 @@
 	},
 /turf/open/floor/wood,
 /area/station/command/heads_quarters/hop)
-"lZz" = (
-/obj/effect/landmark/navigate_destination,
-/obj/effect/spawner/xmastree,
-/turf/open/floor/carpet/purple,
-/area/station/service/chapel)
 "lZC" = (
 /obj/effect/turf_decal/trimline/white/filled/warning{
 	dir = 6
@@ -63968,6 +63959,15 @@
 /obj/effect/landmark/xeno_spawn,
 /turf/open/floor/plating,
 /area/station/maintenance/central)
+"pfC" = (
+/obj/structure/destructible/cult/item_dispenser/archives,
+/obj/machinery/light/small/directional/east,
+/obj/structure/stone_tile/block,
+/obj/structure/stone_tile/block{
+	dir = 1
+	},
+/turf/open/floor/engine/cult,
+/area/station/service/library/lounge)
 "pfX" = (
 /obj/effect/turf_decal/siding/purple/corner{
 	dir = 1
@@ -137439,7 +137439,7 @@ tnU
 diH
 gUq
 qOB
-kEm
+pfC
 upf
 qOB
 wpl
@@ -142042,7 +142042,7 @@ fjl
 hdF
 pfr
 qkk
-lZz
+ikL
 vni
 mTl
 sKh

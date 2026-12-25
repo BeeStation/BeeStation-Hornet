@@ -43678,7 +43678,7 @@
 /turf/open/floor/iron/dark,
 /area/station/security/checkpoint/auxiliary)
 "sur" = (
-/obj/structure/destructible/cult/tome/library,
+/obj/structure/destructible/cult/item_dispenser/archives/library,
 /obj/item/clothing/under/suit/red,
 /turf/open/floor/engine/cult,
 /area/station/service/library)

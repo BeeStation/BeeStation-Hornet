@@ -86,7 +86,6 @@
 		/mob/living/simple_animal/hostile/asteroid/hivelordbrood,
 		/mob/living/simple_animal/hostile/asteroid/hivelordbrood/legion,
 		/mob/living/simple_animal/hostile/asteroid/hivelordbrood/legion/advanced,
-		/mob/living/simple_animal/hostile/asteroid/hivelordbrood/slaughter,
 		/mob/living/simple_animal/hostile/banassistant,
 		/mob/living/simple_animal/hostile/banassistant/security,
 		/mob/living/simple_animal/hostile/banassistant/syndicate,

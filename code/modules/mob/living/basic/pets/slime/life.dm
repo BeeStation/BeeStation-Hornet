@@ -94,4 +94,4 @@
 	else if (powerlevel < SLIME_MEDIUM_POWER && SLIME_HUNGER_NUTRITION <= nutrition && DT_PROB(25-powerlevel*5, delta_time))
 		powerlevel = min(powerlevel + power_gain, SLIME_MEDIUM_POWER)
 
-	update_action_buttons_icon()
+	update_mob_action_buttons()

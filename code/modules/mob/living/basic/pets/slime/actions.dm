@@ -1,8 +1,9 @@
 /datum/action/innate/slime
+	abstract_type = /datum/action/innate/slime
 	check_flags = AB_CHECK_CONSCIOUS
 	button_icon = 'icons/hud/actions/actions_slime.dmi'
-	button_icon_state = null
 	background_icon_state = "bg_alien"
+	overlay_icon_state = "bg_alien_border"
 	///Does the ability require a specific slime lifestage?
 	var/life_stage_required
 	///Does the ability requires the slime to hit max growth?
@@ -38,7 +39,7 @@
 	nutrition_cost = SLIME_EVOLUTION_COST
 
 ///Turns a baby slime into an adult slime
-/datum/action/innate/slime/evolve/on_activate()
+/datum/action/innate/slime/evolve/Activate()
 	var/mob/living/basic/slime/slime_owner = owner
 
 	if(slime_owner.stat)
@@ -71,7 +72,7 @@
 	life_stage_required = SLIME_LIFE_STAGE_ADULT
 	needs_growth = TRUE
 
-/datum/action/innate/slime/reproduce/on_activate()
+/datum/action/innate/slime/reproduce/Activate()
 	var/mob/living/basic/slime/slime_owner = owner
 	slime_owner.reproduce()
 

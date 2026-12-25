@@ -7131,6 +7131,13 @@
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
 /area/station/command/bridge)
+"cIo" = (
+/obj/effect/landmark/start/randommaint/vip,
+/obj/effect/landmark/observer_start,
+/obj/item/beacon,
+/obj/effect/spawner/xmastree,
+/turf/open/floor/glass/reinforced,
+/area/station/hallway/primary/central)
 "cIr" = (
 /obj/effect/decal/cleanable/shreds,
 /turf/open/floor/plating,
@@ -15751,6 +15758,10 @@
 	},
 /turf/open/floor/carpet/blue,
 /area/station/command/meeting_room)
+"gcW" = (
+/obj/structure/destructible/cult/item_dispenser/archives,
+/turf/open/floor/carpet/royalblack,
+/area/station/service/library)
 "gdc" = (
 /turf/closed/wall/r_wall,
 /area/station/command/heads_quarters/captain/private)
@@ -28520,13 +28531,6 @@
 /obj/effect/turf_decal/tile/neutral/half/contrasted,
 /turf/open/floor/iron,
 /area/station/hallway/primary/fore)
-"ley" = (
-/obj/effect/landmark/start/randommaint/vip,
-/obj/effect/landmark/observer_start,
-/obj/item/beacon,
-/obj/effect/spawner/xmastree,
-/turf/open/floor/glass/reinforced,
-/area/station/hallway/primary/central)
 "leF" = (
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 1
@@ -41876,10 +41880,6 @@
 /obj/structure/cable/yellow,
 /turf/open/floor/plating,
 /area/station/maintenance/department/security)
-"qht" = (
-/obj/structure/destructible/cult/tome,
-/turf/open/floor/carpet/royalblack,
-/area/station/service/library)
 "qhu" = (
 /obj/machinery/camera/directional/east,
 /obj/machinery/firealarm/directional/east,
@@ -95430,7 +95430,7 @@ uee
 fMA
 pTQ
 sml
-ley
+cIo
 uBh
 vOJ
 aIC
@@ -106226,7 +106226,7 @@ cYd
 iGf
 jOs
 rBM
-qht
+gcW
 nhd
 jux
 wRQ

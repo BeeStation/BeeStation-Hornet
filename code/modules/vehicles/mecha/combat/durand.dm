@@ -35,7 +35,7 @@
 
 /obj/vehicle/sealed/mecha/durand/Initialize(mapload)
 	. = ..()
-	shield = new /obj/durand_shield(loc, src, layer, dir)
+	shield = new /obj/durand_shield(loc, src, plane, layer, dir)
 	RegisterSignal(src, COMSIG_MECHA_ACTION_TRIGGER, PROC_REF(relay))
 	RegisterSignal(src, COMSIG_PROJECTILE_PREHIT, PROC_REF(prehit))
 
@@ -52,13 +52,8 @@
 
 /obj/vehicle/sealed/mecha/durand/process()
 	. = ..()
-	if(defense_mode && !use_power(100))	//Defence mode can only be on with a occupant so we check if one of them can toggle it and toggle
-		for(var/O in occupants)
-			var/mob/living/occupant = O
-			var/datum/action/action = LAZYACCESSASSOC(occupant_actions, occupant, /datum/action/vehicle/sealed/mecha/mech_defense_mode)
-			if(action)
-				action.trigger()
-				break
+	if(defense_mode && !use_power(100))
+		SEND_SIGNAL(src, COMSIG_MECHA_ACTION_TRIGGER, null, TRUE)
 
 /obj/vehicle/sealed/mecha/durand/Move(direction)
 	. = ..()
@@ -72,19 +67,16 @@
 
 /obj/vehicle/sealed/mecha/durand/mob_exit(mob/M, silent = FALSE, randomstep = FALSE, forced = FALSE)
 	if(defense_mode)
-		var/datum/action/action = LAZYACCESSASSOC(occupant_actions, M, /datum/action/vehicle/sealed/mecha/mech_defense_mode)
-		if(action)
-			INVOKE_ASYNC(action, TYPE_PROC_REF(/datum/action, trigger), FALSE)
+		SEND_SIGNAL(src, COMSIG_MECHA_ACTION_TRIGGER, null, TRUE)
 	return ..()
 
 ///Relays the signal from the action button to the shield, and creates a new shield if the old one is MIA.
-/obj/vehicle/sealed/mecha/durand/proc/relay(datum/source, mob/owner, list/signal_args)
+/obj/vehicle/sealed/mecha/durand/proc/relay(datum/source)
 	SIGNAL_HANDLER
 	if(!shield) //if the shield somehow got deleted
 		stack_trace("Durand triggered relay without a shield")
 		shield = new /obj/durand_shield(loc, src, layer)
 	shield.setDir(dir)
-	SEND_SIGNAL(shield, COMSIG_MECHA_ACTION_TRIGGER, owner, signal_args)
 
 //Redirects projectiles to the shield if defense_check decides they should be blocked and returns true.
 /obj/vehicle/sealed/mecha/durand/proc/prehit(obj/vehicle/sealed/mecha/durand/source, obj/projectile/projectile, list/signal_args)
@@ -144,8 +136,12 @@ Expects a turf. Returns true if the attack should be blocked, false if not.*/
 	name = "Toggle an energy shield that blocks all attacks from the faced direction at a heavy power cost."
 	button_icon_state = "mech_defense_mode_off"
 
-/datum/action/vehicle/sealed/mecha/mech_defense_mode/on_activate(mob/user, atom/target)
-	SEND_SIGNAL(chassis, COMSIG_MECHA_ACTION_TRIGGER, owner, args) //Signal sent to the mech, to be handed to the shield. See durand.dm for more details
+/datum/action/vehicle/sealed/mecha/mech_defense_mode/trigger(mob/clicker, trigger_flags, forced_state = FALSE)
+	if(!..())
+		return
+	if(!chassis || !(owner in chassis.occupants))
+		return
+	SEND_SIGNAL(chassis, COMSIG_MECHA_ACTION_TRIGGER, owner, forced_state)
 
 ////////////////////////////
 ///// Shield processing ////
@@ -166,55 +162,59 @@ own integrity back to max. Shield is automatically dropped if we run out of powe
 	max_integrity = 10000
 	anchored = TRUE
 	light_system = MOVABLE_LIGHT
-	light_range = MINIMUM_USEFUL_LIGHT_RANGE
-	light_power = 5
-	light_color = LIGHT_COLOR_CYAN
+	light_range = 2.8
+	light_power = 1
+	light_color = LIGHT_COLOR_FAINT_CYAN
 	light_on = FALSE
+	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF //The shield should not take damage from fire, lava, or acid; that's the mech's job.
 	///Our link back to the durand
 	var/obj/vehicle/sealed/mecha/durand/chassis
 	///To keep track of things during the animation
 	var/switching = FALSE
-	var/currentuser
-
 
 CREATION_TEST_IGNORE_SUBTYPES(/obj/durand_shield)
 
-/obj/durand_shield/Initialize(mapload, _chassis, _layer, _dir)
+/obj/durand_shield/Initialize(mapload, chassis, plane, layer, dir)
 	. = ..()
-	chassis = _chassis
-	layer = _layer
-	setDir(_dir)
-	RegisterSignal(src, COMSIG_MECHA_ACTION_TRIGGER, PROC_REF(activate))
-
+	src.chassis = chassis
+	src.layer = ABOVE_MOB_LAYER
+	src.plane = plane
+	setDir(dir)
+	RegisterSignal(chassis, COMSIG_MECHA_ACTION_TRIGGER, PROC_REF(activate))
+	RegisterSignal(chassis, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE, PROC_REF(shield_glide_size_update))
 
 /obj/durand_shield/Destroy()
 	if(chassis)
+		UnregisterSignal(chassis, list(COMSIG_MECHA_ACTION_TRIGGER, COMSIG_MOVABLE_UPDATE_GLIDE_SIZE))
 		chassis.shield = null
 		chassis = null
 	return ..()
 
+/obj/durand_shield/proc/shield_glide_size_update(datum/source, target)
+	SIGNAL_HANDLER
+	glide_size = target
+
 /**
   *Handles activating and deactivating the shield. This proc is called by a signal sent from the mech's action button
-  *and relayed by the mech itself. The "forced" variabe, signal_args[1], will skip the to-pilot text and is meant for when
+  *and relayed by the mech itself. forced_state skips the to-pilot text and is meant for when
   *the shield is disabled by means other than the action button (like running out of power)
   * Arguments:
-  * * source: the shield
-  * * owner: mob that activated the shield
-  * * signal_args: whether it's forced
+  * * source: the mech
+  * * owner: mob that activated the shield, null when forced
+  * * forced_state: whether it's forced
   */
-/obj/durand_shield/proc/activate(datum/source, mob/owner, list/signal_args)
+/obj/durand_shield/proc/activate(datum/source, mob/owner, forced_state)
 	SIGNAL_HANDLER
-	currentuser = owner
 	if(!LAZYLEN(chassis?.occupants))
 		return
-	if(switching && !signal_args[1])
+	if(switching && !forced_state)
 		return
 	if(!chassis.defense_mode && (!chassis.cell || chassis.cell.charge < 100)) //If it's off, and we have less than 100 units of power
 		chassis.balloon_alert(chassis.occupants, "Insufficient power.")
 		return
 	switching = TRUE
 	chassis.defense_mode = !chassis.defense_mode
-	if(!signal_args[1])
+	if(!forced_state)
 		chassis.balloon_alert(chassis.occupants, "Shield [chassis.defense_mode ? "enabled" : "disabled"].")
 		chassis.log_message("User has toggled defense mode -- now [chassis.defense_mode ? "enabled" : "disabled"].", LOG_MECHA)
 	else
@@ -222,7 +222,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/durand_shield)
 	for(var/occupant in chassis.occupants)
 		var/datum/action/button = chassis.occupant_actions[occupant][/datum/action/vehicle/sealed/mecha/mech_defense_mode]
 		button.button_icon_state = "mech_defense_mode_[chassis.defense_mode ? "on" : "off"]"
-		button.update_buttons()
+		button.build_all_button_icons()
 
 	set_light_on(chassis.defense_mode)
 
@@ -231,21 +231,33 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/durand_shield)
 		z_flick("shield_raise", src)
 		playsound(src, 'sound/mecha/mech_shield_raise.ogg', 50, FALSE)
 		icon_state = "shield"
+		resetdir(chassis, dir, dir) // to set the plane for the shield properly when it's turned on
 		RegisterSignal(chassis, COMSIG_ATOM_DIR_CHANGE, PROC_REF(resetdir))
 	else
 		z_flick("shield_drop", src)
 		playsound(src, 'sound/mecha/mech_shield_drop.ogg', 50, FALSE)
 		icon_state = "shield_null"
-		invisibility = INVISIBILITY_MAXIMUM //no showing on right-click
+		addtimer(CALLBACK(src, PROC_REF(make_invisible)), 1 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE)
 		UnregisterSignal(chassis, COMSIG_ATOM_DIR_CHANGE)
 	switching = FALSE
+
+/**
+ * Sets invisibility to INVISIBILITY_MAXIMUM if defense mode is disabled
+ *
+ * We need invisibility set to higher than 25 for the shield to not appear
+ * in the right-click context menu, but if we do it too early, we miss the
+ * deactivate animation. Hence, timer and this proc.
+ */
+/obj/durand_shield/proc/make_invisible()
+	if(!chassis.defense_mode)
+		invisibility = INVISIBILITY_MAXIMUM
 
 /obj/durand_shield/proc/resetdir(datum/source, olddir, newdir)
 	SIGNAL_HANDLER
 
 	setDir(newdir)
 
-/obj/durand_shield/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1, attack_dir, armour_penetration = 0)
+/obj/durand_shield/take_damage(damage_amount, damage_type = BRUTE, damage_flag = "", sound_effect = TRUE, attack_dir, armour_penetration = 0)
 	if(!chassis)
 		qdel(src)
 		return
@@ -253,7 +265,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/durand_shield)
 		return
 	. = ..()
 	z_flick("shield_impact", src)
-	if(!chassis.use_power((max_integrity - atom_integrity) KILOWATT))
+	if(!.)
+		return
+	if(!chassis.use_power(. KILOWATT))
 		chassis.cell?.charge = 0
 		for(var/O in chassis.occupants)
 			var/mob/living/occupant = O

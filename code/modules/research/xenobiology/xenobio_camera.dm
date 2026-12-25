@@ -308,12 +308,12 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 	button_icon = 'icons/hud/actions/actions_silicon.dmi'
 	button_icon_state = "slime_down"
 
-/datum/action/innate/slime_place/on_activate()
-	if(!master || !isliving(owner))
+/datum/action/innate/slime_place/Activate()
+	if(!target || !isliving(owner))
 		return
 	var/mob/living/living_owner = owner
 	var/turf/eye_turf = get_turf(living_owner.remote_control)
-	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = target
 
 	if(!xeno_console.validate_turf(owner, eye_turf))
 		return
@@ -325,12 +325,12 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 	button_icon = 'icons/hud/actions/actions_silicon.dmi'
 	button_icon_state = "slime_up"
 
-/datum/action/innate/slime_pick_up/on_activate()
-	if(!master || !isliving(owner))
+/datum/action/innate/slime_pick_up/Activate()
+	if(!target || !isliving(owner))
 		return
 	var/mob/living/living_owner = owner
 	var/turf/eye_turf = get_turf(living_owner.remote_control)
-	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = target
 
 	if(!xeno_console.validate_turf(living_owner, eye_turf))
 		return
@@ -344,12 +344,12 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 	button_icon = 'icons/hud/actions/actions_silicon.dmi'
 	button_icon_state = "monkey_down"
 
-/datum/action/innate/feed_slime/on_activate()
-	if(!master || !isliving(owner))
+/datum/action/innate/feed_slime/Activate()
+	if(!target || !isliving(owner))
 		return
 	var/mob/living/living_owner = owner
 	var/turf/eye_turf = get_turf(living_owner.remote_control)
-	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = target
 
 	if(!xeno_console.validate_turf(living_owner, eye_turf))
 		return
@@ -361,12 +361,12 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 	button_icon = 'icons/hud/actions/actions_silicon.dmi'
 	button_icon_state = "monkey_up"
 
-/datum/action/innate/monkey_recycle/on_activate(mob/user, atom/target)
-	if(!master || !isliving(owner))
+/datum/action/innate/monkey_recycle/Activate()
+	if(!target || !isliving(owner))
 		return
 	var/mob/living/living_owner = owner
 	var/turf/eye_turf = get_turf(living_owner.remote_control)
-	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = target
 
 	if(!xeno_console.validate_turf(living_owner, eye_turf))
 		return
@@ -378,12 +378,12 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 	button_icon = 'icons/hud/actions/actions_silicon.dmi'
 	button_icon_state = "slime_scan"
 
-/datum/action/innate/slime_scan/on_activate()
-	if(!master || !isliving(owner))
+/datum/action/innate/slime_scan/Activate()
+	if(!target || !isliving(owner))
 		return
 	var/mob/living/living_owner = owner
 	var/turf/eye_turf = get_turf(living_owner.remote_control)
-	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = target
 
 	if(!xeno_console.validate_turf(living_owner, eye_turf))
 		return
@@ -396,13 +396,13 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 	button_icon = 'icons/hud/actions/actions_silicon.dmi'
 	button_icon_state = "slime_potion"
 
-/datum/action/innate/feed_potion/on_activate()
-	if(!master || !isliving(owner))
+/datum/action/innate/feed_potion/Activate()
+	if(!target || !isliving(owner))
 		return
 
 	var/mob/living/living_owner = owner
 	var/turf/eye_turf = get_turf(living_owner.remote_control)
-	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = master
+	var/obj/machinery/computer/camera_advanced/xenobio/xeno_console = target
 
 	if(!xeno_console.validate_turf(owner, eye_turf))
 		return
@@ -420,8 +420,8 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/computer/camera_advanced/xenobio)
 	button_icon = 'icons/hud/actions/actions_silicon.dmi'
 	button_icon_state = "hotkey_help"
 
-/datum/action/innate/hotkey_help/on_activate()
-	if(!master || !isliving(owner))
+/datum/action/innate/hotkey_help/Activate()
+	if(!target || !isliving(owner))
 		return
 
 	var/static/assembled_text

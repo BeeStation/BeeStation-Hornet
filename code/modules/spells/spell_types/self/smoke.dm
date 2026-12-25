@@ -1,5 +1,5 @@
 /// Basic smoke spell.
-/datum/action/spell/smoke
+/datum/action/cooldown/spell/smoke
 	name = "Smoke"
 	desc = "This spell spawns a cloud of smoke at your location. \
 		People within will begin to choke and drop their items."
@@ -11,11 +11,11 @@
 
 	invocation_type = INVOCATION_NONE
 
-	smoke_type = /obj/effect/particle_effect/smoke
+	smoke_type = /datum/effect_system/smoke_spread
 	smoke_amt = 4
 
 /// Chaplain smoke.
-/datum/action/spell/smoke/lesser
+/datum/action/cooldown/spell/smoke/lesser
 	name = "Holy Smoke"
 	desc = "This spell spawns a small cloud of smoke at your location."
 
@@ -23,15 +23,16 @@
 	cooldown_time = 36 SECONDS
 	spell_requirements = NONE
 
-	smoke_type = /obj/effect/particle_effect/smoke/bad
+	smoke_type = /datum/effect_system/smoke_spread/bad
 	smoke_amt = 2
 
 /// Unused smoke that makes people sleep. Used to be for cult?
-/datum/action/spell/smoke/disable
+/datum/action/cooldown/spell/smoke/disable
 	name = "Paralysing Smoke"
 	desc = "This spell spawns a cloud of paralysing smoke."
 	background_icon_state = "bg_cult"
+	overlay_icon_state = "bg_cult_border"
 
 	cooldown_time = 20 SECONDS
 
-	smoke_type = /obj/effect/particle_effect/smoke/sleeping
+	smoke_type = /datum/effect_system/smoke_spread/sleeping

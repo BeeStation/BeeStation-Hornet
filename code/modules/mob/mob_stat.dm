@@ -20,7 +20,6 @@
 						? "Turf" \
 						: "Other"
 
-#define STAT_TAB_ACTIONS "Actions"
 
 /client
 	var/stat_update_mode = STAT_FAST_UPDATE
@@ -95,14 +94,6 @@
 						"message" = message.message
 					)
 					tab_data["messages"] += list(msg)
-		if (STAT_TAB_ACTIONS)
-			for(var/datum/action/action in actions)
-				tab_data["[action.name]"] = list(
-					text = action.get_stat_label(),
-					type = STAT_BUTTON,
-					action = "do_action",
-					params = list("ref" = REF(action))
-				)
 		else
 			// ===== NON CONSTANT TABS (Tab names which can change) =====
 			// ===== LISTEDS TURFS =====
@@ -335,9 +326,6 @@
 			listed_turf = null
 		else
 			tabs |= sanitize(listed_turf.name)
-	//Spells we have
-	if (length(actions))
-		tabs += STAT_TAB_ACTIONS
 	//Holder stat tabs
 	if(client.holder)
 		tabs |= "MC"
@@ -475,11 +463,6 @@
 		if("start_br")
 			if(client.holder && check_rights(R_FUN))
 				client.battle_royale()
-		if ("do_action")
-			var/datum/action/action = locate(params["ref"]) in actions
-			if (!action)
-				return
-			action.trigger()
 
 /*
  * Sets the current stat tab selected.
@@ -532,4 +515,3 @@
 #undef MAX_ICONS_PER_TILE
 
 #undef STAT_PANEL_TAG
-#undef STAT_TAB_ACTIONS
