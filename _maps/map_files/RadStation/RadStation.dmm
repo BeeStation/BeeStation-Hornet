@@ -28524,6 +28524,7 @@
 /obj/effect/landmark/start/randommaint/vip,
 /obj/effect/landmark/observer_start,
 /obj/item/beacon,
+/obj/effect/spawner/xmastree,
 /turf/open/floor/glass/reinforced,
 /area/station/hallway/primary/central)
 "leF" = (
