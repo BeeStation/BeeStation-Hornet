@@ -8,10 +8,7 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "c" = (
-/obj/machinery/light/broken{
-	icon_state = "tube-broken";
-	dir = 1
-	},
+/obj/machinery/light/broken/directional/north,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -19,10 +16,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "f" = (
-/obj/machinery/light/broken{
-	icon_state = "tube-broken";
-	dir = 1
-	},
+/obj/machinery/light/broken/directional/north,
 /turf/open/floor/plating,
 /area/template_noop)
 "g" = (
@@ -72,9 +66,8 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "q" = (
-/turf/open/floor/plating{
-	burnt = 1
-	},
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "r" = (
 /obj/structure/table,
@@ -83,17 +76,13 @@
 /area/template_noop)
 "s" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/built{
-	icon_state = "tube-empty";
-	dir = 8
-	},
+/obj/machinery/light/built/directional/west,
 /turf/open/floor/iron,
 /area/template_noop)
 "t" = (
 /obj/effect/decal/cleanable/ash,
-/turf/open/floor/plating{
-	burnt = 1
-	},
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "u" = (
 /obj/structure/chair{
@@ -102,10 +91,7 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "v" = (
-/obj/machinery/light/built{
-	icon_state = "tube-empty";
-	dir = 4
-	},
+/obj/machinery/light/built/directional/east,
 /turf/open/floor/iron,
 /area/template_noop)
 "w" = (
@@ -114,9 +100,8 @@
 /area/template_noop)
 "x" = (
 /obj/item/paper/crumpled,
-/turf/open/floor/plating{
-	burnt = 1
-	},
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "y" = (
 /obj/structure/table,
@@ -137,10 +122,7 @@
 /turf/open/floor/plating,
 /area/template_noop)
 "C" = (
-/obj/machinery/light/built{
-	icon_state = "tube-empty";
-	dir = 8
-	},
+/obj/machinery/light/built/directional/west,
 /turf/open/floor/iron,
 /area/template_noop)
 "D" = (
@@ -168,17 +150,13 @@
 /turf/open/floor/iron,
 /area/template_noop)
 "I" = (
-/obj/machinery/light/broken{
-	icon_state = "tube-broken";
-	dir = 4
-	},
+/obj/machinery/light/broken/directional/east,
 /obj/effect/spawner/random/maintenance,
 /turf/open/floor/plating,
 /area/template_noop)
 "J" = (
-/turf/open/floor/plating{
-	broken = 1
-	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating,
 /area/template_noop)
 "K" = (
 /obj/item/chair,
@@ -213,11 +191,11 @@
 "Q" = (
 /obj/effect/spawner/random/maintenance,
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/built,
+/obj/machinery/light/built/directional/south,
 /turf/open/floor/iron,
 /area/template_noop)
 "R" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron,
 /area/template_noop)
 

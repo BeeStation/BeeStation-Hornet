@@ -1,4 +1,4 @@
-import { BooleanLike } from 'common/react';
+import { BooleanLike } from 'tgui-core/react';
 
 /** Units of material in one sheet, came from MINERAL_MATERIAL_AMOUNT. */
 export const SHEET_MATERIAL_AMOUNT = 2000;
@@ -33,7 +33,7 @@ export type Design = {
   cost: MaterialMap;
   /** Reagent name -> units. Empty for designs that need none. */
   reagentCost: MaterialMap;
-  id: string;
+  path: string;
   categories: string[];
   icon: string;
   constructionTime: number;

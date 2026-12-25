@@ -188,14 +188,14 @@ All ShuttleMove procs go here
 	//The old turf has now been given back to the area that turf originaly belonged to
 
 	var/area/old_dest_area = newT.loc
-	parallax_movedir = old_dest_area.parallax_movedir
+	set_parallax_movedir(old_dest_area.parallax_movedir)
 
 	newT.change_area(old_dest_area, src)
 	return TRUE
 
 // Called on areas after everything has been moved
 /area/proc/afterShuttleMove(new_parallax_dir)
-	parallax_movedir = new_parallax_dir
+	set_parallax_movedir(new_parallax_dir)
 	return TRUE
 
 /area/proc/lateShuttleMove()

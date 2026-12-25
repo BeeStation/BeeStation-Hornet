@@ -14,6 +14,15 @@ GLOBAL_VAR(medibot_unique_id_gen)
 #define MEDBOT_TREAT_SUCK "suck"
 #define MEDBOT_TREAT_BANDAGE "bandage"
 
+#define MEDBOT_THRESHOLD_MIN 0
+#define MEDBOT_THRESHOLD_MAX 100
+#define MEDBOT_HEAL_BRUTE (1<<0)
+#define MEDBOT_HEAL_BURN (1<<1)
+#define MEDBOT_HEAL_TOXIN (1<<2)
+#define MEDBOT_HEAL_OXY (1<<3)
+#define MEDBOT_HEAL_TOTAL (1<<4)
+#define MEDBOT_HEAL_ALL (MEDBOT_HEAL_BRUTE | MEDBOT_HEAL_BURN | MEDBOT_HEAL_TOXIN | MEDBOT_HEAL_OXY | MEDBOT_HEAL_TOTAL)
+
 
 /mob/living/simple_animal/bot/medbot
 	name = "\improper Medibot"
@@ -49,7 +58,17 @@ GLOBAL_VAR(medibot_unique_id_gen)
 	var/last_found = 0
 	var/last_newpatient_speak = 0 //Don't spam the "HEY I'M COMING" messages
 	var/injection_amount = 15 //How much reagent do we inject at a time?
-	var/heal_threshold = 95 //Start healing when they have this much damage
+	var/heal_threshold = 95 //Start healing when they have this much total damage
+	///Which damage checks are enabled to be checked
+	var/heal_damage_flags = MEDBOT_HEAL_ALL
+	///Start healing when the patient has at least this much brute damage
+	var/heal_threshold_brute = 30
+	///Start healing when the patient has at least this much burn damage
+	var/heal_threshold_burn = 30
+	///Start healing when the patient has at least this much toxin damage
+	var/heal_threshold_toxin = 30
+	///Start healing when the patient has at least this much suffocation damage
+	var/heal_threshold_oxy = 30
 	var/efficiency = 1.1 //how much of the internal beaker gets used
 	var/declare_crit = 1 //If active, the bot will transmit a critical patient alert to MedHUD users.
 	var/stationary_mode = 0 //If enabled, the Medibot will not move automatically.
@@ -89,13 +108,11 @@ GLOBAL_VAR(medibot_unique_id_gen)
 	maxHealth = 40
 	radio_key = /obj/item/encryptionkey/syndicate
 	radio_channel = RADIO_CHANNEL_SYNDICATE
-	heal_threshold = 30
 	reagent_glass = new /obj/item/reagent_containers/cup/beaker/large/nanites
 	faction = list(FACTION_SYNDICATE, FACTION_NEUTRAL, FACTION_SILICON)
 
 /mob/living/simple_animal/bot/medbot/filled
 	skin = MEDBOT_SKIN_ADVANCED
-	heal_threshold = 30
 	declare_crit = TRUE
 	reagent_glass = new /obj/item/reagent_containers/chem_bag/triamed
 
@@ -203,8 +220,19 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 			"total_volume" = reagent_glass?.reagents.total_volume,
 			"maximum_volume" = reagent_glass?.reagents.maximum_volume
 		)
-		data["custom_controls"]["heal_threshold"] = heal_threshold
 		data["custom_controls"]["injection_amount"] = injection_amount
+		data["custom_controls"]["heal_threshold"] = heal_threshold
+		data["custom_controls"]["heal_threshold_brute"] = heal_threshold_brute
+		data["custom_controls"]["heal_threshold_burn"] = heal_threshold_burn
+		data["custom_controls"]["heal_threshold_toxin"] = heal_threshold_toxin
+		data["custom_controls"]["heal_threshold_oxy"] = heal_threshold_oxy
+		data["custom_controls"]["heal_types"] = list(
+			"total" = !!(heal_damage_flags & MEDBOT_HEAL_TOTAL),
+			"brute" = !!(heal_damage_flags & MEDBOT_HEAL_BRUTE),
+			"burn" = !!(heal_damage_flags & MEDBOT_HEAL_BURN),
+			"toxin" = !!(heal_damage_flags & MEDBOT_HEAL_TOXIN),
+			"oxy" = !!(heal_damage_flags & MEDBOT_HEAL_OXY),
+		)
 		data["custom_controls"]["speaker"] = !shut_up
 		data["custom_controls"]["crit_alerts"] = declare_crit
 		data["custom_controls"]["stationary_mode"] = stationary_mode
@@ -222,13 +250,33 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 				reagent_glass.forceMove(drop_location())
 				reagent_glass = null
 				update_icon()
-		if("heal_threshold")
-			var/adjust_num = round(text2num(params["threshold"]))
-			heal_threshold = adjust_num
-			if(heal_threshold < 5)
-				heal_threshold = 5
-			if(heal_threshold > 120)
-				heal_threshold = 120
+		if("heal_threshold_type")
+			var/adjust_num = text2num(params["threshold"])
+			if(isnull(adjust_num))
+				return
+			adjust_num = clamp(round(adjust_num), MEDBOT_THRESHOLD_MIN, MEDBOT_THRESHOLD_MAX)
+			switch(params["damage_type"])
+				if("total")
+					heal_threshold = adjust_num
+				if("brute")
+					heal_threshold_brute = adjust_num
+				if("burn")
+					heal_threshold_burn = adjust_num
+				if("toxin")
+					heal_threshold_toxin = adjust_num
+				if("oxy")
+					heal_threshold_oxy = adjust_num
+		if("heal_type")
+			var/static/list/type_flags = list(
+				"total" = MEDBOT_HEAL_TOTAL,
+				"brute" = MEDBOT_HEAL_BRUTE,
+				"burn" = MEDBOT_HEAL_BURN,
+				"toxin" = MEDBOT_HEAL_TOXIN,
+				"oxy" = MEDBOT_HEAL_OXY,
+			)
+			var/flag = type_flags[params["damage_type"]]
+			if(flag)
+				heal_damage_flags ^= flag
 		if("injection_amount")
 			var/adjust_num = round(text2num(params["inject"]))
 			injection_amount = adjust_num
@@ -249,18 +297,19 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 			if(!linked_techweb)
 				to_chat(usr, span_notice("No research techweb connected."))
 				return
+
+			var/tech_boosters = 0
+			for(var/design_path in linked_techweb.researched_designs)
+				if(ispath(design_path, /datum/design/surgery/healing))
+					tech_boosters++
+			if(!tech_boosters)
+				return
+
 			var/old_eff = efficiency
-			var/tech_boosters
-			for(var/i in linked_techweb.researched_designs)
-				var/datum/design/surgery/healing/D = SSresearch.techweb_design_by_id(i)
-				if(!istype(D))
-					continue
-				tech_boosters++
-			if(tech_boosters)
-				efficiency = 1+(0.075*tech_boosters) //increase efficiency by 7.5% for every surgery researched
-				if(old_eff < efficiency)
-					speak("Surgical research data found! Efficiency increased by [round(efficiency/old_eff*100)]%!")
-					window_name = "Automatic Medical Unit v[efficiency]"
+			efficiency = 1 + (0.075 * tech_boosters) //increase efficiency by 7.5% for every surgery researched
+			if(old_eff < efficiency)
+				speak("Surgical research data found! Efficiency increased by [round(efficiency / old_eff * 100)]%!")
+				window_name = "Automatic Medical Unit v[efficiency]"
 
 /mob/living/simple_animal/bot/medbot/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(!istype(tool, /obj/item/reagent_containers))
@@ -325,7 +374,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 			to_chat(user, span_notice("You short out [src]'s reagent synthesis circuits."))
 		audible_message(span_danger("[src] buzzes oddly!"))
 		z_flick("medibot_spark", src)
-		playsound(src, "sparks", 75, TRUE)
+		playsound(src, /datum/sound_effect/sparks, 75, TRUE)
 		if(user)
 			oldpatient = user
 
@@ -339,7 +388,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 	if(assess_patient(H))
 		last_found = world.time
 		if((last_newpatient_speak + 300) < world.time) //Don't spam these messages!
-			var/list/messagevoice = list("Hey, [H.name]! Hold on, I'm coming." = 'sound/voice/medbot/coming.ogg',"Wait [H.name]! I want to help!" = 'sound/voice/medbot/help.ogg',"[H.name], you appear to be injured!" = 'sound/voice/medbot/injured.ogg')
+			var/list/messagevoice = list("Hey, [H.name]! Hold on, I'm coming." = 'sound/mobs/non-humanoids/medbot/coming.ogg',"Wait [H.name]! I want to help!" = 'sound/mobs/non-humanoids/medbot/help.ogg',"[H.name], you appear to be injured!" = 'sound/mobs/non-humanoids/medbot/injured.ogg')
 			var/message = pick(messagevoice)
 			speak(message)
 			playsound(src, messagevoice[message], 50, 0)
@@ -359,11 +408,11 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 
 	COOLDOWN_START(src, last_tipping_action_voice, 15 SECONDS) // message for tipping happens when we start interacting, message for righting comes after finishing
 	var/static/list/messagevoice = list(
-		"Hey, wait..." = 'sound/voice/medbot/hey_wait.ogg',
-		"Please don't..." = 'sound/voice/medbot/please_dont.ogg',
-		"I trusted you..." = 'sound/voice/medbot/i_trusted_you.ogg',
-		"Nooo..." = 'sound/voice/medbot/nooo.ogg',
-		"Oh fuck-" = 'sound/voice/medbot/oh_fuck.ogg',
+		"Hey, wait..." = 'sound/mobs/non-humanoids/medbot/hey_wait.ogg',
+		"Please don't..." = 'sound/mobs/non-humanoids/medbot/please_dont.ogg',
+		"I trusted you..." = 'sound/mobs/non-humanoids/medbot/i_trusted_you.ogg',
+		"Nooo..." = 'sound/mobs/non-humanoids/medbot/nooo.ogg',
+		"Oh fuck-" = 'sound/mobs/non-humanoids/medbot/oh_fuck.ogg',
 		)
 	var/message = pick(messagevoice)
 	speak(message)
@@ -388,11 +437,11 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 	var/list/messagevoice
 	if(user)
 		if(user.name == tipper_name)
-			messagevoice = list("I forgive you." = 'sound/voice/medbot/forgive.ogg')
+			messagevoice = list("I forgive you." = 'sound/mobs/non-humanoids/medbot/forgive.ogg')
 		else
-			messagevoice = list("Thank you!" = 'sound/voice/medbot/thank_you.ogg', "You are a good person." = 'sound/voice/medbot/youre_good.ogg')
+			messagevoice = list("Thank you!" = 'sound/mobs/non-humanoids/medbot/thank_you.ogg', "You are a good person." = 'sound/mobs/non-humanoids/medbot/youre_good.ogg')
 	else
-		messagevoice = list("Fuck you." = 'sound/voice/medbot/fuck_you.ogg', "Your behavior has been reported, have a nice day." = 'sound/voice/medbot/reported.ogg')
+		messagevoice = list("Fuck you." = 'sound/mobs/non-humanoids/medbot/fuck_you.ogg', "Your behavior has been reported, have a nice day." = 'sound/mobs/non-humanoids/medbot/reported.ogg')
 
 	tipper_name = null
 	if(COOLDOWN_FINISHED(src, last_tipping_action_voice))
@@ -410,15 +459,15 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 
 	switch(tipped_status)
 		if(MEDBOT_PANIC_LOW)
-			messagevoice = list("I require assistance." = 'sound/voice/medbot/i_require_asst.ogg')
+			messagevoice = list("I require assistance." = 'sound/mobs/non-humanoids/medbot/i_require_asst.ogg')
 		if(MEDBOT_PANIC_MED)
-			messagevoice = list("Please put me back." = 'sound/voice/medbot/please_put_me_back.ogg')
+			messagevoice = list("Please put me back." = 'sound/mobs/non-humanoids/medbot/please_put_me_back.ogg')
 		if(MEDBOT_PANIC_HIGH)
-			messagevoice = list("Please, I am scared!" = 'sound/voice/medbot/please_im_scared.ogg')
+			messagevoice = list("Please, I am scared!" = 'sound/mobs/non-humanoids/medbot/please_im_scared.ogg')
 		if(MEDBOT_PANIC_AAAA)
-			messagevoice = list("I DON'T LIKE THIS, I NEED HELP!" = 'sound/voice/medbot/dont_like.ogg', "THIS HURTS, MY PAIN IS REAL!" = 'sound/voice/medbot/pain_is_real.ogg')
+			messagevoice = list("I DON'T LIKE THIS, I NEED HELP!" = 'sound/mobs/non-humanoids/medbot/dont_like.ogg', "THIS HURTS, MY PAIN IS REAL!" = 'sound/mobs/non-humanoids/medbot/pain_is_real.ogg')
 		if(MEDBOT_PANIC_ENDING)
-			messagevoice = list("Is this the end?" = 'sound/voice/medbot/is_this_the_end.ogg', "Nooo!" = 'sound/voice/medbot/nooo.ogg')
+			messagevoice = list("Is this the end?" = 'sound/mobs/non-humanoids/medbot/is_this_the_end.ogg', "Nooo!" = 'sound/mobs/non-humanoids/medbot/nooo.ogg')
 		if(MEDBOT_PANIC_END)
 			speak("PSYCH ALERT: Crewmember [tipper_name] recorded displaying antisocial tendencies by torturing bots in [get_area(src)]. Please schedule psych evaluation.", radio_channel)
 
@@ -461,7 +510,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 		update_icon()
 		if(COOLDOWN_FINISHED(src, synth_cooldown) && synth_epi && reagent_glass)
 			reagent_glass.reagents.add_reagent(/datum/reagent/medicine/epinephrine, 5)
-			playsound(src, "sound/effects/bubbles.ogg", 40)
+			playsound(src, 'sound/effects/bubbles.ogg', 40)
 			COOLDOWN_START(src, synth_cooldown, 5 MINUTES)
 		return
 	if(tipped)
@@ -483,13 +532,13 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 		if(!shut_up && prob(1))
 			if(emagged && prob(30))
 				var/list/i_need_scissors = list(
-					'sound/voice/medbot/fuck_you.ogg',
-					'sound/voice/medbot/im_different.ogg',
-					'sound/voice/medbot/shindemashou.ogg'
+					'sound/mobs/non-humanoids/medbot/fuck_you.ogg',
+					'sound/mobs/non-humanoids/medbot/im_different.ogg',
+					'sound/mobs/non-humanoids/medbot/shindemashou.ogg'
 				)
 				playsound(src, pick(i_need_scissors), 70)
 			else
-				var/list/messagevoice = list("Radar, put a mask on!" = 'sound/voice/medbot/radar.ogg',"There's always a catch, and I'm the best there is." = 'sound/voice/medbot/catch.ogg',"I knew it, I should've been a plastic surgeon." = 'sound/voice/medbot/surgeon.ogg',"What kind of medbay is this? Everyone's dropping like flies." = 'sound/voice/medbot/flies.ogg',"Delicious!" = 'sound/voice/medbot/delicious.ogg', "Why are we still here? Just to suffer?" = 'sound/voice/medbot/why.ogg')
+				var/list/messagevoice = list("Radar, put a mask on!" = 'sound/mobs/non-humanoids/medbot/radar.ogg',"There's always a catch, and I'm the best there is." = 'sound/mobs/non-humanoids/medbot/catch.ogg',"I knew it, I should've been a plastic surgeon." = 'sound/mobs/non-humanoids/medbot/surgeon.ogg',"What kind of medbay is this? Everyone's dropping like flies." = 'sound/mobs/non-humanoids/medbot/flies.ogg',"Delicious!" = 'sound/mobs/non-humanoids/medbot/delicious.ogg', "Why are we still here? Just to suffer?" = 'sound/mobs/non-humanoids/medbot/why.ogg')
 				var/message = pick(messagevoice)
 				speak(message)
 				playsound(src, messagevoice[message], 50)
@@ -539,6 +588,20 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 
 	return
 
+/// Returns TRUE if total damage, or any damage type is at/above the defined threshold
+/mob/living/simple_animal/bot/medbot/proc/exceeds_heal_threshold(mob/living/carbon/C)
+	if((heal_damage_flags & MEDBOT_HEAL_TOTAL) && C.maxHealth - C.health >= heal_threshold)
+		return TRUE
+	if((heal_damage_flags & MEDBOT_HEAL_BRUTE) && C.getBruteLoss() >= heal_threshold_brute)
+		return TRUE
+	if((heal_damage_flags & MEDBOT_HEAL_BURN) && C.getFireLoss() >= heal_threshold_burn)
+		return TRUE
+	if((heal_damage_flags & MEDBOT_HEAL_TOXIN) && C.getToxLoss() >= heal_threshold_toxin)
+		return TRUE
+	if((heal_damage_flags & MEDBOT_HEAL_OXY) && C.getOxyLoss() >= heal_threshold_oxy)
+		return TRUE
+	return FALSE
+
 /mob/living/simple_animal/bot/medbot/proc/assess_patient(mob/living/carbon/C)
 	//Time to see if they need medical help!
 	if(C.stat == DEAD || (HAS_TRAIT(C, TRAIT_FAKEDEATH)))
@@ -585,7 +648,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 		if(C.reagents.has_reagent(R.type))
 			return FALSE
 
-	if(C.maxHealth - C.health >= heal_threshold) // a true patient
+	if(exceeds_heal_threshold(C)) // a true patient
 		return TRUE
 
 	return FALSE // we shouldn't get random TRUE cases
@@ -617,7 +680,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 		return
 
 	if(C.stat == DEAD || (HAS_TRAIT(C, TRAIT_FAKEDEATH)))
-		var/list/messagevoice = list("No! Stay with me!" = 'sound/voice/medbot/no.ogg',"Live, damnit! LIVE!" = 'sound/voice/medbot/live.ogg',"I...I've never lost a patient before. Not today, I mean." = 'sound/voice/medbot/lost.ogg')
+		var/list/messagevoice = list("No! Stay with me!" = 'sound/mobs/non-humanoids/medbot/no.ogg',"Live, damnit! LIVE!" = 'sound/mobs/non-humanoids/medbot/live.ogg',"I...I've never lost a patient before. Not today, I mean." = 'sound/mobs/non-humanoids/medbot/lost.ogg')
 		var/message = pick(messagevoice)
 		speak(message)
 		playsound(src, messagevoice[message], 50)
@@ -650,9 +713,9 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 					break
 
 		if(!treat_behaviour) //If they don't need any of that they're probably cured!
-			if(C.maxHealth - C.get_organic_health() < heal_threshold)
-				to_chat(src, span_notice("[C] is healthy! Your programming prevents you from injecting anyone without at least [heal_threshold] damage of any one type ([heal_threshold + 15] for oxygen damage.)"))
-			var/list/messagevoice = list("All patched up!" = 'sound/voice/medbot/patchedup.ogg',"An apple a day keeps me away." = 'sound/voice/medbot/apple.ogg',"Feel better soon!" = 'sound/voice/medbot/feelbetter.ogg')
+			if(!exceeds_heal_threshold(C))
+				to_chat(src, span_notice("[C] is healthy! Your programming prevents you from injecting anyone without at least [heal_threshold] total damage, or [heal_threshold_brute] brute, [heal_threshold_burn] burn, [heal_threshold_toxin] toxin or [heal_threshold_oxy] suffocation damage."))
+			var/list/messagevoice = list("All patched up!" = 'sound/mobs/non-humanoids/medbot/patchedup.ogg',"An apple a day keeps me away." = 'sound/mobs/non-humanoids/medbot/apple.ogg',"Feel better soon!" = 'sound/mobs/non-humanoids/medbot/feelbetter.ogg')
 			var/message = pick(messagevoice)
 			speak(message, radio_channel)
 			playsound(src, messagevoice[message], 50)
@@ -681,7 +744,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 					reagent_glass.reagents.expose(patient, INJECT, fraction)
 					reagent_glass.reagents.trans_to(patient,injection_amount/efficiency, efficiency) //Inject from beaker.
 					if(!reagent_glass.reagents.total_volume && !synth_epi) //when empty, alert medbay unless we're on synth mode
-						var/list/messagevoice = list("Can someone fill me back up?" = 'sound/voice/medbot/fillmebackup.ogg',"I need new medicine." = 'sound/voice/medbot/needmedicine.ogg',"I need to restock." = 'sound/voice/medbot/needtorestock.ogg')
+						var/list/messagevoice = list("Can someone fill me back up?" = 'sound/mobs/non-humanoids/medbot/fillmebackup.ogg',"I need new medicine." = 'sound/mobs/non-humanoids/medbot/needmedicine.ogg',"I need to restock." = 'sound/mobs/non-humanoids/medbot/needtorestock.ogg')
 						var/message = pick(messagevoice)
 						speak(message,radio_channel)
 						playsound(src, messagevoice[message], 50)
@@ -727,7 +790,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 		drop_part(robot_arm, Tsec)
 
 	if(emagged && prob(25))
-		playsound(src, 'sound/voice/medbot/insult.ogg', 50)
+		playsound(src, 'sound/mobs/non-humanoids/medbot/insult.ogg', 50)
 
 	do_sparks(3, TRUE, src)
 	..()
@@ -746,6 +809,7 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 
 /obj/machinery/bot_core/medbot
 	req_one_access = list(ACCESS_MEDICAL, ACCESS_ROBOTICS)
+
 #undef MEDBOT_PANIC_NONE
 #undef MEDBOT_PANIC_LOW
 #undef MEDBOT_PANIC_MED
@@ -757,3 +821,13 @@ DEFINE_BUFFER_HANDLER(/mob/living/simple_animal/bot/medbot)
 #undef MEDBOT_TREAT_INJECT
 #undef MEDBOT_TREAT_SUCK
 #undef MEDBOT_TREAT_BANDAGE
+
+#undef MEDBOT_THRESHOLD_MIN
+#undef MEDBOT_THRESHOLD_MAX
+
+#undef MEDBOT_HEAL_BRUTE
+#undef MEDBOT_HEAL_BURN
+#undef MEDBOT_HEAL_TOXIN
+#undef MEDBOT_HEAL_OXY
+#undef MEDBOT_HEAL_ALL
+#undef MEDBOT_HEAL_TOTAL

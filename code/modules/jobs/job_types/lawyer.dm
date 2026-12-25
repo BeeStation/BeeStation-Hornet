@@ -2,7 +2,7 @@
 	title = JOB_NAME_LAWYER
 	description = "Ensure Security follows Space Law and Standard Operating Procedure perfectly, represent your clients in trials and other legal troubles, make sure the crew is treated fairly by the men in red."
 	department_for_prefs = DEPARTMENT_NAME_CIVILIAN
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_HEADOFPERSONNEL
 	supervisors = "the head of personnel"
 	faction = FACTION_STATION
 	total_positions = 2
@@ -12,7 +12,6 @@
 	outfit = /datum/outfit/job/lawyer
 
 	base_access = list(ACCESS_LAWYER, ACCESS_COURT, ACCESS_SEC_DOORS)
-	extra_access = list()
 
 	departments_list = list(
 		/datum/department_group/service,

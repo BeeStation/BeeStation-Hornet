@@ -309,7 +309,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/camera)
 		var/info = ""
 		var/obj/item/modular_computer/tablet/computer = attacking_item
 		itemname = computer.name
-		info = computer.note
+		info = html_encode(computer.note)
 
 		itemname = sanitize(itemname)
 		to_chat(user, span_notice("You hold \the [itemname] up to the camera..."))

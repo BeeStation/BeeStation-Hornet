@@ -38,12 +38,6 @@
 /datum/movespeed_modifier/grab_slowdown/kill
 	multiplicative_slowdown = 9
 
-/datum/movespeed_modifier/slime_reagentmod
-	variable = TRUE
-
-/datum/movespeed_modifier/slime_healthmod
-	variable = TRUE
-
 /datum/movespeed_modifier/config_walk_run
 	multiplicative_slowdown = 1
 	id = MOVESPEED_ID_MOB_WALK_RUN
@@ -58,6 +52,13 @@
 /datum/movespeed_modifier/config_walk_run/run/sync()
 	var/mod = CONFIG_GET(number/movedelay/run_delay)
 	multiplicative_slowdown = isnum(mod)? mod : initial(multiplicative_slowdown)
+
+/datum/movespeed_modifier/config_walk_run/sprint
+	multiplicative_slowdown = 1.7
+
+/datum/movespeed_modifier/config_walk_run/sprint/sync()
+	var/mod = CONFIG_GET(number/movedelay/sprint_delay)
+	multiplicative_slowdown = isnum(mod) ? mod : initial(multiplicative_slowdown)
 
 /datum/movespeed_modifier/turf_slowdown
 	movetypes = GROUND
@@ -101,8 +102,9 @@
 	multiplicative_slowdown = SOFTCRIT_ADD_SLOWDOWN
 	flags = IGNORE_NOSLOW
 
-/datum/movespeed_modifier/slime_tempmod
-	variable = TRUE
+/datum/movespeed_modifier/living_exhaustion
+	multiplicative_slowdown = STAMINA_EXHAUSTION_MOVESPEED_SLOWDOWN
+	flags = IGNORE_NOSLOW
 
 /datum/movespeed_modifier/carbon_crawling
 	multiplicative_slowdown = CRAWLING_ADD_SLOWDOWN
@@ -147,3 +149,6 @@
 
 /datum/movespeed_modifier/cyborg_sentry
 	multiplicative_slowdown = 0.75 //holy cow cyborgs are fast
+
+/datum/movespeed_modifier/health_scaling_speed_buff
+	variable = TRUE

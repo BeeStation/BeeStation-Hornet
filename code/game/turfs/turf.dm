@@ -14,7 +14,6 @@ CREATION_TEST_IGNORE_SELF(/turf)
 	///used for guaranteeing there is only one oranges_ear per turf when assigned, speeds up view() iteration
 	var/mob/oranges_ear/assigned_oranges_ear
 
-
 	/// Turf bitflags, see code/__DEFINES/flags.dm
 	var/turf_flags = NONE
 	/// If there's a tile over a basic floor that can be ripped out
@@ -63,14 +62,13 @@ CREATION_TEST_IGNORE_SELF(/turf)
 	var/list/image/blueprint_data
 
 	var/explosion_level = 0	//for preventing explosion dodging
-	var/explosion_id = 0
 	var/list/explosion_throw_details
 
 	var/requires_activation	//add to air processing after initialize?
 	var/changing_turf = FALSE
 
 	/// Sound played when a shell casing is ejected ontop of the turf.
-	var/bullet_bounce_sound = 'sound/weapons/bulletremove.ogg'
+	var/bullet_bounce_sound = 'sound/weapons/gun/general/mag_bullet_remove.ogg'
 	/// Used by ammo_casing/bounce_away() to determine if the shell casing should make a sizzle sound when it's ejected over the turf. ex: If the turf is supposed to be water, set TRUE.
 	var/bullet_sizzle = FALSE
 
@@ -511,7 +509,7 @@ CREATION_TEST_IGNORE_SELF(/turf)
 /// When someone falls over onto this turf (Knockdown() or similar), not related to zfalls
 /turf/handle_fall(mob/faller)
 	if(has_gravity(src))
-		playsound(src, "bodyfall", 50, 1)
+		playsound(src, /datum/sound_effect/bodyfall, 50, TRUE)
 
 /turf/proc/photograph(limit=20)
 	var/image/I = new()
@@ -536,6 +534,7 @@ CREATION_TEST_IGNORE_SELF(/turf)
 	// if the vomit combined, apply toxicity and reagents to the old vomit
 	if (QDELETED(throw_up))
 		throw_up = locate() in src
+
 	if(isnull(throw_up))
 		return
 
@@ -544,19 +543,28 @@ CREATION_TEST_IGNORE_SELF(/turf)
 
 	clear_reagents_to_vomit_pool(vomiter, throw_up, purge_ratio)
 
-/proc/clear_reagents_to_vomit_pool(mob/living/carbon/M, obj/effect/decal/cleanable/vomit/V, purge = FALSE)
-	var/obj/item/organ/stomach/belly = M.get_organ_slot(ORGAN_SLOT_STOMACH)
+/proc/clear_reagents_to_vomit_pool(mob/living/carbon/owner, obj/effect/decal/cleanable/vomit/vomit, purge_ratio = 0.1)
+	var/obj/item/organ/stomach/belly = owner.get_organ_slot(ORGAN_SLOT_STOMACH)
 	if(!belly?.reagents.total_volume)
 		return
-	var/chemicals_lost = M.reagents.total_volume / 10
-	if(purge)
-		chemicals_lost = (2 * M.reagents.total_volume)/3 //For detoxification surgery, we're manually pumping the stomach out of chemcials, so it's far more efficient.
-	M.reagents.trans_to(V, chemicals_lost, transfered_by = M)
-	for(var/datum/reagent/R in M.reagents.reagent_list) //clears the stomach of anything that might be digested as food
-		if(istype(R, /datum/reagent/consumable) || purge)
-			var/datum/reagent/consumable/nutri_check = R
-			if(nutri_check.nutriment_factor >0)
-				M.reagents.remove_reagent(R.type, min(R.volume, 10))
+
+	var/chemicals_lost = belly.reagents.total_volume * purge_ratio
+	if (vomit.reagents)
+		vomit.reagents.maximum_volume += chemicals_lost
+	else
+		vomit.create_reagents(chemicals_lost)
+
+	belly.reagents.trans_to(vomit, chemicals_lost, transferred_by = owner)
+	// Clear the stomach of anything even not food
+	for(var/bile in belly.reagents.reagent_list)
+		var/datum/reagent/reagent = bile
+		if(!belly.food_reagents[reagent.type])
+			belly.reagents.remove_reagent(reagent.type, min(reagent.volume, 10))
+			continue
+
+		var/bit_vol = reagent.volume - belly.food_reagents[reagent.type]
+		if(bit_vol > 0)
+			belly.reagents.remove_reagent(reagent.type, min(bit_vol, 10))
 
 /turf/proc/check_gravity()
 	return TRUE

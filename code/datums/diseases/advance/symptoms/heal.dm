@@ -156,13 +156,13 @@
 /datum/symptom/heal/coma/Heal(mob/living/carbon/M, datum/disease/advance/A, actual_power)
 	var/heal_amt = 4 * actual_power
 
-	var/list/parts = M.get_damaged_bodyparts(1,1)
+	var/list/parts = M.get_damaged_bodyparts(brute = 1, burn = 1, required_bodytype = BODYTYPE_ORGANIC)
 
 	if(!parts.len)
 		return
 
-	for(var/obj/item/bodypart/bodypart in parts)
-		if(bodypart.heal_damage(heal_amt/parts.len, heal_amt/parts.len, required_bodytype = BODYTYPE_ORGANIC))
+	for(var/obj/item/bodypart/bodypart as anything in parts)
+		if(bodypart.heal_damage(brute = heal_amt/parts.len, burn = heal_amt/parts.len, required_bodytype = BODYTYPE_ORGANIC))
 			M.update_damage_overlays()
 
 	if(active_coma && M.getBruteLoss() + M.getFireLoss() == 0)
@@ -257,7 +257,7 @@
 	if(!istype(C))
 		return
 	var/metabolic_boost = triple_metabolism ? 2 : 1
-	C.reagents.metabolize(C, metabolic_boost * SSMOBS_DT, 0, can_overdose=TRUE) //this works even without a liver; it's intentional since the virus is metabolizing by itself
+	C.reagents.metabolize(C, metabolic_boost * SSMOBS_DT, can_overdose=TRUE) //this works even without a liver; it's intentional since the virus is metabolizing by itself
 	C.overeatduration = max(C.overeatduration - 4 SECONDS, 0)
 	var/lost_nutrition = 9 - (reduced_hunger * 5)
 	C.adjust_nutrition(-lost_nutrition * HUNGER_FACTOR) //Hunger depletes at 10x the normal speed
@@ -478,114 +478,6 @@ im not even gonna bother with these for the following symptoms. typed em out, co
 				to_chat(M, span_notice("[pick("Your warm breath fizzles out of existence.", "You feel attracted to temperate climates", "You feel like you're forgetting something")]"))
 	return
 
-/datum/symptom/growth
-	name = "Pituitary Disruption"
-	desc = "Causes uncontrolled growth in the subject."
-	stealth = -3
-	resistance = -2
-	stage_speed = 1
-	transmission = -2
-	level = 8
-	severity = 1
-	symptom_delay_min = 1
-	symptom_delay_max = 1
-	prefixes = list("Blood ", "Meat ", "Flesh ")
-	bodies = list("Giant")
-	var/current_size = 1
-	var/tetsuo = FALSE
-	var/bruteheal = FALSE
-	var/sizemult = 1
-	var/datum/mind/ownermind
-	threshold_desc = "<b>Stage Speed 6:</b> The disease heals brute damage at a fast rate, but causes expulsion of benign tumors.<br>\
-					<b>Stage Speed 12:</b> The disease heals brute damage incredibly fast, but deteriorates cell health and causes tumors to become more advanced. The disease will also regenerate lost limbs."
-
-/datum/symptom/growth/severityset(datum/disease/advance/A)
-	. = ..()
-	if(A.stage_rate >= 6 || (CONFIG_GET(flag/unconditional_symptom_thresholds) || A.event))
-		severity -= 1
-		if(A.stage_rate >= 12)
-			severity += 3
-	if(CONFIG_GET(flag/unconditional_symptom_thresholds))
-		threshold_desc = "<b>Always:</b> The disease heals brute damage at a fast rate, but causes expulsion of benign tumors.<br>\
-					<b>Stage Speed 12:</b> The disease heals brute damage incredibly fast, but deteriorates cell health and causes tumors to become more advanced. The disease will also regenerate lost limbs."
-
-
-/datum/symptom/growth/Start(datum/disease/advance/A)
-	if(!..())
-		return
-	if(A.stage_rate >= 6 || (CONFIG_GET(flag/unconditional_symptom_thresholds) || A.event))
-		bruteheal = TRUE
-		if(A.stage_rate >= 12)
-			tetsuo = TRUE
-			power = 3 //should make this symptom actually worth it
-	var/mob/living/carbon/M = A.affected_mob
-	ownermind = M.mind
-	if(!A.carrier && !A.dormant)
-		sizemult = clamp((0.5 + A.stage_rate / 10), 1.1, 1.5)
-		M.update_transform(sizemult)
-
-/datum/symptom/growth/Activate(datum/disease/advance/A)
-	if(!..())
-		return
-	var/mob/living/carbon/M = A.affected_mob
-	switch(A.stage)
-		if(4, 5)
-			if(prob(5) && bruteheal)
-				if(M.stat != DEAD)
-					to_chat(M, span_userdanger("You retch, and a splatter of gore escapes your gullet!"))
-					M.Immobilize(5)
-					M.add_splatter_floor()
-					playsound(get_turf(M), 'sound/effects/splat.ogg', 50, 1)
-					if(prob(60) && M.mind && ishuman(M))
-						if(tetsuo && prob(15))
-							if(A.affected_mob.job == JOB_NAME_CLOWN)
-								new /obj/effect/spawner/random/medical/teratoma/major/clown(M.loc)
-							if(A.infectable_biotypes & MOB_ROBOTIC)
-								new /obj/effect/decal/cleanable/robot_debris(M.loc)
-								new /obj/effect/spawner/random/medical/teratoma/robot(M.loc)
-						new /obj/effect/spawner/random/medical/teratoma/minor(M.loc)
-				if(tetsuo)
-					var/list/missing = M.get_missing_limbs()
-					if(prob(35) && M.mind && ishuman(M) && M.stat != DEAD)
-						new /obj/effect/decal/cleanable/blood/gibs(M.loc) //yes. this is very messy. very, very messy.
-						new /obj/effect/spawner/random/medical/teratoma/major(M.loc)
-					if(missing.len) //we regrow one missing limb
-						for(var/Z in missing) //uses the same text and sound a ling's regen does. This can false-flag the host as a changeling.
-							if(M.regenerate_limb(Z, TRUE))
-								playsound(M, 'sound/magic/demon_consume.ogg', 50, 1)
-								M.visible_message(span_warning("[M]'s missing limbs reform, making a loud, grotesque sound!"),
-									span_userdanger("Your limbs regrow, making a loud, crunchy sound and giving you great pain!"),
-									span_italics("You hear organic matter ripping and tearing!"))
-								M.emote("scream")
-								if(Z == BODY_ZONE_HEAD) //if we regenerate the head, make sure the mob still owns us
-									if(isliving(ownermind.current))
-										var/mob/living/owner = ownermind.current
-										if(owner.stat != DEAD)//if they have a new mob, forget they exist
-											ownermind = null
-											break
-										if(owner == M) //they're already in control of this body, probably because their brain isn't in the head!
-											break
-									if(ishuman(M))
-										var/mob/living/carbon/human/H = M
-										H.dna.species.regenerate_organs(H, replace_current = FALSE) //get head organs, including the brain, back
-									ownermind.transfer_to(M)
-									M.grab_ghost()
-								break
-			if(bruteheal)
-				M.heal_overall_damage(2 * power, required_bodytype = BODYTYPE_ORGANIC)
-				if(prob(33) && tetsuo)
-					M.adjustCloneLoss(1)
-		else
-			if(prob(5) && M.stat != DEAD)
-				to_chat(M, span_notice("[pick("You feel bloated.", "The station seems small.", "You are the strongest.")]"))
-	return
-
-/datum/symptom/growth/End(datum/disease/advance/A)
-	. = ..()
-	var/mob/living/carbon/M = A.affected_mob
-	to_chat(M, span_notice("You lose your balance and stumble as you shrink, and your legs come out from underneath you!"))
-	M.update_transform(1/sizemult)
-
 #undef TELEPORT_COOLDOWN
 
 /datum/symptom/vampirism
@@ -638,10 +530,10 @@ im not even gonna bother with these for the following symptoms. typed em out, co
 		vampire = TRUE
 		maxbloodpoints += 50
 		power += 1
-	if(ishuman(A.affected_mob) && A.affected_mob.get_blood_id() == /datum/reagent/blood)
+	if(ishuman(A.affected_mob) && A.affected_mob.get_blood_reagent() == /datum/reagent/blood)
 		var/mob/living/carbon/human/H = A.affected_mob
 		bloodtypearchive = H.dna.blood_type
-		H.dna.blood_type = /datum/blood_type/universal
+		H.set_blood_type(get_blood_type(BLOOD_TYPE_UNIVERSAL))
 
 /datum/symptom/vampirism/Activate(datum/disease/advance/A)
 	if(!..())
@@ -654,13 +546,13 @@ im not even gonna bother with these for the following symptoms. typed em out, co
 		if(5)
 			ADD_TRAIT(A.affected_mob, TRAIT_DRINKSBLOOD, DISEASE_TRAIT)
 			var/grabbedblood = succ(M) //before adding sucked blood to bloodpoints, immediately try to heal bloodloss
-			if(M.blood_volume < BLOOD_VOLUME_NORMAL && M.get_blood_id() == /datum/reagent/blood)
-				var/missing = BLOOD_VOLUME_NORMAL - M.blood_volume
+			if(M.get_blood_volume() < BLOOD_VOLUME_NORMAL && M.get_blood_reagent() == /datum/reagent/blood)
+				var/missing = BLOOD_VOLUME_NORMAL - M.get_blood_volume()
 				var/inflated = grabbedblood * 4
-				M.blood_volume = min(M.blood_volume + inflated, BLOOD_VOLUME_NORMAL)
+				M.adjust_blood_volume(inflated, maximum = BLOOD_VOLUME_NORMAL)
 				bloodpoints += round(max(0, (inflated - missing)/4))
-			else if((M.blood_volume >= BLOOD_VOLUME_NORMAL + 4) && (bloodpoints < maxbloodpoints))//so drinking blood accumulates bloodpoints
-				M.blood_volume = (M.blood_volume - 4)
+			else if((M.get_blood_volume() >= BLOOD_VOLUME_NORMAL + 4) && (bloodpoints < maxbloodpoints))//so drinking blood accumulates bloodpoints
+				M.adjust_blood_volume(-4)
 				bloodpoints += 1
 			else
 				bloodpoints += max(0, grabbedblood)
@@ -671,16 +563,16 @@ im not even gonna bother with these for the following symptoms. typed em out, co
 						if(bruteheal && bloodpoints)
 							bloodpoints -= 1
 							H.cauterise_wounds(0.1)
-					if(M.blood_volume < BLOOD_VOLUME_NORMAL && M.get_blood_id() == /datum/reagent/blood) //bloodloss is prioritized over healing brute
+					if(M.get_blood_volume() < BLOOD_VOLUME_NORMAL && M.get_blood_reagent() == /datum/reagent/blood) //bloodloss is prioritized over healing brute
 						bloodpoints -= 1
-						M.blood_volume = max((M.blood_volume + 3 * power), BLOOD_VOLUME_NORMAL) //bloodpoints are valued at 4 units of blood volume per point, so this is diminished
+						M.adjust_blood_volume(3 * power, maximum = BLOOD_VOLUME_NORMAL) //bloodpoints are valued at 4 units of blood volume per point, so this is diminished
 					else if(bruteheal && M.getBruteLoss())
 						bloodpoints -= 1
 						M.heal_overall_damage(2, required_bodytype = BODYTYPE_ORGANIC)
 					if(prob(60) && !M.stat)
 						bloodpoints -- //you cant just accumulate blood and keep it as a battery of healing. the quicker the symptom is, the faster your bloodpoints decay
-				else if(prob(20) && M.blood_volume >= BLOOD_VOLUME_BAD)//the virus continues to extract blood if you dont have any stored up. higher probability due to BP value
-					M.blood_volume = (M.blood_volume - 1)
+				else if(prob(20) && M.get_blood_volume() >= BLOOD_VOLUME_BAD)//the virus continues to extract blood if you dont have any stored up. higher probability due to BP value
+					M.adjust_blood_volume(-1)
 
 			if(!bloodpoints && prob(3) && M.stat != DEAD)
 				to_chat(M, span_warning("[pick("You feel a pang of thirst.", "No food can sate your hunger", "Blood...")]"))
@@ -690,30 +582,30 @@ im not even gonna bother with these for the following symptoms. typed em out, co
 	REMOVE_TRAIT(A.affected_mob, TRAIT_DRINKSBLOOD, DISEASE_TRAIT)
 	if(bloodtypearchive && ishuman(A.affected_mob))
 		var/mob/living/carbon/human/H = A.affected_mob
-		H.dna.blood_type = bloodtypearchive
+		H.set_blood_type(bloodtypearchive)
 
 /datum/symptom/vampirism/proc/succ(mob/living/carbon/M) //you dont need the blood reagent to suck blood. however, you need to have blood, or at least a shared blood reagent, for most of the other uses
 	var/gainedpoints = 0
-	if(bloodbag && !bloodbag.blood_volume) //we've exsanguinated them!
+	if(bloodbag && !bloodbag.get_blood_volume()) //we've exsanguinated them!
 		bloodbag = null
 	if(ishuman(M) && M.stat == DEAD && vampire)
 		var/mob/living/carbon/human/H = M
 		var/possibledist = power + 1
-		if(M.get_blood_id() != /datum/reagent/blood)
+		if(M.get_blood_reagent() != /datum/reagent/blood)
 			possibledist = 1
-		if(!HAS_TRAIT(H, TRAIT_NOBLOOD) || HAS_TRAIT(H, TRAIT_NO_BLOOD)) //if you dont have blood, well... sucks to be you
+		if(!HAS_TRAIT(H, TRAIT_NOBLOOD) && !HAS_TRAIT(H, TRAIT_NO_BLOOD)) //if you dont have blood, well... sucks to be you
 			H.setOxyLoss(0,0) //this is so a crit person still revives if suffocated
-			if(bloodpoints >= 200 && H.health > 0 && H.blood_volume >= BLOOD_VOLUME_NORMAL) //note that you need to actually need to heal, so a maxed out virus won't be bringing you back instantly in most cases. *even so*, if this needs to be nerfed ill do it in a heartbeat
+			if(bloodpoints >= 200 && H.health > 0 && H.get_blood_volume() >= BLOOD_VOLUME_NORMAL) //note that you need to actually need to heal, so a maxed out virus won't be bringing you back instantly in most cases. *even so*, if this needs to be nerfed ill do it in a heartbeat
 				H.revive()
 				H.visible_message(span_warning("[H.name]'s skin takes on a rosy hue as they begin moving. They live again!"), span_userdanger("As your body fills with fresh blood, you feel your limbs once more, accompanied by an insatiable thirst for blood."))
 				bloodpoints = 0
 				return 0
-			else if(bloodbag && bloodbag.blood_volume && (bloodbag.stat || bloodbag.is_bleeding()))
+			else if(bloodbag && bloodbag.get_blood_volume() && (bloodbag.stat || bloodbag.is_bleeding()))
 				if(get_dist(bloodbag, H) <= 1 && bloodbag.z == H.z)
 					var/amt = ((bloodbag.stat * 2) + 2) * power
-					var/excess = max(((min(amt, bloodbag.blood_volume) - (BLOOD_VOLUME_NORMAL - H.blood_volume)) / 2), 0)
-					H.blood_volume = min(H.blood_volume + min(amt, bloodbag.blood_volume), BLOOD_VOLUME_NORMAL)
-					bloodbag.blood_volume = max(bloodbag.blood_volume - amt, 0)
+					var/excess = max(((min(amt, bloodbag.get_blood_volume()) - (BLOOD_VOLUME_NORMAL - H.get_blood_volume())) / 2), 0)
+					H.adjust_blood_volume(min(amt, bloodbag.get_blood_volume()), maximum = BLOOD_VOLUME_NORMAL)
+					bloodbag.adjust_blood_volume(-amt)
 					bloodpoints += max(excess, 0)
 					playsound(bloodbag.loc, 'sound/magic/exit_blood.ogg', 10, 1)
 					bloodbag.visible_message(span_warning("Blood flows from [bloodbag.name]'s wounds into [H.name]'s corpse!"), span_userdanger("Blood flows from your wounds into [H.name]'s corpse!"))
@@ -752,7 +644,7 @@ im not even gonna bother with these for the following symptoms. typed em out, co
 				for(var/mob/living/carbon/human/C in ohearers(min(bloodpoints/4, possibledist), H))
 					if(HAS_TRAIT(C, TRAIT_NOBLOOD) || HAS_TRAIT(C, TRAIT_NO_BLOOD))
 						continue
-					if(C.stat && C.blood_volume && C.get_blood_id() == H.get_blood_id())
+					if(C.stat && C.get_blood_volume() && C.get_blood_reagent() == H.get_blood_reagent())
 						candidates += C
 				for(var/prospect in candidates)
 					candidates[prospect] = 1
@@ -760,7 +652,7 @@ im not even gonna bother with these for the following symptoms. typed em out, co
 						var/mob/living/carbon/human/candidate = prospect
 						candidates[prospect] += (candidate.stat - 1)
 						candidates[prospect] += (3 - get_dist(candidate, H)) * 2
-						candidates[prospect] += round(candidate.blood_volume / 150)
+						candidates[prospect] += round(candidate.get_blood_volume() / 150)
 				bloodbag = pick_weight(candidates) //dont return here
 
 	if(bloodpoints >= maxbloodpoints)
@@ -769,15 +661,15 @@ im not even gonna bother with these for the following symptoms. typed em out, co
 		var/mob/living/carbon/human/H = M
 		if(H.pulling && ishuman(H.pulling)) //grabbing is handled with the disease instead of the component, so the component doesn't have to be processed
 			var/mob/living/carbon/human/C = H.pulling
-			if(!C.is_bleeding() && vampire && C.can_inject() && H.grab_state && C.get_blood_id() == H.get_blood_id() && !(HAS_TRAIT(C, TRAIT_NOBLOOD) || HAS_TRAIT(C, TRAIT_NO_BLOOD)))//aggressive grab as a "vampire" starts the target bleeding
+			if(!C.is_bleeding() && vampire && C.can_inject() && H.grab_state && C.get_blood_reagent() == H.get_blood_reagent() && !(HAS_TRAIT(C, TRAIT_NOBLOOD) || HAS_TRAIT(C, TRAIT_NO_BLOOD)))//aggressive grab as a "vampire" starts the target bleeding
 				C.add_bleeding(BLEED_SURFACE)
 				C.visible_message(span_warning("Wounds open on [C.name]'s skin as [H.name] grips them tightly!"), span_userdanger("You begin bleeding at [H.name]'s touch!"))
-			if(C.blood_volume && C.can_inject() && (C.is_bleeding() && vampire) && C.get_blood_id() == H.get_blood_id() && !(HAS_TRAIT(C, TRAIT_NOBLOOD) || HAS_TRAIT(C, TRAIT_NO_BLOOD)))
+			if(C.get_blood_volume() && C.can_inject() && (C.is_bleeding() && vampire) && C.get_blood_reagent() == H.get_blood_reagent() && !(HAS_TRAIT(C, TRAIT_NOBLOOD) || HAS_TRAIT(C, TRAIT_NO_BLOOD)))
 				var/amt = (H.grab_state + C.stat + 2) * power
-				if(C.blood_volume)
-					var/excess = max(((min(amt, C.blood_volume) - (BLOOD_VOLUME_NORMAL - H.blood_volume)) / 4), 0)
-					H.blood_volume = min(H.blood_volume + min(amt, C.blood_volume), BLOOD_VOLUME_NORMAL)
-					C.blood_volume = max(C.blood_volume - amt, 0)
+				if(C.get_blood_volume())
+					var/excess = max(((min(amt, C.get_blood_volume()) - (BLOOD_VOLUME_NORMAL - H.get_blood_volume())) / 4), 0)
+					H.adjust_blood_volume(min(amt, C.get_blood_volume()), maximum = BLOOD_VOLUME_NORMAL)
+					C.adjust_blood_volume(-amt)
 					gainedpoints = clamp(excess, 0, maxbloodpoints - bloodpoints)
 					C.visible_message(span_warning("Blood flows from [C.name]'s wounds into [H.name]!"), span_userdanger("Blood flows from your wounds into [H.name]!"))
 					playsound(C.loc, 'sound/magic/exit_blood.ogg', 25, 1)
@@ -818,12 +710,12 @@ im not even gonna bother with these for the following symptoms. typed em out, co
 		for(var/mob/living/carbon/human/C in ohearers(1, H))
 			if(HAS_TRAIT(C, TRAIT_NOBLOOD) || HAS_TRAIT(C, TRAIT_NO_BLOOD))
 				continue
-			if((C.pulling && C.pulling == H) || (C.loc == H.loc) && C.is_bleeding() && C.get_blood_id() == H.get_blood_id())
+			if((C.pulling && C.pulling == H) || (C.loc == H.loc) && C.is_bleeding() && C.get_blood_reagent() == H.get_blood_reagent())
 				var/amt = (2 * power)
-				if(C.blood_volume)
-					var/excess = max(((min(amt, C.blood_volume) - (BLOOD_VOLUME_NORMAL - H.blood_volume)) / 4 * power), 0)
-					H.blood_volume = min(H.blood_volume + min(amt, C.blood_volume), BLOOD_VOLUME_NORMAL)
-					C.blood_volume = max(C.blood_volume - amt, 0)
+				if(C.get_blood_volume())
+					var/excess = max(((min(amt, C.get_blood_volume()) - (BLOOD_VOLUME_NORMAL - H.get_blood_volume())) / 4 * power), 0)
+					H.adjust_blood_volume(min(amt, C.get_blood_volume()), maximum = BLOOD_VOLUME_NORMAL)
+					C.adjust_blood_volume(-amt)
 					gainedpoints += clamp(excess, 0, maxbloodpoints - bloodpoints)
 					C.visible_message(span_warning("Blood flows from [C.name]'s wounds into [H.name]!"), span_userdanger("Blood flows from your wounds into [H.name]!"))
 		return clamp(gainedpoints, 0, maxbloodpoints - bloodpoints)
@@ -987,7 +879,7 @@ im not even gonna bother with these for the following symptoms. typed em out, co
 				M.emote("twitch")
 				to_chat(M, span_notice("[pick("You feel energetic!", "You feel well-rested.", "You feel great!")]"))
 		if(4 to 5)
-			M.adjustStaminaLoss((-5 * power), 0)
+			M.stamina.adjust(-(-5 * power))
 			M.set_drowsiness_if_lower(4 SECONDS * power)
 			M.AdjustSleeping(-10 * power)
 			M.AdjustUnconscious(-10 * power)

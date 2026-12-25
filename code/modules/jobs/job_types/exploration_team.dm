@@ -2,7 +2,7 @@
 	title = JOB_NAME_EXPLORATIONCREW
 	description = "Go out into space to complete different missions for loads of cash. Find and deliver back research disks for rare technologies."
 	department_for_prefs = DEPARTMENT_NAME_SCIENCE
-	department_head = list(JOB_NAME_RESEARCHDIRECTOR)
+	department_head_for_prefs = JOB_NAME_RESEARCHDIRECTOR
 	supervisors = "the research director"
 	faction = FACTION_STATION
 	total_positions = 3
@@ -17,7 +17,6 @@
 	outfit = /datum/outfit/job/exploration_crew
 
 	base_access = list(ACCESS_RESEARCH, ACCESS_EXPLORATION, ACCESS_TOX, ACCESS_MECH_SCIENCE)
-	extra_access = list(ACCESS_MAINT_TUNNELS, ACCESS_TOX_STORAGE, ACCESS_XENOBIOLOGY)
 
 	departments_list = list(
 		/datum/department_group/science,

@@ -123,7 +123,7 @@ SELECT p.text, count(*)
 				qdel(query_get_poll_results)
 				return
 			while(query_get_poll_results.NextRow())
-				output += "<tr><td>[query_get_poll_results.item[1]]</td><td>[query_get_poll_results.item[2]]</td></tr>"
+				output += "<tr><td>[html_encode("[query_get_poll_results.item[1]]")]</td><td>[html_encode("[query_get_poll_results.item[2]]")]</td></tr>"
 			qdel(query_get_poll_results)
 		//Provide lists of ckeys and their answers
 		if (POLLTYPE_TEXT)
@@ -145,7 +145,7 @@ SELECT ckey, replytext
 				qdel(query_get_poll_results)
 				return
 			while(query_get_poll_results.NextRow())
-				output += "<tr><td>[query_get_poll_results.item[1]]</td><td>[query_get_poll_results.item[2]]</td></tr>"
+				output += "<tr><td>[html_encode("[query_get_poll_results.item[1]]")]</td><td>[html_encode("[query_get_poll_results.item[2]]")]</td></tr>"
 			qdel(query_get_poll_results)
 		//Show each option, how many times it was rated for each and then the average
 		if (POLLTYPE_RATING)
@@ -165,7 +165,7 @@ SELECT p.text, pv.rating, COUNT(*)
 				qdel(query_get_poll_results)
 				return
 			while(query_get_poll_results.NextRow())
-				output += "<tr><td>[query_get_poll_results.item[1]]</td><td>[query_get_poll_results.item[2]]</td><td>[query_get_poll_results.item[3]]</td></tr>"
+				output += "<tr><td>[html_encode("[query_get_poll_results.item[1]]")]</td><td>[html_encode("[query_get_poll_results.item[2]]")]</td><td>[html_encode("[query_get_poll_results.item[3]]")]</td></tr>"
 			qdel(query_get_poll_results)
 		if (POLLTYPE_IRV)
 			to_chat(usr, span_warning("View results for instant runoff voting is not currently supported."))

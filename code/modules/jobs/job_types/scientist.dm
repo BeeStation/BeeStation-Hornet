@@ -2,7 +2,7 @@
 	title = JOB_NAME_SCIENTIST
 	description = "Engage in Xenobiology, Xenoarchaeology, Nanites, and Toxins; research new technology; and upgrade the machine parts around the station."
 	department_for_prefs = DEPARTMENT_NAME_SCIENCE
-	department_head = list(JOB_NAME_RESEARCHDIRECTOR)
+	department_head_for_prefs = JOB_NAME_RESEARCHDIRECTOR
 	supervisors = "the research director"
 	faction = FACTION_STATION
 	dynamic_spawn_group = JOB_SPAWN_GROUP_DEPARTMENT
@@ -47,16 +47,6 @@
 		JOB_NAME_SCIENTIST,
 		JOB_NAME_ATMOSPHERICTECHNICIAN // thanks to maxcap, they're knowledgeable.
 	)
-
-/datum/job/scientist/get_access()
-	. = ..()
-	LOWPOP_GRANT_ACCESS(JOB_NAME_ROBOTICIST, ACCESS_ROBOTICS)
-	LOWPOP_GRANT_ACCESS(JOB_NAME_EXPLORATIONCREW, ACCESS_EXPLORATION)
-	if (SSjob.initial_players_to_assign < LOWPOP_JOB_LIMIT)
-		. |= ACCESS_TECH_STORAGE
-	if (SSjob.initial_players_to_assign < COMMAND_POPULATION_MINIMUM)
-		. |= ACCESS_RD
-		. |= ACCESS_RD_SERVER
 
 /datum/outfit/job/scientist
 	name = JOB_NAME_SCIENTIST

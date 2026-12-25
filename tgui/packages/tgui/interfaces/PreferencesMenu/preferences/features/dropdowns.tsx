@@ -1,10 +1,16 @@
-import { classes } from 'common/react';
-import { capitalizeFirst } from 'common/string';
 import { ReactNode } from 'react';
-import { Dropdown } from 'tgui-core/components';
+import {
+  Box,
+  Button,
+  Dropdown,
+  Flex,
+  Stack,
+  Tooltip,
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+import { capitalizeFirst } from 'tgui-core/string';
 
 import { sendAct } from '../../../../backend';
-import { Box, Button, Flex, Stack, Tooltip } from '../../../../components';
 import { Feature, FeatureChoicedServerData, FeatureValueProps } from './base';
 
 type DropdownInputProps = FeatureValueProps<
@@ -144,17 +150,19 @@ export const StandardizedChoiceButtons = (props: {
 }) => {
   const { choices, disabled, displayNames, onSetValue, value } = props;
   return (
-    <>
+    <Stack wrap>
       {choices.map((choice) => (
-        <Button
-          key={choice}
-          content={displayNames[choice]}
-          selected={choice === value}
-          disabled={disabled}
-          onClick={() => onSetValue(choice)}
-        />
+        <Stack.Item key={choice}>
+          <Button
+            selected={choice === value}
+            disabled={disabled}
+            onClick={() => onSetValue(choice)}
+          >
+            {displayNames[choice]}
+          </Button>
+        </Stack.Item>
       ))}
-    </>
+    </Stack>
   );
 };
 
@@ -238,7 +246,7 @@ export const StandardizedPalette = (props: {
                   ])}
                   onClick={
                     disabled
-                      ? null
+                      ? undefined
                       : () => onSetValue(hex_values ? safeHex(choice) : choice)
                   }
                   width={height + 'px'}

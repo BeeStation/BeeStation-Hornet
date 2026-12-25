@@ -167,7 +167,7 @@ function PandemicDiseaseDisplay(props) {
                 virus.can_rename ? (
                   <Input
                     value={virus.name}
-                    onChange={(e, value) =>
+                    onBlur={(value) =>
                       act('rename_disease', {
                         index: virus.index,
                         name: value,

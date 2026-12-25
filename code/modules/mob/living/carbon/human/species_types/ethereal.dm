@@ -5,7 +5,7 @@
 	mutantstomach = /obj/item/organ/stomach/electrical/ethereal
 	mutanttongue = /obj/item/organ/tongue/ethereal
 	mutantheart = /obj/item/organ/heart/ethereal
-	exotic_bloodtype = "LE"
+	exotic_bloodtype = BLOOD_TYPE_ETHEREAL
 	siemens_coeff = 0.5 //They thrive on energy
 	inherent_traits = list(
 		TRAIT_MUTANT_COLORS,
@@ -38,6 +38,11 @@
 		BODY_ZONE_R_LEG = /obj/item/bodypart/leg/right/ethereal,
 		BODY_ZONE_CHEST = /obj/item/bodypart/chest/ethereal,
 	)
+
+/datum/species/ethereal/randomize_features()
+	var/list/features = ..()
+	features[FEATURE_MUTANT_COLOR] = GLOB.color_list_ethereal[pick(GLOB.color_list_ethereal)]
+	return features
 
 /datum/species/ethereal/on_species_gain(mob/living/carbon/human/new_ethereal, datum/species/old_species)
 	. = ..()
@@ -119,15 +124,15 @@
 /datum/species/ethereal/get_features()
 	var/list/features = ..()
 
-	features += "feature_ethcolor"
+	features |= "feature_ethcolor"
 
 	return features
 
 /datum/species/ethereal/get_scream_sound(mob/living/carbon/human/ethereal)
 	return pick(
-		'sound/voice/ethereal/ethereal_scream_1.ogg',
-		'sound/voice/ethereal/ethereal_scream_2.ogg',
-		'sound/voice/ethereal/ethereal_scream_3.ogg',
+		'sound/mobs/humanoids/ethereal/ethereal_scream_1.ogg',
+		'sound/mobs/humanoids/ethereal/ethereal_scream_2.ogg',
+		'sound/mobs/humanoids/ethereal/ethereal_scream_3.ogg',
 	)
 
 /datum/species/ethereal/get_species_description()

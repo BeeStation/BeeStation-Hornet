@@ -1,5 +1,13 @@
+import {
+  Box,
+  Button,
+  Dimmer,
+  Icon,
+  Section,
+  Stack,
+} from 'tgui-core/components';
+
 import { useBackend } from '../../backend';
-import { Box, Button, Dimmer, Icon, Section, Stack } from '../../components';
 import { MainData } from './data';
 
 export const InternalDamageToDamagedDesc = {
@@ -35,7 +43,7 @@ export const AlertPane = (props) => {
         (!!overclock_mode || !!can_use_overclock) && (
           <Button
             icon="forward"
-            onClick={() => !!can_use_overclock && act('toggle_overclock')}
+            onClick={() => act('toggle_overclock')}
             color={
               overclock_mode &&
               (overclock_temp_percentage > 1

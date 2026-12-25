@@ -13,10 +13,7 @@
 /obj/item/sequence_scanner{
 	pixel_y = 3
 	},
-/obj/machinery/light/built{
-	icon_state = "tube-empty";
-	dir = 8
-	},
+/obj/machinery/light/built/directional/west,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
 /area/template_noop)
@@ -42,10 +39,7 @@
 /area/template_noop)
 "f" = (
 /obj/structure/table/glass,
-/obj/machinery/light/broken{
-	icon_state = "tube-broken";
-	dir = 4
-	},
+/obj/machinery/light/broken/directional/east,
 /obj/effect/decal/cleanable/dirt,
 /obj/item/stack/sheet/plastic/five,
 /turf/open/floor/plating,

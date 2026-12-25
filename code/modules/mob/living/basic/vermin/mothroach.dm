@@ -5,9 +5,6 @@
 	icon_living = "mothroach"
 	icon_dead = "mothroach_dead"
 	held_state = "mothroach"
-	held_lh = 'icons/mob/pets_held_lh.dmi'
-	held_rh = 'icons/mob/pets_held_rh.dmi'
-	head_icon = 'icons/mob/pets_held.dmi'
 	butcher_results = list(/obj/item/food/meat/slab/mothroach = 3, /obj/item/stack/sheet/animalhide/mothroach = 1)
 	mob_biotypes = MOB_ORGANIC | MOB_BUG
 	mob_size = MOB_SIZE_SMALL
@@ -36,7 +33,7 @@
 
 /mob/living/basic/mothroach/Initialize(mapload)
 	. = ..()
-	AddElement(/datum/element/pet_bonus, "squeaks happily!", emote_sound = 'sound/voice/moth/scream_moth.ogg')
+	AddElement(/datum/element/pet_bonus, "squeaks happily!", emote_sound = 'sound/mobs/humanoids/moth/scream_moth.ogg')
 	add_verb(/mob/living/proc/toggle_resting)
 	ADD_TRAIT(src, TRAIT_VENTCRAWLER_ALWAYS, INNATE_TRAIT)
 

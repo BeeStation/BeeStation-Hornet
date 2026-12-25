@@ -4,10 +4,10 @@
  * @license MIT
  */
 
-import { decodeHtmlEntities } from 'common/string';
+import { Button, Floating, Input, Section, Table } from 'tgui-core/components';
+import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend, useLocalState } from '../backend';
-import { Button, Input, Popper, Section, Table } from '../components';
 import { Window } from '../layouts';
 
 export const RequestManager = (props) => {
@@ -37,7 +37,7 @@ export const RequestManager = (props) => {
   }
 
   return (
-    <Window title="Request Manager" width={575} height={600}>
+    <Window theme="admin" title="Request Manager" width={575} height={600}>
       <Window.Content scrollable>
         <Section
           title="Requests"
@@ -45,7 +45,7 @@ export const RequestManager = (props) => {
             <>
               <Input
                 value={searchText}
-                onInput={(_, value) => setSearchText(value)}
+                onChange={(value) => setSearchText(value)}
                 placeholder={'Search...'}
                 mr={1}
               />
@@ -126,10 +126,6 @@ const RequestControls = (props) => {
 };
 
 const FilterPanel = (_) => {
-  const [filterVisible, setFilterVisible] = useLocalState(
-    'filterVisible',
-    false,
-  );
   const [filteredTypes, setFilteredTypes] = useLocalState(
     'filteredTypes',
     Object.fromEntries(
@@ -138,40 +134,33 @@ const FilterPanel = (_) => {
   );
 
   return (
-    <Popper
+    <Floating
       placement="bottom-end"
-      isOpen={filterVisible}
       content={
-        <div className="RequestManager__filterPanel">
-          <Table width="0">
-            {Object.keys(displayTypeMap).map((type) => {
-              return (
-                <Table.Row className="candystripe" key={type}>
-                  <Table.Cell collapsing>
-                    <RequestType requestType={type} />
-                  </Table.Cell>
-                  <Table.Cell collapsing>
-                    <Button.Checkbox
-                      checked={filteredTypes[type]}
-                      onClick={() => {
-                        filteredTypes[type] = !filteredTypes[type];
-                        setFilteredTypes(filteredTypes);
-                      }}
-                      my={0.25}
-                    />
-                  </Table.Cell>
-                </Table.Row>
-              );
-            })}
-          </Table>
-        </div>
+        <Table width="0" className="RequestManager__filterPanel">
+          {Object.keys(displayTypeMap).map((type) => {
+            return (
+              <Table.Row className="candystripe" key={type}>
+                <Table.Cell collapsing>
+                  <RequestType requestType={type} />
+                </Table.Cell>
+                <Table.Cell collapsing>
+                  <Button.Checkbox
+                    checked={filteredTypes[type]}
+                    onClick={() => {
+                      filteredTypes[type] = !filteredTypes[type];
+                      setFilteredTypes(filteredTypes);
+                    }}
+                    my={0.25}
+                  />
+                </Table.Cell>
+              </Table.Row>
+            );
+          })}
+        </Table>
       }
     >
-      <div>
-        <Button icon="cog" onClick={() => setFilterVisible(!filterVisible)}>
-          Type Filter
-        </Button>
-      </div>
-    </Popper>
+      <Button icon="cog">Type Filter</Button>
+    </Floating>
   );
 };

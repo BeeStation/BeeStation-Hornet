@@ -131,7 +131,7 @@
 /turf/open/floor/iron/white,
 /area/station/medical/pharmacy)
 "cc" = (
-/mob/living/simple_animal/slime,
+/mob/living/basic/slime,
 /turf/open/floor/iron/grid/steel,
 /area/station/science/xenobiology)
 "ck" = (
@@ -174,7 +174,7 @@
 /mob/living/simple_animal/bot/cleanbot/larry{
 	on = 0
 	},
-/mob/living/simple_animal/butterfly{
+/mob/living/basic/butterfly{
 	name = "Lisa, PsyD"
 	},
 /turf/open/floor/iron/white,
@@ -446,7 +446,7 @@
 "jF" = (
 /obj/effect/turf_decal/tile/green/fourcorners/contrasted,
 /mob/living/carbon/monkey,
-/mob/living/simple_animal/pet/hamster/vector{
+/mob/living/basic/pet/hamster/vector{
 	pixel_x = 1;
 	pixel_y = 10
 	},
@@ -516,10 +516,6 @@
 /obj/effect/landmark/start/assistant,
 /turf/open/floor/iron,
 /area/station/commons/dorms)
-"lh" = (
-/obj/machinery/status_display/shuttle,
-/turf/open/floor/iron,
-/area/misc/space)
 "lt" = (
 /turf/open/floor/engine,
 /area/station/science/mixing)
@@ -767,7 +763,7 @@
 	},
 /area/misc/space)
 "qD" = (
-/mob/living/simple_animal/pet/fox/Renault{
+/mob/living/basic/pet/fox/renault{
 	density = 0;
 	dir = 8;
 	pixel_y = 10
@@ -833,7 +829,7 @@
 	home_destination = "QM #2";
 	suffix = "#2"
 	},
-/mob/living/simple_animal/sloth/citrus{
+/mob/living/basic/sloth/citrus{
 	density = 0
 	},
 /turf/open/floor/iron/sepia,
@@ -1219,9 +1215,8 @@
 /area/misc/space)
 "Co" = (
 /obj/effect/decal/cleanable/cobweb,
-/obj/machinery/light/small{
-	brightness = 3;
-	dir = 8
+/obj/machinery/light/small/directional/west{
+	brightness = 3
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/glass,
@@ -1244,9 +1239,7 @@
 /turf/open/floor/iron,
 /area/misc/space)
 "CT" = (
-/mob/living/simple_animal/hostile/retaliate/goat{
-	name = "Pete"
-	},
+/mob/living/basic/goat/pete,
 /turf/open/floor/iron/freezer,
 /area/station/ai_monitored/turret_protected/ai)
 "De" = (
@@ -1302,9 +1295,7 @@
 /turf/open/floor/iron/cafeteria_red,
 /area/station/service/bar)
 "Ec" = (
-/obj/structure/extinguisher_cabinet{
-	pixel_y = -32
-	},
+/obj/structure/extinguisher_cabinet/directional/south,
 /obj/machinery/vending/wallmed{
 	pixel_y = 32
 	},
@@ -1630,11 +1621,9 @@
 /obj/machinery/newscaster{
 	pixel_y = 33
 	},
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/machinery/airalarm/directional/south,
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /turf/open/floor/iron/goonplaque,
 /area/misc/space)
 "Mb" = (
@@ -2163,7 +2152,7 @@
 /area/misc/space)
 "Wp" = (
 /mob/living/carbon/monkey/punpun,
-/mob/living/simple_animal/chicken{
+/mob/living/basic/chicken{
 	name = "Kentucky";
 	real_name = "Kentucky"
 	},
@@ -2890,7 +2879,7 @@ Km
 FA
 FA
 FA
-lh
+aL
 rq
 CS
 Kg

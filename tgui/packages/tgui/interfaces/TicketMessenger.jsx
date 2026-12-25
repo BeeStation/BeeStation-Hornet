@@ -1,8 +1,4 @@
-import { round } from 'common/math';
-import { decodeHtmlEntities } from 'common/string';
 import { Component, createRef } from 'react';
-
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
@@ -10,9 +6,12 @@ import {
   Section,
   Stack,
   Table,
-  TextArea,
-} from '../components';
-import { ButtonConfirm } from '../components/Button';
+} from 'tgui-core/components';
+import { round } from 'tgui-core/math';
+import { decodeHtmlEntities } from 'tgui-core/string';
+
+import { useBackend } from '../backend';
+import { TextArea } from '../components';
 import { Window } from '../layouts';
 
 export const TicketMessenger = (props) => {
@@ -68,7 +67,7 @@ export const TicketActionBar = (props) => {
       </Box>
       <Box inline>&nbsp;|&nbsp;</Box>
       <Box inline bold>
-        Opened {round((world_time - time_opened) / 600)} minutes ago
+        Opened {round((world_time - time_opened) / 600, 0)} minutes ago
       </Box>
       <Box inline>
         &nbsp;|&nbsp;
@@ -116,15 +115,15 @@ export const TicketClosureStates = ({ admin }) => {
   const { act } = useBackend();
   return (
     <Box inline>
-      <ButtonConfirm content="REJT" onClick={() => act('reject')} />
+      <Button.Confirm content="REJT" onClick={() => act('reject')} />
       {admin ? (
         <>
-          <ButtonConfirm content="IC" onClick={() => act('markic')} />
-          <ButtonConfirm content="CLOSE" onClick={() => act('close')} />
+          <Button.Confirm content="IC" onClick={() => act('markic')} />
+          <Button.Confirm content="CLOSE" onClick={() => act('close')} />
         </>
       ) : null}
       <Button content="RSLVE" onClick={() => act('resolve')} />
-      <ButtonConfirm
+      <Button.Confirm
         content={admin ? 'MHELP' : 'AHELP'}
         onClick={() => act(`${admin ? 'mentor' : 'admin'}help`)}
       />
@@ -147,10 +146,9 @@ export const TicketChatWindow = (_) => {
         <TextArea
           fluid
           selfClear
-          scrollbar
           height="100%"
-          placeholder="Message... (Shift+Enter for a new line)"
-          onEnter={(e, value) => act('sendpm', { text: value })}
+          placeholder="Message... "
+          onEnter={(value) => act('sendpm', { text: value })}
         />
       </Stack.Item>
     </Stack>
@@ -182,7 +180,7 @@ class TicketMessages extends Component {
     return (
       <>
         {messages.map((message) => (
-          <Section independent key={message.time}>
+          <Section className="Section--independent" key={message.time}>
             <Table.Row>
               <Table.Cell>{message.time}</Table.Cell>
               <Table.Cell color={message.color}>

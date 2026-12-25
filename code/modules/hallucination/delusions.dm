@@ -1,6 +1,6 @@
 /// A hallucination that makes us and (possibly) other people look like something else.
 /datum/hallucination/delusion
-	abstract_hallucination_parent = /datum/hallucination/delusion
+	abstract_type = /datum/hallucination/delusion
 
 	/// The duration of the delusions
 	var/duration = 30 SECONDS
@@ -129,7 +129,7 @@
 	return ..()
 
 /datum/hallucination/delusion/preset
-	abstract_hallucination_parent = /datum/hallucination/delusion/preset
+	abstract_type = /datum/hallucination/delusion/preset
 	random_hallucination_weight = 2
 
 /datum/hallucination/delusion/preset/nothing
@@ -152,12 +152,12 @@
 	return ..()
 
 /datum/hallucination/delusion/preset/corgi
-	delusion_icon_file = 'icons/mob/pets.dmi'
+	delusion_icon_file = 'icons/mob/simple/pets.dmi'
 	delusion_icon_state = "corgi"
 	delusion_name = "corgi"
 
 /datum/hallucination/delusion/preset/carp
-	delusion_icon_file = 'icons/mob/carp.dmi'
+	delusion_icon_file = 'icons/mob/simple/carp.dmi'
 	delusion_icon_state = "carp"
 	delusion_name = "carp"
 
@@ -184,4 +184,4 @@
 
 /datum/hallucination/delusion/preset/cyborg/make_delusion_image(mob/over_who)
 	. = ..()
-	hallucinator.playsound_local(get_turf(over_who), 'sound/voice/liveagain.ogg', 75, TRUE)
+	hallucinator.playsound_local(get_turf(over_who), 'sound/mobs/non-humanoids/cyborg/liveagain.ogg', 75, TRUE)

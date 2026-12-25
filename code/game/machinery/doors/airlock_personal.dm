@@ -14,7 +14,7 @@
 	var/obj/item/card/id/I = W.GetID()
 	if(!istype(I) || !I.electric) // We're ignoring paper slips for obvious reasons
 		return ..()
-	if((ACCESS_CAPTAIN in I.access) && registered_name)
+	if((ACCESS_CAPTAIN in I.GetAccess()) && registered_name)
 		registered_name = null
 		balloon_alert_to_viewers("<font color='#ec8907'>Warning!</font> ID registry <font color='#ad3098'>purged!</font>")
 		to_chat(user, "The airlock beeps confusingly as it forgets its owner.")
@@ -42,7 +42,7 @@
 	if(!registered_name)
 		registered_name = I.registered_name
 		desc = "Owned by [registered_name]."
-		playsound(src, 'sound/machines/terminal_success.ogg', 50)
+		playsound(src, 'sound/machines/terminal/terminal_success.ogg', 50)
 		balloon_alert_to_viewers("ID registered! Welcome <font color='#ffea2d'>[registered_name]</font>!")
 		to_chat(user, "The airlock beeps happily and recognizes <b>[registered_name]</b> as its owner.")
 		return

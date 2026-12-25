@@ -1,7 +1,7 @@
-import { classes } from 'common/react';
+import { Box, Button, Flex, Section } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 
 import { useBackend, useSharedState } from '../backend';
-import { Box, Button, Flex, Section } from '../components';
 import { Window } from '../layouts';
 
 type ToolSelectionData = {

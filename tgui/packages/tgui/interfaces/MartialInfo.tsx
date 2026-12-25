@@ -1,5 +1,6 @@
+import { BlockQuote, Stack } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { BlockQuote, Stack } from '../components';
 import { Window } from '../layouts';
 
 const goodstyle = {

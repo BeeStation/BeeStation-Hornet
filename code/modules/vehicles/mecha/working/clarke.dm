@@ -9,7 +9,7 @@
 	movedelay = 1.25
 	resistance_flags = LAVA_PROOF | FIRE_PROOF | ACID_PROOF
 	lights_power = 7
-	step_energy_drain = 12 //slightly higher energy drain since you movin those wheels FAST
+	step_energy_drain = 120 WATT //slightly higher energy drain since you movin those wheels FAST
 	armor_type = /datum/armor/mecha_clarke
 	equip_by_category = list(
 		MECHA_L_ARM = null,
@@ -89,6 +89,8 @@
 		movedelay = slow_pressure_step_in
 		for(var/obj/item/mecha_parts/mecha_equipment/drill/drill in flat_equipment)
 			drill.equip_cooldown = initial(drill.equip_cooldown)
+	if(overclock_mode)
+		movedelay /= overclock_coeff
 
 //Ore Box Controls
 

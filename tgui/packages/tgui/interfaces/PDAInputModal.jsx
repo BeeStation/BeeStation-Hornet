@@ -1,5 +1,7 @@
+import { Box, Button, Flex, Input } from 'tgui-core/components';
+
 import { useBackend } from '../backend';
-import { Box, Button, Flex, Input, TextArea } from '../components';
+import { TextArea } from '../components';
 import { Window } from '../layouts';
 
 export const PDAInputModal = (props) => {
@@ -35,7 +37,8 @@ export const PDAInputModal = (props) => {
             value={name}
             maxLength={32}
             fluid
-            onInput={(_, value) => act('set_name', { value })}
+            expensive
+            onChange={(value) => act('set_name', { value })}
           />
         </Box>
         <Box mt={1}>
@@ -46,7 +49,8 @@ export const PDAInputModal = (props) => {
             value={job}
             maxLength={16}
             fluid
-            onInput={(_, value) => act('set_job', { value })}
+            expensive
+            onChange={(value) => act('set_job', { value })}
           />
         </Box>
         <Box mt={1}>
@@ -71,7 +75,8 @@ export const PDAInputModal = (props) => {
             maxLength={1024}
             fluid
             height="60px"
-            onInput={(_, value) => act('set_message', { value })}
+            expensive
+            onChange={(value) => act('set_message', { value })}
           />
         </Box>
         <Flex

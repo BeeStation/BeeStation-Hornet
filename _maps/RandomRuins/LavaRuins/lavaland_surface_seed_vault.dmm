@@ -6,7 +6,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/oil,
+/obj/effect/decal/cleanable/blood/oil,
 /turf/open/floor/plating,
 /area/ruin/powered/seedvault)
 "aj" = (
@@ -32,7 +32,7 @@
 /area/ruin/powered/seedvault)
 "aY" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /turf/open/floor/grass,
 /area/ruin/powered/seedvault)
 "bm" = (
@@ -134,9 +134,7 @@
 /obj/item/storage/box/disks_plantgene,
 /obj/item/storage/box/disks_plantgene,
 /obj/effect/decal/cleanable/cobweb,
-/obj/structure/sign/poster/contraband/kudzu{
-	pixel_y = 32
-	},
+/obj/structure/sign/poster/contraband/kudzu/directional/north,
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "is" = (
@@ -158,14 +156,12 @@
 /area/ruin/powered/seedvault)
 "ja" = (
 /obj/structure/chair/office,
-/obj/structure/sign/warning/vacuum{
-	pixel_x = 33
-	},
 /obj/machinery/button/door{
 	id = "lifebring4";
 	pixel_y = -25;
 	pixel_x = 25
 	},
+/obj/structure/sign/warning/vacuum/directional/east,
 /turf/open/floor/grass,
 /area/ruin/powered/seedvault)
 "ji" = (
@@ -347,9 +343,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/blood/old,
-/obj/machinery/light/small/broken{
-	dir = 8
-	},
+/obj/machinery/light/small/broken/directional/west,
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "sn" = (
@@ -367,9 +361,7 @@
 	pixel_x = -5;
 	pixel_y = -2
 	},
-/obj/machinery/light/broken{
-	dir = 4
-	},
+/obj/machinery/light/broken/directional/east,
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "sG" = (
@@ -420,9 +412,7 @@
 /obj/item/pickaxe,
 /obj/item/pickaxe,
 /obj/structure/rack,
-/obj/machinery/light/small/broken{
-	dir = 1
-	},
+/obj/machinery/light/small/broken/directional/north,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/plating,
 /area/ruin/powered/seedvault)
@@ -440,7 +430,7 @@
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "xB" = (
-/obj/machinery/light/broken,
+/obj/machinery/light/broken/directional/south,
 /obj/structure/closet/crate/hydroponics,
 /obj/item/melee/flyswatter,
 /obj/item/honey_frame,
@@ -505,9 +495,7 @@
 "zb" = (
 /obj/effect/mob_spawn/human/seed_vault,
 /obj/effect/turf_decal/box,
-/obj/machinery/light{
-	dir = 4
-	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/pod/light,
 /area/ruin/powered/seedvault)
 "zr" = (
@@ -644,14 +632,10 @@
 /turf/template_noop/closed,
 /area/lavaland/surface/outdoors)
 "Gm" = (
-/obj/machinery/light/small{
-	dir = 1
-	},
+/obj/machinery/light/small/directional/north,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/item/tank/internals/emergency_oxygen{
 	pixel_x = -2
 	},
@@ -681,9 +665,7 @@
 /turf/template_noop/open,
 /area/lavaland/surface/outdoors)
 "Ih" = (
-/obj/machinery/light/broken{
-	dir = 8
-	},
+/obj/machinery/light/broken/directional/west,
 /obj/structure/table,
 /obj/item/gun/energy/floragun,
 /obj/item/gun/energy/floragun{
@@ -718,23 +700,16 @@
 /turf/open/floor/grass,
 /area/lavaland/surface/outdoors)
 "IL" = (
-/obj/machinery/light,
+/obj/machinery/light/directional/south,
 /obj/machinery/vending/hydronutrients,
 /obj/effect/turf_decal/bot,
-/obj/structure/sign/poster/contraband/smoke{
-	pixel_y = -32
-	},
+/obj/structure/sign/poster/contraband/smoke/directional/south,
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "Jg" = (
-/obj/machinery/light/broken{
-	dir = 8
-	},
+/obj/machinery/light/broken/directional/west,
 /obj/machinery/chem_master/condimaster,
-/obj/structure/sign/poster/ripped{
-	pixel_x = -32;
-	pixel_y = 1
-	},
+/obj/structure/sign/poster/ripped/directional/west,
 /turf/open/floor/grass,
 /area/ruin/powered/seedvault)
 "Jr" = (
@@ -743,9 +718,7 @@
 /area/ruin/powered/seedvault)
 "JD" = (
 /obj/item/kirbyplants,
-/obj/machinery/light/broken{
-	dir = 4
-	},
+/obj/machinery/light/broken/directional/east,
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "JM" = (
@@ -810,7 +783,7 @@
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "Lb" = (
-/obj/machinery/light/broken,
+/obj/machinery/light/broken/directional/south,
 /obj/machinery/chem_dispenser/mutagensaltpeter,
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
@@ -982,7 +955,7 @@
 /turf/open/floor/grass,
 /area/ruin/powered/seedvault)
 "PU" = (
-/obj/machinery/light/small,
+/obj/machinery/light/small/directional/south,
 /obj/structure/table,
 /obj/item/circuitboard/machine/plantgenes{
 	pixel_x = -6;
@@ -1082,27 +1055,19 @@
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "SC" = (
-/obj/machinery/light/broken{
-	dir = 1
-	},
+/obj/machinery/light/broken/directional/north,
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /turf/open/floor/grass,
 /area/ruin/powered/seedvault)
 "SK" = (
-/obj/machinery/light{
-	dir = 1
-	},
+/obj/machinery/light/directional/north,
 /obj/structure/table/wood,
 /obj/machinery/plantgenes/seedvault{
 	pixel_y = 6
 	},
-/obj/structure/extinguisher_cabinet{
-	pixel_y = 32
-	},
+/obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "Tk" = (
@@ -1137,9 +1102,7 @@
 /obj/machinery/atmospherics/components/binary/valve,
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/light/small/broken{
-	dir = 8
-	},
+/obj/machinery/light/small/broken/directional/west,
 /turf/open/floor/plating,
 /area/ruin/powered/seedvault)
 "UB" = (
@@ -1186,9 +1149,7 @@
 	pixel_x = 10;
 	pixel_y = 14
 	},
-/obj/machinery/light/broken{
-	dir = 4
-	},
+/obj/machinery/light/broken/directional/east,
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "Wm" = (
@@ -1228,9 +1189,7 @@
 /turf/open/floor/pod,
 /area/ruin/powered/seedvault)
 "Zi" = (
-/obj/machinery/light/broken{
-	dir = 1
-	},
+/obj/machinery/light/broken/directional/north,
 /obj/structure/closet/crate/hydroponics,
 /obj/item/melee/flyswatter,
 /obj/item/honey_frame,
@@ -1255,14 +1214,12 @@
 "ZS" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/flora/ausbushes/ppflowers,
-/obj/structure/sign/warning/vacuum{
-	pixel_x = 33
-	},
 /obj/machinery/button/door{
 	id = "lifebring5";
 	pixel_y = 25;
 	pixel_x = 25
 	},
+/obj/structure/sign/warning/vacuum/directional/east,
 /turf/open/floor/grass,
 /area/ruin/powered/seedvault)
 

@@ -1,4 +1,3 @@
-import { useBackend } from '../backend';
 import {
   Button,
   Flex,
@@ -6,7 +5,9 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from '../components';
+} from 'tgui-core/components';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 type Tdata = {
   network_id: string;
@@ -36,7 +37,7 @@ export const Telemonitor = (props) => {
             value={data.network_id}
             placeholder={`network id`}
             width="100%"
-            onChange={(e, value) =>
+            onBlur={(value) =>
               act('change_network', {
                 network_name: value,
               })

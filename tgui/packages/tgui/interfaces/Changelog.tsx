@@ -1,20 +1,20 @@
-import { classes } from 'common/react';
 import dateformat from 'dateformat';
 import yaml from 'js-yaml';
 import { Component, Fragment } from 'react';
-import { Dropdown } from 'tgui-core/components';
-
-import { resolveAsset } from '../assets';
-import { useBackend } from '../backend';
 import {
   Box,
   Button,
   Collapsible,
+  Dropdown,
   Icon,
   Section,
   Stack,
   Table,
-} from '../components';
+} from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+
+import { resolveAsset } from '../assets';
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 const icons = {
@@ -43,6 +43,7 @@ const icons = {
   tweak: { icon: 'wrench', color: 'green' },
   unknown: { icon: 'info-circle', color: 'label' },
   wip: { icon: 'hammer', color: 'orange' },
+  github: { icon: 'code-pull-request', color: 'purple' },
 };
 
 type ChangelogEntry = Record<string, Record<string, ChangeEntry[]>>;
@@ -61,7 +62,7 @@ type ChangelogData = {
   testmerges?: Testmerge[];
 };
 
-const ChangeRow = (props: { kind: string; content: string }, _context) => {
+const ChangeRow = (props: { kind: string; content: string }) => {
   return (
     <Table.Row>
       <Table.Cell
@@ -81,7 +82,7 @@ const ChangeRow = (props: { kind: string; content: string }, _context) => {
   );
 };
 
-const Header = (props: { dropdown: any }, _context) => {
+const Header = (props: { dropdown: any }) => {
   return (
     <Section>
       <h1>BeeStation</h1>
@@ -121,7 +122,7 @@ const Header = (props: { dropdown: any }, _context) => {
   );
 };
 
-const Footer = (props: { dropdown: any }, _context) => {
+const Footer = (props: { dropdown: any }) => {
   return (
     <Section>
       {props.dropdown}
@@ -442,7 +443,7 @@ export class Changelog extends Component {
     return (
       <Window
         title="Changelog"
-        theme="generic"
+        theme="generic-yellow"
         width={testmerges?.length ? 1000 : 675}
         height={650}
       >

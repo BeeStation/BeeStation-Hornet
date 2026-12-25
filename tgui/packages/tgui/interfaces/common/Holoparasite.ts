@@ -1,5 +1,5 @@
-import { BooleanLike } from 'common/react';
 import { sortBy } from 'es-toolkit';
+import { BooleanLike } from 'tgui-core/react';
 
 export type StatThreshold = {
   /**

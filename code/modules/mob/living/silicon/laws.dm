@@ -7,8 +7,9 @@
 
 /mob/living/silicon/proc/deadchat_lawchange()
 	var/list/the_laws = laws.get_law_list(include_zeroth = TRUE)
-	var/lawtext = the_laws.Join("<br/>")
-	deadchat_broadcast("'s <b>laws were changed.</b> <a href='byond://?src=[REF(src)]&printlawtext=[rustg_url_encode(lawtext)]'>View</a>", span_name("[src]"), follow_target=src, message_type=DEADCHAT_LAWCHANGE)
+	var/lawtext_key = GUID()
+	LAZYSET(lawchange_texts, lawtext_key, the_laws.Join("<br/>"))
+	deadchat_broadcast("'s <b>laws were changed.</b> <a href='byond://?src=[REF(src)]&printlawtext=[rustg_url_encode(lawtext_key)]'>View</a>", span_name("[src]"), follow_target=src, message_type=DEADCHAT_LAWCHANGE)
 
 /mob/living/silicon/proc/post_lawchange(announce = TRUE)
 	throw_alert("newlaw", /atom/movable/screen/alert/newlaw)

@@ -1,11 +1,6 @@
-import { toFixed } from 'common/math';
-import { classes } from 'common/react';
 import { storage } from 'common/storage';
 import { multiline } from 'common/string';
-import { createUuid } from 'common/uuid';
 import { Component, Fragment } from 'react';
-
-import { useBackend, useLocalState } from '../backend';
 import {
   Box,
   Button,
@@ -17,7 +12,12 @@ import {
   NumberInput,
   Section,
   Stack,
-} from '../components';
+} from 'tgui-core/components';
+import { toFixed } from 'tgui-core/math';
+import { classes } from 'tgui-core/react';
+import { createUuid } from 'tgui-core/uuid';
+
+import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 
 const pod_grey = {
@@ -925,11 +925,11 @@ class PresetsPage extends Component {
             />
             <Input
               inline
-              autofocus
+              autoFocus
               placeholder="Preset Name"
-              onChange={(e, value) => setText(value)}
+              onChange={(value) => setText(value)}
             />
-            <Divider horizontal />
+            <Divider />
           </>
         )}
         {(!presets || presets.length === 0) && (
@@ -1130,7 +1130,7 @@ const Timing = (props) => {
       <DelayHelper delay_list={DELAYS} />
       {(data.custom_rev_delay && (
         <>
-          <Divider horizontal />
+          <Divider />
           <DelayHelper delay_list={REV_DELAYS} reverse />
         </>
       )) ||
@@ -1163,7 +1163,8 @@ const DelayHelper = (props) => {
                 ? 'orange'
                 : 'default'
             }
-            onDrag={(e, value) => {
+            tickWhileDragging
+            onChange={(e, value) => {
               act('editTiming', {
                 timer: '' + (i + 1),
                 value: Math.max(value, 0),

@@ -97,7 +97,6 @@
 			var/static/list/majoreffectivesymptoms = list(
 				/datum/symptom/heal/coma,
 				/datum/symptom/EMP,
-				/datum/symptom/growth,
 				/datum/symptom/vampirism,
 				/datum/symptom/braindamage,
 				/datum/symptom/asphyxiation,

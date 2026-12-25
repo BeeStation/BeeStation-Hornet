@@ -326,12 +326,13 @@
 	max_demand = 10
 
 /obj/item/reagent_containers/cup/glass/waterbottle/relic/Initialize(mapload)
-	var/reagents = volume
+	var/space_left = volume
 	while(reagents)
-		var/newreagent = rand(1, min(reagents, 30))
-		list_reagents += list(get_random_reagent_id(CHEMICAL_RNG_FUN) = newreagent)
-		reagents -= newreagent
-	. = ..()
+		var/random_reagent = get_random_reagent_id(CHEMICAL_RNG_FUN)
+		var/random_amount = rand(1, min(space_left, 30))
+		list_reagents[random_reagent] += random_amount
+		space_left -= random_amount
+	return ..()
 
 //Red/Blue Cubes
 /obj/item/warp_cube
@@ -413,7 +414,7 @@
 	inhand_icon_state = "chain"
 	lefthand_file = 'icons/mob/inhands/weapons/melee_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/melee_righthand.dmi'
-	fire_sound = 'sound/weapons/batonextend.ogg'
+	fire_sound = 'sound/items/baton/batonextend.ogg'
 	max_charges = 1
 	item_flags = NEEDS_PERMIT | ISWEAPON
 	sharpness = SHARP
@@ -635,23 +636,24 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/shared_storage/blue)
 	reagent_state = LIQUID
 	process_flags = ORGANIC | SYNTHETIC
 	color = "#FFEBEB"
-	chemical_flags = CHEMICAL_RNG_FUN | CHEMICAL_RNG_BOTANY
+	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
+	randomized_spawns = CHEMICAL_RNG_FUN | CHEMICAL_RNG_BOTANY
 
-/datum/reagent/flightpotion/expose_mob(mob/living/M, method=TOUCH, reac_volume, show_message = 1)
+/datum/reagent/flightpotion/expose_mob(mob/living/M, methods=TOUCH, reac_volume, show_message = 1)
+	. = ..()
 	if(iscarbon(M) && M.stat != DEAD)
 		var/mob/living/carbon/C = M
 		var/holycheck = ishumanbasic(C)
 		if(reac_volume < 5) // implying xenohumans are holy //as with all things,
-			if(method == INGEST && show_message)
+			if((methods & INGEST) && show_message)
 				to_chat(C, span_notice("<i>You feel nothing but a terrible aftertaste.</i>"))
-			return ..()
+			return
 		if(ishuman(C))
 			var/mob/living/carbon/human/H = C
-			var/obj/item/organ/wings/wings = H.get_organ_slot(ORGAN_SLOT_WINGS)
+			var/obj/item/organ/wings/wings = H.get_organ_slot(ORGAN_SLOT_EXTERNAL_WINGS)
 			if(H.get_organ_by_type(/obj/item/organ/wings))
 				if(wings.flight_level <= WINGS_FLIGHTLESS)
-					wings.flight_level += 1 //upgrade the flight level
-					wings.Refresh(H) //they need to insert to get the flight emote
+					wings.set_flight(H, wings.flight_level + 1)
 			else
 				if(H.mob_biotypes & MOB_ROBOTIC)
 					var/obj/item/organ/wings/cybernetic/newwings = new()
@@ -669,7 +671,6 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/shared_storage/blue)
 		if(holycheck)
 			to_chat(C, span_notice("You feel blessed!"))
 			C.AddComponent(/datum/component/anti_magic, SPECIES_TRAIT, MAGIC_RESISTANCE_HOLY)
-	..()
 
 
 /obj/item/jacobs_ladder
@@ -1030,18 +1031,17 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/shared_storage/blue)
 				"body_size" = "Normal",
 				"mcolor" = "#A02720",
 				"tail_lizard" = "Dark Tiger",
-				"tail_human" = "None",
+				FEATURE_TAIL_CAT = "None",
 				"snout" = "Sharp",
 				"horns" = "Curled",
 				"ears" = "None",
 				"wings" = "None",
 				"frills" = "None",
 				"spines" = "Long",
-				"body_markings" = "Dark Tiger Body",
+				FEATURE_LIZARD_MARKINGS = "Dark Tiger Body",
 				"legs" = DIGITIGRADE_LEGS,
 			)
-			H.eye_color_left = "#FEE5A3"
-			H.eye_color_right = "#FEE5A3"
+			H.set_eye_color("#FEE5A3")
 			H.set_species(/datum/species/lizard)
 		if(2)
 			to_chat(user, span_danger("Your flesh begins to melt! Miraculously, you seem fine otherwise."))
@@ -1170,7 +1170,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/shared_storage/blue)
 		var/obj/effect/mine/pickup/bloodbath/B = new(H)
 		INVOKE_ASYNC(B, TYPE_PROC_REF(/obj/effect/mine/pickup/bloodbath, mineEffect), H)
 	to_chat(user, span_notice("You shatter the bottle!"))
-	playsound(user.loc, 'sound/effects/glassbr1.ogg', 100, 1)
+	playsound(user.loc, 'sound/effects/glass/glassbr1.ogg', 100, 1)
 	message_admins(span_adminnotice("[ADMIN_LOOKUPFLW(user)] has activated a bottle of mayhem!"))
 	log_combat(user, null, "activated a bottle of mayhem", src)
 	qdel(src)

@@ -2,7 +2,7 @@
 	title = JOB_NAME_JANITOR
 	description = "Clean up vomit, trash, and other messes around the station. Put down signs to warn people of slipping hazards, and eradicate rodents when you find them. Keep the station clean and tidy."
 	department_for_prefs = DEPARTMENT_NAME_SERVICE
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_HEADOFPERSONNEL
 	supervisors = "the head of personnel"
 	faction = FACTION_STATION
 	total_positions = 2
@@ -17,7 +17,6 @@
 		ACCESS_MINERAL_STOREROOM,
 		ACCESS_SERVICE,
 	)
-	extra_access = list()
 
 	departments_list = list(
 		/datum/department_group/service,

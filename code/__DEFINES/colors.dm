@@ -48,6 +48,7 @@
 #define COLOR_SECURITY_RED "#CB0000"
 #define COLOR_VIVID_RED "#FF3232"
 #define COLOR_SOFT_RED "#FA8282"
+#define COLOR_CULT_RED "#960000"
 
 #define COLOR_YELLOW "#FFFF00"
 #define COLOR_VIVID_YELLOW "#FBFF23"
@@ -74,10 +75,14 @@
 #define COLOR_BLUE_GRAY "#75A2BB"
 
 ///Colors for blood greyscale sprites
-#define BLOOD_COLOR_RED "#CC0000"
+#define BLOOD_COLOR_RED "#AA1010"
 #define BLOOD_COLOR_LIZARD "#009696"
 #define BLOOD_COLOR_ETHEREAL "#7fff7f"
 #define BLOOD_COLOR_SYNTHETIC "#dddeff"
+#define BLOOD_COLOR_XENO "#96BB00"
+#define BLOOD_COLOR_OIL "#2C2C2C"
+#define BLOOD_COLOR_BLACK "#1F1A00"
+#define BLOOD_COLOR_DRIED "#370404" // Not to be used normally, only exists for mapper convinience
 
 /// Starlight!
 #define COLOR_STARLIGHT "#8589fa"
@@ -274,6 +279,33 @@ GLOBAL_LIST_INIT(color_list_rainbow, list(
 #define CL_MATRIX_CB 19
 #define CL_MATRIX_CA 20
 
+#define COLOR_SLIME_ADAMANTINE "#135f49"
+#define COLOR_SLIME_BLACK "#3b3b3b"
+#define COLOR_SLIME_BLUE "#19ffff"
+#define COLOR_SLIME_BLUESPACE "#ebebeb"
+#define COLOR_SLIME_CERULEAN "#5783aa"
+#define COLOR_SLIME_COBALT "#4343a1"
+#define COLOR_SLIME_CRIMSON "#602424"
+#define COLOR_SLIME_DARK_BLUE "#2e9dff"
+#define COLOR_SLIME_DARK_GREEN "#178036"
+#define COLOR_SLIME_DARK_GREY "#575757"
+#define COLOR_SLIME_DARK_PURPLE "#9948f7"
+#define COLOR_SLIME_GOLD "#c38b07"
+#define COLOR_SLIME_GREEN "#07f024"
+#define COLOR_SLIME_GREY "#c2c2c2"
+#define COLOR_SLIME_LIGHT_PINK "#ffe1fa"
+#define COLOR_SLIME_METAL "#676767"
+#define COLOR_SLIME_OIL "#242424"
+#define COLOR_SLIME_ORANGE "#ffb445"
+#define COLOR_SLIME_PINK "#fe5bbd"
+#define COLOR_SLIME_PURPLE "#d138ff"
+#define COLOR_SLIME_PYRITE "#ffc427"
+#define COLOR_SLIME_RAINBOW COLOR_SLIME_GREY // only for consistency
+#define COLOR_SLIME_RED "#fb4848"
+#define COLOR_SLIME_SEPIA "#9b8a7a"
+#define COLOR_SLIME_SILVER "#dadada"
+#define COLOR_SLIME_YELLOW "#fff419"
+
 #define COLOR_GNOME_RED_ONE "#f10b0b"
 #define COLOR_GNOME_RED_TWO "#bc5347"
 #define COLOR_GNOME_RED_THREE "#b40f1a"
@@ -300,6 +332,7 @@ GLOBAL_LIST_INIT(color_list_rainbow, list(
 #define EYE_COLOR_ORGAN_PRIORITY 1
 #define EYE_COLOR_SPECIES_PRIORITY 10
 #define EYE_COLOR_WEED_PRIORITY 20
-#define EYE_COLOR_CULT_PRIORITY 30
+#define EYE_COLOR_HUD_PRIORITY 30
+#define EYE_COLOR_CULT_PRIORITY 40
 
 #define HUSK_COLOR_TONE rgb(96, 88, 80)

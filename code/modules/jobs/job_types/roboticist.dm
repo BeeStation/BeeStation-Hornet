@@ -2,7 +2,7 @@
 	title = JOB_NAME_ROBOTICIST
 	description = "Create bots and utility mechs for helping out around the station. Construct war machines by the request of the Captain or Head of Security. Make new Cyborgs, give augmentations and implants to crew members."
 	department_for_prefs = DEPARTMENT_NAME_SCIENCE
-	department_head = list(JOB_NAME_RESEARCHDIRECTOR)
+	department_head_for_prefs = JOB_NAME_RESEARCHDIRECTOR
 	faction = FACTION_STATION
 	total_positions = 2
 	supervisors = "the research director"
@@ -16,7 +16,6 @@
 
 	base_access = list(ACCESS_ROBOTICS, ACCESS_TECH_STORAGE, ACCESS_MORGUE, ACCESS_RESEARCH, ACCESS_MECH_SCIENCE, ACCESS_MECH_MINING,
 						ACCESS_MECH_MEDICAL, ACCESS_MECH_ENGINE, ACCESS_MINERAL_STOREROOM, ACCESS_AUX_BASE)
-	extra_access = list(ACCESS_TOX, ACCESS_TOX_STORAGE, ACCESS_XENOBIOLOGY)
 
 	departments_list = list(
 		/datum/department_group/science,

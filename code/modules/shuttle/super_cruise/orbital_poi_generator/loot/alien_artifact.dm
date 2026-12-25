@@ -126,7 +126,7 @@
 	if(!T || T.get_lumcount())
 		return
 	if(prob(5))
-		playsound(T, pick('sound/voice/human/womanlaugh.ogg', 'sound/voice/human/manlaugh1.ogg'), 40)
+		playsound(T, pick('sound/mobs/humanoids/human/womanlaugh.ogg', 'sound/mobs/humanoids/human/manlaugh1.ogg'), 40)
 
 //===================
 // Spasm inducing
@@ -270,8 +270,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/atom/movable/proximity_monitor_holder)
 	var/list/accesses_to_add = get_all_accesses()
 	for(var/obj/item/card/id/id_card as anything in idcards)
 		if(length(id_card.access))
-			id_card.access -= pick(id_card.access)
-			id_card.access |= pick(accesses_to_add)
+			id_card.remove_access(list(pick(id_card.access)))
+			id_card.add_access(pick(accesses_to_add))
 
 //===================
 // Reality Destabilizer
@@ -491,7 +491,7 @@ GLOBAL_LIST_EMPTY(destabliization_exits)
 	message_admins("[ADMIN_LOOKUPFLW(pulser)] activated an insanity pulse [first_time ? " (Effects were unknown)" : " (Artifact had been activated before)"].")
 	if(first_time)
 		var/datum/techweb/science_web = locate(/datum/techweb/science) in SSresearch.techwebs
-		science_web.add_points_all(rand(5000, 20000))
+		science_web.adjust_all_points(rand(5000, 20000))
 	first_time = FALSE
 
 	// center does strong effect. If purser is with someone, they'll all be the victims.

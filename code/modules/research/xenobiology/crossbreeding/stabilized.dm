@@ -110,7 +110,7 @@ Stabilized extracts:
 
 /obj/item/slimecross/stabilized/red
 	colour = SLIME_TYPE_RED
-	effect_desc = "Nullifies all equipment based slowdowns."
+	effect_desc = "Nullifies all equipment-based speed changes."
 
 /obj/item/slimecross/stabilized/green
 	colour = SLIME_TYPE_GREEN
@@ -142,8 +142,10 @@ Stabilized extracts:
 	generate_mobtype()
 
 /obj/item/slimecross/stabilized/gold/attack_self(mob/user)
-	var/choice = input(user, "Which do you want to reset?", "Familiar Adjustment") as null|anything in sort_list(list("Familiar Location", "Familiar Species", "Familiar Sentience", "Familiar Name"))
-	if(!user.canUseTopic(src, BE_CLOSE))
+	var/choice = tgui_input_list(user, "Which do you want to reset?", "Familiar Adjustment", sort_list(list("Familiar Location", "Familiar Species", "Familiar Sentience", "Familiar Name")))
+	if(isnull(choice))
+		return
+	if(!user.can_perform_action(src))
 		return
 	if(isliving(user))
 		var/mob/living/L = user
@@ -161,7 +163,7 @@ Stabilized extracts:
 		saved_mind = null
 		START_PROCESSING(SSobj, src)
 	if(choice == "Familiar Name")
-		var/newname = sanitize_name(stripped_input(user, "Would you like to change the name of [mob_name]", "Name change", mob_name, MAX_NAME_LEN))
+		var/newname = sanitize_name(tgui_input_text(user, "Would you like to change the name of [mob_name]", "Name change", mob_name, MAX_NAME_LEN))
 		if(newname)
 			mob_name = newname
 		to_chat(user, span_notice("You speak softly into [src], and it shakes slightly in response."))

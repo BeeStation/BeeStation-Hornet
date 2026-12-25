@@ -2,7 +2,7 @@
 	title = JOB_NAME_CURATOR
 	description = "Be in charge of maintaining the library, engage in peace talks with alien races using your knowledge of all languages, cosplay to your heart's content."
 	department_for_prefs = DEPARTMENT_NAME_CIVILIAN
-	department_head = list(JOB_NAME_HEADOFPERSONNEL)
+	department_head_for_prefs = JOB_NAME_HEADOFPERSONNEL
 	supervisors = "the head of personnel"
 	faction = FACTION_STATION
 	total_positions = 1
@@ -13,7 +13,6 @@
 	outfit = /datum/outfit/job/curator
 
 	base_access = list(ACCESS_LIBRARY, ACCESS_AUX_BASE, ACCESS_MINING_STATION)
-	extra_access = list()
 
 	departments_list = list(
 		/datum/department_group/service,

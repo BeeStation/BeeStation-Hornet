@@ -1,13 +1,13 @@
-import { toFixed } from 'common/math';
-
-import { useBackend } from '../backend';
 import {
   AnimatedNumber,
   Button,
   LabeledList,
   NumberInput,
   Section,
-} from '../components';
+} from 'tgui-core/components';
+import { toFixed } from 'tgui-core/math';
+
+import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 export const ThermoMachine = (props) => {
@@ -55,7 +55,8 @@ export const ThermoMachine = (props) => {
                 maxValue={Math.round(data.max)}
                 step={5}
                 stepPixelSize={3}
-                onDrag={(value) =>
+                tickWhileDragging
+                onChange={(value) =>
                   act('target', {
                     target: value,
                   })
@@ -66,7 +67,7 @@ export const ThermoMachine = (props) => {
               <Button
                 icon="fast-backward"
                 disabled={data.target === data.min}
-                title="Minimum temperature"
+                tooltip="Minimum temperature"
                 onClick={() =>
                   act('target', {
                     target: data.min,
@@ -76,7 +77,7 @@ export const ThermoMachine = (props) => {
               <Button
                 icon="sync"
                 disabled={data.target === data.initial}
-                title="Room Temperature"
+                tooltip="Room Temperature"
                 onClick={() =>
                   act('target', {
                     target: data.initial,
@@ -86,7 +87,7 @@ export const ThermoMachine = (props) => {
               <Button
                 icon="fast-forward"
                 disabled={data.target === data.max}
-                title="Maximum Temperature"
+                tooltip="Maximum Temperature"
                 onClick={() =>
                   act('target', {
                     target: data.max,

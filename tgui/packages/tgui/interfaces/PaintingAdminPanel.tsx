@@ -1,8 +1,8 @@
-import { decodeHtmlEntities } from 'common/string';
+import { Box, Button, LabeledList, Section, Table } from 'tgui-core/components';
+import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { resolveAsset } from '../assets';
 import { useBackend, useLocalState } from '../backend';
-import { Box, Button, LabeledList, Section, Table } from '../components';
 import { Window } from '../layouts';
 
 type PaintingAdminPanelData = {
@@ -34,7 +34,7 @@ export const PaintingAdminPanel = (props) => {
   const { paintings } = data;
   const chosenPainting = paintings.find((p) => p.ref === chosenPaintingRef);
   return (
-    <Window title="Painting Admin Panel" width={800} height={600}>
+    <Window theme="admin" title="Painting Admin Panel" width={800} height={600}>
       <Window.Content scrollable>
         {chosenPainting && (
           <Section

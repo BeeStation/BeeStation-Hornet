@@ -140,7 +140,7 @@
 		if(prob(33))
 			var/obj/item/shard/stab_with = new(to_mimic.drop_location())
 			target.Bumped(stab_with)
-		playsound(src, "shatter", 70, TRUE)
+		playsound(src, /datum/sound_effect/shatter, 70, TRUE)
 	name = "broken [to_mimic.name]"
 	to_mimic.transfer_fingerprints_to(src)
 
@@ -457,7 +457,7 @@
 	name = "molotov cocktail"
 	desc = "A throwing weapon used to ignite things, typically filled with an accelerant. Recommended highly by rioters and revolutionaries. Light and toss."
 	icon_state = "vodkabottle"
-	list_reagents = list()
+	list_reagents = null
 	var/active = FALSE
 	var/static/list/accelerants = list(
 		/datum/reagent/consumable/ethanol,
@@ -475,7 +475,7 @@
 	var/obj/item/reagent_containers/cup/glass/bottle/B = locate() in contents
 	if(B)
 		icon_state = B.icon_state
-		B.reagents.copy_to(src, 100)
+		B.reagents.trans_to(src, 100, copy_only = TRUE)
 		if(istype(B, /obj/item/reagent_containers/cup/glass/bottle/juice))
 			desc += " You're not sure if making this out of a carton was the brightest idea."
 			isGlass = FALSE
@@ -524,7 +524,7 @@
 			to_chat(user, span_danger("The flame's spread too far on it!"))
 			return
 		to_chat(user, span_info("You snuff out the flame on [src]."))
-		cut_overlay(custom_fire_overlay ? custom_fire_overlay : GLOB.fire_overlay)
+		cut_overlay(custom_fire_overlay || GLOB.fire_overlay)
 		active = FALSE
 		return
 	return ..()

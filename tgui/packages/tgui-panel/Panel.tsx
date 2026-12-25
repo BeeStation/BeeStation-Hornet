@@ -5,10 +5,16 @@
  */
 
 import { useDispatch, useLocalState } from 'tgui/backend';
-import { Button, Section, Stack } from 'tgui/components';
-import { Box, Divider, DraggableControl } from 'tgui/components';
 import { Pane } from 'tgui/layouts';
 import { logger } from 'tgui/logging';
+import {
+  Box,
+  Button,
+  Divider,
+  DraggableControl,
+  Section,
+  Stack,
+} from 'tgui-core/components';
 
 import { NowPlayingWidget, useAudio } from './audio';
 import { ChatPanel, ChatTabs } from './chat';
@@ -64,7 +70,8 @@ export const Panel = (props) => {
         dragMatrix={[0, -1]}
         step={1}
         stepPixelSize={9}
-        onDrag={(e, value) => resizeFunction(value)}
+        tickWhileDragging
+        onChange={(e, value) => resizeFunction(value)}
         updateRate={5}
       >
         {(control) => (
@@ -83,9 +90,9 @@ export const Panel = (props) => {
       </DraggableControl>
       <Stack mt={1} vertical height={number - 1 + '%'}>
         <Stack.Item>
-          <Section>
-            <Stack my={-1.25} align="center">
-              <Stack.Item grow overflowX="auto">
+          <Section fitted>
+            <Stack align="center" mr={0.5}>
+              <Stack.Item grow pt={0.5}>
                 <ChatTabs />
               </Stack.Item>
               <Stack.Item>

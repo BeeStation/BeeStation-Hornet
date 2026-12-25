@@ -294,10 +294,71 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/plane_master)
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	render_relay_planes = list(RENDER_PLANE_SPACE)
 
+/atom/movable/screen/plane_master/parallax/show_to(mob/mymob)
+	. = ..()
+	// Parallax is only drawn to the main map, popups leave their parallax planes alone
+	if(isnull(mymob) || home?.map)
+		return
+
+	// Huds have a 1 to 1 for mobs so we're just gonna hook to this mob's potential clients forever!
+	// We have to do it this way instead of just using show_to/hide from because otherwise we immediately remove the signals as soon as we hide ourselves
+	// Perhaps we need separate "hook to mob" and "display" procs?
+	var/list/parallax_signals = list(
+		SIGNAL_ADDTRAIT(TRAIT_PARALLAX_DISPLAYED) = PROC_REF(parallax_updated),
+		SIGNAL_REMOVETRAIT(TRAIT_PARALLAX_DISPLAYED) = PROC_REF(parallax_updated)
+	)
+	AddComponent(/datum/component/connect_client_behalf, mymob, parallax_signals)
+	if(!isnull(mymob.client))
+		update_connections(mymob.client, TRUE)
+
+/atom/movable/screen/plane_master/parallax/proc/parallax_updated(client/source)
+	SIGNAL_HANDLER
+	update_connections(source)
+
+/atom/movable/screen/plane_master/parallax/proc/update_connections(client/updating, displayed_already = FALSE)
+	if(isnull(updating?.mob))
+		return
+	if(HAS_TRAIT(updating, TRAIT_PARALLAX_DISPLAYED))
+		if(!displayed_already)
+			show_to(updating.mob)
+	else
+		hide_from(updating.mob)
+
 /atom/movable/screen/plane_master/parallax_white
 	name = "parallax whitifier plane master"
 	plane = PLANE_SPACE
 	render_relay_planes = list(RENDER_PLANE_SPACE)
+
+/atom/movable/screen/plane_master/parallax_white/show_to(mob/mymob)
+	. = ..()
+	// Parallax is only drawn to the main map, popups leave their parallax planes alone
+	if(isnull(mymob?.client) || home?.map)
+		return
+
+	RegisterSignals(mymob.client, list(SIGNAL_ADDTRAIT(TRAIT_PARALLAX_DISPLAYED), SIGNAL_REMOVETRAIT(TRAIT_PARALLAX_DISPLAYED)), PROC_REF(parallax_updated), override = TRUE)
+	parallax_updated(mymob.client)
+
+/atom/movable/screen/plane_master/parallax_white/hide_from(mob/oldmob)
+	. = ..()
+	if(isnull(oldmob?.client) || home?.map)
+		return
+	UnregisterSignal(oldmob.client, list(SIGNAL_ADDTRAIT(TRAIT_PARALLAX_DISPLAYED), SIGNAL_REMOVETRAIT(TRAIT_PARALLAX_DISPLAYED)))
+
+/atom/movable/screen/plane_master/parallax_white/proc/parallax_updated(client/source)
+	SIGNAL_HANDLER
+	if(isnull(source))
+		return
+	if(HAS_TRAIT(source, TRAIT_PARALLAX_DISPLAYED))
+		// Gives parallax a fullwhite backdrop to multiply against
+		color = list(
+			0, 0, 0, 0,
+			0, 0, 0, 0,
+			0, 0, 0, 0,
+			1, 1, 1, 1,
+			0, 0, 0, 0
+			)
+	else
+		color = initial(color)
 
 /// Kept off the game plate, its lighting would light lower levels twice
 /atom/movable/screen/plane_master/zmimic

@@ -1,12 +1,15 @@
-@use '../colors.scss';
+/**
+ * Copyright (c) 2020 Aleksej Komarov
+ * SPDX-License-Identifier: MIT
+ */
 
 a {
   &:link,
   &:visited {
-    color: colors.$blue;
+    color: var(--color-blue);
   }
   &:hover,
   &:active {
-    color: colors.$primary;
+    color: var(--color-primary);
   }
 }

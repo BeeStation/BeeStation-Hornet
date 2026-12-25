@@ -12,10 +12,11 @@ import {
   Section,
   Stack,
   Tabs,
-  TextArea,
   Tooltip,
-} from 'tgui/components';
+} from 'tgui-core/components';
+import { clamp } from 'tgui-core/math';
 
+import { TextArea } from '../../components';
 import { getSecurityRecord } from './helpers';
 import { Crime, SECURETAB, SecurityRecordsData } from './types';
 
@@ -205,7 +206,7 @@ const CrimeDisplay = ({ item }: { item: Crime }) => {
               fluid
               maxLength={25}
               onEscape={() => setEditing(false)}
-              onEnter={(event, value) => {
+              onEnter={(value) => {
                 setEditing(false);
                 act('edit_crime', {
                   record_ref: record_ref,
@@ -220,7 +221,7 @@ const CrimeDisplay = ({ item }: { item: Crime }) => {
               maxLength={1025}
               mt={1}
               onEscape={() => setEditing(false)}
-              onEnter={(event, value) => {
+              onEnter={(value) => {
                 setEditing(false);
                 act('edit_crime', {
                   record_ref: record_ref,
@@ -282,7 +283,7 @@ const CrimeAuthor = (props) => {
         <Input
           fluid
           maxLength={48}
-          onChange={(_, value) => setCrimeName(value)}
+          onChange={(value) => setCrimeName(value)}
           placeholder="Brief overview"
         />
       </Stack.Item>
@@ -291,8 +292,7 @@ const CrimeAuthor = (props) => {
         <TextArea
           height={4}
           maxLength={1025}
-          multiline
-          onChange={(_, value) => setCrimeDetails(value)}
+          onChange={(value) => setCrimeDetails(value)}
           fluid
           placeholder="Type some details..."
         />
@@ -301,7 +301,7 @@ const CrimeAuthor = (props) => {
         Fine (leave blank to arrest)
         <RestrictedInput
           value={crimeFine}
-          onChange={(_, value) => setCrimeFine(value)}
+          onChange={(value) => setCrimeFine(clamp(value, 0, 1000))}
           fluid
           maxValue={1000}
         />

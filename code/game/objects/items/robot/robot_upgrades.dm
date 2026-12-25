@@ -69,7 +69,7 @@
 
 	if(robot.mind)
 		robot.mind.grab_ghost()
-		playsound(loc, 'sound/voice/liveagain.ogg', 75, 1)
+		playsound(loc, 'sound/mobs/non-humanoids/cyborg/liveagain.ogg', 75, 1)
 
 	robot.revive()
 	robot.logevent("WARN -- System recovered from unexpected shutdown.")
@@ -265,7 +265,7 @@
 		if(robot.emagged)
 			return FALSE
 
-		robot.SetEmagged(1)
+		robot.SetEmagged(TRUE)
 		robot.logevent("WARN: hardware installed with missing security certificate!") //A bit of fluff to hint it was an illegal tech item
 		robot.logevent("WARN: root privleges granted to PID [num2hex(rand(1,65535), -1)][num2hex(rand(1,65535), -1)].") //random eight digit hex value. Two are used because rand(1,4294967295) throws an error
 
@@ -347,7 +347,7 @@
 /obj/item/borg/upgrade/selfrepair/ui_action_click()
 	on = !on
 	if(on)
-		playsound(cyborg, 'sound/machines/terminal_processing.ogg', 30)
+		playsound(cyborg, 'sound/machines/terminal/terminal_processing.ogg', 30)
 		to_chat(cyborg, span_notice("You activate the self-repair module."))
 		START_PROCESSING(SSobj, src)
 	else
