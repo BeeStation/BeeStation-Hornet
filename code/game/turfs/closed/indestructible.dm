@@ -42,6 +42,26 @@ INITIALIZE_IMMEDIATE(/turf/closed/indestructible/splashscreen)
 	SStitle.splash_turf = src
 	if(SStitle.icon)
 		icon = SStitle.icon
+		center_on_lobby_eye(SStitle.lobby_eye())
+
+/**
+ * The title art is one large icon anchored at this turf's bottom-left corner.
+ * A rotated client.dir (normal-view direction traits) turns that anchor around
+ * the lobby eye while the bitmap still grows up/right on screen, pushing the
+ * art out of view. Move the anchor to the eye in world axes (pixel_x/y turn
+ * with the map) and back in screen axes (pixel_w/z do not): the offsets cancel
+ * at NORTH and keep the art centred on the eye for every heading.
+ */
+/turf/closed/indestructible/splashscreen/proc/center_on_lobby_eye(turf/eye)
+	var/offset_x = 0
+	var/offset_y = 0
+	if(eye && eye.z == z)
+		offset_x = (eye.x - x) * world.icon_size
+		offset_y = (eye.y - y) * world.icon_size
+	pixel_x = offset_x
+	pixel_y = offset_y
+	pixel_w = -offset_x
+	pixel_z = -offset_y
 
 /turf/closed/indestructible/splashscreen/vv_edit_var(var_name, var_value)
 	. = ..()

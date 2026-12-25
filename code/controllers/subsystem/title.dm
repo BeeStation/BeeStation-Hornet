@@ -60,8 +60,13 @@ SUBSYSTEM_DEF(title)
 
 	if(splash_turf)
 		splash_turf.icon = icon
+		splash_turf.center_on_lobby_eye(lobby_eye())
 
 	return SS_INIT_SUCCESS
+
+/// Turf the lobby camera is centred on; the title art is drawn around it.
+/datum/controller/subsystem/title/proc/lobby_eye()
+	return newplayer_start_loc || (length(GLOB.newplayer_start) ? GLOB.newplayer_start[1] : null)
 
 /datum/controller/subsystem/title/vv_edit_var(var_name, var_value)
 	. = ..()

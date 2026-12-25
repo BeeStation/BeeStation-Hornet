@@ -53,11 +53,14 @@
 	eye_parallax.update_parallax()
 
 // This sets which way the current shuttle is moving (returns true if the shuttle has stopped moving so the caller can append their animation)
-/atom/movable/screen/parallax_home/proc/set_parallax_movedir(new_parallax_movedir = NONE, skip_windups)
-	if(new_parallax_movedir == parallax_movedir)
+/atom/movable/screen/parallax_home/proc/set_parallax_movedir(new_parallax_movedir = NONE, skip_windups, force = FALSE)
+	if(new_parallax_movedir == parallax_movedir && !force)
 		return FALSE
 
 	var/animation_dir = new_parallax_movedir || parallax_movedir
+	// Shuttle travel is a world direction; scroll it along the camera's screen axes.
+	if(animation_dir && owner)
+		animation_dir = turn(animation_dir, dir2angle(owner.dir))
 	var/matrix/new_transform
 	switch(animation_dir)
 		if(NORTH)
@@ -131,6 +134,9 @@
 	//Doing it this way prevents parallax layers from "jumping" when you change Z-Levels.
 	var/offset_x = viewing_from.x - current_turf.x
 	var/offset_y = viewing_from.y - current_turf.y
+	var/list/camera_delta = camera_world_to_screen(offset_x, offset_y, owner?.dir)
+	offset_x = camera_delta[1]
+	offset_y = camera_delta[2]
 
 	var/perspective_glide = ismovable(perspective) ? perspective.glide_size : 0
 	var/glide_rate = perspective_glide ? round(ICON_SIZE_ALL / perspective_glide * world.tick_lag, world.tick_lag) : 0
@@ -150,8 +156,9 @@
 		var/old_y = parallax_layer.offset_y
 		if(parallax_layer.absolute)
 			// We use change here so the typically large absolute objects (just lavaland for now) don't jitter so much
-			change_x = (viewing_from.x - SSparallax.planet_x_offset) * our_speed + old_x
-			change_y = (viewing_from.y - SSparallax.planet_y_offset) * our_speed + old_y
+			var/list/position = camera_world_to_screen(viewing_from.x - SSparallax.planet_x_offset, viewing_from.y - SSparallax.planet_y_offset, owner?.dir)
+			change_x = position[1] * our_speed + old_x
+			change_y = position[2] * our_speed + old_y
 		else
 			change_x = offset_x * our_speed
 			change_y = offset_y * our_speed
@@ -385,7 +392,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/atom/movable/screen/parallax_layer)
 		return INITIALIZE_HINT_QDEL
 
 	// I do not want to know bestie
-	update_o(owner.view || world.view)
+	update_o(owner.screen_view() || world.view)
 	RegisterSignal(owner, COMSIG_VIEW_SET, PROC_REF(on_view_change))
 
 /atom/movable/screen/parallax_layer/Destroy()
@@ -395,9 +402,9 @@ CREATION_TEST_IGNORE_SUBTYPES(/atom/movable/screen/parallax_layer)
 		home = null
 	return ..()
 
-/atom/movable/screen/parallax_layer/proc/on_view_change(datum/source, new_size)
+/atom/movable/screen/parallax_layer/proc/on_view_change(client/source, new_size)
 	SIGNAL_HANDLER
-	update_o(new_size)
+	update_o(source.screen_view())
 
 /atom/movable/screen/parallax_layer/proc/update_o(new_view)
 	if(working_view == new_view)

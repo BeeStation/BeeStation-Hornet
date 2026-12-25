@@ -67,6 +67,15 @@
 	RegisterSignals(parent, GLOB.movement_type_addtrait_signals, PROC_REF(on_movement_type_trait_gain))
 	RegisterSignals(parent, GLOB.movement_type_removetrait_signals, PROC_REF(on_movement_type_trait_loss))
 	RegisterSignal(parent, COMSIG_SUPERMATTER_CONSUMED, PROC_REF(on_entered_supermatter))
+	if(isobj(parent) && brandish_fit_offsets)
+		RegisterSignal(parent, COMSIG_ATOM_UPDATED_ICON, PROC_REF(on_brandish_seat_icon_updated))
+	RegisterSignal(SSdcs, COMSIG_GLOB_BRANDISH_PERSPECTIVE_CHANGED, PROC_REF(on_brandish_perspective_changed))
+
+/datum/component/riding/UnregisterFromParent()
+	UnregisterSignal(parent, COMSIG_ATOM_UPDATED_ICON)
+	UnregisterSignal(SSdcs, COMSIG_GLOB_BRANDISH_PERSPECTIVE_CHANGED)
+	clear_brandish_foreground()
+	return ..()
 
 /// This proc is called when a rider unbuckles, whether they chose to or not. If there's no more riders, this will be the riding component's death knell.
 /datum/component/riding/proc/vehicle_mob_unbuckle(datum/source, mob/living/rider, force = FALSE)
@@ -112,9 +121,13 @@
 	SIGNAL_HANDLER
 
 	var/atom/movable/movable_parent = parent
-	if (isnull(dir))
+	if(isnull(dir) || uses_brandish_riding_offsets())
 		dir = movable_parent.dir
-	for (var/mob/buckled_mob as anything in movable_parent.buckled_mobs)
+	refresh_riding_placement(dir)
+
+/datum/component/riding/proc/refresh_riding_placement(dir)
+	var/atom/movable/movable_parent = parent
+	for(var/mob/buckled_mob as anything in movable_parent.buckled_mobs)
 		ride_check(buckled_mob)
 	if(QDELETED(src))
 		return // runtimed with piggy's without this, look into this more
@@ -124,7 +137,10 @@
 /datum/component/riding/proc/vehicle_turned(datum/source, _old_dir, new_dir)
 	SIGNAL_HANDLER
 
-	vehicle_moved(source, new_dir)
+	if(uses_brandish_riding_offsets())
+		refresh_riding_placement(new_dir)
+	else
+		vehicle_moved(source, new_dir)
 
 /// Check to see if we have all of the necessary bodyparts and not-falling-over statuses we need to stay onboard
 /datum/component/riding/proc/ride_check(mob/living/rider)
@@ -144,39 +160,67 @@
 		passindex++
 		update_rider_layer_and_offsets(dir, passindex, buckled_mob)
 
-	var/list/offsets = get_parent_offsets_and_layers()?["[dir]"]
-	var/px = GET_X_OFFSET(offsets)
-	var/py = GET_Y_OFFSET(offsets)
-	var/layer = GET_LAYER(offsets, seat.layer)
+	var/list/directional_offsets = get_parent_offsets_and_layers()
+	var/list/offsets = directional_offsets?["[dir]"]
+	// Non-living parent tables contain legacy absolute sprite offsets. Remove
+	// the canvas origin already moved to screen axes before splitting height.
+	var/origin_x = isliving(seat) ? 0 : seat.brandish_origin_screen_x
+	var/origin_y = isliving(seat) ? 0 : seat.brandish_origin_screen_y
+	var/list/placement = get_riding_placement(directional_offsets, dir, uses_brandish_riding_offsets(), origin_x, origin_y)
 
 	if(isliving(seat))
 		var/mob/living/living_seat = seat
-		living_seat.add_offsets(BEING_RIDDEN_SOURCE, x_add = px, y_add = py, animate = animate)
+		living_seat.add_offsets(BEING_RIDDEN_SOURCE, x_add = placement[1], y_add = placement[2], w_add = placement[3], z_add = placement[4], animate = animate)
 	else
-		seat.pixel_x = px + seat.base_pixel_x
-		seat.pixel_y = py + seat.base_pixel_y
-	seat.layer = layer
+		seat.pixel_x = placement[1] + seat.base_pixel_x
+		seat.pixel_y = placement[2] + seat.base_pixel_y
+		seat.pixel_w = seat.get_screen_base_pixel_w() + placement[3]
+		seat.pixel_z = seat.get_screen_base_pixel_z() + placement[4]
+	apply_brandish_seat_layer(offsets)
 
 /datum/component/riding/proc/update_rider_layer_and_offsets(dir, passindex, mob/living/rider, animate = FALSE)
 	if(rider.dir != dir)
 		rider.setDir(dir)
 
-	var/list/diroffsets = get_rider_offsets_and_layers(passindex, rider)?["[dir]"]
-	var/x_offset = GET_X_OFFSET(diroffsets)
-	var/y_offset = GET_Y_OFFSET(diroffsets)
+	var/list/directional_offsets = get_rider_offsets_and_layers(passindex, rider)
+	var/list/diroffsets = directional_offsets?["[dir]"]
+	var/list/placement = get_riding_placement(directional_offsets, dir, uses_brandish_riding_offsets())
 	var/layer = GET_LAYER(diroffsets, rider.layer)
 
 	// if they are intended to be buckled, offset their existing offset
 	var/atom/movable/seat = parent
 	if(seat.buckle_lying && rider.body_position == LYING_DOWN)
-		y_offset += (-1 * PIXEL_Y_OFFSET_LYING)
+		placement[4] -= PIXEL_Y_OFFSET_LYING
 
-	rider.add_offsets(RIDING_SOURCE, x_add = x_offset, y_add = y_offset, animate = animate)
+	rider.add_offsets(RIDING_SOURCE, x_add = placement[1], y_add = placement[2], w_add = placement[3], z_add = placement[4], animate = animate)
 	rider.layer = layer
+
+/// Return a writable list of world X/Y and screen W/Z. Incomplete tables use legacy placement.
+/datum/component/riding/proc/get_riding_placement(list/directional_offsets, dir, fit = FALSE, origin_x = 0, origin_y = 0)
+	if(fit && (dir in GLOB.cardinals))
+		var/list/fitted = fit_brandish_riding_offsets(directional_offsets, dir, origin_x, origin_y)
+		if(fitted)
+			return fitted
+	var/list/offsets = directional_offsets?["[dir]"]
+	var/height = get_uniform_offset_height(directional_offsets, origin_y)
+	return list(GET_X_OFFSET(offsets) - origin_x, GET_Y_OFFSET(offsets) - origin_y - height, 0, height)
 
 #undef GET_X_OFFSET
 #undef GET_Y_OFFSET
 #undef GET_LAYER
+
+/// Preserve uniform height for ordinary views and seats without a complete fit.
+/datum/component/riding/proc/get_uniform_offset_height(list/directional_offsets, origin = 0)
+	var/height
+	for(var/facing in GLOB.cardinals)
+		var/list/offset = directional_offsets?["[facing]"]
+		if(length(offset) < 2 || !isnum(offset[2]))
+			return 0
+		if(isnull(height))
+			height = offset[2]
+		else if(height != offset[2])
+			return 0
+	return (height || 0) - origin
 
 /**
  * Determines where riders get offset while riding
@@ -228,12 +272,15 @@
 
 /datum/component/riding/proc/restore_parent_layer_and_offsets()
 	var/atom/movable/seat = parent
+	clear_brandish_foreground()
 	if(isliving(seat))
 		var/mob/living/living_seat = seat
 		living_seat.remove_offsets(BEING_RIDDEN_SOURCE)
 	else
 		seat.pixel_x = seat.base_pixel_x
 		seat.pixel_y = seat.base_pixel_y
+		seat.pixel_w = seat.get_screen_base_pixel_w()
+		seat.pixel_z = seat.get_screen_base_pixel_z()
 	seat.layer = initial(seat.layer)
 
 //MOVEMENT

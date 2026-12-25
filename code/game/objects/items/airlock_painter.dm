@@ -253,7 +253,7 @@
 		return
 
 	if(isfloorturf(target) && use_paint(user))
-		paint_floor(target)
+		paint_floor(target, user)
 
 /**
  * Actually add current decal to the floor.
@@ -262,9 +262,15 @@
  * Can be overriden for different decal behaviors.
  * Arguments:
  * * target - The turf being painted to
+ * * user - Whose screen the selected direction was chosen on
 */
-/obj/item/airlock_painter/decal/proc/paint_floor(turf/open/floor/target)
-	target.AddElement(/datum/element/decal, 'icons/turf/decals.dmi', stored_decal_total, stored_dir, FALSE, color, null, null, alpha)
+/obj/item/airlock_painter/decal/proc/paint_floor(turf/open/floor/target, mob/user)
+	target.add_ground_decal('icons/turf/decals.dmi', stored_decal_total, world_decal_dir(user), FALSE, color, null, null, alpha)
+
+/// The direction previews are drawn with screen north up; convert the choice
+/// to a world direction for the painter's camera facing.
+/obj/item/airlock_painter/decal/proc/world_decal_dir(mob/user)
+	return camera_screen_dir_to_world(stored_dir, camera_facing_of(user))
 
 /**
  * Return the final icon_state for the given decal options
@@ -442,13 +448,13 @@
 	/// Default alpha for /obj/effect/turf_decal/tile
 	var/default_alpha = 110
 
-/obj/item/airlock_painter/decal/tile/paint_floor(turf/open/floor/target)
+/obj/item/airlock_painter/decal/tile/paint_floor(turf/open/floor/target, mob/user)
 	// Account for 8-sided decals.
 	var/source_decal = stored_decal
-	var/source_dir = stored_dir
+	var/source_dir = world_decal_dir(user)
 	if(copytext(stored_decal, -3) == "__8")
 		source_decal = splicetext(stored_decal, -3, 0, "")
-		source_dir = turn(stored_dir, 45)
+		source_dir = turn(source_dir, 45)
 
 	var/decal_color = stored_color
 	var/decal_alpha = default_alpha
@@ -457,7 +463,7 @@
 		decal_color = rgba_regex.group[1]
 		decal_alpha = text2num(rgba_regex.group[2], 16)
 
-	target.AddElement(/datum/element/decal, 'icons/turf/decals.dmi', source_decal, source_dir, FALSE, decal_color, null, null, decal_alpha)
+	target.add_ground_decal('icons/turf/decals.dmi', source_decal, source_dir, FALSE, decal_color, null, null, decal_alpha)
 
 /datum/asset/spritesheet_batched/decals/tiles
 	name = "floor_tile_decals"
