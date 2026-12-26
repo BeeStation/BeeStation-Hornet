@@ -438,6 +438,7 @@
 		/obj/item/rollerbed/robo,
 		/obj/item/borg/cyborghug/medical,
 		/obj/item/stack/medical/gauze,
+		/obj/item/stack/medical/bone_gel,
 		/obj/item/organ_storage,
 		/obj/item/borg/lollipop,
 	)
@@ -786,6 +787,7 @@
 		/obj/item/extinguisher/mini,
 		/obj/item/pinpointer/syndicate_cyborg,
 		/obj/item/stack/medical/gauze,
+		/obj/item/stack/medical/bone_gel,
 		/obj/item/gun/medbeam,
 		/obj/item/organ_storage,
 	)

@@ -344,3 +344,10 @@
 		visible_nodes[node.type] = TRUE
 
 	update_tiers(node)
+
+/// Returns a flat list of all design datums this techweb has researched.
+/datum/techweb/proc/get_researched_design_datums()
+	var/list/datum/design/designs = list()
+	for(var/design_path in researched_designs)
+		designs += SSresearch.techweb_designs[design_path]
+	return designs

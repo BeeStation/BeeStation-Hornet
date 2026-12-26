@@ -252,4 +252,39 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/item/stack/medical)
 /obj/item/stack/medical/gauze/adv/one
 	amount = 1
 
+/obj/item/stack/medical/bone_gel
+	name = "bone gel"
+	singular_name = "bone gel"
+	desc = "A potent medical gel that, when applied to a damaged bone in a proper surgical setting, triggers an intense melding reaction to repair the wound."
+	icon = 'icons/obj/medical/surgery.dmi'
+	icon_state = "bone-gel"
+	inhand_icon_state = "bone-gel"
+	lefthand_file = 'icons/mob/inhands/equipment/medical_lefthand.dmi'
+	righthand_file = 'icons/mob/inhands/equipment/medical_righthand.dmi'
+	amount = 5
+	novariants = TRUE
+	grind_results = list(/datum/reagent/bone_dust = 10, /datum/reagent/carbon = 10)
+	merge_type = /obj/item/stack/medical/bone_gel
+
+/obj/item/stack/medical/bone_gel/attack(mob/living/patient, mob/user)
+	patient.balloon_alert(user, "no fractures!")
+
+/obj/item/stack/medical/bone_gel/suicide_act(mob/living/user)
+	if(!iscarbon(user))
+		return
+	var/mob/living/carbon/patient = user
+	patient.visible_message(span_suicide("[patient] is squirting all of [src] into [patient.p_their()] mouth! That's not proper procedure! It looks like [patient.p_theyre()] trying to commit suicide!"))
+	if(!do_after(patient, 2 SECONDS))
+		patient.visible_message(span_suicide("[patient] screws up like an idiot and still dies anyway!"))
+		return BRUTELOSS
+
+	patient.emote("scream")
+	for(var/zone in patient.get_all_limbs())
+		patient.apply_damage(60, BRUTE, zone)
+	use(1)
+	return BRUTELOSS
+
+/obj/item/stack/medical/bone_gel/one
+	amount = 1
+
 #undef REAGENT_AMOUNT_PER_ITEM

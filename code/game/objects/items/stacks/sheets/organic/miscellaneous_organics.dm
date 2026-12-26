@@ -37,7 +37,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	throw_speed = 1
 	throw_range = 3
-	grind_results = list(/datum/reagent/carbon = 10)
+	grind_results = list(/datum/reagent/bone_dust = 10)
 	merge_type = /obj/item/stack/sheet/bone
 	drop_sound = null
 	pickup_sound = null

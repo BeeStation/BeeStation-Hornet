@@ -85,6 +85,7 @@
 		/datum/design/spade,
 		/datum/design/stethoscope,
 		/datum/design/surgical_drapes,
+		/datum/design/surgical_tape,
 		/datum/design/surgicaldrill,
 		/datum/design/syringe,
 		/datum/design/airlock_painter/decal/tile,

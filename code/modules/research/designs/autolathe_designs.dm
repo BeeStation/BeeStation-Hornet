@@ -466,6 +466,14 @@
 	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_TOOLS + RND_SUBCATEGORY_TOOLS_MEDICAL)
 	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL | DEPARTMENTAL_FLAG_SCIENCE
 
+/datum/design/surgical_tape
+	name = "Surgical Tape"
+	build_type = PROTOLATHE
+	materials = list(/datum/material/plastic = 500)
+	build_path = /obj/item/stack/sticky_tape/surgical
+	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_TOOLS + RND_SUBCATEGORY_TOOLS_MEDICAL)
+	departmental_flags = DEPARTMENTAL_FLAG_MEDICAL
+
 /datum/design/beaker
 	name = "Beaker"
 	build_type = AUTOLATHE | PROTOLATHE

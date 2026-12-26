@@ -29,9 +29,6 @@
 	defender_slime.discipline_slime()
 
 /mob/living/basic/slime/attackby(obj/item/attacking_item, mob/living/user, list/modifiers)
-	if(can_perform_surgery(user, modifiers))
-		return TRUE
-
 	//Lets you feed slimes plasma. Checks before the passthrough force check
 	if(istype(attacking_item, /obj/item/stack/sheet/mineral/plasma) && stat == CONSCIOUS)
 		use_sheet(attacking_item, user)
