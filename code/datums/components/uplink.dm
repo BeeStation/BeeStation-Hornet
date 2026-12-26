@@ -114,8 +114,8 @@ GLOBAL_LIST_EMPTY(uplinks)
 	UnregisterSignal(parent, COMSIG_RADIO_MESSAGE)
 	UnregisterSignal(parent, COMSIG_PEN_ROTATED)
 
-/datum/component/uplink/PostTransfer()
-	if(!isitem(parent))
+/datum/component/uplink/PostTransfer(datum/new_parent)
+	if(!isitem(new_parent))
 		return COMPONENT_INCOMPATIBLE
 
 /datum/component/uplink/InheritComponent(datum/component/uplink/U)

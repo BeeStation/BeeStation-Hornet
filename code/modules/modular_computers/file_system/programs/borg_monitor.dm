@@ -70,7 +70,7 @@
 			if(robot.stat == DEAD) //Dead borgs will listen to you no longer
 				to_chat(usr, span_warn("Error -- Could not open a connection to unit:[robot]"))
 			var/message = stripped_input(usr, message = "Enter message to be sent to remote cyborg.", title = "Send Message")
-			if(!message)
+			if(!message || !computer)
 				return
 			if(OOC_FILTER_CHECK(message))
 				to_chat(usr, span_warning("ERROR: Prohibited word(s) detected in message."))

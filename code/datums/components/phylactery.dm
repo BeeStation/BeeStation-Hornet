@@ -53,7 +53,7 @@
 
 	//RegisterSignal(obj_parent, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
 
-	//SSpoints_of_interest.make_point_of_interest(obj_parent)
+	SSpoints_of_interest.make_point_of_interest(obj_parent)
 
 /datum/component/phylactery/Destroy()
 	var/obj/obj_parent = parent
@@ -81,16 +81,16 @@
 	if(IS_WIZARD(user) || isobserver(user))
 		if(user.mind == lich_mind)
 			var/time_to_revive = base_respawn_time + (num_resurrections * time_per_resurrection)
-			examine_list += ("<span class='green'>Your phylactery. The next time you meet an untimely demise, \
-				you will revive at this object in <b>[time_to_revive / 10 / 60] minute\s</b>.</span>")
+			examine_list += span_green("Your phylactery. The next time you meet an untimely demise, \
+				you will revive at this object in <b>[time_to_revive / 10 / 60] minute\s</b>.")
 		else
-			examine_list += ("<span class='green'>A lich's phylactery. This one belongs to [lich_mind].</span>")
+			examine_list += span_green("A lich's phylactery. This one belongs to [lich_mind].")
 
 		if(num_resurrections > 0)
-			examine_list += ("<span class='green'><i>There's [num_resurrections] notches in the side of it.</i></span>")
+			examine_list += span_green("<i>There's [num_resurrections] notches in the side of it.</i>")
 
 	else
-		examine_list += ("<span class='green'>A terrible aura surrounds this item. Its very existence is offensive to life itself...</span>")
+		examine_list += span_green("A terrible aura surrounds this item. Its very existence is offensive to life itself...")
 
 /**
  * Signal proc for [COMSIG_QDELETING] registered on the lich's mind.

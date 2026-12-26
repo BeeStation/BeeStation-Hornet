@@ -257,7 +257,6 @@ WANTS_POWER_NODE(/obj/machinery/power/shieldwallgen)
 /obj/machinery/power/shieldwallgen/Destroy()
 	for(var/direction in GLOB.cardinals)
 		cleanup_field(direction)
-	QDEL_NULL(wires)
 	return ..()
 
 /obj/machinery/power/shieldwallgen/connect_to_network()

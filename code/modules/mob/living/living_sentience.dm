@@ -53,7 +53,7 @@
 			click_interact = TRUE,
 			ignore_key = poll_ignore_key
 		)
-		LAZYADD(GLOB.mob_spawners["[name]"], src)
+		LAZYOR(GLOB.mob_spawners["[name]"], src)
 		SSpoints_of_interest.make_point_of_interest(src)
 		SSmobs.update_spawners()
 	else // it's spawned but someone occupied already

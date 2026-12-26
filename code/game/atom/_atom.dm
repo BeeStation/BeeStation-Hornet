@@ -166,17 +166,13 @@
 		eye_users = null
 
 	if (chat_messages)
-		for (var/chatmessage in chat_messages)
-			qdel(chatmessage)
-		chat_messages = null
+		QDEL_LAZYLIST(chat_messages)
 	if (balloon_alerts)
-		for (var/balloon_alerts in balloon_alerts)
-			qdel(balloon_alerts)
-		balloon_alerts = null
+		QDEL_LAZYLIST(balloon_alerts)
 
 	if(alternate_appearances)
-		for(var/current_alternate_appearance in alternate_appearances)
-			var/datum/atom_hud/alternate_appearance/selected_alternate_appearance = alternate_appearances[current_alternate_appearance]
+		for(var/current_alternate_appearance, _selected_alternate_appearance in alternate_appearances)
+			var/datum/atom_hud/alternate_appearance/selected_alternate_appearance = _selected_alternate_appearance
 			selected_alternate_appearance.remove_atom_from_hud(src)
 
 	if(reagents)
@@ -187,6 +183,9 @@
 
 	if(atom_storage)
 		QDEL_NULL(atom_storage)
+
+	if(wires)
+		QDEL_NULL(wires)
 
 	orbit_datum = null // The component is attached to us normaly and will be deleted elsewhere
 
@@ -199,6 +198,7 @@
 		QDEL_NULL(ai_controller)
 	if(light)
 		QDEL_NULL(light)
+	LAZYNULL(light_sources)
 
 	if (hovered_user_count)
 		SSscreentips.deleted_hovered_atoms ++

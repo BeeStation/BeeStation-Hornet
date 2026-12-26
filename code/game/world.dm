@@ -451,9 +451,6 @@ GLOBAL_VAR(restart_counter)
 	SSmobs.MaxZChanged()
 	SSidlenpcpool.MaxZChanged()
 	SSai_controllers.on_max_z_changed()
-	world.refresh_atmos_grid()
-
-/world/proc/refresh_atmos_grid()
 
 /world/proc/change_fps(new_value = 20)
 	if(new_value <= 0)

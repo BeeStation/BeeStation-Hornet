@@ -19,14 +19,11 @@
 	var/message_cooldown
 	var/breakout_time = 2 MINUTES
 	var/ignore_id = FALSE
+	var/obj/machinery/computer/scan_consolenew/linked_console = null
 
 /obj/machinery/dna_scannernew/Initialize(mapload)
 	. = ..()
 	wires = new /datum/wires/dna_scanner(src)
-
-/obj/machinery/dna_scannernew/Destroy()
-	QDEL_NULL(wires)
-	return ..()
 
 /obj/machinery/dna_scannernew/RefreshParts()
 	. = ..()
@@ -39,9 +36,7 @@
 		precision_coeff = M.tier
 	for(var/datum/stock_part/micro_laser/P in component_parts)
 		damage_coeff = P.tier
-	for(var/obj/machinery/computer/scan_consolenew/console in view(1))
-		if(console.connected_scanner == src)
-			console.calculate_timeouts()
+	linked_console?.calculate_timeouts()
 
 /obj/machinery/dna_scannernew/examine(mob/user)
 	. = ..()
@@ -100,6 +95,8 @@
 	if(!state_open)
 		return
 	. = ..()
+	if(iscarbon(occupant))
+		linked_console?.on_scanner_close()
 	// Sealed with someone inside is the only time this thing is actually scanning.
 	update_use_power(occupant ? ACTIVE_POWER_USE : IDLE_POWER_USE)
 	playsound(src, 'goon/sounds/machines/sleeper_close.ogg', 50, TRUE)
@@ -108,6 +105,7 @@
 	if(state_open)
 		return
 	. = ..()
+	linked_console?.on_scanner_open()
 	update_use_power(IDLE_POWER_USE)
 
 /obj/machinery/dna_scannernew/relaymove(mob/living/user, direction)
@@ -165,3 +163,15 @@
 		if(WIRE_BOLTS)
 			locked = FALSE
 			update_appearance(UPDATE_OVERLAYS)
+
+//This is only called by the scanner. if you ever want to use this outside of that context you'll need to refactor things a bit
+/obj/machinery/dna_scannernew/proc/set_linked_console(new_console)
+	if(linked_console)
+		UnregisterSignal(linked_console, COMSIG_QDELETING)
+	linked_console = new_console
+	if(linked_console)
+		RegisterSignal(linked_console, COMSIG_QDELETING, PROC_REF(react_to_console_del))
+
+/obj/machinery/dna_scannernew/proc/react_to_console_del(datum/source)
+	SIGNAL_HANDLER
+	set_linked_console(null)

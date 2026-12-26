@@ -174,7 +174,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 			// Should have a lighting object if we never had one
 			if(old_lighting_object)
 				lighting_object = old_lighting_object
-			else
+			else if(!lighting_object)
 				new /atom/movable/lighting_object(src)
 		else if (old_lighting_object)
 			qdel(old_lighting_object, force = TRUE)

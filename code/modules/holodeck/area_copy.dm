@@ -1,11 +1,62 @@
-//Vars that will not be copied when using /DuplicateObject
-GLOBAL_LIST_INIT(duplicate_forbidden_vars,list(
-	"tag", "datum_components", "area", "type", "loc", "locs", "vars", "parent", "parent_type", "verbs", "ckey", "key",
-	"power_supply", "contents", "reagents", "stat", "x", "y", "z", "group", "atmos_adjacent_turfs", "_listen_lookup",
-	"bodyparts", "internal_organs", "hand_bodyparts", "overlays_standing", "hud_list",
-	"actions", "AIStatus", "appearance", "managed_overlays", "managed_vis_overlays", "computer_id", "lastKnownIP", "implants",
-	"tgui_shared_states"
-	))
+///List of all vars that will not be copied over when using DuplicateObject()
+GLOBAL_LIST_INIT(duplicate_forbidden_vars, list(
+	// these are grandfathered in, i'm too afraid to remove them
+	"area", // unknown (possibly /obj/machinery/power/apc?)
+	"group", // unknown
+
+	nameof(/datum::_active_timers),
+	nameof(/datum::_datum_components),
+	nameof(/datum::_listen_lookup),
+	nameof(/datum::_signal_procs),
+	nameof(/datum::_status_traits),
+	nameof(/datum::cooldowns),
+	nameof(/datum::parent_type),
+	nameof(/datum::tag),
+	nameof(/datum::tgui_shared_states),
+	nameof(/datum::type),
+	nameof(/datum::vars),
+	nameof(/datum/mind::quirks),
+	nameof(/datum/component::parent),
+
+	nameof(/atom::active_hud_list),
+	nameof(/atom::appearance),
+	nameof(/atom::contents),
+	nameof(/atom::hud_list),
+	nameof(/atom::loc),
+	nameof(/atom::managed_overlays),
+	nameof(/atom::managed_vis_overlays),
+	nameof(/atom::overlays),
+	nameof(/atom::pixloc),
+	nameof(/atom::reagents),
+	nameof(/atom::verbs),
+	nameof(/atom::x),
+	nameof(/atom::y),
+	nameof(/atom::z),
+
+	nameof(/turf::atmos_adjacent_turfs),
+
+	nameof(/atom/movable::important_recursive_contents),
+	nameof(/atom/movable::locs),
+
+	nameof(/mob/living::status_effects),
+	nameof(/mob::actions),
+	nameof(/mob::ckey),
+	nameof(/mob::computer_id),
+	nameof(/mob::held_items),
+	nameof(/mob::key),
+	nameof(/mob::lastKnownIP),
+	nameof(/mob::stat),
+
+	nameof(/mob/living::implants),
+	nameof(/mob/living::status_effects),
+
+	nameof(/mob/living/carbon::bodyparts),
+	nameof(/mob/living/carbon::hand_bodyparts),
+	nameof(/mob/living/carbon::internal_organs_slot),
+	nameof(/mob/living/carbon::internal_organs),
+	nameof(/mob/living/carbon::overlays_standing),
+	nameof(/mob/living/simple_animal::AIStatus),
+))
 
 /proc/DuplicateObject(atom/original, perfectcopy = TRUE, sameloc, atom/newloc = null, nerf, holoitem)
 	RETURN_TYPE(original.type)
@@ -19,14 +70,14 @@ GLOBAL_LIST_INIT(duplicate_forbidden_vars,list(
 		O = new original.type(newloc)
 
 	if(perfectcopy && O && original)
-		for(var/V in original.vars - GLOB.duplicate_forbidden_vars)
-			if(islist(original.vars[V]))
-				var/list/L = original.vars[V]
-				O.vars[V] = L.Copy()
-			else if(istype(original.vars[V], /datum) || ismob(original.vars[V]))
+		for(var/var_name, var_value in original.vars - GLOB.duplicate_forbidden_vars)
+			if(islist(var_value))
+				var/list/L = var_value
+				O.vars[var_name] = L.Copy()
+			else if(isdatum(var_value) || ismob(var_value))
 				continue	// this would reference the original's object, that will break when it is used or deleted.
 			else
-				O.vars[V] = original.vars[V]
+				O.vars[var_name] = var_value
 
 	if(isobj(O))
 		var/obj/N = O

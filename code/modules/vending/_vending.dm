@@ -242,10 +242,6 @@
 	else if(circuit)
 		all_products_free = circuit.all_products_free //if it was constructed outside mapload, sync the vendor up with the circuit's var so you can't bypass price requirements by moving / reconstructing it off station.
 
-/obj/machinery/vending/Destroy()
-	QDEL_NULL(wires)
-	return ..()
-
 /obj/machinery/vending/can_speak(allow_mimes)
 	return is_operational && !shut_up && ..()
 

@@ -49,7 +49,7 @@
 	current_mob.remove_language(/datum/language/vampiric, source = REF(src))
 
 	// Remove traits
-	for(var/vampire_trait in owner.current.status_traits)
+	for(var/vampire_trait in owner.current._status_traits)
 		REMOVE_TRAIT(owner.current, vampire_trait, TRAIT_VAMPIRE)
 
 	// Team

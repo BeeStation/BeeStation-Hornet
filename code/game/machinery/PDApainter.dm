@@ -4,8 +4,9 @@
 	icon = 'icons/obj/machines/pda.dmi'
 	icon_state = "pdapainter"
 	base_icon_state = "pdapainter"
-	max_integrity = 200
 	density = TRUE
+	max_integrity = 200
+	integrity_failure = 0.5
 	interaction_flags_click = ALLOW_SILICON_REACH
 	/// Current ID card inserted into the machine.
 	var/obj/item/card/id/stored_id_card = null
@@ -65,15 +66,14 @@
 	to_chat(user, span_warning("You short out the design locking circuitry, allowing contraband and special designs."))
 
 /obj/machinery/pdapainter/update_icon_state()
+	. = ..()
 	if(machine_stat & BROKEN)
 		icon_state = "[base_icon_state]-broken"
-		return ..()
-	icon_state = "[base_icon_state][powered() ? null : "-off"]"
-	return ..()
+		return
+	icon_state = "[base_icon_state][powered() ? "" : "-off"]"
 
 /obj/machinery/pdapainter/update_overlays()
 	. = ..()
-
 	if(machine_stat & BROKEN)
 		return
 
@@ -86,12 +86,8 @@
 	return ..()
 
 /obj/machinery/pdapainter/on_deconstruction()
-	if(stored_pda)
-		stored_pda.forceMove(loc)
-		stored_pda = null
-	if(stored_id_card)
-		stored_id_card.forceMove(loc)
-		stored_id_card = null
+	stored_pda?.forceMove(loc)
+	stored_id_card?.forceMove(loc)
 
 /obj/machinery/pdapainter/contents_explosion(severity, target)
 	if(stored_pda)
@@ -99,13 +95,14 @@
 	if(stored_id_card)
 		stored_id_card.ex_act(severity, target)
 
-/obj/machinery/pdapainter/handle_atom_del(atom/A)
-	if(A == stored_pda)
+/obj/machinery/pdapainter/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(gone == stored_pda)
 		stored_pda = null
-		update_appearance()
-	if(A == stored_id_card)
+		update_appearance(UPDATE_ICON)
+	else if(gone == stored_id_card)
 		stored_id_card = null
-		update_appearance()
+		update_appearance(UPDATE_ICON)
 
 /obj/machinery/pdapainter/wrench_act(mob/living/user, obj/item/tool)
 	. = ..()
@@ -165,9 +162,6 @@
 	else
 		eject_id_card(user)
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
-
-/obj/machinery/pdapainter/deconstruct(disassembled = TRUE)
-	atom_break()
 
 /obj/machinery/pdapainter/attack_hand(mob/user, list/modifiers)
 	if(!..())

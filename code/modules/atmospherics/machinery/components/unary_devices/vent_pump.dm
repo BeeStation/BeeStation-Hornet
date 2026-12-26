@@ -113,13 +113,8 @@
 	return ..()
 
 /obj/machinery/atmospherics/components/unary/vent_pump/Destroy()
-	disconnect_from_area()
+	disconnect_from_area(assigned_area)
 	QDEL_NULL(sound_loop)
-
-	var/area/vent_area = get_area(src)
-	if (vent_area)
-		vent_area.air_vents -= src
-
 	return ..()
 
 /obj/machinery/atmospherics/components/unary/vent_pump/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change)

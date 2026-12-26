@@ -53,6 +53,7 @@
 #include "code\__DEFINES\assert.dm"
 #include "code\__DEFINES\assets.dm"
 #include "code\__DEFINES\async.dm"
+#include "code\__DEFINES\async_map_generator.dm"
 #include "code\__DEFINES\atom_hud.dm"
 #include "code\__DEFINES\balloon_alert.dm"
 #include "code\__DEFINES\bans.dm"

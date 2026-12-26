@@ -411,7 +411,7 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/power/bsa/full)
 /obj/machinery/computer/bsa_control/proc/get_available_targets()
 	var/list/targets = list()
 	// Find all active GPS
-	for(var/datum/component/gps/G in GLOB.GPS_list)
+	for(var/datum/component/gps/G as anything in GLOB.GPS_list)
 		if(G.tracking)
 			targets[FAST_REF(G)] = G.gpstag
 	return targets

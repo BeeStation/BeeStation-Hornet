@@ -19,7 +19,7 @@
 	var/returns_created_atoms = FALSE
 
 	///the list of atoms created by this template being loaded, only populated if returns_created_atoms is TRUE
-	var/list/created_atoms = list()
+	var/list/created_atoms
 	//make sure this list is accounted for/cleared if you request it from ssatoms!
 
 /datum/map_template/New(path = null, rename = null, cache = FALSE, admin_load = FALSE)
@@ -76,7 +76,9 @@
 	if(!SSatoms.initialized)
 		return
 
-	SSatoms.InitializeAtoms(areas + turfs + movables, returns_created_atoms ? created_atoms : null)
+	if(returns_created_atoms)
+		LAZYINITLIST(created_atoms)
+	SSatoms.InitializeAtoms(areas + turfs + movables, created_atoms)
 
 	// NOTE, now that Initialize and LateInitialize run correctly, do we really
 	// need these two below?
@@ -138,20 +140,14 @@
 	if(T.y+height > world.maxy)
 		return
 
-	// Cache for sonic speed
-	var/list/to_rebuild = SSair.adjacent_rebuild
-	// iterate over turfs in the border and clear them from active atmos processing
-	for(var/turf/border_turf as anything in CORNER_BLOCK_OFFSET(T, width + 2, height + 2, -1, -1))
-		SSair.remove_from_active(border_turf)
-		to_rebuild -= border_turf
-		for(var/turf/sub_turf as anything in border_turf.atmos_adjacent_turfs)
-			sub_turf.atmos_adjacent_turfs?.Remove(border_turf)
-		border_turf.atmos_adjacent_turfs?.Cut()
+	// Block SSair from processing our edge turfs until we've finished loading this template
+	var/list/atmos_locked_turfs = CORNER_BLOCK_OFFSET(T, width + 2, height + 2, -1, -1)
+	SSair.lock_loading_turfs(atmos_locked_turfs)
 
 	// Accept cached maps, but don't save them automatically - we don't want
 	// ruins clogging up memory for the whole round.
 	maps_loading ++
-	var/datum/parsed_map/parsed = cached_map ? cached_map.copy() : new(file(mappath))
+	var/datum/parsed_map/parsed = cached_map?.copy() || new(file(mappath))
 	cached_map = parsed
 
 	var/list/turf_blacklist = list()
@@ -160,8 +156,9 @@
 	UNSETEMPTY(turf_blacklist)
 	parsed.turf_blacklist = turf_blacklist
 	var/datum/async_map_generator/map_place/map_placer = new(parsed, T.x, T.y, T.z, cropMap=TRUE, no_changeturf=(SSatoms.initialized == INITIALIZATION_INSSATOMS), placeOnTop=should_place_on_top)
+	map_placer.atmos_locked_turfs = atmos_locked_turfs
 	map_placer.on_completion(CALLBACK(src, PROC_REF(on_placement_completed)))
-	var/list/generation_arguments =  list(T, init_atmos, parsed, finalize)
+	var/list/generation_arguments = list(T, init_atmos, parsed, finalize)
 	if (length(args) > 4)
 		generation_arguments += args.Copy(5)
 	map_placer.generate(arglist(generation_arguments))

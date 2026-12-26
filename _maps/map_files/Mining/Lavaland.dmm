@@ -1590,10 +1590,7 @@
 	web_speed = 500;
 	maxHealth = 40;
 	webbing = 500;
-	wrap = 500;
-	poison_per_bite = 2;
-	cocoon_target = 500;
-	spider_team = 101
+	poison_per_bite = 2
 	},
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
@@ -2932,10 +2929,7 @@
 	web_speed = 500;
 	maxHealth = 40;
 	webbing = 500;
-	wrap = 500;
-	poison_per_bite = 2;
-	cocoon_target = 500;
-	spider_team = 101
+	poison_per_bite = 2
 	},
 /obj/effect/turf_decal/siding/thinplating{
 	dir = 8
@@ -3756,10 +3750,7 @@
 	web_speed = 500;
 	maxHealth = 40;
 	webbing = 500;
-	wrap = 500;
-	poison_per_bite = 2;
-	cocoon_target = 500;
-	spider_team = 101
+	poison_per_bite = 2
 	},
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/plating,
@@ -5800,10 +5791,7 @@
 	web_speed = 500;
 	maxHealth = 40;
 	webbing = 500;
-	wrap = 500;
-	poison_per_bite = 2;
-	cocoon_target = 500;
-	spider_team = 101
+	poison_per_bite = 2
 	},
 /turf/open/floor/iron/dark,
 /area/mine/atmospostengine)

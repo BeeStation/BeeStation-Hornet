@@ -31,7 +31,6 @@
 
 /obj/machinery/rnd/Destroy()
 	stored_research = null
-	QDEL_NULL(wires)
 	return ..()
 
 /obj/machinery/rnd/examine(mob/user)

@@ -164,13 +164,25 @@
 	return ..()
 
 /obj/machinery/atmospherics/components/set_pipenet(datum/pipenet/reference, obj/machinery/atmospherics/target_component)
-	parents[nodes.Find(target_component)] = reference
+	var/node_index = nodes.Find(target_component)
+	var/datum/pipenet/old_pipenet = parents[node_index]
+	parents[node_index] = reference
+	if(!old_pipenet || old_pipenet == reference)
+		return
+
+	// This node was already given its own pipenet, which happens if two of our nodes lead to the same one, like a pump that loops into itself.
+	// We have to leave the old pipenet, as it would otherwise reference us forever
+	old_pipenet.other_airs -= airs[node_index]
+	if(!(old_pipenet in parents))
+		nullify_pipenet(old_pipenet)
 
 /obj/machinery/atmospherics/components/return_pipenet(obj/machinery/atmospherics/target_component = nodes[1]) //returns parents[1] if called without argument
 	return parents[nodes.Find(target_component)]
 
 /obj/machinery/atmospherics/components/replace_pipenet(datum/pipenet/Old, datum/pipenet/New)
-	parents[parents.Find(Old)] = New
+	for(var/i in 1 to length(parents)) // More than one of our nodes can be connected to the same pipenet
+		if(parents[i] == Old)
+			parents[i] = New
 
 // Helpers
 
@@ -361,10 +373,9 @@
  * Handles air relocation to the pipenet/environment
  */
 /obj/machinery/atmospherics/components/proc/relocate_airs(datum/gas_mixture/to_release)
-	var/turf/local_turf = get_turf(src)
 	for(var/i in 1 to device_type)
 		var/datum/gas_mixture/air = airs[i]
-		if(!nodes[i] || (istype(nodes[i], /obj/machinery/atmospherics/components/unary/portables_connector) && !portable_device_connected(i)))
+		if(!nodes[i] || !parents[i] || (istype(nodes[i], /obj/machinery/atmospherics/components/unary/portables_connector) && !portable_device_connected(i)))
 			if(!to_release)
 				to_release = air
 				continue
@@ -373,4 +384,5 @@
 		var/datum/gas_mixture/parents_air = parents[i].air
 		parents_air.merge(air)
 	if(to_release)
+		var/turf/local_turf = get_turf(src)
 		local_turf.assume_air(to_release)

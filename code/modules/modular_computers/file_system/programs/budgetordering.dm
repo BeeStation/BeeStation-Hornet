@@ -205,7 +205,7 @@
 			var/reason = ""
 			if((requestonly && !self_paid) || !(get_buyer_id(usr)))
 				reason = stripped_input("Reason:", name, "")
-				if(isnull(reason) || ..())
+				if(isnull(reason) || !computer || ..())
 					return
 
 			if(!self_paid && ishuman(usr) && !account)

@@ -2,15 +2,16 @@
 	name = "Blackbox Recovery"
 	var/generated = FALSE
 	//The blackbox required to recover.
-	var/obj/item/blackbox/objective/linked_blackbox
+	var/datum/weakref/blackbox_ref
 	//Relatively easy mission.
 	min_payout = 5000
 	max_payout = 20000
 
 /datum/orbital_objective/recover_blackbox/generate_objective_stuff(turf/chosen_turf)
 	generated = TRUE
-	linked_blackbox = new(chosen_turf)
+	var/obj/item/blackbox/objective/linked_blackbox = new(chosen_turf)
 	linked_blackbox.setup_recover(src)
+	blackbox_ref = WEAKREF(linked_blackbox)
 
 /datum/orbital_objective/recover_blackbox/get_text()
 	. = "Outpost [station_name] recently went dark and is no longer responding to our attempts \
@@ -19,6 +20,7 @@
 		. += " The station is located at the beacon marked [linked_beacon.name]. Good luck."
 
 /datum/orbital_objective/recover_blackbox/check_failed()
+	var/obj/item/blackbox/objective/linked_blackbox = blackbox_ref?.resolve()
 	if(!QDELETED(linked_blackbox) || !generated)
 		return FALSE
 	return TRUE

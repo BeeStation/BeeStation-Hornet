@@ -36,7 +36,7 @@
 		response_messages[individual_message] = replacetext(response_messages[individual_message], "%ROLE%", config.role_name_text)
 	// Add to spawners
 	if (config.include_in_spawners)
-		LAZYADD(GLOB.mob_spawners["[config.role_name_text]"], src)
+		LAZYOR(GLOB.mob_spawners["[config.role_name_text]"], src)
 		SSmobs.update_spawners()
 	return ..()
 

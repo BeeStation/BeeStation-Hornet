@@ -38,6 +38,8 @@
 	var/list/model_cache
 	var/space_key = null
 	var/list/bounds
+	/// A list of border turfs on this template that we don't want SSair to process
+	var/list/atmos_locked_turfs
 
 	//=========================
 	// Build Cache Locals
@@ -96,7 +98,10 @@
 		SSatoms.map_loader_begin(REF(src))
 		build_coordinates()
 		SSatoms.map_loader_stop(REF(src))
-	. = current_run == GENERATE_STAGE_COMPLETED
+
+	if(current_run == GENERATE_STAGE_COMPLETED)
+		return ASYNC_MAP_GENERATOR_FINISHED
+	return ASYNC_MAP_GENERATOR_WORKING
 
 /datum/async_map_generator/map_place/proc/set_stage(stage)
 	run_stage = 1
@@ -144,10 +149,12 @@
 			if(placing_template.turfsSkipped)
 				testing("Skipped loading [placing_template.turfsSkipped] default turfs")
 #endif
-
-			// Refresh atmospherics grid
-			if(placing_template.did_expand)
-				world.refresh_atmos_grid()
+			// Every turf is in place, hand them back to atmos.
+			// Done here rather than in a completion callback so it still happens when generators are run_to_completion()'d,
+			// and before on_placement_completed() initializes the template, which may want to update atmos itself.
+			if(atmos_locked_turfs)
+				SSair.release_loading_turfs(atmos_locked_turfs)
+				atmos_locked_turfs = null
 
 			// Generation completed
 			set_stage(GENERATE_STAGE_COMPLETED)
@@ -161,7 +168,6 @@
 		if(!crop_map && ycrd > world.maxy)
 			// Expand Y here.  X is expanded in the loop below
 			world.maxy = ycrd
-			placing_template.did_expand = TRUE
 		zexpansion = zcrd > world.maxz
 		if(zexpansion)
 			if(crop_map)
@@ -170,7 +176,6 @@
 				//create a new z_level if needed
 				while (zcrd > world.maxz)
 					world.incrementMaxZ()
-					placing_template.did_expand = FALSE
 			if(!no_changeturf)
 				WARNING("Z-level expansion occurred without no_changeturf set, this may cause problems when /turf/AfterChange is called")
 		// Check for tick overrun
@@ -194,7 +199,6 @@
 					break
 				else
 					world.maxx = xcrd
-					placing_template.did_expand = TRUE
 
 			if(xcrd >= 1)
 				var/model_key = copytext(line, tpos, tpos + placing_template.key_len)

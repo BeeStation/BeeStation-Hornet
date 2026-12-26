@@ -45,7 +45,7 @@
 	AddElement(/datum/element/atmos_sensitive, mapload)
 
 /obj/machinery/atmospherics/components/unary/vent_scrubber/Destroy()
-	disconnect_from_area()
+	disconnect_from_area(assigned_area)
 	adjacent_turfs.Cut()
 	return ..()
 

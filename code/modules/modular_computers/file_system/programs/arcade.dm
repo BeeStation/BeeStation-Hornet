@@ -30,6 +30,8 @@
 
 /datum/computer_file/program/arcade/proc/game_check(mob/user)
 	sleep(5)
+	if(!computer)
+		return
 	if(boss_hp <= 0)
 		heads_up = "You have crushed [boss_name]! Rejoice!"
 		playsound(computer.loc, 'sound/arcade/win.ogg', 50, TRUE, extrarange = -3, falloff_exponent = 10)
@@ -38,7 +40,7 @@
 		if(istype(computer))
 			computer.update_icon()
 		ticket_count += 1
-		sleep(10)
+		sleep(1 SECONDS)
 	else if(player_hp <= 0 || player_mp <= 0)
 		heads_up = "You have been defeated... how will the station survive?"
 		playsound(computer.loc, 'sound/arcade/lose.ogg', 50, TRUE, extrarange = -3, falloff_exponent = 10)
@@ -46,7 +48,7 @@
 		program_icon_state = "arcade_off"
 		if(istype(computer))
 			computer.update_icon()
-		sleep(10)
+		sleep(1 SECONDS)
 
 /datum/computer_file/program/arcade/proc/enemy_check(mob/user)
 	var/boss_attackamt = 0 //Spam protection from boss attacks as well.
@@ -56,7 +58,7 @@
 		boss_attackamt = rand(3,6)
 		boss_mpamt = rand (2,4)
 		bossheal = rand (4,6)
-	if(game_active == FALSE)
+	if(!game_active || !computer)
 		return
 	if (boss_mp <= 5)
 		heads_up = "[boss_mpamt] magic power has been stolen from you!"

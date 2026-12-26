@@ -116,6 +116,13 @@
 	for(var/i in 1 to device_type)
 		nullify_node(i)
 
+	// Nodes aren't always mutual, so we have to do this. Sorry.
+	for(var/direction in GLOB.cardinals)
+		for(var/obj/machinery/atmospherics/neighbor in get_step(src, direction))
+			if(src in neighbor.nodes)
+				neighbor.disconnect(src)
+				SSair.add_to_rebuild_queue(neighbor)
+
 	SSair.stop_processing_machine(src)
 	SSair.rebuild_queue -= src
 
@@ -369,8 +376,12 @@
 	if(istype(reference, /obj/machinery/atmospherics/pipe))
 		var/obj/machinery/atmospherics/pipe/P = reference
 		P.destroy_network()
-	nodes[nodes.Find(reference)] = null
-	update_icon()
+
+	// We might not be connected to them, even if they are connected to us
+	var/node_index = nodes.Find(reference)
+	if(node_index)
+		nodes[node_index] = null
+	update_appearance()
 
 /obj/machinery/atmospherics/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(!istype(tool, /obj/item/pipe)) //lets you autodrop

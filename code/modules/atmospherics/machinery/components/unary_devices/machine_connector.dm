@@ -13,6 +13,7 @@
 	gas_connector = new(location)
 	gas_connector.dir = connected_machine.dir
 	gas_connector.airs[1].volume = gas_volume
+	gas_connector.resistance_flags = INDESTRUCTIBLE // we don't want explosions or the like to damage us
 
 	SSair.start_processing_machine(connected_machine)
 	register_with_machine()
@@ -100,6 +101,9 @@
  * Handles the disconnection from the pipe network
  */
 /datum/gas_machine_connector/proc/disconnect_connector()
+	if(!gas_connector)
+		return
+
 	var/obj/machinery/atmospherics/node = gas_connector.nodes[1]
 	if(node)
 		if(gas_connector in node.nodes) //Only if it's actually connected. On-pipe version would is one-sided.
@@ -130,7 +134,7 @@
 	var/turf/local_turf = get_turf(connected_machine)
 	var/datum/gas_mixture/inside_air = gas_connector.airs[1]
 	if(inside_air.total_moles() > 0)
-		if(!gas_connector.nodes[1])
+		if(!gas_connector.nodes[1] || !gas_connector.parents[1])
 			local_turf.assume_air(inside_air)
 			return
 		var/datum/gas_mixture/parents_air = gas_connector.parents[1].air

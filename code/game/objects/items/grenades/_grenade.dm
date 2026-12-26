@@ -61,8 +61,7 @@
 /obj/item/grenade/deconstruct(disassembled = TRUE)
 	if(!disassembled)
 		prime()
-	if(!QDELETED(src))
-		qdel(src)
+	return ..()
 
 /obj/item/grenade/proc/botch_check(mob/living/carbon/human/user)
 	var/clumsy = HAS_TRAIT(user, TRAIT_CLUMSY)

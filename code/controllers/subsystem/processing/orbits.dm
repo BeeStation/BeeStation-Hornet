@@ -87,14 +87,13 @@ PROCESSING_SUBSYSTEM_DEF(orbits)
 
 /datum/controller/subsystem/processing/orbits/proc/setup_event_list()
 	runnable_events = list()
-	for(var/ruin_event in subtypesof(/datum/ruin_event))
-		var/datum/ruin_event/instanced = new ruin_event()
-		runnable_events[instanced] = instanced.probability
+	for(var/datum/ruin_event/event_type as anything in subtypesof(/datum/ruin_event))
+		runnable_events[event_type] = event_type::probability
 
-/datum/controller/subsystem/processing/orbits/proc/get_event()
-	if(!event_probability)
-		return null
-	return pick_weight(runnable_events)
+/datum/controller/subsystem/processing/orbits/proc/get_event(datum/orbital_object/z_linked/linked_orbital_object)
+	if(prob(event_probability))
+		var/datum/ruin_event/event_type = pick_weight(runnable_events)
+		return new event_type(linked_orbital_object)
 
 /datum/controller/subsystem/processing/orbits/proc/post_load_init()
 	for(var/map_key in orbital_maps)

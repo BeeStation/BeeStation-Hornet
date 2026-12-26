@@ -34,10 +34,6 @@
 	. = ..()
 	wires = new /datum/wires/tesla_coil(src)
 
-/obj/machinery/power/energy_accumulator/tesla_coil/Destroy()
-	QDEL_NULL(wires)
-	return ..()
-
 /obj/machinery/power/energy_accumulator/tesla_coil/RefreshParts()
 	. = ..()
 	var/power_multiplier = 0

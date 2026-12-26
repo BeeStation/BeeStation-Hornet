@@ -50,9 +50,9 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/keycard_auth, 26)
 /obj/machinery/keycard_auth/ui_data()
 	var/list/data = list()
 	data["waiting"] = waiting
-	data["auth_required"] = event_source ? event_source.event : 0
-	data["red_alert"] = (SSsecurity_level.get_current_level_as_number() >= SEC_LEVEL_RED) ? 1 : 0
-	data["black_alert"] = (SSsecurity_level.get_current_level_as_number() >= SEC_LEVEL_BLACK) ? 1 : 0
+	data["auth_required"] = event_source?.event || FALSE
+	data["red_alert"] = SSsecurity_level.get_current_level_as_number() >= SEC_LEVEL_RED
+	data["black_alert"] = SSsecurity_level.get_current_level_as_number() >= SEC_LEVEL_BLACK
 	data["emergency_maint"] = GLOB.emergency_access
 	data["bsa_unlock"] = GLOB.bsa_unlock
 	return data

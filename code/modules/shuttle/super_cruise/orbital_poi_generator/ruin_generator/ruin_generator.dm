@@ -66,6 +66,9 @@
 
 	var/stage = 0
 
+	/// The amount of async map generators which we are waiting for
+	var/pending_part_loads = 0
+
 /datum/async_map_generator/space_ruin/New(center_x, center_y, center_z, border_x, border_y, datum/orbital_objective/linked_objective, forced_decoration, datum/ruin_event/ruin_event)
 	. = ..()
 	src.center_x = center_x
@@ -92,9 +95,6 @@
 				if(instance.probability != 0)
 					generator_settings_cache[instance] = instance.probability
 		generator_settings = pick_weight(generator_settings_cache)
-
-	//Pause the air on the target z-level
-	SSair.pause_z(center_z)
 
 	//Try and catch errors so that critical actions (unpausing the Z atmos) can happen.
 	log_mapping("Generating random ruin at [center_x], [center_y], [center_z]")
@@ -127,30 +127,33 @@
 	..()
 	switch (stage)
 		if (0)
+			// Lets pause for a bit to let the map generator catch up
+			if (length(SSasync_map_generator.executing_generators) > 15)
+				return ASYNC_MAP_GENERATOR_WAITING
 			if (ruin_placer_run())
 				stage = 1
+			return ASYNC_MAP_GENERATOR_WORKING
 		if (1)
+			// Wait for every part of the ruin to finish loading please
+			if (pending_part_loads)
+				return ASYNC_MAP_GENERATOR_WAITING
 			post_generation()
 			stage = 2
+			return ASYNC_MAP_GENERATOR_WORKING
 		if (2)
 			put_shit_everywhere()
 			if (shit_index > length(blocked_turfs))
 				stage = 3
 		if (3)
 			finalize()
-			return TRUE
+			return ASYNC_MAP_GENERATOR_FINISHED
 		else
-			. = TRUE
-			CRASH("Ruin generator in invalid state: [stage]")
-	return FALSE
+			stack_trace("Ruin generator in invalid state: [stage]")
+			return ASYNC_MAP_GENERATOR_FINISHED
 
 /datum/async_map_generator/space_ruin/proc/ruin_placer_run()
-	// Lets pause for a bit to let the map generator catch up
-	if (length(SSasync_map_generator.executing_generators) > 15)
-		return FALSE
 	sanity --
 	if(sanity < 0)
-		message_admins("Ruin sanity limit reached.")
 		return TRUE
 	var/ishallway = length(hallway_connections)
 	var/list/list_to_use = ishallway ? hallway_connections : room_connections
@@ -272,7 +275,10 @@
 				valid_ruin_parts.Remove(ruin_part)
 
 	//Actual spawn
-	ruin_part.load(locate(ruin_offset_x + 1, ruin_offset_y + 1, center_z), FALSE, FALSE)
+	var/datum/async_map_generator/part_loader = ruin_part.load(locate(ruin_offset_x + 1, ruin_offset_y + 1, center_z), FALSE, FALSE)
+	if(part_loader)
+		pending_part_loads++
+		part_loader.on_completion(CALLBACK(src, PROC_REF(decrement_pending_part_loads)))
 	//Simulate spawning
 	//Remove filled connection points
 	for(var/point in ruin_part.connection_points)
@@ -294,15 +300,11 @@
 		if(!removed_point)
 			//Port needs adding
 			if(ruin_part.connection_points[point] >= 16)
-				if(hallway_connections.Find("[world_x]_[world_y]"))
-					message_admins("Trying to put a room connection at a hallway connection")
-				else
+				if(!hallway_connections.Find("[world_x]_[world_y]"))
 					room_connections["[world_x]_[world_y]"] = ruin_part.connection_points[point] / 16
 					placed_room_entrances["[world_x]_[world_y]"] = ruin_part.connection_points[point] / 16
 			else
-				if(room_connections.Find("[world_x]_[world_y]"))
-					message_admins("Trying to put a hallway connection at a room connection")
-				else
+				if(!room_connections.Find("[world_x]_[world_y]"))
 					hallway_connections["[world_x]_[world_y]"] = ruin_part.connection_points[point]
 					placed_hallway_entrances["[world_x]_[world_y]"] = ruin_part.connection_points[point]
 	//Block turfs
@@ -330,6 +332,9 @@
 
 	return !length(hallway_connections) && !length(room_connections)
 
+/datum/async_map_generator/space_ruin/proc/decrement_pending_part_loads(datum/async_map_generator/part_loader)
+	pending_part_loads--
+
 /datum/async_map_generator/space_ruin/proc/post_generation()
 	//Lets place doors
 	for(var/door_pos in placed_room_entrances)
@@ -344,7 +349,6 @@
 				if(isopenturf(locate(text2num(splitextdoor[1]) + 1, text2num(splitextdoor[2]), center_z)) || isopenturf(locate(text2num(splitextdoor[1]) - 1, text2num(splitextdoor[2]), center_z)))
 					valid = FALSE
 			else
-				message_admins("Why the fuck is this thing [door_pos] have a direction of [placed_room_entrances[door_pos]]??? TELL ME!!!!")
 				valid = FALSE
 		if(valid)
 			new /obj/machinery/door/airlock/hatch(T)
@@ -365,18 +369,21 @@
 	var/turf/T = locate(x, y, center_z)
 	if(isspaceturf(T) || isclosedturf(T))
 		return
-	if(locate(/obj) in T)
-		if(prob(structure_damage_prob))
-			var/obj/structure/S = locate() in T
-			if(S)
-				S.take_damage(rand(0, S.max_integrity * 1.5))
-		return
+
 	if(prob(floor_break_prob) && istype(T, /turf/open/floor/iron))
 		T = T.ScrapeAway()
+
+	var/obj/structure/structure_on_turf = locate() in T
+	if(structure_on_turf)
+		if(structure_on_turf.uses_integrity && prob(structure_damage_prob))
+			structure_on_turf.take_damage(rand(0, structure_on_turf.max_integrity * 1.5), sound_effect = FALSE)
+		return
+
 	//Spawn floortrash.
 	var/new_floortrash = pick_weight(floortrash)
 	if(ispath(new_floortrash))
 		new new_floortrash(T)
+
 	//Check for walls and spawn walltrash
 	for(var/direction in GLOB.cardinals)
 		var/turf/T1 = get_step(T, direction)
@@ -437,13 +444,10 @@
 		M.forceMove(locate(text2num(split_loc[1]), text2num(split_loc[2]), center_z))
 	SSzclear.nullspaced_mobs.Cut()
 
-	ruin_event?.post_spawn(floor_turfs, center_z)
-
 	//Start running event
 	if(ruin_event)
+		ruin_event.post_spawn(floor_turfs, center_z)
 		SSorbits.ruin_events += ruin_event
-
-	SSair.unpause_z(center_z)
 
 	log_mapping("Finished generating ruin at [center_x], [center_y], [center_z]")
 

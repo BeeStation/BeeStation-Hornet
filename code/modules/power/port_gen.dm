@@ -338,7 +338,7 @@
 		ui.set_autoupdate(TRUE) // Fuel left, power generated, power in powernet, current heat(?)
 
 /obj/machinery/power/port_gen/pacman/ui_data()
-	var/data = list()
+	var/list/data = list()
 
 	data["active"] = active
 	data["sheet_name"] = capitalize(sheet_name)
@@ -346,15 +346,15 @@
 	data["stack_percent"] = round(sheet_left * 100, 0.1)
 
 	data["anchored"] = anchored
-	data["connected"] = (powernet == null ? 0 : 1)
+	data["connected"] = !!powernet
 	data["ready_to_boot"] = anchored && HasFuel()
 	data["power_generated"] = display_power_persec(power_gen)
 	data["power_output"] = display_power_persec(power_gen * power_output)
-	data["power_available"] = (powernet == null ? 0 : display_power_persec(avail()))
+	data["power_available"] = (isnull(powernet) ? 0 : display_power_persec(avail()))
 	data["current_heat"] = round(operating_temperature - T0C, 0.1) // Display in Celsius
 	data["max_temperature"] = round(max_temperature - T0C) // ditto
 	data["overheat_percent"] = round((overheating / max_overheat) * 100, 0.1)
-	. =  data
+	return data
 
 /obj/machinery/power/port_gen/pacman/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()

@@ -30,6 +30,11 @@ SUBSYSTEM_DEF(air)
 	var/list/expansion_queue = list()
 	/// List of turfs to recalculate adjacent turfs on before processing
 	var/list/adjacent_rebuild = list()
+	/// An associative list of turfs which are currently being loaded to the amount of maploaders loading that turf (the borders of neighboring map templates can overlap)
+	/// e.g: [/turf/open/floor --> 2]
+	var/list/loading_turfs = list()
+	/// Adjacency rebuilds requested for a loading turf, turf -> goal. Requeued when the turf is released.
+	var/list/deferred_adjacent_rebuild = list()
 	/// A list of machines that will be processed when currentpart == SSAIR_ATMOSMACHINERY. Use SSair.begin_processing_machine and SSair.stop_processing_machine to add and remove machines.
 	var/list/obj/machinery/atmos_machinery = list()
 
@@ -58,18 +63,6 @@ SUBSYSTEM_DEF(air)
 
 	var/list/reaction_handbook
 	var/list/gas_handbook
-
-	// Supercruise Z-pausing
-	var/list/paused_z_levels	//Paused z-levels will not add turfs to active
-	var/list/unpausing_z_levels = list()
-	var/list/unpause_processing = list()
-
-	var/list/pausing_z_levels = list()
-	var/list/pause_processing = list()
-
-	///The last time the subsystem completely processed
-	var/last_complete_process = 0
-
 
 /datum/controller/subsystem/air/stat_entry(msg)
 	msg += "C:{"
@@ -221,7 +214,6 @@ SUBSYSTEM_DEF(air)
 		resumed = FALSE
 
 	currentpart = SSAIR_PIPENETS
-	last_complete_process = world.time
 	SStgui.update_uis(SSair) //Lightning fast debugging motherfucker
 
 /datum/controller/subsystem/air/Recover()
@@ -232,6 +224,8 @@ SUBSYSTEM_DEF(air)
 	rebuild_queue = SSair.rebuild_queue
 	expansion_queue = SSair.expansion_queue
 	adjacent_rebuild = SSair.adjacent_rebuild
+	loading_turfs = SSair.loading_turfs
+	deferred_adjacent_rebuild = SSair.deferred_adjacent_rebuild
 	atmos_machinery = SSair.atmos_machinery
 	pipe_init_dirs_cache = SSair.pipe_init_dirs_cache
 	gas_reactions = SSair.gas_reactions
@@ -250,17 +244,20 @@ SUBSYSTEM_DEF(air)
 		var/goal = queue[currT]
 		queue.Cut(1,2)
 
-		currT.immediate_calculate_adjacent_turfs()
-		if(goal == MAKE_ACTIVE)
-			add_to_active(currT)
-		else if(goal == KILL_EXCITED)
-			add_to_active(currT, TRUE)
+		if(loading_turfs[currT])
+			// The async map generator is still loading this turf
+			deferred_adjacent_rebuild[currT] = max(deferred_adjacent_rebuild[currT], goal)
+		else
+			currT.immediate_calculate_adjacent_turfs()
+			if(goal == MAKE_ACTIVE)
+				add_to_active(currT)
+			else if(goal == KILL_EXCITED)
+				add_to_active(currT, TRUE)
 
 		if(init)
 			CHECK_TICK
-		else
-			if(MC_TICK_CHECK)
-				break
+		else if(MC_TICK_CHECK)
+			break
 
 /datum/controller/subsystem/air/proc/process_pipenets(resumed = FALSE)
 	if (!resumed)
@@ -291,7 +288,7 @@ SUBSYSTEM_DEF(air)
 /datum/controller/subsystem/air/proc/remove_from_expansion(datum/pipenet/line)
 	for(var/list/packet in expansion_queue)
 		if(packet[SSAIR_REBUILD_PIPENET] == line)
-			expansion_queue -= packet
+			expansion_queue -= LIST_VALUE_WRAP_LISTS(packet)
 			return
 
 /datum/controller/subsystem/air/proc/process_atoms(resumed = FALSE)
@@ -417,37 +414,53 @@ SUBSYSTEM_DEF(air)
 		var/obj/machinery/atmospherics/borderline = border[border.len]
 		border.len--
 
-		var/list/result = borderline.pipenet_expansion(net)
-		if(!length(result))
-			continue
-		for(var/obj/machinery/atmospherics/considered_device in result)
-			if(!istype(considered_device, /obj/machinery/atmospherics/pipe))
-				considered_device.set_pipenet(net, borderline)
-				net.add_machinery_member(considered_device)
-				continue
-			var/obj/machinery/atmospherics/pipe/item = considered_device
-			if(net.members.Find(item))
-				continue
-			if(item.parent)
-				var/static/pipenetwarnings = 10
-				if(pipenetwarnings > 0)
-					log_mapping("build_pipenet(): [item.type] added to a pipenet while still having one. (pipes leading to the same spot stacking in one turf) around [AREACOORD(item)].")
-					pipenetwarnings--
-				if(pipenetwarnings == 0)
-					log_mapping("build_pipenet(): further messages about pipenets will be suppressed")
-
-			net.members += item
-			border += item
-
-			net.air.volume += item.volume
-			item.replace_pipenet(item.parent, net)
-
-			if(item.air_temporary)
-				net.air.merge(item.air_temporary)
-				item.air_temporary = null
+		for(var/obj/machinery/atmospherics/considered_device in borderline.pipenet_expansion(net))
+			net.expand_into(considered_device, borderline, border)
 
 		if (MC_TICK_CHECK)
 			return
+
+/**
+ * Cuts a set of turfs off from atmos while a map load writes to them.
+ *
+ * Async map loads run over many ticks and replace turfs without calling AfterChange() (CHANGETURF_DEFER_CHANGE),
+ * so anything that links to them in the meantime ends up processing walls, or open turfs that have no air yet.
+ * Until release_loading_turfs() is called, nothing will link to, rebuild or activate these turfs.
+ * Pass the template's turfs plus a one turf border.
+ */
+/datum/controller/subsystem/air/proc/lock_loading_turfs(list/turfs_to_lock)
+	// Cache for sanic speed (lists are references anyways)
+	var/list/loading = loading_turfs
+	var/list/to_rebuild = adjacent_rebuild
+	var/list/deferred = deferred_adjacent_rebuild
+
+	for(var/turf/loading_turf as anything in turfs_to_lock)
+		loading[loading_turf]++
+		remove_from_active(loading_turf)
+		if(to_rebuild[loading_turf])
+			deferred[loading_turf] = max(deferred[loading_turf], to_rebuild[loading_turf])
+			to_rebuild -= loading_turf
+		for(var/turf/sub_turf as anything in loading_turf.atmos_adjacent_turfs)
+			LAZYREMOVE(sub_turf.atmos_adjacent_turfs, loading_turf)
+		loading_turf.atmos_adjacent_turfs = null
+
+/// Hands turfs locked by lock_loading_turfs() back to atmos, and queues their adjacency to be rebuilt.
+/datum/controller/subsystem/air/proc/release_loading_turfs(list/turfs)
+	// Cache for sanic speed (lists are references anyways)
+	var/list/loading = loading_turfs
+	var/list/to_rebuild = adjacent_rebuild
+	var/list/deferred = deferred_adjacent_rebuild
+
+	for(var/turf/loading_turf as anything in turfs)
+		var/holders = loading[loading_turf] - 1
+		if(holders > 0)
+			// We're still being loaded by another template. Hold on another moment.
+			loading[loading_turf] = holders
+			continue
+
+		loading -= loading_turf
+		to_rebuild[loading_turf] = max(deferred[loading_turf], to_rebuild[loading_turf], NORMAL_TURF)
+		deferred -= loading_turf
 
 ///Removes a turf from processing, and causes its excited group to clean up so things properly adapt to the change
 /datum/controller/subsystem/air/proc/remove_from_active(turf/open/T)
@@ -477,6 +490,10 @@ SUBSYSTEM_DEF(air)
 
 ///Adds a turf to active processing, handles duplicates. Call this with blockchanges == TRUE if you want to nuke the assoc excited group
 /datum/controller/subsystem/air/proc/add_to_active(turf/open/activate, blockchanges = FALSE)
+	// The async map generator is still loading this turf. We'll get around to it later.
+	if(loading_turfs[activate])
+		return
+
 	if(istype(activate) && activate.air)
 		activate.significant_share_ticker = 0
 		if(blockchanges && activate.excited_group) //This is used almost exclusivly for shuttles, so the excited group doesn't stay behind
@@ -841,14 +858,3 @@ GLOBAL_LIST_EMPTY(colored_images)
 			else
 				user.client.images -= GLOB.colored_images
 			return TRUE
-
-// Supercruise Z-pausing
-/datum/controller/subsystem/air/proc/pause_z(z_level)
-	LAZYADD(paused_z_levels, z_level)
-	unpausing_z_levels -= z_level
-	pausing_z_levels |= z_level
-
-/datum/controller/subsystem/air/proc/unpause_z(z_level)
-	pausing_z_levels -= z_level
-	unpausing_z_levels |= z_level
-	LAZYREMOVE(paused_z_levels, z_level)

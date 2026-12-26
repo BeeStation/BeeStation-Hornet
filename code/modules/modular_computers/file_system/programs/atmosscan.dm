@@ -21,6 +21,12 @@
 	/// Saved [GasmixParser][/proc/gas_mixture_parser] data of the last thing we scanned.
 	var/list/last_gasmix_data
 
+/datum/computer_file/program/atmosscan/set_computer(obj/item/modular_computer/new_computer)
+	if(computer && computer != new_computer && atmozphere_mode == ATMOZPHERE_SCAN_CLICK)
+		UnregisterSignal(computer, COMSIG_ITEM_ATTACK_SELF_SECONDARY)
+		atmozphere_mode = ATMOZPHERE_SCAN_ENV
+	return ..()
+
 /// Secondary attack self.
 /datum/computer_file/program/atmosscan/proc/turf_analyze(datum/source, mob/user)
 	SIGNAL_HANDLER

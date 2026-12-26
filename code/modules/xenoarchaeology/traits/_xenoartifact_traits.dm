@@ -103,8 +103,8 @@
 			UnregisterSignal(atom_parent, COMSIG_MOVABLE_MOVED)
 	if(pensive)
 		qdel(src)
-	component_parent = null
 	dump_targets()
+	component_parent = null
 
 //Cleanly register an effected target
 /datum/xenoartifact_trait/proc/register_target(atom/target, do_trigger = FALSE)

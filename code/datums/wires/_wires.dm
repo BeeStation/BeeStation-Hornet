@@ -49,6 +49,9 @@
 		CRASH("Wire holder is not of the expected type!")
 
 	src.holder = holder
+
+	RegisterSignal(holder, COMSIG_QDELETING, PROC_REF(on_holder_qdel))
+
 	if(randomize)
 		randomize()
 	else
@@ -69,12 +72,18 @@
 	LAZYNULL(assemblies)
 	return ..()
 
+/// Adds a number of wires which do absolutely nothing.
 /datum/wires/proc/add_duds(duds)
 	while(duds)
 		var/dud = WIRE_DUD_PREFIX + "[--duds]"
 		if(dud in wires)
 			continue
 		LAZYADD(wires, dud)
+
+/// Called when holder is qdeleted for us to clean ourselves as not to leave any unlawful references.
+/datum/wires/proc/on_holder_qdel(atom/source, force)
+	SIGNAL_HANDLER
+	qdel(src)
 
 /datum/wires/proc/randomize()
 	var/static/list/possible_colors

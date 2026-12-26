@@ -20,10 +20,9 @@
 	late_completion_callbacks += completion_callback
 
 /// Execute a current run.
-/// Returns TRUE if finished
 /datum/async_map_generator/proc/execute_run()
 	ticks ++
-	return TRUE
+	return ASYNC_MAP_GENERATOR_FINISHED
 
 /datum/async_map_generator/proc/get_name()
 	return "Async Map generator"

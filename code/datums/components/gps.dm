@@ -31,10 +31,13 @@ GLOBAL_LIST_EMPTY(GPS_list)
 	var/emp_overlay = null
 
 /datum/component/gps/item/Initialize(gpstag = "COM0", tracking = TRUE, emp_proof = FALSE, state = GLOB.default_state, working_overlay = "working", emp_overlay = "emp")
-	. = ..()
-	if(. == COMPONENT_INCOMPATIBLE || !isitem(parent))
+	if(!isitem(parent))
 		return COMPONENT_INCOMPATIBLE
 
+	GLOB.GPS_list += src
+
+	src.gpstag = gpstag
+	src.tracking = tracking
 	src.state = state
 	src.working_overlay = working_overlay
 	src.emp_overlay = emp_overlay

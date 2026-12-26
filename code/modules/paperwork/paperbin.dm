@@ -47,13 +47,11 @@
 
 /obj/item/paper_bin/Destroy()
 	QDEL_LIST(papers)
-	. = ..()
+	return ..()
 
-/obj/item/paper_bin/dump_contents(atom/droppoint, collapse = FALSE)
-	if(!droppoint)
-		droppoint = drop_location()
+/obj/item/paper_bin/dump_contents(atom/droppoint = drop_location(), collapse = FALSE)
 	if(collapse)
-		visible_message("<span class='warning'>The stack of paper collapses!</span>")
+		visible_message(span_warning("The stack of paper collapses!"))
 	for(var/atom/movable/movable_atom in contents)
 		movable_atom.forceMove(droppoint)
 		if(!movable_atom.pixel_y)
@@ -87,7 +85,7 @@
 		pen.add_fingerprint(user)
 		pen.forceMove(user.loc)
 		user.put_in_hands(pen)
-		to_chat(user, "<span class='notice'>You take [pen] out of [src].</span>")
+		to_chat(user, span_notice("You take [pen] out of [src]."))
 		bin_pen = null
 		update_appearance()
 	else if(length(papers))
@@ -95,7 +93,7 @@
 		top_paper.add_fingerprint(user)
 		top_paper.forceMove(user.loc)
 		user.put_in_hands(top_paper)
-		to_chat(user, "<span class='notice'>You take [top_paper] out of [src].</span>")
+		to_chat(user, span_notice("You take [top_paper] out of [src]."))
 		update_appearance()
 	else
 		to_chat(user, span_warning("[src] is empty!"))

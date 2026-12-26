@@ -113,7 +113,7 @@
 			if(!in_range(computer, usr_mob) || computer.loc != usr_mob)
 				return
 			var/new_ringtone = stripped_input(usr, "Enter a new ringtone", "Ringtone", ringtone, 20)
-			if(!new_ringtone)
+			if(!new_ringtone || !computer) // Our drive may have been removed while they were typing
 				return
 			if(SEND_SIGNAL(computer, COMSIG_TABLET_CHANGE_RINGTONE, usr_mob, new_ringtone) & COMPONENT_STOP_RINGTONE_CHANGE)
 				ui.close(can_be_suspended = FALSE)
@@ -292,7 +292,7 @@
 	else
 		message = tgui_input_text(user, "Enter a message", "NT Messaging[target_name ? " ([target_name])" : ""]")
 
-	if (!message || !sending_and_receiving)
+	if (!message || !sending_and_receiving || !computer)
 		return
 	if(!user.can_perform_action(computer))
 		return
@@ -450,7 +450,7 @@
 /// topic call that answers to people pressing "(Reply)" in chat
 /datum/computer_file/program/messenger/Topic(href, href_list)
 	..()
-	if(QDELETED(src))
+	if(QDELETED(src) || !computer)
 		return
 	// Open messenger in the background
 	if(!computer.enabled)

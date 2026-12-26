@@ -100,7 +100,8 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/computer/shuttle_flight)
 			to_add += SSshuttle.hidden_shuttle_turf_images
 
 		user.client.images += to_add
-		user.client.view_size.setTo(view_range)
+		if(view_range > 0)
+			user.client.view_size.setTo(view_range)
 
 /obj/machinery/computer/shuttle_flight/remove_eye_control(mob/user)
 	if(!user)

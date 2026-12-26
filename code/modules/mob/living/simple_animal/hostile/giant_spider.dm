@@ -56,26 +56,27 @@
 	lighting_alpha = LIGHTING_PLANE_ALPHA_MOSTLY_VISIBLE
 	footstep_type = FOOTSTEP_MOB_CLAW
 	sentience_type = SENTIENCE_OTHER // not eligible for sentience potions
-	var/busy = SPIDER_IDLE // What a spider's doing
-	//var/obj/effect/proc_holder/spider/wrap/lesser/lesserwrap // Wrap action
+	gold_core_spawnable = NO_SPAWN  //Spiders are introduced to the rounds through two types of antagonists
+	atmos_requirements = list("min_oxy" = 0, "max_oxy" = 0, "min_plas" = 0, "max_tox" = 0, "min_co2" = 0, "max_co2" = 0, "min_n2" = 0, "max_n2" = 0)
+	minbodytemp = 0
+	discovery_points = TECHWEB_TIER_1_POINTS
+
+	/// What a spider's doing
+	var/busy = SPIDER_IDLE
+
 	var/web_speed = 1 // How quickly a spider lays down webs (percentage)
-	var/mob/master // The spider's master, used by sentience
 	var/onweb_speed
-	var/atom/movable/cocoon_target
+	var/datum/weakref/cocoon_target_ref
 
 	//Special spider variables defined here to prevent duplicate procs
 	var/mob/living/simple_animal/hostile/poison/giant_spider/heal_target //used by nurses for healing
 	var/fed = 0 //used by broodmothers to track food
 	var/enriched_fed = 0
-	var/datum/action/innate/spider/lay_eggs/lay_eggs //the ability to lay eggs, granted to broodmothers
-	var/datum/team/spiders/spider_team = null //utilized by AI controlled broodmothers to pass antag team info onto their eggs without a mind
+	/// The ability to lay eggs, granted to broodmothers
+	var/datum/action/innate/spider/lay_eggs/lay_eggs
+	// Utilized by AI controlled broodmothers to pass antag team info onto their eggs without a mind
+	var/datum/team/spiders/spider_team = null
 	var/datum/action/innate/spider/lay_web/webbing
-	var/datum/action/wrap/wrap
-	var/datum/action/innate/spider/comm/comm
-	atmos_requirements = list("min_oxy" = 0, "max_oxy" = 0, "min_plas" = 0, "max_tox" = 0, "min_co2" = 0, "max_co2" = 0, "min_n2" = 0, "max_n2" = 0)
-	minbodytemp = 0
-	discovery_points = TECHWEB_TIER_1_POINTS
-	gold_core_spawnable = NO_SPAWN  //Spiders are introduced to the rounds through two types of antagonists
 
 /mob/living/simple_animal/hostile/poison/giant_spider/update_overlays() //Makes spiders eyes emissive, applies to all.
 	. = ..()
@@ -85,11 +86,12 @@
 
 /mob/living/simple_animal/hostile/poison/giant_spider/Initialize(mapload)
 	. = ..()
-	update_appearance() //Used for emissive spider eyes.
+	var/datum/action/wrap/wrap = new(src)
+	wrap.Grant(src)
 	webbing = new(src)
 	webbing.Grant(src)
-	wrap = new(src)
-	wrap.Grant(src)
+
+	update_appearance() //Used for emissive spider eyes.
 	ADD_TRAIT(src, TRAIT_VENTCRAWLER_ALWAYS, INNATE_TRAIT)
 
 /mob/living/simple_animal/hostile/poison/giant_spider/mind_initialize()
@@ -102,7 +104,8 @@
 		mind.add_antag_datum(spooder, spider_team)
 
 /mob/living/simple_animal/hostile/poison/giant_spider/Destroy()
-	webbing.Remove()
+	webbing = null
+	lay_eggs = null
 	GLOB.spidermobs -= src
 	return ..()
 
@@ -111,7 +114,11 @@
 	if(!. || !client)
 		return FALSE
 	SSmove_manager.stop_looping(src) // Just in case the AI's doing anything when we give them the mind
-	GLOB.spidermobs[src] = TRUE
+	GLOB.spidermobs += src
+
+/mob/living/simple_animal/hostile/poison/giant_spider/Logout()
+	. = ..()
+	GLOB.spidermobs -= src
 
 /mob/living/simple_animal/hostile/poison/giant_spider/give_mind(mob/user)
 	..()
@@ -136,7 +143,7 @@
 // This is triggered after the first time a spider steps on/off a web, making web-peeking using this harder
 /mob/living/simple_animal/hostile/poison/giant_spider/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
 	. = ..()
-	if(onweb_speed == null)
+	if(isnull(onweb_speed))
 		return
 	var/turf/T = get_turf(src)
 	if(locate(/obj/structure/spider/stickyweb) in T)
@@ -148,33 +155,39 @@
 
 // Handles webspinning of all varieties for spiders
 /mob/living/simple_animal/hostile/poison/giant_spider/handle_automated_movement()
-	..()
-	if(AIStatus == AI_IDLE)
-		if(!busy)
-			var/obj/structure/spider/stickyweb/W = locate() in get_turf(src)
-			if(!W)
-				webbing.trigger()
-			else
-				var/list/can_see = view(10, src)
-				for(var/obj/O in can_see)
-					if(O.anchored)
-						continue //Can't wrap anchored objects
-					if(isitem(O) || isstructure(O) || ismachinery(O))
-						cocoon_target = O
-						busy = MOVING_TO_TARGET
-						Goto(O, move_to_delay)
-						addtimer(CALLBACK(src, PROC_REF(GiveUp), O), 20 SECONDS)
-		if(cocoon_target && get_dist(src, cocoon_target) <= 1)
-			cocoon()
-			GiveUp() //if something interrupts the attempt to cocoon, there is probably an enemy entity nearby and we need to reset
+	. = ..()
+	if(AIStatus != AI_IDLE)
+		return
+
+	if(!busy)
+		if(locate(/obj/structure/spider/stickyweb) in get_turf(src))
+			for(var/obj/nearby_object in view(10, src))
+				//Can't wrap anchored objects and it must be either an item, structure, or machine
+				if(nearby_object.anchored || (!isitem(nearby_object) && !isstructure(nearby_object) && !ismachinery(nearby_object)))
+					continue
+
+				cocoon_target_ref = WEAKREF(nearby_object)
+				busy = MOVING_TO_TARGET
+				Goto(nearby_object, move_to_delay)
+				addtimer(CALLBACK(src, PROC_REF(GiveUp), nearby_object), 20 SECONDS)
+				break
+		else
+			webbing.trigger()
+
+	var/atom/movable/cocoon_target = cocoon_target_ref?.resolve()
+	if(cocoon_target && get_dist(src, cocoon_target) <= 1)
+		cocoon()
+		//if something interrupts the attempt to cocoon, there is probably an enemy entity nearby and we need to reset
+		GiveUp()
 
 // Handles cocooning items and food
 /mob/living/simple_animal/hostile/poison/giant_spider/proc/cocoon()
+	var/atom/movable/cocoon_target = cocoon_target_ref?.resolve()
 	if(stat != DEAD && cocoon_target && !cocoon_target.anchored)
 		if(cocoon_target == src)
 			to_chat(src, span_warning("You can't wrap yourself!"))
 			return
-		if(istype(cocoon_target, /mob/living/simple_animal/hostile/poison/giant_spider))
+		if(isspider(cocoon_target))
 			to_chat(src, span_warning("You can't wrap other spiders!"))
 			return
 		if(!Adjacent(cocoon_target))
@@ -217,7 +230,7 @@
 
 				if(cocoon_target.density || ismob(cocoon_target))
 					C.icon_state = pick("cocoon_large1","cocoon_large2","cocoon_large3")
-	cocoon_target = null
+	cocoon_target_ref = null
 	busy = SPIDER_IDLE
 	stop_automated_movement = FALSE
 
@@ -228,24 +241,22 @@
 /mob/living/simple_animal/hostile/poison/giant_spider/AttackingTarget()
 	if(is_busy)
 		return
-	var/mob/target_mob = target
-	if(!istype(target_mob))
+	if(!isliving(target) || !isspider(target))
 		return ..()
-	// Spider IFF
-	if(istype(target, /mob/living/simple_animal/hostile/poison/giant_spider))
-		visible_message(span_notice("[src] nuzzles [target_mob.name]!"), \
-			span_notice("You nuzzle [target_mob.name]!"), null, COMBAT_MESSAGE_RANGE)
-		return
-	return ..()
+
+	visible_message(
+		span_notice("[src] nuzzles [target]!"),
+		span_notice("You nuzzle [target]!"),
+		vision_distance = COMBAT_MESSAGE_RANGE,
+	)
 
 /mob/living/simple_animal/hostile/poison/giant_spider/proc/GiveUp()
 	if(busy == MOVING_TO_TARGET)
-		cocoon_target = null
+		cocoon_target_ref = null
 		heal_target = null
 		busy = FALSE
 		stop_automated_movement = FALSE
 		SSmove_manager.stop_looping(src)
-
 
 // Nurses heal other spiders and maintain the core of the nest.
 /mob/living/simple_animal/hostile/poison/giant_spider/nurse
@@ -272,25 +283,35 @@
 /mob/living/simple_animal/hostile/poison/giant_spider/nurse/AttackingTarget()
 	if(DOING_INTERACTION(src, INTERACTION_SPIDER_KEY))
 		return
-	var/mob/target_mob = target
-	if(!istype(target_mob))
-		return ..()
-	if(!istype(target, /mob/living/simple_animal/hostile/poison/giant_spider))
+
+	if(!isspider(target))
 		return ..()
 	var/mob/living/simple_animal/hostile/poison/giant_spider/hurt_spider = target
+
 	if(hurt_spider.health >= hurt_spider.maxHealth)
 		to_chat(src, span_warning("You can't find any wounds to wrap up."))
-		return ..() // IFF is handled in parent
+		return ..()
+
 	if(hurt_spider == src)
-		visible_message(span_notice("[src] begins wrapping their wounds."),span_notice("You begin wrapping your wounds."))
+		visible_message(
+			span_notice("[src] begins wrapping their wounds."),
+			span_notice("You begin wrapping your wounds."),
+		)
 	else
-		visible_message(span_notice("[src] begins wrapping the wounds of [hurt_spider]."),span_notice("You begin wrapping the wounds of [hurt_spider]."))
+		visible_message(
+			span_notice("[src] begins wrapping the wounds of [hurt_spider]."),
+			span_notice("You begin wrapping the wounds of [hurt_spider]."),
+		)
+
 	if(!do_after(src, 2 SECONDS, target = hurt_spider))
 		return
 
 	hurt_spider.heal_overall_damage(20, 20)
 	new /obj/effect/temp_visual/heal(get_turf(hurt_spider), "#80F5FF")
-	visible_message(span_notice("[src] wraps the wounds of [hurt_spider]."), span_notice("You wrap the wounds of [hurt_spider]."))
+	visible_message(
+		span_notice("[src] wraps the wounds of [hurt_spider]."),
+		span_notice("You wrap the wounds of [hurt_spider]."),
+	)
 
 //Handles AI nurse healing when spiders are idle
 /mob/living/simple_animal/hostile/poison/giant_spider/nurse/handle_automated_movement()
@@ -298,7 +319,7 @@
 		if(!busy)
 			var/list/can_see = view(10, src)
 			for(var/mob/living/C in can_see)
-				if(istype(C, /mob/living/simple_animal/hostile/poison/giant_spider) && C.health < C.maxHealth)
+				if(isspider(C) && C.health < C.maxHealth)
 					heal_target = C
 					busy = MOVING_TO_TARGET
 					Goto(C, move_to_delay)
@@ -331,37 +352,28 @@
 		/obj/item/food/spiderleg = 8,
 		/obj/item/food/spidereggs = 4
 	)
-	var/datum/action/innate/spider/set_directive/set_directive
-	/// Allows the spider to use spider comms
-	var/datum/action/innate/spider/comm/letmetalkpls
 
 /mob/living/simple_animal/hostile/poison/giant_spider/broodmother/Initialize(mapload)
 	. = ..()
-	lay_eggs = new
+	lay_eggs = new(src)
 	lay_eggs.Grant(src)
-	letmetalkpls = new
+	var/datum/action/innate/spider/comm/letmetalkpls = new(src)
 	letmetalkpls.Grant(src)
-	set_directive = new
+	var/datum/action/innate/spider/set_directive/set_directive = new(src)
 	set_directive.Grant(src)
-
-/mob/living/simple_animal/hostile/poison/giant_spider/broodmother/Destroy()
-	wrap.Remove()
-	QDEL_NULL(lay_eggs)
-	QDEL_NULL(letmetalkpls)
-	return ..()
 
 //Handles Broodmother feeding and egglaying
 /mob/living/simple_animal/hostile/poison/giant_spider/broodmother/handle_automated_movement()
 	if(AIStatus == AI_IDLE && !busy)
-		var/list/can_see = view(10, src)
-		for(var/mob/living/C in can_see)
-			if(istype(C, /mob/living/simple_animal/hostile/poison/giant_spider))
+		for(var/mob/living/nearby_creature in view(10, src))
+			if(isspider(nearby_creature) || nearby_creature.stat == CONSCIOUS || nearby_creature.anchored)
 				continue //Not interested in other spiders for food
-			else if(C.stat && !C.anchored)
-				cocoon_target = C
-				busy = MOVING_TO_TARGET
-				Goto(C, move_to_delay)
-				addtimer(CALLBACK(src, PROC_REF(GiveUp), C), 20 SECONDS)
+
+			cocoon_target_ref = WEAKREF(nearby_creature)
+			busy = MOVING_TO_TARGET
+			Goto(nearby_creature, move_to_delay)
+			addtimer(CALLBACK(src, PROC_REF(GiveUp), nearby_creature), 20 SECONDS)
+			break
 		if(prob(10) && lay_eggs.is_available()) //so eggs aren't always placed immediately and directly by corpses
 			lay_eggs.trigger()
 	..()
@@ -417,17 +429,12 @@
 	status_flags = NONE
 	mob_size = MOB_SIZE_LARGE
 	web_speed = 0.5
-	var/datum/action/innate/spider/block/block //Guards are huge and can block doorways
 	spider_lightmask = "guard-light-mask"
 
 /mob/living/simple_animal/hostile/poison/giant_spider/guard/Initialize(mapload)
 	. = ..()
-	block = new
+	var/datum/action/innate/spider/block/block = new(src)
 	block.Grant(src)
-
-/mob/living/simple_animal/hostile/poison/giant_spider/guard/Destroy()
-	QDEL_NULL(block)
-	return ..()
 
 // Ice spiders - for when you want a spider that really doesn't care about atmos
 /mob/living/simple_animal/hostile/poison/giant_spider/ice
@@ -467,7 +474,7 @@
 	button_icon_state = "lay_web"
 
 /datum/action/innate/spider/lay_web/on_activate()
-	if(!istype(owner, /mob/living/simple_animal/hostile/poison/giant_spider))
+	if(!isspider(owner))
 		return
 	var/mob/living/simple_animal/hostile/poison/giant_spider/spider = owner
 
@@ -482,38 +489,45 @@
 		to_chat(spider, span_warning("You can't fit more web here!"))
 		return
 
-	if(spider.busy != SPINNING_WEB)
-		spider.busy = SPINNING_WEB
-		spider.visible_message(span_notice("[spider] begins to secrete a sticky substance."),span_notice("You begin to lay a web."))
-		spider.stop_automated_movement = TRUE
-		if(do_after(spider, 40 * spider.web_speed, target = target_turf))
-			new /obj/structure/spider/stickyweb(target_turf)
-		spider.busy = SPIDER_IDLE
-		spider.stop_automated_movement = FALSE
-	else
+	if(spider.busy == SPINNING_WEB)
 		to_chat(spider, span_warning("You're already spinning a web!"))
+		return
+
+	spider.busy = SPINNING_WEB
+	spider.visible_message(
+		span_notice("[spider] begins to secrete a sticky substance."),
+		span_notice("You begin to lay a web."),
+	)
+	spider.stop_automated_movement = TRUE
+	if(do_after(spider, 4 SECONDS * spider.web_speed, target = target_turf))
+		new /obj/structure/spider/stickyweb(target_turf)
+	spider.busy = SPIDER_IDLE
+	spider.stop_automated_movement = FALSE
+
 /datum/action/innate/spider/block
 	name = "Block Passage"
 	desc = "Use your massive size to prevent others from passing by you."
 	button_icon_state = "block"
 
 /datum/action/innate/spider/block/on_activate()
-
-	if(!istype(owner, /mob/living/simple_animal/hostile/poison/giant_spider)) // Update_button is here to make an effect to the icon as if it were a pointed/projectile icon.
+	if(!isspider(owner)) // Update_button is here to make an effect to the icon as if it were a pointed/projectile icon.
 		return
 	var/mob/living/living_owner = owner
-	button_icon_state = "block_1"
-	update_buttons()
-	if(!living_owner.combat_mode)
-		living_owner.combat_mode = TRUE
+
+	living_owner.combat_mode = !living_owner.combat_mode
+	if(living_owner.combat_mode)
 		button_icon_state = "block_1"
-		update_buttons()
-		owner.visible_message(span_notice("[owner] widens its stance and blocks passage around it."),span_notice("You are now blocking others from passing around you."))
+		owner.visible_message(
+			span_notice("[living_owner] widens its stance and blocks passage around it."),
+			span_notice("You are now blocking others from passing around you."),
+		)
 	else
-		living_owner.combat_mode = FALSE
 		button_icon_state = "block"
-		update_buttons()
-		owner.visible_message(span_notice("[owner] loosens up and allows others to pass again."),span_notice("You are no longer blocking others from passing around you."))
+		owner.visible_message(
+			span_notice("[living_owner] loosens up and allows others to pass again."),
+			span_notice("You are no longer blocking others from passing around you."),
+		)
+	update_buttons()
 
 /datum/action/innate/spider/block/on_deactivate(mob/user, atom/target)
 	button_icon_state = "block"
@@ -531,7 +545,7 @@
 
 	var/mob/living/simple_animal/hostile/poison/giant_spider/spider = owner
 	var/obj/structure/spider/stickyweb/web = locate() in get_turf(spider)
-	if(web && (istype(web, /obj/structure/spider/stickyweb)))
+	if(web)
 		to_chat(owner, span_warning("There's already a web here!"))
 		return FALSE
 
@@ -568,7 +582,7 @@
 	if(!.)
 		return
 
-	to_chat(on_who, ("<span class='notice'>You prepare to wrap something in a cocoon. <B>Left-click your target to start wrapping!</B></span>"))
+	to_chat(on_who, span_notice("You prepare to wrap something in a cocoon. <B>Left-click your target to start wrapping!</B>"))
 	button_icon_state = "wrap_1"
 	update_buttons()
 
@@ -578,7 +592,7 @@
 		return
 
 	if(refund_cooldown)
-		to_chat(on_who, ("<span class='notice'>You no longer prepare to wrap something in a cocoon.</span>"))
+		to_chat(on_who, span_notice("You no longer prepare to wrap something in a cocoon."))
 	button_icon_state = "wrap_0"
 	update_buttons()
 
@@ -607,7 +621,7 @@
 
 /datum/action/wrap/proc/cocoon(atom/movable/to_wrap)
 	var/mob/living/simple_animal/hostile/poison/giant_spider/spider = owner
-	spider.cocoon_target = to_wrap
+	spider.cocoon_target_ref = WEAKREF(to_wrap)
 	spider.cocoon()
 
 /datum/action/innate/spider/lay_eggs
@@ -634,7 +648,7 @@
 	var/obj/structure/spider/eggcluster/cluster = locate() in get_turf(spider)
 	if(cluster)
 		to_chat(spider, span_warning("There is already a cluster of eggs here!"))
-	else if(!(spider.fed || spider.enriched_fed))
+	else if(!spider.fed && !spider.enriched_fed)
 		to_chat(spider, span_warning("You are too hungry to do this!"))
 	else if(!spider_antag?.spider_team.directive && spider.ckey)
 		to_chat(spider, span_warning("You need to set a directive to do this!"))
@@ -750,7 +764,7 @@
 /datum/action/spell/pointed/projectile/throw_web/can_cast_spell(feedback)
 	. = ..()
 	var/mob/living/user = owner
-	if(!istype(user, /mob/living/simple_animal/hostile/poison/giant_spider))
+	if(!isspider(user))
 		return FALSE
 	var/mob/living/simple_animal/hostile/poison/giant_spider/spider = user
 	if(spider.busy != SPINNING_WEB)
@@ -759,24 +773,25 @@
 		return FALSE
 
 /datum/action/spell/pointed/projectile/throw_web/set_click_ability(mob/on_who)
-	var/mob/living/user = owner
-	if(!istype(user, /mob/living/simple_animal/hostile/poison/giant_spider))
+	if(!isspider(owner))
 		return FALSE
-	var/mob/living/simple_animal/hostile/poison/giant_spider/spider = user
-	if(spider.busy != SPINNING_WEB)
-		spider.busy = SPINNING_WEB
-		spider.visible_message("<span class='notice'>[spider] begins to secrete a sticky substance.</span>","<span class='notice'>You begin to prepare a net from webbing.</span>")
-		spider.stop_automated_movement = TRUE
-		. = FALSE
-		if(do_after(spider, 30 * spider.web_speed, spider))
-			var/message = "<span class='notice'>You ready the completed net with your forelimbs."
-			to_chat(spider, message)
-			. = ..()
-		spider.busy = SPIDER_IDLE
-		spider.stop_automated_movement = FALSE
-	else
-		to_chat(spider, "<span class='warning'>You're already spinning a web!</span>")
+	var/mob/living/simple_animal/hostile/poison/giant_spider/spider = owner
+
+	if(spider.busy == SPINNING_WEB)
+		to_chat(spider, span_warning("You're already spinning a web!"))
 		return FALSE
+
+	spider.busy = SPINNING_WEB
+	spider.visible_message(
+		span_notice("[spider] begins to secrete a sticky substance."),
+		span_notice("You begin to prepare a net from webbing."),
+	)
+	spider.stop_automated_movement = TRUE
+	if(do_after(spider, 3 SECONDS * spider.web_speed, spider))
+		to_chat(spider, span_notice("You ready the completed net with your forelimbs."))
+		. = ..()
+	spider.busy = SPIDER_IDLE
+	spider.stop_automated_movement = FALSE
 
 // Directive command, for giving children orders
 // The set directive is placed in the notes of every child spider, and said child gets the objective when they log into the mob

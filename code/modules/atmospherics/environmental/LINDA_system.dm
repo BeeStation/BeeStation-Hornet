@@ -82,18 +82,35 @@
 	src.atmos_adjacent_turfs = atmos_adjacent_turfs
 	SEND_SIGNAL(src, COMSIG_TURF_CALCULATED_ADJACENT_ATMOS)
 
+/// The atmos subsystem will freak out if an open turf has null air during its tick.
+/// So, for turfs which don't have their air assigned in New() (basic space), we need to lazy load it.
+/turf/proc/lazyload_air()
+	return
+
+/turf/open/space/basic/lazyload_air()
+	air ||= space_gas
+	return TRUE
+
 /turf/proc/immediate_calculate_adjacent_turfs()
 	LAZYINITLIST(src.atmos_adjacent_turfs)
 	var/list/atmos_adjacent_turfs = src.atmos_adjacent_turfs
-	var/canpass = CANATMOSPASS(src, src, FALSE)
+
+	lazyload_air()
+
+	// Ignore turfs being loaded
+	var/list/loading_turfs = SSair.loading_turfs
+	var/canpass = !loading_turfs[src] && CANATMOSPASS(src, src, FALSE)
+
 	for(var/direction in GLOB.cardinals_multiz)
-		var/turf/current_turf = get_step_multiz(src, direction)
+		var/turf/open/current_turf = get_step_multiz(src, direction)
 		if(!isopenturf(current_turf) || istransitturf(current_turf)) // not interested in you brother
 			continue
 
+		current_turf.lazyload_air()
+
 		//Can you and me form a deeper relationship, or is this just a passing wind
 		// (direction & (UP | DOWN)) is just "is this vertical" by the by
-		if(canpass && CANATMOSPASS(current_turf, src, (direction & (UP|DOWN))) && !(blocks_air || current_turf.blocks_air))
+		if(canpass && !loading_turfs[current_turf] && CANATMOSPASS(current_turf, src, (direction & (UP|DOWN))) && !(blocks_air || current_turf.blocks_air))
 			LAZYINITLIST(current_turf.atmos_adjacent_turfs)
 			atmos_adjacent_turfs[current_turf] = TRUE
 			current_turf.atmos_adjacent_turfs[src] = TRUE

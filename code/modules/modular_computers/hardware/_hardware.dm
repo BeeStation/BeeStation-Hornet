@@ -232,8 +232,7 @@
 		. += "<span class='cfc_magenta'>WARNING :: OPERATING BEYOND RATED PARAMETERS</span>"
 
 /obj/item/computer_hardware/proc/component_qdel()	// Handles deleting a component professionally
-	if(holder)
-		holder.uninstall_component(src)
+	holder?.uninstall_component(src)
 	qdel(src)
 
 /// Handles damage checks

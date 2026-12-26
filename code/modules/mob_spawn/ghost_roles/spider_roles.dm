@@ -46,7 +46,7 @@
 			ignore_key = POLL_IGNORE_SPIDER,
 		)
 		ghost_ready = TRUE
-		LAZYADD(GLOB.mob_spawners[name], src)
+		LAZYOR(GLOB.mob_spawners[name], src)
 		SSmobs.update_spawners()
 		AddElement(/datum/element/point_of_interest)
 	if(amount_grown >= grow_time *3)

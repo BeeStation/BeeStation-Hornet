@@ -1,7 +1,7 @@
 /datum/orbital_objective/assassination
 	name = "Assassination"
 	var/generated = FALSE
-	var/mob/mob_to_kill
+	var/datum/weakref/target_weakref
 	var/suit_type = /obj/item/clothing/suit/space/hardsuit/ancient
 	var/tank_type = /obj/item/tank/internals/oxygen
 	var/mask_type = /obj/item/clothing/mask/gas
@@ -18,6 +18,7 @@
 //I know, its a bit sad.
 /datum/orbital_objective/assassination/check_failed()
 	if(generated)
+		var/mob/mob_to_kill = target_weakref?.resolve()
 		//Deleted
 		if(QDELETED(mob_to_kill))
 			complete_objective()
@@ -66,7 +67,7 @@
 			created_human.equipOutfit(/datum/outfit/vip_target/clown)
 	created_human.mind.store_memory("[created_human.flavor_text] - Someone is out to assassinate you... Stay alive.")
 	created_human.mind.add_antag_datum(/datum/antagonist/survivalist)
-	mob_to_kill = created_human
+	target_weakref = WEAKREF(created_human)
 	//Give them space-worthy suit and other equipment
 	var/turf/open/T = locate() in shuffle(view(1, created_human))
 	if(T)

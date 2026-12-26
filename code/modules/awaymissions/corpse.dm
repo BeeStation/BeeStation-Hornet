@@ -62,7 +62,7 @@ CREATION_TEST_IGNORE_SELF(/obj/effect/mob_spawn)
 		create()
 	else if(ghost_usable)
 		SSpoints_of_interest.make_point_of_interest(src)
-		LAZYADD(GLOB.mob_spawners[name], src)
+		LAZYOR(GLOB.mob_spawners[name], src)
 		SSmobs.update_spawners()
 
 /obj/effect/mob_spawn/Destroy()
