@@ -157,6 +157,7 @@ CREATE TABLE IF NOT EXISTS `SS13_characters` (
 	`preferred_security_department` VARCHAR(32) COLLATE 'utf8mb4_general_ci',
 	`joblessrole` TINYINT(4) UNSIGNED,
 	`job_preferences` MEDIUMTEXT COLLATE 'utf8mb4_general_ci',
+	`job_estimation_name` TINYINT(1),
 	`all_quirks` MEDIUMTEXT COLLATE 'utf8mb4_general_ci',
 	`quirk_prosthetic_limb_location` VARCHAR(64) COLLATE 'utf8mb4_general_ci',
 	`quirk_phobia` VARCHAR(64) COLLATE 'utf8mb4_general_ci',
