@@ -48133,7 +48133,6 @@
 "lrc" = (
 /obj/structure/cable/yellow,
 /obj/machinery/power/apc/auto_name/directional/north,
-/obj/machinery/nanite_program_hub,
 /obj/machinery/light/small/directional/north,
 /obj/effect/turf_decal/edges/borderfloor{
 	dir = 1
@@ -59455,6 +59454,10 @@
 	},
 /obj/effect/turf_decal/siding/dark{
 	dir = 8
+	},
+/obj/item/storage/pill_bottle/radiomagnetic{
+	pixel_y = 4;
+	pixel_x = -8
 	},
 /turf/open/floor/vault/rock,
 /area/station/science/nanite)
@@ -89287,9 +89290,16 @@
 	},
 /area/station/hallway/primary/port)
 "veX" = (
-/obj/structure/table/reinforced,
-/obj/item/toy/figure/borg,
 /obj/effect/turf_decal/edges/borderfloor,
+/obj/structure/table/reinforced,
+/obj/item/nanite_remote{
+	pixel_x = 4;
+	pixel_y = 4
+	},
+/obj/item/nanite_scanner{
+	pixel_x = -4;
+	pixel_y = -4
+	},
 /turf/open/floor/vault/rock,
 /area/station/science/nanite)
 "veY" = (
@@ -95962,19 +95972,20 @@
 /turf/open/floor/grass/no_border,
 /area/station/hallway/primary/starboard)
 "wLc" = (
-/obj/structure/table/reinforced,
-/obj/item/nanite_remote{
-	pixel_x = 4;
-	pixel_y = 4
-	},
-/obj/item/nanite_scanner{
-	pixel_x = -4;
-	pixel_y = -4
-	},
 /obj/machinery/airalarm/directional/south,
 /obj/effect/turf_decal/edges/borderfloor,
 /obj/effect/turf_decal/siding/dark{
 	dir = 8
+	},
+/obj/structure/table/reinforced,
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = -2
+	},
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 7
+	},
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 2
 	},
 /turf/open/floor/vault/rock,
 /area/station/science/nanite)
@@ -99835,9 +99846,10 @@
 /turf/open/floor/iron/sepia,
 /area/station/service/theater)
 "xFh" = (
-/obj/machinery/nanite_programmer,
 /obj/effect/turf_decal/edges/borderfloor,
 /obj/item/radio/intercom/directional/south,
+/obj/structure/table/reinforced,
+/obj/item/toy/figure/borg,
 /turf/open/floor/vault/rock,
 /area/station/science/nanite)
 "xFo" = (

@@ -1,0 +1,4 @@
+/obj/machinery/nanite_programmer : @DELETE
+/obj/machinery/nanite_program_hub : @DELETE
+/obj/item/circuitboard/machine/nanite_programmer : @DELETE
+/obj/item/circuitboard/machine/nanite_program_hub : @DELETE

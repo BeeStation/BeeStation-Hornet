@@ -289,3 +289,9 @@
 	if(prob(20))
 		. += "[pick(descs)]"
 
+/obj/item/reagent_containers/applicator/pill/radiomagnetic
+	name = "radiomagnetic disruptor pill"
+	desc = "A small pill of nanite purging toxin."
+	icon_state = "pill_shape_capsule_red_whitelined"
+	list_reagents = list(/datum/reagent/toxin/radiomagnetic_disruptor = 10)
+

@@ -610,6 +610,14 @@
 //////////////Borg Upgrades//////////////
 /////////////////////////////////////////
 
+/datum/design/borg_upgrade_nanite_remote
+	name = "Cyborg Upgrade (Nanite Remote)"
+	build_type = MECHFAB
+	build_path = /obj/item/borg/upgrade/nanite_remote
+	materials = list(/datum/material/iron = 7500, /datum/material/glass = 7500)
+	construction_time = 80
+	category = list(RND_CATEGORY_CYBORG_UPGRADE_MODULES + RND_SUBCATEGORY_MECHFAB_CYBORG_MODULES_PEACEKEEPER)
+
 /datum/design/borg_upgrade_rename
 	name = "Cyborg Upgrade (Rename Board)"
 	build_type = MECHFAB

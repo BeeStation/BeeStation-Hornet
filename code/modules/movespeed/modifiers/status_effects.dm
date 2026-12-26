@@ -40,3 +40,6 @@
 
 /datum/movespeed_modifier/status_effect/disorient
 	multiplicative_slowdown = 1
+
+/datum/movespeed_modifier/status_effect/nanite_paralyze
+	multiplicative_slowdown = 1

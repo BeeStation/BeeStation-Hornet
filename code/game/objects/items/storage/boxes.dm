@@ -146,7 +146,7 @@
 		new /obj/item/disk/plantgene(src)
 
 /obj/item/storage/box/disks_nanite
-	name = "nanite program disks box"
+	name = "nanite cloud backup disk box"
 	illustration = "disk_kit"
 
 /obj/item/storage/box/disks_nanite/PopulateContents()

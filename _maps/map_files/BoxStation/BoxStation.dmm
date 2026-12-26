@@ -5254,9 +5254,6 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/structure/chair/office/light{
-	dir = 8
-	},
 /obj/effect/landmark/start/scientist,
 /turf/open/floor/iron,
 /area/station/science/nanite)
@@ -8901,6 +8898,9 @@
 /area/station/engineering/atmos)
 "dZx" = (
 /obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/structure/chair/office/light{
 	dir = 8
 	},
 /turf/open/floor/iron,
@@ -14416,8 +14416,15 @@
 /turf/open/floor/iron/dark,
 /area/station/command/teleporter)
 "gpg" = (
-/obj/machinery/nanite_programmer,
-/obj/effect/turf_decal/bot,
+/obj/structure/table,
+/obj/item/storage/box/disks_nanite{
+	pixel_y = 14;
+	pixel_x = -3
+	},
+/obj/item/nanite_scanner{
+	pixel_y = -2;
+	pixel_x = 4
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "gpi" = (
@@ -16318,9 +16325,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/port/fore)
 "hep" = (
-/obj/effect/turf_decal/bot,
 /obj/machinery/firealarm/directional/south,
-/obj/item/kirbyplants/random,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "heM" = (
@@ -18511,11 +18516,6 @@
 /obj/machinery/door/firedoor,
 /turf/open/floor/iron/dark,
 /area/station/medical/morgue)
-"iao" = (
-/obj/effect/turf_decal/bot,
-/obj/item/kirbyplants/random,
-/turf/open/floor/iron/dark,
-/area/station/science/nanite)
 "iat" = (
 /obj/effect/spawner/structure/window/reinforced/plasma,
 /obj/machinery/atmospherics/pipe/smart/simple/scrubbers/visible,
@@ -18671,8 +18671,14 @@
 /area/station/maintenance/starboard/aft)
 "ifD" = (
 /obj/machinery/light/directional/south,
-/obj/machinery/nanite_program_hub,
-/obj/effect/turf_decal/bot,
+/obj/structure/table,
+/obj/item/circuitboard/machine/public_nanite_chamber,
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 9
+	},
+/obj/item/circuitboard/machine/public_nanite_chamber{
+	pixel_y = 5
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "ifJ" = (
@@ -18912,9 +18918,10 @@
 /area/station/maintenance/starboard/aft)
 "ijJ" = (
 /obj/machinery/light/small/directional/east,
-/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{
+/obj/machinery/atmospherics/pipe/smart/simple/cyan/hidden{
 	dir = 9
 	},
+/obj/machinery/portable_thermomachine,
 /turf/open/floor/iron/dark,
 /area/station/science/server)
 "ijT" = (
@@ -23180,7 +23187,6 @@
 /turf/open/floor/iron/tech/grid,
 /area/station/cargo/storage)
 "jYi" = (
-/obj/effect/turf_decal/loading_area,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "jYj" = (
@@ -25655,9 +25661,8 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/aft)
 "kXY" = (
-/obj/effect/turf_decal/loading_area,
 /obj/machinery/airalarm/directional/east,
-/obj/structure/closet/firecloset,
+/obj/item/kirbyplants/random,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "kYb" = (
@@ -29839,11 +29844,6 @@
 /obj/item/wrench,
 /turf/open/floor/iron/dark,
 /area/station/engineering/main)
-"mGo" = (
-/obj/structure/table,
-/obj/item/storage/box/disks_nanite,
-/turf/open/floor/iron/dark,
-/area/station/science/nanite)
 "mHd" = (
 /obj/machinery/light/directional/south,
 /turf/open/floor/iron/white,
@@ -33885,8 +33885,7 @@
 /area/station/hallway/primary/central)
 "ouP" = (
 /obj/structure/extinguisher_cabinet/directional/west,
-/obj/machinery/nanite_chamber,
-/obj/effect/turf_decal/bot,
+/obj/effect/turf_decal/loading_area,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "ouS" = (
@@ -35816,7 +35815,7 @@
 /area/misc/space/nearstation)
 "pjr" = (
 /obj/structure/chair/office/light,
-/obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{
+/obj/machinery/atmospherics/pipe/smart/simple/cyan/hidden{
 	dir = 4
 	},
 /turf/open/floor/iron/dark,
@@ -41993,8 +41992,15 @@
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/fore)
 "rLr" = (
-/obj/machinery/nanite_program_hub,
-/obj/effect/turf_decal/bot,
+/obj/structure/table,
+/obj/item/stack/sheet/glass/twenty{
+	pixel_x = 1;
+	pixel_y = 1
+	},
+/obj/item/stack/sheet/iron/twenty{
+	pixel_y = 1;
+	pixel_x = -4
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "rLH" = (
@@ -56104,8 +56110,7 @@
 	name = "Science Requests Console";
 	pixel_x = 30
 	},
-/obj/structure/table,
-/obj/item/nanite_scanner,
+/obj/effect/turf_decal/loading_area,
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "xBu" = (
@@ -56799,7 +56804,14 @@
 /area/station/commons/dorms)
 "xPu" = (
 /obj/structure/table,
-/obj/item/nanite_remote,
+/obj/item/nanite_remote{
+	pixel_y = -1;
+	pixel_x = 8
+	},
+/obj/item/storage/pill_bottle/radiomagnetic{
+	pixel_y = 2;
+	pixel_x = -5
+	},
 /turf/open/floor/iron/dark,
 /area/station/science/nanite)
 "xPv" = (
@@ -104862,8 +104874,8 @@ lDi
 xQv
 jYi
 ouP
+pKK
 aUO
-mGo
 gpg
 uOS
 tRx
@@ -105890,10 +105902,10 @@ oJv
 gOx
 hBr
 yiO
-qNp
 yiO
+qNp
 hyr
-iao
+jYi
 tRx
 fOc
 lSR
@@ -106146,9 +106158,9 @@ moR
 uWy
 rMi
 kXY
+xAV
 pKK
 xpj
-xAV
 xPu
 cwC
 tRx

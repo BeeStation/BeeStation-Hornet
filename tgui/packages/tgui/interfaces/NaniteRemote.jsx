@@ -32,6 +32,8 @@ export const NaniteRemoteContent = (props) => {
     comms,
     message,
     saved_settings = [],
+    silicon,
+    AI,
   } = data;
 
   const modes = ['Off', 'Local', 'Targeted', 'Area', 'Relay'];
@@ -45,11 +47,22 @@ export const NaniteRemoteContent = (props) => {
       <Section
         title="Nanite Control"
         buttons={
-          <Button
-            icon="lock"
-            content="Lock Interface"
-            onClick={() => act('lock')}
-          />
+          <>
+            {!silicon && !AI && (
+              <Button
+                icon="lock"
+                content="Lock Interface"
+                onClick={() => act('lock')}
+              />
+            )}
+            {AI && (
+              <Button
+                icon="tower-broadcast"
+                content="Toggle Remote"
+                onClick={() => act('AItoggle')}
+              />
+            )}
+          </>
         }
       >
         <LabeledList>
@@ -112,18 +125,20 @@ export const NaniteRemoteContent = (props) => {
             </LabeledList.Item>
           )}
           <LabeledList.Item label="Signal Mode">
-            {modes.map((key) => (
-              <Button
-                key={key}
-                content={key}
-                selected={mode === key}
-                onClick={() =>
-                  act('select_mode', {
-                    mode: key,
-                  })
-                }
-              />
-            ))}
+            {modes.map((key) =>
+              (silicon || AI) && key === 'Local' ? null : (
+                <Button
+                  key={key}
+                  content={key}
+                  selected={mode === key}
+                  onClick={() =>
+                    act('select_mode', {
+                      mode: key,
+                    })
+                  }
+                />
+              ),
+            )}
           </LabeledList.Item>
         </LabeledList>
       </Section>
