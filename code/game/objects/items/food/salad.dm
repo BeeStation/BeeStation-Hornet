@@ -91,23 +91,6 @@
 	foodtypes = FRUIT
 	crafting_complexity = FOOD_COMPLEXITY_3
 
-/obj/item/food/uncooked_rice
-	name = "uncooked rice"
-	desc = "A clump of raw rice."
-	icon_state = "uncooked_rice"
-	food_reagents = list(/datum/reagent/consumable/nutriment = 4)
-	tastes = list("rice" = 1)
-	foodtypes = GRAIN | RAW
-	microwaved_type = /obj/item/food/boiledrice
-
-/obj/item/food/uncooked_rice/make_bakeable()
-	AddComponent(/datum/component/bakeable, /obj/item/food/boiledrice, rand(15 SECONDS, 20 SECONDS), TRUE, TRUE)
-
-/*
-/obj/item/food/uncooked_rice/make_microwaveable()
-	AddElement(/datum/element/microwavable, /obj/item/food/boiledrice)
-*/
-
 /obj/item/food/boiledrice
 	name = "boiled rice"
 	desc = "A steaming cup of boiled rice. A bit bland by itself, but the basis for something delicious..."
@@ -158,23 +141,6 @@
 	foodtypes = GRAIN | MEAT //EGG = MEAT -NinjaNomNom 2017
 	crafting_complexity = FOOD_COMPLEXITY_4
 
-
-/obj/item/reagent_containers/cup/bowl
-	name = "bowl"
-	desc = "A simple bowl, used for soups and salads."
-	icon = 'icons/obj/food/soupsalad.dmi'
-	icon_state = "bowl"
-	initial_reagent_flags = OPENCONTAINER
-	custom_materials = list(/datum/material/glass = 500)
-	w_class = WEIGHT_CLASS_NORMAL
-	custom_price = 5 /// Will use this form upon economy rebalance! PAYCHECK_EASY * 0.6
-	pickup_sound = /datum/sound_effect/food_plate_pickup
-	drop_sound = /datum/sound_effect/food_plate_drop
-
-/obj/item/reagent_containers/cup/bowl/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/customizable_reagent_holder, /obj/item/food/salad/empty, CUSTOM_INGREDIENT_ICON_FILL, max_ingredients = 6)
-
 // empty salad for custom salads
 /obj/item/food/salad/empty
 	name = "salad"
@@ -182,3 +148,54 @@
 	tastes = list()
 	icon_state = "bowl"
 	desc = "A delicious customized salad."
+
+/obj/item/food/salad/wish //I wish this was soup
+	name = "wish soup"
+	desc = "I wish this was soup."
+	icon_state = "wishsoup"
+	food_reagents = list(/datum/reagent/water = 10)
+	tastes = list("wishes" = 1)
+
+/obj/item/food/salad/wish/Initialize(mapload)
+	. = ..()
+	if(prob(25))
+		desc = "A wish come true!"
+		reagents.add_reagent(/datum/reagent/consumable/nutriment, 9)
+		reagents.add_reagent(/datum/reagent/consumable/nutriment/vitamin, 1)
+
+/obj/item/food/salad/mammi
+	name = "Mammi"
+	desc = "A bowl of mushy bread and milk. It reminds you, not too fondly, of a bowel movement."
+	icon_state = "mammi"
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment = 11,
+		/datum/reagent/consumable/nutriment/vitamin = 2,
+	)
+	foodtypes = SUGAR | DAIRY
+
+/obj/item/food/salad/spacylibertyduff
+	name = "spacy liberty duff"
+	desc = "Jello gelatin, from Alfred Hubbard's cookbook."
+	icon_state = "spacylibertyduff"
+	bite_consumption = 3
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment = 6,
+		/datum/reagent/drug/mushroomhallucinogen = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 5,
+	)
+	tastes = list("jelly" = 1, "mushroom" = 1)
+	foodtypes = VEGETABLES
+
+/obj/item/food/salad/amanitajelly
+	name = "amanita jelly"
+	desc = "Looks curiously toxic."
+	icon_state = "amanitajelly"
+	bite_consumption = 3
+	food_reagents = list(
+		/datum/reagent/consumable/nutriment = 7,
+		/datum/reagent/drug/mushroomhallucinogen = 3,
+		/datum/reagent/toxin/amatoxin = 6,
+		/datum/reagent/consumable/nutriment/vitamin = 5,
+	)
+	tastes = list("jelly" = 1, "mushroom" = 1)
+	foodtypes = VEGETABLES | TOXIC

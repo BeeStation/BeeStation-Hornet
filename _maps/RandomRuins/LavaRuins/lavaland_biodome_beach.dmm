@@ -150,7 +150,7 @@
 /turf/open/floor/wood,
 /area/ruin/powered/beach)
 "aH" = (
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/wood,
 /area/ruin/powered/beach)
 "aI" = (

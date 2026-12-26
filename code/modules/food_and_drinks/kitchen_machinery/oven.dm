@@ -13,6 +13,7 @@
 	desc = "Why do they call it oven when you of in the cold food of out hot eat the food?"
 	icon = 'icons/obj/machines/kitchen.dmi'
 	icon_state = "oven_off"
+	base_icon_state = "oven"
 	density = TRUE
 	pass_flags_self = PASSMACHINE | LETPASSTHROW
 	use_power = IDLE_POWER_USE
@@ -40,6 +41,11 @@
 	if(mapload)
 		add_tray_to_oven(new /obj/item/plate/oven_tray(src), silent = TRUE) //Start with a tray
 
+/obj/machinery/oven/add_context_self(datum/screentip_context/context, mob/user)
+	if(!context.held_item) //In case we are secretly a range
+		context.add_left_click_action((open ? "Close oven" : "Open oven"))
+	..()
+
 /obj/machinery/oven/Destroy()
 	used_tray?.invisibility = 0
 	QDEL_NULL(oven_loop)
@@ -50,32 +56,36 @@
 /obj/machinery/oven/IsContainedAtomAccessible(atom/contained, atom/movable/user)
 	return ..() || istype(contained, /obj/item/plate/oven_tray)
 
+/obj/machinery/oven/proc/appears_active()
+	return !open && length(used_tray?.contents) && !(machine_stat & (BROKEN|NOPOWER))
+
 /obj/machinery/oven/update_icon_state()
-	if(!open && used_tray?.contents.len)
-		icon_state = "oven_on"
+	if(appears_active())
+		icon_state = "[base_icon_state]_on"
 	else
-		icon_state = "oven_off"
+		icon_state = "[base_icon_state]_off"
 	return ..()
 
 /obj/machinery/oven/update_overlays()
 	. = ..()
 	if(open)
-		var/mutable_appearance/door_overlay = mutable_appearance(icon, "oven_lid_open")
+		var/mutable_appearance/door_overlay = mutable_appearance(icon, "[base_icon_state]_lid_open")
 		door_overlay.pixel_y = OVEN_LID_Y_OFFSET
 		. += door_overlay
 		used_tray?.invisibility = 0
 	else
-		. += mutable_appearance(icon, "oven_lid_closed")
+		. += mutable_appearance(icon, "[base_icon_state]_lid_closed")
 		if(used_tray?.contents.len)
-			. += emissive_appearance(icon, "oven_light_mask", alpha = src.alpha)
+			. += emissive_appearance(icon, "[base_icon_state]_light_mask", alpha = src.alpha)
 		used_tray?.invisibility = 50
 
 /obj/machinery/oven/process(delta_time)
-	..()
-	if(!used_tray) //Are we actually working?
+	if(!appears_active())
 		set_smoke_state(OVEN_SMOKE_STATE_NONE)
+		update_baking_audio()
 		update_appearance(UPDATE_ICON)
 		return
+
 	///We take the worst smoke state, so if something is burning we always know.
 	var/worst_cooked_food_state = 0
 	for(var/obj/item/baked_item in used_tray.contents)
@@ -208,6 +218,23 @@
 /obj/machinery/oven/wrench_act(mob/living/user, obj/item/I)
 	default_unfasten_wrench(user, I, 2 SECONDS)
 	return ITEM_INTERACT_SUCCESS
+
+/obj/machinery/oven/range
+	name = "range"
+	desc = "And Oven AND a Stove? I guess that's why it's got range!"
+	icon_state = "range_off"
+	base_icon_state = "range"
+	pass_flags_self = PASSMACHINE|PASSTABLE|LETPASSTHROW // Like the griddle, short
+	active_power_usage = BASE_MACHINE_ACTIVE_CONSUMPTION * 1.2
+	circuit = /obj/item/circuitboard/machine/range
+
+/obj/machinery/oven/range/Initialize(mapload)
+	. = ..()
+	var/obj/item/reagent_containers/cup/soup_pot/mapload_container
+	if(mapload)
+		mapload_container = new(loc)
+
+	AddComponent(/datum/component/stove, container_x = -6, container_y = 14, spawn_container = mapload_container)
 
 /obj/item/plate/oven_tray
 	name = "oven tray"

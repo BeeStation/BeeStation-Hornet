@@ -30775,7 +30775,7 @@
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 1
 	},
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/prison/dark,
 /area/station/security/prison)
 "kkB" = (
@@ -56059,7 +56059,7 @@
 /area/station/engineering/storage)
 "sbC" = (
 /obj/effect/turf_decal/tile/red/fourcorners/contrasted,
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/iron,
 /area/station/service/kitchen)
 "sbD" = (

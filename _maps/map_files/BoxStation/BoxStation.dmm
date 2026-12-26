@@ -29630,7 +29630,7 @@
 /obj/machinery/newscaster{
 	pixel_y = 32
 	},
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/iron/checker,
 /area/station/service/kitchen)
 "mCi" = (
@@ -31375,7 +31375,7 @@
 /turf/open/floor/plating,
 /area/station/maintenance/port/aft)
 "nmc" = (
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /obj/effect/turf_decal/tile/dark{

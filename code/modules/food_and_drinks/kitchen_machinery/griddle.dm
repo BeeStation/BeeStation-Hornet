@@ -31,6 +31,11 @@
 	RegisterSignal(src, COMSIG_ATOM_EXPOSE_REAGENT, PROC_REF(on_expose_reagent))
 	RegisterSignal(src, COMSIG_STORAGE_DUMP_CONTENT, PROC_REF(on_storage_dump))
 
+/obj/machinery/griddle/add_context_self(datum/screentip_context/context, mob/user)
+	context.add_left_click_action((on ? "Turn Off" : "Turn On"))
+	context.add_left_click_item_action("Place Onto Griddle", /obj/item/food)
+	..()
+
 /obj/machinery/griddle/Destroy()
 	QDEL_NULL(grill_loop)
 	return ..()

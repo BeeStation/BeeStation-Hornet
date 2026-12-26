@@ -474,6 +474,20 @@ GLOBAL_LIST_INIT(sfx_datums_by_paths, init_subtypes_w_path_keys(/datum/sound_eff
 		'sound/items/knife/knife_slice6.ogg',
 	)
 
+/datum/sound_effect/pot_pickup
+	file_paths = list(
+		'sound/items/pot/pot_pickup1.ogg',
+		'sound/items/pot/pot_pickup2.ogg',
+		'sound/items/pot/pot_pickup3.ogg',
+	)
+
+/datum/sound_effect/pot_drop
+	file_paths = list(
+		'sound/items/pot/pot_drop1.ogg',
+		'sound/items/pot/pot_drop2.ogg',
+		'sound/items/pot/pot_drop3.ogg',
+	)
+
 /datum/sound_effect/tray_pickup
 	file_paths = list(
 		'sound/items/tray/tray_pickup1.ogg',

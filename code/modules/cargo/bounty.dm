@@ -91,7 +91,7 @@ GLOBAL_LIST_EMPTY(bounties_list)
 			var/subtype = pick(subtypesof(/datum/bounty/item/mech))
 			return new subtype
 		if(3)
-			var/subtype = pick(subtypesof(/datum/bounty/item/chef))
+			var/subtype = pick(subtypesof(/datum/bounty/item/chef) + subtypesof(/datum/bounty/reagent/chef/soup))
 			return new subtype
 		if(4)
 			var/subtype = pick(subtypesof(/datum/bounty/item/security))

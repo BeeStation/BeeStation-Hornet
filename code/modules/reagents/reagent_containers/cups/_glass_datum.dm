@@ -102,3 +102,15 @@ GLOBAL_LIST_INIT(glass_style_singletons, create_glass_styles())
 /datum/glass_style/has_foodtype/juicebox
 	required_container_type = /obj/item/reagent_containers/cup/glass/bottle/juice/smallcarton
 	icon = 'icons/obj/drinks/boxes.dmi'
+
+/datum/glass_style/has_foodtype/soup
+	required_container_type = /obj/item/reagent_containers/cup/bowl
+	icon = 'icons/obj/food/soupsalad.dmi'
+
+/datum/glass_style/has_foodtype/soup/New()
+	. = ..()
+	// By default: If name or description is unset, it will inherent from the soup reagent set
+	if(!name)
+		name = initial(required_drink_type.name)
+	if(!desc)
+		desc = initial(required_drink_type.description)

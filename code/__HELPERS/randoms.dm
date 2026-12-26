@@ -24,7 +24,6 @@
 			/obj/item/food/pizza,
 			/obj/item/food/pizzaslice,
 			/obj/item/food/salad,
-			/obj/item/food/soup,
 		)
 
 		var/list/unfiltered_allowed_food = subtypesof(/obj/item/food) - blocked

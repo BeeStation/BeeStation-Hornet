@@ -107,6 +107,10 @@
 	amount = 0 //no spread
 	slippery_foam = FALSE
 
+/obj/effect/particle_effect/foam/dirty/kill_foam()
+	new /obj/effect/decal/cleanable/dirt(get_turf(src))
+	..()
+
 /obj/effect/particle_effect/foam/dissipating/Initialize(mapload)
 	. = ..()
 	z_flick("atmos_resin_chainreact_dissolving", src)
@@ -256,6 +260,9 @@
 /datum/effect_system/foam_spread/long
 	effect_type = /obj/effect/particle_effect/foam/long_life
 
+/datum/effect_system/foam_spread/dirty
+	effect_type = /obj/effect/particle_effect/foam/dirty
+
 /datum/effect_system/foam_spread/New()
 	..()
 	chemholder = new /obj()
@@ -268,14 +275,16 @@
 	chemholder = null
 	return ..()
 
-/datum/effect_system/foam_spread/set_up(amt=5, loca, datum/reagents/carry = null)
+/datum/effect_system/foam_spread/set_up(amt=5, loca, datum/reagents/carry = null, carry_amount = null)
 	if(isturf(loca))
 		location = loca
 	else
 		location = get_turf(loca)
 
 	amount = round(sqrt(amt / 2), 1)
-	carry.trans_to(chemholder, carry.total_volume, copy_only = TRUE)
+	if(isnull(carry_amount))
+		carry_amount = carry.total_volume
+	carry.trans_to(chemholder, min(carry_amount, carry.total_volume), copy_only = TRUE)
 
 /datum/effect_system/foam_spread/metal/set_up(amt=5, loca, datum/reagents/carry = null, metaltype)
 	..()

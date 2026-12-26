@@ -50,6 +50,7 @@
 		/datum/design/incendiary_slug/sec,
 		/datum/design/rubbershot/sec,
 		/datum/design/shotgun_slug/sec,
+		/datum/design/soup_pot,
 		/datum/design/tech_disk,
 		/datum/design/titaniumglass_alloy,
 		/datum/design/xenoartifact_labeller,

@@ -525,7 +525,14 @@
 	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_EQUIPMENT + RND_SUBCATEGORY_EQUIPMENT_SERVICE)
 	departmental_flags = DEPARTMENTAL_FLAG_SERVICE
 
-
+/datum/design/soup_pot
+	name = "Soup Pot"
+	desc = "Gotta shove something in!"
+	build_type = AUTOLATHE | PROTOLATHE
+	materials = list(/datum/material/iron = 500)
+	build_path = /obj/item/reagent_containers/cup/soup_pot
+	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_EQUIPMENT + RND_SUBCATEGORY_EQUIPMENT_SERVICE)
+	departmental_flags = DEPARTMENTAL_FLAG_SERVICE
 /////////////////////////////////////////
 ////////////Tackle Gloves////////////////
 /////////////////////////////////////////

@@ -118,6 +118,21 @@
 	ignore_walls = FALSE
 	pressure_affected = FALSE
 
+/datum/looping_sound/soup
+	mid_sounds = list(
+		'sound/effects/soup/soup_boil1.ogg' = 1,
+		'sound/effects/soup/soup_boil2.ogg' = 1,
+		'sound/effects/soup/soup_boil3.ogg' = 1,
+		'sound/effects/soup/soup_boil4.ogg' = 1,
+		'sound/effects/soup/soup_boil5.ogg' = 1,
+	)
+	mid_length = 3 SECONDS
+	volume = 80
+	end_sound = 'sound/effects/soup/soup_boil_end.ogg'
+	end_volume = 60
+	extra_range = MEDIUM_RANGE_SOUND_EXTRARANGE
+	falloff_exponent = 4
+
 /datum/looping_sound/computer
 	start_sound = 'sound/machines/computer/computer_start.ogg'
 	start_length = 7.2 SECONDS

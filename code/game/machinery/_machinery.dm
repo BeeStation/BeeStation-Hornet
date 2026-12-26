@@ -811,6 +811,7 @@
 	idle_power_usage = initial(idle_power_usage) * power_scale
 	active_power_usage = initial(active_power_usage) * power_scale
 	update_current_power_usage()
+	SEND_SIGNAL(src, COMSIG_MACHINERY_REFRESH_PARTS)
 
 /obj/machinery/proc/default_pry_open(obj/item/tool)
 	. = !(state_open || panel_open || is_operational || (flags_1 & NODECONSTRUCT_1)) && tool.tool_behaviour == TOOL_CROWBAR

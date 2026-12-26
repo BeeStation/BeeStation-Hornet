@@ -19,4 +19,7 @@ sound/effects/droplet.ogg -- "Drop - Water" By mattfinarelli -- https://freesoun
 
 sound/effects/pressure_rumble.ogg from https://pixabay.com/sound-effects/film-special-effects-rumble-6023/
 
+sound/effects/soup/soup_boil1.ogg through soup_boil5.ogg and soup_boil_end.ogg are taken from Boiling Soup from Freesoung.org (CC4) and converted to OGG / split apart (but is otherwise unchanged):
+https://freesound.org/people/jorickhoofd/sounds/632783/
+
 sound/effects/wounds/splatter.ogg adapted from https://freesound.org/people/Rocktopus/sounds/233418/

@@ -71,11 +71,12 @@
 				<b>Dough:</b> 10u water + 15u flour for simple dough.<br>
 				6u egg yolk + 12 egg white + 15u flour + 5u sugar for cake batter.<br>
 				Doughs can be transformed by using a knife and rolling pin.<br>
-				All doughs can be microwaved.<br>
-				<b>Bowl:</b> Add water to it for soup preparation.<br>
-				<b>Meat:</b> Microwave it, process it, slice it into microwavable cutlets with your knife, or use it raw.<br>
+				All doughs can be baked.<br>
+				<b>Soup pot:</b> Add water to it for soup preparation, or use it to make salad.<br>
+				<b>Meat:</b> Cook it on the griddle, process it into meatballs, slice it into cutlets with your knife, or use it raw.<br>
 				<b>Cheese:</b> Add 5u universal enzyme (catalyst) to milk and soy milk to prepare cheese (sliceable) and tofu.<br>
-				<b>Rice:</b> Mix 10u rice with 10u water in a bowl then microwave it.
+				<b>Rice:</b> Mix 10u rice with 25u water in a soup pot and then cook it on the stove.
+				(Hint: More recipes can be found in the crafting tab!)
 
 				<h2>Custom food:</h2>
 				Add ingredients to a base item to prepare a custom meal.<br>
@@ -94,8 +95,18 @@
 				<h2>Table Craft:</h2>
 				Put ingredients on table, then click and drag the table onto yourself to see what recipes you can prepare.
 
+				<h2>Griddle:</h2>
+				Put ingredients on the griddle and turn it on to grill them. You can grill multiple items at once.
+
+				<h2>Oven:</h2>
+				Put ingredients on the oven tray and put it in the oven to bake them. You can bake multiple items at once.
+
+				<h2>Stove:</h2>
+				Put ingredients for a soup into a pot and then put the pot onto the stove to cook them.
+				When the soup is done it can be added to bowls.
+
 				<h2>Microwave:</h2>
-				Use it to cook or boil food ingredients (meats, doughs, egg, spaghetti, donkpocket, etc...).
+				Use it to cook or heat up certain food ingredients (eggs, donkpockets, etc...).
 				It can cook multiple items at once.
 
 				<h2>Processor:</h2>
@@ -109,14 +120,14 @@
 
 
 				<h2>Example recipes:</h2>
-				<b>Vanilla Cake</b>: Microwave cake batter.<br>
+				<b>Vanilla Cake</b>: Bake cake batter.<br>
 				<b>Burger:</b> 1 bun + 1 meat steak<br>
-				<b>Bread:</b> Microwave dough.<br>
+				<b>Bread:</b> Bake dough.<br>
 				<b>Waffles:</b> 2 pastry base<br>
 				<b>Popcorn:</b> Microwave corn.<br>
-				<b>Meat Steak:</b> Microwave meat.<br>
+				<b>Meat Steak:</b> Cook meat.<br>
 				<b>Meat Pie:</b> 1 plain pie + 1u black pepper + 1u salt + 2 meat cutlets<br>
-				<b>Boiled Spagetti:</b> Microwave spaghetti.<br>
+				<b>Boiled Spagetti:</b> Cook spaghetti in boiling water.<br>
 				<b>Donuts:</b> 1u sugar + 1 pastry base<br>
 				<b>Fries:</b> Process potato.
 

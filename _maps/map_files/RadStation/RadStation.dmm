@@ -34330,7 +34330,7 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/tile/red/fourcorners/contrasted,
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/prison,
 /area/station/security/prison)
 "nmn" = (
@@ -53803,7 +53803,7 @@
 "uKU" = (
 /obj/machinery/light/directional/west,
 /obj/effect/turf_decal/bot,
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /obj/machinery/camera/directional/west,
 /turf/open/floor/iron/white,
 /area/station/service/kitchen)

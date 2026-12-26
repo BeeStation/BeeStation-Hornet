@@ -235,7 +235,7 @@
 /area/station/science/robotics)
 "et" = (
 /obj/structure/disposalpipe/sorting/mail/destination/kitchen,
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/iron/freezer,
 /area/station/service/kitchen)
 "ew" = (

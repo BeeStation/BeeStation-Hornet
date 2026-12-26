@@ -226,7 +226,7 @@
 
 /datum/crafting_recipe/food/mammi
 	name = "Mammi"
-	result = /obj/item/food/soup/mammi
+	result = /obj/item/food/salad/mammi
 	reqs = list(
 		/obj/item/food/bread/plain = 1,
 		/obj/item/food/chocolatebar = 1,

@@ -40209,7 +40209,7 @@
 /turf/open/floor/iron,
 /area/station/hallway/primary/central)
 "owB" = (
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/prison,
 /area/station/security/prison)
 "owO" = (
@@ -62940,7 +62940,7 @@
 /area/station/engineering/atmos)
 "wvX" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners/contrasted,
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/iron,
 /area/station/service/kitchen)
 "wwb" = (

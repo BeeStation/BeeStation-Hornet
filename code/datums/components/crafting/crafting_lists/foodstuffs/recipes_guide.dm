@@ -37,13 +37,25 @@
 	non_craftable = TRUE
 
 /datum/crafting_recipe/food/reaction/New()
-	..()
+	. = ..()
 	if(!reaction)
 		return
-	var/datum/chemical_reaction/chemical_reaction = new reaction // This could use GLOB.chemical_reactions_list if it was initialized by now
-	reqs = chemical_reaction.required_reagents
-	chem_catalysts = chemical_reaction.required_catalysts
-	if (chemical_reaction.results.len)
+
+	if(length(GLOB.chemical_reactions_list))
+		setup_chemical_reaction_details(GLOB.chemical_reactions_list[reaction])
+	else
+		// May be called before chemical reactions list is instantiated
+		var/datum/chemical_reaction/chemical_reaction = new reaction()
+		setup_chemical_reaction_details(chemical_reaction)
+		qdel(chemical_reaction)
+
+/**
+ * Sets up information for our recipe based on the chemical reaction we have set.
+ */
+/datum/crafting_recipe/food/reaction/proc/setup_chemical_reaction_details(datum/chemical_reaction/chemical_reaction)
+	reqs = chemical_reaction.required_reagents?.Copy()
+	chem_catalysts = chemical_reaction.required_catalysts?.Copy()
+	if(isnull(result) && length(chemical_reaction.results))
 		result = chemical_reaction.results[1]
 		result_amount = chemical_reaction.results[result]
 
@@ -66,13 +78,9 @@
 
 /datum/crafting_recipe/food/reaction/chocolatebar
 	name = "Chocolate bar"
-	reaction = /datum/chemical_reaction/food/chocolate_bar3
+	reaction = /datum/chemical_reaction/food/chocolate_bar2
 	result = /obj/item/food/chocolatebar
 	category = CAT_PASTRY
-
-/datum/crafting_recipe/food/reaction/chocolatebar/chocomilk
-	name = "Chocolate bar (choco milk)"
-	reaction = /datum/chemical_reaction/food/chocolate_bar2
 
 /datum/crafting_recipe/food/reaction/chocolatebar/vegan
 	name = "Chocolate bar (vegan)"
@@ -121,11 +129,6 @@
 	result = /datum/reagent/consumable/pancakebatter
 	reaction = /datum/chemical_reaction/food/pancakebatter
 	category = CAT_BREAD
-
-/datum/crafting_recipe/food/reaction/uncooked_rice
-	result = /obj/item/food/uncooked_rice
-	reaction = /datum/chemical_reaction/food/uncooked_rice
-	category = CAT_SALAD
 
 /datum/crafting_recipe/food/reaction/bbqsauce
 	result = /datum/reagent/consumable/bbqsauce
@@ -468,16 +471,6 @@
 	result = /obj/item/food/boiledegg
 	category = CAT_EGG
 
-/datum/crafting_recipe/food/microwave/boiledrice
-	reqs = list(/obj/item/food/uncooked_rice = 1)
-	result = /obj/item/food/boiledrice
-	category = CAT_SALAD
-
-/datum/crafting_recipe/food/microwave/boiledspaghetti
-	reqs = list(/obj/item/food/spaghetti/raw = 1)
-	result = /obj/item/food/spaghetti/boiledspaghetti
-	category = CAT_SPAGHETTI
-
 /datum/crafting_recipe/food/microwave/onionrings
 	reqs = list(/obj/item/food/onion_slice = 1)
 	result = /obj/item/food/onionrings
@@ -562,3 +555,14 @@
 /datum/crafting_recipe/food/drying/no_raisin/healthy
 	reqs = list(/obj/item/food/grown/grapes = 1)
 	result = /obj/item/food/no_raisin/healthy
+
+//Machinery: Stove
+/datum/crafting_recipe/food/reaction/soup/boiledrice
+	reaction = /datum/chemical_reaction/food/boiledrice
+	result = /obj/item/food/boiledrice
+	category = CAT_SALAD
+
+/datum/crafting_recipe/food/reaction/soup/boiledspaghetti
+	reaction = /datum/chemical_reaction/food/soup/boiledspaghetti
+	result = /obj/item/food/spaghetti/boiledspaghetti
+	category = CAT_SPAGHETTI

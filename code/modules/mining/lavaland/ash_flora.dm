@@ -296,12 +296,9 @@
 	desc = "A bowl made out of mushrooms. Not food, though it might have contained some at some point."
 	icon = 'icons/obj/lavaland/ash_flora.dmi'
 	icon_state = "mushroom_bowl"
+	fill_icon_state = "fullbowl"
 
-/obj/item/reagent_containers/cup/bowl/mushroom_bowl/update_icon()
-	cut_overlays()
-	if(reagents?.total_volume)
-		var/mutable_appearance/filling = mutable_appearance('icons/obj/lavaland/ash_flora.dmi', "fullbowl")
-		filling.color = mix_color_from_reagents(reagents.reagent_list)
-		add_overlay(filling)
-	else
+/obj/item/reagent_containers/cup/bowl/mushroom_bowl/update_icon_state()
+	if(!reagents.total_volume)
 		icon_state = "mushroom_bowl"
+	return ..()

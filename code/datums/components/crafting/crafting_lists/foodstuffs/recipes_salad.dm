@@ -32,18 +32,6 @@
 	)
 	category = CAT_SALAD
 
-/datum/crafting_recipe/food/monkeysdelight
-	name = "Monkeys delight"
-	result = /obj/item/food/soup/monkeysdelight
-	reqs = list(
-		/datum/reagent/consumable/flour = 5,
-		/datum/reagent/consumable/sodiumchloride = 1,
-		/datum/reagent/consumable/blackpepper = 1,
-		/obj/item/reagent_containers/cup/bowl = 1,
-		/obj/item/food/monkeycube = 1,
-		/obj/item/food/grown/banana = 1
-	)
-	category = CAT_SALAD
 
 /datum/crafting_recipe/food/melonfruitbowl
 	name ="Melon fruit bowl"
@@ -93,6 +81,27 @@
 		/obj/item/food/grown/citrus/orange = 1
 	)
 	category = CAT_SALAD
+
+/datum/crafting_recipe/food/amanitajelly
+	name = "Amanita jelly"
+	result = /obj/item/food/salad/amanitajelly
+	reqs = list(
+		/datum/reagent/consumable/ethanol/vodka = 5,
+		/obj/item/reagent_containers/cup/bowl = 1,
+		/obj/item/food/grown/mushroom/amanita = 3
+	)
+	category = CAT_SOUP
+
+/datum/crafting_recipe/food/spacylibertyduff
+	name = "Spacy liberty duff"
+	result = /obj/item/food/salad/spacylibertyduff
+	reqs = list(
+		/datum/reagent/consumable/ethanol/vodka = 5,
+		/obj/item/reagent_containers/cup/bowl = 1,
+		/obj/item/food/grown/mushroom/libertycap = 3
+	)
+	category = CAT_SOUP
+
 
 //Peace go here
 

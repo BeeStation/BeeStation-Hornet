@@ -59,8 +59,10 @@
 		/datum/design/board/monkey_recycler,
 		/datum/design/board/oven,
 		/datum/design/board/processor,
+		/datum/design/board/range,
 		/datum/design/board/reagentgrinder,
 		/datum/design/board/smartfridge,
+		/datum/design/board/stove,
 	)
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = TECHWEB_TIER_1_POINTS)
 	announce_channels = list(RADIO_CHANNEL_SERVICE)

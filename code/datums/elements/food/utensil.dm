@@ -47,7 +47,7 @@
 	if(source.reagents.total_volume)
 		to_chat(user, span_warning("You already have food on your [source.name]!"))
 		return
-	if(istype(food, /obj/item/food/soup) != scoops_soup)
+	if(istype(food, /obj/item/reagent_containers/cup/bowl/soup) != scoops_soup)
 		if(scoops_soup)
 			to_chat(user, span_warning("[food] doesn't seem to fit on your [source.name]! Maybe try a fork."))
 		else

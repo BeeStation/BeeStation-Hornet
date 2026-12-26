@@ -7,24 +7,22 @@
 	foodtypes = GRAIN
 	crafting_complexity = FOOD_COMPLEXITY_2
 
-/obj/item/food/spaghetti/Initialize(mapload)
-	. = ..()
-	if(!microwaved_type) // This isn't cooked, why would you put uncooked spaghetti in your pocket?
-		var/list/display_message = list(
-			span_notice("Something wet falls out of their pocket and hits the ground. Is that... [name]?"),
-			span_warning("Oh shit! All your pocket [name] fell out!"))
-		AddComponent(/datum/component/spill, display_message, 'sound/effects/splat.ogg')
-
 /obj/item/food/spaghetti/raw
 	name = "spaghetti"
 	desc = "Now that's a nic'e pasta!"
 	icon_state = "spaghetti"
 	tastes = list("pasta" = 1)
-	microwaved_type = /obj/item/food/spaghetti/boiledspaghetti
 	crafting_complexity = FOOD_COMPLEXITY_1
 
-/obj/item/food/spaghetti/raw/make_bakeable()
-	AddComponent(/datum/component/bakeable, /obj/item/food/spaghetti/boiledspaghetti, rand(15 SECONDS, 20 SECONDS), TRUE, TRUE)
+/datum/chemical_reaction/food/soup/boiledspaghetti
+	required_ingredients = list(
+		/obj/item/food/spaghetti/raw = 1
+	)
+	required_reagents = list(
+		/datum/reagent/water = 25
+	)
+	resulting_food_path = /obj/item/food/spaghetti/boiledspaghetti
+	ingredient_reagent_multiplier = 0
 
 /obj/item/food/spaghetti/boiledspaghetti
 	name = "boiled spaghetti"

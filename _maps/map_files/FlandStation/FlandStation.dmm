@@ -4955,7 +4955,7 @@
 "bDJ" = (
 /obj/effect/turf_decal/bot,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/iron/cafeteria,
 /area/station/service/kitchen)
 "bEe" = (
@@ -19458,7 +19458,7 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
-/obj/machinery/oven,
+/obj/machinery/oven/range,
 /turf/open/floor/iron/techmaint,
 /area/station/security/prison)
 "fZT" = (
