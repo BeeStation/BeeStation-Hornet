@@ -325,6 +325,8 @@
 			continue
 		if(thing.IsObscured())
 			continue
+		if(thing == controller.pawn)
+			continue
 		if(isitem(thing))
 			var/obj/item/item = thing
 			if(item.item_flags & ABSTRACT)
