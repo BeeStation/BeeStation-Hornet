@@ -617,7 +617,9 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/airalarm)
 	var/temp = environment.return_temperature()
 
 	danger_level = max(danger_level, tlv_collection["pressure"].check_value(pressure))
-	danger_level = max(danger_level, tlv_collection["temperature"].check_value(temp))
+	var/area/sensor_area = location.loc
+	var/snowing = sensor_area.is_snowing()
+	danger_level = max(danger_level, tlv_collection["temperature"].check_value(temp, ignore_minimum = snowing))
 	if(total_moles)
 		var/list/cached_gas_info = GLOB.meta_gas_info
 		for(var/datum/gas/gas_path as anything in cached_gas_info[META_GAS_ID])
@@ -631,7 +633,7 @@ DEFINE_BUFFER_HANDLER(/obj/machinery/airalarm)
 		var/is_high_pressure = tlv_collection["pressure"].hazard_max != TLV_VALUE_IGNORE && pressure >= tlv_collection["pressure"].hazard_max
 		var/is_high_temp = tlv_collection["temperature"].hazard_max != TLV_VALUE_IGNORE && temp >= tlv_collection["temperature"].hazard_max
 		var/is_low_pressure = tlv_collection["pressure"].hazard_min != TLV_VALUE_IGNORE && pressure <= tlv_collection["pressure"].hazard_min
-		var/is_low_temp = tlv_collection["temperature"].hazard_min != TLV_VALUE_IGNORE && temp <= tlv_collection["temperature"].hazard_min
+		var/is_low_temp = !snowing && tlv_collection["temperature"].hazard_min != TLV_VALUE_IGNORE && temp <= tlv_collection["temperature"].hazard_min
 
 		update_use_power(ACTIVE_POWER_USE)
 

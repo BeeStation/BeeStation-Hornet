@@ -36,7 +36,7 @@
 	var/datum/looping_sound/weak_inside_sound_loop = /datum/looping_sound/weak_inside_ashstorm
 	var/datum/looping_sound/active_inside_sound_loop = /datum/looping_sound/active_inside_ashstorm
 
-/datum/weather/ash_storm/New(z_levels)
+/datum/weather/ash_storm/New(z_levels, station_areas_only = FALSE, allow_indoors = null)
 	. = ..()
 	for(var/area/affected_area as anything in get_areas(area_type))
 		if(!(affected_area.z in impacted_z_levels))
