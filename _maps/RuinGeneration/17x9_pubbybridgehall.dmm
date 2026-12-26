@@ -67,7 +67,7 @@
 /turf/open/floor/iron,
 /area/ruin/powered)
 "z" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
@@ -96,7 +96,7 @@
 /turf/open/floor/iron,
 /area/ruin/powered)
 "I" = (
-/obj/item/kirbyplants/photosynthetic,
+/obj/item/plant_tray/pot/random,
 /obj/structure/window/fulltile,
 /turf/open/floor/plating,
 /area/ruin/powered)

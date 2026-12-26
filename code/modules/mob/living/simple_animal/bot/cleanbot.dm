@@ -207,6 +207,7 @@
 			/mob/living/basic/cockroach,
 			/mob/living/basic/mouse,
 			/obj/effect/decal/cleanable/ants,
+			/mob/living/basic/friendly_fruit,
 		)
 
 	if(drawn)

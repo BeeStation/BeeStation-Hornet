@@ -53,10 +53,14 @@
 		/datum/design/board/biogenerator,
 		/datum/design/diskplantgene,
 		/datum/design/flora_gun,
-		/datum/design/board/hydroponics,
-		/datum/design/board/plantgenes,
+		/datum/design/tray_maker,
+		/datum/design/board/seed_editor,
+		/datum/design/board/plant_mutator,
+		/datum/design/board/plant_analyser,
+		/datum/design/board/refraction_catalogue,
+		/datum/design/board/plant_machine_controller,
 		/datum/design/portaseeder,
-		/datum/design/board/seed_extractor,
+		/datum/design/board/seeder,
 	)
 	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = TECHWEB_TIER_1_POINTS)
 	announce_channels = list(RADIO_CHANNEL_SERVICE)

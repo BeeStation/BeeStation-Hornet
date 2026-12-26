@@ -108,10 +108,6 @@
 /obj/structure/bodycontainer/morgue,
 /turf/open/floor/plating,
 /area/ruin/powered/animal_hospital)
-"be" = (
-/obj/effect/decal/cleanable/blood/oil,
-/turf/open/floor/plating,
-/area/ruin/powered/animal_hospital)
 "bh" = (
 /obj/structure/table/glass,
 /obj/item/storage/firstaid/brute,
@@ -155,10 +151,6 @@
 /obj/machinery/computer/crew{
 	dir = 8
 	},
-/turf/open/floor/iron,
-/area/ruin/powered/animal_hospital)
-"bt" = (
-/obj/item/kirbyplants,
 /turf/open/floor/iron,
 /area/ruin/powered/animal_hospital)
 "bv" = (
@@ -682,6 +674,18 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /turf/open/floor/iron/white,
 /area/ruin/powered/animal_hospital)
+"Do" = (
+/obj/structure/closet/crate/bin,
+/obj/item/trash/pistachios,
+/obj/item/lipstick/random,
+/obj/item/plant_seeds/preset/apple,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/effect/turf_decal/tile/blue/half/contrasted{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/ruin/powered/animal_hospital)
 "Dz" = (
 /obj/machinery/door/airlock/shuttle{
 	name = "Restroom"
@@ -721,6 +725,10 @@
 	dir = 1
 	},
 /turf/open/floor/iron/white,
+/area/ruin/powered/animal_hospital)
+"Fa" = (
+/obj/item/plant_tray/pot/random,
+/turf/open/floor/iron,
 /area/ruin/powered/animal_hospital)
 "Fv" = (
 /obj/structure/table,
@@ -775,18 +783,6 @@
 "HP" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/turf/open/floor/iron,
-/area/ruin/powered/animal_hospital)
-"Ik" = (
-/obj/structure/closet/crate/bin,
-/obj/item/trash/pistachios,
-/obj/item/lipstick/random,
-/obj/item/seeds/apple,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/effect/turf_decal/tile/blue/half/contrasted{
-	dir = 1
-	},
 /turf/open/floor/iron,
 /area/ruin/powered/animal_hospital)
 "Ji" = (
@@ -938,6 +934,10 @@
 	dir = 1
 	},
 /turf/open/floor/iron/white,
+/area/ruin/powered/animal_hospital)
+"TM" = (
+/obj/effect/decal/cleanable/blood/oil,
+/turf/open/floor/plating,
 /area/ruin/powered/animal_hospital)
 "Vg" = (
 /obj/structure/table,
@@ -1229,7 +1229,7 @@ oj
 Qm
 zK
 HP
-Ik
+Do
 hX
 lX
 ae
@@ -1379,7 +1379,7 @@ ae
 Ms
 ae
 me
-bt
+Fa
 aK
 aK
 bW
@@ -1525,7 +1525,7 @@ HP
 aK
 cm
 QW
-be
+TM
 bk
 ae
 bo

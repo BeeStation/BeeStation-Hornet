@@ -229,13 +229,6 @@
 	category = list(RND_CATEGORY_HYDROPONICS_MACHINERY)
 	departmental_flags = DEPARTMENTAL_FLAG_SERVICE
 
-/datum/design/board/hydroponics
-	name = "Machine Design (Hydroponics Tray Board)"
-	desc = "The circuit board for a hydroponics tray."
-	build_path = /obj/item/circuitboard/machine/hydroponics
-	category = list(RND_CATEGORY_HYDROPONICS_MACHINERY)
-	departmental_flags = DEPARTMENTAL_FLAG_SERVICE
-
 /datum/design/board/destructive_analyzer
 	name = "Machine Design (Destructive Analyzer Board)"
 	desc = "The circuit board for a destructive analyzer."
@@ -348,13 +341,6 @@
 	category = list(RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_KITCHEN)
 	departmental_flags = DEPARTMENTAL_FLAG_SCIENCE | DEPARTMENTAL_FLAG_SERVICE
 
-/datum/design/board/seed_extractor
-	name = "Machine Design (Seed Extractor Board)"
-	desc = "The circuit board for a seed extractor."
-	build_path = /obj/item/circuitboard/machine/seed_extractor
-	category = list(RND_CATEGORY_HYDROPONICS_MACHINERY)
-	departmental_flags = DEPARTMENTAL_FLAG_SERVICE
-
 /datum/design/board/processor
 	name = "Machine Design (Food/Slime Processor Board)"
 	desc = "The circuit board for a processing unit. Screwdriver the circuit to switch between food (default) or slime processing."
@@ -453,13 +439,6 @@
 	build_path = /obj/item/circuitboard/machine/grounding_rod
 	category = list(RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_ENGINEERING)
 	departmental_flags = DEPARTMENTAL_FLAG_ENGINEERING | DEPARTMENTAL_FLAG_SCIENCE
-
-/datum/design/board/plantgenes
-	name = "Machine Design (Plant DNA Manipulator Board)"
-	desc = "The circuit board for a plant DNA manipulator."
-	build_path = /obj/item/circuitboard/machine/plantgenes
-	category = list(RND_CATEGORY_HYDROPONICS_MACHINERY)
-	departmental_flags = DEPARTMENTAL_FLAG_SERVICE
 
 /datum/design/board/ntnet_relay
 	name = "Machine Design (NTNet Relay Board)"

@@ -197,3 +197,30 @@
 	materials = list(/datum/material/biomass= 30)
 	build_path = /obj/item/food/seaweed_sheet
 	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_FOOD)
+
+//Substrates
+/datum/design/substrate
+	build_type = BIOGENERATOR
+	materials = list(/datum/material/biomass= 300)
+	category = list(RND_CATEGORY_INITIAL, RND_CATEGORY_ORGANIC_MATERIALS)
+
+/datum/design/substrate/dirt
+	name = "Dirt Substrate"
+	build_path = /obj/item/substrate_bag/dirt
+
+/datum/design/substrate/clay
+	name = "Clay Substrate"
+	build_path = /obj/item/substrate_bag/clay
+
+/datum/design/substrate/sand
+	name = "Sand Substrate"
+	build_path = /obj/item/substrate_bag/sand
+
+/datum/design/substrate/debris
+	name = "Debris Substrate"
+	build_path = /obj/item/substrate_bag/debris
+
+/datum/design/substrate/fairy
+	name = "Mysterious Substrate"
+	build_path = /obj/item/substrate_bag/fairy
+	materials = list(/datum/material/biomass= 10000)

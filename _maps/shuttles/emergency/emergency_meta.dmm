@@ -992,9 +992,7 @@
 /area/shuttle/escape)
 "Kc" = (
 /obj/machinery/light/directional/east,
-/obj/item/kirbyplants{
-	icon_state = "plant-10"
-	},
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "Kk" = (
@@ -1064,9 +1062,7 @@
 /area/shuttle/escape)
 "QP" = (
 /obj/machinery/light/directional/east,
-/obj/item/kirbyplants{
-	icon_state = "plant-10"
-	},
+/obj/item/plant_tray/pot/random,
 /obj/structure/sign/warning/no_smoking/directional/south,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
@@ -1172,9 +1168,7 @@
 /turf/open/floor/grass/no_border,
 /area/shuttle/escape)
 "Yp" = (
-/obj/item/kirbyplants{
-	icon_state = "plant-10"
-	},
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/mineral/plastitanium,
 /area/shuttle/escape)
 "YP" = (

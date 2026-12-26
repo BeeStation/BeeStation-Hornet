@@ -203,7 +203,7 @@
 	},
 /area/shuttle/escape)
 "bb" = (
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/mineral/plastitanium/red/brig,
 /area/shuttle/escape)
 "bc" = (
@@ -316,7 +316,7 @@
 "bv" = (
 /obj/item/radio/intercom/directional/south,
 /obj/effect/turf_decal/trimline/neutral/filled/line,
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/light/directional/south,
 /turf/open/floor/iron/edge{
 	dir = 1
@@ -497,7 +497,7 @@
 /obj/effect/turf_decal/trimline/neutral/filled/line{
 	dir = 1
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /obj/machinery/light/directional/north,
 /turf/open/floor/iron/edge,
 /area/shuttle/escape)
@@ -761,7 +761,7 @@
 /obj/effect/turf_decal/trimline/neutral/filled/line{
 	dir = 4
 	},
-/obj/item/kirbyplants/random,
+/obj/item/plant_tray/pot/random,
 /turf/open/floor/iron/edge{
 	dir = 8
 	},

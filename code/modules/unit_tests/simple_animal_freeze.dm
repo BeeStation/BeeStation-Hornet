@@ -29,6 +29,7 @@
 		/mob/living/simple_animal/bot/secbot/grievous/nullcrate,
 		/mob/living/simple_animal/bot/secbot/grievous/toy,
 		/mob/living/simple_animal/bot/secbot/pingsky,
+		/mob/living/simple_animal/bot/turtle,
 		/mob/living/simple_animal/cluwne,
 		/mob/living/simple_animal/drone,
 		/mob/living/simple_animal/drone/cogscarab,
