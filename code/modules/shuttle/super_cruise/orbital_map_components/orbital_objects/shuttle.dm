@@ -18,9 +18,6 @@
 	var/datum/orbital_object/z_linked/can_dock_with
 	var/datum/orbital_object/z_linked/docking_target
 
-	var/desired_vel_x = 0
-	var/desired_vel_y = 0
-
 	//They go faster
 	velocity_multiplier = 3
 
@@ -30,7 +27,7 @@
 	var/obj/docking_port/mobile/port
 
 	//Semi-Autopilot controls
-	var/datum/orbital_vector/shuttleTargetPos
+	var/vector/shuttleTargetPos
 
 	//AUTOPILOT CONTROLS.
 	//Is autopilot enabled.
@@ -75,9 +72,8 @@
 		return
 
 	if(!QDELETED(docking_target))
-		velocity.x = 0
-		velocity.y = 0
-		MOVE_ORBITAL_BODY(src, docking_target.position.x, docking_target.position.y)
+		velocity *= 0
+		MOVE_ORBITAL_BODY(src, vector(docking_target.position))
 		//Disable autopilot and thrust while docking to prevent fuel usage.
 		thrust = 0
 		angle = 0
@@ -89,17 +85,14 @@
 	//I hate that I have to do this, but people keep flying them away.
 	if(position.x > 20000 || position.x < -20000 || position.y > 20000 || position.y < -20000)
 		priority_announce("Bluespace reality fracture detected, source: [name].")
-		MOVE_ORBITAL_BODY(src, rand(-2000, 2000), rand(-2000, 2000))
-		velocity.x = 0
-		velocity.y = 0
+		MOVE_ORBITAL_BODY(src, vector(rand(-2000, 2000), rand(-2000, 2000)))
+		velocity *= 0
 		thrust = 0
 	//AUTOPILOT
 	handle_autopilot()
 	//Do thrust
-	var/thrust_amount = thrust * max_thrust / 100
-	var/thrust_x = cos(angle) * thrust_amount
-	var/thrust_y = sin(angle) * thrust_amount
-	accelerate_towards(new /datum/orbital_vector(thrust_x, thrust_y), ORBITAL_UPDATE_RATE_SECONDS * delta_time)
+	var/vector/thrust_vector = vector(cos(angle), sin(angle)) * (thrust * max_thrust / 100)
+	accelerate_towards(thrust_vector, ORBITAL_UPDATE_RATE_SECONDS * delta_time)
 	//Do gravity and movement
 	can_dock_with = null
 	. = ..()
@@ -115,7 +108,7 @@
 	return FALSE
 
 /datum/orbital_object/shuttle/proc/handle_autopilot()
-	var/datum/orbital_vector/target_pos = shuttleTargetPos
+	var/vector/target_pos = shuttleTargetPos
 
 	if(autopilot)
 		target_pos = shuttleTarget.position
@@ -124,48 +117,36 @@
 		return
 
 	//Relative velocity to target needs to point towards target.
-	var/distance_to_target = position.DistanceTo(target_pos)
+	var/distance_to_target = vector_distance(position, target_pos)
 
 	//Cheat and slow down.
 	//Remove this if you make better autopilot logic ever.
-	if(distance_to_target < 100 && velocity.Length() > 25)
-		velocity.NormalizeSelf()
-		velocity.ScaleSelf(20)
-
-	//If there is an object in the way, we need to fly around it.
-	var/datum/orbital_vector/next_position = target_pos
+	if(distance_to_target < 100 && velocity.size > 25)
+		velocity.Normalize()
+		velocity *= 20
 
 	//Adjust our speed to target to point towards it.
-	var/datum/orbital_vector/desired_velocity = new(next_position.x - position.x, next_position.y - position.y)
+	var/vector/desired_velocity = target_pos - position
 	var/desired_speed = distance_to_target * 0.02 + 10
-	desired_velocity.NormalizeSelf()
-	desired_velocity.ScaleSelf(desired_speed)
+	desired_velocity.Normalize()
+	desired_velocity *= desired_speed
 
 	//Adjust thrust to make our velocity = desired_velocity
-	var/thrust_dir_x = desired_velocity.x - velocity.x
-	var/thrust_dir_y = desired_velocity.y - velocity.y
+	var/vector/thrust_dir = desired_velocity - velocity
 
-	desired_vel_x = desired_velocity.x
-	desired_vel_y = desired_velocity.y
-
-	//message_admins("Thrusting in dir: [thrust_dir_y], [thrust_dir_x]")
-	//message_admins("Next pos: [next_position.x], [next_position.y]")
-
-	if(!thrust_dir_x)
-		if(!thrust_dir_y)
+	if(!thrust_dir.x)
+		if(!thrust_dir.y)
 			thrust = 0
 			return
-		angle = thrust_dir_y > 0 ? 90 : -90
+		angle = thrust_dir.y > 0 ? 90 : -90
 	else
-		angle = arctan(thrust_dir_y / thrust_dir_x)
+		angle = arctan(thrust_dir.y / thrust_dir.x)
 		//Account for ambiguous cases
-		if(thrust_dir_x < 0)
-			if(thrust_dir_y > 0)
+		if(thrust_dir.x < 0)
+			if(thrust_dir.y > 0)
 				angle = -180 + angle
 			else
 				angle = 180 + angle
-
-	//message_admins("Angle: [angle]")
 
 	//FULL SPEED
 	thrust = 100
@@ -175,8 +156,7 @@
 
 	//Fuck all that, we cheat anyway
 	if(cheating_autopilot)
-		velocity.x = desired_vel_x
-		velocity.y = desired_vel_y
+		velocity = desired_velocity
 
 /datum/orbital_object/shuttle/proc/link_shuttle(obj/docking_port/mobile/dock)
 	name = dock.name
