@@ -1,0 +1,16 @@
+author: mrmanlikesbt
+delete-after: true
+changes:
+  - code_imp: Slightly optimized datum deletion
+  - code_imp: Removed some unused auxmos code
+  - bugfix: Fixed the nuclear decommission objective not spawning a nuke. Additionally,
+      it will now avoid spawning on obstructed turfs. Previously it could spawn on
+      windows, computers, etc.
+  - bugfix: Fixed tons of harddels
+  - bugfix: Fixed tons of common runtime errors
+  - bugfix: Fixed small shuttles making your viewport tiny when landing on a custom
+      location
+  - bugfix: Fixed some mobs having multiple entries in the Orbit UI
+  - spellcheck: Fixed some miss-spellings of the word "attached"
+  - admin: Removed various debug supercruise messages being sent to admin chat
+  - map: Fixed weird lighting around the border of the CentCom Thunderdome
