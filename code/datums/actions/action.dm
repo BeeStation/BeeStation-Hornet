@@ -564,6 +564,15 @@
 /datum/action/proc/reduce_cooldown(amount)
 	next_use_time -= amount
 
+/// Change the default cooldown while preserving the fraction remaining on a running timer.
+/datum/action/proc/rescale_cooldown(new_duration)
+	if(new_duration == cooldown_time)
+		return
+	if(next_use_time > world.time && cooldown_time > 0)
+		next_use_time = world.time + (next_use_time - world.time) * new_duration / cooldown_time
+	cooldown_time = new_duration
+	update_buttons()
+
 /datum/action/proc/is_active()
 	return active
 

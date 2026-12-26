@@ -591,6 +591,10 @@ CREATION_TEST_IGNORE_SUBTYPES(/obj/machinery/shieldwall)
 		setDir(get_dir(gen_primary, gen_secondary))
 	if(hardshield == TRUE)
 		for(var/mob/living/victim in get_turf(src))
+			if(istype(victim, /mob/living/simple_animal/hostile/statue))
+				var/datum/action/statue_relocate/escape = locate() in victim.actions
+				if(victim.stat == DEAD || escape?.relocate(emergency = TRUE))
+					continue
 			visible_message(span_danger("\The [src] is suddenly occupying the same space as \the [victim]!"))
 			victim.investigate_log("has been gibbed by [src].", INVESTIGATE_DEATHS)
 			victim.gib()

@@ -169,6 +169,7 @@
 /obj/item/mob_lasso/traitor/init_whitelists(mapload)
 	blacklist_mob_cache[type] = typecacheof(list(
 		/mob/living/simple_animal/hostile/megafauna,
+		/mob/living/simple_animal/hostile/statue,
 		/mob/living/simple_animal/hostile/alien,
 		/mob/living/simple_animal/hostile/syndicate,
 	))
