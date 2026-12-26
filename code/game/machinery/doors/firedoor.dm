@@ -244,7 +244,8 @@
 	if((environment.temperature >= FIRE_MINIMUM_TEMPERATURE_TO_EXIST) && !(obj_flags & EMAGGED))
 		return FIRELOCK_ALARM_TYPE_HOT
 	// But do the other checks, since otherwise it is just annoying
-	if(environment.temperature <= BODYTEMP_COLD_DAMAGE_LIMIT)
+	var/area/checked_area = checked_turf.loc
+	if(environment.temperature <= BODYTEMP_COLD_DAMAGE_LIMIT && !checked_area.is_snowing())
 		return FIRELOCK_ALARM_TYPE_COLD
 	var/pressure = environment.return_pressure()
 	if (pressure < ONE_ATMOSPHERE - 20)

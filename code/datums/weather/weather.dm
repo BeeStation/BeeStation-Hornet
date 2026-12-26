@@ -81,9 +81,17 @@
 	var/mutable_appearance/cached_weather_sprite_end
 	var/mutable_appearance/cached_current_overlay // a quick access variable
 
-/datum/weather/New(z_levels)
+/datum/weather/New(z_levels, station_areas_only = FALSE, allow_indoors = null)
 	. = ..()
 	impacted_z_levels = z_levels
+
+	if(station_areas_only)
+		area_type = /area/station
+	if(!isnull(allow_indoors))
+		if(allow_indoors)
+			weather_flags |= WEATHER_INDOORS
+		else
+			weather_flags &= ~WEATHER_INDOORS
 
 	setup_weather_areas()
 	generate_cached_weather_sprites()
@@ -192,6 +200,10 @@
  */
 /datum/weather/proc/recursive_weather_protection_check(atom/to_check)
 	return HAS_TRAIT(to_check, TRAIT_WEATHER_IMMUNE) || (immunity_type && HAS_TRAIT(to_check, immunity_type))
+
+/// Called once per weather subsystem tick during the active stage.
+/datum/weather/proc/weather_act_environment()
+	return
 
 /**
  * Affects the mob with whatever the weather does

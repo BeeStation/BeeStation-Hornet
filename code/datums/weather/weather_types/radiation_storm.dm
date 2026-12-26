@@ -56,7 +56,7 @@
 	GLOB.rad_storm_sounds += playlist
 	return ..()
 
-/datum/weather/floor_is_lava/can_weather_act_mob(mob/living/mob_to_check)
+/datum/weather/rad_storm/can_weather_act_mob(mob/living/mob_to_check)
 	if(!ishuman(mob_to_check))
 		return FALSE
 	if(HAS_TRAIT(mob_to_check, TRAIT_RADIMMUNE))

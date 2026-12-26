@@ -916,19 +916,73 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	if(!holder)
 		return
 
-	var/weather_type = input("Choose a weather", "Weather")  as null|anything in sort_list(subtypesof(/datum/weather), GLOBAL_PROC_REF(cmp_typepaths_asc))
+	var/datum/weather/weather_type = input("Choose a weather", "Weather")  as null|anything in sort_list(subtypesof(/datum/weather) - /datum/weather/snow_storm/light, GLOBAL_PROC_REF(cmp_typepaths_asc))
 	if(!weather_type)
 		return
+	if(weather_type == /datum/weather/snow_storm)
+		var/intensity = alert(src, "Choose snowfall intensity.", "Run Weather", "Light snow", "Full snowstorm", "Cancel")
+		if(intensity == "Light snow")
+			weather_type = /datum/weather/snow_storm/light
+		else if(intensity != "Full snowstorm")
+			return
 
 	var/turf/T = get_turf(mob)
 	var/z_level = input("Z-Level to target?", "Z-Level", T?.z) as num|null
-	if(!IS_FINITE(z_level))
+	if(!IS_FINITE(z_level) || z_level != round(z_level) || z_level < 1 || z_level > world.maxz)
 		return
 
-	SSweather.run_weather(weather_type, z_level)
+	var/on_station = is_station_level(z_level)
+	var/coverage = alert(src, "Which areas should the weather affect?", "Run Weather", "Outdoors only", "Include indoors", "Cancel")
+	if(coverage != "Outdoors only" && coverage != "Include indoors")
+		return
+	var/allow_indoors = coverage == "Include indoors"
 
-	message_admins("[key_name_admin(usr)] started weather of type [weather_type] on the z-level [z_level].")
-	log_admin("[key_name(usr)] started weather of type [weather_type] on the z-level [z_level].")
+	var/default_seconds = rand(weather_type::weather_duration_lower, weather_type::weather_duration_upper) / (1 SECONDS)
+	var/duration = input(src, "Active duration in seconds, excluding warning and wind-down.", "Run Weather", default_seconds) as num|null
+	if(!IS_FINITE(duration) || duration < 0.1 || duration > 86400)
+		if(!isnull(duration))
+			to_chat(src, span_warning("Enter a duration between 0.1 and 86400 seconds."))
+		return
+
+	var/broadcast_advisory = "No"
+	if(on_station)
+		broadcast_advisory = alert(src, "Broadcast a Station Weather Advisory?", "Run Weather", "Yes", "No", "Cancel")
+		if(broadcast_advisory == "Cancel")
+			return
+
+	if(!holder)
+		return
+	var/datum/weather/event = SSweather.run_weather(weather_type, z_level, round(duration SECONDS), on_station, allow_indoors, minimum_telegraph_duration = 20 SECONDS)
+	if(!event)
+		to_chat(src, span_warning("No eligible areas for this weather on Z-level [z_level]."))
+		return
+
+	var/active_time = DisplayTimeText(event.weather_duration)
+	if(broadcast_advisory == "Yes")
+		var/forecast_duration = event.weather_duration < 1 SECONDS ? "less than a second" : replacetext(DisplayTimeText(event.weather_duration, 1), " and ", " ")
+		var/list/advisory_lines = list(
+			"Station sensors have detected a sudden change in local conditions.",
+			"Forecast: [html_encode(event.name)].",
+			"Expected duration: [html_encode(forecast_duration)].",
+			"Follow station safety instructions.",
+		)
+		if(istype(event, /datum/weather/snow_storm))
+			advisory_lines += "Engineering and Atmospherics teams, begin heating the station immediately."
+			advisory_lines += "Monitor room temperatures directly while cold alarms are suspended in affected areas."
+		var/advisory = jointext(advisory_lines, "<br>")
+		var/title = "Station Weather Advisory"
+		priority_announce(
+			text = advisory,
+			title = title,
+			sound = SSstation.announcer.get_rand_report_sound(),
+			has_important_message = TRUE,
+			encode_text = FALSE,
+		)
+		print_command_report(advisory, title, announce = FALSE)
+
+	var/details = "started [weather_type] on Z-level [z_level] for [active_time]. Coverage: [coverage]. Weather advisory: [broadcast_advisory]."
+	message_admins("[key_name_admin(src)] [details]")
+	log_admin("[key_name(src)] [details]")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Run Weather")
 
 /client/proc/mass_zombie_infection()
