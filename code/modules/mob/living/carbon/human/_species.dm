@@ -1997,7 +1997,15 @@ GLOBAL_LIST_EMPTY(features_by_species)
 			SPECIES_PERK_NAME = "Tough Skin",
 			SPECIES_PERK_DESC = "[plural_form] have tough skin, blocking piercing and embedding of sharp objects, including needles.",
 		))
-
+		
+	if(TRAIT_ASYMPTOMATIC in inherent_traits)
+		to_add += list(list(
+			SPECIES_PERK_TYPE = SPECIES_POSITIVE_PERK,
+			SPECIES_PERK_ICON = "biohazard",
+			SPECIES_PERK_NAME = "Asymptomatic",
+			SPECIES_PERK_DESC = "[plural_form] don't suffer any effects from viruses and diseases, but can spread them to other species. Be careful!",
+		))
+		
 	return to_add
 
 /**
